@@ -12,3 +12,5 @@ OAI/NumberTheory/Transcendence/Tensor/Diagonal/SoupFast.lean known commands 493
 OAI/NumberTheory/Transcendence/Tensor/Diagonal/SoupFast.lean searched 493 of 493 commands: 30301 -> 29942 (359) in 56s gain {} undone {}
     {}
 OAI/NumberTheory/Transcendence/Tensor/Diagonal/SoupFast.lean memory 0.0 free 99.0 hung 0 at 309s
+OAI/NumberTheory/Transcendence/Tensor/Diagonal/SoupFast.lean merge 0 tokens 32036 -> 31677 (359) errors 0 changed 0 bad 0 other 0 55s
+OAI/NumberTheory/Transcendence/Tensor/Diagonal/SoupFast.lean GD OK saved 359 of 32036 in 112s
