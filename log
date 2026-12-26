@@ -50,3 +50,8 @@ OAI/NumberTheory/Beal/SectorTap/Sweep.lean memory 5.6 free 9.1 hung 0 at 1231s
 OAI/NumberTheory/Beal/SectorTap/Sweep.lean 30/55 commands 2982 -> 2935 (47) 1264s {'proof': 21, 'span': 19, 'drop step': 30, 'hint simp_all': 21, 'close tauto': 6, 'header': 5}
 OAI/NumberTheory/Beal/SectorTap/Sweep.lean 40/55 commands 3765 -> 3660 (105) 1331s {'proof': 21, 'span': 19, 'drop step': 30, 'hint simp_all': 21, 'close tauto': 6, 'header': 8}
 OAI/NumberTheory/Beal/SectorTap/Sweep.lean memory 5.6 free 9.1 hung 0 at 1351s
+OAI/NumberTheory/Beal/SectorTap/Sweep.lean 50/55 commands 3970 -> 3859 (111) 1360s {'proof': 21, 'span': 19, 'drop step': 30, 'hint simp_all': 21, 'close tauto': 6, 'header': 20}
+OAI/NumberTheory/Beal/SectorTap/Sweep.lean searched 55 of 55 commands: 4051 -> 3934 (117) in 1365s gain {'proof': 21, 'span': 19, 'drop step': 30, 'hint simp_all': 21, 'close tauto': 6, 'header': 20} undone {'span': 4, 'proof': 1, 'this': 1, 'close simp_all': 4, 'close simp': 2, 'close ac_rfl': 1, 'close rfl': 1, 'header': 1}
+    {'local': 25546, 'local ms': 2850939, 'search': 238, 'search ms': 1114600, 's closers': 1959, 'span ok': 114, 'span': 27132, 's spans': 707, 'tclose': 4114, 'tclose ms': 744389, 's proofs': 535, 's drop': 123, 'proof hit': 14, 'full': 13758, 'full ms': 2293836, 'span full no': 78, 's header': 603, 'item unusable': 4, 'header unusable': 5, 'undone': 15}
+OAI/NumberTheory/Beal/SectorTap/Sweep.lean part 0 of 1 finished
+OAI/NumberTheory/Beal/LocalModel/Construction.lean: loaded in 25s, 64 commands, errors 0
