@@ -64,3 +64,35 @@ files changed  57 files changed, 14591 insertions(+), 15144 deletions(-) tokens 
 364s ⚠ [8967/8991] Built OAI.NumberTheory.Beal.Jets.WittScale (39s)
 379s ⚠ [8968/8991] Built OAI.NumberTheory.Beal.ScaledModel.ProfileClosure (14s)
 384s ⚠ [8969/8991] Built OAI.NumberTheory.Beal.SectorTap.Tile (19s)
+403s ⚠ [8970/8991] Built OAI.NumberTheory.Beal.SectorTap.Sweep (18s)
+417s ✖ [8971/8991] Building OAI.NumberTheory.Beal.JetBounds.Aligned (38s)
+417s error: OAI/NumberTheory/Beal/JetBounds/Aligned.lean:1220:8: expected '*' or checkColGt
+420s ⚠ [8975/8991] Built OAI.M151 (17s)
+420s warning: OAI/M151.lean:119:0: Definition `Spectral.Input.State.Regular.q_pos` is a proposition; use `theorem` instead of `def`
+420s 
+420s Note: This linter can be disabled with `set_option linter.defProp false`
+420s warning: OAI/M151.lean:120:0: Definition `Spectral.Input.State.Regular.top_pos` is a proposition; use `theorem` instead of `def`
+420s 
+420s Note: This linter can be disabled with `set_option linter.defProp false`
+420s warning: OAI/M151.lean:122:0: Definition `Spectral.Input.State.Regular.denom_pos` is a proposition; use `theorem` instead of `def`
+420s 
+420s Note: This linter can be disabled with `set_option linter.defProp false`
+420s warning: OAI/M151.lean:172:0: Definition `Nat.Act.idle_unit` is a proposition; use `theorem` instead of `def`
+420s 
+420s Note: This linter can be disabled with `set_option linter.defProp false`
+422s ⚠ [8976/8991] Built OAI.NumberTheory.Beal.WindowPrice.Recession (19s)
+422s warning: OAI/NumberTheory/Beal/WindowPrice/Recession.lean:75:4: Overlapping instance parameters in `Cone.Env.Mux.Schedule.error`:
+422s 
+422s ⚠️ There are 2 `[Fintype «J»]` instances; one is sufficient.
+422s ⚠️ There are 2 `[Fintype D]` instances; one is sufficient.
+422s 
+422s Note: This linter can be disabled with `set_option linter.overlappingInstances false`
+422s warning: OAI/NumberTheory/Beal/WindowPrice/Recession.lean:91:4: Overlapping instance parameters in `Cone.Env.Mux.Schedule.Run.raw`:
+422s 
+422s ⚠️ There are 2 `[Fintype «J»]` instances; one is sufficient.
+422s ⚠️ There are 2 `[Fintype D]` instances; one is sufficient.
+422s 
+422s Note: This linter can be disabled with `set_option linter.overlappingInstances false`
+422s warning: OAI/NumberTheory/Beal/WindowPrice/Recession.lean:93:4: Overlapping instance parameters in `Cone.Env.Mux.Schedule.Run.protocol`:
+422s 
+431s ⚠ [8977/8991] Built OAI.M178 (127s)
