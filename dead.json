@@ -1,0 +1,104 @@
+{
+"OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Arch.lean": [
+"ExtendedRiemannHypothesis.View.supp_layout",
+"Layout.legEquiv_apply",
+"TensorPrice.Raw.one_obj",
+"Layout.separates_view",
+"Layout.map_comap",
+"FinPlace.valToReal_zero",
+"ExtendedRiemannHypothesis.View.copies_le_iff",
+"Place.base_inf",
+"Place.deg_fin",
+"Place.base_fin"
+],
+"OAI/NumberTheory/Beal/Profile/RasterDensity.lean": [
+"Real.Seed.teich_zero",
+"Nat.wittW.trunc_teich",
+"WindowPrice.TapList.pull_ask",
+"Nat.wittW.slot_teich",
+"Angle.side_false",
+"Nat.wittW.slot_trunc",
+"Nat.wittW.slot_ofFull",
+"Angle.side_true",
+"WindowPrice.TapList.shift_ask",
+"WindowPrice.TapList.view_zero",
+"Nat.wittW.slot_final",
+"Width.Family.packet_leaf"
+],
+"OAI/NumberTheory/Beal/Sensor/Trajectory.lean": [
+"Cone.Env.Mux.tap_scale",
+"Cone.Env.Mux.base_scale",
+"Cone.Env.Mux.page_scale",
+"Cone.Env.Test.discount_run",
+"Cone.Env.Mux.off_scale",
+"Cone.Env.Mux.win_scale",
+"WindowPrice.TapList.scale_ask",
+"Cone.Env.Test.scale_run",
+"Cone.Env.Mux.start_scale",
+"Cone.Env.Mux.top_scale"
+],
+"OAI/NumberTheory/Beal/Jets/WittScale.lean": [
+"Nat.Primes.Budget.Strip.inf_apply",
+"Nat.Primes.Budget.Strip.bot_apply",
+"Nat.Primes.Budget.Strip.sup_apply",
+"Ultrafilter.Coeff.act_apply"
+],
+"OAI/NumberTheory/Transcendence/Tensor/Diagonal/DiskBasic.lean": [
+"Codec.len_subtype",
+"Codec.len_equiv",
+"Map.area_nil",
+"Codec.len_word",
+"Map.env_self",
+"Map.env_nbr"
+],
+"OAI/M40.lean": [
+"LoomGrid.flip"
+],
+"OAI/NumberTheory/Beal/JetBounds/Aligned.lean": [
+"Nat.Primes.Prism.contacts_empty",
+"Jets.emb_apply"
+],
+"OAI/M147.lean": [
+"NeutralSubstitution.logBand_lo",
+"NeutralSubstitution.logBand_hi"
+],
+"OAI/NumberTheory/Beal/WindowPrice/Recession.lean": [
+"WindowPrice.fuel_run",
+"WindowPrice.TapList.read_zero"
+],
+"OAI/NumberTheory/Beal/Cone/PriceModel.lean": [
+"ExtendedRiemannHypothesis.scaleBot_bot"
+],
+"OAI/NumberTheory/Transcendence/Schanuel/TensorHeight/Signs.lean": [
+"Function.bridgeOrbit"
+],
+"OAI/M83.lean": [
+"Cone.PriceModel.Leg.space_zero",
+"Cone.PriceModel.Leg.space_add"
+],
+"OAI/M151.lean": [
+"Spectral.Input.State.scale_ask"
+],
+"OAI/M31.lean": [
+"OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.Host.look_none"
+],
+"OAI/M86.lean": [
+"TensorPrice.Price.width_scale",
+"TensorPrice.Price.d_scale"
+],
+"OAI/NumberTheory/Transcendence/Tensor/Diagonal/SoupFast.lean": [
+"Nat.Knit.Proj.rows_cfg"
+],
+"OAI/NumberTheory/Transcendence/Tensor/WireGeometry/Comparison.lean": [
+"WireGeometry.Family.Tight"
+],
+"OAI/NumberTheory/Beal/JetBounds/BoundedProbes.lean": [
+"Ultrafilter.Series.BProbe.raw_inf"
+],
+"OAI/M178.lean": [
+"Degree.Homog.idx_apply"
+],
+"OAI/M246.lean": [
+"ExtendedRiemannHypothesis.ColdPrice.gaussExact"
+]
+}

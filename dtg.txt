@@ -1,0 +1,10 @@
+OAI/NumberTheory/Beal/Profile/RasterDensity.lean
+OAI/NumberTheory/Beal/Sensor/Trajectory.lean
+OAI/NumberTheory/Beal/Jets/WittScale.lean
+OAI/M147.lean
+OAI/M83.lean
+OAI/M40.lean
+OAI/NumberTheory/Transcendence/Schanuel/TensorHeight/Signs.lean
+OAI/M31.lean
+OAI/NumberTheory/Transcendence/Tensor/WireGeometry/Comparison.lean
+OAI/M178.lean
