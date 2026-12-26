@@ -14,3 +14,10 @@ OAI/M86.lean memory 2.3 free 12.7 hung 0 at 804s
 HIT 7 -> 5 215ms Cone.Proof.taps_split :: ext; constructor ;   simp_all ;   simp_all <= ext simpa [h] using forall_comm
 OAI/M86.lean 20/75 commands 2515 -> 2506 (9) 870s {'deep simp': 7, 'deep ext;': 2}
 HIT 12 -> 1 1ms TensorPrice.Price.d_pull :: simp <= simp [TensorPrice.Price.d] exact congrArg names x «p» TensorPrice.Raw.obj <| By.simp
+OAI/M86.lean 30/75 commands 2908 -> 2899 (9) 889s {'deep simp': 7, 'deep ext;': 2}
+HIT 6 -> 2 146ms Cone.Proof.neg_smul :: ext ;   simp <= simp [Finset.image_image, Function.comp_def]
+HIT 11 -> 9 67ms Tensor.rpow_bits :: rw [Tensor.bits_eq, Real.rpow_logb] ;   simp ;   simp ;   positivity <= rw [Tensor.bits_eq, Real.rpow_logb By.norm_num By.norm_num <| Nat.cast_pos.mpr Fintype.card_pos]
+OAI/M86.lean 40/75 commands 3271 -> 3256 (15) 907s {'deep simp': 7, 'deep ext;': 2, 'deep ext': 4, 'deep rw': 2}
+OAI/M86.lean 50/75 commands 3504 -> 3489 (15) 907s {'deep simp': 7, 'deep ext;': 2, 'deep ext': 4, 'deep rw': 2}
+OAI/M86.lean 60/75 commands 3705 -> 3690 (15) 907s {'deep simp': 7, 'deep ext;': 2, 'deep ext': 4, 'deep rw': 2}
+OAI/M86.lean 70/75 commands 3860 -> 3845 (15) 907s {'deep simp': 7, 'deep ext;': 2, 'deep ext': 4, 'deep rw': 2}
