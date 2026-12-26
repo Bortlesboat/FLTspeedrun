@@ -120,6 +120,12 @@ def sameType (ps : Perms) (c d : ConstantInfo) : Bool × Perms := Id.run do
       return (true, if ls == c.levelParams then ps else ps.insert c.name (#[], ul))
     let ((r, m), _) := (matchArgs o n oty oc 0 #[] (Array.replicate ot false)).run 3000
     if r then
+      -- every implicit or instance argument stays on its side of every explicit one
+      let q0 := m.map freeIdx
+      for j in [0:q0.size] do
+        if n.infos[j]! == .default then
+          for k in [0:q0.size] do
+            if n.infos[k]! != .default && (k < j) != (q0[k]! < q0[j]!) then return (false, ps)
       let mut q := m.map freeIdx                -- without the end that stays in place, for partial applications
       while q.size > 0 && q[q.size - 1]! == q.size - 1 do q := q.pop
       return (true, ps.insert c.name (q, ul))
