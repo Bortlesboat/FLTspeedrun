@@ -196,22 +196,24 @@ partial def treesOf (s : Language.Lean.CommandParsedSnapshot) (acc : Array InfoT
   | some n => treesOf n.get acc
   | none => acc
 
-def collect (ts : Array InfoTree) : Recorded := Id.run do
+/-- Is this piece of syntax from the text itself (and not from a `variable` line elsewhere)? -/
+def ofText (text : String) (i : SourceInfo) : Bool :=
+  match i with
+  | .original l .. => l.str == text
+  | _ => false
+
+def collect (text : String) (ts : Array InfoTree) : Recorded := Id.run do
   let mut out : Recorded := {}
   for t in ts do
     out := t.foldInfo (init := out) fun ci i r =>
       match i with
       | .ofTacticInfo ti =>
-        match ti.stx.getHeadInfo with
-        | .original .. => { r with steps := r.steps.push { ci, ti } }
-        | _ => r
+        if ofText text ti.stx.getHeadInfo then { r with steps := r.steps.push { ci, ti } } else r
       | .ofTermInfo ti =>
         match ti.stx with
-        | .ident (.original ..) .. => { r with idents := r.idents.push { ci, ti } }
+        | .ident i .. => if ofText text i then { r with idents := r.idents.push { ci, ti } } else r
         | .node .. =>
-          match ti.stx.getHeadInfo with
-          | .original .. => if ti.isBinder then r else { r with terms := r.terms.push { ci, ti } }
-          | _ => r
+          if ofText text ti.stx.getHeadInfo && !ti.isBinder then { r with terms := r.terms.push { ci, ti } } else r
         | _ => r
       | _ => r
   return out
@@ -543,7 +545,7 @@ unsafe def main (args : List String) : IO Unit := do
       say <| Json.mkObj [("op", "base"), ("i", i), ("ok", errs.isEmpty), ("err", toJson errs), ("ms", (← IO.monoMsNow) - t0)]
     | "steps" =>            -- goals, names and proofs of the last base
       let some b := (← bases.get)[nat "i"]? | say (Json.mkObj [("op", "nobase")]); continue
-      let r := collect (treesOf b.snap)
+      let r := collect b.text (treesOf b.snap)
       rec_.set r
       keys.set {}
       say <| Json.mkObj [("op", "steps"), ("steps", stepsJson r.steps), ("terms", ← proofTerms r.terms),
