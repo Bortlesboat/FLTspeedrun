@@ -29,3 +29,4 @@ OAI/M31.lean needs 1 of 12 and then OK 771s
 OAI/M83.lean fine without 5 26s
 OAI/M74.lean needs 1 of 5 and then OK 154s
 OAI/M86.lean fine without 7 69s
+OAI/M178.lean needs Cone.PriceModel.Leg.space_add
