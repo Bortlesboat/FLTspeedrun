@@ -1,2 +1,32 @@
 pkill: killing pid 857 failed: Operation not permitted
 pkill: killing pid 1277 failed: Operation not permitted
+OAI/M274.lean decls 15 ok 11 model-bad 0 tries 10 dropped-type tokens 0 load 66s work 15s
+     2 expand: #:# Application type mismatch: The argument
+  n
+has type
+  ?m.#
+but is expected to
+     1 expand: #:# Application type mismatch: The argument
+  s.noiseTap ?m.# «L» s.base
+has type
+
+     1 expand: #:# Application type mismatch: The argument
+  t
+has type
+  s.Tags «L»
+but is expec
+OAI/NumberTheory/Beal/WindowProtocol/Main.lean decls 31 ok 30 model-bad 0 tries 24 dropped-type tokens 13 load 79s work 7s
+     1 expand: missing instFintype_oAI
+OAI/M40.lean decls 237 ok 233 model-bad 0 tries 20 dropped-type tokens 114 load 87s work 6s
+     1 expand: #:# Application type mismatch: The argument
+  a x
+has type
+  s.pid × Bool
+but is e
+     1 expand: changed Jobs.Faithful.rec OLD [['Key', #, [], 'Type u_#'], ['Row', #, [], 'Type u_
+     1 prefix
+     1 expand: #:# Application type mismatch: The argument
+  j
+has type
+  A.Sorted j✝
+of sort `Pr
