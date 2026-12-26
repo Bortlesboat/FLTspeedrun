@@ -21,7 +21,6 @@ add('OAI.M278.lean', [
 ("Nat.cast_le.mpr hl K trans_eq g₁.cast_n _", "OAI.NumberTheory.Beal.Rate.nat hl"),
 ("(g₁.r_strictMono.monotone <| by decide : g₁.r 200000 ≤ g₁.r 500000)", "(By.rates : g₁.r 200000 ≤ g₁.r 500000)"),
 ("p g.n_strictMono.monotone by decide", "(g.n_mono By.decide)"),
-("p g.r_strictMono.monotone by decide", "By.rates"),
 ("Nat.cast_le.mpr F hx.regular.count i R g₁.cast_n _", "OAI.NumberTheory.Beal.Rate.nat <| hx.regular.count i"),
 ])
 add('OAI.NumberTheory.Beal.Jets.WittScale.lean', [

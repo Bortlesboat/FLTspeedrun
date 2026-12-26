@@ -8,6 +8,7 @@ variable {s : Scale} {x y n m i j : ℕ}
 theorem g_add : s.g (n + m) (i + j) = s.g n i * s.g m j := sorry
 theorem g_mono (h : n ≤ m ∧ i ≤ j) : s.g n i ≤ s.g m j := sorry
 theorem eB : s.B i = s.g 0 (1024 * i) := sorry
+theorem tw : 2 ^ (i * s.T) = s.g 0 (1024 * i) := sorry
 theorem eN : s.N = s.g 1 0 := sorry
 theorem eT : s.T ≤ s.g 0 1 := sorry
 theorem lit (h : x ≤ 10 ^ 1500) : x ≤ s.g 0 1 := sorry
@@ -22,16 +23,18 @@ theorem epow (h : x ≤ 2 ^ i) : x ^ y ≤ 2 ^ (i * y) := sorry
 theorem _root_.By.bound (h : x ≤ s.g n i ∧ s.g m j ≤ y := by
     constructor <;> repeat' first
     | exact OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.eB.le
-    | exact OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.eB.ge
     | exact OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.eT
     | apply OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.lit; decide
     | exact OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.eN.le
-    | exact OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.eN.ge
+    | exact OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.tw.le
     | apply OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.add
     | apply OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.mul
-    | apply OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.lmul
     | apply OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.pow
     | apply OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.max
+    | exact OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.eB.ge
+    | exact OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.eN.ge
+    | exact OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.tw.ge
+    | apply OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.lmul
     | apply le_max_of_le_right
     | rw [Nat.succ_eq_add_one]
     | apply le_trans; assumption) (h' : n ≤ m ∧ i ≤ j := by decide) : x ≤ y :=
