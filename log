@@ -13,3 +13,4 @@ BrokenPipeError: [Errno 32] Broken pipe
 
 OAI/M86.lean loaded 47 s 473 commands, errors 0
 lemmas in sight 175 switchable 175 commands 116 47s []
+OAI/M86.lean SD done 116 of 116 needs 117 with a stand-in 23 {'tests': 1786} 691s
