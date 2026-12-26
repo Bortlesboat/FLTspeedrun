@@ -56,3 +56,4 @@ OAI/NumberTheory/Beal/JetBounds/BoundedProbes.lean memory 2.4 free 12.6 hung 0 a
 OAI/NumberTheory/Beal/JetBounds/BoundedProbes.lean memory 4.8 free 8.8 hung 0 at 138s
 OAI/NumberTheory/Beal/JetBounds/BoundedProbes.lean memory 4.8 free 8.7 hung 0 at 258s
 OAI/NumberTheory/Beal/JetBounds/BoundedProbes.lean memory 4.8 free 8.7 hung 0 at 378s
+OAI/NumberTheory/Beal/JetBounds/BoundedProbes.lean 10/78 commands 598 -> 580 (18) 432s {'header proof': 2, 'proof': 1, 'header': 15}
