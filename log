@@ -47,3 +47,7 @@ OAI/M96.lean memory 4.1 free 10.9 hung 0 at 2941s
 OAI/M96.lean 190/229 commands 8495 -> 8245 (250) 2955s {'header': 136, 'header proof': 17, 'span': 24, 'proof': 23, 'drop step': 2, 'hint simp_all': 33, 'hint grind': 4, 'hint apply': 3, 'close module': 8}
 OAI/M96.lean 200/229 commands 8685 -> 8429 (256) 2979s {'header': 141, 'header proof': 17, 'span': 24, 'proof': 23, 'drop step': 2, 'hint simp_all': 33, 'hint grind': 5, 'hint apply': 3, 'close module': 8}
 OAI/M96.lean 210/229 commands 8842 -> 8583 (259) 2996s {'header': 144, 'header proof': 17, 'span': 24, 'proof': 23, 'drop step': 2, 'hint simp_all': 33, 'hint grind': 5, 'hint apply': 3, 'close module': 8}
+OAI/M96.lean 220/229 commands 8974 -> 8706 (268) 3010s {'header': 153, 'header proof': 17, 'span': 24, 'proof': 23, 'drop step': 2, 'hint simp_all': 33, 'hint grind': 5, 'hint apply': 3, 'close module': 8}
+OAI/M96.lean searched 229 of 229 commands: 9043 -> 8775 (268) in 3014s gain {'header': 153, 'header proof': 17, 'span': 24, 'proof': 23, 'drop step': 2, 'hint simp_all': 33, 'hint grind': 5, 'hint apply': 3, 'close module': 8} undone {'close simpa': 2, 'close simp_all': 5, 'close simp': 1}
+    {'s closers': 4606, 'local': 36591, 'local ms': 4826941, 'span ok': 300, 'span': 79566, 's spans': 670, 's proofs': 560, 's drop': 291, 'search': 417, 'search ms': 1760048, 'tclose': 6666, 'tclose ms': 830597, 'full': 62181, 'full ms': 8679048, 'proof hit': 20, 's header': 2572, 'span full no': 215, 'time': 2, 'undone': 8, 'header unusable': 1}
+OAI/M96.lean part 0 of 1 finished
