@@ -78,3 +78,4 @@ STUCK local '        simp at this\n        apply hd.le_of_mul_le_mul_left\n     
 STUCK local '        apply hd.le_of_mul_le_mul_left\n        grind'
 STUCK local '        grind'
 STUCK local '  grind'
+STUCK local '  grind'
