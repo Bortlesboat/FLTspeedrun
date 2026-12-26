@@ -1,6 +1,7 @@
 
 import OAI.NumberTheory.Transcendence.Tensor.Diagonal.SeparatorConstruction
 set_option exponentiation.threshold 6000
+set_option maxHeartbeats 1000000
 noncomputable section
 variable {D₁ : Type}
 section
@@ -2376,7 +2377,7 @@ theorem _root_.PatchImpliesCompression.assemblyStep
   exact Nat.mul_le_mul_left _ By.bounds |>.trans_eq (pow_two _).symm
   intro r d hr hd
   apply le_trans _ <| Nat.pow_le_pow_right By.decide <| hlo r
-  rw [Grammar.Params.cap, Nat.paramsArea, OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.B, OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.B]
+  rw [Grammar.Params.cap, Nat.paramsArea]
   have := show e ≤ s.T by omega
   exact By.bounds
   intro r
@@ -2423,7 +2424,7 @@ theorem _root_.PatchImpliesCompression.assemblyStep
   exact (P Nat.Slab.initSize _ <| c i) R fee <| hb _
   rw [Grammar.Params.quota, Nat.sub_zero, π.shrink, ← pow_mul, mul_left_comm]
   apply Nat.mul_le_mul_left
-  exact P s.B_add |>.ge.trans <| s.B_mono By.omega
+  exact s.B_mono By.omega |>.trans_eq <| P s.B_add
   rename_i r ih
   change r < s.T at hr
   let ⟨«u»⟩ := ih hr.le

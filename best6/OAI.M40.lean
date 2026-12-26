@@ -1,5 +1,6 @@
 import OAI.NumberTheory.Transcendence.Tensor.Diagonal.SoupFast
 set_option exponentiation.threshold 6000
+set_option maxHeartbeats 1000000
 noncomputable section
 section
 -- Revised for ShortFLT9, adapted from OpenAI.
