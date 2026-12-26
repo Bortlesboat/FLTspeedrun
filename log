@@ -1,88 +1,70 @@
-=== a
-107 g1 a
-108 Used 6299 heartbeats, which is less than the current maximum of 1600000.
-110 g2 a
-111 Used 31785 heartbeats, which is less than the current maximum of 1600000.
-113 g3 a
-114 Used 179283 heartbeats, which is less than the current maximum of 1600000.
-116 g4 a
-117 Used 220043 heartbeats, which is less than the current maximum of 1600000.
-119 g5 a
-!! 121 could not synthesize default value for parameter 'h' using tactics
-!! 121 unsolved goals || ⊢ s.g ?right.h.h.h.n ?right.h.h.h.i ≤ s.D.pow 0 || ⊢ s.g ?right.h.h.h.h'.h.n ?right.h.h.h.h'.h.i ≤ s.N.pow 0 || ⊢ s.g ?right.h.h.h'.h.n ?right.h.h.h'.h.i ≤ s.N.pow 0 || ⊢ s.g ?right.h.h'.h.n ?right.h.h'.h.i ≤ s.N.pow 0
-120 Used 43253 heartbeats, which is less than the current maximum of 1600000.
+88:theorem addA1 : x + y ≤ s
+89:theorem addA2 : x + y ≤ s
+90:theorem addA3 : x + y ≤ s
+91:theorem addA4 : x + y ≤ s
+92:theorem addA5 : x + y ≤ s
+93:theorem addA6 : x + y ≤ s
+96:theorem addA7 : x + y ≤ s
+97:theorem addA8 : x + y ≤ s
+!! 91 Application type mismatch: The argument
+  max h
+has type
+  ?m.44 ≤ s.g ?m.46 ?m.48 → Max.max x ?m.44 ≤ s.g (Max.max n ?m.46) (Max.max i ?m.48)
+but is expected to have type
+  ?m.36 ≤ g ?m.35 ?m.38 ?m.40
+in the application
+  mul (max h)
+!! 92 Application type mismatch: The argument
+  max h
+has type
+  ?m.37 ≤ s.g ?m.39 ?m.41 → Max.max x ?m.37 ≤ s.g (Max.max n ?m.39) (Max.max i ?m.41)
+but is expected to have type
+  ?m.29 ≤ g ?m.28 ?m.31 ?m.33
+in the application
+  mul (max h)
+!! 92 could not synthesize default value for parameter 'h' using tactics
+!! 92 omega could not prove the goal:
+a possible counterexample may satisfy the constraints
+  f ≥ 0
+  e ≥ 0
+  d ≥ 0
+  d - e ≥ 0
+  b ≥ 0
+  b + e - f ≥ 1
+  a ≥ 0
+  a - b ≥ 0
+where
+ a := ↑(s.g n i)
+ b := ↑x
+ d := ↑(s.g m j)
+ e := ↑y
+ f := ↑?m.24
+!! 94 Application type mismatch: The argument
+  max h
+has type
+  ?m.32 ≤ s.g ?m.34 ?m.36 → Max.max x ?m.32 ≤ s.g (Max.max n ?m.34) (Max.max i ?m.36)
+but is expected to have type
+  ?m.24 ≤ g ?m.23 ?m.26 ?m.28
+in the application
+  mul (max h)
+!! 93 unsolved goals || ⊢ x + y ≤ s.g (Max.max n m) (Max.max i j + 1)
+!! 96 Application type mismatch: The argument
+  max h
+has type
+  ?m.31 ≤ s.g ?m.33 ?m.35 → Max.max x ?m.31 ≤ s.g (Max.max n ?m.33) (Max.max i ?m.35)
+but is expected to have type
+  ?m.23 ≤ g ?m.22 ?m.25 ?m.27
+in the application
+  mul (max h)
+!! 97 Application type mismatch: The argument
+  max h
+has type
+  ?m.49 ≤ s.g ?m.51 ?m.53 → Max.max x ?m.49 ≤ s.g (Max.max n ?m.51) (Max.max i ?m.53)
+but is expected to have type
+  ?m.41 ≤ g ?m.40 ?m.43 ?m.45
+in the application
+  mul (max h)
 
-real	0m26.195s
-user	0m22.995s
-sys	0m1.595s
-=== b
-!! 91 linarith failed to find a contradiction || ⊢ False failed
-111 g1 b
-112 Used 1421 heartbeats, which is less than the current maximum of 1600000.
-114 g2 b
-115 Used 2670 heartbeats, which is less than the current maximum of 1600000.
-117 g3 b
-118 Used 9446 heartbeats, which is less than the current maximum of 1600000.
-120 g4 b
-121 Used 8117 heartbeats, which is less than the current maximum of 1600000.
-123 g5 b
-!! 125 could not synthesize default value for parameter 'h' using tactics
-!! 125 unsolved goals || ⊢ s.g ?right.h.h.h.n ?right.h.h.h.i ≤ s.D.pow 0 || ⊢ s.g ?right.h.h.h.h'.h.n ?right.h.h.h.h'.h.i ≤ s.N.pow 0 || ⊢ s.g ?right.h.h.h'.h.n ?right.h.h.h'.h.i ≤ s.N.pow 0 || ⊢ s.g ?right.h.h'.h.n ?right.h.h'.h.i ≤ s.N.pow 0
-124 Used 33440 heartbeats, which is less than the current maximum of 1600000.
-
-real	0m11.853s
-user	0m7.132s
-sys	0m1.664s
-=== c
-!! 96 linarith failed to find a contradiction || ⊢ False failed
-116 g1 c
-117 Used 501 heartbeats, which is less than the current maximum of 1600000.
-119 g2 c
-120 Used 916 heartbeats, which is less than the current maximum of 1600000.
-122 g3 c
-123 Used 2972 heartbeats, which is less than the current maximum of 1600000.
-125 g4 c
-126 Used 3818 heartbeats, which is less than the current maximum of 1600000.
-128 g5 c
-!! 130 could not synthesize default value for parameter 'h' using tactics
-!! 130 unsolved goals || ⊢ s.g ?right.h.h.h.n ?right.h.h.h.i ≤ s.D.pow 0 || ⊢ s.g ?right.h.h.h.h'.h.n ?right.h.h.h.h'.h.i ≤ s.N.pow 0 || ⊢ s.g ?right.h.h.h'.h.n ?right.h.h.h'.h.i ≤ s.N.pow 0 || ⊢ s.g ?right.h.h'.h.n ?right.h.h'.h.i ≤ s.N.pow 0
-129 Used 13120 heartbeats, which is less than the current maximum of 1600000.
-
-real	0m8.741s
-user	0m5.561s
-sys	0m1.359s
-=== d
-107 g1 d
-108 Used 4413 heartbeats, which is less than the current maximum of 1600000.
-110 g2 d
-111 Used 20273 heartbeats, which is less than the current maximum of 1600000.
-113 g3 d
-114 Used 111738 heartbeats, which is less than the current maximum of 1600000.
-116 g4 d
-117 Used 135696 heartbeats, which is less than the current maximum of 1600000.
-119 g5 d
-!! 121 could not synthesize default value for parameter 'h' using tactics
-!! 121 unsolved goals || ⊢ s.g ?right.h.h.h.n ?right.h.h.h.i ≤ s.D.pow 0 || ⊢ s.g ?right.h.h.h.h'.h.n ?right.h.h.h.h'.h.i ≤ s.N.pow 0 || ⊢ s.g ?right.h.h.h'.h.n ?right.h.h.h'.h.i ≤ s.N.pow 0 || ⊢ s.g ?right.h.h'.h.n ?right.h.h'.h.i ≤ s.N.pow 0
-120 Used 39659 heartbeats, which is less than the current maximum of 1600000.
-
-real	0m21.566s
-user	0m16.627s
-sys	0m1.610s
-=== e
-!! 91 linarith failed to find a contradiction || ⊢ False failed
-111 g1 e
-112 Used 1549 heartbeats, which is less than the current maximum of 1600000.
-114 g2 e
-115 Used 3062 heartbeats, which is less than the current maximum of 1600000.
-117 g3 e
-118 Used 11204 heartbeats, which is less than the current maximum of 1600000.
-120 g4 e
-121 Used 9935 heartbeats, which is less than the current maximum of 1600000.
-123 g5 e
-!! 125 could not synthesize default value for parameter 'h' using tactics
-!! 125 unsolved goals || ⊢ s.g ?right.h.h.h.n ?right.h.h.h.i ≤ s.D.pow 0 || ⊢ s.g ?right.h.h.h.h'.h.n ?right.h.h.h.h'.h.i ≤ s.N.pow 0 || ⊢ s.g ?right.h.h.h'.h.n ?right.h.h.h'.h.i ≤ s.N.pow 0 || ⊢ s.g ?right.h.h'.h.n ?right.h.h'.h.i ≤ s.N.pow 0
-124 Used 33922 heartbeats, which is less than the current maximum of 1600000.
-
-real	0m11.312s
-user	0m7.552s
-sys	0m1.388s
+real	0m3.717s
+user	0m2.973s
+sys	0m1.390s
