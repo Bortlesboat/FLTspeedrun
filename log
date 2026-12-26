@@ -5,3 +5,4 @@ lemmas in sight 268 switchable 268 commands 99 52s []
 OAI/NumberTheory/Beal/Profile/RasterDensity.lean SD done 99 of 99 needs 70 with a stand-in 6 {'tests': 1153} 524s
 OAI/M178.lean loaded 98 s 238 commands, errors 0
 lemmas in sight 273 switchable 273 commands 38 99s []
+OAI/M178.lean SD done 38 of 38 needs 27 with a stand-in 3 {'tests': 473} 1716s
