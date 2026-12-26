@@ -41,3 +41,5 @@ OAI/NumberTheory/Transcendence/Tensor/WireGeometry/Comparison.lean 120/128 comma
 OAI/NumberTheory/Transcendence/Tensor/WireGeometry/Comparison.lean searched 128 of 128 commands: 10735 -> 10599 (136) in 2971s gain {'span': 41, 'proof': 30, 'close nlinarith': 6, 'drop step': 2, 'header': 51, 'hint grind': 2, 'close grind': 4} undone {'close grind': 4, 'span': 36, 'close simpa': 2, 'proof': 1, 'drop step': 1, 'hint exact': 2, 'close fun_prop': 1}
     {'local': 102479, 'local ms': 7583208, 'search': 755, 'search ms': 2478980, 's closers': 4617, 'span ok': 323, 'span': 96929, 's spans': 1436, 's proofs': 1491, 's drop': 212, 'span full no': 154, 'tclose': 10054, 'tclose ms': 2043915, 'item unusable': 29, 'full': 33587, 'full ms': 2774103, 's header': 707, 'undone': 47, 'proof hit': 32, 'header unusable': 9, 'search hit': 2}
 OAI/NumberTheory/Transcendence/Tensor/WireGeometry/Comparison.lean part 0 of 1 finished
+OAI/NumberTheory/Transcendence/Tensor/Diagonal/SoupFast.lean: loaded in 54s, 744 commands, errors 0
+OAI/NumberTheory/Transcendence/Tensor/Diagonal/SoupFast.lean memory 2.6 free 12.6 hung 0 at 58s
