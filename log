@@ -11,3 +11,4 @@ OAI/M176.lean needs WindowPrice.TapList.read_zero
 OAI/M237.lean needs TensorPrice.Price.width_scale
 OAI/M176.lean needs 1 of 18 and then OK 469s
 OAI/M246.lean fine without 12 36s
+OAI/M248.lean fine without 18 52s
