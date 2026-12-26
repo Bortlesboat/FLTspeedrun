@@ -88,3 +88,10 @@ OAI/NumberTheory/Beal/SectorTap/Tile.lean memory 2.3 free 12.8 hung 0 at 274s
 OAI/NumberTheory/Beal/SectorTap/Tile.lean memory 2.3 free 12.8 hung 0 at 394s
 OAI/NumberTheory/Beal/SectorTap/Tile.lean searched 19 of 19 commands: 3727 -> 3679 (48) in 437s gain {'pattern let': 27, 'join': 5, 'by exact': 2, 'fold typed': 13, 'this': 1} undone {}
     {'local': 123, 'local ms': 137232, 'try fold typed': 62, 'try join': 25, 'hit join': 3, 'try unused have': 37, 'try pattern let': 86, 'hit pattern let': 11, 'full': 156, 'full ms': 598718, 'try by exact': 1, 'hit by exact': 1, 'try fold plain': 14, 'block unusable': 2, 'try have small': 6, 'hit fold typed': 3, 'try this': 2, 'try pattern rintro': 4, 'hit this': 1, 'try pattern intro': 2, 'try pattern obtain': 18}
+OAI/NumberTheory/Beal/SectorTap/Tile.lean merge 0 tokens 3934 -> 3886 (48) errors 4 changed 0 bad 1 other 0 26s
+     305 unexpected token 'J'; expected ')', ',' or ':'
+     297 Function expected at   have this := ?m.404;   this but this term has type   Function.Extension ?m.388 (fun xc => xc.1.1) (?m.399 ⊔ s₂.choose) ?m.402  Note: Expected a function because this term is bei
+     297 unsolved goals c : Beal.Cut K S ι : Type u : Ultrafilter ι inst✝³ : FiniteNE «K» A : Cone.Env «K» H D : ℝ J₁ S₁ : Type inst✝² : Field «S» inst✝¹ : Finite J₁ inst✝ : Finite S₁ R ℓ : ℝ r : J₁ → ℝ f : «K
+     284 unsolved goals c : Beal.Cut K S ι : Type u : Ultrafilter ι inst✝³ : FiniteNE «K» A : Cone.Env «K» H D : ℝ J₁ S₁ : Type inst✝² : Field «S» inst✝¹ : Finite J₁ inst✝ : Finite S₁ R ℓ : ℝ r : J₁ → ℝ f : «K
+OAI/NumberTheory/Beal/SectorTap/Tile.lean merge 1 tokens 3934 -> 3898 (36) errors 0 changed 0 bad 0 other 0 26s
+OAI/NumberTheory/Beal/SectorTap/Tile.lean GD OK saved 36 of 3934 in 490s
