@@ -5,3 +5,7 @@ Mem:              15           0           7           0           7          14
 Swap:              2           0           2
 kept a copy 3 s
 files changed  56 files changed, 7200 insertions(+), 7917 deletions(-) tokens 549155 -> 543625 5530
+58s ⚠ [8933/8991] Built OAI.NumberTheory.Beal.Mean.Refine (47s)
+65s ⚠ [8934/8991] Built OAI.NumberTheory.Transcendence.Shared.SpectralBooks.Fermion (54s)
+67s ⚠ [8935/8991] Built OAI.NumberTheory.ExtendedRiemannHypothesis.Price.Arch (57s)
+74s ⚠ [8936/8991] Built OAI.NumberTheory.Transcendence.Tensor.WireGeometry.Comparison (63s)
