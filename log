@@ -43,3 +43,20 @@ OAI/M226.lean 10/174 commands 4725 -> 4602 (123) 326s {'pattern obtain': 49, 'pa
 OAI/M226.lean memory 2.3 free 12.5 hung 0 at 327s
 OAI/M226.lean memory 2.4 free 12.4 hung 0 at 447s
 OAI/M226.lean 20/174 commands 7563 -> 7392 (171) 531s {'pattern obtain': 49, 'pattern let': 85, 'pattern intro': 20, 'pattern rintro': 10, 'fold plain': 3, 'this': 1, 'have small': 2, 'join': 2}
+STUCK local '  apply p.overhead_pair .symm ▸ mul_le_mul_of_nonneg_left _ eK p.nonneg\n  rcases isEmpty_or_nonempty <| r.lay.Leg i\n  simp\n  positivity\n  apply Real.log_le_log <| Nat.cast_pos.mpr Nat.card_pos\n 
+OAI/M226.lean 30/174 commands 9029 -> 8836 (193) 561s {'pattern obtain': 55, 'pattern let': 100, 'pattern intro': 20, 'pattern rintro': 10, 'fold plain': 3, 'this': 1, 'have small': 2, 'join': 3}
+OAI/M226.lean memory 2.3 free 12.7 hung 0 at 567s
+OAI/M226.lean 40/174 commands 10167 -> 9936 (231) 572s {'pattern obtain': 58, 'pattern let': 114, 'pattern intro': 27, 'pattern rintro': 10, 'fold plain': 3, 'this': 1, 'have small': 2, 'join': 3, 'fold typed': 14}
+OAI/M226.lean 50/174 commands 10999 -> 10752 (247) 575s {'pattern obtain': 58, 'pattern let': 121, 'pattern intro': 32, 'pattern rintro': 10, 'fold plain': 3, 'this': 1, 'have small': 2, 'join': 4, 'fold typed': 14}
+OAI/M226.lean 60/174 commands 11690 -> 11439 (251) 576s {'pattern obtain': 58, 'pattern let': 125, 'pattern intro': 32, 'pattern rintro': 10, 'fold plain': 3, 'this': 1, 'have small': 2, 'join': 4, 'fold typed': 14}
+OAI/M226.lean 70/174 commands 12315 -> 12060 (255) 578s {'pattern obtain': 58, 'pattern let': 125, 'pattern intro': 32, 'pattern rintro': 14, 'fold plain': 3, 'this': 1, 'have small': 2, 'join': 4, 'fold typed': 14}
+OAI/M226.lean 80/174 commands 12840 -> 12585 (255) 579s {'pattern obtain': 58, 'pattern let': 125, 'pattern intro': 32, 'pattern rintro': 14, 'fold plain': 3, 'this': 1, 'have small': 2, 'join': 4, 'fold typed': 14}
+OAI/M226.lean 90/174 commands 13299 -> 13044 (255) 580s {'pattern obtain': 58, 'pattern let': 125, 'pattern intro': 32, 'pattern rintro': 14, 'fold plain': 3, 'this': 1, 'have small': 2, 'join': 4, 'fold typed': 14}
+OAI/M226.lean 100/174 commands 13629 -> 13374 (255) 580s {'pattern obtain': 58, 'pattern let': 125, 'pattern intro': 32, 'pattern rintro': 14, 'fold plain': 3, 'this': 1, 'have small': 2, 'join': 4, 'fold typed': 14}
+OAI/M226.lean 110/174 commands 13975 -> 13717 (258) 581s {'pattern obtain': 58, 'pattern let': 128, 'pattern intro': 32, 'pattern rintro': 14, 'fold plain': 3, 'this': 1, 'have small': 2, 'join': 4, 'fold typed': 14}
+OAI/M226.lean 120/174 commands 14269 -> 14011 (258) 581s {'pattern obtain': 58, 'pattern let': 128, 'pattern intro': 32, 'pattern rintro': 14, 'fold plain': 3, 'this': 1, 'have small': 2, 'join': 4, 'fold typed': 14}
+OAI/M226.lean 130/174 commands 14512 -> 14254 (258) 581s {'pattern obtain': 58, 'pattern let': 128, 'pattern intro': 32, 'pattern rintro': 14, 'fold plain': 3, 'this': 1, 'have small': 2, 'join': 4, 'fold typed': 14}
+OAI/M226.lean 140/174 commands 14687 -> 14429 (258) 581s {'pattern obtain': 58, 'pattern let': 128, 'pattern intro': 32, 'pattern rintro': 14, 'fold plain': 3, 'this': 1, 'have small': 2, 'join': 4, 'fold typed': 14}
+OAI/M226.lean 150/174 commands 14862 -> 14604 (258) 581s {'pattern obtain': 58, 'pattern let': 128, 'pattern intro': 32, 'pattern rintro': 14, 'fold plain': 3, 'this': 1, 'have small': 2, 'join': 4, 'fold typed': 14}
+OAI/M226.lean 160/174 commands 15008 -> 14750 (258) 581s {'pattern obtain': 58, 'pattern let': 128, 'pattern intro': 32, 'pattern rintro': 14, 'fold plain': 3, 'this': 1, 'have small': 2, 'join': 4, 'fold typed': 14}
+OAI/M226.lean 170/174 commands 15129 -> 14871 (258) 582s {'pattern obtain': 58, 'pattern let': 128, 'pattern intro': 32, 'pattern rintro': 14, 'fold plain': 3, 'this': 1, 'have small': 2, 'join': 4, 'fold typed': 14}
