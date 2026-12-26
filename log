@@ -104,3 +104,4 @@ OAI/NumberTheory/Beal/Profile/RasterDensity.lean memory 5.6 free 9.1 hung 0 at 2
 OAI/NumberTheory/Beal/Profile/RasterDensity.lean 50/116 commands 5506 -> 5407 (99) 2494s {'header': 36, 'close assumption': 2, 'span': 22, 'proof': 18, 'hint simpa': 5, 'this': 1, 'hint simp_all': 6, 'header proof': 7, 'drop step': 2}
 OAI/NumberTheory/Beal/Profile/RasterDensity.lean 60/116 commands 5771 -> 5646 (125) 2551s {'header': 57, 'close assumption': 2, 'span': 22, 'proof': 18, 'hint simpa': 5, 'this': 1, 'hint simp_all': 6, 'header proof': 12, 'drop step': 2}
 OAI/NumberTheory/Beal/Profile/RasterDensity.lean memory 5.6 free 9.1 hung 0 at 2567s
+OAI/NumberTheory/Beal/Profile/RasterDensity.lean 70/116 commands 6063 -> 5923 (140) 2591s {'header': 65, 'close assumption': 2, 'span': 22, 'proof': 18, 'hint simpa': 5, 'this': 1, 'hint simp_all': 6, 'header proof': 16, 'drop step': 2, 'hint grind': 3}
