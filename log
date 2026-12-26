@@ -66,3 +66,4 @@ OAI/M38.lean searched 95 of 95 commands: 6768 -> 6565 (203) in 6086s gain {'clos
 OAI/M38.lean part 0 of 1 finished
 OAI/M205.lean: loaded in 95s, 202 commands, errors 0
 OAI/M205.lean memory 2.3 free 12.7 hung 0 at 99s
+OAI/M205.lean memory 4.3 free 10.6 hung 0 at 219s
