@@ -42,3 +42,4 @@ OAI/M274.lean 10/15 commands 642 -> 636 (6) 1078s {'proof': 3, 'span': 27, 'drop
 OAI/M274.lean memory 5.6 free 9.1 hung 0 at 1122s
 OAI/M274.lean memory 5.6 free 9.1 hung 0 at 1242s
 OAI/M274.lean memory 5.6 free 9.1 hung 0 at 1362s
+OAI/M274.lean memory 5.6 free 9.0 hung 0 at 1482s
