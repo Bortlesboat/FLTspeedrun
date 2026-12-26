@@ -36,3 +36,14 @@ OAI/NumberTheory/Transcendence/Tensor/Diagonal/SoupFast.lean round 0 tokens 3257
      line 235 <able (d₁ : «L».Desc) (v₁ : d₁.W.V) {«L»}> Invalid field `W`: The environment does not contain `Nat.CutDeck.Desc.W`, so it is not possible to project the field 
      line 275 <(«P» : «L».Exhibit c) (a : d₁.Alt) {d₁}> Invalid field `Alt`: The environment does not contain `Nat.CutDeck.Desc.Alt`, so it is not possible to project the fie
      487 L0 theorem _root_.LT.lt.stepNear {«P»}: OVal «w» → S  :: <.patchBits b₁ _ _ _ _ p.bpos (by unfold Nat.patchBits> unsolved goals D₁ : Type p : Grammar.Params b₁ w₁ : ℕ I : Type b : I → ℕ L : (i : I) → (b i).CutDeck D₁ «p».rate «p».K A : (i : I) → («L» i).Catalog (Grammar.Extended D₁) x : (i : I) → Fin (b i) → Boo
+OAI/NumberTheory/Beal/ScaledModel/ProfileClosure.lean round 0 tokens 3801 -> 3757 (44) errors 0 changed 0 bad 0 lines 0 29s {'kept': 7, 'ok': 18, 'sections dropped': 2, 'merged': 3, 'from headers': 4, 'shared names': 1, 'lines joined': 3}
+OAI/NumberTheory/Beal/ScaledModel/ProfileClosure.lean OK saved 44 of 3801 after 1 rounds 30s
+OAI/M31.lean round 1 tokens 11318 -> 11199 (119) errors 2 changed 1 bad 2 lines 0 100s {'ok': 205, 'kept': 18, 'sections dropped': 8, 'merged': 4, 'from headers': 149, 'new variables': 5, 'lines joined': 10}
+     74 L1 def _root_.Fin.prev {n} : n.Fin → Fin n := by   in :: changed Fin.prev OLD {}n ()a NEW {}n {}k ()a WHY arg 1 LT.lt.{0} Nat instLTNat (HSub.hSub.{0, 0, 0} Nat Nat Nat (instHSub.{0} Nat instSubNat) arg.0 (OfNat.ofNat.{0} Nat 1 (instOfNatNat 1))) arg.0 || LEFT [Fin arg.0]
+     139 L0.5 theorem _root_.OAI.NumberTheory.Transcendence.Tens :: <rw [Nat.Net.last_trace, sh, msg,> Unknown identifier `sh`
+OAI/NumberTheory/Transcendence/Tensor/WireGeometry/Comparison.lean round 2 tokens 11259 -> 11190 (69) errors 7 changed 5 bad 5 lines 0 71s {'ok': 115, 'kept': 13, 'sections dropped': 5, 'types dropped': 2, 'merged': 9, 'from headers': 62, 'new variables': 2, 'shared names': 1, 'lines joined': 8, 'name lost': 3}
+     145 L1.0 def _root_.Function.pairBound (v : k) i j t :=   l :: <def _root_.Function.pairBound i j t :=> declaration uses `sorry`
+     149 L1.0 def _root_.Function.billBound (v : k) t := S i v.l :: <def _root_.Function.billBound t := S i v₁.lo> declaration uses `sorry`
+     150 L1.0 lemma _root_.Function.Frame.bill_avg : 𝔼 x ∈ D.m.c :: <lemma _root_.Function.Frame.bill_avg : 𝔼 x ∈ D> declaration uses `sorry`
+     152 L1.0 @[fun_prop] lemma _root_.Function.Frame.continuous :: <@[fun_prop] lemma _root_.Function.Frame.continuous_billBou> declaration uses `sorry`
+     153 L1.0 lemma _root_.Function.Frame.billBound_zero : K v.b :: <have herr i : v.frameErr i 0 = 0> Unknown identifier `v.frameErr`
