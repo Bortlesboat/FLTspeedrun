@@ -23,3 +23,5 @@ OAI/NumberTheory/Beal/SectorTap/Tile.lean OK saved 53 of 3987 after 2 rounds 84s
 OAI/M41.lean round 0 tokens 13817 -> 13755 (62) errors 2 changed 0 bad 0 lines 2 140s {'kept': 23, 'ok': 101, 'sections dropped': 6, 'types dropped': 1, 'merged': 8, 'from headers': 64, 'new variables': 1, 'lines joined': 15}
      line 102 <{e₁ : Nat.Edge N₁} («W» : N₁.Web X₁)> Invalid field `Web`: The environment does not contain `Nat.Web`, so it is not possible to project the field `Web` from an
      line 154 <(z) (t : k₁.Term) (z₁ : V spt.New t el)> Invalid field `New`: The environment does not contain `Nat.Polygon.Spot.New`, so it is not possible to project the fie
+OAI/NumberTheory/Beal/Profile/Saturation.lean round 0 tokens 2373 -> 2371 (2) errors 0 changed 0 bad 0 lines 0 28s {'ok': 4, 'kept': 3, 'lines joined': 2}
+OAI/NumberTheory/Beal/Profile/Saturation.lean OK saved 2 of 2373 after 1 rounds 28s
