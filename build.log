@@ -1,89 +1,4 @@
-⚠ [8933/8991] Replayed OAI.NumberTheory.Beal.Mean.Refine
-warning: OAI/NumberTheory/Beal/Mean/Refine.lean:41:8: Variable name `a` is not explicitly referenced.
-
-Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
-  [apply] _a
-
-Note: This linter can be disabled with `set_option linter.unusedVariables false`
-warning: OAI/NumberTheory/Beal/Mean/Refine.lean:47:0: Definition `Mean.const_le` is a proposition; use `theorem` instead of `def`
-
-Note: This linter can be disabled with `set_option linter.defProp false`
-warning: OAI/NumberTheory/Beal/Mean/Refine.lean:49:0: Definition `Mean.nonempty` of class type is semireducible. Most type class instances should be instance-reducible, so consider marking this
-definition with `@[instance_reducible]`. If it is intentionally semireducible, this warning can be disabled with `set_option warn.classDefReducibility false`.
-warning: OAI/NumberTheory/Beal/Mean/Refine.lean:49:0: Definition `Mean.nonempty` is a proposition; use `theorem` instead of `def`
-
-Note: This linter can be disabled with `set_option linter.defProp false`
-warning: OAI/NumberTheory/Beal/Mean/Refine.lean:194:46: Variable name `p` is not explicitly referenced.
-
-Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
-  [apply] _p
-
-Note: This linter can be disabled with `set_option linter.unusedVariables false`
-warning: OAI/NumberTheory/Beal/Mean/Refine.lean:194:50: Variable name `j` is not explicitly referenced.
-
-Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
-  [apply] _j
-
-Note: This linter can be disabled with `set_option linter.unusedVariables false`
-warning: OAI/NumberTheory/Beal/Mean/Refine.lean:201:11: Variable name `p` is not explicitly referenced.
-
-Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
-  [apply] _p
-
-Note: This linter can be disabled with `set_option linter.unusedVariables false`
-warning: OAI/NumberTheory/Beal/Mean/Refine.lean:206:21: Variable name `i` is not explicitly referenced.
-
-Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
-  [apply] _i
-
-Note: This linter can be disabled with `set_option linter.unusedVariables false`
-⚠ [8934/8991] Replayed OAI.NumberTheory.Transcendence.Shared.SpectralBooks.Fermion
-warning: OAI/NumberTheory/Transcendence/Shared/SpectralBooks/Fermion.lean:106:31: This simp argument is unused:
-  dite_eq_left
-
-Hint: Omit it from the simp argument list.
-  [apply] simp_all [Finset.stateMinor]
-
-Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
-warning: OAI/NumberTheory/Transcendence/Shared/SpectralBooks/Fermion.lean:316:4: Overlapping instance parameters in `List.Matching.weight`:
-
-⚠️ There are 2 `[CommRing «k»]` instances; one is sufficient.
-
-Note: This linter can be disabled with `set_option linter.overlappingInstances false`
-warning: OAI/NumberTheory/Transcendence/Shared/SpectralBooks/Fermion.lean:465:11: This simp argument is unused:
-  ha
-
-Hint: Omit it from the simp argument list.
-  [apply] simp [h, show α.erase r₁.val = α.val.erase r₁.val from rfl,
-    (Subtype.ext h.insert_erase : V α.erase r₁ insert r₁ = α), Membership.mem.wedgeSign_erase .., mul_ite, this]
-
-Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
-warning: OAI/NumberTheory/Transcendence/Shared/SpectralBooks/Fermion.lean:467:8: This simp argument is unused:
-  mul_ite
-
-Hint: Omit it from the simp argument list.
-  [apply] simp [h, ha, show α.erase r₁.val = α.val.erase r₁.val from rfl,
-    (Subtype.ext h.insert_erase : V α.erase r₁ insert r₁ = α), Membership.mem.wedgeSign_erase .., this]
-
-Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
-⚠ [8935/8991] Replayed OAI.NumberTheory.Transcendence.Tensor.WireGeometry.Comparison
-warning: OAI/NumberTheory/Transcendence/Tensor/WireGeometry/Comparison.lean:185:0: Definition `Schanuel.Cube.Batch.side_pos` is a proposition; use `theorem` instead of `def`
-
-Note: This linter can be disabled with `set_option linter.defProp false`
-warning: OAI/NumberTheory/Transcendence/Tensor/WireGeometry/Comparison.lean:308:0: Definition `Function.Frame.bill_nonneg` is a proposition; use `theorem` instead of `def`
-
-Note: This linter can be disabled with `set_option linter.defProp false`
-warning: OAI/NumberTheory/Transcendence/Tensor/WireGeometry/Comparison.lean:487:0: Definition `Function.Net.bound` is a proposition; use `theorem` instead of `def`
-
-Note: This linter can be disabled with `set_option linter.defProp false`
-warning: OAI/NumberTheory/Transcendence/Tensor/WireGeometry/Comparison.lean:527:36: This simp argument is unused:
-  he
-
-Hint: Omit it from the simp argument list.
-  [apply] simp_all [y, Nat.cubeCell, Nat.add_mul_div_right, Nat.cubeStep]
-
-Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
-⚠ [8936/8991] Built OAI.NumberTheory.ExtendedRiemannHypothesis.Price.Arch (27s)
+⚠ [8933/8991] Replayed OAI.NumberTheory.ExtendedRiemannHypothesis.Price.Arch
 warning: OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Arch.lean:9:0: Definition `Nat.prime_log_pos` is a proposition; use `theorem` instead of `def`
 
 Note: This linter can be disabled with `set_option linter.defProp false`
@@ -272,7 +187,46 @@ Note: This linter can be disabled with `set_option linter.defProp false`
 warning: OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Arch.lean:2401:2: Unused tactic linter: `change r.lay.Res r.val s.lay 0` does nothing
 
 Note: This linter can be disabled with `set_option linter.unusedTactic false`
-⚠ [8937/8991] Built OAI.NumberTheory.Beal.Cone.PriceModel (17s)
+⚠ [8934/8991] Replayed OAI.NumberTheory.Beal.Mean.Refine
+warning: OAI/NumberTheory/Beal/Mean/Refine.lean:41:8: Variable name `a` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _a
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: OAI/NumberTheory/Beal/Mean/Refine.lean:47:0: Definition `Mean.const_le` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/NumberTheory/Beal/Mean/Refine.lean:49:0: Definition `Mean.nonempty` of class type is semireducible. Most type class instances should be instance-reducible, so consider marking this
+definition with `@[instance_reducible]`. If it is intentionally semireducible, this warning can be disabled with `set_option warn.classDefReducibility false`.
+warning: OAI/NumberTheory/Beal/Mean/Refine.lean:49:0: Definition `Mean.nonempty` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/NumberTheory/Beal/Mean/Refine.lean:194:46: Variable name `p` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _p
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: OAI/NumberTheory/Beal/Mean/Refine.lean:194:50: Variable name `j` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _j
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: OAI/NumberTheory/Beal/Mean/Refine.lean:201:11: Variable name `p` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _p
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: OAI/NumberTheory/Beal/Mean/Refine.lean:206:21: Variable name `i` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _i
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [8935/8991] Replayed OAI.NumberTheory.Beal.Cone.PriceModel
 warning: OAI/NumberTheory/Beal/Cone/PriceModel.lean:17:0: Definition `Cone.PriceAt.ultra` is a proposition; use `theorem` instead of `def`
 
 Note: This linter can be disabled with `set_option linter.defProp false`
@@ -376,7 +330,7 @@ Note: This linter can be disabled with `set_option linter.unnecessarySimpa false
 warning: OAI/NumberTheory/Beal/Cone/PriceModel.lean:828:0: Definition `Filter.Model.price_limit` is a proposition; use `theorem` instead of `def`
 
 Note: This linter can be disabled with `set_option linter.defProp false`
-⚠ [8938/8991] Built OAI.M83 (21s)
+⚠ [8936/8991] Replayed OAI.M83
 warning: OAI/M83.lean:331:0: Definition `Cone.Fam.Init.tmul` is a proposition; use `theorem` instead of `def`
 
 Note: This linter can be disabled with `set_option linter.defProp false`
@@ -396,8 +350,7 @@ warning: OAI/M83.lean:541:0: Definition `LE.le.map_mono` is a proposition; use `
 
 Note: This linter can be disabled with `set_option linter.defProp false`
 warning: OAI/M83.lean:580:2: Try this: intro (receipt s c receipt g hg he) _
-✔ [8939/8991] Built OAI.M74 (36s)
-⚠ [8940/8991] Built OAI.NumberTheory.Beal.Gauss.Sign (38s)
+⚠ [8937/8991] Replayed OAI.NumberTheory.Beal.Gauss.Sign
 warning: OAI/NumberTheory/Beal/Gauss/Sign.lean:57:0: Definition `Nat.int_coeff_pow` is a proposition; use `theorem` instead of `def`
 
 Note: This linter can be disabled with `set_option linter.defProp false`
@@ -413,7 +366,36 @@ Hint: The binding can be removed (if unused) or named `_` (if used implicitly). 
   [apply] _t
 
 Note: This linter can be disabled with `set_option linter.unusedVariables false`
-⚠ [8941/8991] Built OAI.M86 (48s)
+⚠ [8938/8991] Replayed OAI.NumberTheory.Transcendence.Shared.SpectralBooks.Fermion
+warning: OAI/NumberTheory/Transcendence/Shared/SpectralBooks/Fermion.lean:106:31: This simp argument is unused:
+  dite_eq_left
+
+Hint: Omit it from the simp argument list.
+  [apply] simp_all [Finset.stateMinor]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: OAI/NumberTheory/Transcendence/Shared/SpectralBooks/Fermion.lean:316:4: Overlapping instance parameters in `List.Matching.weight`:
+
+⚠️ There are 2 `[CommRing «k»]` instances; one is sufficient.
+
+Note: This linter can be disabled with `set_option linter.overlappingInstances false`
+warning: OAI/NumberTheory/Transcendence/Shared/SpectralBooks/Fermion.lean:465:11: This simp argument is unused:
+  ha
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [h, show α.erase r₁.val = α.val.erase r₁.val from rfl,
+    (Subtype.ext h.insert_erase : V α.erase r₁ insert r₁ = α), Membership.mem.wedgeSign_erase .., mul_ite, this]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: OAI/NumberTheory/Transcendence/Shared/SpectralBooks/Fermion.lean:467:8: This simp argument is unused:
+  mul_ite
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [h, ha, show α.erase r₁.val = α.val.erase r₁.val from rfl,
+    (Subtype.ext h.insert_erase : V α.erase r₁ insert r₁ = α), Membership.mem.wedgeSign_erase .., this]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [8940/8991] Replayed OAI.M86
 warning: OAI/M86.lean:432:0: Definition `Cone.PriceModel.Body.Sep.add_left` is a proposition; use `theorem` instead of `def`
 
 Note: This linter can be disabled with `set_option linter.defProp false`
@@ -487,7 +469,24 @@ warning: OAI/M86.lean:2048:0: Definition `TensorPrice.Price.nonneg` is a proposi
 
 Note: This linter can be disabled with `set_option linter.defProp false`
 warning: OAI/M86.lean:2154:23: `Set.iUnion_setOf` has been deprecated: Use `Set.iUnion_ofPred` instead
-⚠ [8942/8991] Built OAI.NumberTheory.Beal.Sensor.Trajectory (19s)
+⚠ [8941/8991] Replayed OAI.NumberTheory.Transcendence.Tensor.WireGeometry.Comparison
+warning: OAI/NumberTheory/Transcendence/Tensor/WireGeometry/Comparison.lean:185:0: Definition `Schanuel.Cube.Batch.side_pos` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/NumberTheory/Transcendence/Tensor/WireGeometry/Comparison.lean:308:0: Definition `Function.Frame.bill_nonneg` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/NumberTheory/Transcendence/Tensor/WireGeometry/Comparison.lean:487:0: Definition `Function.Net.bound` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/NumberTheory/Transcendence/Tensor/WireGeometry/Comparison.lean:527:36: This simp argument is unused:
+  he
+
+Hint: Omit it from the simp argument list.
+  [apply] simp_all [y, Nat.cubeCell, Nat.add_mul_div_right, Nat.cubeStep]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [8942/8991] Replayed OAI.NumberTheory.Beal.Sensor.Trajectory
 warning: OAI/NumberTheory/Beal/Sensor/Trajectory.lean:184:0: Definition `Nat.Curve.measurable_cap` is a proposition; use `theorem` instead of `def`
 
 Note: This linter can be disabled with `set_option linter.defProp false`
