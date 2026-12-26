@@ -12,3 +12,4 @@ OAI/M86.lean memory 2.3 free 12.8 hung 0 at 685s
 HIT 11 -> 8 107ms LE.le.antitone_of_convex_bdd :: rw [div_le_iff₀] at * ;   linarith ;   positivity <= rwa [div_le_iff₀ By.positivity, MulZeroClass.zero_mul, sub_nonpos] at this
 OAI/M86.lean memory 2.3 free 12.7 hung 0 at 805s
 OAI/M86.lean 10/75 commands 2104 -> 2096 (8) 832s {'deep rw': 8}
+HIT 16 -> 2 1647ms Cone.PriceModel.Body.slide_sum :: simp_all ;   tauto <= rename_i i s hi ih simpa [hi.sum_insert] using X h i By.simp add By.simp_all
