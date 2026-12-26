@@ -7,3 +7,6 @@ STUCK local "    obtain ⟨U,hU',htu,hu⟩ := (.and w V\n        Filter.eventual
 STUCK local "    obtain ⟨U,hU',htu,hu⟩ := .exists"
 STUCK local '          apply Beal.Cut.tapMod_ne_zero'
 STUCK local '          apply Cone.Sector.Probe.defect_focus'
+STUCK local '        let f i := .inl .inl i b j.2'
+STUCK local '        let f i := w .inl .inl i b j.2'
+STUCK local '        let f i := S.P.sig fee .inl i b j.2'
