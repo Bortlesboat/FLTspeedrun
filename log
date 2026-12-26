@@ -6,3 +6,4 @@ OAI/NumberTheory/Transcendence/Tensor/Diagonal/SeparatorConstruction.lean memory
 OAI/NumberTheory/Transcendence/Tensor/Diagonal/SeparatorConstruction.lean memory 5.5 free 9.3 hung 0 at 264s
 STUCK local '    linarith'
 STUCK local '    nlinarith'
+OAI/NumberTheory/Transcendence/Tensor/Diagonal/SeparatorConstruction.lean memory 5.5 free 9.3 hung 2 at 384s
