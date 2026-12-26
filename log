@@ -39,3 +39,4 @@ OAI/NumberTheory/Beal/Jets/WittScale.lean memory 5.5 free 9.1 hung 0 at 294s
 OAI/NumberTheory/Beal/Jets/WittScale.lean memory 5.5 free 9.1 hung 0 at 414s
 OAI/NumberTheory/Beal/Jets/WittScale.lean 10/89 commands 1312 -> 1308 (4) 496s {'span': 1, 'header': 3}
 OAI/NumberTheory/Beal/Jets/WittScale.lean memory 5.5 free 9.1 hung 0 at 534s
+OAI/NumberTheory/Beal/Jets/WittScale.lean 20/89 commands 1997 -> 1985 (12) 645s {'span': 2, 'header': 10}
