@@ -497,3 +497,24 @@ warning: OAI/M86.lean:2048:0: Definition `TensorPrice.Price.nonneg` is a proposi
 
 Note: This linter can be disabled with `set_option linter.defProp false`
 warning: OAI/M86.lean:2154:23: `Set.iUnion_setOf` has been deprecated: Use `Set.iUnion_ofPred` instead
+⚠ [8937/8986] Built OAI.NumberTheory.Beal.Sensor.Trajectory (16s)
+warning: OAI/NumberTheory/Beal/Sensor/Trajectory.lean:184:0: Definition `Nat.Curve.measurable_cap` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/NumberTheory/Beal/Sensor/Trajectory.lean:185:0: Definition `Nat.Curve.measurable_resid` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/NumberTheory/Beal/Sensor/Trajectory.lean:208:0: Definition `Nat.Curve.Valid.radial_resid` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/NumberTheory/Beal/Sensor/Trajectory.lean:252:0: Definition `Nat.Port.Valid.radial_depth` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/NumberTheory/Beal/Sensor/Trajectory.lean:313:0: Definition `Band.lo_mono` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+info: OAI/NumberTheory/Beal/Sensor/Trajectory.lean:464:0: Error in Linarith.normalizeDenominatorsLHS: Expr.rewrite may not produce subgoals.
+warning: OAI/NumberTheory/Beal/Sensor/Trajectory.lean:536:24: `if_pos` has been deprecated: Use `ite_eq_left` instead
+warning: OAI/NumberTheory/Beal/Sensor/Trajectory.lean:563:0: Definition `Cone.Env.Mux.weight_pos` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
