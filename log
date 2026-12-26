@@ -129,3 +129,5 @@ files changed  55 files changed, 7198 insertions(+), 7914 deletions(-) tokens 52
 86s   ∀ (q : TensorPrice.Price «K» (Schanuel.Cube.Batch.Sites «S» r b)),
 98s ⚠ [8985/8991] Built OAI.NumberTheory.Transcendence.Tensor.Diagonal.DiskRouting (56s)
 105s ⚠ [8986/8991] Built OAI.M41 (62s)
+120s ⚠ [8987/8991] Built OAI.NumberTheory.Transcendence.Tensor.Diagonal.SoupFast (39s)
+144s ⚠ [8988/8991] Built OAI.M40 (23s)
