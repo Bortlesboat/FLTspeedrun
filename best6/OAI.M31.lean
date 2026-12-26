@@ -735,14 +735,13 @@ theorem _root_.OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.hostWidth_le
 def _root_.OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.qh := C
     OAI.NumberTheory.Transcendence.Tensor.Diagonal.peak X
         OAI.NumberTheory.Transcendence.Tensor.Diagonal.gap 10 * s.T
-theorem _root_.OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.Host.pow_qh : Q s.qh = s.B C
-    OAI.NumberTheory.Transcendence.Tensor.Diagonal.peak X
-        OAI.NumberTheory.Transcendence.Tensor.Diagonal.gap 10 := rfl
+
 abbrev _root_.OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.Seat := Option s.qh.Pos
 theorem _root_.OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.Host.seat_card : Fintype.card
     s.Seat = u p s.B OAI.NumberTheory.Transcendence.Tensor.Diagonal.peak -
         OAI.NumberTheory.Transcendence.Tensor.Diagonal.gap / 10 := by
-      simp [ OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.Host.pow_qh]
+      simp
+      rfl
 abbrev _root_.OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.hostPlan := s.Seat → s.Packet
 abbrev _root_.OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.Plans := s.pid → s.hostPlan
 abbrev _root_.OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.planCodec : Codec s.hostPlan :=
@@ -884,8 +883,7 @@ theorem _root_.OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.fast_state :
                   Codec.Fast.pi receipt Codec.fast_signed |>.prod F Codec.Fast.pi k Codec.Fast.pi T
                       OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.fast_bundle).mono
   simp only [Nat.card_eq_fintype_card, Fintype.card_fin]
-  rw [OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.Host.seat_card,
-      OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.Host.pow_qh]
+  rw [OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.Host.seat_card]
   have := s.sort_depth
   exact By.bound
 theorem _root_.OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.length_ok : ν s.stateCodec.len <
@@ -1416,7 +1414,7 @@ theorem _root_.OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.Soup.Sim.Ses
   exact ν a ite_eq_left a.property.2.2
   rintro ⟨m, hm⟩ hn
   let receipt a ha he := m.exists_contents_eq (I := Nat.Pos names) <| by
-    rw [Fintype.card_fin, pow_add, OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.Host.pow_qh]
+    rw [Fintype.card_fin, pow_add]
     exact hm.size.trans S.small
   subst m
   use receipt a ha mk hm by simp_all

@@ -72,12 +72,13 @@ theorem _root_.fermatLastTheorem : FermatLastTheorem := by
       have a := @CompressionImpliesPhaseA.assemblyStep
           SparseGenus.assemblyStep ⟨Separator.Fast.meso⟩ this
       have b := Recut.assemblyStep this
-      have hs := OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.exists_large G Max.max
-          a.choose b.choose
-      have hb := max_le_iff.mp hs.choose_spec
-      have := OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.Host.assemblyStep hs.choose
-      have f := a.choose_spec hs.choose hb.1 this.choose this.choose_spec.1
-      let mk «B» g := b.choose_spec hs.choose hb.2 f.choose f.choose_spec.1 f.choose_spec.2.1
+      let s : OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale := ⟨a.choose + b.choose + 5000, By.simp⟩
+      have hb : a.choose + b.choose ≤ s.T := by
+        simp [s, OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.T]
+        linarith
+      have := OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.Host.assemblyStep s
+      have f := a.choose_spec s By.omega  this.choose this.choose_spec.1
+      let mk «B» g := b.choose_spec s By.omega  f.choose f.choose_spec.1 f.choose_spec.2.1
       have := this.choose_spec.2 «B» g.1 g.2.1
       let mk i hi := V f.choose_spec.2.2 this.choose trans F g.2.2 this.choose
       simp [this.choose_spec] at hi
