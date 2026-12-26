@@ -4,3 +4,5 @@ OAI/M83.lean theorems 138 read 125 failed [] 39 s
 OAI/M96.lean theorems 215 read 208 failed [] 124 s
 OAI/NumberTheory/Beal/Cone/PriceModel.lean theorems 111 read 94 failed [] 44 s
 OAI/NumberTheory/Beal/SectorTap/Sweep.lean theorems 43 read 36 failed [] 30 s
+OAI/NumberTheory/Beal/Mean/Refine.lean theorems 25 read 19 failed [] 51 s
+OAI/NumberTheory/Beal/JetBounds/Taper.lean theorems 19 read 13 failed [] 34 s
