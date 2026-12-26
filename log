@@ -95,3 +95,7 @@ OAI/NumberTheory/Transcendence/Tensor/Diagonal/DiskRouting.lean searched 10 of 1
     {'local': 286, 'local ms': 1428096, 'try pattern obtain': 24, 'try pattern let': 60, 'hit pattern let': 5, 'full': 4, 'full ms': 75634, 'try unused have': 39, 'try fold typed': 90, 'try join': 16, 'hit fold typed': 1, 'try bullet': 2, 'hit bullet': 2, 'try fold plain': 30, 'hit unused have': 5, 'no paths': 2, 'hit join': 2, 'hit pattern obtain': 1, 'try have small': 4}
 OAI/NumberTheory/Transcendence/Tensor/Diagonal/DiskRouting.lean merge 0 tokens 4339 -> 4269 (70) errors 0 changed 0 bad 0 other 0 61s
 OAI/NumberTheory/Transcendence/Tensor/Diagonal/DiskRouting.lean GD OK saved 70 of 4339 in 754s
+OAI/NumberTheory/Beal/Angle/Small.lean: loaded in 15s, 3 commands, errors 0
+OAI/NumberTheory/Beal/Angle/Small.lean memory 2.2 free 12.9 hung 0 at 19s
+OAI/NumberTheory/Beal/Angle/Small.lean searched 2 of 2 commands: 533 -> 533 (0) in 39s gain {} undone {}
+    {'local': 20, 'local ms': 18902, 'try unused have': 6, 'try pattern intro': 6, 'try pattern let': 4}
