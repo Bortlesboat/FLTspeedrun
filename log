@@ -1,4 +1,20 @@
-
-real	0m4.560s
-user	0m3.986s
-sys	0m1.616s
+pkill: killing pid 864 failed: Operation not permitted
+pkill: killing pid 1248 failed: Operation not permitted
+files changed  63 files changed, 16143 insertions(+), 17482 deletions(-) tokens 582373 -> 564405 17968
+13s ✖ [8927/8986] Building FLT.Terms (6.5s)
+13s error: FLT/Terms.lean:362:47: unsolved goals
+13s g : Rate
+13s a i : ℤ
+13s ⊢ rexp (↑a * g.l) ^ i = rexp (↑a * g.l * ↑i)
+13s warning: FLT/Terms.lean:363:11: This simp argument is unused:
+13s   ← exp_nat_mul
+13s 
+13s Hint: Omit it from the simp argument list.
+13s   [apply] simp [r]
+13s 
+13s Note: Simp arguments with `←` have the additional effect of removing the other direction from the simp set, even if the simp argument itself is unused. If the hint above does not work, try replacing `←` with `-` to only get that effect and silence this warning.
+13s 
+13s Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+13s Some required targets logged failures:
+13s error: build failed
+BUILD NOT OK 13 s
