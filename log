@@ -42,3 +42,4 @@ OAI/M237.lean memory 2.5 free 12.0 hung 0 at 276s
 OAI/M237.lean 10/31 commands 6404 -> 6318 (86) 331s {'pattern let': 52, 'join': 8, 'fold typed': 16, 'fold plain': 7, 'pattern obtain': 30, 'this': 1, 'pattern intro': 5}
 OAI/M237.lean 20/31 commands 6901 -> 6809 (92) 335s {'pattern let': 52, 'join': 8, 'fold typed': 16, 'fold plain': 7, 'pattern obtain': 30, 'this': 1, 'pattern intro': 29}
 OAI/M237.lean 30/31 commands 7463 -> 7347 (116) 351s {'pattern let': 58, 'join': 8, 'fold typed': 16, 'fold plain': 7, 'pattern obtain': 30, 'this': 1, 'pattern intro': 29}
+OAI/M237.lean memory 2.4 free 12.3 hung 0 at 396s
