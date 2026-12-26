@@ -122,6 +122,26 @@ def sameType (ps : Perms) (c d : ConstantInfo) : Bool × Perms := Id.run do
     if r then return (true, ps.insert c.name (m.map freeIdx, ul))
   return (false, ps)
 
+/-- for a failed match: the first argument of the new statement that fits nothing (greedy), or the conclusions -/
+def whyNot (ps : Perms) (c d : ConstantInfo) : String := Id.run do
+  let o := tele (normal {} c.type)
+  let vars := (Array.range o.types.size).map freeVar
+  let oty := o.types.mapIdx fun i t => t.instantiateRev (vars.extract 0 i)
+  let oc := o.concl.instantiateRev vars
+  let n := tele ((normal ps d.type).instantiateLevelParams d.levelParams (c.levelParams.map mkLevelParam))
+  let mut m : Array Expr := #[]
+  let mut used := Array.replicate o.types.size false
+  for j in [0:n.types.size] do
+    let ty := (n.types[j]!).instantiateRev m
+    let mut hit := false
+    for i in [0:o.types.size] do
+      if !hit && !used[i]! && o.infos[i]! == n.infos[j]! && oty[i]! == ty then
+        hit := true; used := used.set! i true; m := m.push (freeVar i)
+    unless hit do
+      let left := (List.range o.types.size).filter (fun i => !used[i]!) |>.map fun i => s!"{oty[i]!}"
+      return s!"arg {j} {ty} || LEFT {left}"
+  return s!"concl {n.concl.instantiateRev m} || {oc}"
+
 /-- constants of a file sorted so that each comes after the ones its type mentions -/
 partial def ordered (cs : Array ConstantInfo) : IO (Array ConstantInfo) := do
   let all : Std.HashMap Name ConstantInfo := cs.foldl (fun m c => m.insert c.name c) {}
@@ -187,7 +207,7 @@ partial def run (path : String) (mod : Name) (old : System.FilePath) (out : Stri
       pm := pm'
       unless same || noise do
         nch := nch + 1
-        say <| Json.mkObj [("op", "changed"), ("name", c.name.toString), ("old", ← argsOf st.env c.type), ("new", ← argsOf st.env d.type)]
+        say <| Json.mkObj [("op", "changed"), ("name", c.name.toString), ("old", ← argsOf st.env c.type), ("new", ← argsOf st.env d.type), ("why", ((whyNot pm c d).take 1500).toString)]
   if nerr == 0 && out != "" then writeModule st.env out
   say <| Json.mkObj [("op", "done"), ("errors", toJson nerr), ("changed", toJson nch), ("ms", toJson (t1 - t0))]
 

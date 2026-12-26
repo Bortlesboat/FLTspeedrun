@@ -104,6 +104,10 @@ class Plan3(p2.Plan):
         for i, qs in self.prots.items():
             for q in qs:
                 if q in self.use[i]: self.S[self.use[i][q]].fixed = self.items[i][q].name
+        for i, (w, inc) in self.keptD.items():          # named arguments of declarations that stay as they are
+            for u in w:
+                v = F.vars[u]
+                if v.kind != 3 and v.name and any((c.split('.')[-1].strip('«»'), v.name) in self.named for c in self.bycmd[i].info.get('consts', [])): self.S[self.slotof[u]].fixed = v.name
         self.rec = {}
         for i in self.items:
             r = self.ok[i]; last = {c.split('.')[-1].strip('«»') for c in self.bycmd[i].info.get('consts', [])[:1]}
