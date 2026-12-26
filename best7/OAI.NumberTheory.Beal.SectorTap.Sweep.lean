@@ -243,7 +243,7 @@ theorem _root_.Eq.transfer_of_eq i : D = c₁ i → D.Transfer c₁ := k ⟨By.s
 theorem _root_.WindowPrice.TestPrice.Transfer.trans {ι'} {d : ι' → _} :
     D.Transfer c₁ → (Q i WindowPrice.TestPrice.Transfer F c₁ i d) →
     WindowPrice.TestPrice.Transfer D d := μ h h' ⟨names hf hg e h.le hf hg ν i h' i |>.le hf hg e⟩
-def _root_.WindowPrice.TestPrice.SameTaps (b b' : WindowPrice.TestPrice K₁) := ∀ «X» [Finite «X»]
+def _root_.WindowPrice.TestPrice.SameTaps (b b' : WindowPrice.TestPrice K₁) := ∀ {«X»} [Finite «X»]
   [Nonempty «X»] {A : Cone.Env «X»} {t : A.Test K₁}, t.Taps → b.cost t = b'.cost t
 variable [NumberField K₁] {v : FinPlace K₁} {κ} («L» : v.ScaledModel κ) {«X»} {A : Cone.Env «X»}
     («w» : A.Win K₁)

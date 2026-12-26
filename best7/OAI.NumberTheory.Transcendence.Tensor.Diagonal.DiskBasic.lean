@@ -1620,7 +1620,7 @@ def _root_.Map.arcs (s : Finset «W») :=
 @[simp] theorem _root_.Map.mem_arcs s z : z ∈ G.arcs «L» s ↔ z.1 ∈ s ∧ z.2 ∈ s ∧ z.1 ≠ z.2 ∧ E d «L»
     d.1 = z.1 ∧ «L» w G.flip d = z.2 := by simp [Map.arcs, and_assoc]
 def _root_.Map.Sparse :=
-  ∀ I [Finite I] («p» : β → I), G.Part «p» → Q s X G.arcs «p» s card ≤ 200 * B s.card d₁
+  ∀ {I} [Finite I] («p» : β → I), G.Part «p» → Q s X G.arcs «p» s card ≤ 200 * B s.card d₁
 def _root_.Map.cross := Nat.card {d // «L» d.1 ≠ «L» w G.flip d}
 structure _root_.Map.Cut {I} («G» : Map β) (name key : β → I) a «K» where
   part : G.Part key
@@ -2602,7 +2602,7 @@ end
 section
 -- Revised for ShortFLT9, adapted from OpenAI.
 def _root_.Codec.port : Codec Port := Nat.codecFin 4
-def _root_.Codec.env (c : Codec α) :=
+def _root_.Codec.env {α} (c : Codec α) :=
   V c.prod w Function.Each.codecPi c.prod Codec.port equiv Env.equiv
 @[simp] theorem _root_.Codec.len_port : Codec.port.len = 2 := by
   change Nat.card eK Fin = _
@@ -2709,9 +2709,9 @@ structure _root_.Nat.Piece.Bounds (t : Nat.Piece M₁) («K» «M» «L» H «w�
   upper : t.e ≤ B H «M»*«w»
   wide v : V t.rule v Small M M 1000 u «K» «w»
   narrow : B J M «L» «M» *«w» < t.e → t.e < H*«w» → Q v V t.rule v Small M 1000 «w»
-def _root_.Nat.CanExpand «L» H «w» := ∀ «V» [Finite «V»] , Nat.card «V» ≤ r₁ → ∀ («G» :
+def _root_.Nat.CanExpand «L» H «w» := ∀ {«V»} [Finite «V»] , Nat.card «V» ≤ r₁ → ∀ («G» :
     Map
-  «V») r, (Q v r v |>.Small «w») → ∀ s, OVal s → Q «M» «M».Injective → (Q i G.flip F «M» i = «M»
+  «V») r, (Q v r v |>.Small «w») → ∀ {s}, OVal s → Q «M» «M».Injective → (Q i G.flip F «M» i = «M»
   i) → ∃ (c : ℕ) (t : c.Fin → Nat.Piece s), c ≤ J B M 2 «w» ∧ Q i t i |>.Bounds r₁ leg «L» H «w» ∧
       Q
   x G.partition r «M» x = S i T 2 ℝ ^ V t i e * V t i eval x

@@ -884,9 +884,9 @@ def _root_.Spectral.Input.Supply (s : Spectral.Input «K») {«X» «J»} [Finit
         «L») x
     → R j τ «L».Feeds «W» Y.cut ⟨τ, s.band.scale κ hk⟩ M a B F Y.t j δ μ i «w» S «k» s.L F s.slot τ
     «k» * Y.y j G x i «w» «k»
-def _root_.WindowPrice.System.neutralSubstitutionRule («P» : WindowPrice.System «K») s := ∀ «X»
-  «J» [Finite «X»] [Nonempty «X»] [Fintype «J»] {A : Cone.Env «X»} (Y : A.Signals «K» «J») «T»,
-  Y.Large s → T.Pure → ∀ κ (hk : OVal κ) δ, OVal δ → (tail v Filter.cofinite s.Supply Y «T» hk δ
+def _root_.WindowPrice.System.neutralSubstitutionRule («P» : WindowPrice.System «K») s := ∀ {«X»
+  «J»} [Finite «X»] [Nonempty «X»] [Fintype «J»] {A : Cone.Env «X»} (Y : A.Signals «K» «J») «T»,
+  Y.Large s → T.Pure → ∀ {κ} (hk : OVal κ) {δ}, OVal δ → (tail v Filter.cofinite s.Supply Y «T» hk δ
   v) → R «S» H (Q v V s.flag v «w» ≠ 0 → v ∈ «S») → Disjoint «S» H → ∑ v ∈ «S», v.place.weight *
   (P.C.cost B «T» F Y.taps 0 - X P.W v κ cost B «T» w Y.flagTaps s.flag v) + ∑ v ∈ H, v.place.weight
   * (P.C.cost B «T» F Y.taps 0 - X P.W v κ cost B «T» F Y.taps 0) ≤ P.C.cost B «T» F Y.taps
@@ -1428,7 +1428,7 @@ structure _root_.Spectral.Input.Scene.Record m H
     m H - S₁.resCost .idle m H + z.gain v ≤ S₁.cost F «W» v W S₁.mixTest z.U z.t v + S₁.cost F «W» v
     S₁.archive
 variable (s₁)
-def _root_.Spectral.Input.spectralBoundSource := E z ∀ q A [Fintype A] [Nonempty A] («S» :
+def _root_.Spectral.Input.spectralBoundSource := E z ∀ {q A} [Fintype A] [Nonempty A] («S» :
   s₁.State q A) m H, z.Ready «S» m H → E «W» Spectral.Input.Scene.Record z «S» m H U₁ «W»
 variable {s₁}
 def _root_.Spectral.Input.Scene.t_pos := s₁.band.width_pos.trans z.width_lt
@@ -1441,9 +1441,9 @@ def _root_.Spectral.Input.targetL := tail * s₁.summand.wsum + S * (tail * ABC.
     K₂)
 def _root_.Spectral.Input.targetR := tail * M s₁.band.width B B s₁.j M 2 s₁.band.len M 4
     s₁.band.spectralTheta + S * (tail * ABC.logRootDiscriminant K₂)
-def _root_.Spectral.Input.LeafReady l loss := ∀ κ («L» : FinPlace.ScaledModel v₂ κ) hk I, Nonempty
+def _root_.Spectral.Input.LeafReady l loss := ∀ {κ} («L» : FinPlace.ScaledModel v₂ κ) hk I, Nonempty
   <| «L».LeafPack hk s₁ I l loss
-def _root_.Spectral.Input.HasOverlap t U loss «M» := ∀ κ («L» : FinPlace.ScaledModel v₂ κ) hk m
+def _root_.Spectral.Input.HasOverlap t U loss «M» := ∀ {κ} («L» : FinPlace.ScaledModel v₂ κ) hk m
   [NeZero m] (_ : «M» ∣ m) c d (_ : Z d), Nonempty <| «L».FlagOverlap hk s₁ c d t U loss m
 variable (g : OAI.NumberTheory.Beal.Rate) {s₁}
 structure _root_.Spectral.Input.Scene.Prepared where

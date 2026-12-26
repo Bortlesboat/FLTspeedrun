@@ -196,7 +196,7 @@ variable {s}
 def _root_.Spectral.Input.State.resNet a q H :=
   S₁.cost v (S₁.oldMarks + S₁.taps a + S₁.reserve a q H) - S₁.resCost a q H
 variable (s)
-def _root_.Spectral.Input.Polar := ∀ q [NeZero q] A [Fintype A] [Nonempty A] («S» : s.State
+def _root_.Spectral.Input.Polar := ∀ {q} [NeZero q] {A} [Fintype A] [Nonempty A] («S» : s.State
   q A) U t «T» m «M» H, Z t → t ≤ U → (Q x S.d x + U ≤ H) → tail «M» → m * T.N ∣ «M» → 2 * S.resNet
   U₁ .idle «M» H + C U t * 2 * k * Real.log T.N ≤ S.resNet U₁ G s.actPure U t m H + S.cost U₁
   B S.oldMarks p S.taps s.actNeg U t «T»

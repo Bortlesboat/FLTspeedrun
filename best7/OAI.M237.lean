@@ -41,7 +41,7 @@ def _root_.TensorHeight.cost_other {«L» : Layout «S» «X»} {v} e : p.AtMost
       exact p.nonneg _
       tauto
 variable («K» «S» «p»)
-def _root_.TensorPrice.Price.FiniteObstruction := ∀ «X» [Fintype «X»] «L» (v : «X» → «K»), v ≠ 0 →
+def _root_.TensorPrice.Price.FiniteObstruction := ∀ {«X»} [Fintype «X»] «L» (v : «X» → «K»), v ≠ 0 →
   v.IntegralEntries → Q a Function.tensorHeightTax a < 0 → J OVal δ ¬ ∃ᶠ n : ℕ in Filter.atTop, Q t
   E e TensorHeight.LocalIndex.LocalBound t e M n F a t ∧ p.AtMost X Layout.rawOf F «L».pow n C F
   n.tpow v e obj M n C F «p» X Layout.rawOf «L» v obj δ

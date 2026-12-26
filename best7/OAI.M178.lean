@@ -654,7 +654,7 @@ theorem _root_.Degree.Homog.mat_map : V A.homogMat d map φ = Matrix.homogMat d 
   ext
   simp [Matrix.homogMat,h, Subtype.val_inj,Nat.WeakComposition.homogIdx, Matrix.one_apply]
 end
-abbrev _root_.Nat.degreeKeys n (d : FnN I) := X i F Nat.WeakComposition n d
+abbrev _root_.Nat.degreeKeys {I : Type} n (d : FnN I) := X i F Nat.WeakComposition n d
 variable {I₁} [Fintype I₁] (d : I₁ → ℕ) («G» : I₁ → GL F Fin n «R»)
 def _root_.Function.blockMon (x : I₁ → n.Fin → «R») (m : n.degreeKeys d) := ∏ i, ∏ j, x i j ^ V m i
     val j

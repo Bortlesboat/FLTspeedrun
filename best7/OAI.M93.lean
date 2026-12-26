@@ -100,7 +100,7 @@ structure _root_.RingHom.System.Valid where
     𝔼 σ,B B M t B F «M» σ T₁.dim C G
             S.coldPrice T₁ F w₁ σ G S.coldPrice T₁ «w» M q C G S.coldPrice T₁ F w₂ σ G
                 S.coldPrice T₁ «w»
-def _root_.Gauss.Existence := ∀ «K» A [NFld «K»] [Field A] [CharZero A] [IsAlgClosed A]
+def _root_.Gauss.Existence := ∀ {«K» A} [NFld «K»] [Field A] [CharZero A] [IsAlgClosed A]
   [Algebra.IsAlgebraic ℚ A] (i : «K» →+* A), ∃ «S» : i.System, S.Valid
 variable {«S»}
 theorem _root_.RingHom.System.Zoom.loss_cold («Q» : «S».Zoom) (h : S.Valid) v {«ν» «X»} [Finite.Each
@@ -157,7 +157,7 @@ variable {ι : Type*} («u» : Ultrafilter ι)
 def _root_.Ultrafilter.vanishing : Submodule ℝ <| ι → ℝ where
   carrier := {f | Filter.Tendsto f «u» mk 𝓝}
   zero_mem' := tendsto_const_nhds
-  add_mem' hf hg := by
+  add_mem' {f g} hf hg := by
     simpa using! hf.add hg
   smul_mem' c f hf := by
     simpa using! hf.const_mul c

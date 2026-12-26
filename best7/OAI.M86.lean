@@ -517,8 +517,8 @@ theorem _root_.Cone.PriceModel.Body.FrameLE.comap {d} (h : b.FrameLE c d) (f : �
     b.comap f |>.FrameLE F c.comap f d := by
   intro «Z» _ _ g s hs
   simpa using h _ s hs
-inductive _root_.Cone.PriceModel.Body.Slide (t : ℝ) : {«X» : Type} → _ →
-    _ → _ → Prop
+inductive _root_.Cone.PriceModel.Body.Slide {«L»} (t : ℝ) : {«X» : Type} → Cone.PriceModel.Body .. →
+    Cone.PriceModel.Body .. → Cone.PriceModel.Body «L» «X» → Prop
   | refl {«X» : Type} (b : «L».Body «X») : Slide t b b b
   | add {«X» : Type} {b c e b' c' e' : «L».Body «X»} (h : Slide t b c e) («k» : Slide t b' c' e') :
       Slide t B b b' B c c' B e e'
@@ -2188,7 +2188,7 @@ structure _root_.TensorPrice.Price.Outline.Good {H : TensorPrice.Price S' Plane}
   rough {B'} f «p» : ∃ q' : TensorPrice.Price S' <| B' ⊕ d.X, q'.pull Sum.inl = «p» ∧
       let q := q'.pull <| Sum.map f id
       q d.scaffold.obj ≤ w.C*d.J*p.width f ∧ R i «W» K q G d.place i «W»
-def _root_.TensorPrice.Price.Square H := ∀ «S» [Finite «S»] [Nonempty «S»] s «T» «L», ∃ «w» :
+def _root_.TensorPrice.Price.Square H := ∀ {«S»} [Finite «S»] [Nonempty «S»] s «T» «L», ∃ «w» :
   TensorPrice.Price.Outline H, Q t ∃ d : Schanuel.Cube.Device S' «S» w.B, t ≤ d.N ∧ «w».Good s «T»
   «L» d
 def _root_.TensorPrice.Price.Homog («p» : TensorPrice.Price S' Plane) := Q t Z t → Q x p.pull (t
@@ -2203,7 +2203,7 @@ lemma _root_.Flat.log_two : OVal Real.log 2 := By.positivity
 lemma _root_.Flat.bits_log I : bits I * Real.log 2 = Real.log F Nat.card I := by
   apply Flat.log_two.ne'.div_mul_cancel₀
 def _root_.Function.Tight («W» : Finset Plane → ℝ) := R a b «W» {a,b} = Dist.dist a b
-def _root_.Layout.ProfileBound [Finite κ] («L» : Layout Plane κ) «T» «p» := ∀ «W» («P» :
+def _root_.Layout.ProfileBound [Finite κ] («L» : Layout Plane κ) «T» «p» := ∀ {«W»} («P» :
     «W».Price F ExtendedRiemannHypothesis.trivAV S'), Function.Tight «W» → P.val «L» «T» ≤ ↑ M «p»
         F
     Real.log 2

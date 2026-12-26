@@ -828,7 +828,7 @@ theorem _root_.WireGeometry.Distance.IsPseudo.nonneg (h : WireGeometry.Distance.
   let := h.space
   exact @dist_nonneg I₁ ..
 def _root_.WireGeometry.Family.wireGeometryLocal :=
-  ∀ «J» [Fintype «J»] [Nonempty «J»] («p» : «J» → I₁), F₁.good <| d₁.pull «p»
+  ∀ {«J»} [Fintype «J»] [Nonempty «J»] («p» : «J» → I₁), F₁.good <| d₁.pull «p»
 variable {F₁ d₁}
 theorem _root_.WireGeometry.Family.wireGeometryLocal.laws (h :
     WireGeometry.Family.wireGeometryLocal F₁ d₁) : d₁.WireLaws where

@@ -82,7 +82,7 @@ attribute [instance] ExtendedRiemannHypothesis.ColdPrice.Box.top
 def _root_.ExtendedRiemannHypothesis.ColdPrice.Box.Covers (b :
     ExtendedRiemannHypothesis.ColdPrice.Box H₁ a₁) i (v : FinPlace «K») t := ∀ «p» : H₁.Sample i t
         v, E
-    s (Q x V b.lab s av F a₁.emb x = p.av x) ∧ ∀ «X» [Finite «X»] «L» («T» : «X» → A₁), V b.lab s
+    s (Q x V b.lab s av F a₁.emb x = p.av x) ∧ ∀ {«X»} [Finite «X»] «L» («T» : «X» → A₁), V b.lab s
     price.real «L» J W a₁.emb «T» = p.price.real «L» «T»
 structure _root_.ExtendedRiemannHypothesis.ColdPrice.Valid (H : ExtendedRiemannHypothesis.ColdPrice
     A₁) (a₁ : Gauss.Arena A₁ «B») (g : «B» → ℝ) «p» where
@@ -146,7 +146,7 @@ def _root_.Real.gaussCharge t (b : FinPlace «K» → H₁.Box a₁) (r : i₁.T
     := t
     * 𝔼 σ, r.M σ - L v «V» M v.place.weight G V b v loss r F s v
 variable {«ν» : Type} {A} [Field A] {I : Type} {«X»} (H₁ a₁)
-def _root_.ExtendedRiemannHypothesis.ColdPrice.gaussExact («p» : Cone.PriceAt B₁) := ∀ «X»
+def _root_.ExtendedRiemannHypothesis.ColdPrice.gaussExact («p» : Cone.PriceAt B₁) := ∀ {«X»}
     [Finite «X»] «L» {«T» : «X» → A₁},
     X x F IsIntegral ℤ «T» → p.price.real «L» J W a₁.emb «T» = H₁.real «L» «T»
 structure _root_.AbsoluteValue.Orthogonal (v : AbsoluteValue A ℝ) «u»

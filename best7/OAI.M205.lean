@@ -638,7 +638,7 @@ instance _root_.Jets.ample_neBot : Nat.Primes.ample «p» |>.NeBot := Filter.com
     let V h := Filter.mem_atTop_sets.mp h
     obtain ⟨b, hb⟩ := Jets.exists_budget ..
     use b, h _ hb
-abbrev _root_.Nat.Primes.Budget.alphabet (b : Nat.Primes.Budget «p») («K» : Type) [Field
+abbrev _root_.Nat.Primes.Budget.alphabet {«p»} (b : Nat.Primes.Budget «p») («K» : Type) [Field
     «K»] := Nat.ModO «K» <| p.val ^ b.n
 def _root_.Spectral.Input.markerGroup (s : Spectral.Input «K») (i : s.Rows) :=
   Finset.univ.filter (s.slot · = i)
@@ -755,9 +755,9 @@ def _root_.Ultrafilter.Series.Frame.Covers («G» : «L».BProbe I Y) t := ∀ �
 
 def _root_.Spectral.Input.remainder A U D := Module.finrank ℚ «K» * (ν C U A*D.len - V s.flag v₁ psi
   D - 2 * s.δ v₁ * D.width) + 2 * Real.log w v₁.abv discr «K» * D.width
-def _root_.Spectral.Input.Priced («P» : v₁.resPrime.Prism «K») b A U D := ∀ ι «u» {«L» :
-    Ultrafilter.Series «u»} («T» : «L».Frame «P» b) I {Y : TyOn ι} [AddCommGroup.Each Y]
-    [Finite.Each Y] α β {«G» : «L».BProbe I Y}, T.Covers α «G» B A names V s.flag v₁ «w» →
+def _root_.Spectral.Input.Priced («P» : v₁.resPrime.Prism «K») b A U D := ∀ {ι «u»} {«L» :
+    Ultrafilter.Series «u»} («T» : «L».Frame «P» b) {I} {Y : TyOn ι} [AddCommGroup.Each Y]
+    [Finite.Each Y] {α β} {«G» : «L».BProbe I Y}, T.Covers α «G» B A names V s.flag v₁ «w» →
         T.Covers
         β
     «G» C A names V s.flag v₁ «w» → (T.requests α β I s D U).defect «G» ≤ s.remainder v₁ A U D

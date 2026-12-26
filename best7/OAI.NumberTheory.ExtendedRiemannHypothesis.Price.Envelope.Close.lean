@@ -349,8 +349,8 @@ variable [Field «S»] {v : AbsoluteValue «S» ℝ} («p» : v.FlexPrice Plane)
     : v.FlexPrice Plane)
 def _root_.AbsoluteValue.FlexPrice.capWires := ∀ a b «J» [Finite «J»] [Nonempty «J»], p.val W
   Layout.wire a b «J» G wire «J» «S» = ↑ M G Dist.dist a b w Real.log Nat.card «J»
-def _root_.AbsoluteValue.FlexPrice.Masks := ∀ «X» [Finite «X»] [Nonempty «X»] «L» {«T» : «X» →
-  «S»} r, (Q i «T» i = 0 ∨ «T» i = 1) → «L».ProfileBound «T» r → p.val «L» «T» ≤ ↑ M r F Real.log
+def _root_.AbsoluteValue.FlexPrice.Masks := ∀ {«X»} [Finite «X»] [Nonempty «X»] {«L»} {«T» : «X» →
+  «S»} {r}, (Q i «T» i = 0 ∨ «T» i = 1) → «L».ProfileBound «T» r → p.val «L» «T» ≤ ↑ M r F Real.log
       2
 lemma _root_.AbsoluteValue.FlexPrice.push_le {«X» Y} [Fintype «X»] [Fintype Y] {«L» «M»} {«T» : «X»
     →
@@ -496,9 +496,9 @@ theorem _root_.Finset.Nonempty.capLe_shared : s.Nonempty → ↑ M s.flatWidth w
 end
 -- Revised for ShortFLT9, adapted from OpenAI.
 def _root_.ExtendedRiemannHypothesis.ColdPrice.height [NFld «S»] (H :
-    ExtendedRiemannHypothesis.ColdPrice «S») := ∀ «X» [Finite «X»] «L» {«T» : «X» → «S»}, «T» ≠ 0
+    ExtendedRiemannHypothesis.ColdPrice «S») := ∀ {«X»} [Finite «X»] «L» {«T» : «X» → «S»}, «T» ≠ 0
         →
-    (Q x IsIntegral ℤ <| «T» x) → ∀ (s : Finset <| FinPlace «S») (a : FnR s) δ, OVal δ → (∃ᶠ n : ℕ
+    (Q x IsIntegral ℤ <| «T» x) → ∀ (s : Finset <| FinPlace «S») (a : FnR s) {δ}, OVal δ → (∃ᶠ n : ℕ
     in Filter.atTop, Q v E «Z» H.val F «L».pow n «Z» ≤ ↑ M n C G H.real «L» «T» δ ∧ Q x v.val.abv F
         C F
     n.tpow «T» «Z» x ≤ Real.exp M n F a v) → Z S v v.val.place.weight * a v + «T».priceArch
@@ -700,7 +700,7 @@ def _root_.Function.OrbitCone.extract x : ∃ q : «M» →* ℝ, p.OrbitCone q 
   let mk q receipt hq e g := hu.orbitConeStep hn hb x
   let t y := {r : FnR «M» | Q z r M y z = r y * r z}
   have : Function.OrbitCone .. := hq.1
-  have bound r (h : p.OrbitCone r) y : E «C» Q z r .. ≤ «C» * r z
+  have bound {r} (h : p.OrbitCone r) y : E «C» Q z r .. ≤ «C» * r z
   let mk «C» hC := hb y
   use «C»
   intro z
@@ -709,7 +709,7 @@ def _root_.Function.OrbitCone.extract x : ∃ q : «M» →* ℝ, p.OrbitCone q 
     let receipt r ⟨hr, h1⟩ hm := goal
     use mk G .«mk» r h1 Set.mem_iInter.mp hm, this.trans hr
     simpa [by simpa [h1] using Function.OrbitCone.inherit_eq hr e 1] using g
-  apply X Function.OrbitCone.compact F this.nonneg hn By.tauto inter_iInter_nonempty
+  apply X Function.OrbitCone.compact F this.nonneg hn F bound this inter_iInter_nonempty _
   intro
   unfold t
   rw [Set.ofPred_forall]
@@ -723,12 +723,13 @@ def _root_.Function.OrbitCone.extract x : ∃ q : «M» →* ℝ, p.OrbitCone q 
   rename_i y _ _ ih
   let receipt r ⟨hr, h1⟩ old := ih
   have : Function.OrbitCone .. := this.trans hr
-  let mk «u» receipt ⟨h, h1⟩ new _ := h1.orbitConeStep F this.nonneg hn By.tauto y
+  let mk «u» receipt ⟨h, h1⟩ new _ := h1.orbitConeStep F this.nonneg hn F bound this y
   use «u», mk G Function.OrbitCone.trans hr h h1, Set.mem_iInter₂.mpr μ z hz J
   rcases Finset.mem_insert.mp hz with rfl|hz
   assumption
   have := Function.OrbitCone.inherit_eq h <| Set.mem_iInter₂.mp old z hz
-  grind
+  intro
+  rw [this,(by simpa [h1] using this 1 :)]
 end
 section
 def _root_.Real.expW «w» x := WithBot.expBot <| Real.scaleBot «w»⁻¹ x
@@ -880,7 +881,7 @@ def _root_.AbsoluteValue.logSup_le {«T» : «S» → «R»} {a} (h : Q x Real.l
 section
 variable (H : ExtendedRiemannHypothesis.ColdPrice «R») {v : AbsoluteValue «R» ℝ} («p» : v.FlexPrice
     Plane)
-def _root_.ExtendedRiemannHypothesis.ColdPrice.BelowCost := ∀ «X» [Finite «X»] «L» («T» : «X» →
+def _root_.ExtendedRiemannHypothesis.ColdPrice.BelowCost := ∀ {«X»} [Finite «X»] «L» («T» : «X» →
   «R»), p.val «L» «T» ≤ H.val «L» «T» + v.logSup «T»
 def _root_.ExtendedRiemannHypothesis.ColdPrice.envelopeAdmissible :=
   H.BelowCost «p» ∧ Q s s.Nonempty → p.Fold s s.flatWidth

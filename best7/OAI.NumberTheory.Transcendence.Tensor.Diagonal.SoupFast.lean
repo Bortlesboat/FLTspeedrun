@@ -517,7 +517,7 @@ structure _root_.OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.Compressio
       costGate.Accept j cost → S i (c i).rows.card ≤ s.N * s.B z * s.B 1 ∧
         -s.D ≤ costGate.exponent j cost ∧ costGate.exponent j cost ≤ 0
 attribute [instance] OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.Compression.finite
-def _root_.Diagonal.HasCompression := ∀ «p» z t , 100 ≤ t → E «T» Q s «T» ≤ s.T → ∀ A {b : FnN A}
+def _root_.Diagonal.HasCompression := ∀ «p» z t , 100 ≤ t → E «T» Q s «T» ≤ s.T → ∀ {A} {b : FnN A}
   («S» : Nat.Slab.Each b) (_ : Q a OVal b a) (_ : Q a «S» a |>.Small F s.B «p» <| s.B t), Nonempty
   <| OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.Compression s z t «S»
 def _root_.PatchImpliesCompression := Diagonal.PatchRule → Diagonal.HasCompression
@@ -591,7 +591,7 @@ structure _root_.Nat.Kit.Refines (U «L» : Nat.Kit b₁ D₁) extends U.toKnit.
   wt r : «L».wt F forget r = U.wt r
   bijective x : Function.Bijective <| toProj.cfg (x := x)
 def _root_.Function.SameMatches {K' : Type} (s : D₁ → Port → Socket β) (t : D₁ → Port →
-    Socket K') := ∀ x i y j, s x i = X s y j swap ↔ t x i = X t y j swap
+    Socket K') := ∀ {x i y j}, s x i = X s y j swap ↔ t x i = X t y j swap
 theorem _root_.Function.recode [Finite D₁] (s : D₁ → Port → Socket β) («P» : FnP D₁)
     : E t s.SameMatches t ∧ (R x i Max.max (t x i).1 (t x i).2 < Nat.card D₁ * 16) ∧ J Q x «P» Q
     i Max.max (t x i).1 (t x i).2 < Nat.card {x // «P» x} * 8 := by

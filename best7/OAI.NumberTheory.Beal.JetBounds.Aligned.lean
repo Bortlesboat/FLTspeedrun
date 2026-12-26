@@ -646,12 +646,12 @@ variable {«K» : Type} [NFld «K»] {v : FinPlace «K»} {κ} {«L» : v.Scaled
 def _root_.FinPlace.jetsEmb : Gal(«K»/ℚ) → «K» →+* ℂ_[v₁.resPrime] :=
     ν τ Algebra.algebraMap .. K comp v₁.embedding.comp τ.symm.toRingHom
 theorem _root_.Jets.emb_apply τ x : FinPlace.jetsEmb v₁ τ x = v₁.embedding F τ⁻¹ x := rfl
-def _root_.Ultrafilter.Series.Frame.Realized («F» : «L».series.Frame «P» b) := ∀ n, n ≤ b.shifts →
-  ∀ τ g «W» c x, W.Typed c.I x → W.At 0 x → (W.Has G (F.ghost fee n F v.jetsEmb τ c.J g).raw.focus
+def _root_.Ultrafilter.Series.Frame.Realized («F» : «L».series.Frame «P» b) := ∀ {n}, n ≤ b.shifts →
+  ∀ τ g {«W»} c x, W.Typed c.I x → W.At 0 x → (W.Has G (F.ghost fee n F v.jetsEmb τ c.J g).raw.focus
       c.I 0 (μ i «w» F.literal i p eK Nat.modO x i «w») ↔ «L».RealizesProfile «W» c (g J C · M κ J G
           v.resPrime.val n) (τ⁻¹ • x))
 def _root_.FinPlace.Available «P» :=
-  ∀ κ («L» : v₁.ScaledModel κ), OVal κ → Q b ∃ «F» : «L».series.Frame «P» b, «F».Realized
+  ∀ {κ} («L» : v₁.ScaledModel κ), OVal κ → Q b ∃ «F» : «L».series.Frame «P» b, «F».Realized
 def _root_.Jets.Lower «K» [NFld «K»] := ∀ v : FinPlace «K», E «P» v.Available «P»
 theorem _root_.Jets.exists_budget «p» «E» s n :
     ∃ b : Nat.Primes.Budget «p», «E» ≤ b.energy ∧ s ≤ b.shifts ∧ n ≤ b.n := by
@@ -751,7 +751,7 @@ def _root_.Nat.Primes.Budget.Strip.Wants (g : b₁.Strip) q (D : Band) t :=
 def _root_.Nat.Primes.Budget.stripLeaf (b : p.Budget) (hq : OVal q) (a : Angle) D t := b.stripClip _
   F X V a.leaf D window_up 0 t dilate hq
 theorem _root_.Angle.stripRatio_pos : OVal names B a₁.η := by linarith [a₁.small]
-def _root_.Angle.Lit (f : b₁.Strip) q (D : Band) t := ∀ r r', OVal r → q * r ∈ D → r' ∈ Set.Icc M
+def _root_.Angle.Lit (f : b₁.Strip) q (D : Band) t := ∀ {r r'}, OVal r → q * r ∈ D → r' ∈ Set.Icc M
     (names B a₁.η) r M J C B 1 a₁.η 2 r → Min.min M r M (names B a₁.η) t b₁.energy ≤ r' * f r'
 theorem _root_.LE.le.lit_leaf (hq : OVal q) : Z t → a.Lit (b₁.stripLeaf hq a D t) q D t := by
   intro ht r r' hr hd h

@@ -229,15 +229,15 @@ def _root_.AbsoluteValue.PlanePrice.priceScale («P» : v.PlanePrice) {g : ℝ} 
     simp [Real.logBot, hx.ne'.ite_eq_right,  V hx.rpow_pos_of_pos _ ne',
       Real.log_rpow hx, Real.scaleBot_coe]
   mono_kernel hf hi h := by
-    apply LE.le.scaleBot_mono By.positivity
+    apply LE.le.scaleBot_mono <| inv_nonneg.mpr hg.le
     apply P P.mono_kernel h
     simpa using hf.map _
     intro i
-    apply Real.rpow_le_rpow_iff By.simpa zero_le_one F inv_pos.mpr hg _
-    simpa using By.tauto
+    apply Real.rpow_le_rpow_iff eK v.nonneg zero_le_one F inv_pos.mpr hg |>.mp
+    simpa [IsNonarchimedean.powAbs] using hi i
   width_nonneg := P.width_nonneg
   width_singleton := P.width_singleton
-  direct «X» I _ _ {s «L» «T»} hs hL hT := by
+  direct {«X» I} _ _ {s «L» «T»} hs hL hT := by
     rw [P.direct eK hs.image _, hg.le.bealWidth_scale]
     by_cases hw : s.flatWidth = 0
     rw [hw, MulZeroClass.mul_zero, ExtendedRiemannHypothesis.soft_zero,
@@ -246,7 +246,7 @@ def _root_.AbsoluteValue.PlanePrice.priceScale («P» : v.PlanePrice) {g : ℝ} 
     simp [Real.soft, hw, hg.ne', ExtendedRiemannHypothesis.scaleBot_scaleBot]
     intro a ha i j x y hr
     obtain ⟨b,hb,rfl⟩ := Finset.mem_image.mp ha
-    exact hT b hb i j x _ By.tauto
+    exact hT b hb i j x y <| hr b rfl
     simpa using hL.image_mono
 def _root_.Cone.PriceAt.scale : Cone.PriceAt «K» :=
     ⟨ _, p.price.priceScale hg, by
@@ -361,15 +361,15 @@ theorem _root_.Ne.eval_ne {a : Gauss.Arena A «B»} [Finite «K»] {«w»} (h : 
   let := Function.ne_iff.mp hP
   exact Function.ne_iff.mpr By.tauto
 def _root_.Gauss.Arena.Extending a := ∀ f : FnR A, ∃ g : FnR «B», ∀ v («P» :
-  AbsoluteValue.PlanePrice v), (Q x v x ≤ f x) → DenseRange (fun x : A ˣ => Real.log <| v x) → E «p»
-  Gauss.Arena.Good a «p» ∧ (Q y p.av y ≤ g y) ∧ (Q x p.av F a.emb x = v x) ∧ ∀ «X» [Finite «X»]
+  AbsoluteValue.PlanePrice v), (Q x v x ≤ f x) → DenseRange (fun x : Aˣ => Real.log <| v x) → E «p»
+  Gauss.Arena.Good a «p» ∧ (Q y p.av y ≤ g y) ∧ (Q x p.av F a.emb x = v x) ∧ ∀ {«X»} [Finite «X»]
       «L»
   («T» : «X» → A), p.price.real «L» J W a.emb «T» = P.real «L» «T»
 variable [NFld «K»]
 def _root_.RingHom.gaussArch [Fintype X₁] i («T» : X₁ → A) («M» : FnR <| «K» →+*
     ℂ) := ∀ σ : A →+* ℂ, S x S w σ «T» x ≤ Real.exp w «M» σ.comp i
 def _root_.Gauss.Arena.Dominates (a : Gauss.Arena A «B») («p» : Cone.PriceAt «B») (b : Gauss.Arena A
-    «B») (q : Cone.PriceAt «B») := ∀ «X» [Finite «X»] «L» {«T» : «X» → A}, X x F IsIntegral ℤ «T»
+    «B») (q : Cone.PriceAt «B») := ∀ {«X»} [Finite «X»] «L» {«T» : «X» → A}, X x F IsIntegral ℤ «T»
         → q.price.real «L» J W b.emb «T» ≤ p.price.real «L» J W a.emb «T»
 open BigOperators
 structure _root_.RingHom.System.Core {i : «K» →+* A} («S» : i.System) where
@@ -380,7 +380,7 @@ structure _root_.RingHom.System.Core {i : «K» →+* A} («S» : i.System) wher
       (S.cold.scale hg).price.real «L» (S.arena.emb ∘ «T») = S.cold.price.real «L» (S.arena.emb ∘
           «T»)
   regular v t : ∃ _ : TopologicalSpace <| S.Ω v t, CompactSpace G S.Ω v t ∧ X S.mean v t Regular ∧
-    ∀ «X» [Finite «X»] («L» : Layout Plane «X») «T», Continuous fun s : S.Ω v t => S.lab s
+    ∀ {«X»} [Finite «X»] («L» : Layout Plane «X») «T», Continuous fun s : S.Ω v t => S.lab s
     |>.price.real «L» «T»
   pf {«X»} [Fintype «X»] «L» {«T» : «X» → A}
      (hn : tail «T») (hi : Q x IsIntegral ℤ <| «T» x) {«M»} (h : i.gaussArch «T» «M»)
@@ -764,8 +764,8 @@ def _root_.Filter.Model.flexPriceOfTendsto [l.NeBot] (m : Filter.Model l φ) (tr
     congr 1
     ext
     simp [h,H,this]
-def _root_.AbsoluteValue.FlexPrice.Converges l (φ : Q i _) («P» : X i F
-    AbsoluteValue.FlexPrice «S» «w») («Q» : v.FlexPrice «S») := ∀ «X» [Finite «X»] «L» («T» :
+def _root_.AbsoluteValue.FlexPrice.Converges l (φ : Q i A → «F» i) («P» : X i F
+    AbsoluteValue.FlexPrice «S» «w») («Q» : v.FlexPrice «S») := ∀ {«X»} [Finite «X»] «L» («T» :
     «X» → A), Filter.Tendsto (ν i «P» i |>.val «L» <| φ i ∘ «T») l p 𝓝 Q.val «L» «T»
 lemma _root_.AbsoluteValue.FlexPrice.Converges.real {«P» : Q i AbsoluteValue.FlexPrice «S» <| «w»
     i} {«Q» : v.FlexPrice «S»} (h : «Q».Converges l φ «P») (m : l.Model φ) [Finite «X»] «L» («T» :

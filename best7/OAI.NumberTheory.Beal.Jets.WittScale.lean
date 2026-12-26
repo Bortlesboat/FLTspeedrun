@@ -352,7 +352,7 @@ def _root_.Nat.Primes.Budget.Strip.area := ∫ r, g r ∂Profile.logHaar
 variable (D : Band)
 def _root_.Nat.Primes.Budget.Strip.Flat t := Z t ∧ J OVal r g r = D.up 0 t r
 def _root_.Nat.Primes.Budget.Strip.Low «E» := J OVal r r * g r ≤ «E»
-def _root_.Angle.Gate (a : Angle) (g₁ g₂ g : b.Strip) := ∀ r₁ r₂ r, OVal r → r₁+r₂=r → r₁ ∈
+def _root_.Angle.Gate (a : Angle) (g₁ g₂ g : b.Strip) := ∀ {r₁ r₂ r}, OVal r → r₁+r₂=r → r₁ ∈
   Set.Icc M (names B a.η) r M J C B 1 a.η 2 r → r₂ ∈ Set.Icc M (names B a.η) r M J C B 1 a.η 2 r → r
   * g r ≤ r₁ * g₁ r₁ + r₂ * g₂ r₂
 def _root_.Nat.Primes.Budget.Strip.Chord t (f g h : b.Strip) := t ∈ Set.Icc 0 1 ∧ J OVal r h r = B t
@@ -537,8 +537,8 @@ theorem _root_.LE.le.rect_flat : Z t → D.hi * t ≤ b.energy → X b.stripRect
   simpa [P D.up_of_notMem hd] using b.pos.le
 variable (g)
 def _root_.Nat.Primes.Budget.Strip.lower φ : Measurable φ → (Q r OVal r → Z φ r ∧ φ r ≤ g r) → (∀ r
-    ≤ 0 , K φ r) → b.Strip := names hm h ho L φ W g.win.of_le hm By.simp_all By.simp_all (fun hr
-        => mul_le_mul_of_nonneg_left By.simp_all hr.le R g.low hr) eK ho
+    ≤ 0 , K φ r) → b.Strip := names hm h ho L φ W g.win.of_le hm By.simp_all By.simp_all (fun {r} hr
+        => mul_le_mul_of_nonneg_left G h r hr hr.le R g.low hr) eK ho
 def _root_.Nat.Primes.Budget.Strip.cool t := by
   apply g.lower (Max.max 0 <| g · - Max.max t 0) w measurable_const.max g.measurable.sub
       measurable_const μ r _ mk By.positivity max_le F g.nonneg _ By.simp
@@ -670,7 +670,7 @@ structure _root_.Nat.SweepData.Valid (g : OAI.NumberTheory.Beal.Rate) where
   «tail» : 𝔼 a, Max.max C s.base F s.h a 0 ≤ g.r L 9000000
 end
 def _root_.OAI.NumberTheory.Beal.Rate.SweepUpper g (cost : ∀ {«X»} [Finite «X»] [Nonempty «X»] {e :
-    Cone.Env «X»}, e.Test «K» → ℝ) := ∀ q A «J» [Fintype A] [DecidableEq A] [Nonempty A] [Fintype
+    Cone.Env «X»}, e.Test «K» → ℝ) := ∀ {q A «J»} [Fintype A] [DecidableEq A] [Nonempty A] [Fintype
     «J»] (s : Nat.SweepData «K» q A «J»), s.Valid g → cost s.test / M M q s.P.angle.ω F Fintype.card
     A ≤ s.pred + g.r 7500
 end

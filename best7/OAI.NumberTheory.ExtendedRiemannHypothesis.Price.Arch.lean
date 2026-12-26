@@ -534,7 +534,7 @@ def _root_.Spectral.Input.S := 𝔼 σ , V s.flag v «fee» F s.Xi σ
 def _root_.Spectral.Input.δ := Function.spectralDelta v (s.x ·)
 def _root_.Spectral.Input.Bound := ∑ᶠ v, v.place.weight * (V s.flag v psi s.band + ν s.band.width
   * s.δ v - V s.flag v «w» * s.S v) ≤ s.band.width * B B s.j M 2 s.band.len M 4 s.band.spectralTheta
-def _root_.Spectral.SpectralInequality := ∀ «K» [NFld «K»] [IsGalois ℚ «K»] [IsTotallyComplex «K»]
+def _root_.Spectral.SpectralInequality := ∀ {«K»} [NFld «K»] [IsGalois ℚ «K»] [IsTotallyComplex «K»]
   (s : Spectral.Input «K»), s.Bound
 end
 section
@@ -1968,7 +1968,7 @@ def _root_.ExtendedRiemannHypothesis.ColdPrice.ProductFormulaAt (i : «K» →+*
   «X»] «L» {«T» : «X» → «K»}, «T» ≠ 0 → (Q x IsIntegral ℤ <| «T» x) → ∀ (s : Finset <| FinPlace «K»)
   {t}, OVal t → ∃ «P» : ∀ v : s, ExtendedRiemannHypothesis.ColdPrice.Sample H i t v, Z S v
   v.val.place.weight * (V «P» v price.real «L» J W i «T» - H.real «L» J W i «T») + t * «T».priceArch
-def _root_.ExtendedRiemannHypothesis.ColdPrice.ProductFormula := ∀ «F» [NFld «F»] (i : «F» →+* A),
+def _root_.ExtendedRiemannHypothesis.ColdPrice.ProductFormula := ∀ {«F»} [NFld «F»] (i : «F» →+* A),
   ExtendedRiemannHypothesis.ColdPrice.ProductFormulaAt H i
 end
 def _root_.Function.Price.LocalProductFormula := ∀ «F» [NFld «F»], ∃ H :

@@ -27,7 +27,7 @@ def _root_.LE.le.selector {«X» «J» «S»} {s : Finset «S»} {«L» : Layout
 variable {«S» «K»} [Field «K»] {v : AbsoluteValue «K» ℝ} («p» : v.FlexPrice «S») (s : Finset «S»)
 def _root_.AbsoluteValue.FlexPrice.Crude := E c Z c ∧ ∀ {«X» I : Type} [Finite «X»] [Fintype I] {«L»
     :
-  Layout ..}, «L».supp ⊆ s → ∀ («T» : I → «X» → «K») b, (Q i p.val «L» F «T» i ≤ b) → p.val «L» S
+  Layout ..}, «L».supp ⊆ s → ∀ («T» : I → «X» → «K») {b}, (Q i p.val «L» F «T» i ≤ b) → p.val «L» S
       i «T»
   i ≤ b + ↑ M c w Real.log Fintype.card I
 def _root_.AbsoluteValue.FlexPrice.Fold «w» := ∀ {«X» I : Type} [Finite «X»] [Fintype I] {«L» :

@@ -2394,7 +2394,7 @@ open NumberField Kronecker
 def _root_.Nat.Packet.slice {«K»} [Field «K»] {q A «L»} («P» : q.Packet «K» <| A × «L»)
     : «L» → Nat.Packet «K» q A := ν l .«mk» P.angle P.stage ν a P.leaf fee a l
 abbrev _root_.Width.Cost «K» [Field «K»] :=
-  ∀ «X» [Finite «X»] [Nonempty «X»] {A : Cone.Env «X»}, A.Test «K» → ℝ
+  ∀ {«X»} [Finite «X»] [Nonempty «X»] {A : Cone.Env «X»}, A.Test «K» → ℝ
 structure _root_.Width.Family «K» [Field «K»] where
   q : ℕ
   angle : Angle

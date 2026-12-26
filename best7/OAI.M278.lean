@@ -749,8 +749,8 @@ variable [NFld A₁]
 def _root_.Spectral.Input.Taper s (cost : ∀ {«X»} [Finite «X»] [Nonempty «X»] {e : Cone.Env «X»},
     e.Test A₁ → ℝ) :=
   E m m ≠ 0 ∧ tail g Filter.atTop ∀ D : ℕ, D ≠ 0 → m ∣ D →
-    ∀ q A [Fintype A] [Nonempty A] («S» : Spectral.Input.State s q A)
-      ε U t, ε ≤ 1 → S.Regular g ε → (E n T D F 𝓞 A₁ ∣ S.P.stage.δ ^ n) →
+    ∀ {q A} [Fintype A] [Nonempty A] («S» : Spectral.Input.State s q A)
+      {ε U t}, ε ≤ 1 → S.Regular g ε → (E n T D F 𝓞 A₁ ∣ S.P.stage.δ ^ n) →
       Z t → t ≤ U → U ≤ g.r 12000 →
       let a := s.actPure U t
       let := g.r 500000

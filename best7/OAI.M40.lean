@@ -1744,7 +1744,7 @@ def _root_.OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.recutQuota := 3 
     OAI.NumberTheory.Transcendence.Tensor.Diagonal.peak
     OAI.NumberTheory.Transcendence.Tensor.Diagonal.gap
 abbrev _root_.OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.Index' := s.packetLimit.Fin
-abbrev _root_.OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.Index'.recutSlots (n :
+abbrev _root_.OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.Index'.recutSlots {s} (n :
     OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.Index' s) := Fin u n.val
 abbrev _root_.Recut.Extra := Option Bool
 def _root_.Int.recutExtra (c e ne : ℤ) : FnZ Recut.Extra
