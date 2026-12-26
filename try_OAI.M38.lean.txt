@@ -1,0 +1,12 @@
+!! 569 could not synthesize default value for parameter 'h' using tactics
+!! 569 unsolved goals || ⊢ ?m.601081 ≤ 2 ^ ?h.a.a.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h || ⊢ («E».post r A.hot).natAbs ≤ 2 ^ ?j
+!! 569 could not synthesize default value for parameter 'h' using tactics
+!! 569 (deterministic) timeout at `isDefEq`, maximum number of heartbeats (200000) has been reached
+!! 518 (deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has been reached
+!! 933 could not synthesize default value for parameter 'h' using tactics
+!! 933 unsolved goals || ⊢ ↑n ≤ s.g ?left.h.h.h.h.n ?left.h.h.h.h.i
+!! 684 (kernel) unknown constant 'OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.Starter.Stage.fast'
+
+real	1m11.931s
+user	1m47.252s
+sys	0m3.226s
