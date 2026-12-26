@@ -55,3 +55,7 @@ OAI/NumberTheory/Beal/Jets/WittScale.lean 80/89 commands 3646 -> 3596 (50) 1031s
 OAI/NumberTheory/Beal/Jets/WittScale.lean searched 89 of 89 commands: 3727 -> 3676 (51) in 1033s gain {'span': 4, 'header': 29, 'proof': 3, 'hint grind': 9, 'hint simp_all': 5, 'header proof': 1} undone {'proof': 3, 'close simp': 2, 'close norm_num': 2, 'span': 1, 'close infer_instance': 1}
     {'full': 23273, 'full ms': 3402332, 'local': 10440, 'local ms': 975994, 'span ok': 94, 'span': 28008, 's header': 1026, 'search': 110, 'search ms': 481754, 's closers': 1327, 's spans': 280, 'tclose': 1826, 'tclose ms': 331641, 's proofs': 156, 's drop': 67, 'span full no': 73, 'proof hit': 6, 'header unusable': 4, 'undone': 9, 'stuck': 2, 'time': 4}
 OAI/NumberTheory/Beal/Jets/WittScale.lean part 0 of 1 finished
+OAI/NumberTheory/Beal/JetBounds/Aligned.lean: loaded in 39s, 314 commands, errors 86
+OAI/NumberTheory/Beal/JetBounds/Aligned.lean searched 0 of 0 commands: 0 -> 0 (0) in 39s gain {} undone {}
+    {}
+OAI/NumberTheory/Beal/JetBounds/Aligned.lean part 0 of 1 finished
