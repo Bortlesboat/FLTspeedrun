@@ -82,3 +82,14 @@ OAI/NumberTheory/Beal/Profile/ProductBinary.lean searched 70 of 70 commands: 829
     {'local': 383, 'local ms': 712275, 'block unusable': 15, 'full': 166, 'full ms': 476322, 'try pattern intro': 30, 'try have small': 20, 'try join': 42, 'try pattern obtain': 26, 'try pattern let': 230, 'hit pattern let': 21, 'try this': 5, 'hit this': 2, 'no paths': 16, 'try fold typed': 75, 'try unused have': 25, 'hit fold typed': 2, 'try fold plain': 21, 'hit fold plain': 6, 'hit pattern intro': 4, 'hit unused have': 1, 'try pattern rintro': 16, 'time': 1, 'hit join': 1}
 OAI/NumberTheory/Beal/Profile/ProductBinary.lean merge 0 tokens 8753 -> 8596 (157) errors 0 changed 0 bad 0 other 0 41s
 OAI/NumberTheory/Beal/Profile/ProductBinary.lean GD OK saved 157 of 8753 in 422s
+OAI/M38.lean: loaded in 64s, 121 commands, errors 0
+OAI/M38.lean memory 2.2 free 12.8 hung 0 at 68s
+OAI/M38.lean 10/95 commands 1075 -> 1075 (0) 91s {}
+OAI/M38.lean 20/95 commands 1517 -> 1514 (3) 92s {'pattern let': 3}
+OAI/M38.lean 30/95 commands 1694 -> 1691 (3) 92s {'pattern let': 3}
+OAI/M38.lean 40/95 commands 1870 -> 1867 (3) 93s {'pattern let': 3}
+OAI/M38.lean 50/95 commands 2009 -> 2006 (3) 93s {'pattern let': 3}
+OAI/M38.lean 60/95 commands 2132 -> 2129 (3) 93s {'pattern let': 3}
+OAI/M38.lean 70/95 commands 2231 -> 2228 (3) 93s {'pattern let': 3}
+OAI/M38.lean 80/95 commands 2314 -> 2311 (3) 93s {'pattern let': 3}
+OAI/M38.lean 90/95 commands 2372 -> 2369 (3) 93s {'pattern let': 3}
