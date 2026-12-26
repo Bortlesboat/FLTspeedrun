@@ -113,3 +113,4 @@ OAI/NumberTheory/Beal/Profile/RasterDensity.lean 110/116 commands 6786 -> 6622 (
 OAI/NumberTheory/Beal/Profile/RasterDensity.lean searched 116 of 116 commands: 6845 -> 6681 (164) in 2699s gain {'header': 89, 'close assumption': 2, 'span': 22, 'proof': 18, 'hint simpa': 5, 'this': 1, 'hint simp_all': 6, 'header proof': 16, 'drop step': 2, 'hint grind': 3} undone {'span': 2, 'close simpa': 1, 'close simp': 3, 'close simp_all': 1}
     {'full': 45892, 'full ms': 11954863, 'local': 23702, 'local ms': 1707633, 'span ok': 197, 'span': 56665, 'search': 261, 'search ms': 814375, 's header': 2513, 's closers': 4642, 's spans': 446, 's proofs': 290, 's drop': 28, 'tclose': 3278, 'tclose ms': 347588, 'time': 8, 'span full no': 133, 'proof hit': 15, 'header unusable': 5, 'undone': 7, 'item unusable': 2}
 OAI/NumberTheory/Beal/Profile/RasterDensity.lean part 1 of 3 finished
+OAI/M264.lean: loaded in 74s, 253 commands, errors 0
