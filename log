@@ -75,3 +75,8 @@ OAI/NumberTheory/Beal/WindowPrice/Existence.lean: loaded in 21s, 30 commands, er
 OAI/NumberTheory/Beal/WindowPrice/Existence.lean 10/12 commands 368 -> 368 (0) 21s {'pattern obtain': 3}
 OAI/NumberTheory/Beal/WindowPrice/Existence.lean memory 2.2 free 12.6 hung 0 at 25s
 OAI/NumberTheory/Beal/WindowPrice/Existence.lean memory 2.3 free 12.5 hung 0 at 145s
+OAI/NumberTheory/Beal/WindowPrice/Existence.lean memory 2.3 free 12.5 hung 0 at 265s
+OAI/NumberTheory/Beal/WindowPrice/Existence.lean searched 12 of 12 commands: 2726 -> 2688 (38) in 269s gain {'pattern obtain': 3, 'bullet': 4, 'pattern let': 24, 'fold typed': 4, 'this': 1} undone {}
+    {'local': 156, 'local ms': 266600, 'block unusable': 2, 'full': 5, 'full ms': 28430, 'try join': 12, 'try pattern obtain': 13, 'hit pattern obtain': 1, 'try have small': 4, 'try fold typed': 22, 'try bullet': 6, 'hit bullet': 4, 'try pattern let': 65, 'hit pattern let': 8, 'hit fold typed': 2, 'try unused have': 10, 'try this': 5, 'hit this': 1, 'try by exact': 2, 'no paths': 2}
+OAI/NumberTheory/Beal/WindowPrice/Existence.lean merge 0 tokens 2934 -> 2896 (38) errors 0 changed 0 bad 0 other 0 19s
+OAI/NumberTheory/Beal/WindowPrice/Existence.lean GD OK saved 38 of 2934 in 288s
