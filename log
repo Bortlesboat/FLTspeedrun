@@ -70,3 +70,4 @@ OAI/NumberTheory/Transcendence/Schanuel/TensorHeight/Signs.lean 60/92 commands 4
 OAI/NumberTheory/Transcendence/Schanuel/TensorHeight/Signs.lean 70/92 commands 4405 -> 4279 (126) 1646s {'span': 38, 'hint grind': 12, 'proof': 53, 'header': 21, 'header proof': 2}
 OAI/NumberTheory/Transcendence/Schanuel/TensorHeight/Signs.lean 80/92 commands 4529 -> 4403 (126) 1651s {'span': 38, 'hint grind': 12, 'proof': 53, 'header': 21, 'header proof': 2}
 OAI/NumberTheory/Transcendence/Schanuel/TensorHeight/Signs.lean 90/92 commands 4649 -> 4523 (126) 1681s {'span': 38, 'hint grind': 12, 'proof': 53, 'header': 21, 'header proof': 2}
+OAI/NumberTheory/Transcendence/Schanuel/TensorHeight/Signs.lean memory 5.7 free 9.2 hung 0 at 1710s
