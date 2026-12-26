@@ -102,3 +102,21 @@ files changed  12 files changed, 1059 insertions(+), 1475 deletions(-) tokens 57
 1113s 
 1113s Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
 1113s error: OAI/M31.lean:1423:8: (kernel) unknown constant 'OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.verifier_fast'
+1131s ⚠ [8978/8983] Built OAI.M208 (61s)
+1131s warning: OAI/M208.lean:86:45: Variable name `W` is not explicitly referenced.
+1131s 
+1131s Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+1131s   [apply] _W
+1131s 
+1131s Note: This linter can be disabled with `set_option linter.unusedVariables false`
+1131s warning: OAI/M208.lean:86:49: Variable name `x` is not explicitly referenced.
+1131s 
+1131s Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+1131s   [apply] _x
+1131s 
+1131s Note: This linter can be disabled with `set_option linter.unusedVariables false`
+1138s ⚠ [8979/8983] Built OAI.M205 (178s)
+1145s ⚠ [8980/8983] Built OAI.NumberTheory.Beal.Segre.Thermal (74s)
+1153s ⚠ [8981/8983] Built OAI.NumberTheory.Beal.WindowPrice.Existence (40s)
+1153s error: build failed
+BUILD NOT OK 1153 s
