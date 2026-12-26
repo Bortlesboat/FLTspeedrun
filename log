@@ -2,3 +2,5 @@ pkill: killing pid 857 failed: Operation not permitted
 pkill: killing pid 1277 failed: Operation not permitted
 OAI/NumberTheory/Beal/Cone/PriceModel.lean theorems 111 read 80 failed [] 37 s
 OAI/NumberTheory/Beal/Profile/RasterDensity.lean theorems 225 read 164 failed [] 78 s
+OAI/M264.lean theorems 64 read 38 failed [] 151 s
+OAI/NumberTheory/Beal/SpectralBound/Inequality.lean theorems 10 read 5 failed [] 121 s
