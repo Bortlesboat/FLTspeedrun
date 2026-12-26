@@ -10,3 +10,12 @@ OAI/M208.lean round 1 errors 0 28s
 CHK DONE 64s taken back 6 not good ['OAI/M41.lean']
 OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Arch.lean theorems 402 read 322 failed [] 107 s
 OAI/M278.lean theorems 69 read 41 failed [] 177 s
+OAI/M86.lean theorems 205 read 169 failed [] 223 s
+Traceback (most recent call last):
+  File "/mnt/w/cmd/tinfo2.py", line 84, in <module>
+    w = golf.Worker(rel, threads=4, path=os.path.abspath(src)); L = [c for c in w.cmds if c['proofs'] and not c['errs']]
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/w/cmd/golf.py", line 102, in __init__
+    assert self.info and self.info["op"] == "loaded", self.info
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: None
