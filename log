@@ -8,3 +8,4 @@ OAI/M93.lean 5 for ( «P» : «L».Raw «X» ) uses 2 V  total 25 tests 1073 180
 OAI/M93.lean 3 for ( hb : «L».probeCalculusValid b ) uses 2 V I  total 28 tests 1514 211s
 OAI/M93.lean 3 for ( «P» : «L».Raw «X» ) uses 2 SV E  total 31 tests 1522 215s
 OAI/M93.lean 3 for [ Finite.Each Y ] uses 2 V  total 34 tests 1533 216s
+OAI/M93.lean 1 for [ Fintype κ ] uses 2 SV E  total 35 tests 2683 269s
