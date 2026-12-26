@@ -19,7 +19,7 @@ for c in big:
     for i,s,f in fs:
         r=f.result(); stat[(r.get('why'),r.get('diff'))]+=1
         if not r['ok'] and len(bad)<14: bad.append((s[2],r,raw[s[0]:s[1]].decode()[:100]))
-    tl+=time.time()-t
+    tl+=time.time()-t; print(c['consts'][:1],c['ms'],'ms; steps',len(S),round(tb,1),round(tl,1),flush=True)
 print('commands',len(big),'base+steps',round(tb,1),'s; local',round(tl,1),'s'); print(stat)
 for b in bad: print(b)
 c=big[3]; k=c['i']; w.base(k,c['text']); w.send({'op':'steps','i':k}); st=w.q.get(timeout=900); raw=c['text'].encode()
