@@ -1,3 +1,0 @@
-OAI/M93.lean: loaded in 49s, 759 commands, errors 127
-HIT 155 -> 2 10ms instIsDirectedOrderElemChartIci :: by_contra! ;   tauto <= constructor intro ⟨d, hd⟩ he have : E «k» d ≤ «k» ∧ he.1 ≤ «k» apply Relation.church_rosser _ hd he.2 rintro c d e hd (h | g) use d, .refl, .«tail» w .single .i
-OAI/M93.lean memory 2.5 free 12.3 hung 0 at 53s
