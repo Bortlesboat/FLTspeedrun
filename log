@@ -71,3 +71,4 @@ lemmas in sight 321 switchable 321 commands 20 19s []
 OAI/M151.lean SD done 20 of 20 needs 3 with a stand-in 0 {'tests': 64} 156s
 OAI/NumberTheory/Beal/JetBounds/Taper.lean loaded 25 s 54 commands, errors 0
 lemmas in sight 324 switchable 324 commands 8 27s []
+OAI/NumberTheory/Beal/JetBounds/Taper.lean SD done 8 of 8 needs 5 with a stand-in 2 {'tests': 106} 50s
