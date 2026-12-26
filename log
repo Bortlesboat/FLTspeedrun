@@ -5,3 +5,9 @@ OAI/M149.lean memory 2.2 free 12.8 hung 0 at 45s
 OAI/M149.lean memory 2.4 free 12.5 hung 0 at 165s
 OAI/M149.lean memory 2.4 free 12.5 hung 0 at 285s
 OAI/M149.lean memory 2.4 free 12.5 hung 0 at 405s
+HIT 3136 -> 3 191ms Cone.Env.Signals.auxWin.congr_simp :: apply Exists.choose ;     tauto <= have gap : this F Y.taps 0 have add : R x y this x → this y → this B x y intro x y hx hy ε hε let mk «R» hx := hx _ hε.half_pos have := hy _ hε.half_pos use Max
+OAI/M149.lean searched 7 of 7 commands: 3967 -> 3967 (0) in 445s gain {} undone {'deep apply': 1}
+    {'local': 374, 'local ms': 53954, 'pairs': 29, 'pairs ms': 672962, 'pairs open': 565, 'pairs n': 3769, 'pairs cand': 1, 'pairs hit': 1, 'full': 1, 'full ms': 253, 'undone': 1}
+OAI/M149.lean part 0 of 1 finished
+OAI/NumberTheory/Beal/Cone/PriceModel.lean: loaded in 23s, 232 commands, errors 0
+OAI/NumberTheory/Beal/Cone/PriceModel.lean memory 2.2 free 12.7 hung 0 at 27s
