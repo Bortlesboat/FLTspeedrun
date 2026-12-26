@@ -5,4 +5,4 @@ BN=$(tail -1 cmd.sh | awk '{print $3}')
 while read f k n; do
   for j in $(seq 60); do timeout 14000 python3 -u gdrun.py $OUT/dp best7 13000 $f $k $n; [ $? = 75 ] || break; done
 done < dp$BN.txt
-# 1798314521 kk
+# 1798314522 mm
