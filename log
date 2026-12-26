@@ -1,44 +1,11 @@
-pkill: killing pid 874 failed: Operation not permitted
-pkill: killing pid 1204 failed: Operation not permitted
 
-real	0m4.002s
-user	0m2.277s
-sys	0m1.350s
+real	0m3.250s
+user	0m2.219s
+sys	0m1.226s
 == OAI.M278.lean
-OAI.M278.lean:101:0: warning: Definition `Calibration.Tree.Frame.card_slots_le` is a proposition; use `theorem` instead of `def`
-
-Note: This linter can be disabled with `set_option linter.defProp false`
-OAI.M278.lean:128:0: warning: Definition `Calibration.Tree.Frame.active_const` is a proposition; use `theorem` instead of `def`
-
-Note: This linter can be disabled with `set_option linter.defProp false`
-OAI.M278.lean:140:0: warning: Definition `Calibration.Tree.Frame.sound_erase` is a proposition; use `theorem` instead of `def`
-
-Note: This linter can be disabled with `set_option linter.defProp false`
-OAI.M278.lean:327:0: warning: Definition `Spectral.Input.Run.q_pos` is a proposition; use `theorem` instead of `def`
-
-Note: This linter can be disabled with `set_option linter.defProp false`
-OAI.M278.lean:348:0: warning: Definition `Spectral.Input.Run.Valid.band_len` is a proposition; use `theorem` instead of `def`
-
-Note: This linter can be disabled with `set_option linter.defProp false`
-OAI.M278.lean:405:43: error: Invalid `⟨...⟩` notation: The expected type `ℤ` has more than one constructor
-
-Note: This notation can only be used when the expected type is an inductive type with a single constructor
-OAI.M278.lean:408:54: error(lean.unknownIdentifier): Unknown identifier `this.trans`
-OAI.M278.lean:409:6: error: invalid `▸` notation, the equality
-  sq_abs (g₁.r (-5200) * (x₁ - y))
-has type 
-  |g₁.r (-5200) * (x₁ - y)| ^ 2 = (g₁.r (-5200) * (x₁ - y)) ^ 2
-but neither side of the equality is mentioned in the type
-  ?m.912 ≤ ?m.913
-OAI.M278.lean:409:40: error: could not synthesize default value for parameter 'h'' using tactics
-OAI.M278.lean:409:40: error: Expected type must not contain metavariables
-  1 ≤ ?m.915
-OAI.M278.lean:588:0: warning: Definition `Spectral.Input.xi_ne` is a proposition; use `theorem` instead of `def`
-
-Note: This linter can be disabled with `set_option linter.defProp false`
-OAI.M278.lean:793:29: error: could not synthesize default value for parameter 'h' using tactics
-OAI.M278.lean:793:29: error: unsolved goals
-case left
+OAI.M278.lean:1003:10: error: could not synthesize default value for parameter 'h' using tactics
+OAI.M278.lean:1003:10: error: unsolved goals
+case left.hx.hy.hx.hy.hx.hy.hx.h.a.a.a
 A₁ : Type
 inst✝⁵ : NFld A₁
 inst✝⁴ : IsGalois ℚ A₁
@@ -66,7 +33,6 @@ inst✝ : Nonempty A
 S : s.State q A
 ε U t : ℝ
 hε : ε ≤ 1
-hr : «S».Regular g ε
 hδ : ∃ n, ↑D ∣ «S».P.stage.δ ^ n
 ht : 0 ≤ t
 htU : t ≤ U
@@ -74,20 +40,34 @@ hU : U ≤ g.r 12000
 a : Nat.Act A₁ s.m := ⋯
 H : ℝ := ⋯
 N : ℕ := ⋯
-this✝ : NeZero (D ^ 2) := ⋯
-x : A
-i : s.m.calibrationLetter
-h : a.h i ∈ Set.Icc 0 (g.r 12000)
-this : «S».d x ∈ Set.Icc 0 (g.r 12000)
-⊢ «S».d x + a.h i ≤ g.r ?m.567
-OAI.M278.lean:793:29: error: could not synthesize default value for parameter 'h'' using tactics
-OAI.M278.lean:793:29: error: Expected type must not contain metavariables
-  ?m.567 ≤ 500000
-OAI.M278.lean:897:33: error(lean.unknownIdentifier): Unknown identifier `hd`
-OAI.M278.lean:947:82: error(lean.unknownIdentifier): Unknown identifier `hd`
-OAI.M278.lean:1003:10: error: could not synthesize default value for parameter 'h' using tactics
-OAI.M278.lean:1003:10: error: unsolved goals
-case left
+this✝³ : NeZero (D ^ 2) := ⋯
+hd : ∀ (x : A) (i : s.m.calibrationLetter), «S».d x + a.h i ∈ Set.Icc 0 H
+h : 0 < H
+hk : 0 < H * «S».κ
+R : Cone.Env.Test A₁ «S».P.env := ⋯
+hpf :
+  O.C.cost («S».oldMarks + «S».taps a + «S».reserve a N H) ≤
+    H * «S».κ * (Cone.Env.Test.fee «S».oldMarks / v.place.weight) +
+      (O.W v (H * «S».κ)).cost («S».oldMarks + «S».taps a + «S».reserve a N H)
+this✝² : 0 < «S».denom
+this✝¹ : «S».κ * Cone.Env.Test.fee «S».oldMarks / «S».denom ≤ g.r (-10000000)
+this✝ : 0 < s.band.len
+this : 0 < v.place.weight
+d_bounds✝ : ∀ (x : A), «S».d x ∈ Set.Icc 0 (g.r 12000)
+top✝ : «S».top = g.r 200000
+q_lo✝ : g.n 10000000 ≤ q
+q_hi✝ : q ≤ g.n 100000000
+eta✝ : «S».P.angle.η = g.r (-1000000000)
+width_le✝ : ∀ (i : A × s.m.calibrationLetter), («S».P.leaf i).width ≤ g.r 510000
+width_flat✝ :
+  ∀ (x : A) (i j : s.m.calibrationCoord), («S».P.leaf (x, Sum.inl i)).width = («S».P.leaf (x, Sum.inl j)).width
+shaped✝ : ∀ (i : A × s.m.calibrationLetter), («S».P.leaf i).Shaped ε
+count✝ : ∀ (x : A), («S».old x).card ≤ g.n 12000
+len✝ : ∀ (x : A), ∀ z ∈ «S».old x, z.band.len = s.band.len
+freq✝ : ∀ (x : A), ∀ z ∈ «S».old x, z.band.lo / «S».κ ∈ Set.Icc (Real.exp (g.r 49000)) (Real.exp (g.r 70000))
+⊢ g.r 12000 ≤ «S».top
+
+case left.hx.hy.hx.hy.hy.h.a.a.a
 A₁ : Type
 inst✝⁵ : NFld A₁
 inst✝⁴ : IsGalois ℚ A₁
@@ -119,9 +99,199 @@ hδ : ∃ n, ↑D ∣ «S».P.stage.δ ^ n
 ht : 0 ≤ t
 htU : t ≤ U
 hU : U ≤ g.r 12000
-a : Nat.Act A₁ s.m := s.actPure U t
-H : ℝ := g.r 500000
-N : ℕ := D ^ 2
-this✝⁴ : NeZero (D ^ 2) := { out := pow_ne_zero 2 hD }
-x : A
-i : s.m.calibrationLetter
+a : Nat.Act A₁ s.m := ⋯
+H : ℝ := ⋯
+N : ℕ := ⋯
+this✝³ : NeZero (D ^ 2) := ⋯
+hd : ∀ (x : A) (i : s.m.calibrationLetter), «S».d x + a.h i ∈ Set.Icc 0 H
+h : 0 < H
+hk : 0 < H * «S».κ
+R : Cone.Env.Test A₁ «S».P.env := ⋯
+hpf :
+  O.C.cost («S».oldMarks + «S».taps a + «S».reserve a N H) ≤
+    H * «S».κ * (Cone.Env.Test.fee «S».oldMarks / v.place.weight) +
+      (O.W v (H * «S».κ)).cost («S».oldMarks + «S».taps a + «S».reserve a N H)
+this✝² : 0 < «S».denom
+this✝¹ : «S».κ * Cone.Env.Test.fee «S».oldMarks / «S».denom ≤ g.r (-10000000)
+this✝ : 0 < s.band.len
+this : 0 < v.place.weight
+d_bounds✝ : ∀ (x : A), «S».d x ∈ Set.Icc 0 (g.r 12000)
+top✝ : «S».top = g.r 200000
+q_lo✝ : g.n 10000000 ≤ q
+q_hi✝ : q ≤ g.n 100000000
+eta✝ : «S».P.angle.η = g.r (-1000000000)
+width_le✝ : ∀ (i : A × s.m.calibrationLetter), («S».P.leaf i).width ≤ g.r 510000
+width_flat✝ :
+  ∀ (x : A) (i j : s.m.calibrationCoord), («S».P.leaf (x, Sum.inl i)).width = («S».P.leaf (x, Sum.inl j)).width
+shaped✝ : ∀ (i : A × s.m.calibrationLetter), («S».P.leaf i).Shaped ε
+count✝ : ∀ (x : A), («S».old x).card ≤ g.n 12000
+len✝ : ∀ (x : A), ∀ z ∈ «S».old x, z.band.len = s.band.len
+freq✝ : ∀ (x : A), ∀ z ∈ «S».old x, z.band.lo / «S».κ ∈ Set.Icc (Real.exp (g.r 49000)) (Real.exp (g.r 70000))
+⊢ g.r 12000 ≤ 2 * «S».P.angle.η
+
+case left.hx.hy.hy.h.a.a.a
+A₁ : Type
+inst✝⁵ : NFld A₁
+inst✝⁴ : IsGalois ℚ A₁
+inst✝³ : Profiles
+inst✝² : JetAPI A₁
+O : WindowPrice.System A₁
+s : Spectral.Input A₁
+v : FinPlace A₁
+y : Fin 2
+hv : s.taperAux v y
+g : OAI.NumberTheory.Beal.Rate
+hold :
+  ∀ {q : ℕ} {A : Type} [inst : Fintype A] [Nonempty A] («S» : s.State q A) {ε : ℝ},
+    «S».Regular g ε → ε ≤ 1 → «S».κ * Cone.Env.Test.fee «S».oldMarks / «S».denom ≤ g.r (-10000000)
+hw : g.r (-1) ≤ v.place.weight
+he : Module.finrank ℚ A₁ ≤ g.n 1
+hlen : s.band.len ≤ g.r 1
+D : ℕ
+hD : D ≠ 0
+hp : ↑v.resPrime ∣ D
+q : ℕ
+A : Type
+inst✝¹ : Fintype A
+inst✝ : Nonempty A
+S : s.State q A
+ε U t : ℝ
+hε : ε ≤ 1
+hδ : ∃ n, ↑D ∣ «S».P.stage.δ ^ n
+ht : 0 ≤ t
+htU : t ≤ U
+hU : U ≤ g.r 12000
+a : Nat.Act A₁ s.m := ⋯
+H : ℝ := ⋯
+N : ℕ := ⋯
+this✝³ : NeZero (D ^ 2) := ⋯
+hd : ∀ (x : A) (i : s.m.calibrationLetter), «S».d x + a.h i ∈ Set.Icc 0 H
+h : 0 < H
+hk : 0 < H * «S».κ
+R : Cone.Env.Test A₁ «S».P.env := ⋯
+hpf :
+  O.C.cost («S».oldMarks + «S».taps a + «S».reserve a N H) ≤
+    H * «S».κ * (Cone.Env.Test.fee «S».oldMarks / v.place.weight) +
+      (O.W v (H * «S».κ)).cost («S».oldMarks + «S».taps a + «S».reserve a N H)
+this✝² : 0 < «S».denom
+this✝¹ : «S».κ * Cone.Env.Test.fee «S».oldMarks / «S».denom ≤ g.r (-10000000)
+this✝ : 0 < s.band.len
+this : 0 < v.place.weight
+d_bounds✝ : ∀ (x : A), «S».d x ∈ Set.Icc 0 (g.r 12000)
+top✝ : «S».top = g.r 200000
+q_lo✝ : g.n 10000000 ≤ q
+q_hi✝ : q ≤ g.n 100000000
+eta✝ : «S».P.angle.η = g.r (-1000000000)
+width_le✝ : ∀ (i : A × s.m.calibrationLetter), («S».P.leaf i).width ≤ g.r 510000
+width_flat✝ :
+  ∀ (x : A) (i j : s.m.calibrationCoord), («S».P.leaf (x, Sum.inl i)).width = («S».P.leaf (x, Sum.inl j)).width
+shaped✝ : ∀ (i : A × s.m.calibrationLetter), («S».P.leaf i).Shaped ε
+count✝ : ∀ (x : A), («S».old x).card ≤ g.n 12000
+len✝ : ∀ (x : A), ∀ z ∈ «S».old x, z.band.len = s.band.len
+freq✝ : ∀ (x : A), ∀ z ∈ «S».old x, z.band.lo / «S».κ ∈ Set.Icc (Real.exp (g.r 49000)) (Real.exp (g.r 70000))
+⊢ g.r 12000 ≤ 6 * «S».P.angle.η
+OAI.M278.lean:1288:4: error: linarith failed to find a contradiction
+m : ℕ
+g₁ : OAI.NumberTheory.Beal.Rate
+K₂ K₁ : Type
+l : ℕ
+inst✝⁵ : NFld K₂
+s : Spectral.Input K₂
+C : WindowPrice.TestPrice K₂
+ε : ℝ
+inst✝⁴ : Fintype K₁
+J : Type
+r : s.Run «C» m g₁ ε
+x : Calibration.Tree.Node K₂ K₁ «J»
+inst✝³ : DecidableEq K₁
+inst✝² : Fintype «J»
+inst✝¹ : IsGalois ℚ K₂
+inst✝ : Nonempty K₁
+hx : r.Valid l x
+j : «J»
+tag : «J» → ℕ
+hh :
+  (∀ (j : «J»), tag j < l ∧ (x.f.reb j).slot.band = s.treeBand g₁ (tag j)) ∧
+    Function.Injective fun j => (tag j, (x.f.reb j).slot.σ)
+h : tag j < l ∧ (x.f.reb j).slot.band = s.treeBand g₁ (tag j)
+this : tag j ≤ g₁.n 10000
+a✝ : (g₁.r 10000 - ↑(tag j)) * g₁.r 50000 + Real.log s.band.lo < -g₁.r 70000
+⊢ False
+failed
+OAI.M278.lean:1298:62: error: could not synthesize default value for parameter 'h'' using tactics
+OAI.M278.lean:1298:62: error: Tactic `decide` proved that the proposition
+  50000 ≤ 1
+is false
+OAI.M278.lean:1300:47: error: mod_cast has type
+  g₁.r 1 ≤ g₁.r 50000
+but is expected to have type
+  t + 1 ≤ l
+OAI.M278.lean:1302:4: error: Tactic `tauto` failed
+
+case inl
+m : ℕ
+g₁ : OAI.NumberTheory.Beal.Rate
+K₂ K₁ : Type
+l : ℕ
+inst✝⁵ : NFld K₂
+s : Spectral.Input K₂
+C : WindowPrice.TestPrice K₂
+ε : ℝ
+inst✝⁴ : Fintype K₁
+J : Type
+r : s.Run «C» m g₁ ε
+x : Calibration.Tree.Node K₂ K₁ «J»
+inst✝³ : DecidableEq K₁
+inst✝² : Fintype «J»
+inst✝¹ : IsGalois ℚ K₂
+inst✝ : Nonempty K₁
+hx : r.Valid l x
+j k : «J»
+hjk : j ≠ «k»
+tag : «J» → ℕ
+this✝ : ∀ (j : «J»), tag j < l ∧ (x.f.reb j).slot.band = s.treeBand g₁ (tag j)
+hi : Function.Injective fun j => (tag j, (x.f.reb j).slot.σ)
+apart : ∀ {t l : ℕ}, g₁.r 1 ≤ g₁.r 50000 → (s.treeBand g₁ l).hi ≤ (s.treeBand g₁ t).lo
+this : ?m.742 < tag «k»
+⊢ s.treeBand g₁ (tag j) = s.treeBand g₁ (tag «k») ∧ ¬(x.f.reb j).slot.σ = (x.f.reb «k»).slot.σ ∨
+    (s.treeBand g₁ (tag j)).hi ≤ (s.treeBand g₁ (tag «k»)).lo ∨
+      (s.treeBand g₁ (tag «k»)).hi ≤ (s.treeBand g₁ (tag j)).lo
+OAI.M278.lean:1544:4: error: linarith failed to find a contradiction
+case hbc
+K₂ : Type
+inst✝¹ : NFld K₂
+C : WindowPrice.TestPrice K₂
+inst✝ : IsGalois ℚ K₂
+s : Spectral.Input K₂
+width : Function.API fun {«X»} [Finite «X»] [Nonempty «X»] {A} => «C».cost
+sweep :
+  ∀ᶠ (g : OAI.NumberTheory.Beal.Rate) in Filter.atTop,
+    OAI.NumberTheory.Beal.Rate.SweepUpper K₂ g fun {«X»} [Finite «X»] [Nonempty «X»] {e} => «C».cost
+D : ℕ
+hD : 1 < D
+hL : 1 ≤ Real.log ↑D
+ε : ℝ
+hε : 0 < ε
+g : OAI.NumberTheory.Beal.Rate
+b : s.Bounds D g
+sw : OAI.NumberTheory.Beal.Rate.SweepUpper K₂ g fun {«X»} [Finite «X»] [Nonempty «X»] {e} => «C».cost
+f✝ : ∃ «F», «F».Good (fun {«X»} [Finite «X»] [Nonempty «X»] {A} => «C».cost) g D ε
+this : s.Run «C» D g ε :=
+  { fam := f✝.choose, good := ⋯, one := hD, log_one := hL, bounds := b, width := width, sweep := ⋯ }
+auxLemma :
+  ∀ (s : ℕ → Set ℝ) (b τ : ℝ) (n : ℕ),
+    (∃ x ∈ s 0, b ≤ x) → (∀ x ∈ s n, x < b + ↑n * τ) → ∃ l < n, ∃ x ∈ s l, ∀ y ∈ s (l + 1), y ≤ x + τ
+A J : Type
+f : Fintype A
+d : DecidableEq A
+ne : Nonempty A
+fj : Fintype «J»
+x : Calibration.Tree.Node K₂ A «J»
+hx : this.Valid (g.n 10000) x
+a✝ : -g.r (-10000) + g.r ↑10000 * g.r (-2000) ≤ g.r 7500
+⊢ False
+failed
+
+real	0m23.355s
+user	0m37.191s
+sys	0m1.281s
