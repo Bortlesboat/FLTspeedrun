@@ -2545,3 +2545,84 @@ Hint: The binding can be removed (if unused) or named `_` (if used implicitly). 
   [apply] _j
 
 Note: This linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [8981/8991] Built OAI.M149 (90s)
+warning: OAI/M149.lean:11:0: Definition `AlgEquiv.tapped_conj` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+info: OAI/M149.lean:55:0: Error in Linarith.normalizeDenominatorsLHS: Expr.rewrite may not produce subgoals.
+warning: OAI/M149.lean:459:10: This simp argument is unused:
+  Cone.Env.Signals.neutralSubstitutionSignal
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [e]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [8982/8991] Built OAI.M278 (103s)
+warning: OAI/M278.lean:100:0: Definition `Calibration.Tree.Frame.card_slots_le` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/M278.lean:127:0: Definition `Calibration.Tree.Frame.active_const` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/M278.lean:139:0: Definition `Calibration.Tree.Frame.sound_erase` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/M278.lean:327:0: Definition `Spectral.Input.Run.q_pos` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/M278.lean:348:0: Definition `Spectral.Input.Run.Valid.band_len` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/M278.lean:582:0: Definition `Spectral.Input.xi_ne` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/M278.lean:956:14: Try this: intro _ _
+warning: OAI/M278.lean:956:14: Try this: intro _ _
+warning: OAI/M278.lean:1097:24: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: OAI/M278.lean:1212:0: Definition `LE.le.level_r` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/M278.lean:1311:0: Definition `Spectral.Input.Run.Chosen.regular` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/M278.lean:1474:63: This simp argument is unused:
+  Fintype.sum_empty
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [← this.f.active_const, Calibration.Tree.Frame.row, -Fintype.sum_sum_type]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+info: OAI/M278.lean:1435:6: Try this:
+  [apply] rwa [Spectral.Input.Run.gap, sub_le_iff_le_add', Spectral.Input.Run.price,
+    (by
+      rw [Nat.SweepData.test, Spectral.Input.Move.test,
+        (by
+          funext i
+          dsimp [Spectral.Input.Run.data, Spectral.Input.Run.child]
+          rw [Calibration.Tree.Frame.slots_tensor, Spectral.Input.Move.slots]
+          split
+          rfl
+          abel : V r.data _ slots = if a.mark then «S».oldSlots + «S».newSlots else «S».oldSlots)]
+      split
+      simp [Nat.Packet.markers, Finset.sum_add_distrib]
+      rfl
+      rfl : V r.data(W r.child l x a)test = a.test «S»)] at this
+⚠ [8983/8991] Built OAI.M31 (152s)
+warning: OAI/M31.lean:222:0: Definition `LE.le.hostTestBit_hi` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/M31.lean:337:59: Variable name `x` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _x
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: OAI/M31.lean:337:61: Variable name `t` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _t
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: OAI/M31.lean:582:6: `if_pos` has been deprecated: Use `ite_eq_left` instead
