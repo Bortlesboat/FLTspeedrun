@@ -1,16 +1,2 @@
 pkill: killing pid 864 failed: Operation not permitted
 pkill: killing pid 1248 failed: Operation not permitted
-               total        used        free      shared  buff/cache   available
-Mem:              15           0           7           0           7          14
-Swap:              2           0           2
-kept a copy 2 s
-files changed  56 files changed, 7200 insertions(+), 7917 deletions(-) tokens 549155 -> 543625 5530
-65s ⚠ [8933/8991] Built OAI.NumberTheory.Beal.Mean.Refine (50s)
-67s ⚠ [8934/8991] Built OAI.NumberTheory.Transcendence.Shared.SpectralBooks.Fermion (52s)
-69s ⚠ [8935/8991] Built OAI.NumberTheory.ExtendedRiemannHypothesis.Price.Arch (53s)
-74s ⚠ [8936/8991] Built OAI.NumberTheory.Transcendence.Tensor.WireGeometry.Comparison (59s)
-84s ⚠ [8937/8991] Built OAI.NumberTheory.Beal.Cone.PriceModel (15s)
-100s ⚠ [8938/8991] Built OAI.M83 (16s)
-112s ✔ [8939/8991] Built OAI.M74 (28s)
-114s ⚠ [8940/8991] Built OAI.NumberTheory.Beal.Gauss.Sign (30s)
-152s ⚠ [8941/8991] Built OAI.M86 (37s)
