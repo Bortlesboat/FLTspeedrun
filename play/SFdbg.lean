@@ -2379,7 +2379,7 @@ theorem _root_.PatchImpliesCompression.assemblyStep
   apply le_trans _ <| Nat.pow_le_pow_right By.decide <| hlo r
   rw [Grammar.Params.cap, Nat.paramsArea]
   have := show e ≤ s.T by omega
-  (apply By.bounds; on_goal 1 => (repeat' first | (trace "0"; show _ ≤ 2 ^ 5000; decide) | (trace "1"; exact le_rfl) | (trace "2"; apply OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.epow) | (trace "3"; apply OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.emul) | (trace "4"; apply OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.eadd) | (trace "5"; rw [Nat.succ_eq_add_one]) | (trace "6"; apply le_trans; assumption) | (trace "7"; exact Nat.lt_two_pow_self.le)); all_goals exact By.bound)
+  (apply By.bounds; on_goal 1 => (repeat' (trace_state; first | (trace "0"; show _ ≤ 2 ^ 5000; decide) | (trace "1"; exact le_rfl) | (trace "2"; apply OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.epow) | (trace "3"; apply OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.emul) | (trace "4"; apply OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.eadd) | (trace "5"; rw [Nat.succ_eq_add_one]) | (trace "6"; apply le_trans; assumption) | (trace "7"; exact Nat.lt_two_pow_self.le))); all_goals exact By.bound)
   intro r
   exact hw.choose_spec _ <| le_trans By.omega F hlo r K trans by
     unfold Nat.patchBits

@@ -7,7 +7,7 @@ a,b=tac.split('theorem _root_.By.bounds'); a=a[:a.index(" (h' : n ≤ m")]; b=b[
 R1=rules(a); R2=rules(b); R1[-1]=R1[-1].rstrip(')'); R2[-1]=R2[-1].rstrip(')')
 def tr(R): return ' | '.join('(trace "%d"; %s)'%(i, r) for i,r in enumerate(R))
 T1='(apply By.bound; on_goal 1 => (constructor <;> repeat\' first | '+tr(R1)+'); all_goals decide)'
-T2='(apply By.bounds; on_goal 1 => (repeat\' first | '+tr(R2)+'); all_goals exact By.bound)'
+T2='(apply By.bounds; on_goal 1 => (repeat\' (trace_state; first | '+tr(R2)+')); all_goals exact By.bound)'
 L=open(sys.argv[1],encoding='utf8').read().split('\n')
 for x in map(int,sys.argv[3:]):
     l=L[x-1]
