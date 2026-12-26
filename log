@@ -120,3 +120,111 @@ Traceback (most recent call last):
     assert self.info and self.info["op"] == "loaded", self.info
            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 AssertionError: None
+lean says: /mnt/w/cmd/Golf.lean:674:29: error(lean.unknownIdentifier): Unknown constant `Nonempty.some`
+Traceback (most recent call last):
+  File "/mnt/w/cmd/inl2.py", line 515, in <module>
+    if __name__ == '__main__': main()
+                               ^^^^^^
+  File "/mnt/w/cmd/inl2.py", line 455, in main
+    t0 = time.time(); w = golf.Worker(rel, threads=int(os.environ.get('GOLF_THREADS', '3')), path=os.path.abspath(src)); log = open(os.path.join(out, dot + '.jsonl'), 'w', encoding='utf-8'); lk = threading.Lock(); st = collections.Counter()
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/w/cmd/golf.py", line 102, in __init__
+    assert self.info and self.info["op"] == "loaded", self.info
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: None
+lean says: /mnt/w/cmd/Golf.lean:674:29: error(lean.unknownIdentifier): Unknown constant `Nonempty.some`
+Traceback (most recent call last):
+  File "/mnt/w/cmd/inl2.py", line 515, in <module>
+    if __name__ == '__main__': main()
+                               ^^^^^^
+  File "/mnt/w/cmd/inl2.py", line 455, in main
+    t0 = time.time(); w = golf.Worker(rel, threads=int(os.environ.get('GOLF_THREADS', '3')), path=os.path.abspath(src)); log = open(os.path.join(out, dot + '.jsonl'), 'w', encoding='utf-8'); lk = threading.Lock(); st = collections.Counter()
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/w/cmd/golf.py", line 102, in __init__
+    assert self.info and self.info["op"] == "loaded", self.info
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: None
+lean says: /mnt/w/cmd/Golf.lean:674:29: error(lean.unknownIdentifier): Unknown constant `Nonempty.some`
+Traceback (most recent call last):
+  File "/mnt/w/cmd/inl2.py", line 515, in <module>
+    if __name__ == '__main__': main()
+                               ^^^^^^
+  File "/mnt/w/cmd/inl2.py", line 455, in main
+    t0 = time.time(); w = golf.Worker(rel, threads=int(os.environ.get('GOLF_THREADS', '3')), path=os.path.abspath(src)); log = open(os.path.join(out, dot + '.jsonl'), 'w', encoding='utf-8'); lk = threading.Lock(); st = collections.Counter()
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/w/cmd/golf.py", line 102, in __init__
+    assert self.info and self.info["op"] == "loaded", self.info
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: None
+lean says: /mnt/w/cmd/Golf.lean:674:29: error(lean.unknownIdentifier): Unknown constant `Nonempty.some`
+Traceback (most recent call last):
+  File "/mnt/w/cmd/inl2.py", line 515, in <module>
+    if __name__ == '__main__': main()
+                               ^^^^^^
+  File "/mnt/w/cmd/inl2.py", line 455, in main
+    t0 = time.time(); w = golf.Worker(rel, threads=int(os.environ.get('GOLF_THREADS', '3')), path=os.path.abspath(src)); log = open(os.path.join(out, dot + '.jsonl'), 'w', encoding='utf-8'); lk = threading.Lock(); st = collections.Counter()
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/w/cmd/golf.py", line 102, in __init__
+    assert self.info and self.info["op"] == "loaded", self.info
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: None
+lean says: /mnt/w/cmd/Golf.lean:674:29: error(lean.unknownIdentifier): Unknown constant `Nonempty.some`
+Traceback (most recent call last):
+  File "/mnt/w/cmd/inl2.py", line 515, in <module>
+    if __name__ == '__main__': main()
+                               ^^^^^^
+  File "/mnt/w/cmd/inl2.py", line 455, in main
+    t0 = time.time(); w = golf.Worker(rel, threads=int(os.environ.get('GOLF_THREADS', '3')), path=os.path.abspath(src)); log = open(os.path.join(out, dot + '.jsonl'), 'w', encoding='utf-8'); lk = threading.Lock(); st = collections.Counter()
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/w/cmd/golf.py", line 102, in __init__
+    assert self.info and self.info["op"] == "loaded", self.info
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: None
+lean says: /mnt/w/cmd/Golf.lean:674:29: error(lean.unknownIdentifier): Unknown constant `Nonempty.some`
+Traceback (most recent call last):
+  File "/mnt/w/cmd/inl2.py", line 515, in <module>
+    if __name__ == '__main__': main()
+                               ^^^^^^
+  File "/mnt/w/cmd/inl2.py", line 455, in main
+    t0 = time.time(); w = golf.Worker(rel, threads=int(os.environ.get('GOLF_THREADS', '3')), path=os.path.abspath(src)); log = open(os.path.join(out, dot + '.jsonl'), 'w', encoding='utf-8'); lk = threading.Lock(); st = collections.Counter()
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/w/cmd/golf.py", line 102, in __init__
+    assert self.info and self.info["op"] == "loaded", self.info
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: None
+lean says: /mnt/w/cmd/Golf.lean:674:29: error(lean.unknownIdentifier): Unknown constant `Nonempty.some`
+Traceback (most recent call last):
+  File "/mnt/w/cmd/inl2.py", line 515, in <module>
+    if __name__ == '__main__': main()
+                               ^^^^^^
+  File "/mnt/w/cmd/inl2.py", line 455, in main
+    t0 = time.time(); w = golf.Worker(rel, threads=int(os.environ.get('GOLF_THREADS', '3')), path=os.path.abspath(src)); log = open(os.path.join(out, dot + '.jsonl'), 'w', encoding='utf-8'); lk = threading.Lock(); st = collections.Counter()
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/w/cmd/golf.py", line 102, in __init__
+    assert self.info and self.info["op"] == "loaded", self.info
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: None
+lean says: /mnt/w/cmd/Golf.lean:674:29: error(lean.unknownIdentifier): Unknown constant `Nonempty.some`
+Traceback (most recent call last):
+  File "/mnt/w/cmd/inl2.py", line 515, in <module>
+    if __name__ == '__main__': main()
+                               ^^^^^^
+  File "/mnt/w/cmd/inl2.py", line 455, in main
+    t0 = time.time(); w = golf.Worker(rel, threads=int(os.environ.get('GOLF_THREADS', '3')), path=os.path.abspath(src)); log = open(os.path.join(out, dot + '.jsonl'), 'w', encoding='utf-8'); lk = threading.Lock(); st = collections.Counter()
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/w/cmd/golf.py", line 102, in __init__
+    assert self.info and self.info["op"] == "loaded", self.info
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: None
+lean says: /mnt/w/cmd/Golf.lean:674:29: error(lean.unknownIdentifier): Unknown constant `Nonempty.some`
+Traceback (most recent call last):
+  File "/mnt/w/cmd/inl2.py", line 515, in <module>
+    if __name__ == '__main__': main()
+                               ^^^^^^
+  File "/mnt/w/cmd/inl2.py", line 455, in main
+    t0 = time.time(); w = golf.Worker(rel, threads=int(os.environ.get('GOLF_THREADS', '3')), path=os.path.abspath(src)); log = open(os.path.join(out, dot + '.jsonl'), 'w', encoding='utf-8'); lk = threading.Lock(); st = collections.Counter()
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/w/cmd/golf.py", line 102, in __init__
+    assert self.info and self.info["op"] == "loaded", self.info
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: None
