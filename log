@@ -18,3 +18,6 @@ STUCK local '        let f i := S.P.sig fee j.1 w .inl .inl ..'
 STUCK local '        let f i := S.P.sig fee w .inl .inl i b j.2'
 STUCK local '        let f i := .inl i b j.2'
 STUCK local '        apply .trans'
+STUCK local '        have :=\n          this.integral_mono_on intervalIntegrable_const Res hi μ t ht le_rfl.add_le_add <| mul_le_mul By.grind F exp_le_exp.mpr ht.2\n              By.positivity hd.le'
+STUCK local '        have :=\n          this.integral_mono_on intervalIntegrable_const Res hi μ t ht sub_le_iff_le_add.mpr <| mul_le_mul By.grind F exp_le_exp.mpr ht.2\n              By.positivity hd.le'
+STUCK local '        have :=\n          this.integral_mono_on intervalIntegrable_const Res hi μ t ht sub_le_iff_le_add.mpr <|\n            mul_le_mul By.grind F exp_le_exp.mpr ht.2\n              By.positivity hd
