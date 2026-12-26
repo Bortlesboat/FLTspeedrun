@@ -4,3 +4,12 @@ OAI/M208.lean: loaded in 33s, 216 commands, errors 1
 OAI/M208.lean memory 2.3 free 12.9 hung 0 at 37s
 OAI/M208.lean 10/109 commands 5510 -> 5405 (105) 108s {'fold typed': 33, 'have small': 3, 'this': 3, 'pattern let': 18, 'pattern obtain': 11, 'join': 3, 'bullet': 1, 'pattern intro': 2, 'fold plain': 30}
 OAI/M208.lean 20/109 commands 7820 -> 7715 (105) 118s {'fold typed': 33, 'have small': 3, 'this': 3, 'pattern let': 18, 'pattern obtain': 11, 'join': 3, 'bullet': 1, 'pattern intro': 2, 'fold plain': 30}
+OAI/M208.lean 30/109 commands 9203 -> 9061 (142) 125s {'fold typed': 35, 'have small': 3, 'this': 3, 'pattern let': 44, 'pattern obtain': 17, 'join': 4, 'bullet': 1, 'pattern intro': 2, 'fold plain': 31}
+OAI/M208.lean 40/109 commands 10012 -> 9870 (142) 128s {'fold typed': 35, 'have small': 3, 'this': 3, 'pattern let': 44, 'pattern obtain': 17, 'join': 4, 'bullet': 1, 'pattern intro': 2, 'fold plain': 31}
+OAI/M208.lean 50/109 commands 10558 -> 10400 (158) 130s {'fold typed': 35, 'have small': 3, 'this': 3, 'pattern let': 54, 'pattern obtain': 23, 'join': 4, 'bullet': 1, 'pattern intro': 2, 'fold plain': 31}
+OAI/M208.lean 60/109 commands 10940 -> 10774 (166) 132s {'fold typed': 35, 'have small': 3, 'this': 3, 'pattern let': 61, 'pattern obtain': 23, 'join': 4, 'bullet': 1, 'pattern intro': 2, 'fold plain': 31}
+OAI/M208.lean 70/109 commands 11336 -> 11169 (167) 132s {'fold typed': 35, 'have small': 3, 'this': 3, 'pattern let': 62, 'pattern obtain': 23, 'join': 4, 'bullet': 1, 'pattern intro': 2, 'fold plain': 31}
+OAI/M208.lean 80/109 commands 11657 -> 11490 (167) 133s {'fold typed': 35, 'have small': 3, 'this': 3, 'pattern let': 62, 'pattern obtain': 23, 'join': 4, 'bullet': 1, 'pattern intro': 2, 'fold plain': 31}
+OAI/M208.lean 90/109 commands 11871 -> 11704 (167) 133s {'fold typed': 35, 'have small': 3, 'this': 3, 'pattern let': 62, 'pattern obtain': 23, 'join': 4, 'bullet': 1, 'pattern intro': 2, 'fold plain': 31}
+OAI/M208.lean 100/109 commands 12038 -> 11871 (167) 133s {'fold typed': 35, 'have small': 3, 'this': 3, 'pattern let': 62, 'pattern obtain': 23, 'join': 4, 'bullet': 1, 'pattern intro': 2, 'fold plain': 31}
+OAI/M208.lean memory 2.3 free 12.8 hung 0 at 157s
