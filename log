@@ -48,3 +48,5 @@ BrokenPipeError: [Errno 32] Broken pipe
     self.p.stdin.write((json.dumps(m, ensure_ascii=False) + "\n").encode("utf-8"))
 BrokenPipeError: [Errno 32] Broken pipe
 
+OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Envelope/Close.lean loaded 85 s 201 commands, errors 0
+lemmas in sight 212 switchable 212 commands 43 88s []
