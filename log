@@ -24,3 +24,5 @@ BrokenPipeError: [Errno 32] Broken pipe
 BrokenPipeError: [Errno 32] Broken pipe
 
 
+OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Arch.lean loaded 45 s 799 commands, errors 0
+lemmas in sight 73 switchable 73 commands 155 45s []
