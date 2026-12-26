@@ -76,3 +76,7 @@ OAI/NumberTheory/Beal/Profile/Saturation.lean: loaded in 15s, 23 commands, error
 OAI/NumberTheory/Beal/Profile/Saturation.lean memory 2.2 free 13.0 hung 0 at 19s
 OAI/NumberTheory/Beal/Profile/Saturation.lean memory 2.4 free 12.8 hung 0 at 139s
 OAI/NumberTheory/Beal/Profile/Saturation.lean memory 2.3 free 12.9 hung 0 at 259s
+OAI/NumberTheory/Beal/Profile/Saturation.lean searched 7 of 7 commands: 2176 -> 2160 (16) in 268s gain {'pattern let': 4, 'fold typed': 4, 'pattern intro': 7, 'bullet': 1} undone {}
+    {'local': 21, 'local ms': 2753, 'block unusable': 7, 'full': 106, 'full ms': 425988, 'try join': 16, 'try unused have': 8, 'try pattern let': 39, 'hit pattern let': 2, 'try pattern obtain': 6, 'try have small': 2, 'try fold typed': 38, 'hit fold typed': 2, 'try pattern intro': 4, 'hit pattern intro': 1, 'try bullet': 1, 'hit bullet': 1}
+OAI/NumberTheory/Beal/Profile/Saturation.lean merge 0 tokens 2371 -> 2355 (16) errors 0 changed 0 bad 0 other 0 13s
+OAI/NumberTheory/Beal/Profile/Saturation.lean GD OK saved 16 of 2371 in 282s
