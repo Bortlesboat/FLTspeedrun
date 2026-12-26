@@ -5,3 +5,4 @@ Mem:              15           0           7           0           8          14
 Swap:             14           0          14
 kept a copy 2 s
 files changed  56 files changed, 7200 insertions(+), 7917 deletions(-) tokens 549155 -> 543625 5530
+67s ⚠ [8933/8991] Built OAI.NumberTheory.Beal.Mean.Refine (59s)
