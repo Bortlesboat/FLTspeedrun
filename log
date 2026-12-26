@@ -20,3 +20,5 @@ STUCK local '      let «mk» (d : Dart «V») : Dart w «W» «p» d.1 := fee G
 STUCK local '      let «mk» (d : Dart «V») := fee G .«mk» _ rfl d.2'
 STUCK local '      let «mk» (d : Dart «V») : Dart w «W» G .«mk» _ rfl d.2'
 STUCK local '      let «mk» (d : Dart «V») : Dart fee G .«mk» _ rfl d.2'
+STUCK local '      let «mk» (d : Dart «V») : Dart w G .«mk» _ rfl d.2'
+STUCK local '      let := LinearMap.pi ν F «mk» d comp <| piece _'
