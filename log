@@ -27,3 +27,5 @@ BrokenPipeError: [Errno 32] Broken pipe
 OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Arch.lean loaded 45 s 799 commands, errors 0
 lemmas in sight 73 switchable 73 commands 155 45s []
 OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Arch.lean SD done 155 of 155 needs 61 with a stand-in 9 {'tests': 901} 125s
+OAI/M96.lean loaded 72 s 419 commands, errors 0
+lemmas in sight 219 switchable 219 commands 97 73s []
