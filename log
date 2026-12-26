@@ -1,2 +1,7 @@
 pkill: killing pid 879 failed: Operation not permitted
 pkill: killing pid 1239 failed: Operation not permitted
+OAI/M93.lean: loaded in 48s, 759 commands, errors 0
+OAI/M93.lean known commands 26
+OAI/M93.lean searched 26 of 499 commands: 5919 -> 5754 (165) in 49s gain {} undone {}
+    {}
+OAI/M93.lean memory 0.0 free 99.0 hung 0 at 101s
