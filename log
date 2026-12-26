@@ -116,3 +116,4 @@ OAI/M40.lean memory 5.6 free 9.1 hung 0 at 884s
 OAI/M40.lean memory 5.6 free 9.1 hung 0 at 1004s
 OAI/M40.lean memory 5.6 free 9.1 hung 0 at 1124s
 OAI/M40.lean memory 5.5 free 9.1 hung 0 at 1244s
+OAI/M40.lean 10/118 commands 2718 -> 2685 (33) 1294s {'proof': 20, 'hint simp_all': 4, 'hint grind': 3, 'this': 2, 'span': 28, 'close grind': 64, 'header': 4, 'hint apply': 6}
