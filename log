@@ -1,3 +1,8 @@
 pkill: killing pid 1061 failed: Operation not permitted
 pkill: killing pid 1551 failed: Operation not permitted
 OAI/M147.lean results for 5 commands 3167 -> 3090 77
+OAI/M147.lean: loaded in 64s, 284 commands, errors 0
+OAI/M147.lean results from elsewhere 5 known now 5
+OAI/M147.lean searched 5 of 167 commands: 3167 -> 3090 (77) in 64s gain {} undone {}
+    {}
+OAI/M147.lean memory 0.0 free 99.0 hung 0 at 132s
