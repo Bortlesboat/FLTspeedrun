@@ -1,3 +1,4 @@
 pkill: killing pid 864 failed: Operation not permitted
 pkill: killing pid 1248 failed: Operation not permitted
 OAI/M203.lean loaded 28s
+OAI/M203.lean commands 12 places 27 worked 7 in 55s {'sites': 27, 'done': 7}
