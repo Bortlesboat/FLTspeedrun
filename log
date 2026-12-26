@@ -5,3 +5,6 @@ OAI/M208.lean known commands 6
 OAI/M208.lean searched 6 of 110 commands: 4422 -> 4272 (150) in 27s gain {} undone {}
     {}
 OAI/M208.lean memory 0.0 free 99.0 hung 0 at 58s
+OAI/M208.lean merge 0 tokens 15025 -> 14875 (150) errors 2 changed 1 bad 2 other 0 27s
+     1747 Application type mismatch: The argument   hx has type   0 < x of sort `Prop` but is expected to have type   ℝ of sort `Type` in the application   Nat.Primes.LocalModel.boseImplRatio_bound this I hx
+     1748 Application type mismatch: The argument   hx has type   0 < x of sort `Prop` but is expected to have type   ℝ of sort `Type` in the application   Nat.Primes.LocalModel.boseImplRatio_bound this I hx
