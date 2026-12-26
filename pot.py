@@ -34,3 +34,8 @@ for f,kw,nm,st,p,at in D:
     k=('thm','attr' if at else '',min(n,8)); G[k][0]+=1; G[k][1]+=st+p+1; G[k][2]+=max(0,g)
 for k in sorted(G): print(k,G[k])
 print('sum of possible',sum(v[2] for k,v in G.items()), 'without attributes', sum(v[2] for k,v in G.items() if k[1]==''))
+
+print('--- never named')
+for f,kw,nm,st,p,at in sorted(D,key=lambda z:-(z[3]+z[4])):
+    if tok[nm]==0 and kw in('theorem','lemma') and not at: print(f,nm,st,p)
+print('--- attr', [(nm,st+p) for f,kw,nm,st,p,at in D if tok[nm]==0 and at][:20])
