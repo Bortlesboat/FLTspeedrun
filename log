@@ -34,3 +34,6 @@ lemmas in sight 176 switchable 176 commands 1 39s []
 OAI/NumberTheory/Beal/Cyclic/Bridge.lean SD done 1 of 1 needs 2 with a stand-in 0 {'tests': 34} 650s
 OAI/NumberTheory/Beal/Mean/Refine.lean loaded 24 s 35 commands, errors 0
 lemmas in sight 2 switchable 2 commands 9 24s []
+OAI/NumberTheory/Beal/Mean/Refine.lean SD done 9 of 9 needs 1 with a stand-in 0 {'tests': 12} 38s
+OAI/NumberTheory/Beal/PowerPrice/Zoom.lean loaded 15 s 35 commands, errors 0
+lemmas in sight 201 switchable 201 commands 5 15s []
