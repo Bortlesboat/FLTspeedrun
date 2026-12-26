@@ -14,3 +14,5 @@ OAI/NumberTheory/Transcendence/Tensor/WireGeometry/Comparison.lean theorems 62 r
 OAI/M237.lean theorems 15 read 8 failed [] 129 s
 OAI/M246.lean theorems 15 read 6 failed [] 110 s
 OAI/M176.lean theorems 34 read 29 failed [] 82 s
+OAI/M83.lean theorems 138 read 119 failed [] 56 s
+OAI/M248.lean theorems 33 read 24 failed [] 128 s
