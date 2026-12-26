@@ -60,3 +60,4 @@ OAI/M226.lean 140/174 commands 14687 -> 14429 (258) 581s {'pattern obtain': 58, 
 OAI/M226.lean 150/174 commands 14862 -> 14604 (258) 581s {'pattern obtain': 58, 'pattern let': 128, 'pattern intro': 32, 'pattern rintro': 14, 'fold plain': 3, 'this': 1, 'have small': 2, 'join': 4, 'fold typed': 14}
 OAI/M226.lean 160/174 commands 15008 -> 14750 (258) 581s {'pattern obtain': 58, 'pattern let': 128, 'pattern intro': 32, 'pattern rintro': 14, 'fold plain': 3, 'this': 1, 'have small': 2, 'join': 4, 'fold typed': 14}
 OAI/M226.lean 170/174 commands 15129 -> 14871 (258) 582s {'pattern obtain': 58, 'pattern let': 128, 'pattern intro': 32, 'pattern rintro': 14, 'fold plain': 3, 'this': 1, 'have small': 2, 'join': 4, 'fold typed': 14}
+OAI/M226.lean memory 2.4 free 12.6 hung 0 at 687s
