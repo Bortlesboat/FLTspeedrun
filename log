@@ -1,3 +1,4 @@
 OAI/NumberTheory/Transcendence/Tensor/Diagonal/DiskRouting.lean: loaded in 46s, 13 commands, errors 0
 OAI/NumberTheory/Transcendence/Tensor/Diagonal/DiskRouting.lean memory 2.3 free 12.4 hung 0 at 50s
 HIT 8 -> 5 246ms SparseGenus.assemblyStep :: rw [List.eq_nil_iff_forall_not_mem] ;       simp_all <= simp [List.eq_nil_iff_forall_not_mem, mem, hi]
+OAI/NumberTheory/Transcendence/Tensor/Diagonal/DiskRouting.lean memory 2.4 free 12.1 hung 0 at 170s
