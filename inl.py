@@ -314,7 +314,7 @@ def main():
                 if best: break
             st['sites'] += 1; st['done'] += bool(best)
             with lk:
-                log.write(json.dumps({'T': n, 'U': c['consts'][0], 'i': c['i'], 'a': a, 'b': b, 'edit': best, 'tried': tried, 'err': '' if best else err, 'forms': len(fs), 'first': [z[3] for z in fs[:3]] if not best else []}, ensure_ascii=False) + '\n'); log.flush()
+                log.write(json.dumps({'T': n, 'U': c['consts'][0], 'i': c['i'], 'a': a, 'b': b, 'edit': best, 'tried': tried, 'err': '' if best else err, 'forms': len(fs), 'first': [z[3] for z in fs[:3]] if not best else [], 'u': None if best else [x, y, [[z[0], z[1], z[3][:60]] for z in v['args']]], 'pre': None if best else c['text'][max(0, x - 40):y + 25]}, ensure_ascii=False) + '\n'); log.flush()
         w.send({'op': 'forget', 'i': c['i']})
     with ThreadPoolExecutor(int(os.environ.get('GOLF_CMDS', '3'))) as ex:
         for f in [ex.submit(one, z) for z in todo]:
