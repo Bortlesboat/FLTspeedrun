@@ -1,0 +1,10 @@
+pkill: killing pid 869 failed: Operation not permitted
+pkill: killing pid 1183 failed: Operation not permitted
+               total        used        free      shared  buff/cache   available
+Mem:              15           0           1           0          13          14
+Swap:             14           0          14
+kept a copy 0 s
+files changed  36 files changed, 3201 insertions(+), 3454 deletions(-) tokens 213175 -> 210784 2391
+22s ⚠ [8935/8991] Built OAI.NumberTheory.Transcendence.Shared.SpectralBooks.Fermion (18s)
+25s ⚠ [8936/8991] Built OAI.NumberTheory.Beal.Mean.Refine (21s)
+35s ⚠ [8937/8991] Built OAI.NumberTheory.Beal.Cone.PriceModel (10s)
