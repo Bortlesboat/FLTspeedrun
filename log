@@ -18,3 +18,6 @@ OAI/M96.lean GD OK saved 99 of 16027 in 155s
 OAI/M96.lean: loaded in 42s, 419 commands, errors 0
 OAI/M96.lean known commands 242
 OAI/M96.lean 10/261 commands 2638 -> 2570 (68) 42s {}
+OAI/M96.lean memory 2.3 free 12.6 hung 0 at 194s
+OAI/M96.lean 30/261 commands 5143 -> 5059 (84) 47s {}
+OAI/M96.lean 260/261 commands 14276 -> 14147 (129) 68s {'pattern let': 11, 'pattern obtain': 5}
