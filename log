@@ -59,3 +59,5 @@ OAI/M226.lean memory 4.9 free 8.8 hung 0 at 2096s
 OAI/M226.lean 30/87 commands 6219 -> 6114 (105) 2177s {'close grind': 9, 'proof': 47, 'span': 23, 'drop step': 5, 'close simp_all': 3, 'header': 17, 'close norm_cast': 1}
 OAI/M226.lean memory 4.9 free 8.8 hung 0 at 2216s
 OAI/M226.lean 40/87 commands 6772 -> 6663 (109) 2296s {'close grind': 9, 'proof': 47, 'span': 23, 'drop step': 5, 'close simp_all': 3, 'header': 21, 'close norm_cast': 1}
+OAI/M226.lean memory 4.9 free 8.8 hung 0 at 2336s
+OAI/M226.lean 50/87 commands 7208 -> 7093 (115) 2354s {'close grind': 9, 'proof': 47, 'span': 23, 'drop step': 7, 'close simp_all': 3, 'header': 23, 'close norm_cast': 1, 'header proof': 2}
