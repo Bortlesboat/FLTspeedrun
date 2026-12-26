@@ -4,4 +4,4 @@ export GOLF_JOBS=4 GOLF_CMDS=3
 BN=$(tail -1 cmd.sh | awk '{print $3}')
 case $BN in e) F=OAI/NumberTheory/Beal/Sensor/Trajectory.lean;; h) F=OAI/M203.lean;; n) F=OAI/NumberTheory/Beal/Gauss/Sign.lean;; esac
 timeout 900 python3 -u inl.py $OUT/inlt best 600 $F
-# 1798290880 h
+# 1798290881 n
