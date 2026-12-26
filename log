@@ -5,3 +5,6 @@ OAI/M93.lean 9 for ( x : Q i «L».Samples → «X» i ) uses 2 V  total 9 tests
 OAI/M93.lean 6 for ( h : I.Split «J» «K» ) uses 2 V  total 15 tests 816 135s
 OAI/M93.lean 5 for ( «P» : «L».Raw «X» ) uses 2 V  total 20 tests 1041 177s
 OAI/M93.lean 5 for ( «P» : «L».Raw «X» ) uses 2 V  total 25 tests 1073 180s
+OAI/M93.lean 3 for ( hb : «L».probeCalculusValid b ) uses 2 V I  total 28 tests 1514 211s
+OAI/M93.lean 3 for ( «P» : «L».Raw «X» ) uses 2 SV E  total 31 tests 1522 215s
+OAI/M93.lean 3 for [ Finite.Each Y ] uses 2 V  total 34 tests 1533 216s
