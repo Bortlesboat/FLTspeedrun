@@ -90,7 +90,9 @@ for k, c in enumerate(C):
 # which names are lemmas or definitions that can be marked at all?
 good = {}
 def usable(x):
-    k = next(k for k in simpish if x in own[k]); return x, ok(k, [x], C[k]['text'])
+    k = next(k for k in simpish if x in own[k])
+    r = w.ask({'op': 'try', 'i': C[k]['i'], 'text': f'attribute [local simp] {x} in\nexample : True := trivial', 'hb': 0, 'quiet': 1, 'ms': 40000}).result(timeout=400)
+    return x, bool(r.get('ok')) or str(r.get('err')).startswith("['missing")          # the attribute itself was accepted
 EX = ThreadPoolExecutor(6)
 for x, r in EX.map(usable, list(pool)): good[x] = r
 P = [x for x in pool if good[x]]
