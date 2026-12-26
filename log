@@ -13,3 +13,10 @@ OAI/M178.lean memory 5.6 free 8.8 hung 0 at 1044s
 OAI/M178.lean memory 5.6 free 8.9 hung 0 at 1164s
 OAI/M178.lean memory 5.7 free 8.9 hung 0 at 1284s
 OAI/M178.lean memory 5.6 free 8.8 hung 0 at 1404s
+OAI/M178.lean memory 5.6 free 8.9 hung 0 at 1524s
+OAI/M178.lean 30/30 commands 2329 -> 2305 (24) 1534s {'span': 8, 'proof': 2, 'hint simp': 7, 'header': 4, 'header proof': 1, 'drop step': 2}
+OAI/M178.lean searched 30 of 30 commands: 2329 -> 2305 (24) in 1534s gain {'span': 8, 'proof': 2, 'hint simp': 7, 'header': 4, 'header proof': 1, 'drop step': 2} undone {'span': 5, 'close simpa': 1, 'proof': 8}
+    {'local': 25384, 'local ms': 2647650, 'search': 200, 'search ms': 477817, 's closers': 1192, 'item unusable': 3, 's spans': 285, 's proofs': 168, 's drop': 78, 'span ok': 43, 'span': 23537, 'tclose': 1771, 'tclose ms': 329734, 'proof hit': 11, 'full': 8082, 'full ms': 1118353, 'span full no': 29, 's header': 219, 'undone': 14, 'header unusable': 1}
+OAI/M178.lean part 3 of 4 finished
+OAI/NumberTheory/Beal/LocalModel/Construction.lean: loaded in 17s, 64 commands, errors 0
+OAI/NumberTheory/Beal/LocalModel/Construction.lean memory 2.7 free 12.1 hung 0 at 21s
