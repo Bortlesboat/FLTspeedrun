@@ -19,3 +19,4 @@ OAI/M178.lean 120/123 commands 9731 -> 9653 (78) 409s {'pattern let': 24, 'fold 
 OAI/M178.lean memory 3.1 free 11.3 hung 0 at 446s
 OAI/M178.lean memory 3.1 free 11.2 hung 0 at 566s
 OAI/M178.lean memory 3.9 free 10.6 hung 0 at 686s
+OAI/M178.lean memory 3.5 free 10.7 hung 0 at 806s
