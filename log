@@ -93,3 +93,4 @@ OAI/M205.lean memory 4.3 free 10.6 hung 0 at 2859s
 OAI/M205.lean 20/60 commands 3374 -> 3313 (61) 2860s {'close ac_rfl': 4, 'span': 13, 'drop step': 12, 'proof': 17, 'header': 9, 'header proof': 3, 'hint grind': 3}
 OAI/M205.lean memory 4.3 free 10.6 hung 0 at 2979s
 OAI/M205.lean memory 4.3 free 10.6 hung 0 at 3100s
+OAI/M205.lean 30/60 commands 3732 -> 3658 (74) 3128s {'close ac_rfl': 4, 'span': 13, 'drop step': 12, 'proof': 17, 'header': 16, 'header proof': 4, 'hint grind': 3, 'hint simp_all': 5}
