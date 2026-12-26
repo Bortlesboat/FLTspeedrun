@@ -21,3 +21,4 @@ OAI/M278.lean memory 5.7 free 8.9 hung 1 at 2090s
 OAI/M278.lean memory 5.7 free 8.9 hung 1 at 2210s
 OAI/M278.lean memory 5.7 free 8.9 hung 1 at 2330s
 OAI/M278.lean 10/67 commands 2284 -> 2251 (33) 2398s {'span': 46, 'proof': 4, 'header': 6}
+OAI/M278.lean memory 5.7 free 8.8 hung 1 at 2450s
