@@ -1,25 +1,65 @@
-BoundOld.lean:47:81: error: could not synthesize default value for parameter 'h' using tactics
-BoundOld.lean:47:81: error: unsolved goals
-case left
-s✝ : Scale
-x y n m i j : ℕ
-s : Scale
-⊢ (3 * (1 + s.B (10 ^ 610) + 1 + s.L) + 5).succ ≤ s.N ^ ?m.60 * s.b ^ ?m.62
-BoundOld.lean:47:81: error: could not synthesize default value for parameter 'h'' using tactics
-BoundOld.lean:47:81: error: Expected type must not contain metavariables
-  ?m.60 ≤ 0 ∧ ?m.62 ≤ 1024 * 10 ^ 612
-BoundOld.lean:51:52: error: could not synthesize default value for parameter 'h' using tactics
-BoundOld.lean:51:52: error: unsolved goals
-case left
-s✝ : Scale
-x y n m i j : ℕ
-s : Scale
-⊢ (s.D + 1).succ ≤ s.N ^ ?m.41 * s.b ^ ?m.43
-BoundOld.lean:51:52: error: could not synthesize default value for parameter 'h'' using tactics
-BoundOld.lean:51:52: error: could not synthesize default value for parameter 'h'' using tactics
-BoundOld.lean:51:52: error: Expected type must not contain metavariables
-  ?m.41 ≤ 0 ∧ ?m.43 ≤ 1024 * 10 ^ 9
+BoundOld.lean:52:52: error: could not synthesize default value for parameter 'h'' using tactics
+BoundOld.lean:52:52: error: could not synthesize default value for parameter 'h'' using tactics
+BoundOld.lean:52:52: error: Tactic `decide` proved that the proposition
+  Max.max (Max.max (1 * 0 + 1 + 1) 0) 0 ≤ 0 ∧ Max.max (Max.max (0 * 0 + 0 + 0) 1 + 1) 1 + 1 ≤ 1024 * 10 ^ 9
+is false
 
-real	0m6.587s
-user	0m5.286s
-sys	0m1.558s
+real	0m6.748s
+user	0m5.439s
+sys	0m1.582s
+  11 /mnt/w/out/try_OAI.M31.lean.txt
+  11 /mnt/w/out/try_OAI.M38.lean.txt
+  11 /mnt/w/out/try_OAI.M40.lean.txt
+  11 /mnt/w/out/try_OAI.NumberTheory.Transcendence.Tensor.Diagonal.SoupFast.lean.txt
+  44 total
+==> /mnt/w/out/try_OAI.M31.lean.txt <==
+!! 1 unknown module prefix 'BoundOld'
+
+No directory 'BoundOld' or file 'BoundOld.olean' in the search path entries:
+/home/runner/work/FLTspeedrun/FLTspeedrun/proof-tokens/.lake/packages/LeanSearchClient/.lake/build/lib/lean
+/home/runner/work/FLTspeedrun/FLTspeedrun/proof-tokens/.lake/packages/Qq/.lake/build/lib/lean
+/home/runner/work/FLTspeedrun/FLTspeedrun/proof-tokens/.lake/packages/aesop/.lake/build/lib/lean
+/home/runner/work/FLTspeedrun/FLTspeedrun/proof-tokens/.lake/packages/batteries/.lake/buil
+
+real	0m0.369s
+user	0m0.086s
+sys	0m0.151s
+
+==> /mnt/w/out/try_OAI.M38.lean.txt <==
+!! 1 unknown module prefix 'BoundOld'
+
+No directory 'BoundOld' or file 'BoundOld.olean' in the search path entries:
+/home/runner/work/FLTspeedrun/FLTspeedrun/proof-tokens/.lake/packages/LeanSearchClient/.lake/build/lib/lean
+/home/runner/work/FLTspeedrun/FLTspeedrun/proof-tokens/.lake/packages/Qq/.lake/build/lib/lean
+/home/runner/work/FLTspeedrun/FLTspeedrun/proof-tokens/.lake/packages/aesop/.lake/build/lib/lean
+/home/runner/work/FLTspeedrun/FLTspeedrun/proof-tokens/.lake/packages/batteries/.lake/buil
+
+real	0m0.284s
+user	0m0.090s
+sys	0m0.143s
+
+==> /mnt/w/out/try_OAI.M40.lean.txt <==
+!! 1 unknown module prefix 'BoundOld'
+
+No directory 'BoundOld' or file 'BoundOld.olean' in the search path entries:
+/home/runner/work/FLTspeedrun/FLTspeedrun/proof-tokens/.lake/packages/LeanSearchClient/.lake/build/lib/lean
+/home/runner/work/FLTspeedrun/FLTspeedrun/proof-tokens/.lake/packages/Qq/.lake/build/lib/lean
+/home/runner/work/FLTspeedrun/FLTspeedrun/proof-tokens/.lake/packages/aesop/.lake/build/lib/lean
+/home/runner/work/FLTspeedrun/FLTspeedrun/proof-tokens/.lake/packages/batteries/.lake/buil
+
+real	0m0.320s
+user	0m0.095s
+sys	0m0.139s
+
+==> /mnt/w/out/try_OAI.NumberTheory.Transcendence.Tensor.Diagonal.SoupFast.lean.txt <==
+!! 1 unknown module prefix 'BoundOld'
+
+No directory 'BoundOld' or file 'BoundOld.olean' in the search path entries:
+/home/runner/work/FLTspeedrun/FLTspeedrun/proof-tokens/.lake/packages/LeanSearchClient/.lake/build/lib/lean
+/home/runner/work/FLTspeedrun/FLTspeedrun/proof-tokens/.lake/packages/Qq/.lake/build/lib/lean
+/home/runner/work/FLTspeedrun/FLTspeedrun/proof-tokens/.lake/packages/aesop/.lake/build/lib/lean
+/home/runner/work/FLTspeedrun/FLTspeedrun/proof-tokens/.lake/packages/batteries/.lake/buil
+
+real	0m0.294s
+user	0m0.098s
+sys	0m0.134s
