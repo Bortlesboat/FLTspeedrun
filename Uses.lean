@@ -12,7 +12,7 @@ unsafe def main (args : List String) : IO Unit := do
   initSearchPath (← findSysroot)
   enableInitializersExecution
   let mods := args.map String.toName
-  let env ← importModules (mods.toArray.map fun m => { module := m, importAll := true }) {} (trustLevel := 1024) (loadExts := true)
+  let env ← importModules (mods.toArray.map fun m => { «module» := m, importAll := true }) {} (trustLevel := 1024) (loadExts := true)
   let ctx : Core.Context := { fileName := "", fileMap := default, maxHeartbeats := 0, maxRecDepth := 100000,
     options := (({} : Options).set `pp.maxSteps (20000 : Nat)).set `pp.proofs true }
   let act : MetaM Unit := do
