@@ -25,3 +25,8 @@ OAI/NumberTheory/Transcendence/Tensor/Diagonal/SeparatorConstruction.lean done 7
 OAI/NumberTheory/Transcendence/Tensor/WireGeometry/Crossing.lean loaded 59 s 17 errors 0
 OAI/NumberTheory/Beal/WindowProtocol/Main.lean loaded 43 s 56 errors 0
 OAI/M149.lean loaded 45 s 12 errors 0
+OAI/NumberTheory/Beal/WindowProtocol/Main.lean done 65 s without tree 0 []
+OAI/NumberTheory/Transcendence/Tensor/WireGeometry/Crossing.lean done 110 s without tree 0 []
+OAI/M151.lean loaded 18 s 135 errors 0
+OAI/M149.lean done 85 s without tree 0 []
+OAI/M151.lean done 24 s without tree 0 []
