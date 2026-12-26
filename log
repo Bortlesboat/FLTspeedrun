@@ -18,3 +18,6 @@ OAI/M205.lean memory 4.9 free 8.5 hung 0 at 1507s
 OAI/M205.lean 40/59 commands 3738 -> 3670 (68) 1516s {'close grind': 22, 'span': 32, 'proof': 36, 'hint apply': 15, 'header': 16, 'header proof': 3}
 OAI/M205.lean 50/59 commands 3935 -> 3859 (76) 1563s {'close grind': 22, 'span': 32, 'proof': 36, 'hint apply': 15, 'header': 24, 'header proof': 3}
 OAI/M205.lean memory 5.0 free 8.5 hung 0 at 1627s
+OAI/M205.lean searched 59 of 59 commands: 5012 -> 4873 (139) in 1712s gain {'close grind': 22, 'span': 34, 'proof': 36, 'hint apply': 15, 'header': 29, 'header proof': 3} undone {'span': 23, 'drop step': 3, 'close grind': 1, 'close simp_all': 1, 'hint simpa': 1, 'proof': 2, 'close simpa': 1}
+    {'local': 49923, 'local ms': 3077883, 'search': 407, 'search ms': 1128926, 's closers': 2055, 'span ok': 180, 'span': 45998, 's spans': 624, 's proofs': 760, 's drop': 101, 'span full no': 82, 'tclose': 5698, 'tclose ms': 914683, 'item unusable': 23, 'full': 16689, 'full ms': 3391184, 's header': 1010, 'undone': 32, 'proof hit': 17, 'time': 5, 'header unusable': 4}
+OAI/M205.lean part 1 of 2 finished
