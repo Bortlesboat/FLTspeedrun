@@ -53,3 +53,4 @@ OAI/NumberTheory/Beal/Segre/Thermal.lean searched 15 of 15 commands: 5130 -> 493
 OAI/NumberTheory/Beal/Segre/Thermal.lean part 0 of 1 finished
 OAI/NumberTheory/Beal/JetBounds/BoundedProbes.lean: loaded in 14s, 106 commands, errors 0
 OAI/NumberTheory/Beal/JetBounds/BoundedProbes.lean memory 2.4 free 12.6 hung 0 at 18s
+OAI/NumberTheory/Beal/JetBounds/BoundedProbes.lean memory 4.8 free 8.8 hung 0 at 138s
