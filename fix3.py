@@ -15,12 +15,12 @@ def nonspace(text):
     return out
 
 
-def run(rel, out, NAMED):
+def run(rel, out, NAMED, AT):
     t0 = time.time(); level = collections.Counter(); st = {'mode': {}, 'nohoist': set(), 'keepsec': set(), 'frozen': set()}
     best = None; hist = []
     for r in range(ROUNDS):
         F, d1 = p2.load(rel)
-        P = p3.Plan3(F, d1, dict(mode=dict(st['mode']), nohoist=set(st['nohoist']), keepsec=set(st['keepsec']), frozen=set(st['frozen']), named=NAMED))
+        P = p3.Plan3(F, d1, dict(mode=dict(st['mode']), nohoist=set(st['nohoist']), keepsec=set(st['keepsec']), frozen=set(st['frozen']), named=NAMED, at=AT))
         P.run3(); t = P.text3(); a = golf.count(F.raw.decode('utf-8')); b = golf.count(t); w = comp.wrap(t)
         msgs, sec = comp.compile(rel, w, os.path.join(out, 'work'))
         done = msgs[-1]
@@ -86,7 +86,7 @@ def run(rel, out, NAMED):
 
 if __name__ == '__main__':
     out = sys.argv[1]; os.makedirs(os.path.join(out, 'new'), exist_ok=True); os.makedirs(os.path.join(out, 'work'), exist_ok=True)
-    N = named.named()
+    N = named.named(); A = named.with_at()
     for rel in sys.argv[2:]:
-        try: run(rel, out, N)
+        try: run(rel, out, N, A)
         except Exception: print(rel, 'FAILED', traceback.format_exc()[-900:], flush=True)

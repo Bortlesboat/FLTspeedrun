@@ -38,15 +38,54 @@ def isNoise (n : Name) : Bool :=
     | .str _ l => l.startsWith "eq_" || l == "congr_simp" || l.startsWith "hcongr_" || l.startsWith "match_" || l == "injEq" || l.startsWith "proof_"
     | _ => true
 
-partial def kinds : Expr → List BinderInfo
-  | .forallE _ _ b i => i :: kinds b
-  | .mdata _ e => kinds e
-  | _ => []
+structure Tele where
+  infos : Array BinderInfo := #[]
+  types : Array Expr := #[]        -- as they are, with loose variables for the earlier arguments
+  concl : Expr := .sort .zero
 
-/-- the same statement with the same brackets; names of arguments may differ -/
-def sameType (c d : ConstantInfo) : Bool :=
-  let t := d.type.instantiateLevelParams d.levelParams (c.levelParams.map mkLevelParam)
-  c.levelParams.length == d.levelParams.length && t == c.type && kinds t == kinds c.type
+partial def tele (e : Expr) (t : Tele := {}) : Tele :=
+  match e with
+  | .forallE _ d b i => tele b { t with infos := t.infos.push i, types := t.types.push d }
+  | .mdata _ e => tele e t
+  | e => { t with concl := e }
+
+def freeVar (i : Nat) : Expr := .fvar ⟨.num `arg i⟩
+
+/-- Match the arguments of `n` from number `j` on with unused arguments of `o`: explicit ones in order,
+the others in any order.  `m` holds what the earlier ones were matched with. -/
+partial def matchArgs (o n : Tele) (oty : Array Expr) (oc : Expr) (j : Nat) (m : Array Expr) (used : Array Bool) :
+    StateM Nat Bool := do
+  if (← get) == 0 then return false
+  modify (· - 1)
+  if j == n.types.size then return n.concl.instantiateRev m == oc
+  let ty := (n.types[j]!).instantiateRev m
+  let k := n.infos[j]!
+  for i in [0:o.types.size] do
+    if used[i]! || o.infos[i]! != k then continue
+    if oty[i]! == ty then
+      if ← matchArgs o n oty oc (j + 1) (m.push (freeVar i)) (used.set! i true) then return true
+    if k == .default then return false
+  return false
+
+partial def perms (l : List Name) : List (List Name) :=
+  if l.isEmpty then [[]] else l.flatMap fun x => (perms (l.erase x)).map (x :: ·)
+
+/-- the same statement, where implicit arguments may come in another order and names may differ -/
+def sameType (c d : ConstantInfo) : Bool := Id.run do
+  if c.levelParams.length != d.levelParams.length then return false
+  let o := tele c.type
+  let ot := o.types.size
+  let vars := (Array.range ot).map freeVar
+  let oty := o.types.mapIdx fun i t => t.instantiateRev (vars.extract 0 i)
+  let oc := o.concl.instantiateRev vars
+  for ls in (c.levelParams :: (if c.levelParams.length ≤ 4 then perms c.levelParams else [])) do
+    let t := d.type.instantiateLevelParams d.levelParams (ls.map mkLevelParam)
+    if t == c.type && (tele t).infos == o.infos then return true
+    let n := tele t
+    if n.types.size != ot then return false
+    let (r, _) := (matchArgs o n oty oc 0 #[] (Array.replicate ot false)).run 3000
+    if r then return true
+  return false
 
 partial def run (path : String) (mod : Name) (old : System.FilePath) (out : String) : IO Unit := do
   let t0 ← IO.monoMsNow

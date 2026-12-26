@@ -23,5 +23,18 @@ def named():
     return out
 
 
+
+def with_at():
+    """last components of names written with @ or explicit universes: their arguments must keep their order"""
+    out = set()
+    for f in golf.files():
+        ts = golf.ltoks(open(golf.PROOF + '/' + f, encoding='utf-8').read())
+        for a, b in zip(ts, ts[1:]):
+            if a[3] == '@' and root(b[3]) and a[1] == b[0]: out.add(b[3].split('.')[-1].strip('«»'))
+            if b[3] == '.{' and root(a[3]): out.add(a[3].split('.')[-1].strip('«»'))
+    return out
+
+
 if __name__ == '__main__':
+    y = with_at(); print(len(y), sorted(y)[:100])
     x = named(); print(len(x)); print(sorted(x)[:80])
