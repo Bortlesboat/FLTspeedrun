@@ -54,3 +54,5 @@ OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Envelope/Close.lean SD done 43 
 OAI/M147.lean loaded 86 s 284 commands, errors 0
 lemmas in sight 331 switchable 331 commands 41 88s []
 OAI/M147.lean SD done 41 of 41 needs 39 with a stand-in 6 {'tests': 572} 1385s
+OAI/M41.lean loaded 89 s 163 commands, errors 0
+lemmas in sight 213 switchable 213 commands 25 90s []
