@@ -187,53 +187,7 @@ Note: This linter can be disabled with `set_option linter.defProp false`
 warning: OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Arch.lean:2401:2: Unused tactic linter: `change r.lay.Res r.val s.lay 0` does nothing
 
 Note: This linter can be disabled with `set_option linter.unusedTactic false`
-⚠ [8934/8991] Replayed OAI.NumberTheory.Transcendence.Shared.SpectralBooks.Fermion
-warning: OAI/NumberTheory/Transcendence/Shared/SpectralBooks/Fermion.lean:106:31: This simp argument is unused:
-  dite_eq_left
-
-Hint: Omit it from the simp argument list.
-  [apply] simp_all [Finset.stateMinor]
-
-Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
-warning: OAI/NumberTheory/Transcendence/Shared/SpectralBooks/Fermion.lean:316:4: Overlapping instance parameters in `List.Matching.weight`:
-
-⚠️ There are 2 `[CommRing «k»]` instances; one is sufficient.
-
-Note: This linter can be disabled with `set_option linter.overlappingInstances false`
-warning: OAI/NumberTheory/Transcendence/Shared/SpectralBooks/Fermion.lean:465:11: This simp argument is unused:
-  ha
-
-Hint: Omit it from the simp argument list.
-  [apply] simp [h, show α.erase r₁.val = α.val.erase r₁.val from rfl,
-    (Subtype.ext h.insert_erase : V α.erase r₁ insert r₁ = α), Membership.mem.wedgeSign_erase .., mul_ite, this]
-
-Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
-warning: OAI/NumberTheory/Transcendence/Shared/SpectralBooks/Fermion.lean:467:8: This simp argument is unused:
-  mul_ite
-
-Hint: Omit it from the simp argument list.
-  [apply] simp [h, ha, show α.erase r₁.val = α.val.erase r₁.val from rfl,
-    (Subtype.ext h.insert_erase : V α.erase r₁ insert r₁ = α), Membership.mem.wedgeSign_erase .., this]
-
-Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
-⚠ [8935/8991] Replayed OAI.NumberTheory.Transcendence.Tensor.WireGeometry.Comparison
-warning: OAI/NumberTheory/Transcendence/Tensor/WireGeometry/Comparison.lean:185:0: Definition `Schanuel.Cube.Batch.side_pos` is a proposition; use `theorem` instead of `def`
-
-Note: This linter can be disabled with `set_option linter.defProp false`
-warning: OAI/NumberTheory/Transcendence/Tensor/WireGeometry/Comparison.lean:308:0: Definition `Function.Frame.bill_nonneg` is a proposition; use `theorem` instead of `def`
-
-Note: This linter can be disabled with `set_option linter.defProp false`
-warning: OAI/NumberTheory/Transcendence/Tensor/WireGeometry/Comparison.lean:487:0: Definition `Function.Net.bound` is a proposition; use `theorem` instead of `def`
-
-Note: This linter can be disabled with `set_option linter.defProp false`
-warning: OAI/NumberTheory/Transcendence/Tensor/WireGeometry/Comparison.lean:527:36: This simp argument is unused:
-  he
-
-Hint: Omit it from the simp argument list.
-  [apply] simp_all [y, Nat.cubeCell, Nat.add_mul_div_right, Nat.cubeStep]
-
-Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
-⚠ [8936/8991] Built OAI.NumberTheory.Beal.Mean.Refine (15s)
+⚠ [8934/8991] Replayed OAI.NumberTheory.Beal.Mean.Refine
 warning: OAI/NumberTheory/Beal/Mean/Refine.lean:41:8: Variable name `a` is not explicitly referenced.
 
 Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
@@ -272,7 +226,7 @@ Hint: The binding can be removed (if unused) or named `_` (if used implicitly). 
   [apply] _i
 
 Note: This linter can be disabled with `set_option linter.unusedVariables false`
-⚠ [8937/8991] Built OAI.NumberTheory.Beal.Cone.PriceModel (9.6s)
+⚠ [8935/8991] Replayed OAI.NumberTheory.Beal.Cone.PriceModel
 warning: OAI/NumberTheory/Beal/Cone/PriceModel.lean:17:0: Definition `Cone.PriceAt.ultra` is a proposition; use `theorem` instead of `def`
 
 Note: This linter can be disabled with `set_option linter.defProp false`
@@ -376,7 +330,7 @@ Note: This linter can be disabled with `set_option linter.unnecessarySimpa false
 warning: OAI/NumberTheory/Beal/Cone/PriceModel.lean:828:0: Definition `Filter.Model.price_limit` is a proposition; use `theorem` instead of `def`
 
 Note: This linter can be disabled with `set_option linter.defProp false`
-⚠ [8938/8991] Built OAI.M83 (12s)
+⚠ [8936/8991] Replayed OAI.M83
 warning: OAI/M83.lean:331:0: Definition `Cone.Fam.Init.tmul` is a proposition; use `theorem` instead of `def`
 
 Note: This linter can be disabled with `set_option linter.defProp false`
@@ -396,8 +350,7 @@ warning: OAI/M83.lean:541:0: Definition `LE.le.map_mono` is a proposition; use `
 
 Note: This linter can be disabled with `set_option linter.defProp false`
 warning: OAI/M83.lean:580:2: Try this: intro (receipt s c receipt g hg he) _
-✔ [8939/8991] Built OAI.M74 (18s)
-⚠ [8940/8991] Built OAI.NumberTheory.Beal.Gauss.Sign (19s)
+⚠ [8937/8991] Replayed OAI.NumberTheory.Beal.Gauss.Sign
 warning: OAI/NumberTheory/Beal/Gauss/Sign.lean:57:0: Definition `Nat.int_coeff_pow` is a proposition; use `theorem` instead of `def`
 
 Note: This linter can be disabled with `set_option linter.defProp false`
@@ -413,7 +366,36 @@ Hint: The binding can be removed (if unused) or named `_` (if used implicitly). 
   [apply] _t
 
 Note: This linter can be disabled with `set_option linter.unusedVariables false`
-⚠ [8941/8991] Built OAI.M86 (23s)
+⚠ [8938/8991] Replayed OAI.NumberTheory.Transcendence.Shared.SpectralBooks.Fermion
+warning: OAI/NumberTheory/Transcendence/Shared/SpectralBooks/Fermion.lean:106:31: This simp argument is unused:
+  dite_eq_left
+
+Hint: Omit it from the simp argument list.
+  [apply] simp_all [Finset.stateMinor]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: OAI/NumberTheory/Transcendence/Shared/SpectralBooks/Fermion.lean:316:4: Overlapping instance parameters in `List.Matching.weight`:
+
+⚠️ There are 2 `[CommRing «k»]` instances; one is sufficient.
+
+Note: This linter can be disabled with `set_option linter.overlappingInstances false`
+warning: OAI/NumberTheory/Transcendence/Shared/SpectralBooks/Fermion.lean:465:11: This simp argument is unused:
+  ha
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [h, show α.erase r₁.val = α.val.erase r₁.val from rfl,
+    (Subtype.ext h.insert_erase : V α.erase r₁ insert r₁ = α), Membership.mem.wedgeSign_erase .., mul_ite, this]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: OAI/NumberTheory/Transcendence/Shared/SpectralBooks/Fermion.lean:467:8: This simp argument is unused:
+  mul_ite
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [h, ha, show α.erase r₁.val = α.val.erase r₁.val from rfl,
+    (Subtype.ext h.insert_erase : V α.erase r₁ insert r₁ = α), Membership.mem.wedgeSign_erase .., this]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [8940/8991] Replayed OAI.M86
 warning: OAI/M86.lean:432:0: Definition `Cone.PriceModel.Body.Sep.add_left` is a proposition; use `theorem` instead of `def`
 
 Note: This linter can be disabled with `set_option linter.defProp false`
@@ -487,28 +469,7 @@ warning: OAI/M86.lean:2048:0: Definition `TensorPrice.Price.nonneg` is a proposi
 
 Note: This linter can be disabled with `set_option linter.defProp false`
 warning: OAI/M86.lean:2154:23: `Set.iUnion_setOf` has been deprecated: Use `Set.iUnion_ofPred` instead
-⚠ [8942/8991] Built OAI.NumberTheory.Beal.Sensor.Trajectory (11s)
-warning: OAI/NumberTheory/Beal/Sensor/Trajectory.lean:184:0: Definition `Nat.Curve.measurable_cap` is a proposition; use `theorem` instead of `def`
-
-Note: This linter can be disabled with `set_option linter.defProp false`
-warning: OAI/NumberTheory/Beal/Sensor/Trajectory.lean:185:0: Definition `Nat.Curve.measurable_resid` is a proposition; use `theorem` instead of `def`
-
-Note: This linter can be disabled with `set_option linter.defProp false`
-warning: OAI/NumberTheory/Beal/Sensor/Trajectory.lean:208:0: Definition `Nat.Curve.Valid.radial_resid` is a proposition; use `theorem` instead of `def`
-
-Note: This linter can be disabled with `set_option linter.defProp false`
-warning: OAI/NumberTheory/Beal/Sensor/Trajectory.lean:252:0: Definition `Nat.Port.Valid.radial_depth` is a proposition; use `theorem` instead of `def`
-
-Note: This linter can be disabled with `set_option linter.defProp false`
-warning: OAI/NumberTheory/Beal/Sensor/Trajectory.lean:313:0: Definition `Band.lo_mono` is a proposition; use `theorem` instead of `def`
-
-Note: This linter can be disabled with `set_option linter.defProp false`
-info: OAI/NumberTheory/Beal/Sensor/Trajectory.lean:465:0: Error in Linarith.normalizeDenominatorsLHS: Expr.rewrite may not produce subgoals.
-warning: OAI/NumberTheory/Beal/Sensor/Trajectory.lean:537:24: `if_pos` has been deprecated: Use `ite_eq_left` instead
-warning: OAI/NumberTheory/Beal/Sensor/Trajectory.lean:564:0: Definition `Cone.Env.Mux.weight_pos` is a proposition; use `theorem` instead of `def`
-
-Note: This linter can be disabled with `set_option linter.defProp false`
-⚠ [8943/8991] Built OAI.NumberTheory.Transcendence.Schanuel.TensorHeight.Signs (37s)
+⚠ [8941/8991] Replayed OAI.NumberTheory.Transcendence.Schanuel.TensorHeight.Signs
 warning: OAI/NumberTheory/Transcendence/Schanuel/TensorHeight/Signs.lean:69:0: Definition `Place.fin_injective` is a proposition; use `theorem` instead of `def`
 
 Note: This linter can be disabled with `set_option linter.defProp false`
@@ -574,7 +535,191 @@ Note: This linter can be disabled with `set_option linter.defProp false`
 warning: OAI/NumberTheory/Transcendence/Schanuel/TensorHeight/Signs.lean:1511:0: Definition `Eq.over'` is a proposition; use `theorem` instead of `def`
 
 Note: This linter can be disabled with `set_option linter.defProp false`
-⚠ [8944/8991] Built OAI.M93 (41s)
+⚠ [8942/8991] Replayed OAI.NumberTheory.Transcendence.Tensor.WireGeometry.Comparison
+warning: OAI/NumberTheory/Transcendence/Tensor/WireGeometry/Comparison.lean:185:0: Definition `Schanuel.Cube.Batch.side_pos` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/NumberTheory/Transcendence/Tensor/WireGeometry/Comparison.lean:308:0: Definition `Function.Frame.bill_nonneg` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/NumberTheory/Transcendence/Tensor/WireGeometry/Comparison.lean:487:0: Definition `Function.Net.bound` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/NumberTheory/Transcendence/Tensor/WireGeometry/Comparison.lean:527:36: This simp argument is unused:
+  he
+
+Hint: Omit it from the simp argument list.
+  [apply] simp_all [y, Nat.cubeCell, Nat.add_mul_div_right, Nat.cubeStep]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [8943/8991] Replayed OAI.NumberTheory.Transcendence.Tensor.WireGeometry.Crossing
+warning: OAI/NumberTheory/Transcendence/Tensor/WireGeometry/Crossing.lean:157:24: `Fin.coe_castSucc` has been deprecated: Use `Fin.val_castSucc` instead
+info: OAI/NumberTheory/Transcendence/Tensor/WireGeometry/Crossing.lean:346:18: Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+info: OAI/NumberTheory/Transcendence/Tensor/WireGeometry/Crossing.lean:451:6: Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+info: OAI/NumberTheory/Transcendence/Tensor/WireGeometry/Crossing.lean:457:6: Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+warning: OAI/NumberTheory/Transcendence/Tensor/WireGeometry/Crossing.lean:38:51: This simp argument is unused:
+  ← Flat.bits_log
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [AbsoluteValue.FlexPrice.real, «P».val_wire, Tensor.bits_bool] at this
+
+Note: Simp arguments with `←` have the additional effect of removing the other direction from the simp set, even if the simp argument itself is unused. If the hint above does not work, try replacing `←` with `-` to only get that effect and silence this warning.
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: OAI/NumberTheory/Transcendence/Tensor/WireGeometry/Crossing.lean:38:68: This simp argument is unused:
+  Tensor.bits_bool
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [AbsoluteValue.FlexPrice.real, «P».val_wire, ← Flat.bits_log] at this
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: OAI/NumberTheory/Transcendence/Tensor/WireGeometry/Crossing.lean:341:29: This simp argument is unused:
+  Nat.cast_add
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [neg_add, LaurentPolynomial.T_add, this, pow_add,
+    ← (by
+        rw [sub_mul, mul_left_comm (μ) _, ← LaurentPolynomial.T_add]
+        simp [sub_eq_add_neg, add_comm] :
+        (1 - (μ) : LaurentPolynomial ℤ) * (-1 * LaurentPolynomial.T (-1)) = 1 - LaurentPolynomial.T (-1)),
+    mul_pow]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: OAI/NumberTheory/Transcendence/Tensor/WireGeometry/Crossing.lean:341:43: This simp argument is unused:
+  neg_add
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Nat.cast_add, LaurentPolynomial.T_add, this, pow_add,
+    ← (by
+        rw [sub_mul, mul_left_comm (μ) _, ← LaurentPolynomial.T_add]
+        simp [sub_eq_add_neg, add_comm] :
+        (1 - (μ) : LaurentPolynomial ℤ) * (-1 * LaurentPolynomial.T (-1)) = 1 - LaurentPolynomial.T (-1)),
+    mul_pow]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: OAI/NumberTheory/Transcendence/Tensor/WireGeometry/Crossing.lean:350:48: This simp argument is unused:
+  Int.ofNat_eq_natCast
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Int.forwardKernel]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: OAI/NumberTheory/Transcendence/Tensor/WireGeometry/Crossing.lean:415:20: This simp argument is unused:
+  sub_mul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [ha, hb, Function.fullContractions, Finset.sum_mul, Finset.mul_sum, mul_sub,
+    AddMonoidAlgebra.coeff_sum, Finsupp.finsetSum_apply]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [8944/8991] Replayed OAI.M226
+warning: OAI/M226.lean:11:0: Definition `LE.le.selector` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/M226.lean:64:0: Definition `AbsoluteValue.FlexPrice.pow_expand` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/M226.lean:247:0: Definition `Set.Tests.ticket` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/M226.lean:275:0: Definition `Set.Tests.trans` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/M226.lean:349:2: Try this: intro i _
+info: OAI/M226.lean:393:4: Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+warning: OAI/M226.lean:378:15: This simp argument is unused:
+  Finset.sum_mul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [«F», Finset.mul_sum, mul_comm, mul_left_comm, mul_assoc]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: OAI/M226.lean:378:72: This simp argument is unused:
+  mul_assoc
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [«F», Finset.sum_mul, Finset.mul_sum, mul_comm, mul_left_comm]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: OAI/M226.lean:481:2: Try this: intro (receipt x hx z) m hm y
+warning: OAI/M226.lean:553:0: Definition `Function.Compatible.mul` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/M226.lean:575:0: Definition `Function.IsPrice.nonneg` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/M226.lean:849:51: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: OAI/M226.lean:852:13: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: OAI/M226.lean:860:0: Definition `TensorPrice.Alpha.Complete.rate_multiples` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/M226.lean:902:0: Definition `LT.lt.rate_splice` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/M226.lean:930:0: Definition `LT.lt.rate_of_exact` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/M226.lean:1013:0: Definition `LE.le.asymptoticOrderOf_sub` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/M226.lean:1745:44: Variable name `i` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _i
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [8945/8991] Replayed OAI.NumberTheory.Beal.Cyclic.Bridge
+warning: OAI/NumberTheory/Beal/Cyclic/Bridge.lean:166:36: This simp argument is unused:
+  norm_mul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [a, RingHom.bridgeSize, RingHom.map_row, Cyclic.Shape.Q_row <| hw.map σ, map_mul, map_intCast, map_ofNat,
+    Complex.norm_ofNat, Complex.norm_intCast]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: OAI/NumberTheory/Beal/Cyclic/Bridge.lean:166:46: This simp argument is unused:
+  Complex.norm_ofNat
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [a, RingHom.bridgeSize, RingHom.map_row, Cyclic.Shape.Q_row <| hw.map σ, map_mul, map_intCast, map_ofNat,
+    norm_mul, Complex.norm_intCast]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: OAI/NumberTheory/Beal/Cyclic/Bridge.lean:175:40: This simp argument is unused:
+  ← Finset.mul_sum
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [RingHom.bridgeGram, this, Matrix.smul_apply, RingHom.bridgeSize, RingHom.map_row,
+    Cyclic.Shape.Q_row <| hw.map σ, ← Complex.conj_mul', Fintype.sum_prod_type]
+
+Note: Simp arguments with `←` have the additional effect of removing the other direction from the simp set, even if the simp argument itself is unused. If the hint above does not work, try replacing `←` with `-` to only get that effect and silence this warning.
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [8946/8991] Replayed OAI.M93
 warning: OAI/M93.lean:28:0: Definition `Cone.Rows.stage_antitone` is a proposition; use `theorem` instead of `def`
 
 Note: This linter can be disabled with `set_option linter.defProp false`
@@ -875,110 +1020,7 @@ Note: This linter can be disabled with `set_option linter.unusedVariables false`
 warning: OAI/M93.lean:2778:0: Definition `Function.Tracks.eq` is a proposition; use `theorem` instead of `def`
 
 Note: This linter can be disabled with `set_option linter.defProp false`
-⚠ [8945/8991] Built OAI.NumberTheory.Transcendence.Tensor.WireGeometry.Crossing (49s)
-warning: OAI/NumberTheory/Transcendence/Tensor/WireGeometry/Crossing.lean:157:24: `Fin.coe_castSucc` has been deprecated: Use `Fin.val_castSucc` instead
-info: OAI/NumberTheory/Transcendence/Tensor/WireGeometry/Crossing.lean:346:18: Try this:
-  [apply] ring_nf
-  
-  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
-    
-  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
-info: OAI/NumberTheory/Transcendence/Tensor/WireGeometry/Crossing.lean:451:6: Try this:
-  [apply] ring_nf
-  
-  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
-    
-  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
-info: OAI/NumberTheory/Transcendence/Tensor/WireGeometry/Crossing.lean:457:6: Try this:
-  [apply] ring_nf
-  
-  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
-    
-  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
-warning: OAI/NumberTheory/Transcendence/Tensor/WireGeometry/Crossing.lean:38:51: This simp argument is unused:
-  ← Flat.bits_log
-
-Hint: Omit it from the simp argument list.
-  [apply] simp [AbsoluteValue.FlexPrice.real, «P».val_wire, Tensor.bits_bool] at this
-
-Note: Simp arguments with `←` have the additional effect of removing the other direction from the simp set, even if the simp argument itself is unused. If the hint above does not work, try replacing `←` with `-` to only get that effect and silence this warning.
-
-Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
-warning: OAI/NumberTheory/Transcendence/Tensor/WireGeometry/Crossing.lean:38:68: This simp argument is unused:
-  Tensor.bits_bool
-
-Hint: Omit it from the simp argument list.
-  [apply] simp [AbsoluteValue.FlexPrice.real, «P».val_wire, ← Flat.bits_log] at this
-
-Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
-warning: OAI/NumberTheory/Transcendence/Tensor/WireGeometry/Crossing.lean:341:29: This simp argument is unused:
-  Nat.cast_add
-
-Hint: Omit it from the simp argument list.
-  [apply] simp only [neg_add, LaurentPolynomial.T_add, this, pow_add,
-    ← (by
-        rw [sub_mul, mul_left_comm (μ) _, ← LaurentPolynomial.T_add]
-        simp [sub_eq_add_neg, add_comm] :
-        (1 - (μ) : LaurentPolynomial ℤ) * (-1 * LaurentPolynomial.T (-1)) = 1 - LaurentPolynomial.T (-1)),
-    mul_pow]
-
-Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
-warning: OAI/NumberTheory/Transcendence/Tensor/WireGeometry/Crossing.lean:341:43: This simp argument is unused:
-  neg_add
-
-Hint: Omit it from the simp argument list.
-  [apply] simp only [Nat.cast_add, LaurentPolynomial.T_add, this, pow_add,
-    ← (by
-        rw [sub_mul, mul_left_comm (μ) _, ← LaurentPolynomial.T_add]
-        simp [sub_eq_add_neg, add_comm] :
-        (1 - (μ) : LaurentPolynomial ℤ) * (-1 * LaurentPolynomial.T (-1)) = 1 - LaurentPolynomial.T (-1)),
-    mul_pow]
-
-Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
-warning: OAI/NumberTheory/Transcendence/Tensor/WireGeometry/Crossing.lean:350:48: This simp argument is unused:
-  Int.ofNat_eq_natCast
-
-Hint: Omit it from the simp argument list.
-  [apply] simp only [Int.forwardKernel]
-
-Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
-warning: OAI/NumberTheory/Transcendence/Tensor/WireGeometry/Crossing.lean:415:20: This simp argument is unused:
-  sub_mul
-
-Hint: Omit it from the simp argument list.
-  [apply] simp only [ha, hb, Function.fullContractions, Finset.sum_mul, Finset.mul_sum, mul_sub,
-    AddMonoidAlgebra.coeff_sum, Finsupp.finsetSum_apply]
-
-Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
-⚠ [8946/8991] Built OAI.NumberTheory.Beal.PowerPrice.Zoom (16s)
-info: OAI/NumberTheory/Beal/PowerPrice/Zoom.lean:210:49: Try this:
-  [apply] ring_nf
-  
-  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
-    
-  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
-warning: OAI/NumberTheory/Beal/PowerPrice/Zoom.lean:93:81: Variable name `v` is not explicitly referenced.
-
-Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
-  [apply] _v
-
-Note: This linter can be disabled with `set_option linter.unusedVariables false`
-warning: OAI/NumberTheory/Beal/PowerPrice/Zoom.lean:107:8: This simp argument is unused:
-  add_mul
-
-Hint: Omit it from the simp argument list.
-  [apply] simp
-
-Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
-warning: OAI/NumberTheory/Beal/PowerPrice/Zoom.lean:223:12: This simp argument is unused:
-  real_inner_self_eq_norm_sq
-
-Hint: Omit it from the simp argument list.
-  [apply] simp [apply_ite Norm.norm, hz, Real.powerPriceRadius, Function.Var.powerPriceExtend, sq, two_mul,
-    Real.exp_add]
-
-Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
-⚠ [8947/8991] Built OAI.M96 (45s)
+⚠ [8947/8991] Replayed OAI.M96
 warning: OAI/M96.lean:22:2: The namespaces `Cone`, `Sector`, and `Probe` are duplicated in the declaration `Cone.Sector.Probe.Cone.Sector.Probe.ofPred`.
 
 Note: This linter can be disabled with `set_option linter.dupNamespace false`
@@ -1124,99 +1166,28 @@ Hint: The binding can be removed (if unused) or named `_` (if used implicitly). 
   [apply] _i
 
 Note: This linter can be disabled with `set_option linter.unusedVariables false`
-⚠ [8948/8991] Built OAI.NumberTheory.Beal.Cyclic.Bridge (51s)
-warning: OAI/NumberTheory/Beal/Cyclic/Bridge.lean:166:36: This simp argument is unused:
-  norm_mul
-
-Hint: Omit it from the simp argument list.
-  [apply] simp [a, RingHom.bridgeSize, RingHom.map_row, Cyclic.Shape.Q_row <| hw.map σ, map_mul, map_intCast, map_ofNat,
-    Complex.norm_ofNat, Complex.norm_intCast]
-
-Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
-warning: OAI/NumberTheory/Beal/Cyclic/Bridge.lean:166:46: This simp argument is unused:
-  Complex.norm_ofNat
-
-Hint: Omit it from the simp argument list.
-  [apply] simp [a, RingHom.bridgeSize, RingHom.map_row, Cyclic.Shape.Q_row <| hw.map σ, map_mul, map_intCast, map_ofNat,
-    norm_mul, Complex.norm_intCast]
-
-Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
-warning: OAI/NumberTheory/Beal/Cyclic/Bridge.lean:175:40: This simp argument is unused:
-  ← Finset.mul_sum
-
-Hint: Omit it from the simp argument list.
-  [apply] simp [RingHom.bridgeGram, this, Matrix.smul_apply, RingHom.bridgeSize, RingHom.map_row,
-    Cyclic.Shape.Q_row <| hw.map σ, ← Complex.conj_mul', Fintype.sum_prod_type]
-
-Note: Simp arguments with `←` have the additional effect of removing the other direction from the simp set, even if the simp argument itself is unused. If the hint above does not work, try replacing `←` with `-` to only get that effect and silence this warning.
-
-Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
-⚠ [8949/8991] Built OAI.M226 (50s)
-warning: OAI/M226.lean:11:0: Definition `LE.le.selector` is a proposition; use `theorem` instead of `def`
+⚠ [8948/8991] Replayed OAI.NumberTheory.Beal.Sensor.Trajectory
+warning: OAI/NumberTheory/Beal/Sensor/Trajectory.lean:184:0: Definition `Nat.Curve.measurable_cap` is a proposition; use `theorem` instead of `def`
 
 Note: This linter can be disabled with `set_option linter.defProp false`
-warning: OAI/M226.lean:64:0: Definition `AbsoluteValue.FlexPrice.pow_expand` is a proposition; use `theorem` instead of `def`
+warning: OAI/NumberTheory/Beal/Sensor/Trajectory.lean:185:0: Definition `Nat.Curve.measurable_resid` is a proposition; use `theorem` instead of `def`
 
 Note: This linter can be disabled with `set_option linter.defProp false`
-warning: OAI/M226.lean:247:0: Definition `Set.Tests.ticket` is a proposition; use `theorem` instead of `def`
+warning: OAI/NumberTheory/Beal/Sensor/Trajectory.lean:208:0: Definition `Nat.Curve.Valid.radial_resid` is a proposition; use `theorem` instead of `def`
 
 Note: This linter can be disabled with `set_option linter.defProp false`
-warning: OAI/M226.lean:275:0: Definition `Set.Tests.trans` is a proposition; use `theorem` instead of `def`
+warning: OAI/NumberTheory/Beal/Sensor/Trajectory.lean:252:0: Definition `Nat.Port.Valid.radial_depth` is a proposition; use `theorem` instead of `def`
 
 Note: This linter can be disabled with `set_option linter.defProp false`
-warning: OAI/M226.lean:349:2: Try this: intro i _
-info: OAI/M226.lean:393:4: Try this:
-  [apply] ring_nf
-  
-  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
-    
-  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
-warning: OAI/M226.lean:378:15: This simp argument is unused:
-  Finset.sum_mul
-
-Hint: Omit it from the simp argument list.
-  [apply] simp [«F», Finset.mul_sum, mul_comm, mul_left_comm, mul_assoc]
-
-Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
-warning: OAI/M226.lean:378:72: This simp argument is unused:
-  mul_assoc
-
-Hint: Omit it from the simp argument list.
-  [apply] simp [«F», Finset.sum_mul, Finset.mul_sum, mul_comm, mul_left_comm]
-
-Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
-warning: OAI/M226.lean:481:2: Try this: intro (receipt x hx z) m hm y
-warning: OAI/M226.lean:553:0: Definition `Function.Compatible.mul` is a proposition; use `theorem` instead of `def`
+warning: OAI/NumberTheory/Beal/Sensor/Trajectory.lean:313:0: Definition `Band.lo_mono` is a proposition; use `theorem` instead of `def`
 
 Note: This linter can be disabled with `set_option linter.defProp false`
-warning: OAI/M226.lean:575:0: Definition `Function.IsPrice.nonneg` is a proposition; use `theorem` instead of `def`
+info: OAI/NumberTheory/Beal/Sensor/Trajectory.lean:465:0: Error in Linarith.normalizeDenominatorsLHS: Expr.rewrite may not produce subgoals.
+warning: OAI/NumberTheory/Beal/Sensor/Trajectory.lean:537:24: `if_pos` has been deprecated: Use `ite_eq_left` instead
+warning: OAI/NumberTheory/Beal/Sensor/Trajectory.lean:564:0: Definition `Cone.Env.Mux.weight_pos` is a proposition; use `theorem` instead of `def`
 
 Note: This linter can be disabled with `set_option linter.defProp false`
-warning: OAI/M226.lean:849:51: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
-
-Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
-warning: OAI/M226.lean:852:13: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
-
-Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
-warning: OAI/M226.lean:860:0: Definition `TensorPrice.Alpha.Complete.rate_multiples` is a proposition; use `theorem` instead of `def`
-
-Note: This linter can be disabled with `set_option linter.defProp false`
-warning: OAI/M226.lean:902:0: Definition `LT.lt.rate_splice` is a proposition; use `theorem` instead of `def`
-
-Note: This linter can be disabled with `set_option linter.defProp false`
-warning: OAI/M226.lean:930:0: Definition `LT.lt.rate_of_exact` is a proposition; use `theorem` instead of `def`
-
-Note: This linter can be disabled with `set_option linter.defProp false`
-warning: OAI/M226.lean:1013:0: Definition `LE.le.asymptoticOrderOf_sub` is a proposition; use `theorem` instead of `def`
-
-Note: This linter can be disabled with `set_option linter.defProp false`
-warning: OAI/M226.lean:1745:44: Variable name `i` is not explicitly referenced.
-
-Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
-  [apply] _i
-
-Note: This linter can be disabled with `set_option linter.unusedVariables false`
-⚠ [8950/8991] Built OAI.NumberTheory.Beal.Profile.RasterDensity (32s)
+⚠ [8949/8991] Replayed OAI.NumberTheory.Beal.Profile.RasterDensity
 warning: OAI/NumberTheory/Beal/Profile/RasterDensity.lean:120:0: Definition `Profile.Shape.ext` is a proposition; use `theorem` instead of `def`
 
 Note: This linter can be disabled with `set_option linter.defProp false`
@@ -1334,242 +1305,7 @@ Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus fa
 warning: OAI/NumberTheory/Beal/Profile/RasterDensity.lean:2393:69: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
 
 Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
-⚠ [8951/8991] Built OAI.NumberTheory.Beal.JetBounds.BoundedProbes (10s)
-warning: OAI/NumberTheory/Beal/JetBounds/BoundedProbes.lean:198:24: Variable name `j` is not explicitly referenced.
-
-Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
-  [apply] _j
-
-Note: This linter can be disabled with `set_option linter.unusedVariables false`
-warning: OAI/NumberTheory/Beal/JetBounds/BoundedProbes.lean:238:0: Definition `Ultrafilter.Series.BProbe.eq_semantic` is a proposition; use `theorem` instead of `def`
-
-Note: This linter can be disabled with `set_option linter.defProp false`
-warning: OAI/NumberTheory/Beal/JetBounds/BoundedProbes.lean:250:74: Variable name `i` is not explicitly referenced.
-
-Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
-  [apply] _i
-
-Note: This linter can be disabled with `set_option linter.unusedVariables false`
-warning: OAI/NumberTheory/Beal/JetBounds/BoundedProbes.lean:319:37: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
-
-Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
-✔ [8952/8991] Built OAI.NumberTheory.Beal.Angle.Small (12s)
-⚠ [8953/8991] Built OAI.M237 (37s)
-warning: OAI/M237.lean:13:0: Definition `TensorPrice.Price.AtMost.mono` is a proposition; use `theorem` instead of `def`
-
-Note: This linter can be disabled with `set_option linter.defProp false`
-warning: OAI/M237.lean:27:0: Definition `TensorHeight.cost_other` is a proposition; use `theorem` instead of `def`
-
-Note: This linter can be disabled with `set_option linter.defProp false`
-warning: OAI/M237.lean:787:4: Overlapping instance parameters in `Schanuel.Cube.Device.tensorHeightGrid`:
-
-⚠️ There are 2 `[Field «K»]` instances; one is sufficient.
-
-Note: This linter can be disabled with `set_option linter.overlappingInstances false`
-info: OAI/M237.lean:822:8: Try this:
-  [apply] rwa [TensorHeight.ruler, TensorPrice.Price.pay_single]
-✖ [8954/8991] Building OAI.NumberTheory.Transcendence.Tensor.Diagonal.DiskBasic (47s)
-trace: .> LEAN_PATH=/home/runner/work/FLTspeedrun/FLTspeedrun/proof-tokens/.lake/packages/Cli/.lake/build/lib/lean:/home/runner/work/FLTspeedrun/FLTspeedrun/proof-tokens/.lake/packages/batteries/.lake/build/lib/lean:/home/runner/work/FLTspeedrun/FLTspeedrun/proof-tokens/.lake/packages/Qq/.lake/build/lib/lean:/home/runner/work/FLTspeedrun/FLTspeedrun/proof-tokens/.lake/packages/aesop/.lake/build/lib/lean:/home/runner/work/FLTspeedrun/FLTspeedrun/proof-tokens/.lake/packages/proofwidgets/.lake/build/lib/lean:/home/runner/work/FLTspeedrun/FLTspeedrun/proof-tokens/.lake/packages/importGraph/.lake/build/lib/lean:/home/runner/work/FLTspeedrun/FLTspeedrun/proof-tokens/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/home/runner/work/FLTspeedrun/FLTspeedrun/proof-tokens/.lake/packages/plausible/.lake/build/lib/lean:/home/runner/work/FLTspeedrun/FLTspeedrun/proof-tokens/.lake/packages/mathlib/.lake/build/lib/lean:/home/runner/work/FLTspeedrun/FLTspeedrun/proof-tokens/.lake/build/lib/lean /home/runner/.elan/toolchains/leanprover--lean4---v4.34.1/bin/lean /home/runner/work/FLTspeedrun/FLTspeedrun/proof-tokens/OAI/NumberTheory/Transcendence/Tensor/Diagonal/DiskBasic.lean -o /home/runner/work/FLTspeedrun/FLTspeedrun/proof-tokens/.lake/build/lib/lean/OAI/NumberTheory/Transcendence/Tensor/Diagonal/DiskBasic.olean -i /home/runner/work/FLTspeedrun/FLTspeedrun/proof-tokens/.lake/build/lib/lean/OAI/NumberTheory/Transcendence/Tensor/Diagonal/DiskBasic.ilean -c /home/runner/work/FLTspeedrun/FLTspeedrun/proof-tokens/.lake/build/ir/OAI/NumberTheory/Transcendence/Tensor/Diagonal/DiskBasic.c --setup /home/runner/work/FLTspeedrun/FLTspeedrun/proof-tokens/.lake/build/ir/OAI/NumberTheory/Transcendence/Tensor/Diagonal/DiskBasic.setup.json --json
-warning: OAI/NumberTheory/Transcendence/Tensor/Diagonal/DiskBasic.lean:44:78: Variable name `b` is not explicitly referenced.
-
-Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
-  [apply] _b
-
-Note: This linter can be disabled with `set_option linter.unusedVariables false`
-warning: OAI/NumberTheory/Transcendence/Tensor/Diagonal/DiskBasic.lean:50:6: Variable name `p` is not explicitly referenced.
-
-Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
-  [apply] _p
-
-Note: This linter can be disabled with `set_option linter.unusedVariables false`
-warning: OAI/NumberTheory/Transcendence/Tensor/Diagonal/DiskBasic.lean:69:0: Definition `LE.le.finBit_hi` is a proposition; use `theorem` instead of `def`
-
-Note: This linter can be disabled with `set_option linter.defProp false`
-warning: OAI/NumberTheory/Transcendence/Tensor/Diagonal/DiskBasic.lean:107:0: Definition `Codec.finite_dom` of class type is semireducible. Most type class instances should be instance-reducible, so consider marking this
-definition with `@[instance_reducible]`. If it is intentionally semireducible, this warning can be disabled with `set_option warn.classDefReducibility false`.
-warning: OAI/NumberTheory/Transcendence/Tensor/Diagonal/DiskBasic.lean:107:0: Definition `Codec.finite_dom` is a proposition; use `theorem` instead of `def`
-
-Note: This linter can be disabled with `set_option linter.defProp false`
-warning: OAI/NumberTheory/Transcendence/Tensor/Diagonal/DiskBasic.lean:121:0: Definition `Nat.Makes.weaken` is a proposition; use `theorem` instead of `def`
-
-Note: This linter can be disabled with `set_option linter.defProp false`
-warning: OAI/NumberTheory/Transcendence/Tensor/Diagonal/DiskBasic.lean:134:0: Definition `Nat.Makes.mono` is a proposition; use `theorem` instead of `def`
-
-Note: This linter can be disabled with `set_option linter.defProp false`
-warning: OAI/NumberTheory/Transcendence/Tensor/Diagonal/DiskBasic.lean:137:0: Definition `Nat.Makes.more` is a proposition; use `theorem` instead of `def`
-
-Note: This linter can be disabled with `set_option linter.defProp false`
-warning: OAI/NumberTheory/Transcendence/Tensor/Diagonal/DiskBasic.lean:140:0: Definition `Nat.Makes.sub` is a proposition; use `theorem` instead of `def`
-
-Note: This linter can be disabled with `set_option linter.defProp false`
-warning: OAI/NumberTheory/Transcendence/Tensor/Diagonal/DiskBasic.lean:183:0: Definition `Nat.Test.congr` is a proposition; use `theorem` instead of `def`
-
-Note: This linter can be disabled with `set_option linter.defProp false`
-warning: OAI/NumberTheory/Transcendence/Tensor/Diagonal/DiskBasic.lean:185:0: Definition `Nat.Test.bit` is a proposition; use `theorem` instead of `def`
-
-Note: This linter can be disabled with `set_option linter.defProp false`
-warning: OAI/NumberTheory/Transcendence/Tensor/Diagonal/DiskBasic.lean:198:0: Definition `Signals.Digits.congr` is a proposition; use `theorem` instead of `def`
-
-Note: This linter can be disabled with `set_option linter.defProp false`
-warning: OAI/NumberTheory/Transcendence/Tensor/Diagonal/DiskBasic.lean:205:0: Definition `Codec.Easy.congr` is a proposition; use `theorem` instead of `def`
-
-Note: This linter can be disabled with `set_option linter.defProp false`
-warning: OAI/NumberTheory/Transcendence/Tensor/Diagonal/DiskBasic.lean:257:0: Definition `Nat.Test.map₂` is a proposition; use `theorem` instead of `def`
-
-Note: This linter can be disabled with `set_option linter.defProp false`
-warning: OAI/NumberTheory/Transcendence/Tensor/Diagonal/DiskBasic.lean:264:0: Definition `Nat.Test.and` is a proposition; use `theorem` instead of `def`
-
-Note: This linter can be disabled with `set_option linter.defProp false`
-warning: OAI/NumberTheory/Transcendence/Tensor/Diagonal/DiskBasic.lean:265:0: Definition `Nat.Test.or` is a proposition; use `theorem` instead of `def`
-
-Note: This linter can be disabled with `set_option linter.defProp false`
-warning: OAI/NumberTheory/Transcendence/Tensor/Diagonal/DiskBasic.lean:266:0: Definition `Nat.Test.imp` is a proposition; use `theorem` instead of `def`
-
-Note: This linter can be disabled with `set_option linter.defProp false`
-warning: OAI/NumberTheory/Transcendence/Tensor/Diagonal/DiskBasic.lean:316:0: Definition `Nat.Bit.pull` is a proposition; use `theorem` instead of `def`
-
-Note: This linter can be disabled with `set_option linter.defProp false`
-warning: OAI/NumberTheory/Transcendence/Tensor/Diagonal/DiskBasic.lean:417:62: Variable name `a` is not explicitly referenced.
-
-Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
-  [apply] _a
-
-Note: This linter can be disabled with `set_option linter.unusedVariables false`
-warning: OAI/NumberTheory/Transcendence/Tensor/Diagonal/DiskBasic.lean:437:0: Definition `Codec.Fast.check_input` is a proposition; use `theorem` instead of `def`
-
-Note: This linter can be disabled with `set_option linter.defProp false`
-warning: OAI/NumberTheory/Transcendence/Tensor/Diagonal/DiskBasic.lean:503:40: Variable name `j` is not explicitly referenced.
-
-Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
-  [apply] _j
-
-Note: This linter can be disabled with `set_option linter.unusedVariables false`
-warning: OAI/NumberTheory/Transcendence/Tensor/Diagonal/DiskBasic.lean:504:0: Definition `Codec.Easy.apply` is a proposition; use `theorem` instead of `def`
-
-Note: This linter can be disabled with `set_option linter.defProp false`
-warning: OAI/NumberTheory/Transcendence/Tensor/Diagonal/DiskBasic.lean:738:0: automatically included section variable(s) unused in theorem `TensorPrice.Price.geodesicStretch`:
-  [FiniteNE S₁]
-consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
-  omit [FiniteNE S₁] in theorem ...
-
-Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
-error: OAI/NumberTheory/Transcendence/Tensor/Diagonal/DiskBasic.lean:887:47: Invalid argument name `I` for function `WireGeometry.Family.good.comparisons`
-
-Hint: Perhaps you meant one of the following parameter names:
-  • `I₁`: «̵I̵»̵I̲₁̲
-  • `F₁`: «̵I̵»̵F̲₁̲
-  • `d₁`: «̵I̵»̵d̲₁̲
-  • `hd`: «̵I̵»̵h̲d̲
-  • `t`: «̵I̵»̵t̲
-  • `ht`: «̵I̵»̵h̲t̲
-  • `ho`: «̵I̵»̵h̲o̲
-  • `z`: «̵I̵»̵z̲
-error: OAI/NumberTheory/Transcendence/Tensor/Diagonal/DiskBasic.lean:891:58: Application type mismatch: The argument
-  hc
-has type
-  Function.wireGeometryBetween dist a b c ↑t
-but is expected to have type
-  Function.wireGeometryBetween ?m.94 0 1 2 ↑t
-in the application
-  WireGeometry.Family.good.comparisons ?m.114 t.property hc
-warning: OAI/NumberTheory/Transcendence/Tensor/Diagonal/DiskBasic.lean:935:0: Definition `TensorPrice.Price.Base.homog` is a proposition; use `theorem` instead of `def`
-
-Note: This linter can be disabled with `set_option linter.defProp false`
-info: OAI/NumberTheory/Transcendence/Tensor/Diagonal/DiskBasic.lean:1065:4: Try this:
-  [apply] rwa [Schanuel.Cube.Device.place, Function.objMap_map] at tile
-warning: OAI/NumberTheory/Transcendence/Tensor/Diagonal/DiskBasic.lean:1082:7: Overlapping instance parameters in `Schanuel.Cube.Batch.cubeScaffold`:
-
-⚠️ There are 2 `[Field K₁]` instances; one is sufficient.
-⚠️ There are 2 `[Fintype ι₁]` instances; one is sufficient.
-
-Note: This linter can be disabled with `set_option linter.overlappingInstances false`
-warning: OAI/NumberTheory/Transcendence/Tensor/Diagonal/DiskBasic.lean:1095:7: Overlapping instance parameters in `Schanuel.Cube.Batch.device`:
-
-⚠️ There are 2 `[Field K₁]` instances; one is sufficient.
-⚠️ There are 2 `[Fintype ι₁]` instances; one is sufficient.
-
-Note: This linter can be disabled with `set_option linter.overlappingInstances false`
-warning: OAI/NumberTheory/Transcendence/Tensor/Diagonal/DiskBasic.lean:1103:4: Overlapping instance parameters in `TensorPrice.Price.cubeBaseline`:
-
-⚠️ There are 2 `[Field K₁]` instances; one is sufficient.
-⚠️ There are 2 `[Fintype ι₁]` instances; one is sufficient.
-
-Note: This linter can be disabled with `set_option linter.overlappingInstances false`
-warning: OAI/NumberTheory/Transcendence/Tensor/Diagonal/DiskBasic.lean:1105:4: Overlapping instance parameters in `Schanuel.Cube.Challenge.price`:
-
-⚠️ There are 2 `[Field K₁]` instances; one is sufficient.
-⚠️ There are 2 `[Fintype ι₁]` instances; one is sufficient.
-
-Note: This linter can be disabled with `set_option linter.overlappingInstances false`
-warning: OAI/NumberTheory/Transcendence/Tensor/Diagonal/DiskBasic.lean:1106:4: Overlapping instance parameters in `Schanuel.Cube.Challenge.ref`:
-
-⚠️ There are 2 `[Field K₁]` instances; one is sufficient.
-⚠️ There are 2 `[Fintype ι₁]` instances; one is sufficient.
-
-Note: This linter can be disabled with `set_option linter.overlappingInstances false`
-warning: OAI/NumberTheory/Transcendence/Tensor/Diagonal/DiskBasic.lean:1111:7: Overlapping instance parameters in `Schanuel.Cube.Challenge.outline`:
-
-⚠️ There are 2 `[Field K₁]` instances; one is sufficient.
-⚠️ There are 2 `[Fintype ι₁]` instances; one is sufficient.
-
-Note: This linter can be disabled with `set_option linter.overlappingInstances false`
-warning: OAI/NumberTheory/Transcendence/Tensor/Diagonal/DiskBasic.lean:1148:4: Overlapping instance parameters in `Schanuel.Cube.Challenge.allowance`:
-
-⚠️ There are 2 `[Field K₁]` instances; one is sufficient.
-⚠️ There are 2 `[Fintype ι₁]` instances; one is sufficient.
-
-Note: This linter can be disabled with `set_option linter.overlappingInstances false`
-warning: OAI/NumberTheory/Transcendence/Tensor/Diagonal/DiskBasic.lean:1155:4: Overlapping instance parameters in `Function.stencil`:
-
-⚠️ There are 2 `[Field K₁]` instances; one is sufficient.
-⚠️ There are 2 `[Fintype ι₁]` instances; one is sufficient.
-
-Note: This linter can be disabled with `set_option linter.overlappingInstances false`
-warning: OAI/NumberTheory/Transcendence/Tensor/Diagonal/DiskBasic.lean:1157:4: Overlapping instance parameters in `Function.fill`:
-
-⚠️ There are 2 `[Field K₁]` instances; one is sufficient.
-⚠️ There are 2 `[Fintype ι₁]` instances; one is sufficient.
-
-Note: This linter can be disabled with `set_option linter.overlappingInstances false`
-warning: OAI/NumberTheory/Transcendence/Tensor/Diagonal/DiskBasic.lean:1508:0: Definition `Map.reach_flip` is a proposition; use `theorem` instead of `def`
-
-Note: This linter can be disabled with `set_option linter.defProp false`
-warning: OAI/NumberTheory/Transcendence/Tensor/Diagonal/DiskBasic.lean:1524:0: Definition `Map.Reach.symm` is a proposition; use `theorem` instead of `def`
-
-Note: This linter can be disabled with `set_option linter.defProp false`
-warning: OAI/NumberTheory/Transcendence/Tensor/Diagonal/DiskBasic.lean:1607:0: Definition `Map.Panel.eq_root` is a proposition; use `theorem` instead of `def`
-
-Note: This linter can be disabled with `set_option linter.defProp false`
-warning: OAI/NumberTheory/Transcendence/Tensor/Diagonal/DiskBasic.lean:1616:0: Definition `Map.Panel.disk` is a proposition; use `theorem` instead of `def`
-
-Note: This linter can be disabled with `set_option linter.defProp false`
-warning: OAI/NumberTheory/Transcendence/Tensor/Diagonal/DiskBasic.lean:1733:12: try 'simp' instead of 'simpa'
-
-Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
-warning: OAI/NumberTheory/Transcendence/Tensor/Diagonal/DiskBasic.lean:1777:0: Definition `Map.joinFlip_stub` is a proposition; use `theorem` instead of `def`
-
-Note: This linter can be disabled with `set_option linter.defProp false`
-warning: OAI/NumberTheory/Transcendence/Tensor/Diagonal/DiskBasic.lean:2186:0: Definition `Nat.Runs.root_root` is a proposition; use `theorem` instead of `def`
-
-Note: This linter can be disabled with `set_option linter.defProp false`
-warning: OAI/NumberTheory/Transcendence/Tensor/Diagonal/DiskBasic.lean:2491:4: Try this: 
-  letI̵
-
-The goal is a proposition, so `let` is preferred over `letI`.
-The difference between `let` and `letI` is that `letI` inlines the value.
-But this is not relevant for proofs because of proof irrelevance.
-
-Note: This linter can be disabled with `set_option linter.style.haveILetI false`
-warning: OAI/NumberTheory/Transcendence/Tensor/Diagonal/DiskBasic.lean:2642:0: Definition `Codec.Easy.nbr` is a proposition; use `theorem` instead of `def`
-
-Note: This linter can be disabled with `set_option linter.defProp false`
-warning: OAI/NumberTheory/Transcendence/Tensor/Diagonal/DiskBasic.lean:2779:0: Definition `Nat.separatorLayer` is a proposition; use `theorem` instead of `def`
-
-Note: This linter can be disabled with `set_option linter.defProp false`
-warning: OAI/NumberTheory/Transcendence/Tensor/Diagonal/DiskBasic.lean:2841:0: Definition `Map.Valid.reached` is a proposition; use `theorem` instead of `def`
-
-Note: This linter can be disabled with `set_option linter.defProp false`
-⚠ [8964/8991] Built OAI.NumberTheory.Beal.Profile.ProductBinary (22s)
+⚠ [8950/8991] Replayed OAI.NumberTheory.Beal.Profile.ProductBinary
 warning: OAI/NumberTheory/Beal/Profile/ProductBinary.lean:18:0: Definition `Real.Completion.of_cert` is a proposition; use `theorem` instead of `def`
 
 Note: This linter can be disabled with `set_option linter.defProp false`
@@ -1595,38 +1331,7 @@ Note: This linter can be disabled with `set_option linter.unnecessarySimpa false
 warning: OAI/NumberTheory/Beal/Profile/ProductBinary.lean:874:0: Definition `Segre.roof_nonneg` is a proposition; use `theorem` instead of `def`
 
 Note: This linter can be disabled with `set_option linter.defProp false`
-✖ [8965/8991] Building OAI.NumberTheory.Beal.Profile.Saturation (11s)
-trace: .> LEAN_PATH=/home/runner/work/FLTspeedrun/FLTspeedrun/proof-tokens/.lake/packages/Cli/.lake/build/lib/lean:/home/runner/work/FLTspeedrun/FLTspeedrun/proof-tokens/.lake/packages/batteries/.lake/build/lib/lean:/home/runner/work/FLTspeedrun/FLTspeedrun/proof-tokens/.lake/packages/Qq/.lake/build/lib/lean:/home/runner/work/FLTspeedrun/FLTspeedrun/proof-tokens/.lake/packages/aesop/.lake/build/lib/lean:/home/runner/work/FLTspeedrun/FLTspeedrun/proof-tokens/.lake/packages/proofwidgets/.lake/build/lib/lean:/home/runner/work/FLTspeedrun/FLTspeedrun/proof-tokens/.lake/packages/importGraph/.lake/build/lib/lean:/home/runner/work/FLTspeedrun/FLTspeedrun/proof-tokens/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/home/runner/work/FLTspeedrun/FLTspeedrun/proof-tokens/.lake/packages/plausible/.lake/build/lib/lean:/home/runner/work/FLTspeedrun/FLTspeedrun/proof-tokens/.lake/packages/mathlib/.lake/build/lib/lean:/home/runner/work/FLTspeedrun/FLTspeedrun/proof-tokens/.lake/build/lib/lean /home/runner/.elan/toolchains/leanprover--lean4---v4.34.1/bin/lean /home/runner/work/FLTspeedrun/FLTspeedrun/proof-tokens/OAI/NumberTheory/Beal/Profile/Saturation.lean -o /home/runner/work/FLTspeedrun/FLTspeedrun/proof-tokens/.lake/build/lib/lean/OAI/NumberTheory/Beal/Profile/Saturation.olean -i /home/runner/work/FLTspeedrun/FLTspeedrun/proof-tokens/.lake/build/lib/lean/OAI/NumberTheory/Beal/Profile/Saturation.ilean -c /home/runner/work/FLTspeedrun/FLTspeedrun/proof-tokens/.lake/build/ir/OAI/NumberTheory/Beal/Profile/Saturation.c --setup /home/runner/work/FLTspeedrun/FLTspeedrun/proof-tokens/.lake/build/ir/OAI/NumberTheory/Beal/Profile/Saturation.setup.json --json
-warning: OAI/NumberTheory/Beal/Profile/Saturation.lean:36:0: Definition `Set.IsBand.saturationRadial` is a proposition; use `theorem` instead of `def`
-
-Note: This linter can be disabled with `set_option linter.defProp false`
-error: OAI/NumberTheory/Beal/Profile/Saturation.lean:190:53: Invalid argument name `I` for function `Real.Radial.raster_pull_unary`
-
-Hint: Perhaps you meant one of the following parameter names:
-  • `p`: I̵p̲
-  • `S`: I̵S̲
-  • `f₁`: I̵f̲₁̲
-  • `I₁`: I₁̲
-  • `S₁`: I̵S̲₁̲
-  • `B`: I̵B̲
-  • `a₁`: I̵a̲₁̲
-  • `m`: I̵m̲
-  • `n`: I̵n̲
-  • `hm`: I̵h̲m̲
-  • `hn`: I̵h̲n̲
-  • `hf`: I̵h̲f̲
-  • `g`: I̵g̲
-⚠ [8966/8991] Built OAI.NumberTheory.Beal.LocalModel.Construction (14s)
-warning: OAI/NumberTheory/Beal/LocalModel/Construction.lean:52:0: Definition `FinPlace.ScaledModel.nonneg` is a proposition; use `theorem` instead of `def`
-
-Note: This linter can be disabled with `set_option linter.defProp false`
-warning: OAI/NumberTheory/Beal/LocalModel/Construction.lean:71:21: Variable name `x` is not explicitly referenced.
-
-Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
-  [apply] _x
-
-Note: This linter can be disabled with `set_option linter.unusedVariables false`
-⚠ [8984/8991] Built OAI.M178 (55s)
+⚠ [8951/8991] Replayed OAI.M178
 warning: OAI/M178.lean:284:2: try 'simp' instead of 'simpa'
 
 Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
@@ -1660,12 +1365,83 @@ Hint: The binding can be removed (if unused) or named `_` (if used implicitly). 
   [apply] _ω
 
 Note: This linter can be disabled with `set_option linter.unusedVariables false`
-⚠ [8989/8991] Built OAI.NumberTheory.Beal.Degree.ExposedDeterminant (9.2s)
+⚠ [8952/8991] Replayed OAI.NumberTheory.Beal.Degree.ExposedDeterminant
 warning: OAI/NumberTheory/Beal/Degree/ExposedDeterminant.lean:29:0: Definition `Nat.Primes.Trial.pos` is a proposition; use `theorem` instead of `def`
 
 Note: This linter can be disabled with `set_option linter.defProp false`
 warning: OAI/NumberTheory/Beal/Degree/ExposedDeterminant.lean:191:31: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
-Some required targets logged failures:
-- OAI.NumberTheory.Transcendence.Tensor.Diagonal.DiskBasic
-- OAI.NumberTheory.Beal.Profile.Saturation
-error: build failed
+⚠ [8953/8991] Replayed OAI.NumberTheory.Beal.JetBounds.BoundedProbes
+warning: OAI/NumberTheory/Beal/JetBounds/BoundedProbes.lean:198:24: Variable name `j` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _j
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: OAI/NumberTheory/Beal/JetBounds/BoundedProbes.lean:238:0: Definition `Ultrafilter.Series.BProbe.eq_semantic` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/NumberTheory/Beal/JetBounds/BoundedProbes.lean:250:74: Variable name `i` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _i
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: OAI/NumberTheory/Beal/JetBounds/BoundedProbes.lean:319:37: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+⚠ [8954/8991] Replayed OAI.NumberTheory.Beal.LocalModel.Construction
+warning: OAI/NumberTheory/Beal/LocalModel/Construction.lean:52:0: Definition `FinPlace.ScaledModel.nonneg` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/NumberTheory/Beal/LocalModel/Construction.lean:71:21: Variable name `x` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _x
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [8955/8991] Replayed OAI.NumberTheory.Beal.PowerPrice.Zoom
+info: OAI/NumberTheory/Beal/PowerPrice/Zoom.lean:210:49: Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+warning: OAI/NumberTheory/Beal/PowerPrice/Zoom.lean:93:81: Variable name `v` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _v
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: OAI/NumberTheory/Beal/PowerPrice/Zoom.lean:107:8: This simp argument is unused:
+  add_mul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: OAI/NumberTheory/Beal/PowerPrice/Zoom.lean:223:12: This simp argument is unused:
+  real_inner_self_eq_norm_sq
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [apply_ite Norm.norm, hz, Real.powerPriceRadius, Function.Var.powerPriceExtend, sq, two_mul,
+    Real.exp_add]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [8957/8991] Replayed OAI.M237
+warning: OAI/M237.lean:13:0: Definition `TensorPrice.Price.AtMost.mono` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/M237.lean:27:0: Definition `TensorHeight.cost_other` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/M237.lean:787:4: Overlapping instance parameters in `Schanuel.Cube.Device.tensorHeightGrid`:
+
+⚠️ There are 2 `[Field «K»]` instances; one is sufficient.
+
+Note: This linter can be disabled with `set_option linter.overlappingInstances false`
+info: OAI/M237.lean:822:8: Try this:
+  [apply] rwa [TensorHeight.ruler, TensorPrice.Price.pay_single]
+⚠ [8958/8991] Built OAI.NumberTheory.Beal.Profile.Saturation (12s)
+warning: OAI/NumberTheory/Beal/Profile/Saturation.lean:36:0: Definition `Set.IsBand.saturationRadial` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
