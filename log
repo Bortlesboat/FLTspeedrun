@@ -125,3 +125,6 @@ OAI/M149.lean round 0 errors 0 108s
 OAI/NumberTheory/Beal/WindowProtocol/Main.lean round 0 errors 0 55s
 OAI/NumberTheory/Beal/LocalModel/Construction.lean round 0 errors 0 38s
 OAI/NumberTheory/Beal/SectorTap/Tile.lean round 0 errors 0 36s
+OAI/NumberTheory/Beal/Cyclic/Bridge.lean round 0 errors 0 101s
+OAI/NumberTheory/Beal/JetBounds/BoundedProbes.lean round 0 errors 0 17s
+OAI/NumberTheory/Beal/Degree/ExposedDeterminant.lean round 0 errors 0 26s
