@@ -120,3 +120,6 @@ STUCK local '  have : J E c tail x Filter.atTop |Chebyshev.theta x.exp - x.exp| 
 STUCK local '  have : J E c tail x Filter.atTop |Chebyshev.theta x.exp - x.exp| ≤ exp ..'
 STUCK local "  filter_upwards [Filter.eventually_ge_atTop 0, tendsto_sqrt_atTop.const_mul_atTop («p» := Real.Large) <| by\n    sorry] with x hx' h"
 STUCK local "  filter_upwards [Filter.eventually_ge_atTop 0, tendsto_sqrt_atTop.const_mul_atTop _ («p» := Real.Large) <| by\n    sorry] with x hx' h"
+STUCK local "  filter_upwards [Filter.eventually_ge_atTop 0, tendsto_sqrt_atTop.const_mul_atTop this\n      («p» := Real.Large) <| by\n    sorry] with x hx' h"
+STUCK local '          grind'
+STUCK local "  filter_upwards [Filter.eventually_ge_atTop 0, tendsto_sqrt_atTop.const_mul_atTop this\n      _ («p» := Real.Large) <| by\n    sorry] with x hx' h"
