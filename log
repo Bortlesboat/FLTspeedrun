@@ -23,3 +23,6 @@ OAI/M93.lean 759 commands 127 with errors
       ["424:39 Function expected at\n  Cone.Sector.Bisect\nbut this term has type\n  Prop\n\nNote: Expected a function because this term is being applied to the argument\n  I'"]
 -- 128 ['Cone.Sector.Bisect.pair'] theorem _root_.Cone.Sector.Bisect.pair : k → I.Partition {«J»,«K»} := by intro h constructor simp [h.left_le, h.right_le] simp [h.apart, h.apart.symm] simpa using ν r V h.mem r mp 
       ['441:41 Function expected at\n  Cone.Sector.Bisect\nbut this term has type\n  Prop\n\nNote: Expected a function because this term is being applied to the argument\n  J✝', '445:2 `simp` made no progress']
+OAI/M41.lean: loaded in 52s, 163 commands, errors 0
+OAI/M41.lean memory 2.3 free 12.5 hung 0 at 56s
+HIT 5 -> 3 66ms Nat.Polygon.Small.sum_bound :: cases h ;   grind <= split exact h.weight _ tauto
