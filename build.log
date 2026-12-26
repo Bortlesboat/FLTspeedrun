@@ -2075,3 +2075,246 @@ warning: OAI/NumberTheory/Beal/JetBounds/Aligned.lean:1118:0: Definition `Nat.Pr
 
 Note: This linter can be disabled with `set_option linter.defProp false`
 error: OAI/NumberTheory/Beal/JetBounds/Aligned.lean:1220:8: expected '*' or checkColGt
+⚠ [8964/8986] Built OAI.M151 (16s)
+warning: OAI/M151.lean:119:0: Definition `Spectral.Input.State.Regular.q_pos` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/M151.lean:120:0: Definition `Spectral.Input.State.Regular.top_pos` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/M151.lean:122:0: Definition `Spectral.Input.State.Regular.denom_pos` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/M151.lean:172:0: Definition `Nat.Act.idle_unit` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/M151.lean:173:0: Definition `IsUnit.xOnly_unit` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/M151.lean:187:68: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: OAI/M151.lean:195:2: try 'simp' instead of 'simpa'
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+⚠ [8968/8986] Built OAI.M40 (77s)
+warning: OAI/M40.lean:243:31: Variable name `v` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _v
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: OAI/M40.lean:278:28: This simp argument is unused:
+  Nat.card_fun
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Nat.card_prod, pow_add] at this ⊢
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: OAI/M40.lean:605:2: exponent 950 exceeds the threshold 256, exponentiation operation was not evaluated, use `set_option exponentiation.threshold <num>` to set a new threshold
+warning: OAI/M40.lean:934:51: Variable name `d` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _d
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: OAI/M40.lean:994:43: Variable name `p` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _p
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: OAI/M40.lean:994:47: Variable name `i` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _i
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: OAI/M40.lean:994:49: Variable name `j` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _j
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: OAI/M40.lean:1017:6: Variable name `p` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _p
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: OAI/M40.lean:1024:0: Definition `OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.Bus.Deal.Run.panel` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/M40.lean:1028:0: Definition `OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.Bus.Deal.Run.bit` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/M40.lean:1035:0: Definition `OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.Bus.Deal.Run.bit_stub` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/M40.lean:1059:4: Try this: intro (mk«p» v) (mk q «w») h
+warning: OAI/M40.lean:1234:0: Definition `OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.Pin.pin_bound` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/M40.lean:1445:47: `if_true` has been deprecated: Use `ite_true` instead
+warning: OAI/M40.lean:1465:16: This simp argument is unused:
+  sub_nonpos
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.Bus.Accepted, CostGate.Accept,
+    Multiset.sum_map_add, «B».sum_bonus, «B».sum_cost, OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.Bus.offset,
+    ← add_sub_assoc]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: OAI/M40.lean:1487:48: This simp argument is unused:
+  Function.comp_def
+
+Hint: Omit it from the simp argument list.
+  [apply] simp +contextual [Multiset.filter_map, OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.header]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: OAI/M40.lean:1678:0: Definition `Monotone.contents_inj` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+⚠ [8969/8986] Built OAI.NumberTheory.Beal.WindowPrice.Recession (21s)
+warning: OAI/NumberTheory/Beal/WindowPrice/Recession.lean:75:4: Overlapping instance parameters in `Cone.Env.Mux.Schedule.error`:
+
+⚠️ There are 2 `[Fintype «J»]` instances; one is sufficient.
+⚠️ There are 2 `[Fintype D]` instances; one is sufficient.
+
+Note: This linter can be disabled with `set_option linter.overlappingInstances false`
+warning: OAI/NumberTheory/Beal/WindowPrice/Recession.lean:91:4: Overlapping instance parameters in `Cone.Env.Mux.Schedule.Run.raw`:
+
+⚠️ There are 2 `[Fintype «J»]` instances; one is sufficient.
+⚠️ There are 2 `[Fintype D]` instances; one is sufficient.
+
+Note: This linter can be disabled with `set_option linter.overlappingInstances false`
+warning: OAI/NumberTheory/Beal/WindowPrice/Recession.lean:93:4: Overlapping instance parameters in `Cone.Env.Mux.Schedule.Run.protocol`:
+
+⚠️ There are 2 `[Fintype «J»]` instances; one is sufficient.
+⚠️ There are 2 `[Fintype D]` instances; one is sufficient.
+
+Note: This linter can be disabled with `set_option linter.overlappingInstances false`
+warning: OAI/NumberTheory/Beal/WindowPrice/Recession.lean:94:4: Overlapping instance parameters in `Cone.Env.Mux.Schedule.Run.backing`:
+
+⚠️ There are 2 `[Fintype «J»]` instances; one is sufficient.
+⚠️ There are 2 `[Fintype D]` instances; one is sufficient.
+
+Note: This linter can be disabled with `set_option linter.overlappingInstances false`
+warning: OAI/NumberTheory/Beal/WindowPrice/Recession.lean:96:4: Overlapping instance parameters in `Cone.Env.Mux.Schedule.Run.Bracket`:
+
+⚠️ There are 2 `[Fintype «J»]` instances; one is sufficient.
+⚠️ There are 2 `[Fintype D]` instances; one is sufficient.
+
+Note: This linter can be disabled with `set_option linter.overlappingInstances false`
+warning: OAI/NumberTheory/Beal/WindowPrice/Recession.lean:136:6: Variable name `v` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _v
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: OAI/NumberTheory/Beal/WindowPrice/Recession.lean:136:8: Variable name `κ` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _κ
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: OAI/NumberTheory/Beal/WindowPrice/Recession.lean:154:86: Variable name `i` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _i
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: OAI/NumberTheory/Beal/WindowPrice/Recession.lean:181:51: Variable name `i` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _i
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: OAI/NumberTheory/Beal/WindowPrice/Recession.lean:181:0: Definition `WindowPrice.Frame.cold` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/NumberTheory/Beal/WindowPrice/Recession.lean:189:0: Definition `WindowPrice.Frame.discount_zero` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/NumberTheory/Beal/WindowPrice/Recession.lean:225:54: Variable name `r` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _r
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: OAI/NumberTheory/Beal/WindowPrice/Recession.lean:223:0: Definition `WindowPrice.TestPrice.At.cost_congr` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/NumberTheory/Beal/WindowPrice/Recession.lean:227:0: Definition `WindowPrice.TestPrice.At.cost_le` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/NumberTheory/Beal/WindowPrice/Recession.lean:229:0: Definition `WindowPrice.TestPrice.At.cost_le_of_ub` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/NumberTheory/Beal/WindowPrice/Recession.lean:277:0: Definition `WindowPrice.TestPrice.At.mix` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/NumberTheory/Beal/WindowPrice/Recession.lean:291:0: Definition `Cone.Env.Test.Pure.read_scale_zero` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/NumberTheory/Beal/WindowPrice/Recession.lean:434:0: Definition `WindowPrice.all_pull` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/NumberTheory/Beal/WindowPrice/Recession.lean:436:0: Definition `WindowPrice.discount_pull` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/NumberTheory/Beal/WindowPrice/Recession.lean:455:0: Definition `WindowPrice.fuel_run` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/NumberTheory/Beal/WindowPrice/Recession.lean:457:0: Definition `WindowPrice.fuel_pull` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/NumberTheory/Beal/WindowPrice/Recession.lean:490:0: Definition `Cone.Env.Mux.solo_scale_one` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/NumberTheory/Beal/WindowPrice/Recession.lean:494:0: Definition `Cone.Env.Mux.solo_scale_comm` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/NumberTheory/Beal/WindowPrice/Recession.lean:499:0: Definition `Cone.Env.Mux.solo_scale_empty` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/NumberTheory/Beal/WindowPrice/Recession.lean:525:0: Definition `Nat.WindowProtocol.lt_gridOffset` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/NumberTheory/Beal/WindowPrice/Recession.lean:548:0: Definition `Cone.Env.Mux.limit_gridFee` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+⚠ [8970/8986] Built OAI.M178 (185s)
+warning: OAI/M178.lean:284:2: try 'simp' instead of 'simpa'
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+warning: OAI/M178.lean:288:2: try 'simp' instead of 'simpa'
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+warning: OAI/M178.lean:253:0: Definition `IsNonarchimedean.hinge_max` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/M178.lean:291:0: Definition `IsNonarchimedean.mid_energy` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/M178.lean:421:74: Variable name `j` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _j
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: OAI/M178.lean:440:30: This simp argument is unused:
+  Cone.Fam.tmul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Cone.Fam.total_apply, Function.famTpi, Plane.atom, d, Cone.PriceModel.Lines.act, Degree.dia,
+    mulVec_diagonal, Finset.prod_mul_distrib, Finset.sum_mul, mul_assoc, mul_comm]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+info: OAI/M178.lean:941:0: Error in Linarith.normalizeDenominatorsLHS: Expr.rewrite may not produce subgoals.
+warning: OAI/M178.lean:1486:13: Variable name `ω` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _ω
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`

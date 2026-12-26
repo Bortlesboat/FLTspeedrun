@@ -39,3 +39,33 @@ files changed  64 files changed, 16756 insertions(+), 18032 deletions(-) tokens 
 622s ⚠ [8962/8986] Built OAI.NumberTheory.Beal.SectorTap.Sweep (26s)
 631s ✖ [8963/8986] Building OAI.NumberTheory.Beal.JetBounds.Aligned (46s)
 631s error: OAI/NumberTheory/Beal/JetBounds/Aligned.lean:1220:8: expected '*' or checkColGt
+638s ⚠ [8964/8986] Built OAI.M151 (16s)
+638s warning: OAI/M151.lean:119:0: Definition `Spectral.Input.State.Regular.q_pos` is a proposition; use `theorem` instead of `def`
+638s 
+638s Note: This linter can be disabled with `set_option linter.defProp false`
+638s warning: OAI/M151.lean:120:0: Definition `Spectral.Input.State.Regular.top_pos` is a proposition; use `theorem` instead of `def`
+638s 
+638s Note: This linter can be disabled with `set_option linter.defProp false`
+638s warning: OAI/M151.lean:122:0: Definition `Spectral.Input.State.Regular.denom_pos` is a proposition; use `theorem` instead of `def`
+638s 
+638s Note: This linter can be disabled with `set_option linter.defProp false`
+638s warning: OAI/M151.lean:172:0: Definition `Nat.Act.idle_unit` is a proposition; use `theorem` instead of `def`
+638s 
+638s Note: This linter can be disabled with `set_option linter.defProp false`
+650s ⚠ [8968/8986] Built OAI.M40 (77s)
+652s ⚠ [8969/8986] Built OAI.NumberTheory.Beal.WindowPrice.Recession (21s)
+652s warning: OAI/NumberTheory/Beal/WindowPrice/Recession.lean:75:4: Overlapping instance parameters in `Cone.Env.Mux.Schedule.error`:
+652s 
+652s ⚠️ There are 2 `[Fintype «J»]` instances; one is sufficient.
+652s ⚠️ There are 2 `[Fintype D]` instances; one is sufficient.
+652s 
+652s Note: This linter can be disabled with `set_option linter.overlappingInstances false`
+652s warning: OAI/NumberTheory/Beal/WindowPrice/Recession.lean:91:4: Overlapping instance parameters in `Cone.Env.Mux.Schedule.Run.raw`:
+652s 
+652s ⚠️ There are 2 `[Fintype «J»]` instances; one is sufficient.
+652s ⚠️ There are 2 `[Fintype D]` instances; one is sufficient.
+652s 
+652s Note: This linter can be disabled with `set_option linter.overlappingInstances false`
+652s warning: OAI/NumberTheory/Beal/WindowPrice/Recession.lean:93:4: Overlapping instance parameters in `Cone.Env.Mux.Schedule.Run.protocol`:
+652s 
+658s ⚠ [8970/8986] Built OAI.M178 (185s)
