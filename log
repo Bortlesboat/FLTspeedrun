@@ -1,55 +1,7 @@
 pkill: killing pid 1068 failed: Operation not permitted
 pkill: killing pid 1414 failed: Operation not permitted
-OAI/NumberTheory/Beal/Jets/WittScale.lean results for 5 commands 3037 -> 2879 158
-OAI/NumberTheory/Beal/Jets/WittScale.lean: loaded in 58s, 595 commands, errors 0
-OAI/NumberTheory/Beal/Jets/WittScale.lean results from elsewhere 5 known now 5
-OAI/NumberTheory/Beal/Jets/WittScale.lean searched 5 of 353 commands: 3037 -> 2879 (158) in 58s gain {} undone {}
-    {}
-OAI/NumberTheory/Beal/Jets/WittScale.lean memory 0.0 free 99.0 hung 0 at 120s
-OAI/NumberTheory/Beal/Jets/WittScale.lean merge 0 tokens 22385 -> 22227 (158) errors 2 changed 12 bad 1 other 2 56s
-     1355 Application type mismatch: The argument   fun x x_1 => rfl has type   ∀ (x : ?m.63) (x_1 : ?m.67 x), ?m.69 x x_1 = ?m.69 x x_1 of sort `Prop` but is expected to have type   b.Strip of sort `Type` in t
-     1406 Application type mismatch: The argument   hs has type   s.1 ≤ b.shifts of sort `Prop` but is expected to have type   «p».jetsSlot «K» of sort `Type` in the application   «T».interp_ghost hs
-OAI/NumberTheory/Beal/Jets/WittScale.lean merge 1 tokens 22385 -> 22264 (121) errors 0 changed 0 bad 0 other 0 56s
-OAI/NumberTheory/Beal/Jets/WittScale.lean GD OK saved 121 of 22385 in 171s
-OAI/NumberTheory/Beal/Jets/WittScale.lean: loaded in 57s, 595 commands, errors 0
-OAI/NumberTheory/Beal/Jets/WittScale.lean memory 2.3 free 12.9 hung 0 at 61s
-OAI/NumberTheory/Beal/Jets/WittScale.lean 10/353 commands 5201 -> 5115 (86) 156s {'fold typed': 2, 'pattern let': 53, 'bullet': 2, 'pattern intro': 7, 'fold plain': 8, 'this': 4, 'pattern obtain': 6, 'have small': 4}
-OAI/NumberTheory/Beal/Jets/WittScale.lean 20/353 commands 7334 -> 7239 (95) 180s {'fold typed': 7, 'pattern let': 66, 'bullet': 2, 'pattern intro': 13, 'fold plain': 9, 'this': 5, 'pattern obtain': 11, 'have small': 4, 'unused have': 6}
-OAI/NumberTheory/Beal/Jets/WittScale.lean memory 2.3 free 12.8 hung 0 at 181s
-OAI/NumberTheory/Beal/Jets/WittScale.lean 30/353 commands 8650 -> 8534 (116) 185s {'fold typed': 7, 'pattern let': 66, 'bullet': 2, 'pattern intro': 13, 'fold plain': 10, 'this': 5, 'pattern obtain': 11, 'have small': 4, 'unused have': 6, 'join': 2}
-OAI/NumberTheory/Beal/Jets/WittScale.lean 40/353 commands 9665 -> 9549 (116) 190s {'fold typed': 7, 'pattern let': 66, 'bullet': 2, 'pattern intro': 13, 'fold plain': 10, 'this': 5, 'pattern obtain': 11, 'have small': 4, 'unused have': 6, 'join': 2}
-OAI/NumberTheory/Beal/Jets/WittScale.lean 50/353 commands 10502 -> 10386 (116) 192s {'fold typed': 7, 'pattern let': 69, 'bullet': 2, 'pattern intro': 13, 'fold plain': 10, 'this': 5, 'pattern obtain': 11, 'have small': 4, 'unused have': 6, 'join': 2}
-OAI/NumberTheory/Beal/Jets/WittScale.lean 60/353 commands 11212 -> 11092 (120) 193s {'fold typed': 7, 'pattern let': 69, 'bullet': 2, 'pattern intro': 13, 'fold plain': 11, 'this': 5, 'pattern obtain': 11, 'have small': 4, 'unused have': 6, 'join': 2}
-OAI/NumberTheory/Beal/Jets/WittScale.lean 70/353 commands 11860 -> 11740 (120) 194s {'fold typed': 7, 'pattern let': 69, 'bullet': 2, 'pattern intro': 13, 'fold plain': 11, 'this': 5, 'pattern obtain': 11, 'have small': 4, 'unused have': 6, 'join': 2}
-OAI/NumberTheory/Beal/Jets/WittScale.lean 80/353 commands 12460 -> 12340 (120) 196s {'fold typed': 7, 'pattern let': 69, 'bullet': 2, 'pattern intro': 13, 'fold plain': 11, 'this': 5, 'pattern obtain': 11, 'have small': 4, 'unused have': 6, 'join': 2}
-OAI/NumberTheory/Beal/Jets/WittScale.lean 90/353 commands 13012 -> 12882 (130) 197s {'fold typed': 7, 'pattern let': 79, 'bullet': 2, 'pattern intro': 13, 'fold plain': 11, 'this': 5, 'pattern obtain': 11, 'have small': 4, 'unused have': 6, 'join': 2}
-OAI/NumberTheory/Beal/Jets/WittScale.lean 100/353 commands 13604 -> 13471 (133) 199s {'fold typed': 7, 'pattern let': 79, 'bullet': 2, 'pattern intro': 13, 'fold plain': 11, 'this': 5, 'pattern obtain': 14, 'have small': 4, 'unused have': 6, 'join': 2}
-OAI/NumberTheory/Beal/Jets/WittScale.lean 110/353 commands 14069 -> 13936 (133) 200s {'fold typed': 7, 'pattern let': 79, 'bullet': 2, 'pattern intro': 13, 'fold plain': 11, 'this': 5, 'pattern obtain': 14, 'have small': 4, 'unused have': 6, 'join': 2}
-OAI/NumberTheory/Beal/Jets/WittScale.lean 120/353 commands 14529 -> 14396 (133) 200s {'fold typed': 7, 'pattern let': 79, 'bullet': 2, 'pattern intro': 13, 'fold plain': 11, 'this': 5, 'pattern obtain': 14, 'have small': 4, 'unused have': 6, 'join': 2}
-OAI/NumberTheory/Beal/Jets/WittScale.lean 130/353 commands 14955 -> 14822 (133) 201s {'fold typed': 7, 'pattern let': 79, 'bullet': 2, 'pattern intro': 13, 'fold plain': 11, 'this': 5, 'pattern obtain': 14, 'have small': 4, 'unused have': 6, 'join': 2}
-OAI/NumberTheory/Beal/Jets/WittScale.lean 140/353 commands 15322 -> 15189 (133) 202s {'fold typed': 7, 'pattern let': 79, 'bullet': 2, 'pattern intro': 13, 'fold plain': 11, 'this': 5, 'pattern obtain': 14, 'have small': 4, 'unused have': 6, 'join': 2}
-OAI/NumberTheory/Beal/Jets/WittScale.lean 150/353 commands 15706 -> 15573 (133) 202s {'fold typed': 7, 'pattern let': 79, 'bullet': 2, 'pattern intro': 13, 'fold plain': 11, 'this': 5, 'pattern obtain': 14, 'have small': 4, 'unused have': 6, 'join': 2}
-OAI/NumberTheory/Beal/Jets/WittScale.lean 160/353 commands 15998 -> 15865 (133) 203s {'fold typed': 7, 'pattern let': 79, 'bullet': 2, 'pattern intro': 13, 'fold plain': 11, 'this': 5, 'pattern obtain': 14, 'have small': 4, 'unused have': 6, 'join': 2}
-OAI/NumberTheory/Beal/Jets/WittScale.lean 170/353 commands 16309 -> 16176 (133) 203s {'fold typed': 7, 'pattern let': 79, 'bullet': 2, 'pattern intro': 13, 'fold plain': 11, 'this': 5, 'pattern obtain': 14, 'have small': 4, 'unused have': 6, 'join': 2}
-OAI/NumberTheory/Beal/Jets/WittScale.lean 180/353 commands 17000 -> 16856 (144) 203s {'fold typed': 7, 'pattern let': 79, 'bullet': 2, 'pattern intro': 13, 'fold plain': 11, 'this': 5, 'pattern obtain': 14, 'have small': 4, 'unused have': 6, 'join': 2}
-OAI/NumberTheory/Beal/Jets/WittScale.lean 190/353 commands 17286 -> 17142 (144) 204s {'fold typed': 7, 'pattern let': 79, 'bullet': 2, 'pattern intro': 13, 'fold plain': 11, 'this': 5, 'pattern obtain': 14, 'have small': 4, 'unused have': 6, 'join': 2}
-OAI/NumberTheory/Beal/Jets/WittScale.lean 200/353 commands 17558 -> 17414 (144) 204s {'fold typed': 7, 'pattern let': 79, 'bullet': 2, 'pattern intro': 13, 'fold plain': 11, 'this': 5, 'pattern obtain': 14, 'have small': 4, 'unused have': 6, 'join': 2}
-OAI/NumberTheory/Beal/Jets/WittScale.lean 210/353 commands 17812 -> 17668 (144) 204s {'fold typed': 7, 'pattern let': 79, 'bullet': 2, 'pattern intro': 13, 'fold plain': 11, 'this': 5, 'pattern obtain': 14, 'have small': 4, 'unused have': 6, 'join': 2}
-OAI/NumberTheory/Beal/Jets/WittScale.lean 220/353 commands 18055 -> 17911 (144) 205s {'fold typed': 7, 'pattern let': 79, 'bullet': 2, 'pattern intro': 13, 'fold plain': 11, 'this': 5, 'pattern obtain': 14, 'have small': 4, 'unused have': 6, 'join': 2}
-OAI/NumberTheory/Beal/Jets/WittScale.lean 230/353 commands 18295 -> 18151 (144) 205s {'fold typed': 7, 'pattern let': 79, 'bullet': 2, 'pattern intro': 13, 'fold plain': 11, 'this': 5, 'pattern obtain': 17, 'have small': 4, 'unused have': 6, 'join': 2}
-OAI/NumberTheory/Beal/Jets/WittScale.lean 240/353 commands 18528 -> 18384 (144) 205s {'fold typed': 7, 'pattern let': 79, 'bullet': 2, 'pattern intro': 13, 'fold plain': 11, 'this': 5, 'pattern obtain': 17, 'have small': 4, 'unused have': 6, 'join': 2}
-OAI/NumberTheory/Beal/Jets/WittScale.lean 250/353 commands 18771 -> 18624 (147) 205s {'fold typed': 7, 'pattern let': 79, 'bullet': 2, 'pattern intro': 13, 'fold plain': 11, 'this': 5, 'pattern obtain': 17, 'have small': 4, 'unused have': 6, 'join': 2}
-OAI/NumberTheory/Beal/Jets/WittScale.lean 260/353 commands 18953 -> 18806 (147) 205s {'fold typed': 7, 'pattern let': 79, 'bullet': 2, 'pattern intro': 13, 'fold plain': 11, 'this': 5, 'pattern obtain': 17, 'have small': 4, 'unused have': 6, 'join': 2}
-OAI/NumberTheory/Beal/Jets/WittScale.lean 270/353 commands 19145 -> 18998 (147) 205s {'fold typed': 7, 'pattern let': 79, 'bullet': 2, 'pattern intro': 13, 'fold plain': 11, 'this': 5, 'pattern obtain': 17, 'have small': 4, 'unused have': 6, 'join': 2}
-OAI/NumberTheory/Beal/Jets/WittScale.lean 280/353 commands 19352 -> 19205 (147) 206s {'fold typed': 7, 'pattern let': 79, 'bullet': 2, 'pattern intro': 13, 'fold plain': 11, 'this': 5, 'pattern obtain': 17, 'have small': 4, 'unused have': 6, 'join': 2}
-OAI/NumberTheory/Beal/Jets/WittScale.lean 290/353 commands 19521 -> 19374 (147) 206s {'fold typed': 7, 'pattern let': 79, 'bullet': 2, 'pattern intro': 13, 'fold plain': 11, 'this': 5, 'pattern obtain': 17, 'have small': 4, 'unused have': 6, 'join': 2}
-OAI/NumberTheory/Beal/Jets/WittScale.lean 300/353 commands 19660 -> 19513 (147) 206s {'fold typed': 7, 'pattern let': 79, 'bullet': 2, 'pattern intro': 13, 'fold plain': 11, 'this': 5, 'pattern obtain': 17, 'have small': 4, 'unused have': 6, 'join': 2}
-OAI/NumberTheory/Beal/Jets/WittScale.lean 310/353 commands 19809 -> 19662 (147) 206s {'fold typed': 7, 'pattern let': 79, 'bullet': 2, 'pattern intro': 13, 'fold plain': 11, 'this': 5, 'pattern obtain': 17, 'have small': 4, 'unused have': 6, 'join': 2}
-OAI/NumberTheory/Beal/Jets/WittScale.lean 320/353 commands 19934 -> 19787 (147) 206s {'fold typed': 7, 'pattern let': 79, 'bullet': 2, 'pattern intro': 13, 'fold plain': 11, 'this': 5, 'pattern obtain': 17, 'have small': 4, 'unused have': 6, 'join': 2}
-OAI/NumberTheory/Beal/Jets/WittScale.lean 330/353 commands 20057 -> 19910 (147) 206s {'fold typed': 7, 'pattern let': 79, 'bullet': 2, 'pattern intro': 13, 'fold plain': 11, 'this': 5, 'pattern obtain': 17, 'have small': 4, 'unused have': 6, 'join': 2}
-OAI/NumberTheory/Beal/Jets/WittScale.lean 340/353 commands 20179 -> 20032 (147) 206s {'fold typed': 7, 'pattern let': 79, 'bullet': 2, 'pattern intro': 13, 'fold plain': 11, 'this': 5, 'pattern obtain': 17, 'have small': 4, 'unused have': 6, 'join': 2}
-OAI/NumberTheory/Beal/Jets/WittScale.lean 350/353 commands 20255 -> 20108 (147) 206s {'fold typed': 7, 'pattern let': 79, 'bullet': 2, 'pattern intro': 13, 'fold plain': 11, 'this': 5, 'pattern obtain': 17, 'have small': 4, 'unused have': 6, 'join': 2}
-OAI/NumberTheory/Beal/Jets/WittScale.lean searched 353 of 353 commands: 20277 -> 20130 (147) in 206s gain {'fold typed': 7, 'pattern let': 79, 'bullet': 2, 'pattern intro': 13, 'fold plain': 11, 'this': 5, 'pattern obtain': 17, 'have small': 4, 'unused have': 6, 'join': 2} undone {}
-    {'local': 426, 'local ms': 606263, 'try pattern obtain': 54, 'try unused have': 43, 'try pattern let': 106, 'try fold plain': 22, 'try bullet': 4, 'hit bullet': 2, 'hit pattern let': 14, 'no paths': 7, 'try fold typed': 46, 'hit fold typed': 2, 'try pattern intro': 14, 'hit pattern intro': 3, 'hit pattern obtain': 5, 'try join': 43, 'try this': 7, 'hit this': 5, 'hit fold plain': 6, 'try have small': 7, 'full': 28, 'full ms': 49538, 'hit have small': 1, 'try by exact': 3, 'block unusable': 4, 'hit unused have': 1, 'hit join': 1, 'try pattern rintro': 2}
-OAI/NumberTheory/Beal/Jets/WittScale.lean merge 0 tokens 22264 -> 22117 (147) errors 0 changed 0 bad 0 other 0 56s
-OAI/NumberTheory/Beal/Jets/WittScale.lean GD OK saved 147 of 22264 in 263s
+
+real	0m4.531s
+user	0m3.158s
+sys	0m1.731s
+== OAI.M147.lean
