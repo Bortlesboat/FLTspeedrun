@@ -25,3 +25,25 @@ OAI/NumberTheory/Beal/LocalModel/Construction.lean round 1 tokens 3578 -> 3519 (
      42 L0 def _root_.FinPlace.ofPrices {I} («u» : Ultrafilte :: <«B», emb, I, «u»> Type mismatch   emb has type   «B» →+* B₁ but is expected to have type   «B» →+* «B»
 OAI/NumberTheory/Beal/Cone/PriceModel.lean round 1 tokens 8764 -> 8603 (161) errors 0 changed 0 bad 0 lines 0 35s {'kept': 22, 'ok': 122, 'sections dropped': 6, 'types dropped': 2, 'merged': 18, 'from headers': 72, 'new variables': 2, 'shared names': 2, 'lines joined': 18, 'name lost': 3, 'swapped local names': 1}
 OAI/NumberTheory/Beal/Cone/PriceModel.lean OK saved 161 of 8764 after 2 rounds 108s
+OAI/M41.lean round 1 tokens 13817 -> 13737 (80) errors 57 changed 45 bad 24 lines 2 37s {'kept': 31, 'ok': 93, 'sections dropped': 6, 'types dropped': 1, 'merged': 14, 'from headers': 50, 'new variables': 3, 'lines joined': 9, 'name lost': 1, 'swapped local names': 11}
+     line 124 <variable {«w» s : ℕ} («P» : i.Polygon «w» s)> Invalid field `Polygon`: The environment does not contain `Nat.Polygon`, so it is not possible to project the fie
+     line 158 <variable (t : k₁.Term)> Invalid field notation: Type of   k₁ is not known; cannot resolve field `Term`  Hint: Consider replacing the field projection with a ca
+     122 L0 structure _root_.Nat.Polygon N «w» s where   Ω : P :: <structure _root_.Nat.Polygon i s₁ i where> Failed to infer type of binder `i`
+     125 L0 abbrev _root_.Nat.Polygon.All := «w».patchJoint s  :: <abbrev _root_.Nat.Polygon.All := «w».patchJoint> declaration uses `sorry`
+     126 L0 open Classical in def _root_.Nat.Polygon.part (q : :: <(x : Nat.Bdy ..) := S y if q fee x y then P.g> don't know how to synthesize implicit argument `α`   @Prod.mk (Nat.Bdy (?m.10 q) (?m.11 q)) ?m.16 x y context: T : ?m.1 s₂ : ℕ α : Type W : ?m.2 i : ℕ w₁ : ?m.4 s₁ : ?m.5 chord : ℕ → ℕ → Prop X₁ : Pat
+     127 L0 def _root_.Nat.Polygon.eval := P.part P.web.Ok :: <def _root_.Nat.Polygon.eval := P.part P.web.> Failed to infer type of definition `_root_.Nat.Polygon.eval`
+     128 L0 structure _root_.Nat.Polygon.Small «C» where   car :: <weight : Q z |P.g z| ≤ J B M «C» «w»> failed to synthesize instance of type class   AddGroup ℕ  Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+     129 L0 def _root_.Nat.Polygon.energy := P.web.cost Nat.Ed :: <def _root_.Nat.Polygon.energy := P.web.cost> Failed to infer type of definition `_root_.Nat.Polygon.energy`
+OAI/NumberTheory/Beal/LocalModel/Construction.lean round 2 tokens 3578 -> 3527 (51) errors 4 changed 1 bad 1 lines 0 25s {'ok': 35, 'kept': 4, 'sections dropped': 2, 'merged': 8, 'from headers': 6, 'lines joined': 3}
+     42 L1 def _root_.FinPlace.ofPrices {I} («u» : Ultrafilte :: <«B», emb, I, «u»> Type mismatch   emb has type   K₁ →+* B₁ but is expected to have type   K₁ →+* «B»
+OAI/NumberTheory/Beal/LocalModel/Construction.lean round 3 tokens 3578 -> 3568 (10) errors 0 changed 0 bad 0 lines 0 23s {'ok': 32, 'kept': 7, 'sections dropped': 1, 'merged': 1, 'from headers': 3, 'lines joined': 2}
+OAI/NumberTheory/Beal/LocalModel/Construction.lean OK saved 10 of 3578 after 4 rounds 146s
+OAI/M41.lean round 2 tokens 13817 -> 13738 (79) errors 57 changed 45 bad 24 lines 2 29s {'kept': 31, 'ok': 93, 'sections dropped': 5, 'types dropped': 1, 'merged': 14, 'from headers': 52, 'new variables': 3, 'lines joined': 9, 'name lost': 1, 'swapped local names': 11}
+     line 124 <variable {«w» s : ℕ} («P» : i.Polygon «w» s)> Invalid field `Polygon`: The environment does not contain `Nat.Polygon`, so it is not possible to project the fie
+     line 158 <variable (t : k₁.Term)> Invalid field notation: Type of   k₁ is not known; cannot resolve field `Term`  Hint: Consider replacing the field projection with a ca
+     122 L2 structure _root_.Nat.Polygon N «w» s where   Ω : P :: <structure _root_.Nat.Polygon i s₁ i where> Failed to infer type of binder `i`
+     125 L0 abbrev _root_.Nat.Polygon.All := «w».patchJoint s  :: <abbrev _root_.Nat.Polygon.All := «w».patchJoint> declaration uses `sorry`
+     126 L0 open Classical in def _root_.Nat.Polygon.part (q : :: <(x : Nat.Bdy ..) := S y if q fee x y then P.g> don't know how to synthesize implicit argument `α`   @Prod.mk (Nat.Bdy (?m.10 q) (?m.11 q)) ?m.16 x y context: T : ?m.1 s₂ : ℕ α : Type W : ?m.2 i : ℕ w₁ : ?m.4 s₁ : ?m.5 chord : ℕ → ℕ → Prop X₁ : Pat
+     127 L0 def _root_.Nat.Polygon.eval := P.part P.web.Ok :: <def _root_.Nat.Polygon.eval := P.part P.web.> Failed to infer type of definition `_root_.Nat.Polygon.eval`
+     128 L0 structure _root_.Nat.Polygon.Small «C» where   car :: <weight : Q z |P.g z| ≤ J B M «C» «w»> failed to synthesize instance of type class   AddGroup ℕ  Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+     129 L0 def _root_.Nat.Polygon.energy := P.web.cost Nat.Ed :: <def _root_.Nat.Polygon.energy := P.web.cost> Failed to infer type of definition `_root_.Nat.Polygon.energy`
