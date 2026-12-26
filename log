@@ -6,3 +6,6 @@ pkill: killing pid 1410 failed: Operation not permitted
     12 out: unsolved goals p s : ℕ R : Type u_1 S : Type u_2 inst✝³ : Fact (Nat.Prime «p») inst✝² : CommRing «R» inst✝¹ : CommRing «S» inst✝ : NeZero s 
     5 out: unsolved goals case tap K₁ K : Type inst✝ : Field «K» A : Cone.Env K₁ t : Cone.Env.Test «K» A κ : ℝ x✝ : Cone.Env.Tap «K» A h✝ : ℝ ⊢ (Cone.E
     4 out: unsolved goals p : Nat.Primes b : «p».Budget f g : b.Strip r : ℝ ⊢ (f ⊓ g).val r ≤ ⊥.val r ↔ f.val r = 0 ∨ g.val r = 0
+    5 out: unsolved goals case tap K₁ K : Type inst✝ : Field «K» A : Cone.Env K₁ t : Cone.Env.Test «K» A κ : ℝ x✝ : Cone.Env.Tap «K» A h✝ : ℝ ⊢ (Cone.E
+    4 out: unsolved goals case tap K₁ K : Type inst✝ : Field «K» A : Cone.Env K₁ t : Cone.Env.Test «K» A κ : ℝ x✝ : Cone.Env.Tap «K» A h✝ : ℝ ⊢ (Cone.E
+    1 out: linarith failed to find a contradiction B : Type inst✝ : NFld «B» s : Spectral.Input «B» φ : μ → Gal(«B»/ℚ) S : Finset μ hpnt : PrimeEstimat
