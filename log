@@ -70,3 +70,7 @@ OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Envelope/Close.lean: loaded in 
 OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Envelope/Close.lean searched 0 of 0 commands: 0 -> 0 (0) in 58s gain {} undone {}
     {}
 OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Envelope/Close.lean part 0 of 1 finished
+OAI/NumberTheory/Transcendence/Shared/SpectralBooks/Fermion.lean: loaded in 40s, 128 commands, errors 12
+OAI/NumberTheory/Transcendence/Shared/SpectralBooks/Fermion.lean searched 0 of 0 commands: 0 -> 0 (0) in 40s gain {} undone {}
+    {}
+OAI/NumberTheory/Transcendence/Shared/SpectralBooks/Fermion.lean part 0 of 1 finished
