@@ -75,3 +75,6 @@ STUCK local '        grind\n        have :=\n          this.integral_mono_on int
 STUCK local '        have :=\n          this.integral_mono_on intervalIntegrable_const By.tauto μ t ht sub_le_iff_le_add.mpr <|\n            auxLemma ht.1 R le_rfl.add_le_add <| mul_le_mul By.grind F exp_le_exp.m
 STUCK local '  grind'
 STUCK local '        simp at this\n        apply hd.le_of_mul_le_mul_left\n        grind'
+STUCK local '        apply hd.le_of_mul_le_mul_left\n        grind'
+STUCK local '        grind'
+STUCK local '  grind'
