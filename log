@@ -12,3 +12,7 @@ OAI/M208.lean merge 1 tokens 15025 -> 14922 (103) errors 0 changed 0 bad 0 other
 OAI/M208.lean GD OK saved 103 of 15025 in 83s
 OAI/M208.lean: loaded in 28s, 216 commands, errors 0
 OAI/M208.lean memory 2.3 free 12.8 hung 0 at 32s
+OAI/M208.lean 10/110 commands 5620 -> 5526 (94) 98s {'fold typed': 33, 'have small': 3, 'this': 3, 'pattern let': 18, 'pattern obtain': 11, 'join': 3, 'bullet': 1, 'pattern intro': 2, 'fold plain': 30}
+OAI/M208.lean 20/110 commands 8159 -> 8053 (106) 107s {'fold typed': 33, 'have small': 3, 'this': 3, 'pattern let': 18, 'pattern obtain': 11, 'join': 3, 'bullet': 1, 'pattern intro': 2, 'fold plain': 30}
+OAI/M208.lean 30/110 commands 9605 -> 9462 (143) 113s {'fold typed': 35, 'have small': 3, 'this': 3, 'pattern let': 44, 'pattern obtain': 17, 'join': 4, 'bullet': 1, 'pattern intro': 2, 'fold plain': 31}
+OAI/M208.lean 40/110 commands 10513 -> 10370 (143) 116s {'fold typed': 35, 'have small': 3, 'this': 3, 'pattern let': 44, 'pattern obtain': 17, 'join': 4, 'bullet': 1, 'pattern intro': 2, 'fold plain': 31}
