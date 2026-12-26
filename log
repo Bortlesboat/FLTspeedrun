@@ -27,3 +27,5 @@ OAI/NumberTheory/Beal/Cyclic/Bridge.lean theorems 1 read 0 failed [] 137 s
 OAI/NumberTheory/Beal/Degree/ExposedDeterminant.lean theorems 5 read 1 failed [] 60 s
 OAI/NumberTheory/Beal/JetBounds/Taper.lean theorems 19 read 12 failed [] 52 s
 OAI/NumberTheory/Beal/Mean/Refine.lean theorems 25 read 18 failed [] 70 s
+OAI/NumberTheory/Beal/Profile/Saturation.lean theorems 3 read 1 failed [] 27 s
+OAI/NumberTheory/Beal/Angle/Small.lean theorems 1 read 1 failed [] 32 s
