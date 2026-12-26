@@ -518,3 +518,478 @@ warning: OAI/NumberTheory/Beal/Sensor/Trajectory.lean:536:24: `if_pos` has been 
 warning: OAI/NumberTheory/Beal/Sensor/Trajectory.lean:563:0: Definition `Cone.Env.Mux.weight_pos` is a proposition; use `theorem` instead of `def`
 
 Note: This linter can be disabled with `set_option linter.defProp false`
+⚠ [8938/8986] Built OAI.NumberTheory.Transcendence.Schanuel.TensorHeight.Signs (56s)
+warning: OAI/NumberTheory/Transcendence/Schanuel/TensorHeight/Signs.lean:69:0: Definition `Place.fin_injective` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/NumberTheory/Transcendence/Schanuel/TensorHeight/Signs.lean:381:0: Definition `FinPlace.finite_sum` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/NumberTheory/Transcendence/Schanuel/TensorHeight/Signs.lean:402:0: Definition `TensorHeight.LocalIndex.LocalBound.neg` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/NumberTheory/Transcendence/Schanuel/TensorHeight/Signs.lean:406:0: Definition `TensorHeight.LocalIndex.LocalBound.mono` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/NumberTheory/Transcendence/Schanuel/TensorHeight/Signs.lean:444:0: Definition `Function.IntegralEntries.fits` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/NumberTheory/Transcendence/Schanuel/TensorHeight/Signs.lean:454:0: Definition `TensorHeight.LocalIndex.LocalBound.unit` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/NumberTheory/Transcendence/Schanuel/TensorHeight/Signs.lean:571:95: Variable name `X` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _X
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: OAI/NumberTheory/Transcendence/Schanuel/TensorHeight/Signs.lean:572:6: Variable name `L` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _L
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: OAI/NumberTheory/Transcendence/Schanuel/TensorHeight/Signs.lean:710:2: Try this: intro hv g _
+warning: OAI/NumberTheory/Transcendence/Schanuel/TensorHeight/Signs.lean:819:0: Definition `Cyclic.Shape.Root.conj` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/NumberTheory/Transcendence/Schanuel/TensorHeight/Signs.lean:894:0: Definition `Real.Total.finite'` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/NumberTheory/Transcendence/Schanuel/TensorHeight/Signs.lean:895:0: Definition `Real.Total.congr` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/NumberTheory/Transcendence/Schanuel/TensorHeight/Signs.lean:949:33: Variable name `p` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _p
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: OAI/NumberTheory/Transcendence/Schanuel/TensorHeight/Signs.lean:972:0: Definition `RingHom.size_pos` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/NumberTheory/Transcendence/Schanuel/TensorHeight/Signs.lean:1188:11: this parameter is redundant, environment already contains `abs_div` annotated with `@[grind =]`
+warning: OAI/NumberTheory/Transcendence/Schanuel/TensorHeight/Signs.lean:1357:0: Definition `Function.Light.hasFiniteSupport` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/NumberTheory/Transcendence/Schanuel/TensorHeight/Signs.lean:1362:0: Definition `Real.HasMean.le` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/NumberTheory/Transcendence/Schanuel/TensorHeight/Signs.lean:1374:0: Definition `Real.HasMean.add` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/NumberTheory/Transcendence/Schanuel/TensorHeight/Signs.lean:1517:0: Definition `Place.abvMax_le` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/NumberTheory/Transcendence/Schanuel/TensorHeight/Signs.lean:1540:0: Definition `Eq.over'` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+⚠ [8939/8986] Built OAI.M93 (59s)
+warning: OAI/M93.lean:28:0: Definition `Cone.Rows.stage_antitone` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/M93.lean:284:0: Definition `LE.le.const_st_of_nonneg` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/M93.lean:307:39: Variable name `k` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _k
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: OAI/M93.lean:305:0: Definition `Ultrafilter.Asymptotic.iterMono` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/M93.lean:394:0: Definition `Cone.Sector.Split.left_le` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/M93.lean:396:0: Definition `Cone.Sector.Split.right_le` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/M93.lean:423:0: Definition `Cone.Sector.Bisect.mem` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/M93.lean:486:0: Definition `Cone.Sector.Partition.mass` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/M93.lean:564:0: Definition `Ultrafilter.Series.probeCalculusValid.valid_sep` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/M93.lean:566:0: Definition `Ultrafilter.Series.Raw.sep` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/M93.lean:688:0: Definition `ProbeCalculus.env_i_exists` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/M93.lean:729:58: Variable name `i` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _i
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: OAI/M93.lean:828:6: Variable name `ε` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _ε
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: OAI/M93.lean:828:20: Variable name `i` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _i
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: OAI/M93.lean:908:0: Definition `Ultrafilter.Series.probeCalculusValid.valid_comap` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/M93.lean:1055:0: Definition `Ultrafilter.Series.Ctx.inc_prod_left` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/M93.lean:1058:87: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: OAI/M93.lean:1536:88: Variable name `ω` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _ω
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: OAI/M93.lean:1537:13: Variable name `j` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _j
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: OAI/M93.lean:1546:86: Variable name `j` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _j
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: OAI/M93.lean:1546:88: Variable name `i` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _i
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: OAI/M93.lean:1547:29: Variable name `i` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _i
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: OAI/M93.lean:1547:33: Variable name `j` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _j
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: OAI/M93.lean:1547:56: Variable name `i` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _i
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: OAI/M93.lean:1547:80: Variable name `j` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _j
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: OAI/M93.lean:1553:65: Variable name `i` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _i
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: OAI/M93.lean:1584:0: Definition `Ultrafilter.Series.World.Known.map₂` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/M93.lean:1722:0: Definition `Ultrafilter.Series.World.Assigns.typed` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/M93.lean:1726:69: Variable name `i` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _i
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: OAI/M93.lean:1734:0: Definition `Ultrafilter.Series.World.Assigns.map` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/M93.lean:1742:88: Variable name `j` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _j
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: OAI/M93.lean:1742:90: Variable name `i` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _i
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: OAI/M93.lean:1743:29: Variable name `i` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _i
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: OAI/M93.lean:1743:33: Variable name `j` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _j
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: OAI/M93.lean:1743:58: Variable name `i` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _i
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: OAI/M93.lean:1743:82: Variable name `j` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _j
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: OAI/M93.lean:1766:0: Definition `Ultrafilter.Series.World.Supplies.congr` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/M93.lean:1774:0: Definition `Ultrafilter.Series.World.Supplies.neg` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/M93.lean:1777:75: Variable name `D` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _D
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: OAI/M93.lean:1777:81: Variable name `Δ` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _Δ
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: OAI/M93.lean:1777:83: Variable name `f` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _f
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: OAI/M93.lean:1776:0: Definition `Ultrafilter.Series.World.Supplies.add` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/M93.lean:1807:0: Definition `Ultrafilter.Series.World.Supplies.eval` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/M93.lean:1885:0: Definition `LT.lt.bealAux` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/M93.lean:1951:0: Definition `Cone.PriceModel.Leg.Closed.mul_mem` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/M93.lean:1965:0: Definition `Cone.PriceModel.Leg.Closed.sum_le` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/M93.lean:1988:2: try 'simp' instead of 'simpa'
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+warning: OAI/M93.lean:2035:0: Definition `Cone.PriceModel.Leg.series_zero_pen` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/M93.lean:2037:0: Definition `Cone.PriceModel.Leg.gen_power_card` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/M93.lean:2040:0: Definition `Cone.PriceModel.Leg.gen_power` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/M93.lean:2043:0: Definition `Cone.PriceModel.Leg.mem_power` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/M93.lean:2114:0: Definition `Gauss.Trial.listen_sep` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/M93.lean:2167:0: Definition `RingHom.System.Core.price_le` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/M93.lean:2198:66: try 'simp' instead of 'simpa'
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+warning: OAI/M93.lean:2207:0: Definition `RingHom.System.Core.bounded_stage` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/M93.lean:2335:0: Definition `Ultrafilter.Series.Ctx.Assigns.charge_le_add` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/M93.lean:2343:0: Definition `Ultrafilter.Series.Ctx.Assigns.charge_mono` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/M93.lean:2348:0: Definition `Ultrafilter.Series.Ctx.Assigns.eval_mk` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/M93.lean:2351:0: Definition `LE.le.eval_mono` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/M93.lean:2354:0: Definition `Ultrafilter.Series.Ctx.Assigns.eval_bot` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/M93.lean:2357:0: Definition `Ultrafilter.Series.Ctx.Assigns.eval_mk_sup` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/M93.lean:2372:72: Variable name `i` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _i
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: OAI/M93.lean:2372:74: Variable name `z` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _z
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: OAI/M93.lean:2376:4: Variable name `i` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _i
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: OAI/M93.lean:2506:0: automatically included section variable(s) unused in theorem `Filter.Eventually.readComap_comap`:
+  hf
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit hf in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: OAI/M93.lean:2600:15: Variable name `i` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _i
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: OAI/M93.lean:2600:39: Variable name `j` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _j
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: OAI/M93.lean:2613:34: Variable name `i` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _i
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: OAI/M93.lean:2613:58: Variable name `j` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _j
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: OAI/M93.lean:2754:0: Definition `Function.Tracks.eq` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+⚠ [8940/8986] Built OAI.NumberTheory.Transcendence.Tensor.WireGeometry.Crossing (74s)
+warning: OAI/NumberTheory/Transcendence/Tensor/WireGeometry/Crossing.lean:189:34: `Fin.coe_castSucc` has been deprecated: Use `Fin.val_castSucc` instead
+info: OAI/NumberTheory/Transcendence/Tensor/WireGeometry/Crossing.lean:406:28: Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+info: OAI/NumberTheory/Transcendence/Tensor/WireGeometry/Crossing.lean:519:18: Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+info: OAI/NumberTheory/Transcendence/Tensor/WireGeometry/Crossing.lean:525:18: Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+warning: OAI/NumberTheory/Transcendence/Tensor/WireGeometry/Crossing.lean:38:51: This simp argument is unused:
+  ← Flat.bits_log
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [AbsoluteValue.FlexPrice.real, «P».val_wire, Tensor.bits_bool] at this
+
+Note: Simp arguments with `←` have the additional effect of removing the other direction from the simp set, even if the simp argument itself is unused. If the hint above does not work, try replacing `←` with `-` to only get that effect and silence this warning.
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: OAI/NumberTheory/Transcendence/Tensor/WireGeometry/Crossing.lean:38:68: This simp argument is unused:
+  Tensor.bits_bool
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [AbsoluteValue.FlexPrice.real, «P».val_wire, ← Flat.bits_log] at this
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: OAI/NumberTheory/Transcendence/Tensor/WireGeometry/Crossing.lean:397:39: This simp argument is unused:
+  Nat.cast_add
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [neg_add, LaurentPolynomial.T_add,
+    show ((LaurentPolynomial.T L«L» : LaurentPolynomial ℤ) = LaurentPolynomial.T ν ^ «L») by simp, pow_add,
+    ← (by
+        rw [sub_mul, mul_left_comm (μ) _, ← LaurentPolynomial.T_add]
+        simp [sub_eq_add_neg, add_comm] :
+        (1 - (μ) : LaurentPolynomial ℤ) * (-1 * LaurentPolynomial.T (-1)) = 1 - LaurentPolynomial.T (-1)),
+    mul_pow]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: OAI/NumberTheory/Transcendence/Tensor/WireGeometry/Crossing.lean:397:53: This simp argument is unused:
+  neg_add
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Nat.cast_add, LaurentPolynomial.T_add,
+    show ((LaurentPolynomial.T L«L» : LaurentPolynomial ℤ) = LaurentPolynomial.T ν ^ «L») by simp, pow_add,
+    ← (by
+        rw [sub_mul, mul_left_comm (μ) _, ← LaurentPolynomial.T_add]
+        simp [sub_eq_add_neg, add_comm] :
+        (1 - (μ) : LaurentPolynomial ℤ) * (-1 * LaurentPolynomial.T (-1)) = 1 - LaurentPolynomial.T (-1)),
+    mul_pow]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: OAI/NumberTheory/Transcendence/Tensor/WireGeometry/Crossing.lean:410:58: This simp argument is unused:
+  Int.ofNat_eq_natCast
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Int.forwardKernel]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: OAI/NumberTheory/Transcendence/Tensor/WireGeometry/Crossing.lean:493:30: This simp argument is unused:
+  sub_mul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [ha, hb, Function.fullContractions, Finset.sum_mul, Finset.mul_sum, mul_sub,
+    AddMonoidAlgebra.coeff_sum, Finsupp.finsetSum_apply]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [8941/8986] Built OAI.NumberTheory.Beal.PowerPrice.Zoom (23s)
+info: OAI/NumberTheory/Beal/PowerPrice/Zoom.lean:214:37: Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+warning: OAI/NumberTheory/Beal/PowerPrice/Zoom.lean:93:81: Variable name `v` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _v
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: OAI/NumberTheory/Beal/PowerPrice/Zoom.lean:107:8: This simp argument is unused:
+  add_mul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: OAI/NumberTheory/Beal/PowerPrice/Zoom.lean:228:14: This simp argument is unused:
+  real_inner_self_eq_norm_sq
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [apply_ite Norm.norm, hz, Real.powerPriceRadius, Function.Var.powerPriceExtend, sq, two_mul,
+    Real.exp_add]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
