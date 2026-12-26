@@ -49,3 +49,9 @@ OAI/M237.lean 10/31 commands 7252 -> 7057 (195) 5056s {'span': 99, 'close nlinar
 OAI/M237.lean memory 5.6 free 9.1 hung 0 at 5096s
 OAI/M237.lean memory 5.6 free 9.1 hung 0 at 5216s
 OAI/M237.lean 20/31 commands 8066 -> 7860 (206) 5254s {'span': 99, 'close nlinarith': 1, 'hint simp': 2, 'hint grind': 3, 'proof': 31, 'this': 1, 'header': 6, 'close simpa': 2, 'close simp_all': 13, 'close grind': 31, 'drop step': 14, 'hint simpa': 3}
+OAI/M237.lean 30/31 commands 8328 -> 8111 (217) 5286s {'span': 99, 'close nlinarith': 1, 'hint simp': 2, 'hint grind': 3, 'proof': 33, 'this': 1, 'header': 13, 'close simpa': 2, 'close simp_all': 13, 'close grind': 31, 'drop step': 14, 'hint simpa': 3, 'header proof': 2}
+OAI/M237.lean searched 31 of 31 commands: 8348 -> 8125 (223) in 5286s gain {'span': 99, 'close nlinarith': 1, 'hint simp': 2, 'hint grind': 3, 'proof': 33, 'this': 1, 'header': 19, 'close simpa': 2, 'close simp_all': 13, 'close grind': 31, 'drop step': 14, 'hint simpa': 3, 'header proof': 2} undone {'span': 16, 'hint grind': 1, 'proof': 4, 'close linarith': 1, 'drop step': 2}
+    {'local': 115284, 'local ms': 14426130, 'search': 1053, 'search ms': 4971626, 's closers': 10416, 'span ok': 262, 'span': 76910, 's spans': 1629, 's proofs': 2068, 's drop': 245, 'span full no': 109, 'item unusable': 10, 'tclose': 10703, 'tclose ms': 3575467, 'stuck': 2, 'time': 2, 'proof hit': 43, 'full': 13894, 'full ms': 4009895, 's header': 848, 'undone': 24}
+OAI/M237.lean part 0 of 1 finished
+OAI/NumberTheory/Beal/ScaledModel/ProfileClosure.lean: loaded in 16s, 54 commands, errors 0
+OAI/NumberTheory/Beal/ScaledModel/ProfileClosure.lean memory 2.2 free 12.9 hung 0 at 20s
