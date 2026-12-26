@@ -3,3 +3,6 @@ pkill: killing pid 1204 failed: Operation not permitted
 FLT/Terms.lean: loaded in 10s, 350 commands, errors 0
 FLT/Terms.lean memory 2.2 free 12.9 hung 0 at 14s
 FLT/Terms.lean 10/204 commands 551 -> 370 (181) 75s {'header': 181, 'span': 10}
+FLT/Terms.lean 20/204 commands 870 -> 665 (205) 95s {'header': 183, 'span': 10, 'proof': 5, 'drop step': 4, 'header proof': 3}
+FLT/Terms.lean 30/204 commands 1122 -> 889 (233) 111s {'header': 194, 'span': 21, 'proof': 5, 'drop step': 4, 'header proof': 12}
+FLT/Terms.lean 40/204 commands 1338 -> 1102 (236) 119s {'header': 194, 'span': 21, 'proof': 5, 'drop step': 4, 'header proof': 12}
