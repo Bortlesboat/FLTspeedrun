@@ -113,10 +113,19 @@ def sameValue (e1 e2 : Environment) (x y : Expr) : IO Bool := do
   | some a, some b => return a == b
   | _, _ => return false
 
+/-- `==` on types does not look at the brackets and the names of the arguments. -/
+partial def sameArgs : Expr → Expr → Bool
+  | .mdata _ a, b => sameArgs a b
+  | a, .mdata _ b => sameArgs a b
+  | .forallE n _ a i, .forallE m _ b j =>
+    i == j && (n.eraseMacroScopes == m.eraseMacroScopes || n.hasMacroScopes && m.hasMacroScopes || i == .instImplicit) && sameArgs a b
+  | _, _ => true
+
 def sameConst (c d : ConstantInfo) (isProof : Bool) : Bool := Id.run do
   if c.levelParams.length != d.levelParams.length then return false
   let ls := c.levelParams.map mkLevelParam
   if !(d.type.instantiateLevelParams d.levelParams ls == c.type) then return false
+  unless sameArgs c.type d.type do return false
   if isProof then return true
   match c, d with
   | .defnInfo x, .defnInfo y => return y.value.instantiateLevelParams y.levelParams ls == x.value

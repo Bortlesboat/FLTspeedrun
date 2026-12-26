@@ -158,9 +158,17 @@ def rpats(s):
     return out
 
 
+def all_proof(T, u, occ):
+    """every way in which the finished proof applies T that can belong to this place"""
+    norm = lambda x: ' '.join(str(x[3]).split()); args = u['args']; out = {}
+    for o in occ:
+        if all(i >= len(o) or args[i][4] or '?' in args[i][3] or norm(args[i]) == norm(o[i]) or args[i][1] == 3 for i in range(len(args))): out.setdefault(tuple(norm(x) for x in o if x[1] != 3), o)
+    return list(out.values())[:5]
+
+
 class Site:
     def __init__(self, w, c, base, T, u, a, b, nota, occ=()):
-        self.occ = from_proof(T, u, occ) if occ else None; self.w, self.c, self.T, self.u, self.nota = w, c, T, u, nota
+        self.occs = all_proof(T, u, occ) if occ else []; self.occ = self.occs[0] if len(self.occs) == 1 else None; self.w, self.c, self.T, self.u, self.nota = w, c, T, u, nota
         self.text = c['text']; self.a, self.b = a, b; self.steps = base['csteps']; self.zero = [k for k in nota if ' ' not in k]
         self.changed = set(); self.source()
 
@@ -249,7 +257,7 @@ class Site:
         k = max(given) - nh + 1 if given else 0
         ex = [(self.src.get(nh + j) if self.read else None) or self.pretty(nh + j) for j in range(k)]
         bound = {plain(P0[x[0]:x[1]]).split('.')[0] for x in T['ids'] if x[3]}
-        for first in (0, 1, 2):
+        for first, self.occ in [(0, self.occ), (1, self.occ)] + [(2, o) for o in self.occs or [None]]:
             M = self.values(first)
             miss = [p for i, p in enumerate(pr[:nh]) if p[1] == 0 and M[p[0]] is None and i not in self.src and self.read != 'open' and i >= len(self.u['args'])]        # not given: a function is wanted here
             for hv in (0, 1):

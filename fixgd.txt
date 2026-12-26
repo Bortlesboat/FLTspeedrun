@@ -1,0 +1,6 @@
+b OAI/NumberTheory/Transcendence/Tensor/Diagonal/SoupFast.lean
+e OAI/M93.lean
+f OAI/NumberTheory/Beal/Jets/WittScale.lean
+i OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Arch.lean
+s OAI/M96.lean
+u OAI/M208.lean
