@@ -41,3 +41,4 @@ OAI/M205.lean 80/119 commands 8669 -> 8575 (94) 297s {'fold plain': 7, 'pattern 
 OAI/M205.lean 90/119 commands 8907 -> 8813 (94) 304s {'fold plain': 7, 'pattern obtain': 7, 'fold typed': 23, 'pattern let': 41, 'pattern intro': 2, 'unused have': 8, 'join': 3}
 OAI/M205.lean 100/119 commands 9080 -> 8986 (94) 305s {'fold plain': 7, 'pattern obtain': 7, 'fold typed': 23, 'pattern let': 41, 'pattern intro': 2, 'unused have': 8, 'join': 3}
 OAI/M205.lean 110/119 commands 9211 -> 9117 (94) 307s {'fold plain': 7, 'pattern obtain': 7, 'fold typed': 23, 'pattern let': 41, 'pattern intro': 2, 'unused have': 8, 'join': 3}
+OAI/M205.lean memory 2.4 free 12.6 hung 0 at 332s
