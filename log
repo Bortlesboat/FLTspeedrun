@@ -14,3 +14,15 @@ FLT/Terms.lean 80/204 commands 2071 -> 1710 (361) 145s {'header': 319, 'span': 2
 FLT/Terms.lean 90/204 commands 2242 -> 1851 (391) 151s {'header': 349, 'span': 21, 'proof': 5, 'drop step': 4, 'header proof': 12}
 FLT/Terms.lean 100/204 commands 2390 -> 1985 (405) 154s {'header': 363, 'span': 21, 'proof': 5, 'drop step': 4, 'header proof': 12}
 FLT/Terms.lean 110/204 commands 2546 -> 2118 (428) 159s {'header': 386, 'span': 21, 'proof': 5, 'drop step': 4, 'header proof': 12}
+FLT/Terms.lean 120/204 commands 2691 -> 2248 (443) 162s {'header': 405, 'span': 21, 'proof': 5, 'drop step': 4, 'header proof': 12}
+FLT/Terms.lean 130/204 commands 2835 -> 2365 (470) 166s {'header': 431, 'span': 21, 'proof': 5, 'drop step': 4, 'header proof': 12}
+FLT/Terms.lean 140/204 commands 2970 -> 2476 (494) 169s {'header': 451, 'span': 21, 'proof': 5, 'drop step': 4, 'header proof': 13}
+FLT/Terms.lean 150/204 commands 3090 -> 2576 (514) 171s {'header': 471, 'span': 21, 'proof': 5, 'drop step': 4, 'header proof': 13}
+FLT/Terms.lean 160/204 commands 3217 -> 2683 (534) 173s {'header': 491, 'span': 21, 'proof': 5, 'drop step': 4, 'header proof': 13}
+FLT/Terms.lean 170/204 commands 3324 -> 2773 (551) 175s {'header': 508, 'span': 21, 'proof': 5, 'drop step': 4, 'header proof': 13}
+FLT/Terms.lean 180/204 commands 3433 -> 2863 (570) 177s {'header': 527, 'span': 21, 'proof': 5, 'drop step': 4, 'header proof': 13}
+FLT/Terms.lean 190/204 commands 3515 -> 2941 (574) 177s {'header': 531, 'span': 21, 'proof': 5, 'drop step': 4, 'header proof': 13}
+FLT/Terms.lean 200/204 commands 3583 -> 3009 (574) 177s {'header': 531, 'span': 21, 'proof': 5, 'drop step': 4, 'header proof': 13}
+FLT/Terms.lean searched 204 of 204 commands: 3604 -> 3028 (576) in 177s gain {'header': 533, 'span': 21, 'proof': 5, 'drop step': 4, 'header proof': 13} undone {'close simp_all': 1}
+    {'s closers': 176, 's spans': 21, 's proofs': 12, 's drop': 3, 'full': 39023, 'full ms': 533504, 'span ok': 932, 'span': 39578, 'tclose': 1199, 'tclose ms': 32027, 's header': 251, 'local': 3298, 'local ms': 77472, 'search': 51, 'search ms': 145609, 'span full no': 49, 'proof hit': 5, 'undone': 1, 'header unusable': 1}
+FLT/Terms.lean part 0 of 1 finished
