@@ -39,3 +39,6 @@ OAI/NumberTheory/Beal/Angle/Small.lean: loaded in 12s, 3 commands, errors 0
 OAI/NumberTheory/Beal/Angle/Small.lean memory 2.2 free 12.5 hung 0 at 16s
 OAI/NumberTheory/Beal/Angle/Small.lean memory 4.1 free 10.7 hung 0 at 136s
 OAI/NumberTheory/Beal/Angle/Small.lean memory 4.1 free 10.6 hung 0 at 256s
+OAI/NumberTheory/Beal/Angle/Small.lean searched 2 of 2 commands: 533 -> 515 (18) in 319s gain {'close grind': 5, 'span': 11, 'proof': 2} undone {}
+    {'full': 525, 'full ms': 11532, 'span ok': 81, 'span': 8018, 's header': 2, 'local': 11112, 'local ms': 529221, 'search': 70, 'search ms': 115738, 's closers': 173, 's spans': 95, 's proofs': 12, 's drop': 9, 'span full no': 72, 'tclose': 539, 'tclose ms': 32478, 'proof hit': 1}
+OAI/NumberTheory/Beal/Angle/Small.lean part 0 of 1 finished
