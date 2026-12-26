@@ -31,3 +31,5 @@ add('OAI.NumberTheory.Beal.Jets.WittScale.lean', [
 add('OAI.NumberTheory.Beal.Profile.RasterDensity.lean', [
 ("import OAI.NumberTheory.Beal.Rate", ""),
 ])
+
+add('OAI.M274.lean', [("grind [OAI.NumberTheory.Beal.Rate.r_pos]", "grind [Real.exp_pos]")])

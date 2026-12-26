@@ -44,7 +44,7 @@ E['OAI.M264.lean'] = [
  "have := Nat.one_le_cast (α := ℝ) |>.mpr <| P.L.pos i\n  cases hs\n  exact By.rates\n  simp\n  have := hs.m_le i\n  cases hs\n  exact By.rates"),
 ("rates [hs.width_zero, hs.log_le, hs.degree]", "cases hs\n        exact By.rates"),
 ("have : t ≤ g.r 500000 := by rates", "have : t ≤ g.r 500000 := By.rates"),
-("apply le_trans _ eK p W gain ht this (by rates [hs.q_lo]) by rates [hs.q_hi]", "have := hs.q_lo\n        have := hs.q_hi\n        apply le_trans _ eK p W gain ht this (hd ▸ By.rates) (hd ▸ By.rates)"),
+("apply le_trans _ eK p W gain ht this (by rates [hs.q_lo]) by rates [hs.q_hi]", "have lo := hs.q_lo\n        have hi := hs.q_hi\n        apply le_trans _ eK p W gain ht this (hd ▸ By.rates) (hd ▸ By.rates)"),
 ("(by rates [hs.degree, hs.log_le])", "(by cases hs; exact By.rates)"),
 ("filter_upwards [hD.exists_setup (K₁ := ι) hε, OAI.NumberTheory.Beal.Rate.small (by norm_num : T 0 ℝ < 1 / 10)] with g this hs",
  "filter_upwards [hD.exists_setup (K₁ := ι) hε] with g this"),

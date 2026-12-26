@@ -42,6 +42,7 @@ theorem _root_.By.bounds (h : x ≤ 2 ^ i := by
     | apply OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.emul
     | apply OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.epow
     | exact OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.B_eq _ _ |>.le
+    | rw [Nat.succ_eq_add_one]
     | apply le_trans; assumption
     | exact Nat.lt_two_pow_self.le) (h' : i ≤ j := by exact By.bound) : x ≤ 2 ^ j := sorry
 example (s : Scale) : 3 * (1 + s.B (10 ^ 610) + 1 + s.L) + 5 ≤ s.B (10 ^ 612) := By.bound
