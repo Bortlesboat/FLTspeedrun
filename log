@@ -24,3 +24,4 @@ OAI/M147.lean memory 5.6 free 9.1 hung 0 at 2365s
 OAI/M147.lean memory 5.6 free 9.1 hung 0 at 2485s
 OAI/M147.lean 10/83 commands 2402 -> 2340 (62) 2568s {'close simp_all': 3, 'proof': 14, 'span': 25, 'this': 1, 'hint grind': 1, 'header proof': 3, 'hint exact': 6, 'header': 9}
 OAI/M147.lean memory 5.7 free 9.1 hung 0 at 2605s
+OAI/M147.lean memory 5.6 free 9.1 hung 0 at 2725s
