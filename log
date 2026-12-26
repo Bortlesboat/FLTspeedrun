@@ -29,3 +29,4 @@ OAI/NumberTheory/Transcendence/Tensor/Diagonal/DiskRouting.lean memory 4.3 free 
 STUCK local '        let := LinearMap.pi ν F «mk» d comp <| piece _'
 OAI/NumberTheory/Transcendence/Tensor/Diagonal/DiskRouting.lean memory 4.3 free 10.4 hung 1 at 790s
 OAI/NumberTheory/Transcendence/Tensor/Diagonal/DiskRouting.lean memory 4.3 free 10.4 hung 1 at 910s
+OAI/NumberTheory/Transcendence/Tensor/Diagonal/DiskRouting.lean memory 4.3 free 10.4 hung 1 at 1030s
