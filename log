@@ -1,6 +1,5 @@
 pkill: killing pid 869 failed: Operation not permitted
 pkill: killing pid 1138 failed: Operation not permitted
-778s ⚠ [8990/8991] Built OAI.NumberTheory.Beal.SpectralBound.Inequality (37s)
-801s ✔ [8991/8991] Built FLT (23s)
-BUILD OK 802 s
-OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Envelope/Close.lean: loaded in 51s, 201 commands, errors 0
+3s warning: OAI/NumberTheory/Beal/WindowPrice/Recession.lean:93:4: Overlapping instance parameters in `Cone.Env.Mux.Schedule.Run.protocol`:
+3s 
+BUILD OK 3 s
