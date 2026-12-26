@@ -1,6 +1,0 @@
-!! 951 (deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has been reached
-!! 1424 (kernel) unknown constant 'OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.verifier_fast'
-
-real	1m1.828s
-user	1m7.481s
-sys	0m1.983s
