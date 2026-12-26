@@ -75,3 +75,4 @@ OAI/M176.lean memory 5.5 free 8.9 hung 0 at 391s
 OAI/M176.lean memory 5.5 free 9.0 hung 0 at 511s
 OAI/M176.lean memory 5.5 free 8.9 hung 0 at 631s
 OAI/M176.lean memory 5.5 free 8.9 hung 0 at 751s
+STUCK local '      have zero {ι} [Fintype ι] (f : ℝ → FnR ι)\n          (h J F f j Filter.atTop mk 𝓝) := by\n        simpa using tendsto_finsetSum Finset.univ Local j h j'
