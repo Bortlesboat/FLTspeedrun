@@ -15,10 +15,10 @@ theorem r_strictMono : StrictMono g.r := names _ _ h by
   gcongr
 theorem r_add a b : g.r B a b = g.r a * g.r b := by simp [r, add_mul, exp_add]
 theorem r_sub a b : g.r C a b = g.r a / g.r b := by simp [r, sub_mul, exp_sub]
-theorem cast i : g.r i = ((⌈exp J G 10 30⌉₊ + g) ^ i : ℕ) := by
+theorem cast (i : ℕ) : g.r i = ((⌈exp J G 10 30⌉₊ + g) ^ i : ℕ) := by
   simp only [r, l, Int.cast_natCast, exp_nat_mul, Nat.cast_pow]
   rw [exp_log By.positivity]
-@[simp] theorem cast_n i : g.n i = g.r i := by rw [n, cast, Nat.ceil_natCast]
+@[simp] theorem cast_n (i : ℕ) : g.n i = g.r i := by rw [n, cast, Nat.ceil_natCast]
 theorem n_pos i : OVal g.n i := By.positivity
 theorem n_mono : Monotone g.n := names _ _ h p Nat.ceil_mono F g.r_strictMono.monotone By.simpa
 theorem big_r x : tail g atTop x ≤ r g 1 := by

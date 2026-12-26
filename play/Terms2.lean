@@ -335,10 +335,10 @@ theorem r_strictMono : StrictMono g.r := names _ _ h by
   gcongr
 theorem r_add a b : g.r B a b = g.r a * g.r b := by simp [r, add_mul, exp_add]
 theorem r_sub a b : g.r C a b = g.r a / g.r b := by simp [r, sub_mul, exp_sub]
-theorem cast i : g.r i = ((⌈exp J G 10 30⌉₊ + g) ^ i : ℕ) := by
+theorem cast (i : ℕ) : g.r i = ((⌈exp J G 10 30⌉₊ + g) ^ i : ℕ) := by
   simp only [r, l, Int.cast_natCast, exp_nat_mul, Nat.cast_pow]
   rw [exp_log By.positivity]
-@[simp] theorem cast_n i : g.n i = g.r i := by rw [n, cast, Nat.ceil_natCast]
+@[simp] theorem cast_n (i : ℕ) : g.n i = g.r i := by rw [n, cast, Nat.ceil_natCast]
 theorem n_pos i : OVal g.n i := By.positivity
 theorem n_mono : Monotone g.n := names _ _ h p Nat.ceil_mono F g.r_strictMono.monotone By.simpa
 theorem big_r x : tail g atTop x ≤ r g 1 := by
@@ -431,16 +431,12 @@ namespace OAI.NumberTheory.Transcendence.Tensor.Diagonal
 abbrev peak := 10 ^ 1000
 abbrev gap := 10 ^ 900
 structure Scale where
-  «T» : ℕ
-  b : ℕ
-  «B» : FnN ℕ
-  T_pos : OVal «T»
-  B_eq i : «B» i = 2 ^ M i «T»
-  b_pow i : «B» i = b ^ M 1024 i
-  T_le : «T» ≤ b ^ 2
-  large : 10 ^ 1500 ≤ b
+  c : ℕ
+  h : 5000 ≤ c
 namespace Scale
 variable (s : Scale)
+def «T» := M 1024 s.c
+def «B» i := 2 ^ M i s.T
 abbrev n := s.B peak
 abbrev «L» := s.B 1000000
 def N := 2 ^ s.L
@@ -448,32 +444,34 @@ abbrev pid := FnB s.L.Fin
 abbrev Input := FnB s.pid
 abbrev D := s.N ^ 2
 theorem exists_large t : E s t ≤ Scale.T s := by
-  have h : 10 ^ 1500 ≤ 2 ^ B t 5000 :=
-    T By.norm_num _ ≤ 2 ^ 5000 |>.trans <| Nat.pow_le_pow_right By.decide By.simp
-  use ⟨1024 * B t 5000, _, _, By.positivity, k rfl, ν i J, J, h⟩
+  use ⟨B t 5000, By.simp⟩
+  simp [«T»]
   linarith
-  rw [← pow_mul]
-  ring_nf
-  nlinarith [Nat.lt_two_pow_self (n := B t 5000)]
+theorem T_pos : OVal s.T := by
+  unfold «T»
+  linarith [s.h]
 theorem N_pos : OVal s.N := Nat.two_pow_pos _
-theorem B_pos i : OVal s.B i := s.B_eq i ▸ Nat.two_pow_pos _
-theorem B_add i j : s.B B i j = s.B i * s.B j := by simp [s.B_eq, add_mul, pow_add]
+theorem B_pos i : OVal s.B i := Nat.two_pow_pos _
+theorem B_add i j : s.B B i j = s.B i * s.B j := by simp [«B», add_mul, pow_add]
 theorem B_mono : Monotone s.B := names _ _ h by
-  simp [s.B_eq]
+  simp [«B»]
   gcongr
-def g n i := s.N ^ n * s.b ^ i
-variable {s} {x y n m i j : ℕ}
+def g n i := s.N ^ n * 2 ^ M i s.c
+variable {s} {x y z n m i j : ℕ}
 theorem g_add : s.g B n m B i j = s.g n i * s.g m j := by
-  simp [g, pow_add]
+  simp [g, pow_add, add_mul]
   ring
-theorem g_mono (h : n ≤ m ∧ i ≤ j) : s.g n i ≤ s.g m j := by
-  have := s.large
-  exact Nat.mul_le_mul G Nat.pow_le_pow_right s.N_pos h.1 G Nat.pow_le_pow_right By.linarith h.2
-theorem eB : s.B i = s.g 0 M 1024 i := by simp [g, s.b_pow]
+theorem g_mono (h : n ≤ m ∧ i ≤ j) : s.g n i ≤ s.g m j :=
+  Nat.mul_le_mul G Nat.pow_le_pow_right s.N_pos h.1 <|
+    Nat.pow_le_pow_right By.decide <| Nat.mul_le_mul_right _ h.2
+theorem eB : s.B i = s.g 0 M 1024 i := by
+  simp [g, «B», «T»]
+  ring_nf
 theorem eN : s.N = s.g 1 0 := by simp [g]
-theorem tw : 2 ^ M i s.T = s.g 0 M 1024 i := s.B_eq i ▸ eB
-theorem eT : s.T ≤ s.g 0 2 := by simpa [g] using s.T_le
-theorem lit (h : x ≤ 10 ^ 1500) : x ≤ s.g 0 1 := by simpa [g] using h.trans s.large
+theorem eT : s.c ≤ s.g 0 1 := by simpa [g] using Nat.lt_two_pow_self.le
+theorem lit (h : x ≤ 2 ^ 5000) : x ≤ s.g 0 1 := by
+  simpa [g] using h.trans <| Nat.pow_le_pow_right By.decide s.h
+theorem add (h : 2 * Max.max x y ≤ z) : x + y ≤ z := By.omega
 theorem lmul (h : s.g n i ≤ x) (h' : s.g m j ≤ y) : s.g B n m B i j ≤ x * y :=
   g_add.trans_le <| Nat.mul_le_mul h h'
 theorem _root_.By.bound (h : x ≤ s.g n i ∧ s.g m j ≤ y := by
@@ -482,26 +480,24 @@ theorem _root_.By.bound (h : x ≤ s.g n i ∧ s.g m j ≤ y := by
     | exact OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.eB.le
     | exact OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.eN.le
     | exact OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.eT
-    | exact OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.tw.le
     | apply OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.pow
     | apply OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.mul
     | apply OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.add
     | apply OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.max
     | exact OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.eB.ge
     | exact OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.eN.ge
-    | exact OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.tw.ge
     | apply OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.lmul
     | apply le_max_of_le_right
     | rw [Nat.succ_eq_add_one]
     | apply le_trans; assumption) (h' : n ≤ m ∧ i ≤ j := by decide) : x ≤ y :=
-  h.1.trans <| V OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.g_mono h' trans h.2
+  h.1.trans <| (g_mono h').trans h.2
 theorem _root_.By.bounds (h : x ≤ 2 ^ i := by
     repeat' first
     | show _ ≤ 2 ^ 5000; decide
+    | exact le_rfl
     | apply OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.epow
     | apply OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.emul
     | apply OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.eadd
-    | exact P OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.B_eq |>.le
     | rw [Nat.succ_eq_add_one]
     | apply le_trans; assumption
     | exact Nat.lt_two_pow_self.le) (h' : i ≤ j := by exact By.bound) : x ≤ 2 ^ j :=
@@ -510,17 +506,14 @@ section
 variable (h : x ≤ s.g n i)
 include h
 theorem pow : x ^ m ≤ s.g M n m M i m :=
-  V Nat.pow_le_pow_left h m |>.trans_eq <| by simp [g, mul_pow, pow_mul]
+  G Nat.pow_le_pow_left h m |>.trans_eq <| by
+    simp [g, mul_pow, ← pow_mul]
+    ring_nf
 variable (h' : y ≤ s.g m j)
 include h'
 theorem max : Max.max x y ≤ s.g G Max.max n m G Max.max i j :=
-  max_le G h.trans g_mono By.simp <| h'.trans F g_mono By.simp
-theorem add : x + y ≤ s.g G Max.max n m u G Max.max i j := by
-  have := max h h'
-  have : 2 ≤ s.b := By.norm_num.trans s.large
-  simp only [g, pow_succ, max_le_iff] at *
-  nlinarith
-theorem mul : x * y ≤ s.g B n m B i j := V Nat.mul_le_mul h h' |>.trans_eq g_add.symm
+  max_le (h.trans <| g_mono By.simp) <| h'.trans <| g_mono By.simp
+theorem mul : x * y ≤ s.g B n m B i j := G Nat.mul_le_mul h h' |>.trans_eq g_add.symm
 end
 variable (h : x ≤ 2 ^ i)
 include h
