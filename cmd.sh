@@ -1,6 +1,6 @@
 pkill -9 -x lean; pkill -9 -x lake; pkill -9 -f "python3 -u"; sleep 1
-export PATH=$HOME/.elan/bin:$PATH; export GOLF_LOGS=$OUT/logs; mkdir -p $GOLF_LOGS $OUT/sm $OUT/vs; echo 'work/' > $OUT/sm/.gitignore; echo 'work/' > $OUT/vs/.gitignore
-timeout 3000 python3 -u sm.py $OUT/sm best5 1200 OAI/M93.lean 2>&1
-mkdir -p smd; cp $OUT/sm/new/*.lean smd/ 2>/dev/null
-timeout 3000 python3 -u vs.py $OUT/vs smd 1200 OAI/M93.lean 2>&1
-# 1798313727 z
+export PATH=$HOME/.elan/bin:$PATH; export GOLF_LOGS=$OUT/logs GOLF_CLASS=deep; mkdir -p $GOLF_LOGS $OUT/dp; echo 'work/' > $OUT/dp/.gitignore
+export GOLF_JOBS=6 GOLF_CMDS=4 GOLF_THREADS=4
+python3 -u errs1.py best5 OAI/M93.lean 12
+timeout 14000 python3 -u gdrun.py $OUT/dp best5 13000 OAI/M41.lean 0 6
+# 1798313838 kk
