@@ -49,3 +49,5 @@ OAI/M86.lean 100/100 commands 6614 -> 6451 (163) 4229s {'hint simp_all': 14, 'sp
 OAI/M86.lean searched 100 of 100 commands: 6614 -> 6451 (163) in 4229s gain {'hint simp_all': 14, 'span': 32, 'proof': 32, 'header': 39, 'this': 3, 'close grind': 5, 'hint simp': 28, 'drop step': 2, 'close tauto': 3, 'header proof': 5} undone {'span': 3, 'close tauto': 1, 'close simp': 1, 'close simpa': 1, 'close simp_all': 2, 'close infer_instance': 2}
     {'local': 53604, 'local ms': 10828334, 'search': 424, 'search ms': 2021418, 's closers': 4303, 's spans': 3732, 's proofs': 860, 's drop': 205, 'span ok': 382, 'span': 56083, 'tclose': 5335, 'tclose ms': 1067817, 'span full no': 325, 'proof hit': 20, 'full': 24352, 'full ms': 2614239, 's header': 710, 'time': 26, 'item unusable': 1, 'header unusable': 10, 'undone': 10}
 OAI/M86.lean part 1 of 3 finished
+OAI/M205.lean: loaded in 62s, 202 commands, errors 11
+OAI/M205.lean memory 2.2 free 12.9 hung 0 at 66s
