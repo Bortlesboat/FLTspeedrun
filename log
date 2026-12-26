@@ -14,3 +14,5 @@ OAI/M86.lean 20/100 commands 3817 -> 3723 (94) 1211s {'span': 47, 'hint simpa': 
 OAI/M86.lean memory 5.5 free 9.1 hung 0 at 1247s
 OAI/M86.lean 30/100 commands 4396 -> 4297 (99) 1280s {'span': 48, 'hint simpa': 2, 'proof': 24, 'header': 13, 'hint grind': 14, 'drop step': 3, 'this': 1}
 OAI/M86.lean 40/100 commands 4832 -> 4724 (108) 1346s {'span': 48, 'hint simpa': 2, 'proof': 24, 'header': 16, 'hint grind': 14, 'drop step': 3, 'this': 1}
+OAI/M86.lean memory 5.5 free 9.1 hung 0 at 1367s
+OAI/M86.lean 50/100 commands 5180 -> 5066 (114) 1393s {'span': 48, 'hint simpa': 2, 'proof': 27, 'header': 19, 'hint grind': 14, 'drop step': 3, 'this': 1}
