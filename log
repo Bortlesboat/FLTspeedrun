@@ -37,3 +37,5 @@ OAI/NumberTheory/Transcendence/Tensor/Diagonal/SoupFast.lean DEAD 0 of 1 out, sa
     6 out: unsolved goals case fin K : Type u_1 inst✝³ : Field «K» inst✝² : NumberField «K» L : Type u_2 inst✝¹ : Field «L» inst✝ : NumberField «L» f :
 OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Arch.lean DEAD 5 of 10 out, saved 146 in 613s
     4 out: unsolved goals case false V₁ : Type M₁ : ℕ G : Map V₁ root : FnB V₁ p : V₁ → M₁.parentLabel h : «G».Valid root «p» v : V₁ this :   («G».env 
+    4 out: Type mismatch   ((hq v).right.right e).left has type   («G».env q v).self.parentDepth = ((«G».env q v).nbr («G».env q v).self.2).1.parentDep
+OAI/NumberTheory/Transcendence/Tensor/Diagonal/DiskBasic.lean DEAD 3 of 6 out, saved 48 in 686s
