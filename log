@@ -64,3 +64,5 @@ OAI/NumberTheory/Beal/SectorTap/Tile.lean memory 5.7 free 9.0 hung 0 at 2193s
 OAI/NumberTheory/Beal/SectorTap/Tile.lean searched 19 of 19 commands: 3691 -> 3627 (64) in 2229s gain {'close grind': 4, 'proof': 17, 'this': 1, 'span': 20, 'hint grind': 17, 'header': 5} undone {'span': 12, 'close infer_instance': 1, 'close grind': 1, 'drop step': 1, 'proof': 1}
     {'local': 34968, 'local ms': 6138338, 'search': 272, 'search ms': 1348989, 's closers': 3700, 's spans': 644, 's proofs': 829, 's drop': 66, 'span ok': 80, 'span': 28241, 'tclose': 4136, 'tclose ms': 1395100, 'span full no': 46, 'proof hit': 14, 'full': 7535, 'full ms': 2578481, 's header': 479, 'undone': 16, 'item unusable': 7, 'header unusable': 1}
 OAI/NumberTheory/Beal/SectorTap/Tile.lean part 0 of 1 finished
+OAI/NumberTheory/Transcendence/Tensor/Diagonal/SeparatorConstruction.lean: loaded in 34s, 86 commands, errors 1
+OAI/NumberTheory/Transcendence/Tensor/Diagonal/SeparatorConstruction.lean memory 2.2 free 12.8 hung 0 at 38s
