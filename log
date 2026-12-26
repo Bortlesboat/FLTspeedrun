@@ -10,3 +10,4 @@ OAI/NumberTheory/Beal/Jets/WittScale.lean memory 4.7 free 8.7 hung 0 at 637s
 OAI/NumberTheory/Beal/Jets/WittScale.lean memory 4.7 free 8.7 hung 0 at 757s
 OAI/NumberTheory/Beal/Jets/WittScale.lean memory 4.7 free 8.7 hung 0 at 877s
 OAI/NumberTheory/Beal/Jets/WittScale.lean 10/117 commands 3004 -> 2957 (47) 918s {'proof': 10, 'span': 29, 'header': 1, 'hint simp_all': 7}
+OAI/NumberTheory/Beal/Jets/WittScale.lean memory 4.7 free 8.7 hung 0 at 997s
