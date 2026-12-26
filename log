@@ -34,3 +34,4 @@ OAI/NumberTheory/Beal/Profile/ProductBinary.lean searched 70 of 70 commands: 814
 OAI/NumberTheory/Beal/Profile/ProductBinary.lean part 0 of 1 finished
 OAI/NumberTheory/Transcendence/Tensor/Diagonal/SoupFast.lean: loaded in 39s, 744 commands, errors 0
 OAI/NumberTheory/Transcendence/Tensor/Diagonal/SoupFast.lean memory 3.1 free 12.1 hung 0 at 43s
+OAI/NumberTheory/Transcendence/Tensor/Diagonal/SoupFast.lean memory 5.1 free 8.7 hung 0 at 163s
