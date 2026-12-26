@@ -80,3 +80,8 @@ OAI/M203.lean memory 4.9 free 8.7 hung 0 at 3043s
 OAI/M203.lean 30/46 commands 5298 -> 5205 (93) 3052s {'span': 34, 'proof': 18, 'close ac_rfl': 12, 'header': 13, 'drop step': 2, 'close simpa': 6, 'hint exact': 2, 'close simp_all': 4, 'header proof': 2}
 OAI/M203.lean memory 4.9 free 8.7 hung 0 at 3163s
 OAI/M203.lean 40/46 commands 5565 -> 5464 (101) 3177s {'span': 34, 'proof': 19, 'close ac_rfl': 12, 'header': 20, 'drop step': 2, 'close simpa': 6, 'hint exact': 2, 'close simp_all': 4, 'header proof': 2}
+OAI/M203.lean searched 46 of 46 commands: 5650 -> 5548 (102) in 3183s gain {'span': 34, 'proof': 19, 'close ac_rfl': 12, 'header': 21, 'drop step': 2, 'close simpa': 6, 'hint exact': 2, 'close simp_all': 4, 'header proof': 2} undone {'close simp_all': 1, 'close norm_cast': 1, 'proof': 3, 'drop step': 1, 'span': 9}
+    {'local': 58303, 'local ms': 8338549, 'search': 498, 'search ms': 2483322, 's closers': 5094, 'span ok': 291, 'span': 50077, 's spans': 1272, 's proofs': 1439, 's drop': 353, 'tclose': 8250, 'tclose ms': 2395986, 'proof hit': 16, 'item unusable': 27, 'span full no': 241, 'full': 17143, 'full ms': 3293320, 's header': 1068, 'undone': 15, 'header unusable': 5, 'search hit': 1}
+OAI/M203.lean part 0 of 1 finished
+OAI/NumberTheory/Beal/Angle/Small.lean: loaded in 17s, 3 commands, errors 0
+OAI/NumberTheory/Beal/Angle/Small.lean memory 2.2 free 12.9 hung 0 at 21s
