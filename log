@@ -56,3 +56,16 @@ OAI/NumberTheory/Beal/SectorTap/Sweep.lean 40/55 commands 3304 -> 3270 (34) 26s 
 OAI/NumberTheory/Beal/SectorTap/Sweep.lean 50/55 commands 3497 -> 3463 (34) 26s {'pattern let': 22, 'pattern obtain': 12}
 OAI/NumberTheory/Beal/SectorTap/Sweep.lean searched 55 of 55 commands: 4093 -> 4051 (42) in 47s gain {'pattern let': 25, 'pattern obtain': 12, 'pattern intro': 2, 'pattern rintro': 2} undone {}
     {'local': 140, 'local ms': 58242, 'try have small': 3, 'try unused have': 10, 'try join': 16, 'no paths': 1, 'try pattern let': 51, 'hit pattern let': 6, 'full': 6, 'try fold typed': 10, 'full ms': 1724, 'try pattern intro': 2, 'hit pattern intro': 1, 'try by exact': 4, 'try pattern rintro': 2, 'hit pattern rintro': 1, 'try pattern obtain': 21, 'hit pattern obtain': 2}
+OAI/NumberTheory/Beal/SectorTap/Sweep.lean merge 0 tokens 4411 -> 4369 (42) errors 0 changed 0 bad 0 other 0 14s
+OAI/NumberTheory/Beal/SectorTap/Sweep.lean GD OK saved 42 of 4411 in 62s
+OAI/NumberTheory/Beal/JetBounds/BoundedProbes.lean: loaded in 12s, 106 commands, errors 0
+OAI/NumberTheory/Beal/JetBounds/BoundedProbes.lean 10/78 commands 603 -> 597 (6) 13s {'pattern let': 6}
+OAI/NumberTheory/Beal/JetBounds/BoundedProbes.lean 20/78 commands 995 -> 989 (6) 13s {'pattern let': 6}
+OAI/NumberTheory/Beal/JetBounds/BoundedProbes.lean 30/78 commands 1356 -> 1350 (6) 14s {'pattern let': 6}
+OAI/NumberTheory/Beal/JetBounds/BoundedProbes.lean 40/78 commands 1631 -> 1625 (6) 15s {'pattern let': 6}
+OAI/NumberTheory/Beal/JetBounds/BoundedProbes.lean 50/78 commands 1841 -> 1835 (6) 15s {'pattern let': 6}
+OAI/NumberTheory/Beal/JetBounds/BoundedProbes.lean 60/78 commands 1995 -> 1989 (6) 16s {'pattern let': 6}
+OAI/NumberTheory/Beal/JetBounds/BoundedProbes.lean 70/78 commands 2149 -> 2143 (6) 16s {'pattern let': 6}
+OAI/NumberTheory/Beal/JetBounds/BoundedProbes.lean memory 2.2 free 13.0 hung 0 at 16s
+OAI/NumberTheory/Beal/JetBounds/BoundedProbes.lean searched 78 of 78 commands: 2552 -> 2536 (16) in 21s gain {'pattern let': 11, 'fold typed': 4} undone {}
+    {'local': 50, 'local ms': 18151, 'try join': 13, 'try pattern let': 16, 'hit pattern let': 4, 'full': 3, 'full ms': 1078, 'try fold typed': 12, 'hit fold typed': 2}
