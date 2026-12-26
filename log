@@ -1,3 +1,8 @@
 real	0m5.632s
 user	0m4.187s
 sys	0m1.715s
+=== OAI.NumberTheory.Transcendence.Tensor.Diagonal.SoupFast.lean
+
+real	1m2.438s
+user	1m39.058s
+sys	0m2.393s
