@@ -2346,3 +2346,65 @@ Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
 warning: OAI/M38.lean:905:19: try 'simp' instead of 'simpa'
 
 Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+⚠ [8972/8986] Built OAI.M248 (84s)
+warning: OAI/M248.lean:133:0: Definition `LT.lt.W_eq` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/M248.lean:144:0: Definition `PrimeEstimate.growth_psi` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/M248.lean:149:0: Definition `LT.lt.D_lap` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/M248.lean:157:0: Definition `LT.lt.D_diff` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/M248.lean:163:0: Definition `PrimeEstimate.term_re` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/M248.lean:276:4: try 'simp' instead of 'simpa'
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+warning: OAI/M248.lean:302:0: Definition `Real.Large.pos` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+info: OAI/M248.lean:598:2: Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+warning: OAI/M248.lean:745:0: Definition `Nat.Primes.wt_nonneg` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+⚠ [8973/8986] Built OAI.M176 (36s)
+warning: OAI/M176.lean:105:0: Definition `Cone.Env.Mux.Schedule.Run.val_noiseCoeff` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/M176.lean:429:73: Variable name `k` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _k
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: OAI/M176.lean:526:27: This simp argument is unused:
+  auxLemma'
+
+Hint: Omit it from the simp argument list.
+  [apply] simp_all [Cone.Env.Mux.Schedule.Run.codes_zero]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [8974/8986] Built OAI.NumberTheory.Beal.Degree.ExposedDeterminant (24s)
+warning: OAI/NumberTheory/Beal/Degree/ExposedDeterminant.lean:29:0: Definition `Nat.Primes.Trial.pos` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/NumberTheory/Beal/Degree/ExposedDeterminant.lean:191:33: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+warning: OAI/NumberTheory/Beal/Degree/ExposedDeterminant.lean:99:68: This simp argument is unused:
+  Nat.Primes.LocalModel.oneBody
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Function.degreePlain, Cone.PriceModel.Leg.place_sum, Cone.PriceModel.Body.comap_add,
+    Cone.PriceModel.Body.comap_sum, Cone.PriceModel.Body.comap_tap, Function.id_comp, Cone.PriceModel.Leg.comap_atSite,
+    Finset.sum_add_distrib, Degree.tap_pi]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
