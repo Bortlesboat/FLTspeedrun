@@ -1,9 +1,10 @@
-  6  19 222 /mnt/w/out/goals_OAI.M31.lean.txt
-  6  19 222 /mnt/w/out/goals_OAI.M38.lean.txt
-  6  19 222 /mnt/w/out/goals_OAI.M40.lean.txt
-  6  19 318 /mnt/w/out/goals_OAI.NumberTheory.Transcendence.Tensor.Diagonal.SoupFast.lean.txt
- 24  76 984 total
-/mnt/w/out/goals_OAI.M31.lean.txt:1
-/mnt/w/out/goals_OAI.M38.lean.txt:1
-/mnt/w/out/goals_OAI.M40.lean.txt:1
-/mnt/w/out/goals_OAI.NumberTheory.Transcendence.Tensor.Diagonal.SoupFast.lean.txt:1
+ScaleNew.lean:17:0: error: invalid declaration name `n`, there is a section variable with the same name
+ScaleNew.lean:36:72: error: No goals to be solved
+ScaleNew.lean:51:2: error: Tactic `simp` failed with a nested error:
+maximum recursion depth has been reached
+use `set_option maxRecDepth <num>` to increase limit
+use `set_option diagnostics true` to get diagnostic information
+
+real	0m4.074s
+user	0m3.122s
+sys	0m1.645s
