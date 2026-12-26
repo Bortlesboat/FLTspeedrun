@@ -31,3 +31,5 @@ OAI/M40.lean searched 237 of 237 commands: 14132 -> 13965 (167) in 212s gain {'j
 OAI/M40.lean merge 0 tokens 14890 -> 14723 (167) errors 0 changed 0 bad 0 other 0 32s
 OAI/M40.lean GD OK saved 167 of 14890 in 245s
 OAI/NumberTheory/Beal/JetBounds/Aligned.lean: loaded in 31s, 314 commands, errors 0
+OAI/NumberTheory/Beal/JetBounds/Aligned.lean memory 2.3 free 12.8 hung 0 at 35s
+OAI/NumberTheory/Beal/JetBounds/Aligned.lean 10/177 commands 2479 -> 2435 (44) 66s {'fold typed': 23, 'pattern let': 20}
