@@ -40,3 +40,4 @@ OAI/M38.lean memory 5.6 free 9.0 hung 0 at 3547s
 OAI/M38.lean 70/95 commands 4272 -> 4187 (85) 3558s {'close ac_rfl': 6, 'hint grind': 6, 'close tauto': 2, 'span': 24, 'proof': 22, 'close grind': 3, 'drop step': 5, 'header': 8, 'hint simp_all': 8, 'header proof': 1}
 OAI/M38.lean 80/95 commands 4359 -> 4274 (85) 3561s {'close ac_rfl': 6, 'hint grind': 6, 'close tauto': 2, 'span': 24, 'proof': 22, 'close grind': 3, 'drop step': 5, 'header': 8, 'hint simp_all': 8, 'header proof': 1}
 OAI/M38.lean 90/95 commands 4424 -> 4339 (85) 3561s {'close ac_rfl': 6, 'hint grind': 6, 'close tauto': 2, 'span': 24, 'proof': 22, 'close grind': 3, 'drop step': 5, 'header': 8, 'hint simp_all': 8, 'header proof': 1}
+OAI/M38.lean memory 5.7 free 9.0 hung 0 at 3667s
