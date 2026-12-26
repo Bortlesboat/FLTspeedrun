@@ -39,3 +39,5 @@ BrokenPipeError: [Errno 32] Broken pipe
 OAI/M226.lean: loaded in 83s, 277 commands, errors 0
 OAI/M226.lean memory 2.2 free 12.8 hung 0 at 87s
 OAI/M226.lean memory 2.4 free 12.4 hung 0 at 207s
+OAI/M226.lean 10/174 commands 4725 -> 4602 (123) 326s {'pattern obtain': 49, 'pattern let': 63, 'pattern intro': 18, 'pattern rintro': 10, 'fold plain': 3, 'this': 1}
+OAI/M226.lean memory 2.3 free 12.5 hung 0 at 327s
