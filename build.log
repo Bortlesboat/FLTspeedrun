@@ -1702,3 +1702,5 @@ Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
 warning: OAI/M41.lean:1353:15: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
 
 Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+⚠ [8961/8991] Built OAI.NumberTheory.Transcendence.Tensor.Diagonal.SeparatorConstruction (59s)
+warning: OAI/NumberTheory/Transcendence/Tensor/Diagonal/SeparatorConstruction.lean:635:4: exponent 3074 exceeds the threshold 256, exponentiation operation was not evaluated, use `set_option exponentiation.threshold <num>` to set a new threshold
