@@ -144,12 +144,10 @@ def _root_.ExtendedRiemannHypothesis.ColdPrice.Box.Base (i : «K» →+* A₁) (
 def _root_.Real.gaussCharge t (b : FinPlace «K» → H₁.Box a₁) (r : i₁.Test) «V» (s : Q v b v |>.Ω)
     := t
     * 𝔼 σ, r.M σ - L v «V» M v.place.weight G V b v loss r F s v
-variable [CharZero A₁] [Algebra.IsAlgebraic ℚ A₁] [IsAlgClosed A₁] {«ν» : Type} {A} [Field A] {I :
-    Type}
-def _root_.ExtendedRiemannHypothesis.ColdPrice.gaussExact (H : ExtendedRiemannHypothesis.ColdPrice
-    A₁) (a : Gauss.Arena A₁ B₁) («p» : Cone.PriceAt B₁) := ∀ {«X»} [Finite «X»] «L» {«T» : «X» →
-        A₁},
-    X x F IsIntegral ℤ «T» → p.price.real «L» J W a.emb «T» = H.real «L» «T»
+variable {«ν» : Type} {A} [Field A] {I : Type} {«X»} (H₁ a₁)
+def _root_.ExtendedRiemannHypothesis.ColdPrice.gaussExact («p» : Cone.PriceAt B₁) := ∀ {«X»}
+    [Finite «X»] «L» {«T» : «X» → A₁},
+    X x F IsIntegral ℤ «T» → p.price.real «L» J W a₁.emb «T» = H₁.real «L» «T»
 structure _root_.AbsoluteValue.Orthogonal (v : AbsoluteValue A ℝ) «u»
     (x : I → «ν» → A) («w» : «ν» → ℝ) where
   variable_lim j : Filter.Tendsto (v <| x · j) «u» F 𝓝 w Real.exp «w» j
@@ -157,24 +155,23 @@ structure _root_.AbsoluteValue.Orthogonal (v : AbsoluteValue A ℝ) «u»
   dom (D : Finset _) (a : D → A) (d : D) c : c < Real.exp G Finsupp.gaussWt d «w» * v F a d → tail i
       «u» c < v S t Finsupp.gaussMon t.val F x i * a t
 section
-variable {ν₁ «B»} [Field «B»]
 abbrev _root_.Gauss.Vars := ℝ × ℕ
 def _root_.Gauss.radius : FnR Gauss.Vars := ν j -j.1
-variable [Algebra G MvPolynomial Gauss.Vars B₁ «B»] [Finite ν₁]
-local notation "μ" => MvPolynomial Gauss.Vars B₁
-def _root_.Gauss.arena : Gauss.Arena B₁ «B» := mk F X Algebra.algebraMap (μ) «B» comp MvPolynomial.C
+variable [Algebra G MvPolynomial Gauss.Vars A₁ B₁] [Finite «X»]
+local notation "μ" => MvPolynomial Gauss.Vars A₁
+def _root_.Gauss.arena : Gauss.Arena A₁ B₁ := mk F X Algebra.algebraMap (μ) B₁ comp MvPolynomial.C
     μ s
-  n Algebra.algebraMap (μ) «B» F MvPolynomial.X fee s n
-def _root_.Function.gaussLabel : FnR ν₁ → ν₁ → Gauss.Vars := ν «w» J tail j «w» Gauss.Arena.num
-    ν₁ j
-variable [IsFractionRing G MvPolynomial Gauss.Vars B₁ «B»]
-theorem _root_.Gauss.extending : Gauss.Arena.Extending T Gauss.arena G Gauss.Arena B₁ «B» := by
-  let a : Gauss.Arena B₁ «B» := Gauss.arena
+  n Algebra.algebraMap (μ) B₁ F MvPolynomial.X fee s n
+def _root_.Function.gaussLabel : FnR «X» → «X» → Gauss.Vars := ν «w» J tail j «w» Gauss.Arena.num
+    «X» j
+variable [IsFractionRing G MvPolynomial Gauss.Vars A₁ B₁]
+theorem _root_.Gauss.extending : Gauss.Arena.Extending T Gauss.arena G Gauss.Arena A₁ B₁ := by
+  let a : Gauss.Arena A₁ B₁ := Gauss.arena
   intro f
-  let x (i : Gauss.Vars → B₁ˣ) j : B₁ := i j
+  let x (i : Gauss.Vars → A₁ˣ) j : A₁ := i j
   have lower {«P» : μ} : «P» ≠ 0 → J E b ∀ {v } (_h : Q c v c ≤ f c)
       {«u»
-      : Ultrafilter <| Gauss.Vars → B₁ˣ} , AbsoluteValue.Orthogonal v «u» x Gauss.radius → tail i
+      : Ultrafilter <| Gauss.Vars → A₁ˣ} , AbsoluteValue.Orthogonal v «u» x Gauss.radius → tail i
       «u» b < v G MvPolynomial.eval F x i «P»
   intro hP
   obtain ⟨d,hd⟩ : E d P.coeff d ≠ 0
@@ -189,13 +186,13 @@ theorem _root_.Gauss.extending : Gauss.Arena.Extending T Gauss.arena G Gauss.Are
     with i hi
   change _ < v F P MvPolynomial.eval₂Hom «P»
   rwa [LE.le.gaussExpand   k id]
-  choose «p» q hq eq using IsFractionRing.div_surjective (μ) («K» := «B»)
+  choose «p» q hq eq using IsFractionRing.div_surjective (μ) («K» := B₁)
   choose c hc0 hc using ν y lower V hq y ne_zero
   let r d := u p Real.exp Finsupp.gaussWt d Gauss.radius
   let g y := (∑ d : («p» y).support, r d.val * f F V «p» y coeff d.val)/c y
   use g
   intro v «P» vf vd
-  let f (i : Gauss.Vars → B₁ˣ) j := Real.log w v i j
+  let f (i : Gauss.Vars → A₁ˣ) j := Real.log w v i j
   have hf : DenseRange f := DenseRange.piMap k vd
   let := {s : Set F FnR Gauss.Vars // s.IsOpen ∧ s.Dense}
   let l (s : this) := Filter.comap f <| 𝓝[s.val] Gauss.radius
@@ -285,11 +282,11 @@ theorem _root_.Gauss.extending : Gauss.Arena.Extending T Gauss.arena G Gauss.Are
   let receipt c hc h := lower ne
   let receipt i hi hz := (h vf this |>.and <| Filter.Germ.coe_eq.mp eq).exists
   exact hc.trans hi |>.ne' <| v.eq_zero.mpr hz
-  let «k» : «B» →+* Filter.Germ .. := IsFractionRing.lift inj
+  let «k» : B₁ →+* Filter.Germ .. := IsFractionRing.lift inj
   choose rep hr using ν b Quotient.exists_rep _
   have inj : Q b _ = «k» b := hr
   let φ i b := rep b i
-  have ev (r : μ) : tail i «u» φ i W Algebra.algebraMap _ «B» r =
+  have ev (r : μ) : tail i «u» φ i W Algebra.algebraMap _ B₁ r =
       MvPolynomial.eval F x i r :=
     Filter.Germ.coe_eq.mp <| inj _ |>.trans Res IsFractionRing.lift_algebraMap
   have m : Filter.Model «u» φ := by
@@ -312,7 +309,7 @@ theorem _root_.Gauss.extending : Gauss.Arena.Extending T Gauss.arena G Gauss.Are
   let L z «Q» hz hQ := m.gaussPrice_limit (by tauto) k «P»
   have emb y  :=
     V ev F MvPolynomial.C y mono μ i hi hi.trans Res MvPolynomial.eval_C
-  have eq {«X» } [Finite «X»] «L» («T» : «X» → B₁) :
+  have eq {«X» } [Finite «X»] «L» («T» : «X» → A₁) :
       Q.real «L» _ = P.real «L» «T»
   apply tendsto_nhds_unique_of_eventuallyEq (hQ.real m ..) tendsto_const_nhds
   filter_upwards [Filter.eventually_all.mpr names t emb «T»] with i hi
@@ -331,7 +328,7 @@ theorem _root_.Gauss.extending : Gauss.Arena.Extending T Gauss.arena G Gauss.Are
   intro «ν» _ «w» x y h
   rw [ar] at h
   exact MvPolynomial.rename_injective _ (cap names h V Gauss.Arena.num «ν» injective F congrArg
-      Prod.snd) G eK IsFractionRing.injective «B» h
+      Prod.snd) G eK IsFractionRing.injective B₁ h
   intro «ν» «X» _ _ «w» «L» s hs hL «T» D hD d hd
   have h := hu «w».gaussLabel J P h V Gauss.Arena.num «ν» injective <| congrArg Prod.snd h
   rw [eq]
@@ -366,7 +363,7 @@ theorem _root_.Gauss.extending : Gauss.Arena.Extending T Gauss.arena G Gauss.Are
   assumption
   let t := Real.exp names ε
   have ht := Real.one_lt_exp_iff.mpr hε.half_pos
-  have auxLemma {«M» : Matrix ..} (h : IsUnit M.det) d (x : D → B₁) :
+  have auxLemma {«M» : Matrix ..} (h : IsUnit M.det) d (x : D → A₁) :
     X M.updateRow d x det = _ * M.det
   let := Matrix.vecMul x «M»⁻¹
   exact X congrArg (M.updateRow d · |>.det) (Eq.trans (funext T Finset.sum_apply) (by simp [this,
@@ -430,13 +427,12 @@ theorem _root_.Gauss.extending : Gauss.Arena.Extending T Gauss.arena G Gauss.Are
   simp [b] at this
   linarith
 end
-variable {ν₁ «X»} {i : «K» →+* B₁} {«S» : i.System} [Fintype «X»] [Nonempty «X»] {«T» : Gauss.Trial
-    B₁ ν₁ «X»}
+variable {ν₁} {«S» : i₁.System} [Fintype «X»] [Nonempty «X»] {«T» : Gauss.Trial A₁ ν₁ «X»}
 section
 variable [Cone.Costs] (hs : «S».Core) [Finite ν₁] {«J»} [Fintype «J»] [Nonempty «J»] {sign : «J» →
     ν₁ → Bool} {d «M»}
 include hs
-theorem _root_.RingHom.System.Core.empirical_pf : T.Arch i d.radius «M» sign →
+theorem _root_.RingHom.System.Core.empirical_pf : T.Arch i₁ d.radius «M» sign →
     «S».PolynomialFormula d («M» · + T.dim) F T.price S.arena G S.coldPrice «T» d.w := by
   intro h
   apply Gauss.pf_eps _
@@ -472,15 +468,15 @@ theorem _root_.RingHom.System.Core.empirical_pf : T.Arch i d.radius «M» sign �
   have : tail (T.batchTape «R» r s).total
   let mk «w» hw := hne
   unfold Gauss.Trial.batchTape Gauss.Trial.tape
-  refine Function.ne_iff.mpr (M ν i fee w (T.listen ..).encode «w» i «k»)
+  refine Function.ne_iff.mpr (M ν i₁ fee w (T.listen ..).encode «w» i₁ «k»)
   rw [«w».total_batch_encode _ Res T.listen_sep hw _, Finset.prod_eq_one cap hk _]
   simp
   apply hs.polynomialFormulaTransfer F Nat.cast_pos.mpr hn (hs.pf_sign (sign := sign) (T.batchTape
       ..).lay this (by
-      intro i
+      intro i₁
       rw [Cone.Fam.total_apply]
       exact Gauss.intPoly .. |>.sum_mem Local v Subring.prod_mem _ (t := Finset.univ) Local j
-          P T.tape_coeff_int F v.val j F i j) <| by
+          P T.tape_coeff_int F v.val j F i₁ j) <| by
       intro σ z hz
       let receipt b hb hm := h σ z hz
       refine le_trans (b := ∏ j, Real.exp (n * T.dim + n * B 1 ε * 𝔼 x, b j x))
@@ -490,7 +486,7 @@ theorem _root_.RingHom.System.Core.empirical_pf : T.Arch i d.radius «M» sign �
             simp
             tauto
       classical
-      let (i : _) := Fintype.ofFinite <| T.idx i
+      let (i₁ : _) := Fintype.ofFinite <| T.idx i₁
       have hb0 x := by
         have := hb x «k»
         rwa [hk, map_one, NormOneClass.norm_one, Real.one_le_exp_iff] at this
@@ -531,16 +527,16 @@ theorem _root_.RingHom.System.Core.empirical_pf : T.Arch i d.radius «M» sign �
   intro «p» _ «w»
   have ord «p» «w» : (T.body S.arena «p» «w» |>.backed «R» r |>.batch s).ord =
       S.polyProf (T.batchTape ..).lay (T.batchTape «R» r s).total «p» «w»
-  erw [Cone.Costs.ord_eq F Cone.PriceModel.Body.gen_sum ν i T.tape_gen «R» r S.arena
+  erw [Cone.Costs.ord_eq F Cone.PriceModel.Body.gen_sum ν i₁ T.tape_gen «R» r S.arena
       «p» «w»
-      |>.comap fun x : s => x.val i]
+      |>.comap fun x : s => x.val i₁]
   exact congrArg _
     <| funext k by simp [Gauss.Trial.batchTape,Gauss.Trial.tape,Cone.Fam.total_apply,apply_ite]
   simp only [← ord, f, Gauss.Trial.stage]
   exact sub_le_sub G P Cone.Costs.ord_batch_le _ hne hcold R le_of_eq <| by ring
 end
 section
-variable [CharZero B₁] [Algebra.IsAlgebraic ℚ B₁] [Cone.Costs]
+variable [CharZero A₁] [Algebra.IsAlgebraic ℚ A₁] [Cone.Costs]
 theorem _root_.RingHom.System.Core.gaussValid (hs : «S».Core) : S.Valid where
   hom := by
     intro «ν» «X» _ _ _ «T» «w» g hg
@@ -561,9 +557,9 @@ theorem _root_.RingHom.System.Core.gaussValid (hs : «S».Core) : S.Valid where
   bound := by
     intro «ν» «X» _ _ _ «T» v
     let := Fintype.ofFinite «X»
-    obtain ⟨c,hc⟩ : E c T.Arch i (cap 0) J k c J S _ Unit k Bool.false
+    obtain ⟨c,hc⟩ : E c T.Arch i₁ (cap 0) J k c J S _ Unit k Bool.false
     let «p» (t : «X» × T.gears.idx) := T.gears.coeff t.1 t.2
-    choose «M» hM using ν t RingHom.exists_arch G Algebra.algebraMap ℚ B₁ <| fun d : V «p» t support
+    choose «M» hM using ν t RingHom.exists_arch G Algebra.algebraMap ℚ A₁ <| fun d : V «p» t support
         => V «p» t coeff d
     choose «B» hB using ν t Set.finite_range F «M» t |>.bddAbove
     let mk c hc := Set.finite_range «B» |>.bddAbove

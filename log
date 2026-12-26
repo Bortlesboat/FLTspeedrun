@@ -2,3 +2,5 @@ pkill: killing pid 871 failed: Operation not permitted
 pkill: killing pid 1171 failed: Operation not permitted
 OAI/NumberTheory/Beal/WindowPrice/Recession.lean round 0 tokens 5590 -> 5550 (40) errors 0 changed 0 bad 0 lines 0 22s {'ok': 79, 'kept': 11, 'sections dropped': 1, 'types dropped': 1, 'merged': 7, 'from headers': 16, 'lines joined': 7, 'swapped local names': 1}
 OAI/NumberTheory/Beal/WindowPrice/Recession.lean OK saved 40 of 5590 after 1 rounds 23s
+OAI/M246.lean round 0 tokens 7922 -> 7819 (103) errors 0 changed 0 bad 0 lines 0 55s {'ok': 25, 'kept': 4, 'sections dropped': 4, 'merged': 14, 'from headers': 8, 'lines joined': 6}
+OAI/M246.lean OK saved 103 of 7922 after 1 rounds 55s
