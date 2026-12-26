@@ -21,3 +21,5 @@ lemmas in sight 312 switchable 312 commands 11 12s []
 OAI/NumberTheory/Beal/ScaledModel/ProfileClosure.lean SD done 11 of 11 needs 3 with a stand-in 0 {'tests': 66} 129s
 OAI/NumberTheory/Beal/Degree/ExposedDeterminant.lean loaded 14 s 20 commands, errors 0
 lemmas in sight 273 switchable 273 commands 2 14s []
+OAI/NumberTheory/Beal/Degree/ExposedDeterminant.lean SD done 2 of 2 needs 2 with a stand-in 0 {'tests': 40} 173s
+OAI/NumberTheory/Beal/Angle/Small.lean loaded 11 s 3 commands, errors 0
