@@ -3,3 +3,7 @@
 !! 599 (deterministic) timeout at `«synthesize pending MVars»`, maximum number of heartbeats (200000) has been reached
 !! 518 (deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has been reached
 !! 681 (kernel) unknown constant 'OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.Starter.Stage.fast'
+
+real	0m35.189s
+user	1m14.800s
+sys	0m1.815s

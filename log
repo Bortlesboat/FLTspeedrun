@@ -1,3 +1,20 @@
 real	0m4.997s
 user	0m3.649s
 sys	0m1.546s
+=== OAI.M31.lean
+!! 951 (deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has been reached
+!! 1424 (kernel) unknown constant 'OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.verifier_fast'
+
+real	1m1.828s
+user	1m7.481s
+sys	0m1.983s
+=== OAI.M38.lean
+!! 599 could not synthesize default value for parameter 'h' using tactics
+!! 599 (deterministic) timeout at `«tactic execution»`, maximum number of heartbeats (200000) has been reached
+!! 599 (deterministic) timeout at `«synthesize pending MVars»`, maximum number of heartbeats (200000) has been reached
+!! 518 (deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has been reached
+!! 681 (kernel) unknown constant 'OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.Starter.Stage.fast'
+
+real	0m35.189s
+user	1m14.800s
+sys	0m1.815s
