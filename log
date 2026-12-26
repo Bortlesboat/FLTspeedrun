@@ -27,3 +27,22 @@ files changed  36 files changed, 3201 insertions(+), 3454 deletions(-) tokens 21
 231s ⚠ [8954/8991] Built OAI.NumberTheory.Transcendence.Tensor.Diagonal.DiskBasic (48s)
 239s ⚠ [8955/8991] Built OAI.NumberTheory.Beal.Profile.ProductBinary (26s)
 265s ⚠ [8956/8991] Built OAI.NumberTheory.Transcendence.Tensor.Diagonal.SeparatorConstruction (34s)
+282s ✖ [8957/8991] Building OAI.NumberTheory.Beal.Profile.Saturation (16s)
+282s error: OAI/NumberTheory/Beal/Profile/Saturation.lean:190:53: Invalid argument name `I` for function `Real.Radial.raster_pull_unary`
+282s 
+282s Hint: Perhaps you meant one of the following parameter names:
+282s   • `p`: I̵p̲
+282s   • `S`: I̵S̲
+282s   • `f₁`: I̵f̲₁̲
+282s   • `I₁`: I₁̲
+282s   • `a₁`: I̵a̲₁̲
+282s   • `B`: I̵B̲
+282s   • `T`: I̵T̲
+282s   • `m`: I̵m̲
+282s   • `n`: I̵n̲
+282s   • `hm`: I̵h̲m̲
+282s   • `hn`: I̵h̲n̲
+286s ⚠ [8958/8991] Built OAI.NumberTheory.Transcendence.Tensor.Diagonal.DiskRouting (54s)
+297s ⚠ [8959/8991] Built OAI.M41 (65s)
+305s ⚠ [8960/8991] Built OAI.NumberTheory.Beal.LocalModel.Construction (22s)
+305s ⚠ [8978/8991] Built OAI.NumberTheory.ExtendedRiemannHypothesis.Price.Envelope.Close (65s)
