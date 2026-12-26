@@ -96,6 +96,13 @@ CLOSED.append(1); META['t'] += time.time() - t0; json.dump(META, open(meta, 'w',
 keep(True); cmds = {c['i']: c for c in w.cmds}; w.close(); time.sleep(1)
 json.dump({str(i): {'names': cmds[i]['consts'][:3], 'old': cmds[i]['text'], 'new': v[-1]} for i, v in got.items()}, open(os.path.join(new, dot + '.gd.json'), 'w'), ensure_ascii=False)
 if PN: print(f"{rel} part {PK} of {PN} finished", flush=True); sys.exit(0)
+def head(t):
+    d = 0; out = []
+    for x in golf.ltoks(t):
+        if x[3] == ':=' and d == 0: break
+        d += (x[3] in golf.OPEN) - (x[3] in golf.CLOSE); out.append(x[3])
+    return out
+
 owner = {n: c['i'] for c in w.cmds for n in c['consts']}
 for r in range(10):
     if not got: break
@@ -131,7 +138,8 @@ for r in range(10):
         open(os.path.join(new, dot), 'w', encoding='utf-8', newline='\n').write(wr); print(f"{rel} GD OK saved {a0-b} of {a0} in {time.time()-t0:.0f}s", flush=True); break
     if not bad:         # errors in commands that did not change: a definition before them reads differently now
         bad = {i for i in got if not (cmds[i].get('proofs') and len(cmds[i]['proofs']) == len(cmds[i]['consts']))}
-        print(f"{rel} takes back {len(bad)} definitions", flush=True)
+        if not bad: bad = {i for i in got if head(cmds[i]['text']) != head(got[i][-1])}
+        print(f"{rel} takes back {len(bad)} definitions or statements", flush=True)
     if not bad: print(f"{rel} GD NOT OK", msgs[:3], flush=True); break
     for i in bad:
         got[i].pop()

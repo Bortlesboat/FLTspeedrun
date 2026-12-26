@@ -142,7 +142,7 @@ def sameConst (c d : ConstantInfo) (isProof : Bool) : Bool := Id.run do
   if c.levelParams.length != d.levelParams.length then return false
   let ls := c.levelParams.map mkLevelParam
   if !(d.type.instantiateLevelParams d.levelParams ls == c.type) then return false
-  unless sameArgs c.type d.type do return false
+  unless sameArgs c.type d.type && ((sameBi c.type d.type).run' {}).run do return false
   if isProof then return true
   match c, d with
   | .defnInfo x, .defnInfo y => return y.value.instantiateLevelParams y.levelParams ls == x.value && ((sameBi x.value y.value).run' {}).run
