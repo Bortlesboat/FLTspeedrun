@@ -20,3 +20,4 @@ lemmas in sight 331 switchable 331 commands 3 43s []
 OAI/M149.lean SD done 3 of 3 needs 12 with a stand-in 0 {'tests': 114} 3978s
 OAI/NumberTheory/Beal/Gauss/Sign.lean loaded 27 s 55 commands, errors 0
 lemmas in sight 97 switchable 97 commands 6 28s []
+OAI/NumberTheory/Beal/Gauss/Sign.lean SD done 6 of 6 needs 3 with a stand-in 0 {'tests': 51} 243s
