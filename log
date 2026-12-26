@@ -31,3 +31,10 @@ OAI/M96.lean merge 0 tokens 15895 -> 15771 (124) errors 40 changed 20 bad 1 othe
      754 Unknown constant `Real.of_forall`  Note: Inferred this name from the expected resulting type of `.of_forall`:   (i : ι) → ?m.105 i → ℝ
      755 No goals to be solved
      774 Application type mismatch: The argument   c has type   (i : ι) → Y i → ℝ of sort `Type` but is expected to have type   ∀ᶠ (i : ι) in ↑«u», (A i).Typed ?m.180 (?m.220 i) of sort `Prop` in the applicati
+OAI/M96.lean merge 1 tokens 15895 -> 15775 (120) errors 40 changed 20 bad 0 other 40 29s
+     752 Application type mismatch: The argument   fun i x => Real.log ↑(Set.range (f i)).ncard has type   (i : ι) → ?m.122 i → ℝ of sort `Sort (max 1 ?u.79)` but is expected to have type   ∀ᶠ (i : ι) in ↑«u»,
+     754 Unknown constant `Real.of_forall`  Note: Inferred this name from the expected resulting type of `.of_forall`:   (i : ι) → ?m.105 i → ℝ
+     755 No goals to be solved
+     774 Application type mismatch: The argument   c has type   (i : ι) → Y i → ℝ of sort `Type` but is expected to have type   ∀ᶠ (i : ι) in ↑«u», (A i).Typed ?m.180 (?m.220 i) of sort `Prop` in the applicati
+OAI/M96.lean GD NOT OK [{'col': 62, 'line': 752, 'msg': 'Application type mismatch: The argument\n  fun i x => Real.log ↑(Set.range (f i)).ncard\nhas type\n  (i : ι) → ?m.122 i → ℝ\nof sort `Sort (max 1 ?u.79)` but is expected to have type\n  ∀ᶠ (i : ι) in ↑«u», (A i).Typed ?m.107 (?m.116 i)\nof sort `Prop` in the application\n  Plane.eval_move_tap_le hx a b ?m.116 fun i x => Real.log ↑(Set.range (f i)).ncard', 'op': 'error'}, {'col': 11, 'line': 754, 'msg': 'Unknown constant `Real.of_forall`\n\nNote: Inferred this name from the expected resulting type of `.of_forall`:\n  (i : ι) → ?m.105 i → ℝ', 'op': 'error'}, {'col': 4, 'line': 755, 'msg': 'No goals to be solved', 'op': 'error'}]
+OAI/NumberTheory/Transcendence/Tensor/WireGeometry/Comparison.lean: loaded in 30s, 199 commands, errors 0
