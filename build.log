@@ -2455,3 +2455,53 @@ Note: This linter can be disabled with `set_option linter.defProp false`
 warning: OAI/NumberTheory/Beal/WindowPrice/Recession.lean:549:0: Definition `Cone.Env.Mux.limit_gridFee` is a proposition; use `theorem` instead of `def`
 
 Note: This linter can be disabled with `set_option linter.defProp false`
+⚠ [8976/8991] Built OAI.NumberTheory.Beal.JetBounds.Taper (19s)
+warning: OAI/NumberTheory/Beal/JetBounds/Taper.lean:74:0: Definition `Nat.Primes.Budget.Chart.flat` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/NumberTheory/Beal/JetBounds/Taper.lean:87:0: Definition `Nat.Primes.Budget.Chart.area_cool` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+info: OAI/NumberTheory/Beal/JetBounds/Taper.lean:175:4: Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+⚠ [8977/8991] Built OAI.M203 (34s)
+warning: OAI/M203.lean:259:0: Definition `FinPlace.ScaledModel.Project.pull_push` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/M203.lean:262:0: Definition `FinPlace.ScaledModel.Project.len_push` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/M203.lean:280:0: Definition `FinPlace.ScaledModel.Project.tracks` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/M203.lean:435:2: Unused tactic linter: `rw [] at this` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: OAI/M203.lean:499:85: Variable name `j` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _j
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: OAI/M203.lean:508:43: Variable name `j` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _j
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+info: OAI/M203.lean:545:2: Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+warning: OAI/M203.lean:547:15: Variable name `j` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _j
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
