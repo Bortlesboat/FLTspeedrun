@@ -1,200 +1,88 @@
-== By.rates 728
-2 OAI.NumberTheory.Beal.Rate.r_pos
-36 Eq.mpr
-64 Mathlib.Meta.NormNum.instAddMonoidWithOne
-12 Eq.ge
-206 le_rfl
-8 pow_two
-60 Mathlib.Meta.NormNum.IsNatPowT.run
-76 OAI.NumberTheory.Beal.Rate.add
-565 OAI.NumberTheory.Beal.Rate.r
-10 OAI.NumberTheory.Beal.Rate.cast_n
-78 Mathlib.Meta.NormNum.IsNat.of_raw
-86 le_of_lt
-4 OAI.NumberTheory.Beal.Rate.ldiv
-78 le_of_not_gt
-78 Eq.mp
-60 Mathlib.Meta.NormNum.IsNatPowT.bit1
-48 OAI.NumberTheory.Beal.Rate.l
-8 Eq.le
-60 Mathlib.Meta.NormNum.IsNatPowT.bit0
-8 OAI.NumberTheory.Beal.Rate.sub
-60 Mathlib.Meta.NormNum.IsNatPowT.trans
-78 Mathlib.Meta.NormNum.isNat_ofNat
-60 Mathlib.Meta.NormNum.isInt_mul
-218 LE.le
-14 OAI.NumberTheory.Beal.Rate.lmul
-78 Mathlib.Meta.NormNum.isInt_neg
-60 OAI.NumberTheory.Beal.Rate.lit
-40 OAI.NumberTheory.Beal.Rate.nat
-94 OAI.NumberTheory.Beal.Rate.mul
-20 OAI.NumberTheory.Beal.Rate.n
-68 Mathlib.Meta.NormNum.instAtLeastTwo
-78 Mathlib.Meta.NormNum.IsInt.to_raw_eq
-60 Mathlib.Meta.NormNum.IsNat.raw_refl
-54 Mathlib.Meta.Positivity.pos_of_isNat
-18 And.right
-6 And.left
-78 Mathlib.Meta.NormNum.IsInt.to_isNat
-218 And.intro
-2 max_le
-14 OAI.NumberTheory.Beal.Rate.lnat
-60 Mathlib.Meta.NormNum.isNat_mul
-26 OAI.NumberTheory.Beal.Rate.lone
-24 OAI.NumberTheory.Beal.Rate.div
-78 Mathlib.Meta.NormNum.isInt_add
-153 Eq.refl
-78 Mathlib.Meta.NormNum.IsInt.of_raw
-60 Mathlib.Meta.NormNum.isNat_lt_true
-6 Spectral.Flag.flagRate._proof_1
-10 LE.le.trans
-2 OAI.NumberTheory.Beal.Rate.ladd
-6 OAI.NumberTheory.Beal.Rate.r_pow
-10 Eq.symm
-2 OAI.NumberTheory.Beal.Rate.of_abs
-148 Eq
-60 Mathlib.Meta.NormNum.isNat_pow
-64 Mathlib.Meta.NormNum.IsNat.to_raw_eq
-10 Eq.trans
-78 Mathlib.Meta.NormNum.IsNat.to_isInt
-4 le_trans
-== By.bound 2477
-32 OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.arityGate
-52 Eq.mpr
-29 OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.ch
-8 OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.Starter.Stage.Tile
-16 OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.addrCodec
-584 Eq.ge
-138 OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.recutFuel
-8 OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.bundleCodec
-8 OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.amtCodec
-16 OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.Packet
-24 OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.Starter.publicCodec
-46 Nat.succ_eq_add_one
-2 OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.Bus.recordCodec
-23 OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.mesoWidth
-8 OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.letterCodec
-16 OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.Bus.loom
-8 OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.Soup.charges
-406 OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.add
-246 OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.eT
-16 OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.Compression.bus
-20 OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.headerLen
-8 OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.Starter.Stage.Small
-8 OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.Cables
-8 OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.tw
-8 OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.invocCodec
-16 OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.Letter
-32 OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.Index'
-4 OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.Bus.Small.rows
-8 OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.Invoc
-8 OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.hostPacketCodec
-16 OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.Starter.Packet
-8 OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.Loom.CutParams.Row
-16 OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.hostRequests
-6 Eq.mp
-24 OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.qh
-16 OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.Bundle
-6 OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.max
-8 OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.stateCodec
-81 OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.hostSpan
-24 OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.accBits
-368 Eq.le
-23 OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.testBudget
-8 OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.Starter.Stage.kit
-16 OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.Starter.data
-54 OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.noteSlots
-10 OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.Soup.Row
-16 OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.sortNet
-16 OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.D
-10 OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.pinCodec
-584 LE.le
-10 OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.recutQuota
-23 OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.loomCap
-8 OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.Soup.FastData.key
-8 OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.Header
-1577 OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.B
-24 OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.Bus.kit
-32 OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.Compression.D
-16 OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.Addr
-8 OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.Soup.Sim.publicCodec
-30 OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.recutVolume
-368 OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.fastCost
-16 OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.Soup.Coord
-293 And
-22 OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.cargoB
-24 OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.Bus.D
-8 OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.Amt
-20 OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.lmul
-25 OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.recutTape
-42 OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.recutBlock
-2 OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.Compression.dim
-48 OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.recutWidth
-2 Nat.lt_two_pow_self
-2 Nat.succ_le_succ_iff
-16 OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.dataCodec
-10 OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.Pin
-584 OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.g
-32 OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.Starter.Stage.C
-4 le_max_of_le_right
-584 And.intro
-39 OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.mesoNames
-8 OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.mesoShrink
-90 OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.amountFuel
-31 OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.packetLimit
-434 OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.lit
-947 OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.T
-24 OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.Loom.D
-16 OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.Soup.Key
-8 OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.hostState
-24 OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.Soup.Public
-8 OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.pid
-510 Eq.refl
-61 OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.N
-21 OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.n
-16 OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.hostData
-8 OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.Loom.CutParams.key
-2 LE.le.trans
-35 OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.stageW
-56 OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.Starter.toSoup
-8 OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.mesoSize
-24 OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.Index'.recutSlots
-40 OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.arity
-8 OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.pow
-8 OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.queueNet
-331 OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.L
-180 Nat.succ
-510 Eq
-8 OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.Starter.packetCodec
-392 OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.mul
-8 OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.headerCodec
-32 OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.Starter.Stage.S
-2 OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.Loom.Fast.dim
-2 OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.Starter.Stage.fast._simp_1_1
-10 OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.Compression.finite
-8 OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.cablesCodec
-70 OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.hostArity
-106 OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.loomBudget
-16 OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.shiftNet
-4 Eq.trans
-8 OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.pidCodec
-20 OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.eN
-584 OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.eB
-8 OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.Soup.FastData.row
-38 OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.mesoBudget
-192 le_trans
-== By.bounds 413
-2 Eq.mpr
-2 le_refl
-5 OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.Starter.Stage.Tile
-5 OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.Soup.cap
-119 Eq.ge
-24 OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.recutFuel
-67 OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.add
-95 OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.eT
-5 OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.Starter.Stage.Small
-1 OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.T_pos
-2 OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.Index'
-5 OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.Starter.Packet
-25 OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.hostRequests
-10 OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.Starter.hot
+pkill: killing pid 1061 failed: Operation not permitted
+pkill: killing pid 1385 failed: Operation not permitted
+lean says: /mnt/w/cmd/Golf.lean:485:6: error: mutable variable `cl` cannot be shadowed
+774 sections
+219 end section
+64 two declarations, others include
+47 two declarations, others 
+46 end end
+35 one declaration, others include
+20 one declaration, others 
+12 two include in a row
+10 two variable commands in a row
+5 two declarations, others local
+5 one declaration, others open
+3 no declaration
+3 one declaration, others omit
+3 two open in a row
+2 two declarations, others include local
+2 one declaration, others include omit
+2 one declaration, others local
+2 two declarations, others end include section
+2 two declarations, others include open
+1 file ends with end
+1 two declarations, others include omit
+1 one declaration, others set_option
+1 one declaration, others include open
+1 two declarations, others universe
+1 one declaration, others end include local section set_option
+1 one declaration, others include local set_option
+1 two declarations, others open
+1 two declarations, others end include omit open section
+1 two declarations, others local open
+v2 ['OAI/M208.lean:1074', 'OAI/NumberTheory/Beal/JetBounds/Aligned.lean:979', 'OAI/NumberTheory/Beal/JetBounds/Aligned.lean:1022', 'OAI/NumberTheory/Beal/JetBounds/Aligned.lean:1023', 'OAI/NumberTheory/Beal/JetBounds/Aligned.lean:1025', 'OAI/NumberTheory/Beal/JetBounds/Aligned.lean:1136', 'OAI/NumberTheory/Beal/Jets/WittScale.lean:1690', 'OAI/NumberTheory/Beal/Jets/WittScale.lean:1857']
+one  ['OAI/M176.lean:438', 'OAI/M176.lean:579', 'OAI/M178.lean:389', 'OAI/M178.lean:924', 'OAI/M246.lean:24', 'OAI/M246.lean:548', 'OAI/M86.lean:1082', 'OAI/M86.lean:1413']
+one include ['OAI/M178.lean:134', 'OAI/M178.lean:689', 'OAI/M178.lean:856', 'OAI/M208.lean:184', 'OAI/M208.lean:644', 'OAI/M226.lean:326', 'OAI/M246.lean:439', 'OAI/M278.lean:344']
+none ['OAI/M176.lean:460', 'OAI/M264.lean:1153', 'OAI/NumberTheory/Beal/SpectralBound/Inequality.lean:313']
+endfile ['FLT/Terms.lean']
+Traceback (most recent call last):
+  File "/mnt/w/cmd/sm.py", line 78, in <module>
+    w = golf.Worker(rel, threads=4, path=os.path.abspath(p)); C = [c['text'].strip() for c in w.cmds]; n = len(C); bad = sum(1 for c in w.cmds if c['errs'])
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/w/cmd/golf.py", line 102, in __init__
+    assert self.info and self.info["op"] == "loaded", self.info
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: None
+lean says: /mnt/w/cmd/Golf.lean:485:6: error: mutable variable `cl` cannot be shadowed
+774 sections
+219 end section
+64 two declarations, others include
+47 two declarations, others 
+46 end end
+35 one declaration, others include
+20 one declaration, others 
+12 two include in a row
+10 two variable commands in a row
+5 two declarations, others local
+5 one declaration, others open
+3 no declaration
+3 one declaration, others omit
+3 two open in a row
+2 two declarations, others include local
+2 one declaration, others include omit
+2 one declaration, others local
+2 two declarations, others end include section
+2 two declarations, others include open
+1 file ends with end
+1 two declarations, others include omit
+1 one declaration, others set_option
+1 one declaration, others include open
+1 two declarations, others universe
+1 one declaration, others end include local section set_option
+1 one declaration, others include local set_option
+1 two declarations, others open
+1 two declarations, others end include omit open section
+1 two declarations, others local open
+v2 ['OAI/M208.lean:1074', 'OAI/NumberTheory/Beal/JetBounds/Aligned.lean:979', 'OAI/NumberTheory/Beal/JetBounds/Aligned.lean:1022', 'OAI/NumberTheory/Beal/JetBounds/Aligned.lean:1023', 'OAI/NumberTheory/Beal/JetBounds/Aligned.lean:1025', 'OAI/NumberTheory/Beal/JetBounds/Aligned.lean:1136', 'OAI/NumberTheory/Beal/Jets/WittScale.lean:1690', 'OAI/NumberTheory/Beal/Jets/WittScale.lean:1857']
+one  ['OAI/M176.lean:438', 'OAI/M176.lean:579', 'OAI/M178.lean:389', 'OAI/M178.lean:924', 'OAI/M246.lean:24', 'OAI/M246.lean:548', 'OAI/M86.lean:1082', 'OAI/M86.lean:1413']
+one include ['OAI/M178.lean:134', 'OAI/M178.lean:689', 'OAI/M178.lean:856', 'OAI/M208.lean:184', 'OAI/M208.lean:644', 'OAI/M226.lean:326', 'OAI/M246.lean:439', 'OAI/M278.lean:344']
+none ['OAI/M176.lean:460', 'OAI/M264.lean:1153', 'OAI/NumberTheory/Beal/SpectralBound/Inequality.lean:313']
+endfile ['FLT/Terms.lean']
+Traceback (most recent call last):
+  File "/mnt/w/cmd/vs.py", line 10, in <module>
+    w = golf.Worker(rel, threads=4, path=os.path.abspath(src)); raw = w.raw.decode('utf-8'); a0 = golf.count(raw)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/w/cmd/golf.py", line 102, in __init__
+    assert self.info and self.info["op"] == "loaded", self.info
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: None
