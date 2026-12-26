@@ -1,0 +1,8 @@
+OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Envelope/Close.lean
+OAI/NumberTheory/Transcendence/Tensor/Diagonal/DiskBasic.lean
+OAI/M93.lean
+OAI/NumberTheory/Transcendence/Shared/SpectralBooks/Fermion.lean
+OAI/NumberTheory/Beal/Profile/RasterDensity.lean
+OAI/NumberTheory/Beal/Degree/ExposedDeterminant.lean
+OAI/NumberTheory/Beal/PowerPrice/Zoom.lean
+OAI/M83.lean

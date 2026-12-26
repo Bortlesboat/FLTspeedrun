@@ -1,0 +1,9 @@
+OAI/M31.lean
+OAI/NumberTheory/Transcendence/Tensor/Diagonal/DiskRouting.lean
+OAI/M40.lean
+OAI/NumberTheory/Transcendence/Tensor/WireGeometry/Comparison.lean
+OAI/NumberTheory/Beal/WindowProtocol/Main.lean
+OAI/M208.lean
+OAI/NumberTheory/Beal/Gauss/Sign.lean
+OAI/NumberTheory/Beal/WindowPrice/Recession.lean
+OAI/NumberTheory/Beal/Cone/PriceModel.lean

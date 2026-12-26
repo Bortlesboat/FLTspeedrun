@@ -1,0 +1,8 @@
+OAI/M147.lean
+OAI/NumberTheory/Transcendence/Tensor/WireGeometry/Crossing.lean
+OAI/NumberTheory/Beal/Segre/Thermal.lean
+OAI/NumberTheory/Transcendence/Schanuel/TensorHeight/Signs.lean
+OAI/NumberTheory/Beal/Mean/Refine.lean
+OAI/NumberTheory/Beal/Profile/ProductBinary.lean
+OAI/M74.lean
+OAI/NumberTheory/Beal/ScaledModel/ProfileClosure.lean
