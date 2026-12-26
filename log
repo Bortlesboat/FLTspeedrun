@@ -85,3 +85,4 @@ OAI/M176.lean merge 0 tokens 7663 -> 7606 (57) errors 0 changed 0 bad 0 other 0 
 OAI/M176.lean GD OK saved 57 of 7663 in 267s
 OAI/NumberTheory/Transcendence/Tensor/Diagonal/DiskRouting.lean: loaded in 46s, 13 commands, errors 0
 OAI/NumberTheory/Transcendence/Tensor/Diagonal/DiskRouting.lean memory 2.2 free 12.9 hung 0 at 50s
+OAI/NumberTheory/Transcendence/Tensor/Diagonal/DiskRouting.lean memory 2.3 free 12.7 hung 0 at 170s
