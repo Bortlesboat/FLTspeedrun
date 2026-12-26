@@ -59,3 +59,4 @@ OAI/NumberTheory/Beal/SpectralBound/Inequality.lean GD OK saved 138 of 7218 in 8
 OAI/M149.lean: loaded in 35s, 12 commands, errors 0
 OAI/M149.lean memory 2.2 free 13.0 hung 0 at 39s
 OAI/M149.lean memory 2.5 free 12.2 hung 0 at 159s
+OAI/M149.lean memory 2.5 free 12.5 hung 0 at 279s
