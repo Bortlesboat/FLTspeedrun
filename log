@@ -64,3 +64,4 @@ OAI/NumberTheory/Transcendence/Tensor/Diagonal/SoupFast.lean searched 123 of 123
 OAI/NumberTheory/Transcendence/Tensor/Diagonal/SoupFast.lean part 3 of 4 finished
 OAI/M246.lean: loaded in 24s, 60 commands, errors 0
 OAI/M246.lean memory 2.4 free 12.8 hung 0 at 28s
+OAI/M246.lean memory 5.6 free 9.1 hung 0 at 148s
