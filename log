@@ -1,12 +1,2 @@
-OAI/NumberTheory/Transcendence/Tensor/Diagonal/DiskRouting.lean: loaded in 46s, 13 commands, errors 0
-OAI/NumberTheory/Transcendence/Tensor/Diagonal/DiskRouting.lean memory 2.3 free 12.4 hung 0 at 50s
-HIT 8 -> 5 246ms SparseGenus.assemblyStep :: rw [List.eq_nil_iff_forall_not_mem] ;       simp_all <= simp [List.eq_nil_iff_forall_not_mem, mem, hi]
-OAI/NumberTheory/Transcendence/Tensor/Diagonal/DiskRouting.lean memory 2.4 free 12.1 hung 0 at 170s
-OAI/NumberTheory/Transcendence/Tensor/Diagonal/DiskRouting.lean memory 2.4 free 12.1 hung 0 at 290s
-HIT 5 -> 1 142ms SparseGenus.assemblyStep :: linarith <= unfold success at this linarith
-OAI/NumberTheory/Transcendence/Tensor/Diagonal/DiskRouting.lean memory 2.4 free 12.1 hung 0 at 410s
-OAI/NumberTheory/Transcendence/Tensor/Diagonal/DiskRouting.lean memory 2.4 free 12.2 hung 0 at 530s
-OAI/NumberTheory/Transcendence/Tensor/Diagonal/DiskRouting.lean memory 2.5 free 12.3 hung 0 at 650s
-OAI/NumberTheory/Transcendence/Tensor/Diagonal/DiskRouting.lean memory 2.5 free 12.3 hung 0 at 770s
-OAI/NumberTheory/Transcendence/Tensor/Diagonal/DiskRouting.lean memory 2.5 free 12.3 hung 0 at 890s
-OAI/NumberTheory/Transcendence/Tensor/Diagonal/DiskRouting.lean memory 2.5 free 12.2 hung 0 at 1010s
+OAI/M83.lean loaded 15 s 253 commands, errors 0
+lemmas in sight 146 switchable 146 commands 69 15s []
