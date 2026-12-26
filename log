@@ -28,3 +28,7 @@ STUCK local '      exact (.intro mk F .inr Option.none (by\n          sorry)) in
 STUCK local '      exact mk (.intro mk F .inr (by\n          sorry)) inferInstance'
 STUCK local '      exact mk (.intro mk F .inr Option.none (by\n          sorry))'
 STUCK local '      exact mk (.intro mk F .inr _) inferInstance'
+STUCK local '      exact mk (.intro mk F .inr Option.none ) inferInstance'
+STUCK local '      exact mk (.intro mk F .inr Option.none ..) inferInstance'
+STUCK local '      exact mk ( mk F .inr Option.none ) inferInstance'
+STUCK local '      exact mk ( mk F .inr Option.none ..) inferInstance'
