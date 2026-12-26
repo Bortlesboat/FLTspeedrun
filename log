@@ -1,2 +1,8 @@
 pkill: killing pid 857 failed: Operation not permitted
 pkill: killing pid 1277 failed: Operation not permitted
+OAI/M274.lean round 0 tokens 4738 -> 4729 (9) errors 0 changed 0 bad 0 lines 0 44s {'ok': 11, 'kept': 4, 'sections dropped': 1, 'from headers': 9, 'lines joined': 2}
+OAI/M274.lean OK saved 9 of 4738 after 1 rounds 44s
+OAI/NumberTheory/Transcendence/Tensor/Diagonal/DiskRouting.lean round 0 tokens 4343 -> 4339 (4) errors 0 changed 0 bad 0 lines 0 64s {'kept': 4, 'ok': 6, 'merged': 1, 'from headers': 4}
+OAI/NumberTheory/Transcendence/Tensor/Diagonal/DiskRouting.lean OK saved 4 of 4343 after 1 rounds 64s
+OAI/NumberTheory/Beal/Cyclic/Bridge.lean round 0 tokens 3994 -> 3994 (0) errors 0 changed 0 bad 0 lines 0 65s {'ok': 1}
+OAI/NumberTheory/Beal/Cyclic/Bridge.lean OK saved 0 of 3994 after 1 rounds 65s
