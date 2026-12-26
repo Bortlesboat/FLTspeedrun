@@ -1,16 +1,6 @@
 pkill: killing pid 1061 failed: Operation not permitted
 pkill: killing pid 1551 failed: Operation not permitted
-d']  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/mnt/w/cmd/gd.py", line 149, in request
-    f = w.ask(dict(m, ms=int(limit * 1000)))        # Lean stops the work by itself after this time
-        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/mnt/w/cmd/golf.py", line 144, in ask
-    self.send(m)
-  File "/mnt/w/cmd/golf.py", line 135, in send
-    self.p.stdin.write((json.dumps(m, ensure_ascii=False) + "\n").encode("utf-8"))
-BrokenPipeError: [Errno 32] Broken pipe
-^^^^^^^^^^^
-  File "/mnt/w/cmd/gd.py", line 256, in local
+ine 256, in local
     with SEM: r = request(self.w, m)
                   ^^^^^^^^^^^^^^^^^^
   File "/mnt/w/cmd/gd.py", line 149, in request
@@ -21,33 +11,14 @@ BrokenPipeError: [Errno 32] Broken pipe
   File "/mnt/w/cmd/golf.py", line 136, in send
     self.p.stdin.flush()
 BrokenPipeError: [Errno 32] Broken pipe
-
-
- ['Spectral.Input.neutralSubstitutionAuxiliary']4s warning: OAI/NumberTheory/Beal/WindowPrice/Recession.lean:93:4: Overlapping instance parameters in `Cone.Env.Mux.Schedule.Run.protocol`:
-4s 
-BUILD OK 5 s
-OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Envelope/Close.lean: loaded in 70s, 201 commands, errors 0
-OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Envelope/Close.lean memory 2.3 free 12.9 hung 0 at 74s
-OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Envelope/Close.lean memory 5.6 free 9.1 hung 0 at 194s
-OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Envelope/Close.lean memory 5.6 free 9.1 hung 0 at 314s
-OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Envelope/Close.lean memory 5.6 free 9.1 hung 0 at 435s
-OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Envelope/Close.lean memory 5.6 free 9.2 hung 0 at 555s
-OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Envelope/Close.lean memory 5.6 free 9.2 hung 0 at 675s
-OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Envelope/Close.lean memory 5.6 free 9.2 hung 0 at 795s
-OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Envelope/Close.lean memory 5.6 free 9.2 hung 0 at 915s
-OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Envelope/Close.lean memory 5.6 free 9.1 hung 0 at 1035s
-OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Envelope/Close.lean memory 5.6 free 9.2 hung 0 at 1155s
-OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Envelope/Close.lean memory 5.6 free 9.1 hung 0 at 1275s
-OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Envelope/Close.lean memory 5.6 free 9.3 hung 0 at 1395s
-OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Envelope/Close.lean memory 5.6 free 9.3 hung 0 at 1515s
-OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Envelope/Close.lean memory 5.6 free 9.3 hung 0 at 1635s
-OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Envelope/Close.lean memory 5.6 free 9.3 hung 0 at 1755s
-OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Envelope/Close.lean memory 5.6 free 9.3 hung 0 at 1875s
-OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Envelope/Close.lean memory 5.6 free 9.3 hung 0 at 1995s
-OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Envelope/Close.lean memory 5.6 free 9.3 hung 0 at 2115s
-OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Envelope/Close.lean memory 5.6 free 9.3 hung 0 at 2235s
-OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Envelope/Close.lean memory 5.6 free 9.3 hung 0 at 2355s
-OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Envelope/Close.lean memory 5.6 free 9.3 hung 0 at 2475s
-OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Envelope/Close.lean memory 5.6 free 9.3 hung 0 at 2595s
-OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Envelope/Close.lean memory 5.5 free 9.2 hung 0 at 2715s
-OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Envelope/Close.lean memory 5.5 free 9.3 hung 0 at 2835s
+ 
+175 ['ExtendedRiemannHypothesis.Envelope.Setting.win'] .i, "t": t, "text": c, "hb": 9000})
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/w/cmd/gd.py", line 149, in request
+    f = w.ask(dict(m, ms=int(limit * 1000)))        # Lean stops the work by itself after this time
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/w/cmd/golf.py", line 144, in ask
+    self.send(m)
+  File "/mnt/w/cmd/golf.py", line 136, in send
+    self.p.stdin.flush()
+BrokenPipeError: [Errno 32] Broken pipe
