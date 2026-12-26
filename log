@@ -64,3 +64,8 @@ OAI/M226.lean 50/87 commands 7208 -> 7093 (115) 2354s {'close grind': 9, 'proof'
 OAI/M226.lean 60/87 commands 7528 -> 7409 (119) 2382s {'close grind': 9, 'proof': 47, 'span': 23, 'drop step': 7, 'close simp_all': 3, 'header': 23, 'close norm_cast': 1, 'header proof': 6}
 OAI/M226.lean 70/87 commands 7770 -> 7643 (127) 2395s {'close grind': 9, 'proof': 47, 'span': 25, 'drop step': 7, 'close simp_all': 3, 'header': 26, 'close norm_cast': 1, 'header proof': 9}
 OAI/M226.lean 80/87 commands 7946 -> 7810 (136) 2400s {'close grind': 9, 'proof': 47, 'span': 25, 'drop step': 7, 'close simp_all': 3, 'header': 31, 'close norm_cast': 1, 'header proof': 13}
+OAI/M226.lean searched 87 of 87 commands: 8027 -> 7891 (136) in 2403s gain {'close grind': 9, 'proof': 47, 'span': 25, 'drop step': 7, 'close simp_all': 3, 'header': 31, 'close norm_cast': 1, 'header proof': 13} undone {'span': 14, 'proof': 2, 'close simp_all': 2, 'close infer_instance': 1}
+    {'local': 77702, 'local ms': 5296217, 'search': 693, 'search ms': 1836806, 's closers': 3628, 'span ok': 264, 'span': 70305, 's spans': 904, 's proofs': 994, 's drop': 114, 'tclose': 9955, 'tclose ms': 1340288, 'item unusable': 12, 'span full no': 196, 'full': 27787, 'full ms': 3389082, 's header': 897, 'proof hit': 30, 'time': 8, 'undone': 19, 'header unusable': 2}
+OAI/M226.lean part 0 of 2 finished
+OAI/M176.lean: loaded in 27s, 158 commands, errors 0
+OAI/M176.lean memory 2.5 free 12.5 hung 0 at 31s
