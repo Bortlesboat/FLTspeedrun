@@ -6,3 +6,5 @@ pkill: killing pid 1138 failed: Operation not permitted
     2 out: too many variable names provided
 OAI/NumberTheory/Beal/WindowPrice/Recession.lean DEAD 1 of 2 out, saved 19 in 80s
     6 out: unsolved goals x : Map.Plane ⊢ [].mapArea = 0
+    1 out: too many variable names provided
+    5 out: Type mismatch: After simplification, term   congrFun e ↑s  has type   @Eq («L».Leg ↑s) («L».legEquiv x ↑s) (f ⟨↑s, ⋯⟩) but is expected to ha
