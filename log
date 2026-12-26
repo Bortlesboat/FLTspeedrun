@@ -39,3 +39,6 @@ OAI/M178.lean memory 5.5 free 9.1 hung 0 at 807s
 OAI/M178.lean memory 5.5 free 9.1 hung 0 at 927s
 OAI/M178.lean memory 5.5 free 9.1 hung 0 at 1047s
 OAI/M178.lean memory 5.5 free 9.2 hung 0 at 1167s
+OAI/M178.lean searched 31 of 31 commands: 2775 -> 2736 (39) in 1214s gain {'hint grind': 2, 'hint simp_all': 13, 'proof': 2, 'hint exact': 16, 'header proof': 1, 'header': 5} undone {'hint simp_all': 1, 'span': 13, 'drop step': 1, 'proof': 4, 'close simp_all': 1, 'close grind': 2}
+    {'local': 19581, 'local ms': 1340549, 'search': 158, 'search ms': 474994, 's closers': 952, 'span ok': 60, 'span': 19631, 's spans': 175, 'tclose': 2266, 'tclose ms': 318135, 's proofs': 157, 's drop': 47, 'span full no': 40, 'full': 8387, 'full ms': 1678901, 's header': 284, 'item unusable': 10, 'proof hit': 18, 'header unusable': 1, 'undone': 22, 'search hit': 1}
+OAI/M178.lean part 2 of 4 finished
