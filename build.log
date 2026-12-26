@@ -1150,3 +1150,68 @@ Hint: The binding can be removed (if unused) or named `_` (if used implicitly). 
   [apply] _i
 
 Note: This linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [8949/8991] Built OAI.M226 (83s)
+warning: OAI/M226.lean:11:0: Definition `LE.le.selector` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/M226.lean:64:0: Definition `AbsoluteValue.FlexPrice.pow_expand` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/M226.lean:247:0: Definition `Set.Tests.ticket` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/M226.lean:275:0: Definition `Set.Tests.trans` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/M226.lean:349:2: Try this: intro i _
+info: OAI/M226.lean:393:4: Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+warning: OAI/M226.lean:378:15: This simp argument is unused:
+  Finset.sum_mul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [«F», Finset.mul_sum, mul_comm, mul_left_comm, mul_assoc]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: OAI/M226.lean:378:72: This simp argument is unused:
+  mul_assoc
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [«F», Finset.sum_mul, Finset.mul_sum, mul_comm, mul_left_comm]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: OAI/M226.lean:481:2: Try this: intro (receipt x hx z) m hm y
+warning: OAI/M226.lean:553:0: Definition `Function.Compatible.mul` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/M226.lean:575:0: Definition `Function.IsPrice.nonneg` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/M226.lean:849:51: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: OAI/M226.lean:852:13: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: OAI/M226.lean:860:0: Definition `TensorPrice.Alpha.Complete.rate_multiples` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/M226.lean:902:0: Definition `LT.lt.rate_splice` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/M226.lean:930:0: Definition `LT.lt.rate_of_exact` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/M226.lean:1013:0: Definition `LE.le.asymptoticOrderOf_sub` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/M226.lean:1745:44: Variable name `i` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _i
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
