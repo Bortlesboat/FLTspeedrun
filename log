@@ -36,3 +36,6 @@ files changed  64 files changed, 16756 insertions(+), 18032 deletions(-) tokens 
 572s ⚠ [8959/8986] Built OAI.NumberTheory.Transcendence.Tensor.Diagonal.SoupFast (97s)
 585s ⚠ [8960/8986] Built OAI.NumberTheory.Beal.ScaledModel.ProfileClosure (17s)
 596s ⚠ [8961/8986] Built OAI.NumberTheory.Beal.SectorTap.Tile (28s)
+622s ⚠ [8962/8986] Built OAI.NumberTheory.Beal.SectorTap.Sweep (26s)
+631s ✖ [8963/8986] Building OAI.NumberTheory.Beal.JetBounds.Aligned (46s)
+631s error: OAI/NumberTheory/Beal/JetBounds/Aligned.lean:1220:8: expected '*' or checkColGt
