@@ -69,3 +69,5 @@ OAI/NumberTheory/Beal/JetBounds/BoundedProbes.lean 70/78 commands 2149 -> 2143 (
 OAI/NumberTheory/Beal/JetBounds/BoundedProbes.lean memory 2.2 free 13.0 hung 0 at 16s
 OAI/NumberTheory/Beal/JetBounds/BoundedProbes.lean searched 78 of 78 commands: 2552 -> 2536 (16) in 21s gain {'pattern let': 11, 'fold typed': 4} undone {}
     {'local': 50, 'local ms': 18151, 'try join': 13, 'try pattern let': 16, 'hit pattern let': 4, 'full': 3, 'full ms': 1078, 'try fold typed': 12, 'hit fold typed': 2}
+OAI/NumberTheory/Beal/JetBounds/BoundedProbes.lean merge 0 tokens 2813 -> 2797 (16) errors 0 changed 0 bad 0 other 0 10s
+OAI/NumberTheory/Beal/JetBounds/BoundedProbes.lean GD OK saved 16 of 2813 in 32s
