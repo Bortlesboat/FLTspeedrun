@@ -23,3 +23,4 @@ AssertionError: None
 OAI/NumberTheory/Beal/Profile/RasterDensity.lean theorems 225 read 165 failed [] 100 s
 OAI/NumberTheory/Beal/Profile/ProductBinary.lean theorems 51 read 37 failed [] 87 s
 OAI/M96.lean theorems 215 read 201 failed [] 112 s
+OAI/NumberTheory/Beal/WindowPrice/Recession.lean theorems 46 read 19 failed [] 30 s
