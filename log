@@ -59,3 +59,4 @@ lemmas in sight 213 switchable 213 commands 25 90s []
 OAI/M41.lean SD done 25 of 25 needs 7 with a stand-in 1 {'tests': 138} 148s
 OAI/NumberTheory/Beal/Profile/ProductBinary.lean loaded 47 s 133 commands, errors 0
 lemmas in sight 269 switchable 269 commands 24 48s []
+OAI/NumberTheory/Beal/Profile/ProductBinary.lean SD done 24 of 24 needs 10 with a stand-in 2 {'tests': 192} 456s
