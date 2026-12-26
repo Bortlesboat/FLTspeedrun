@@ -1,0 +1,13 @@
+OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Arch.lean
+OAI/M86.lean
+OAI/M278.lean
+OAI/NumberTheory/Beal/JetBounds/Aligned.lean
+OAI/NumberTheory/Beal/Cone/PriceModel.lean
+OAI/M246.lean
+OAI/M83.lean
+OAI/NumberTheory/Beal/Segre/Thermal.lean
+OAI/M274.lean
+OAI/M151.lean
+OAI/NumberTheory/Beal/Gauss/Sign.lean
+OAI/NumberTheory/Beal/JetBounds/Taper.lean
+OAI/NumberTheory/Beal/Profile/Saturation.lean

@@ -1,0 +1,3 @@
+OAI/NumberTheory/Beal/Jets/WittScale.lean
+OAI/NumberTheory/Beal/Sensor/Trajectory.lean
+OAI/NumberTheory/Beal/Mean/Refine.lean

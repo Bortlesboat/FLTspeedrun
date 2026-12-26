@@ -1,0 +1,4 @@
+OAI/M178.lean
+OAI/NumberTheory/Beal/SpectralBound/Inequality.lean
+OAI/NumberTheory/Beal/Segre/Thermal.lean
+OAI/M74.lean
