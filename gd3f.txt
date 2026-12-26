@@ -1,2 +1,2 @@
-OAI/NumberTheory/Beal/JetBounds/Aligned.lean 0 1
-OAI/NumberTheory/Transcendence/Schanuel/TensorHeight/Signs.lean 0 2
+OAI/NumberTheory/Transcendence/Tensor/Diagonal/SeparatorConstruction.lean 0 1
+OAI/M178.lean 0 4

@@ -1,2 +1,2 @@
-OAI/M96.lean 0 1
-OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Arch.lean 0 2
+OAI/NumberTheory/Beal/Cyclic/Bridge.lean 0 1
+OAI/M178.lean 1 4
