@@ -1,25 +1,11 @@
 pkill: killing pid 868 failed: Operation not permitted
 pkill: killing pid 1284 failed: Operation not permitted
-3s warning: OAI/NumberTheory/Beal/WindowPrice/Recession.lean:93:4: Overlapping instance parameters in `Cone.Env.Mux.Schedule.Run.protocol`:
-3s 
-BUILD OK 3 s
-OAI/M208.lean: loaded in 26s, 216 commands, errors 0
-OAI/M208.lean memory 2.2 free 12.7 hung 0 at 30s
-OAI/M208.lean memory 4.3 free 10.1 hung 0 at 150s
-OAI/M208.lean memory 4.3 free 10.0 hung 0 at 270s
-OAI/M208.lean memory 4.3 free 10.0 hung 0 at 390s
-OAI/M208.lean memory 4.3 free 10.0 hung 0 at 510s
-OAI/M208.lean memory 4.4 free 10.0 hung 0 at 630s
-OAI/M208.lean memory 4.3 free 10.0 hung 0 at 750s
-OAI/M208.lean memory 4.3 free 10.0 hung 0 at 870s
-OAI/M208.lean memory 4.3 free 10.0 hung 0 at 990s
-OAI/M208.lean memory 4.3 free 10.0 hung 0 at 1110s
-OAI/M208.lean memory 4.3 free 10.0 hung 0 at 1230s
-OAI/M208.lean memory 4.3 free 10.0 hung 0 at 1350s
-OAI/M208.lean memory 4.3 free 10.0 hung 0 at 1470s
-OAI/M208.lean memory 4.3 free 10.0 hung 0 at 1590s
-OAI/M208.lean memory 4.3 free 10.0 hung 0 at 1710s
-OAI/M208.lean memory 4.3 free 10.0 hung 0 at 1830s
-OAI/M208.lean memory 4.3 free 10.0 hung 0 at 1950s
-OAI/M208.lean memory 4.3 free 10.0 hung 0 at 2070s
-OAI/M208.lean memory 4.4 free 9.9 hung 0 at 2190s
+lean says: /mnt/w/cmd/Golf.lean:674:29: error(lean.unknownIdentifier): Unknown constant `Nonempty.some`
+Traceback (most recent call last):
+  File "/mnt/w/cmd/mvt.py", line 5, in <module>
+    t0 = time.time(); q = os.path.join('best', rel.replace('/', '.')); w = golf.Worker(rel, threads=4, path=os.path.abspath(q if os.path.exists(q) else golf.PROOF + '/' + rel))
+                                                                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/w/cmd/golf.py", line 102, in __init__
+    assert self.info and self.info["op"] == "loaded", self.info
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: None
