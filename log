@@ -5,3 +5,4 @@ pkill: killing pid 1284 failed: Operation not permitted
 BUILD OK 3 s
 OAI/M208.lean: loaded in 26s, 216 commands, errors 0
 OAI/M208.lean memory 2.2 free 12.7 hung 0 at 30s
+OAI/M208.lean memory 4.3 free 10.1 hung 0 at 150s
