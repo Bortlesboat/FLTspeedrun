@@ -19,3 +19,6 @@ files changed  64 files changed, 16756 insertions(+), 18032 deletions(-) tokens 
 284s ⚠ [8942/8986] Built OAI.M96 (71s)
 287s ⚠ [8943/8986] Built OAI.NumberTheory.Beal.Cyclic.Bridge (77s)
 306s ⚠ [8944/8986] Built OAI.M226 (77s)
+329s ⚠ [8945/8986] Built OAI.NumberTheory.Beal.Profile.RasterDensity (44s)
+346s ⚠ [8946/8986] Built OAI.NumberTheory.Beal.JetBounds.BoundedProbes (16s)
+348s ✔ [8947/8986] Built OAI.NumberTheory.Beal.Angle.Small (18s)
