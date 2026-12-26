@@ -20,3 +20,4 @@ OAI/M147.lean 160/167 commands 11095 -> 11009 (86) 175s {'pattern let': 63, 'joi
 OAI/M147.lean memory 3.0 free 11.5 hung 0 at 285s
 OAI/M147.lean memory 3.6 free 11.0 hung 0 at 405s
 OAI/M147.lean memory 3.0 free 11.6 hung 0 at 525s
+OAI/M147.lean memory 3.1 free 11.5 hung 0 at 645s
