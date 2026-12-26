@@ -14,3 +14,7 @@ STUCK local '  choose f hf using show Q a E x _ = .«mk» n x from by\n    sorry
 STUCK local '  choose f hf using show Q a E g a = .«mk» n x from _'
 STUCK local '  choose f hf using show Q a E _ a = .«mk» n x from _'
 STUCK local '  choose f hf using show Q a E x a = .«mk» n x from _'
+STUCK local '  choose f hf using show Q a E x _ = .«mk» n x from _'
+STUCK local '  choose f hf using show Q a a = .«mk» n x from _'
+STUCK local '  choose f hf using show Q a _ = .«mk» n x from _'
+STUCK local '  obtain ⟨r, hx⟩ := .exists'
