@@ -42,10 +42,10 @@ def baseOpts : Options :=
   let o := o.setBool `linter.all false
   o
 
-def errorsOf (log : MessageLog) (max := 3) : IO (Array String) := do
+def errorsOf (log : MessageLog) (max := 3) (allowSorry := false) : IO (Array String) := do
   let mut out := #[]
   for m in log.toList do
-    if m.severity == .error || (m.kind == `hasSorry) then
+    if m.severity == .error || (!allowSorry && m.kind == `hasSorry) then
       if out.size < max then
         out := out.push s!"{m.pos.line}:{m.pos.column} {((← m.data.toString).take 400).toString}"
       else return out
@@ -71,6 +71,23 @@ def proofNames (env : Environment) (cs : Array ConstantInfo) : IO NameSet := do
       let r ← (act.run' {} {}).toIO { fileName := "", fileMap := default } { env } |>.toBaseIO
       if let .ok (true, _) := r then s := s.insert c.name
   return s
+
+/-- The value with every proof in it replaced by a constant. -/
+def eraseProofs (env : Environment) (e : Expr) : IO (Option Expr) := do
+  let act : MetaM Expr := do
+    Meta.transform e (pre := fun e => do
+      if e.isLambda || e.isSort || e.isFVar || e.isBVar then return .continue
+      if ← (try Meta.isProof e catch _ => pure false) then return .done (mkConst `aProof) else return .continue)
+  let r ← (act.run' {} {}).toIO { fileName := "", fileMap := default, maxHeartbeats := 20000000 } { env } |>.toBaseIO
+  return match r with
+    | .ok (e, _) => some e
+    | .error _ => none
+
+def sameValue (e1 e2 : Environment) (x y : Expr) : IO Bool := do
+  if x == y then return true
+  match ← eraseProofs e1 x, ← eraseProofs e2 y with
+  | some a, some b => return a == b
+  | _, _ => return false
 
 def sameConst (c d : ConstantInfo) (isProof : Bool) : Bool := Id.run do
   if c.levelParams.length != d.levelParams.length then return false
@@ -119,13 +136,14 @@ def parseOne (st : Command.State) (text : String) : Option String := Id.run do
   return none
 
 def checkText (st : Command.State) (text : String) (old? : Option Base) (hb : Nat)
-    (expected : Array ConstantInfo) (proofs : NameSet) (single := false) : IO Json := do
+    (expected : Array ConstantInfo) (proofs : NameSet) (single := false) (allowSorry := false)
+    (env0? : Option Environment := none) : IO Json := do
   let t0 ← IO.monoMsNow
   if single then
     if let some e := parseOne st text then
       return Json.mkObj [("ok", false), ("ms", (← IO.monoMsNow) - t0), ("parse", true), ("err", toJson #[e])]
   let (_, _, fin, log) ← runText (withHeartbeats st hb) text old?
-  let errs ← errorsOf log
+  let errs ← errorsOf log (allowSorry := allowSorry)
   let ms := (← IO.monoMsNow) - t0
   if errs.size > 0 then
     return Json.mkObj [("ok", false), ("ms", ms), ("err", toJson errs)]
@@ -134,6 +152,9 @@ def checkText (st : Command.State) (text : String) (old? : Option Base) (hb : Na
     | none => return Json.mkObj [("ok", false), ("ms", ms), ("err", toJson #[s!"missing {c.name}"])]
     | some d =>
       unless sameConst c d (proofs.contains c.name) do
+        if let (.defnInfo x, .defnInfo y, some env0) := (c, d, env0?) then
+          if x.levelParams == y.levelParams && x.type == y.type then
+            if ← sameValue env0 fin.env x.value y.value then continue
         return Json.mkObj [("ok", false), ("ms", ms), ("err", toJson #[s!"changed {c.name}"])]
   return Json.mkObj [("ok", true), ("ms", ms)]
 
@@ -376,9 +397,11 @@ def stepsJson (steps : Array Step) : Json := Id.run do
     let mut a := #[]
     let mut b := #[]
     for g in s.ti.goalsBefore do
+      if s.ti.mctxBefore.eAssignment.contains g then continue
       unless ids.contains g.name do ids := ids.insert g.name ids.size
       a := a.push (toJson (ids.getD g.name 0))
     for g in s.ti.goalsAfter do
+      if s.ti.mctxAfter.eAssignment.contains g then continue
       unless ids.contains g.name do ids := ids.insert g.name ids.size
       b := b.push (toJson (ids.getD g.name 0))
     let (x, y) := rng s.ti.stx
@@ -569,7 +592,7 @@ unsafe def main (args : List String) : IO Unit := do
       let some c := f.cmds[i]? | continue
       let b := (← bases.get)[i]?
       discard <| IO.asTask (prio := .dedicated) do
-        let r ← try checkText c.before text b (nat "hb") c.consts c.proofs true
+        let r ← try checkText c.before text b (nat "hb") c.consts c.proofs true (nat "sorry" == 1) (some c.after.env)
           catch e => pure <| Json.mkObj [("ok", false), ("err", toJson #[toString e])]
         say (r.setObjVal! "id" (nat "id"))
     | "seg" =>
