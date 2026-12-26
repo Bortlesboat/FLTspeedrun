@@ -5,3 +5,8 @@ OAI/M93.lean known commands 26
 OAI/M93.lean searched 26 of 499 commands: 5919 -> 5754 (165) in 50s gain {} undone {}
     {}
 OAI/M93.lean memory 0.0 free 99.0 hung 0 at 152s
+OAI/M93.lean merge 0 tokens 25583 -> 25418 (165) errors 10 changed 7 bad 3 other 10 50s
+     109 Type mismatch   h.bdd ?m.124 ?m.125 ?m.126 has type   ∀ (t : ℝ), 0 < t → Function.Bdd («S».loss ?m.124 ?m.125) but is expected to have type   0 < x✝ → Function.Bdd («S».loss («T» x✝²) («w» x✝²))
+     109 Type mismatch   h.nonneg ?m.142 ?m.143 has type   ∀ (v : FinPlace «K») (t : ℝ), 0 < t → ∀ (s : «S».Ω v t), 0 ≤ «S».loss ?m.142 ?m.143 s but is expected to have type   0 < x✝ → ∀ (s : «S».Ω v x✝), 0 ≤ 
+     117 Application type mismatch: The argument   hd has type   id d ∈ Set.Ioi 0 of sort `Prop` but is expected to have type   ℝ of sort `Type` in the application   h.bdd ?m.274 ?m.275 ?m.276 hd
+     117 Application type mismatch: The argument   hd has type   id d ∈ Set.Ioi 0 of sort `Prop` but is expected to have type   FinPlace «K» of sort `Type` in the application   h.nonneg ?m.288 ?m.289 hd
