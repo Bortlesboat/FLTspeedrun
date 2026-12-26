@@ -1,42 +1,11 @@
--rw-r--r-- 1 runner runner 3752608 Dec 26 18:56 /mnt/w/cmd/sh2938/lib/FLT/Terms.olean
-2382 2
-2382 4
-2382 3
-2382 3
-2382 3
-2382 4
-2382 3
-2382 2
-2382 0
-2382 1
-2382 0
-2382 3
-2382 0
-2382 3
-2382 4
-2382 6
-2382 3
-2382 0
-2382 7
-2382 0
-2382 2
-2382 4
-2382 3
-2382 0
-2382 3
-2382 2
-2382 4
-2382 6
-2382 3
-2382 0
-2382 7
-2382 0
-2382 1
-2382 0
-2382 3
-2382 1
-!! 2382 maximum recursion depth has been reached
+pkill: killing pid 1061 failed: Operation not permitted
+pkill: killing pid 1385 failed: Operation not permitted
+FLT
+FLT.ilean
+FLT.ilean.hash
+FLT.olean
+FLT.olean.hash
 
-real	0m37.614s
-user	0m58.855s
-sys	0m1.894s
+real	0m8.844s
+user	0m10.128s
+sys	0m1.715s
