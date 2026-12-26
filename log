@@ -22,3 +22,4 @@ OAI/M96.lean memory 5.2 free 8.7 hung 0 at 1847s
 OAI/M96.lean memory 5.2 free 8.7 hung 0 at 1967s
 OAI/M96.lean memory 5.2 free 8.7 hung 0 at 2087s
 OAI/M96.lean 20/261 commands 4119 -> 4027 (92) 2151s {'span': 37, 'header': 11, 'hint simp_all': 16, 'proof': 18, 'drop step': 7, 'hint simp': 1, 'this': 2}
+OAI/M96.lean memory 5.2 free 8.7 hung 0 at 2207s
