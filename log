@@ -72,3 +72,5 @@ OAI/NumberTheory/Beal/ScaledModel/ProfileClosure.lean 20/25 commands 2874 -> 287
 OAI/NumberTheory/Beal/ScaledModel/ProfileClosure.lean memory 2.2 free 12.6 hung 0 at 16s
 OAI/NumberTheory/Beal/ScaledModel/ProfileClosure.lean searched 25 of 25 commands: 3571 -> 3562 (9) in 26s gain {'pattern intro': 3, 'pattern let': 6} undone {}
     {'local': 43, 'local ms': 15678, 'try fold typed': 9, 'block unusable': 1, 'full': 5, 'try fold plain': 5, 'full ms': 3476, 'try pattern intro': 3, 'hit pattern intro': 1, 'try unused have': 2, 'try join': 5, 'try pattern let': 11, 'hit pattern let': 1, 'try have small': 2}
+OAI/NumberTheory/Beal/ScaledModel/ProfileClosure.lean merge 0 tokens 3757 -> 3748 (9) errors 0 changed 0 bad 0 other 0 10s
+OAI/NumberTheory/Beal/ScaledModel/ProfileClosure.lean GD OK saved 9 of 3757 in 38s
