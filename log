@@ -4,3 +4,6 @@ OAI/NumberTheory/Beal/Cone/PriceModel.lean theorems 111 read 80 failed [] 37 s
 OAI/NumberTheory/Beal/Profile/RasterDensity.lean theorems 225 read 164 failed [] 78 s
 OAI/M264.lean theorems 64 read 38 failed [] 151 s
 OAI/NumberTheory/Beal/SpectralBound/Inequality.lean theorems 10 read 5 failed [] 121 s
+OAI/NumberTheory/Beal/Segre/Thermal.lean theorems 8 read 2 failed [] 87 s
+OAI/NumberTheory/Beal/Angle/Small.lean theorems 1 read 1 failed [] 20 s
+OAI/NumberTheory/Beal/Gauss/Sign.lean theorems 17 read 11 failed [] 43 s
