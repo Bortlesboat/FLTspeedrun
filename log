@@ -56,3 +56,4 @@ OAI/NumberTheory/Transcendence/Schanuel/TensorHeight/Signs.lean memory 5.6 free 
 OAI/NumberTheory/Transcendence/Schanuel/TensorHeight/Signs.lean memory 5.6 free 9.2 hung 0 at 750s
 OAI/NumberTheory/Transcendence/Schanuel/TensorHeight/Signs.lean memory 5.6 free 9.2 hung 0 at 870s
 OAI/NumberTheory/Transcendence/Schanuel/TensorHeight/Signs.lean memory 5.6 free 9.2 hung 0 at 990s
+OAI/NumberTheory/Transcendence/Schanuel/TensorHeight/Signs.lean 10/92 commands 1893 -> 1819 (74) 1012s {'span': 28, 'hint grind': 2, 'proof': 44}
