@@ -13,3 +13,5 @@ OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Arch.lean memory 4.9 free 9.5 h
 OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Arch.lean 60/247 commands 3142 -> 3086 (56) 399s {'proof': 7, 'span': 4, 'hint simp': 8, 'header': 22, 'header proof': 13, 'drop step': 2}
 OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Arch.lean 70/247 commands 3442 -> 3379 (63) 413s {'proof': 7, 'span': 4, 'hint simp': 8, 'header': 29, 'header proof': 13, 'drop step': 2}
 OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Arch.lean 80/247 commands 3687 -> 3623 (64) 436s {'proof': 7, 'span': 4, 'hint simp': 8, 'header': 29, 'header proof': 13, 'drop step': 2, 'hint exact': 1}
+OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Arch.lean 90/247 commands 3970 -> 3897 (73) 460s {'proof': 8, 'span': 5, 'hint simp': 8, 'header': 34, 'header proof': 15, 'drop step': 2, 'hint exact': 1}
+OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Arch.lean 100/247 commands 4217 -> 4138 (79) 479s {'proof': 8, 'span': 5, 'hint simp': 8, 'header': 36, 'header proof': 19, 'drop step': 2, 'hint exact': 1}
