@@ -35,7 +35,8 @@ def argsOf (env : Environment) (ty : Expr) : IO Json := do
 
 def isNoise (n : Name) : Bool :=
   n.isInternalDetail || n.hasMacroScopes || match n with
-    | .str _ l => l.startsWith "eq_" || l == "congr_simp" || l.startsWith "hcongr_" || l.startsWith "match_" || l == "injEq" || l.startsWith "proof_"
+    | .str _ l => l.startsWith "eq_" || l == "congr_simp" || l.startsWith "hcongr_" || l.startsWith "match_" || l == "injEq" || l.startsWith "proof_" ||
+      [ "sizeOf_spec", "rec", "recOn", "casesOn", "noConfusion", "noConfusionType", "ctorIdx", "toCtorIdx", "below", "brecOn", "ctorElim", "ctorElimType"].contains l || (l == "inj" && n.getPrefix matches .str _ "mk")
     | _ => true
 
 structure Tele where
@@ -175,13 +176,16 @@ partial def run (path : String) (mod : Name) (old : System.FilePath) (out : Stri
   let mut pm : Perms := {}
   -- in the order of the file, so that what a statement mentions has been compared before it
   for c in ← ordered data.constants do
-    if isNoise c.name then continue
+    let noise := isNoise c.name
     match st.env.find? c.name with
-    | none => nch := nch + 1; say <| Json.mkObj [("op", "missing"), ("name", c.name.toString)]
+    | none =>
+      unless noise do
+        nch := nch + 1
+        say <| Json.mkObj [("op", "missing"), ("name", c.name.toString)]
     | some d =>
       let (same, pm') := sameType pm c d
       pm := pm'
-      unless same do
+      unless same || noise do
         nch := nch + 1
         say <| Json.mkObj [("op", "changed"), ("name", c.name.toString), ("old", ← argsOf st.env c.type), ("new", ← argsOf st.env d.type)]
   if nerr == 0 && out != "" then writeModule st.env out

@@ -558,7 +558,8 @@ class Plan:
             if s.kinds[0][1] == 3 and not s.names: s.name = ''; continue
             c = [s.fixed] if s.fixed else []
             c += [n for n, _ in s.names.most_common()]
-            nm = next((n for n in c if n and n not in taken), None)
+            fb = getattr(self, 'forbid', {}).get(s.id, ())
+            nm = next((n for n in c if n and n not in taken and n not in fb), None)
             if nm is None:
                 base = re.sub('[₁-₉]+$', '', c[0]) if c else 'x'
                 k = 1

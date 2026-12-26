@@ -15,6 +15,14 @@ def nonspace(text):
     return out
 
 
+def differs(m):
+    o, n = m.get('old') or [], m.get('new') or []
+    if m['op'] != 'changed': return ''
+    sh = lambda l: ' '.join('(){}⦃⦄[]'[2 * k:2 * k + 2].join(['', '']) + str(a) for a, k, t in l[:-1] if k < 4)
+    so = sorted((k, t) for a, k, t in o); sn = sorted((k, t) for a, k, t in n)
+    return ' OLD ' + sh(o)[:200] + ' NEW ' + sh(n)[:200] + ' ONLY OLD ' + str([z for z in so if z not in sn])[:300] + ' ONLY NEW ' + str([z for z in sn if z not in so])[:300]
+
+
 def run(rel, out, NAMED, AT):
     t0 = time.time(); level = collections.Counter(); st = {'mode': {}, 'nohoist': set(), 'keepsec': set(), 'frozen': set()}
     best = None; hist = []
@@ -42,16 +50,17 @@ def run(rel, out, NAMED, AT):
                 i = cmdat(m['line'], m['col']); u = re.search(r"[Uu]nknown (?:identifier|constant|declaration|namespace)\s+[`'‘]([^`'’]+)", m['msg'])
                 if u and u[1].split('.')[-1].strip('«»') in failing: continue
                 if i is None: continue
-                if i < 0: vbad.setdefault(-i - 1, m['msg'][:200])
+                txt = '<' + lines[m['line'] - 1][max(0, m['col'] - 30):m['col'] + 40].strip() + '> ' + m['msg'][:200]
+                if i < 0: vbad.setdefault(-i - 1, txt)
                 else:
-                    bad.setdefault(i, m['msg'][:200])
+                    bad.setdefault(i, txt)
                     failing |= {c.split('.')[-1].strip('«»') for c in P.bycmd[i].info.get('consts', [])}
         for m in msgs:
-            if m['op'] in ('missing', 'changed') and m['name'] in owner: bad.setdefault(owner[m['name']], m['op'] + ' ' + m['name'] + (' OLD ' + str(m.get('old'))[:500] + ' NEW ' + str(m.get('new'))[:500] if m['op'] == 'changed' else ''))
+            if m['op'] in ('missing', 'changed') and m['name'] in owner: bad.setdefault(owner[m['name']], m['op'] + ' ' + m['name'] + differs(m))
         hist.append((b, len(bad), len(vbad), round(sec)))
         print(f"{rel} round {r} tokens {a} -> {b} ({a-b}) errors {done.get('errors')} changed {done.get('changed')} bad {len(bad)} lines {len(vbad)} {sec:.0f}s {dict(P.log)}", flush=True)
         for i, m in list(vbad.items())[:3]: print('     line', i, m[:160].replace('\n', ' '), flush=True)
-        for i, m in list(bad.items())[:6]: print('    ', i, 'L' + str(level[i]), (P.bycmd[i].text[:50] + ' :: ' + m[:240]).replace('\n', ' '), flush=True)
+        for i, m in list(bad.items())[:6]: print('    ', i, 'L' + str(level[i]), (P.bycmd[i].text[:50] + ' :: ' + m[:700]).replace('\n', ' '), flush=True)
         if done['op'] == 'done' and not done['errors'] and not done['changed']:
             open(os.path.join(out, 'new', rel.replace('/', '.')), 'w', encoding='utf-8', newline='\n').write(w); best = b; break
         if done['op'] != 'done': print('     DIED', done['msg'][-300:], flush=True); break

@@ -200,6 +200,7 @@ class Plan3(p2.Plan):
                 if (t.kind == 3) != (s.kind == 3): return False
                 if s.ty or self.anchored.get(y):
                     if self.ikey(i, q) != self.skey(s) and t.u != s.org: return False
+                elif t.typed and not (t.u and self.find(self.slotof[t.u]) == y): return False
             thm = self.ok[i]['kw'] == 'theorem'
         else:
             w, inc = self.keptD[i]
@@ -212,10 +213,24 @@ class Plan3(p2.Plan):
             ps = [self.pos(self.S[self.find(self.slotof[u])]) for u in w]
             if ps != sorted(ps): return False
             thm = self.p1[i]['kw'] == 'theorem'
-        if thm:
-            for s in self.inst:
-                if s.id not in sl and self.idep[s.id] <= sl and self.vis(s, i): return False
+        ex = [s.id for s in self.inst if s.id not in sl and self.idep[s.id] <= sl and self.vis(s, i)]
+        if ex:
+            if thm: return False
+            if i in self.ext0:                          # a definition may see the ones it saw before
+                old = {self.find(e) for e in self.ext0[i]}
+                if any(e not in old for e in ex): return False
         return True
+
+    def extras(self):
+        """instances that a definition sees and does not use, in the old text"""
+        self.ext0 = {}
+        for i in list(self.items) + list(self.keptD):
+            if i in self.items: sl = {self.find(y) for y in self.use[i].values()}; thm = self.ok[i]['kw'] == 'theorem'
+            else:
+                w, inc = self.keptD[i]
+                if inc is None: continue
+                sl = {self.find(self.slotof[u]) for u in inc}; thm = self.p1[i]['kw'] == 'theorem'
+            if not thm: self.ext0[i] = [s.id for s in self.inst if s.id not in sl and self.idep[s.id] <= sl and self.vis(s, i)]
 
     def check_nota(self, i):
         us = [self.find(self.slotof[u]) for u in self.nota[i]]
@@ -517,7 +532,7 @@ class Plan3(p2.Plan):
 
     def make_new(self, gg):
         z = self.snapshot(); cur = self.cur
-        i0, q0 = gg[0]
+        i0, q0 = next(((i, q) for i, q in gg if self.items[i][q].typed), gg[0])
         for wide in (True, False):
             cmd = i0
             if wide:
@@ -615,7 +630,7 @@ class Plan3(p2.Plan):
             self.log = collections.Counter(); self.map = {}; self.items = {}
             self.build(); self._end = {}
             self.hc = {i: self.hcost(i) for i in self.items}
-            self.refresh(); self.remap_kinds()
+            self.refresh(); self.remap_kinds(); self.extras()
             w = [i for i in self.everyone() if (i in self.items or i in self.keptD) and not self.check(i)]
             if not w: break
             self.log['bad at start'] = len(w); self.badstart = w
@@ -672,6 +687,16 @@ class Plan3(p2.Plan):
             if s.alive and s.kind != 3 and not self.slots[s.id].names and not isinstance(s.org, tuple): self.slots[s.id].names[self.F.vars[s.org].name] += 1
         kept = {id(s) for s in self.kept_secs}
         self.dropped = {s['a'] for s in self.sec if id(s) not in kept} | {s['b'] for s in self.sec if id(s) not in kept and s['b'] is not None}
+        self.forbid = collections.defaultdict(set)
+        for x in self.F.cmds:
+            if not x.decl: continue
+            r = self.p1.get(x.i)
+            if not r or r.get('kw') not in ('structure', 'inductive', 'class', 'class inductive'): continue
+            if x.i in self.items: mine = {y for y in self.map[x.i].values() if y != 'H'}
+            else: mine = {self.uidslot[u] for u in self.keptD[x.i][0]}
+            ws = self.words(x.text)
+            for s in self.S:
+                if s.alive and s.kind != 3 and s.id not in mine and self.vis(s, x.i): self.forbid[s.id] |= ws
         self.choose_names()
         return self.emit()
 
