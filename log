@@ -1,3 +1,8 @@
 real	0m4.632s
 user	0m3.333s
 sys	0m1.497s
+ 138 /mnt/w/out/try_OAI.M31.lean.txt
+  45 /mnt/w/out/try_OAI.M38.lean.txt
+ 183 total
+=== FILES
+head: cannot open '/mnt/w/out/try_FILES.txt' for reading: No such file or directory

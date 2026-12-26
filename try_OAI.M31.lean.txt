@@ -110,3 +110,29 @@ Note: The full type of `OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.Sou
 
 case hb.e_a.e_f
 s : OAI.NumberTheory
+!! 1394 Tactic `apply` failed: could not unify the conclusion of `OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.Host.transport
+  fun a => ?m.831`
+  ∑ᶠ (b : ?m.825), ?m.829 b = ∑ᶠ (a : ?m.824), ?m.828 a
+with the goal
+  OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.hostBox.notesAmt («J».plans i a «p» none).body.notes b =
+    ∑ᶠ (a : «J».Good i), A.weights (Function.contents ↑a)
+
+Note: The full type of `OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.Host.transport fun a => ?m.831` is
+  (Function.Injective fun a => ?m.831) →
+    (∀ (a : ?m.824), ?m.829 ?m.831 = ?m.828 a) →
+      (∀ (b : ?m.825), ?m.829 b ≠ 0 → b ∈ Set.range fun a => ?m.831) →
+        ∑ᶠ (b : ?m.825), ?m.829 b = ∑ᶠ (a : ?m.824), ?m.828 a
+
+case neg.none.h₁
+s : OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale
+A : s.Soup
+S : A.Sim
+J : «S».Session
+i : s.Pin
+hp :
+  ∀ (a : A.Tape) {«M» : Type} [inst : CommMonoid «M»
+!! 1427 (kernel) unknown constant 'OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.verifier_fast'
+
+real	2m1.953s
+user	1m52.185s
+sys	0m5.949s
