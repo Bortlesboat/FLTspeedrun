@@ -1,0 +1,10 @@
+OAI/M86.lean
+OAI/M147.lean
+OAI/NumberTheory/Transcendence/Schanuel/TensorHeight/Signs.lean
+OAI/M176.lean
+OAI/M203.lean
+OAI/NumberTheory/Beal/Segre/Thermal.lean
+OAI/NumberTheory/Beal/ScaledModel/ProfileClosure.lean
+OAI/NumberTheory/Beal/Degree/ExposedDeterminant.lean
+OAI/M74.lean
+OAI/NumberTheory/Beal/Angle/Small.lean

@@ -7,7 +7,6 @@ export LEAN_PATH=$(python3 -c "import golf; print(golf.lean_path())")
 if ! cmp -s $D/FLT.Terms.lean $S/Terms.done; then
 rm -f $S/lib/FLT/Terms.*
 timeout 600 lean -DautoImplicit=false -o $S/lib/FLT/Terms.olean $D/FLT.Terms.lean | grep error | head; cp $D/FLT.Terms.lean $S/Terms.done; fi
-[ -s chk9$BN.txt ] && python3 -u chk.py $D $REF $OUT/$OD $(cat chk9$BN.txt)
 mkdir -p $OUT/ti9; xargs -P 3 -n 1 timeout 1500 python3 -u tinfo2.py $OUT/ti9 $D < ti9$BN.txt
 echo TI9 DONE
-# 1798316396 z
+# 1798316582 ff

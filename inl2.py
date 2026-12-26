@@ -277,7 +277,7 @@ class Site:
     def version(self, M, miss, ex, k, hv, bound):
         T = self.T; by = T['by']; nh = T['nh']; H = {h[0]: h for h in T['H']}; mis = [p[0] for p in miss]
         mp = {n: v for n, v in M.items() if n not in mis}; changed = {n for n, v in mp.items() if v is None or plain(v) != n}
-        P = expand(T['P'], T.get('nota', {}), self.nota, changed); S = expand(T['S'], T.get('nota', {}), self.nota, changed)
+        P = expand(T['P'], T.get('nota', {}), self.nota, changed); S = expand(T['S'], T.get('nota', {}), self.nota, changed) if T['S'] else None
         mp = {n: v for n, v in mp.items() if n in changed}; pre = []
         if hv:                                           # hypotheses stay hypotheses
             ch = False
@@ -289,7 +289,7 @@ class Site:
         inval = {z for v in list(mp.values()) + ex if v for z in names(v)}; clash = bound & inval
         if clash: P1 = self.freshen(P1, clash, names(P1) | inval)
         used = names(P1) & set(mp); P1 = subst(P1, {n: v for n, v in mp.items() if n in used}, self.zero)
-        try: S1 = subst(S, {n: v if v else '_' for n, v in mp.items()}, self.zero)
+        try: S1 = subst(S, {n: v if v else '_' for n, v in mp.items()}, self.zero) if S else None
         except No: S1 = None
         full = S1; out = []; cut = S1
         for v in ex: cut = strip_pi(cut, v or '_') if cut else None

@@ -56,12 +56,15 @@ def local_notations(cmds):
 def one2(w, c, ctx, r):
     raw = c['text'].encode('utf-8'); cut = lambda a, b: raw[a:b].decode('utf-8')
     sg = find(r['tree'], {C + 'declSig'}); v = find(r['tree'], {C + 'declValSimple'}); idn = find(r['tree'], {C + 'declId'})
+    isdef = not sg; sg = sg or find(r['tree'], {C + 'optDeclSig'})
     if len(sg) != 1 or len(v) != 1 or len(idn) != 1: return None
     ts = [x for x in sg[0][3:] if isinstance(x, list) and x and x[0] == 'Lean.Parser.Term.typeSpec']
+    if isdef: ts = [z for x in sg[0][3:] if isinstance(x, list) and x and x[0] == 'null' for z in x[3:] if isinstance(z, list) and z and z[0] == 'Lean.Parser.Term.typeSpec']
     tm = [x for x in v[0][3:] if isinstance(x, list) and x and x[0] != '']
-    if len(ts) != 1 or not tm: return None
+    if len(ts) != 1 and not (isdef and not ts) or not tm: return None
     if len(tm) > 1 and any(cut(x[1], x[2]).strip() for x in tm[1:]): return None        # where, termination_by
-    sa = ts[0][1]; S = cut(sa, ts[0][2]); assert S.startswith(':'); k = len(S) - len(S[1:].lstrip()); sa += len(S[:k].encode('utf-8')); S = S[k:]
+    S = None
+    if ts: sa = ts[0][1]; S = cut(sa, ts[0][2]); assert S.startswith(':'); k = len(S) - len(S[1:].lstrip()); S = S[k:]
     pa, pb = tm[0][1], tm[0][2]
     s = w.ask({'op': 'sig', 'i': c['i']}).result(300)
     h = w.ask({'op': 'hdr', 'i': c['i'], 'a': pa, 'b': pb, 'by': int(tm[0][0] == 'Lean.Parser.Term.byTactic')}).result(300)
@@ -72,8 +75,14 @@ def one2(w, c, ctx, r):
     for x in r['idents']:
         if pa <= x[0] and x[1] <= pb: ids.append([len(cut(pa, x[0])), len(cut(pa, x[1])), x[2], x[5]])
     head = cut(0, idn[0][1]); H = h['vars']; pn = [a[0] for a in sig[0]['args'][:-1]]
+    if isdef:                                        # every section variable is in scope there; only those that are used are parameters
+        base = lambda z: z.split('✝')[0]; keep = []; pk = [a[1] for a in sig[0]['args'][:-1]]
+        for x in H:
+            j = len(keep)
+            if j < len(pn) and (x[1] == 3) == (pk[j] == 3) and (x[1] == 3 or base(x[0]) == base(pn[j])): keep.append(x)
+        H = keep
     if len(H) > len(pn) or any(x[1] != 3 and x[0] != y for x, y in zip(H, pn)): return {'i': c['i'], 'fail': f"header {[x[0] for x in H]} {pn} {c['consts'][0]}"}
-    return {'i': c['i'], 'name': sig[0]['name'], 'cost': golf.count(c['text']), 'head': head, 'params': [[a[0], a[1], a[3]] for a in sig[0]['args'][:-1]] if sig[0]['args'] else None,
+    return {'i': c['i'], 'name': sig[0]['name'], 'cost': golf.count(c['text']), 'head': head, 'def': isdef, 'params': [[a[0], a[1], a[3]] for a in sig[0]['args'][:-1]] if sig[0]['args'] else None,
             'nh': len(H), 'H': H, 'nota': c.get('nota', {}), 'S': S, 'P': cut(pa, pb), 'by': tm[0][0] == 'Lean.Parser.Term.byTactic', 'pcol': len(cut(0, pa)) - (cut(0, pa).rfind('\n') + 1), 'ids': ids, 'ms': r['ms']}
 
 
