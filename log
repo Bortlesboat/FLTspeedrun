@@ -13,3 +13,4 @@ OAI/M264.lean theorems 64 read 38 failed [] 240 s
 OAI/NumberTheory/Transcendence/Tensor/WireGeometry/Comparison.lean theorems 62 read 45 failed [{'i': 95, 'fail': 'header [\'I₁\', "E\'", \'i\', \'inst\', \'m\', \'x\', \'v\', \'r\', \'b\'] ["E\'", \'inst\', \'m\'] Schanuel.Cube.boxPointNonempty'}] 134 s
 OAI/M237.lean theorems 15 read 8 failed [] 129 s
 OAI/M246.lean theorems 15 read 6 failed [] 110 s
+OAI/M176.lean theorems 34 read 29 failed [] 82 s
