@@ -12,3 +12,4 @@ OAI/M41.lean memory 4.3 free 10.8 hung 0 at 925s
 OAI/M41.lean memory 4.3 free 10.8 hung 0 at 1045s
 OAI/M41.lean memory 4.3 free 10.8 hung 0 at 1165s
 OAI/M41.lean memory 4.3 free 10.8 hung 0 at 1285s
+OAI/M41.lean 10/62 commands 1309 -> 1276 (33) 1349s {'span': 51, 'proof': 12, 'drop step': 6, 'header': 11}
