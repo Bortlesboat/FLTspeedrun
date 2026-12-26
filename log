@@ -64,3 +64,5 @@ OAI/M176.lean round 1 tokens 7737 -> 7643 (94) errors 42 changed 19 bad 20 lines
      45 L0.5 def _root_.Cone.Env.Mux.Schedule.Run.transcript (f :: <R.base ⊔ Finset.univ.sup names i F R.send> Invalid field `base`: The environment does not contain `Cone.Env.Mux.Schedule.Run.base`, so it is not possible to project the field `base` from an expression   «R» of type `«S».Run «T» «L»`
 OAI/M226.lean round 3 tokens 16610 -> 16523 (87) errors 0 changed 0 bad 0 lines 0 123s {'ok': 152, 'kept': 22, 'sections dropped': 6, 'types dropped': 8, 'merged': 11, 'from headers': 65, 'new variables': 1, 'shared names': 2, 'lines joined': 6}
 OAI/M226.lean OK saved 87 of 16610 after 4 rounds 504s
+OAI/M176.lean round 2 tokens 7737 -> 7663 (74) errors 0 changed 0 bad 0 lines 0 57s {'ok': 72, 'kept': 16, 'sections dropped': 3, 'merged': 10, 'from headers': 10, 'shared names': 1, 'lines joined': 3}
+OAI/M176.lean OK saved 74 of 7737 after 3 rounds 547s
