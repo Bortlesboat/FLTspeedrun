@@ -44,3 +44,5 @@ STUCK local '      apply .trans'
 STUCK local '  have h a d c hc := .exists'
 STUCK local "    apply ( .pi B'.packet_fast |>.prod L .pi B'.data.row_fast.option).mono"
 STUCK local "    apply ( L .pi B'.packet_fast |>.prod L .pi B'.data.row_fast.option).mono"
+STUCK local "    apply ( L .pi B'.data.row_fast.option).mono"
+STUCK local '    apply .mono'
