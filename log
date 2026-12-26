@@ -34,3 +34,4 @@ OAI/M86.lean searched 101 of 101 commands: 7170 -> 7025 (145) in 2190s gain {'hi
 OAI/M86.lean part 0 of 3 finished
 OAI/NumberTheory/Beal/Jets/WittScale.lean: loaded in 49s, 595 commands, errors 69
 OAI/NumberTheory/Beal/Jets/WittScale.lean memory 2.2 free 12.8 hung 0 at 53s
+OAI/NumberTheory/Beal/Jets/WittScale.lean memory 5.5 free 9.1 hung 0 at 174s
