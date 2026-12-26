@@ -24,3 +24,4 @@ OAI/NumberTheory/Beal/Sensor/Trajectory.lean DEAD 8 of 10 out, saved 171 in 349s
 OAI/NumberTheory/Transcendence/Schanuel/TensorHeight/Signs.lean DEAD 0 of 1 out, saved 0 in 78s
     1 out: Type mismatch: After simplification, term   Map.reach_flip (Nat.loomGridGrid ?m.79 m) ((0, j.castSucc), 1)  has type   (Nat.loomGridGrid ?m.
 OAI/M40.lean DEAD 0 of 1 out, saved 0 in 96s
+    1 out: unsolved goals p : Nat.Primes b : «p».Budget f g : b.Strip r : ℝ ⊢ f.val r ≤ ⊥.val r ∨ g.val r ≤ ⊥.val r ↔ f.val r = 0 ∨ g.val r = 0
