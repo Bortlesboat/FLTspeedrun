@@ -83,3 +83,7 @@ OAI/NumberTheory/Beal/Mean/Refine.lean memory 5.6 free 8.9 hung 0 at 1231s
 OAI/NumberTheory/Beal/Mean/Refine.lean memory 5.6 free 8.9 hung 0 at 1351s
 OAI/NumberTheory/Beal/Mean/Refine.lean memory 5.4 free 8.9 hung 0 at 1471s
 OAI/NumberTheory/Beal/Mean/Refine.lean memory 5.4 free 8.9 hung 0 at 1591s
+OAI/NumberTheory/Beal/Mean/Refine.lean memory 5.5 free 8.9 hung 0 at 1711s
+OAI/NumberTheory/Beal/Mean/Refine.lean searched 29 of 29 commands: 2872 -> 2771 (101) in 1732s gain {'span': 44, 'proof': 32, 'header': 9, 'header proof': 5, 'close tauto': 5, 'close grind': 4, 'close simp_all': 2} undone {'span': 4, 'close simp_all': 1}
+    {'local': 35462, 'local ms': 4294237, 'search': 260, 'search ms': 926467, 's closers': 1816, 'span ok': 157, 'span': 33481, 's spans': 666, 's proofs': 1142, 's drop': 97, 'span full no': 118, 'tclose': 5170, 'tclose ms': 1191141, 'proof hit': 20, 'item unusable': 7, 'full': 10908, 'full ms': 1460607, 's header': 327, 'time': 17, 'header unusable': 1, 'undone': 5}
+OAI/NumberTheory/Beal/Mean/Refine.lean part 0 of 1 finished
