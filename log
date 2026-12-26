@@ -15,3 +15,4 @@ OAI/M41.lean 100/124 commands 6896 -> 6851 (45) 170s {'pattern let': 22, 'patter
 OAI/M41.lean 110/124 commands 7004 -> 6959 (45) 170s {'pattern let': 22, 'pattern intro': 2, 'pattern obtain': 10, 'fold typed': 2, 'fold plain': 8}
 OAI/M41.lean 120/124 commands 7080 -> 7035 (45) 171s {'pattern let': 22, 'pattern intro': 2, 'pattern obtain': 10, 'fold typed': 2, 'fold plain': 8}
 OAI/M41.lean memory 2.6 free 12.4 hung 0 at 174s
+OAI/M41.lean memory 2.5 free 12.4 hung 0 at 294s
