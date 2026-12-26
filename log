@@ -1,8 +1,2 @@
-
-real	0m4.479s
-user	0m3.071s
-sys	0m1.762s
-== OAI.M147.lean
-real	0m53.847s
-user	1m11.282s
-sys	0m2.205s
+pkill: killing pid 1068 failed: Operation not permitted
+pkill: killing pid 1414 failed: Operation not permitted
