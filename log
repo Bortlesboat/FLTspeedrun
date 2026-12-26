@@ -7,3 +7,4 @@ OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Envelope/Close.lean theorems 70
 OAI/M147.lean theorems 80 read 54 failed [] 163 s
 OAI/M96.lean theorems 215 read 201 failed [] 166 s
 OAI/M208.lean theorems 90 read 59 failed [] 111 s
+OAI/NumberTheory/Transcendence/Schanuel/TensorHeight/Signs.lean theorems 123 read 87 failed [] 111 s
