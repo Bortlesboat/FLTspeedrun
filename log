@@ -84,3 +84,7 @@ OAI/M83.lean 150/186 commands 5922 -> 5866 (56) 34s {'fold typed': 15, 'this': 1
 OAI/M83.lean 160/186 commands 6065 -> 6009 (56) 34s {'fold typed': 15, 'this': 1, 'pattern let': 33, 'join': 2, 'pattern intro': 1}
 OAI/M83.lean 170/186 commands 6202 -> 6146 (56) 34s {'fold typed': 15, 'this': 1, 'pattern let': 33, 'join': 2, 'pattern intro': 1}
 OAI/M83.lean 180/186 commands 6333 -> 6277 (56) 34s {'fold typed': 15, 'this': 1, 'pattern let': 33, 'join': 2, 'pattern intro': 1}
+OAI/M83.lean searched 186 of 186 commands: 6428 -> 6372 (56) in 36s gain {'fold typed': 15, 'this': 1, 'pattern let': 33, 'join': 2, 'pattern intro': 1} undone {}
+    {'local': 128, 'local ms': 48169, 'try join': 18, 'try fold plain': 1, 'try unused have': 25, 'no paths': 4, 'try fold typed': 16, 'hit fold typed': 2, 'full': 12, 'try this': 1, 'hit this': 1, 'full ms': 5909, 'try pattern let': 31, 'hit pattern let': 7, 'hit join': 2, 'try have small': 1, 'try pattern intro': 4, 'hit pattern intro': 1}
+OAI/M83.lean merge 0 tokens 6862 -> 6806 (56) errors 0 changed 0 bad 0 other 0 16s
+OAI/M83.lean GD OK saved 56 of 6862 in 53s
