@@ -5,3 +5,4 @@ pkill: killing pid 1414 failed: Operation not permitted
 BUILD OK 7 s
 OAI/NumberTheory/Transcendence/Tensor/Diagonal/DiskBasic.lean: loaded in 65s, 660 commands, errors 0
 OAI/NumberTheory/Transcendence/Tensor/Diagonal/DiskBasic.lean memory 2.3 free 12.9 hung 0 at 69s
+OAI/NumberTheory/Transcendence/Tensor/Diagonal/DiskBasic.lean memory 5.6 free 9.0 hung 0 at 189s
