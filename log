@@ -1,8 +1,39 @@
-real	0m5.632s
-user	0m4.187s
-sys	0m1.715s
-=== OAI.NumberTheory.Transcendence.Tensor.Diagonal.SoupFast.lean
+!! 338 failed to synthesize instance of type class
+  HPow ℕ ℤ ?m.20
 
-real	1m2.438s
-user	1m39.058s
-sys	0m2.393s
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+!! 348 linarith failed to find a contradiction || ⊢ False failed
+!! 452 Invalid field notation: Field projection operates on types of the form `C ...` where C is a constant. The expression
+  ?m.52 ≤ ?m.53
+has type `Prop` which does not have the necessary form.
+!! 452 could not synthesize default value for parameter 'h' using tactics
+!! 452 unsolved goals || ⊢ ?m.39
+!! 452 Application type mismatch: The argument
+  ?m.49
+has type
+  ?m.39
+of sort `Prop` but is expected to have type
+  ?m.50
+of sort `Type ?u.31` in the application
+  ?m.52 ≤ ?m.49
+!! 513 Invalid field `m`: The environment does not contain `Function.m`, so it is not possible to project the field `m` from an expression
+  Nat.pow_le_pow_left h
+of type
+  ∀ (i_1 : ℕ), x ^ i_1 ≤ s.g n i ^ i_1
+!! 517 Application type mismatch: The argument
+  g_mono
+has type
+  ?m.24 ≤ ?m.25 ∧ ?m.26 ≤ ?m.27 → g ?m.23 ?m.24 ?m.26 ≤ g ?m.23 ?m.25 ?m.27
+but is expected to have type
+  s.g n i ≤ ?m.22
+in the application
+  LE.le.trans h g_mono
+!! 520 Unknown constant `By.norm_num.trans`
+!! 523 Invalid field `h'`: The environment does not contain `Function.h'`, so it is not possible to project the field `h'` from an expression
+  Nat.mul_le_mul h
+of type
+  ?m.21 ≤ ?m.23 → x * ?m.21 ≤ s.g n i * ?m.23
+
+real	0m8.657s
+user	0m10.158s
+sys	0m1.926s
