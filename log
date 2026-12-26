@@ -52,3 +52,4 @@ OAI/NumberTheory/Beal/Gauss/Sign.lean memory 2.4 free 12.5 hung 0 at 26s
 OAI/NumberTheory/Beal/Gauss/Sign.lean memory 5.4 free 9.0 hung 0 at 146s
 OAI/NumberTheory/Beal/Gauss/Sign.lean memory 5.4 free 8.9 hung 0 at 266s
 OAI/NumberTheory/Beal/Gauss/Sign.lean memory 5.4 free 8.9 hung 0 at 386s
+OAI/NumberTheory/Beal/Gauss/Sign.lean 10/30 commands 920 -> 909 (11) 396s {'proof': 3, 'header': 7, 'header proof': 1}
