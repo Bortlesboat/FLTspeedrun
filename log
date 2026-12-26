@@ -12,3 +12,9 @@ OAI/M86.lean DEAD 2 of 2 out, saved 53 in 94s
     3 out: unsolved goals x : Map.Plane ⊢ [].mapArea = 0
     1 out: Unknown identifier `Jets.emb_apply`
 OAI/NumberTheory/Beal/JetBounds/Aligned.lean DEAD 0 of 2 out, saved 0 in 192s
+    2 out: Type mismatch: After simplification, term   congrFun e ↑s  has type   @Eq («L».Leg ↑s) («L».legEquiv x ↑s) (f ⟨↑s, ⋯⟩) but is expected to ha
+OAI/M151.lean DEAD 1 of 1 out, saved 26 in 24s
+    1 out: unsolved goals case bot x₁ : WithBot ℝ a₁ : ℝ ⊢ a₁.scaleBot ⊥ = ⊥
+OAI/NumberTheory/Beal/Cone/PriceModel.lean DEAD 0 of 1 out, saved 0 in 41s
+    1 out: unsolved goals ι : Type u : Ultrafilter ι L : «u».Series I : Cone.Sector X : ι → Type inst✝¹ : Function.Each Finite «X» inst✝ : Function.Eac
+OAI/NumberTheory/Beal/JetBounds/BoundedProbes.lean DEAD 0 of 1 out, saved 0 in 21s
