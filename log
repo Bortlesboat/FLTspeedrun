@@ -58,3 +58,29 @@ OAI/M93.lean merge 0 tokens 25439 -> 25235 (204) errors 10 changed 7 bad 2 other
      109 Type mismatch   h.nonneg ?m.142 ?m.143 has type   ∀ (v : FinPlace «K») (t : ℝ), 0 < t → ∀ (s : «S».Ω v t), 0 ≤ «S».loss ?m.142 ?m.143 s but is expected to have type   0 < x✝ → ∀ (s : «S».Ω v x✝), 0 ≤ 
      117 Application type mismatch: The argument   hd has type   id d ∈ Set.Ioi 0 of sort `Prop` but is expected to have type   ℝ of sort `Type` in the application   h.bdd ?m.274 ?m.275 ?m.276 hd
      117 Application type mismatch: The argument   hd has type   id d ∈ Set.Ioi 0 of sort `Prop` but is expected to have type   FinPlace «K» of sort `Type` in the application   h.nonneg ?m.288 ?m.289 hd
+OAI/M93.lean merge 1 tokens 25439 -> 25246 (193) errors 10 changed 7 bad 0 other 10 45s
+     109 Type mismatch   h.bdd ?m.124 ?m.125 ?m.126 has type   ∀ (t : ℝ), 0 < t → Function.Bdd («S».loss ?m.124 ?m.125) but is expected to have type   0 < x✝ → Function.Bdd («S».loss («T» x✝²) («w» x✝²))
+     109 Type mismatch   h.nonneg ?m.142 ?m.143 has type   ∀ (v : FinPlace «K») (t : ℝ), 0 < t → ∀ (s : «S».Ω v t), 0 ≤ «S».loss ?m.142 ?m.143 s but is expected to have type   0 < x✝ → ∀ (s : «S».Ω v x✝), 0 ≤ 
+     117 Application type mismatch: The argument   hd has type   id d ∈ Set.Ioi 0 of sort `Prop` but is expected to have type   ℝ of sort `Type` in the application   h.bdd ?m.274 ?m.275 ?m.276 hd
+     117 Application type mismatch: The argument   hd has type   id d ∈ Set.Ioi 0 of sort `Prop` but is expected to have type   FinPlace «K» of sort `Type` in the application   h.nonneg ?m.288 ?m.289 hd
+OAI/M93.lean GD NOT OK [{'col': 59, 'line': 109, 'msg': 'Type mismatch\n  h.bdd ?m.124 ?m.125 ?m.126\nhas type\n  ∀ (t : ℝ), 0 < t → Function.Bdd («S».loss ?m.124 ?m.125)\nbut is expected to have type\n  0 < x✝ → Function.Bdd («S».loss («T» x✝²) («w» x✝²))', 'op': 'error'}, {'col': 83, 'line': 109, 'msg': 'Type mismatch\n  h.nonneg ?m.142 ?m.143\nhas type\n  ∀ (v : FinPlace «K») (t : ℝ), 0 < t → ∀ (s : «S».Ω v t), 0 ≤ «S».loss ?m.142 ?m.143 s\nbut is expected to have type\n  0 < x✝ → ∀ (s : «S».Ω v x✝), 0 ≤ «S».loss («T» x✝²) («w» x✝²) s', 'op': 'error'}, {'col': 58, 'line': 117, 'msg': 'Application type mismatch: The argument\n  hd\nhas type\n  id d ∈ Set.Ioi 0\nof sort `Prop` but is expected to have type\n  ℝ\nof sort `Type` in the application\n  h.bdd ?m.274 ?m.275 ?m.276 hd', 'op': 'error'}]
+OAI/M83.lean: loaded in 18s, 253 commands, errors 0
+OAI/M83.lean memory 2.2 free 13.0 hung 0 at 22s
+OAI/M83.lean 10/186 commands 1412 -> 1385 (27) 29s {'fold typed': 15, 'this': 1, 'pattern let': 15}
+OAI/M83.lean 20/186 commands 2113 -> 2076 (37) 30s {'fold typed': 15, 'this': 1, 'pattern let': 15, 'join': 2}
+OAI/M83.lean 30/186 commands 2603 -> 2566 (37) 31s {'fold typed': 15, 'this': 1, 'pattern let': 15, 'join': 2}
+OAI/M83.lean 40/186 commands 3185 -> 3147 (38) 31s {'fold typed': 15, 'this': 1, 'pattern let': 15, 'join': 2, 'pattern intro': 1}
+OAI/M83.lean 50/186 commands 3553 -> 3515 (38) 31s {'fold typed': 15, 'this': 1, 'pattern let': 15, 'join': 2, 'pattern intro': 1}
+OAI/M83.lean 60/186 commands 3864 -> 3823 (41) 32s {'fold typed': 15, 'this': 1, 'pattern let': 18, 'join': 2, 'pattern intro': 1}
+OAI/M83.lean 70/186 commands 4165 -> 4124 (41) 32s {'fold typed': 15, 'this': 1, 'pattern let': 18, 'join': 2, 'pattern intro': 1}
+OAI/M83.lean 80/186 commands 4443 -> 4402 (41) 32s {'fold typed': 15, 'this': 1, 'pattern let': 18, 'join': 2, 'pattern intro': 1}
+OAI/M83.lean 90/186 commands 4704 -> 4656 (48) 32s {'fold typed': 15, 'this': 1, 'pattern let': 25, 'join': 2, 'pattern intro': 1}
+OAI/M83.lean 100/186 commands 4946 -> 4898 (48) 32s {'fold typed': 15, 'this': 1, 'pattern let': 25, 'join': 2, 'pattern intro': 1}
+OAI/M83.lean 110/186 commands 5177 -> 5129 (48) 33s {'fold typed': 15, 'this': 1, 'pattern let': 25, 'join': 2, 'pattern intro': 1}
+OAI/M83.lean 120/186 commands 5378 -> 5329 (49) 33s {'fold typed': 15, 'this': 1, 'pattern let': 33, 'join': 2, 'pattern intro': 1}
+OAI/M83.lean 130/186 commands 5589 -> 5533 (56) 33s {'fold typed': 15, 'this': 1, 'pattern let': 33, 'join': 2, 'pattern intro': 1}
+OAI/M83.lean 140/186 commands 5763 -> 5707 (56) 33s {'fold typed': 15, 'this': 1, 'pattern let': 33, 'join': 2, 'pattern intro': 1}
+OAI/M83.lean 150/186 commands 5922 -> 5866 (56) 34s {'fold typed': 15, 'this': 1, 'pattern let': 33, 'join': 2, 'pattern intro': 1}
+OAI/M83.lean 160/186 commands 6065 -> 6009 (56) 34s {'fold typed': 15, 'this': 1, 'pattern let': 33, 'join': 2, 'pattern intro': 1}
+OAI/M83.lean 170/186 commands 6202 -> 6146 (56) 34s {'fold typed': 15, 'this': 1, 'pattern let': 33, 'join': 2, 'pattern intro': 1}
+OAI/M83.lean 180/186 commands 6333 -> 6277 (56) 34s {'fold typed': 15, 'this': 1, 'pattern let': 33, 'join': 2, 'pattern intro': 1}
