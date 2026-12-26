@@ -15,3 +15,4 @@ STUCK local '  have htr x i : r.ans r.bwd x w .inl .inr i = r.T.N * r.ans r.fwd 
 OAI/NumberTheory/Beal/SpectralBound/Inequality.lean memory 5.6 free 9.3 hung 1 at 1141s
 OAI/NumberTheory/Beal/SpectralBound/Inequality.lean memory 5.6 free 9.3 hung 0 at 1261s
 OAI/NumberTheory/Beal/SpectralBound/Inequality.lean memory 5.6 free 9.2 hung 0 at 1381s
+OAI/NumberTheory/Beal/SpectralBound/Inequality.lean memory 5.6 free 9.2 hung 0 at 1501s
