@@ -41,3 +41,6 @@ OAI/M278.lean 130/133 commands 9240 -> 9197 (43) 131s {'fold plain': 14, 'patter
 OAI/M278.lean memory 2.5 free 12.5 hung 0 at 158s
 OAI/M278.lean searched 133 of 133 commands: 13121 -> 13017 (104) in 273s gain {'fold plain': 16, 'pattern let': 31, 'join': 9, 'this': 4, 'pattern obtain': 3, 'fold typed': 18, 'unused have': 8, 'have small': 4} undone {}
     {'local': 393, 'local ms': 271537, 'block unusable': 6, 'full': 155, 'try unused have': 76, 'try join': 43, 'try have small': 11, 'full ms': 370674, 'try fold plain': 21, 'hit fold plain': 7, 'try fold typed': 124, 'hit join': 5, 'try pattern let': 149, 'hit pattern let': 13, 'try this': 4, 'hit this': 4, 'try pattern rintro': 2, 'hit fold typed': 5, 'try by exact': 2, 'try pattern intro': 1, 'try pattern obtain': 28, 'try bullet': 1, 'no paths': 8, 'hit pattern obtain': 1, 'hit unused have': 1, 'hit have small': 1}
+OAI/M278.lean merge 0 tokens 13755 -> 13651 (104) errors 2 changed 0 bad 1 other 0 29s
+     1147 expected '*' or checkColGt
+     1012 unsolved goals K₂ : Type inst✝ : NFld K₂ s : Spectral.Input K₂ C : WindowPrice.TestPrice K₂ sel : s.Selection «C» pol : s.Polar «C» tap : s.Taper fun {«X»} [Finite «X»] [Nonempty «X»] {e} => «C».cost 
