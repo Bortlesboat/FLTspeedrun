@@ -1121,7 +1121,7 @@ include h hδ ht
 def _root_.Spectral.Input.endpoint (s₁ : Spectral.Input K₂) : Fin 2 → s₁.m.calibrationLetter :=
     names y .inl .inr
 local notation "Q" => S.resp G s₁.actPure U t
-theorem _root_.Spectral.Input.State.harvest j y (hv : s₁.taperAux v₂ y) d
+theorem _root_.Spectral.Input.State.harvest j {y} (hv : s₁.taperAux v₂ y) {d}
     (floor : W.HasTapMod S.P.angle.cut d 0 μ n «w» (Q) j G z n «w» F s₁.endpoint y)
     (reserve : ∀ i ≠ s₁.endpoint y , W.HasTapMod S.P.angle.cut H₂ N₁ μ n «w» (Q) j G z n «w» i) :
     W.HasResidue G X J₂.crop j.2 d focus S.P.angle.all 0 μ n «w» (Q) j G z n
@@ -1173,8 +1173,7 @@ theorem _root_.Spectral.Input.State.harvest j y (hv : s₁.taperAux v₂ y) d
           have := i.pos
           field_simp
           simp
-          have send c := J₂.supply τ c G leaf i Bool.false G leaf l Bool.true ha hb hc By.tauto
-              By.tauto
+          have send c := J₂.supply τ c G leaf i Bool.false G leaf l Bool.true ha hb hc F nn i F nn l
           split_ifs with he he'
           simpa using! send 1 F .inl (by
             have : H₂.ramp i + H₂.ramp l = H₂ + H₂.ramp j.2
@@ -1188,11 +1187,12 @@ theorem _root_.Spectral.Input.State.harvest j y (hv : s₁.taperAux v₂ y) d
           have : OVal T q ℝ := Nat.cast_pos.mpr i.pos
           rw [Angle.top₂, (by
             have : i.val + l.val = T j.2.val ℝ + q
-            norm_cast
-            grind [Real.ramp] : _ + _ = H₂.ramp j.2)]
-          exact Ultrafilter.Series.World.hasResidue_zero : W.HasResidue ..) |>.smul F this.focus
+            exact_mod_cast he'
+            grind [Real.ramp] : H₂.ramp i + H₂.ramp l = H₂.ramp j.2)]
+          exact Ultrafilter.Series.World.hasResidue_zero : W.HasResidue _
+            μ n «w» S.P.out W Spectral.Input.taperPacket s₁ x τ j.2 <| z n «w») |>.smul F this.focus
                 S.P.angle.mid_le _ :
-                W.HasResidue _ μ n «w» S.X j _ F .inl localVal)
+                W.HasResidue _ μ n «w» S.X j G z n «w» F .inl localVal)
   simpa  using! this.sub hx
 end
 def _root_.Spectral.Input.State.taperGain H t := 2 * Module.finrank ℚ K₂ * s₁.band.len * (S.top - 𝔼
@@ -1850,7 +1850,7 @@ theorem _root_.FinPlace.ScaledModel.win_full o (hlen : o.band.len = s₁.band.le
   grind [S.P.angle.leaf_len_le]
 variable {«L» l}
 omit hl in
-theorem _root_.FinPlace.ScaledModel.Plan.bound z m H d coupon (h : «L».Plan l d coupon) (hl : Z l)
+theorem _root_.FinPlace.ScaledModel.Plan.bound {z m H d coupon} (h : «L».Plan l d coupon) (hl : Z l)
     (hr : Spectral.Input.Scene.Ready z «S» m H) [Nonempty A₁] : S.cost «L».testPrice F «S».shallow l
         ≤
     «S».capAt l - 2*d - 2 * 𝔼 x, ∑ o : S.old x, coupon o := by
@@ -1872,17 +1872,18 @@ theorem _root_.FinPlace.ScaledModel.Plan.bound z m H d coupon (h : «L».Plan l 
           j b₁) (c := (S.P.angle.ω * «S».cellLimit l - W · i M S.P.angle.ω F coupon o)) <| by
         intro t
         split
-        simp_all [mul_sub]
-        simpa using! Ultrafilter.Series.Read.UB.mono («L».win_full l j b₁ hl t o this)
+        rw [← mul_sub]
+        grind
+        simpa using! Ultrafilter.Series.Read.UB.mono («L».win_full l j b₁ hl t o this) le_rfl
             By.simp
-      simpa : Ultrafilter.Series.Read.Afford (SpectralBound.Cell.full «L» l j b₁) ⊥
+      simpa using this : Ultrafilter.Series.Read.Afford (SpectralBound.Cell.full «L» l j b₁) ⊥
       <| S.P.angle.ω * (Multiset.card F S.old j.1 * M w Fintype.card Nat.calibrationLetter s₁.m G
           Spectral.Input.State.cellLimit «S» l - ∑ o : S.old j.1, coupon o + _))
   refine V Ultrafilter.Series.Read.UB.cost G this.mono (by
     rw [Spectral.Input.State.shallow, Spectral.Input.State.marks, S.oldMarks_eq_sum,
         S.newMarks_eq_sum]
     simp only [map_add, map_sum, Nat.Packet.scale_marker, z.low_pos.trans_le hr.low_le
-        |>.ne'.div_mul_cancel₀ , Cone.Env.Test.read_add, Cone.Env.Test.read_sum,
+        |>.ne'.div_mul_cancel₀ _, Cone.Env.Test.read_add, Cone.Env.Test.read_sum,
         Nat.Packet.read_marker, sup_le_iff, Finset.sup_le_iff, Finset.mem_univ, forall_true_left]
     constructor
     intro x o i b₁ «k»
@@ -1898,7 +1899,7 @@ theorem _root_.FinPlace.ScaledModel.Plan.bound z m H d coupon (h : «L».Plan l 
   apply le_of_eq
   simp only [Finset.sum_const, Finset.card_univ, nsmul_eq_mul]
   rw [Fintype.card_bool, ← Finset.mul_sum, S.sum_j_denom ν x Multiset.card .. *
-    _ - ∑ o : S.old x, coupon o +
+    M F Fintype.card s₁.m.calibrationLetter F «S».cellLimit l - ∑ o : S.old x, coupon o +
       _,
     Finset.expect_add_distrib, Finset.expect_sub_distrib,
     Finset.univ_nonempty.expect_const, ← Finset.expect_mul, ← Spectral.Input.State.h]

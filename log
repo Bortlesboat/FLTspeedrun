@@ -6,3 +6,4 @@ OAI/M147.lean results from elsewhere 5 known now 5
 OAI/M147.lean searched 5 of 167 commands: 3167 -> 3090 (77) in 64s gain {} undone {}
     {}
 OAI/M147.lean memory 0.0 free 99.0 hung 0 at 132s
+OAI/M147.lean merge 0 tokens 16810 -> 16733 (77) errors 0 changed 2 bad 2 other 0 61s
