@@ -1,3 +1,5 @@
 pkill: killing pid 879 failed: Operation not permitted
 pkill: killing pid 1239 failed: Operation not permitted
 OAI/NumberTheory/Beal/Profile/ProductBinary.lean theorems 51 read 37 failed [] 63 s
+OAI/M40.lean theorems 87 read 57 failed [] 101 s
+OAI/NumberTheory/Beal/Jets/WittScale.lean theorems 261 read 207 failed [] 112 s
