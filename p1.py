@@ -151,7 +151,7 @@ def compose(r, d, typed):
     return t[:r['at']] + ' ' + hdr + ' ' + t[r['endb']:].lstrip()
 
 
-def good(m):
+def accept(m):
     if not m['ok'] and 'old' in m and same_args(m['old'], m['new']): m['ok'] = True; m['perm'] = True
     return m
 
@@ -159,7 +159,7 @@ def good(m):
 def work(w, r, d, stat):
     def ask(typed):
         stat['tries'] += 1
-        return good(w.ask({'op': 'try', 'i': r['i'], 'text': compose(r, d, typed), 'hb': 400000, 'sorry': 1}).result(timeout=300))
+        return accept(w.ask({'op': 'try', 'i': r['i'], 'text': compose(r, d, typed), 'hb': 400000, 'sorry': 1}).result(timeout=300))
     n = len(r['b']); full = [True] * n
     m = ask(full)
     if not m['ok']:
@@ -188,7 +188,7 @@ def work(w, r, d, stat):
         elif len(cand) > 1:
             fs = [(q, w.ask({'op': 'try', 'i': r['i'], 'text': compose(r, d, typed({q})), 'hb': 400000, 'sorry': 1})) for q in cand]
             stat['tries'] += len(fs)
-            good = [q for q, f in fs if good(f.result(timeout=300))['ok']]
+            good = [q for q, f in fs if accept(f.result(timeout=300))['ok']]
             if good:
                 if ask(typed(set(good)))['ok']: ok = set(good)
                 else:
