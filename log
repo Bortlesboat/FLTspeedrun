@@ -135,3 +135,4 @@ OAI/M40.lean searched 119 of 119 commands: 7294 -> 7154 (140) in 3080s gain {'pr
 OAI/M40.lean part 0 of 2 finished
 OAI/NumberTheory/Beal/SpectralBound/Inequality.lean: loaded in 31s, 49 commands, errors 0
 OAI/NumberTheory/Beal/SpectralBound/Inequality.lean memory 2.4 free 12.8 hung 0 at 35s
+OAI/NumberTheory/Beal/SpectralBound/Inequality.lean memory 4.2 free 10.9 hung 0 at 155s
