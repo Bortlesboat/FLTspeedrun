@@ -9,3 +9,6 @@ OAI/M86.lean memory 2.3 free 12.7 hung 0 at 299s
 HIT 19 -> 12 226ms Finset.Nonempty.width_tail_sub :: simpa [ Cone.width_eq_integral_add, Finset.image_union, Real.proofTail, Cone.Proof.neg_smul, add_sub_add_comm] <= simp at this apply this.congr intro simp only [Cone.width_eq_integral_add, Finset.image_union, Real.proofTail, Cone.Proof.neg_smul, add_sub_add_comm]
 OAI/M86.lean memory 2.3 free 12.6 hung 0 at 419s
 HIT 7 -> 4 1380ms Cone.PriceModel.cost_taps :: simp [sub_mul] <= simp only [sub_mul,Finset.sum_sub_distrib]
+HIT 24 -> 16 623ms Finset.Nonempty.width_tail_sub :: grind [Cone.Sector.mem_iff, Real.proofHigh, lt_max_iff, mul_neg_iff, Cone.Proof.top_both, mul_pos_iff_of_pos_right, Real.xpos] <= simp only [Cone.Proof.top_both .., Cone.Sector.mem_iff, Real.proofHigh, max_lt_iff, lt_max_iff, mul_pos_iff_of_pos_right eK Real.xpos, mul_neg_iff] grind [Real.
+HIT 5 -> 4 129ms Finset.Nonempty.width_tail_sub :: simpa [Cone.Proof.top_both] <= simp [Cone.Proof.top_both ..]
+OAI/M86.lean memory 2.3 free 12.7 hung 0 at 539s
