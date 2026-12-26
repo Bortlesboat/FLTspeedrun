@@ -1,3 +1,4 @@
 pkill: killing pid 1065 failed: Operation not permitted
 pkill: killing pid 1410 failed: Operation not permitted
     10 out: simp_all made no progress
+    5 out: unsolved goals case tap K₁ K : Type inst✝ : Field «K» A : Cone.Env K₁ t : Cone.Env.Test «K» A κ : ℝ x✝ : Cone.Env.Tap «K» A h✝ : ℝ ⊢ (Cone.E
