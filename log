@@ -22,3 +22,5 @@ OAI/M96.lean memory 2.3 free 12.6 hung 0 at 194s
 OAI/M96.lean 30/261 commands 5143 -> 5059 (84) 47s {}
 OAI/M96.lean 260/261 commands 14276 -> 14147 (129) 68s {'pattern let': 11, 'pattern obtain': 5}
 OAI/M96.lean memory 2.4 free 12.3 hung 0 at 314s
+OAI/M96.lean searched 261 of 261 commands: 14462 -> 14322 (140) in 225s gain {'pattern let': 22, 'pattern obtain': 5} undone {'pattern let': 2}
+    {'no paths': 3, 'local': 88, 'local ms': 270709, 'block unusable': 2, 'full': 12, 'full ms': 46980, 'try fold typed': 2, 'try unused have': 3, 'try pattern let': 51, 'try join': 5, 'try pattern obtain': 8, 'try have small': 1, 'hit pattern let': 6, 'hit pattern obtain': 1, 'try this': 4, 'undone': 2}
