@@ -98,3 +98,7 @@ OAI/M178.lean round 8 tokens 15203 -> 15094 (109) errors 18 changed 3 bad 3 line
      212 L5 def _root_.Nat.degreeMean d (n : ℕ) [NeZero n] (g  :: <ro n] (g : FnR <| FnN I) := 𝔼 m : n.degreeKeys d, g mk> failed to synthesize instance of type class   Fintype (n.degreeKeys d)  Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
      215 L6 def _root_.Nat.sceneLoss (n : ℕ) (d : FnN I) (a t  :: <(d : FnN I) (a t «w» : ℝ) := (S i C M M 3 a F d i M B M n t J C> failed to synthesize instance of type class   Fintype I  Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
      216 L3.0 set_option maxHeartbeats 400000 in theorem _root_. :: <cene.Good.gain {q ε a t} (h : C.Good s ε n d) (hq : OVal q) {«S»}> failed to synthesize instance of type class   Fintype I  Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+OAI/M178.lean round 9 tokens 15203 -> 15098 (105) errors 0 changed 0 bad 0 lines 0 86s {'ok': 108, 'kept': 15, 'sections dropped': 4, 'types dropped': 3, 'merged': 9, 'from headers': 25, 'lines joined': 9}
+OAI/M178.lean OK saved 105 of 15203 after 10 rounds 679s
+               total        used        free      shared  buff/cache   available
+Mem:              15           0           7           0           7          14
