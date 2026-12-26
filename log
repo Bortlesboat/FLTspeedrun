@@ -1,53 +1,6 @@
-OAI/NumberTheory/Beal/Jets/WittScale.lean: loaded in 39s, 595 commands, errors 0
-OAI/NumberTheory/Beal/Jets/WittScale.lean memory 2.8 free 12.0 hung 0 at 43s
-OAI/NumberTheory/Beal/Jets/WittScale.lean memory 5.5 free 8.9 hung 0 at 163s
-OAI/NumberTheory/Beal/Jets/WittScale.lean memory 5.5 free 8.9 hung 0 at 283s
-OAI/NumberTheory/Beal/Jets/WittScale.lean memory 5.5 free 8.9 hung 0 at 403s
-OAI/NumberTheory/Beal/Jets/WittScale.lean memory 5.5 free 8.9 hung 0 at 523s
-OAI/NumberTheory/Beal/Jets/WittScale.lean memory 5.5 free 8.9 hung 0 at 643s
-OAI/NumberTheory/Beal/Jets/WittScale.lean memory 5.5 free 8.9 hung 0 at 763s
-OAI/NumberTheory/Beal/Jets/WittScale.lean 10/117 commands 2470 -> 2442 (28) 778s {'span': 25, 'proof': 7, 'drop step': 1, 'header': 1}
-OAI/NumberTheory/Beal/Jets/WittScale.lean memory 5.5 free 8.9 hung 0 at 883s
-OAI/NumberTheory/Beal/Jets/WittScale.lean 20/117 commands 3532 -> 3480 (52) 996s {'span': 27, 'proof': 12, 'drop step': 1, 'header': 12}
-OAI/NumberTheory/Beal/Jets/WittScale.lean memory 5.5 free 8.9 hung 0 at 1003s
-OAI/NumberTheory/Beal/Jets/WittScale.lean memory 5.5 free 8.8 hung 0 at 1123s
-OAI/NumberTheory/Beal/Jets/WittScale.lean 30/117 commands 4179 -> 4122 (57) 1151s {'span': 27, 'proof': 12, 'drop step': 1, 'header': 12, 'header proof': 5}
-OAI/NumberTheory/Beal/Jets/WittScale.lean 40/117 commands 4644 -> 4583 (61) 1233s {'span': 27, 'proof': 12, 'drop step': 1, 'header': 16, 'header proof': 5}
-OAI/NumberTheory/Beal/Jets/WittScale.lean memory 5.5 free 8.9 hung 0 at 1243s
-OAI/NumberTheory/Beal/Jets/WittScale.lean 50/117 commands 5015 -> 4950 (65) 1293s {'span': 27, 'proof': 14, 'drop step': 1, 'header': 16, 'header proof': 7}
-OAI/NumberTheory/Beal/Jets/WittScale.lean 60/117 commands 5311 -> 5246 (65) 1330s {'span': 27, 'proof': 14, 'drop step': 1, 'header': 16, 'header proof': 7}
-OAI/NumberTheory/Beal/Jets/WittScale.lean 70/117 commands 5583 -> 5516 (67) 1358s {'span': 29, 'proof': 14, 'drop step': 1, 'header': 20, 'header proof': 7}
-OAI/NumberTheory/Beal/Jets/WittScale.lean memory 5.5 free 8.8 hung 0 at 1363s
-OAI/NumberTheory/Beal/Jets/WittScale.lean 80/117 commands 5809 -> 5733 (76) 1369s {'span': 29, 'proof': 14, 'drop step': 1, 'header': 23, 'header proof': 9}
-OAI/NumberTheory/Beal/Jets/WittScale.lean 90/117 commands 6007 -> 5928 (79) 1386s {'span': 29, 'proof': 14, 'drop step': 1, 'header': 25, 'header proof': 10}
-OAI/NumberTheory/Beal/Jets/WittScale.lean 100/117 commands 6180 -> 6087 (93) 1396s {'span': 29, 'proof': 14, 'drop step': 1, 'header': 39, 'header proof': 10}
-OAI/NumberTheory/Beal/Jets/WittScale.lean 110/117 commands 6300 -> 6207 (93) 1399s {'span': 29, 'proof': 14, 'drop step': 1, 'header': 42, 'header proof': 10}
-OAI/NumberTheory/Beal/Jets/WittScale.lean searched 117 of 117 commands: 6379 -> 6282 (97) in 1401s gain {'span': 29, 'proof': 14, 'drop step': 1, 'header': 43, 'header proof': 10} undone {'span': 1, 'close simp_all': 2, 'close simp': 1}
-    {'local': 37804, 'local ms': 2106238, 'search': 323, 'search ms': 959335, 's closers': 2067, 'span ok': 164, 'span': 51927, 's spans': 459, 'tclose': 6490, 'tclose ms': 543771, 's proofs': 404, 's drop': 70, 'item unusable': 4, 'span full no': 130, 'proof hit': 17, 'full': 30482, 'full ms': 3630647, 's header': 1014, 'undone': 4, 'header unusable': 7}
-OAI/NumberTheory/Beal/Jets/WittScale.lean part 1 of 3 finished
-OAI/NumberTheory/Transcendence/Tensor/WireGeometry/Crossing.lean: loaded in 34s, 17 commands, errors 0
-OAI/NumberTheory/Transcendence/Tensor/WireGeometry/Crossing.lean memory 2.2 free 12.6 hung 0 at 38s
-OAI/NumberTheory/Transcendence/Tensor/WireGeometry/Crossing.lean memory 4.2 free 10.6 hung 0 at 158s
-OAI/NumberTheory/Transcendence/Tensor/WireGeometry/Crossing.lean memory 4.2 free 10.6 hung 0 at 279s
-OAI/NumberTheory/Transcendence/Tensor/WireGeometry/Crossing.lean memory 4.2 free 10.6 hung 0 at 399s
-OAI/NumberTheory/Transcendence/Tensor/WireGeometry/Crossing.lean memory 4.2 free 10.6 hung 0 at 519s
-OAI/NumberTheory/Transcendence/Tensor/WireGeometry/Crossing.lean memory 4.2 free 10.6 hung 0 at 639s
-OAI/NumberTheory/Transcendence/Tensor/WireGeometry/Crossing.lean memory 4.2 free 10.6 hung 0 at 759s
-OAI/NumberTheory/Transcendence/Tensor/WireGeometry/Crossing.lean memory 4.2 free 10.6 hung 0 at 879s
-OAI/NumberTheory/Transcendence/Tensor/WireGeometry/Crossing.lean memory 4.2 free 10.6 hung 0 at 999s
-OAI/NumberTheory/Transcendence/Tensor/WireGeometry/Crossing.lean memory 4.2 free 10.6 hung 0 at 1119s
-OAI/NumberTheory/Transcendence/Tensor/WireGeometry/Crossing.lean memory 4.2 free 10.6 hung 0 at 1239s
-OAI/NumberTheory/Transcendence/Tensor/WireGeometry/Crossing.lean memory 4.2 free 10.5 hung 0 at 1359s
-OAI/NumberTheory/Transcendence/Tensor/WireGeometry/Crossing.lean memory 4.2 free 10.6 hung 0 at 1479s
-OAI/NumberTheory/Transcendence/Tensor/WireGeometry/Crossing.lean memory 4.2 free 10.6 hung 0 at 1599s
-OAI/NumberTheory/Transcendence/Tensor/WireGeometry/Crossing.lean memory 4.2 free 10.6 hung 0 at 1719s
-OAI/NumberTheory/Transcendence/Tensor/WireGeometry/Crossing.lean memory 4.2 free 10.6 hung 0 at 1839s
-OAI/NumberTheory/Transcendence/Tensor/WireGeometry/Crossing.lean memory 4.2 free 10.6 hung 0 at 1959s
-OAI/NumberTheory/Transcendence/Tensor/WireGeometry/Crossing.lean memory 4.2 free 10.6 hung 0 at 2079s
-OAI/NumberTheory/Transcendence/Tensor/WireGeometry/Crossing.lean memory 4.2 free 10.5 hung 0 at 2199s
-OAI/NumberTheory/Transcendence/Tensor/WireGeometry/Crossing.lean memory 4.2 free 10.6 hung 0 at 2319s
-OAI/NumberTheory/Transcendence/Tensor/WireGeometry/Crossing.lean memory 4.2 free 10.5 hung 0 at 2439s
-OAI/NumberTheory/Transcendence/Tensor/WireGeometry/Crossing.lean 10/10 commands 4585 -> 4583 (2) 2499s {'header': 2}
-OAI/NumberTheory/Transcendence/Tensor/WireGeometry/Crossing.lean searched 10 of 10 commands: 4585 -> 4583 (2) in 2499s gain {'header': 2} undone {'span': 6, 'close simp_all': 1, 'hint simpa': 1, 'close tauto': 1, 'hint simp': 1, 'hint exact': 1, 'close grind': 1}
-    {'full': 2288, 'full ms': 740934, 'span ok': 179, 'span': 30169, 's header': 39, 'local': 42488, 'local ms': 4180355, 'search': 288, 'search ms': 458026, 's closers': 1001, 's spans': 458, 'tclose': 2607, 'tclose ms': 439928, 's proofs': 182, 's drop': 116, 'span full no': 63, 'search hit': 1, 'item unusable': 11, 'proof hit': 4, 'time': 1, 'undone': 12}
-OAI/NumberTheory/Transcendence/Tensor/WireGeometry/Crossing.lean part 0 of 1 finished
+real	0m3.784s
+user	0m3.153s
+sys	0m0.841s
+70 /mnt/w/out/try_OAI.M40.lean.txt
+=== FILES
+head: cannot open '/mnt/w/out/try_FILES.txt' for reading: No such file or directory
