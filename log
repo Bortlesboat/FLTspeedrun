@@ -1,4 +1,4 @@
-
-real	0m4.078s
-user	0m3.284s
-sys	0m1.644s
+pkill: killing pid 869 failed: Operation not permitted
+pkill: killing pid 1138 failed: Operation not permitted
+OAI/M151.lean: loaded in 14s, 135 commands, errors 0
+OAI/M151.lean memory 2.2 free 13.0 hung 0 at 18s
