@@ -1,2 +1,3 @@
 pkill: killing pid 882 failed: Operation not permitted
 pkill: killing pid 1182 failed: Operation not permitted
+OAI/M246.lean theorems 15 read 6 failed [] 73 s
