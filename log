@@ -3,3 +3,4 @@ pkill: killing pid 1182 failed: Operation not permitted
 OAI/NumberTheory/Transcendence/Tensor/WireGeometry/Comparison.lean: loaded in 35s, 199 commands, errors 0
 OAI/NumberTheory/Transcendence/Tensor/WireGeometry/Comparison.lean memory 2.3 free 12.9 hung 0 at 39s
 OAI/NumberTheory/Transcendence/Tensor/WireGeometry/Comparison.lean memory 5.6 free 9.0 hung 0 at 159s
+OAI/NumberTheory/Transcendence/Tensor/WireGeometry/Comparison.lean memory 5.6 free 9.0 hung 0 at 279s
