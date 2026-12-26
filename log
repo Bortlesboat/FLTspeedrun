@@ -51,3 +51,7 @@ OAI/NumberTheory/Beal/JetBounds/BoundedProbes.lean round 3 tokens 2855 -> 2813 (
 OAI/NumberTheory/Beal/JetBounds/BoundedProbes.lean OK saved 42 of 2855 after 4 rounds 58s
 OAI/M86.lean round 2 tokens 21639 -> 21178 (461) errors 2 changed 0 bad 1 lines 0 54s {'ok': 275, 'kept': 26, 'type written': 1, 'unused': 1, 'sections dropped': 10, 'types dropped': 20, 'merged': 68, 'from headers': 205, 'new variables': 6, 'shared names': 6, 'lines joined': 15, 'name lost': 2, 'swapped local names': 17}
      194 L2 theorem _root_.Cone.PriceModel.Body.gen_sum {«L»}  :: <(I := localVal') (h ·) rfl).change this.> Invalid argument name `I` for function  Hint: Perhaps you meant one of the following parameter names:   • `m`: I̵m̲   • `Z`: I̵Z̲   • `b`: I̵b̲   • `t`: I̵t̲   • `h`: I̵h̲   • `he`: I̵h̲e̲
+OAI/M86.lean round 3 tokens 21639 -> 21260 (379) errors 0 changed 0 bad 0 lines 0 40s {'ok': 275, 'kept': 26, 'type written': 1, 'unused': 1, 'sections dropped': 10, 'types dropped': 20, 'merged': 52, 'from headers': 205, 'new variables': 5, 'shared names': 5, 'lines joined': 17, 'name lost': 1, 'swapped local names': 1}
+OAI/M86.lean OK saved 379 of 21639 after 4 rounds 290s
+               total        used        free      shared  buff/cache   available
+Mem:              15           0           7           0           7          14
