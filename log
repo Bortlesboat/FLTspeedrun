@@ -131,3 +131,7 @@ files changed  55 files changed, 7198 insertions(+), 7914 deletions(-) tokens 52
 105s ⚠ [8986/8991] Built OAI.M41 (62s)
 120s ⚠ [8987/8991] Built OAI.NumberTheory.Transcendence.Tensor.Diagonal.SoupFast (39s)
 144s ⚠ [8988/8991] Built OAI.M40 (23s)
+164s ⚠ [8989/8991] Built OAI.M38 (20s)
+187s ⚠ [8990/8991] Built OAI.M31 (43s)
+188s error: build failed
+BUILD NOT OK 188 s
