@@ -16,3 +16,36 @@ trouble ['PowerPrice.expect_pen_le'] /mnt/w/cmd/mv.py", line 348, in block
                                  ^^^^^^^^^^^^^^^^^^
 ValueError: ']' is not in list
 
+OAI/M86.lean 10/301 commands 4596 -> 4533 (63) 169s {'fold typed': 33, 'this': 3, 'pattern let': 33, 'fold plain': 3, 'join': 4, 'pattern obtain': 4}
+OAI/M86.lean memory 2.3 free 12.8 hung 0 at 171s
+OAI/M86.lean 20/301 commands 6705 -> 6632 (73) 182s {'fold typed': 34, 'this': 4, 'pattern let': 36, 'fold plain': 3, 'join': 4, 'pattern obtain': 4, 'have small': 4, 'bullet': 1}
+OAI/M86.lean 30/301 commands 8774 -> 8689 (85) 186s {'fold typed': 35, 'this': 4, 'pattern let': 36, 'fold plain': 3, 'join': 7, 'pattern obtain': 4, 'have small': 4, 'bullet': 1, 'pattern intro': 3}
+OAI/M86.lean 40/301 commands 9978 -> 9881 (97) 188s {'fold typed': 35, 'this': 4, 'pattern let': 45, 'fold plain': 6, 'join': 7, 'pattern obtain': 4, 'have small': 4, 'bullet': 1, 'pattern intro': 3}
+OAI/M86.lean 50/301 commands 10795 -> 10698 (97) 189s {'fold typed': 35, 'this': 4, 'pattern let': 45, 'fold plain': 6, 'join': 7, 'pattern obtain': 4, 'have small': 4, 'bullet': 1, 'pattern intro': 3}
+OAI/M86.lean 60/301 commands 11473 -> 11368 (105) 192s {'fold typed': 35, 'this': 4, 'pattern let': 53, 'fold plain': 6, 'join': 7, 'pattern obtain': 4, 'have small': 4, 'bullet': 1, 'pattern intro': 3}
+OAI/M86.lean 70/301 commands 13477 -> 13354 (123) 194s {'fold typed': 35, 'this': 4, 'pattern let': 57, 'fold plain': 6, 'join': 7, 'pattern obtain': 4, 'have small': 4, 'bullet': 1, 'pattern intro': 6}
+OAI/M86.lean 80/301 commands 14071 -> 13944 (127) 194s {'fold typed': 35, 'this': 4, 'pattern let': 57, 'fold plain': 6, 'join': 7, 'pattern obtain': 4, 'have small': 4, 'bullet': 1, 'pattern intro': 6}
+OAI/M86.lean 90/301 commands 14601 -> 14474 (127) 194s {'fold typed': 35, 'this': 4, 'pattern let': 57, 'fold plain': 6, 'join': 7, 'pattern obtain': 4, 'have small': 4, 'bullet': 1, 'pattern intro': 6}
+OAI/M86.lean 100/301 commands 15057 -> 14930 (127) 195s {'fold typed': 35, 'this': 4, 'pattern let': 57, 'fold plain': 6, 'join': 7, 'pattern obtain': 4, 'have small': 4, 'bullet': 1, 'pattern intro': 6}
+OAI/M86.lean 110/301 commands 15475 -> 15348 (127) 195s {'fold typed': 35, 'this': 4, 'pattern let': 57, 'fold plain': 6, 'join': 7, 'pattern obtain': 4, 'have small': 4, 'bullet': 1, 'pattern intro': 6}
+OAI/M86.lean 120/301 commands 15848 -> 15720 (128) 195s {'fold typed': 35, 'this': 4, 'pattern let': 58, 'fold plain': 6, 'join': 7, 'pattern obtain': 4, 'have small': 4, 'bullet': 1, 'pattern intro': 6}
+OAI/M86.lean 130/301 commands 16224 -> 16095 (129) 196s {'fold typed': 35, 'this': 4, 'pattern let': 59, 'fold plain': 6, 'join': 7, 'pattern obtain': 4, 'have small': 4, 'bullet': 1, 'pattern intro': 6}
+OAI/M86.lean 140/301 commands 16639 -> 16510 (129) 196s {'fold typed': 35, 'this': 4, 'pattern let': 59, 'fold plain': 6, 'join': 7, 'pattern obtain': 4, 'have small': 4, 'bullet': 1, 'pattern intro': 6}
+OAI/M86.lean 150/301 commands 16949 -> 16820 (129) 196s {'fold typed': 35, 'this': 4, 'pattern let': 59, 'fold plain': 6, 'join': 7, 'pattern obtain': 4, 'have small': 4, 'bullet': 1, 'pattern intro': 6}
+OAI/M86.lean 160/301 commands 17289 -> 17160 (129) 196s {'fold typed': 35, 'this': 4, 'pattern let': 59, 'fold plain': 6, 'join': 7, 'pattern obtain': 4, 'have small': 4, 'bullet': 1, 'pattern intro': 6}
+OAI/M86.lean 170/301 commands 17569 -> 17440 (129) 197s {'fold typed': 35, 'this': 4, 'pattern let': 59, 'fold plain': 6, 'join': 7, 'pattern obtain': 4, 'have small': 4, 'bullet': 1, 'pattern intro': 6}
+OAI/M86.lean 180/301 commands 17842 -> 17713 (129) 197s {'fold typed': 35, 'this': 4, 'pattern let': 59, 'fold plain': 6, 'join': 7, 'pattern obtain': 4, 'have small': 4, 'bullet': 1, 'pattern intro': 6}
+OAI/M86.lean 190/301 commands 18100 -> 17971 (129) 197s {'fold typed': 35, 'this': 4, 'pattern let': 59, 'fold plain': 6, 'join': 7, 'pattern obtain': 4, 'have small': 4, 'bullet': 1, 'pattern intro': 6}
+OAI/M86.lean 200/301 commands 18349 -> 18220 (129) 197s {'fold typed': 35, 'this': 4, 'pattern let': 59, 'fold plain': 6, 'join': 7, 'pattern obtain': 4, 'have small': 4, 'bullet': 1, 'pattern intro': 6}
+OAI/M86.lean 210/301 commands 18615 -> 18486 (129) 197s {'fold typed': 35, 'this': 4, 'pattern let': 59, 'fold plain': 6, 'join': 7, 'pattern obtain': 4, 'have small': 4, 'bullet': 1, 'pattern intro': 6}
+OAI/M86.lean 220/301 commands 18830 -> 18701 (129) 197s {'fold typed': 35, 'this': 4, 'pattern let': 59, 'fold plain': 6, 'join': 7, 'pattern obtain': 4, 'have small': 4, 'bullet': 1, 'pattern intro': 6}
+OAI/M86.lean 230/301 commands 19026 -> 18897 (129) 197s {'fold typed': 35, 'this': 4, 'pattern let': 59, 'fold plain': 6, 'join': 7, 'pattern obtain': 4, 'have small': 4, 'bullet': 1, 'pattern intro': 6}
+OAI/M86.lean 240/301 commands 19220 -> 19091 (129) 197s {'fold typed': 35, 'this': 4, 'pattern let': 59, 'fold plain': 6, 'join': 7, 'pattern obtain': 4, 'have small': 4, 'bullet': 1, 'pattern intro': 6}
+OAI/M86.lean 250/301 commands 19384 -> 19255 (129) 197s {'fold typed': 35, 'this': 4, 'pattern let': 59, 'fold plain': 6, 'join': 7, 'pattern obtain': 4, 'have small': 4, 'bullet': 1, 'pattern intro': 6}
+OAI/M86.lean 260/301 commands 19579 -> 19450 (129) 197s {'fold typed': 35, 'this': 4, 'pattern let': 59, 'fold plain': 6, 'join': 7, 'pattern obtain': 4, 'have small': 4, 'bullet': 1, 'pattern intro': 6}
+OAI/M86.lean 270/301 commands 19723 -> 19594 (129) 197s {'fold typed': 35, 'this': 4, 'pattern let': 59, 'fold plain': 6, 'join': 7, 'pattern obtain': 4, 'have small': 4, 'bullet': 1, 'pattern intro': 6}
+OAI/M86.lean 280/301 commands 19884 -> 19755 (129) 197s {'fold typed': 35, 'this': 4, 'pattern let': 59, 'fold plain': 6, 'join': 7, 'pattern obtain': 4, 'have small': 4, 'bullet': 1, 'pattern intro': 6}
+OAI/M86.lean 290/301 commands 19992 -> 19863 (129) 197s {'fold typed': 35, 'this': 4, 'pattern let': 59, 'fold plain': 6, 'join': 7, 'pattern obtain': 4, 'have small': 4, 'bullet': 1, 'pattern intro': 6}
+OAI/M86.lean 300/301 commands 20085 -> 19956 (129) 197s {'fold typed': 35, 'this': 4, 'pattern let': 59, 'fold plain': 6, 'join': 7, 'pattern obtain': 4, 'have small': 4, 'bullet': 1, 'pattern intro': 6}
+OAI/M86.lean searched 301 of 301 commands: 20102 -> 19973 (129) in 197s gain {'fold typed': 35, 'this': 4, 'pattern let': 59, 'fold plain': 6, 'join': 7, 'pattern obtain': 4, 'have small': 4, 'bullet': 1, 'pattern intro': 6} undone {'fold typed': 1}
+    {'local': 572, 'local ms': 392282, 'try fold typed': 164, 'trouble': 1, 'try this': 10, 'try unused have': 60, 'try join': 47, 'try have small': 11, 'hit fold typed': 8, 'hit this': 4, 'full': 101, 'full ms': 225212, 'try fold plain': 20, 'try pattern let': 161, 'hit fold plain': 4, 'hit pattern let': 15, 'hit join': 3, 'block unusable': 4, 'no paths': 8, 'try pattern obtain': 63, 'hit pattern obtain': 1, 'time': 1, 'hit have small': 1, 'try bullet': 1, 'hit bullet': 1, 'try by exact': 2, 'try pattern rintro': 3, 'try pattern intro': 6, 'hit pattern intro': 2, 'undone': 1}
