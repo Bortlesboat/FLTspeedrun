@@ -94,3 +94,4 @@ OAI/M246.lean searched 29 of 29 commands: 7429 -> 7332 (97) in 2905s gain {'span
 OAI/M246.lean part 0 of 1 finished
 OAI/M40.lean: loaded in 33s, 345 commands, errors 0
 OAI/M40.lean memory 2.8 free 12.4 hung 0 at 37s
+OAI/M40.lean memory 5.5 free 9.3 hung 0 at 157s
