@@ -13,3 +13,9 @@ OAI/NumberTheory/Beal/Profile/RasterDensity.lean 40/93 commands 2593 -> 2532 (61
 OAI/NumberTheory/Beal/Profile/RasterDensity.lean 50/93 commands 2864 -> 2796 (68) 597s {'span': 19, 'drop step': 10, 'proof': 11, 'this': 1, 'header': 11, 'hint grind': 13, 'header proof': 3}
 OAI/NumberTheory/Beal/Profile/RasterDensity.lean 60/93 commands 3082 -> 3008 (74) 615s {'span': 19, 'drop step': 10, 'proof': 11, 'this': 1, 'header': 15, 'hint grind': 13, 'header proof': 5}
 OAI/NumberTheory/Beal/Profile/RasterDensity.lean 70/93 commands 3274 -> 3191 (83) 631s {'span': 19, 'drop step': 10, 'proof': 11, 'this': 1, 'header': 24, 'hint grind': 13, 'header proof': 5}
+OAI/NumberTheory/Beal/Profile/RasterDensity.lean memory 4.9 free 9.4 hung 0 at 639s
+OAI/NumberTheory/Beal/Profile/RasterDensity.lean 80/93 commands 3447 -> 3363 (84) 646s {'span': 19, 'drop step': 10, 'proof': 11, 'this': 1, 'header': 25, 'hint grind': 13, 'header proof': 5}
+OAI/NumberTheory/Beal/Profile/RasterDensity.lean 90/93 commands 3569 -> 3478 (91) 653s {'span': 19, 'drop step': 10, 'proof': 11, 'this': 1, 'header': 32, 'hint grind': 13, 'header proof': 5}
+OAI/NumberTheory/Beal/Profile/RasterDensity.lean searched 93 of 93 commands: 3595 -> 3504 (91) in 653s gain {'span': 19, 'drop step': 10, 'proof': 11, 'this': 1, 'header': 32, 'hint grind': 13, 'header proof': 5} undone {'hint exact': 1, 'close tauto': 1, 'close simpa': 3, 'close norm_num': 1, 'close infer_instance': 1}
+    {'local': 17605, 'local ms': 853475, 'search': 171, 'search ms': 454084, 's closers': 832, 'span ok': 102, 'span': 31722, 's spans': 159, 's proofs': 248, 's drop': 14, 'tclose': 2563, 'tclose ms': 148728, 'span full no': 69, 'proof hit': 10, 'full': 22987, 'full ms': 1765469, 's header': 487, 'item unusable': 2, 'time': 2, 'search hit': 1, 'undone': 7, 'header unusable': 1}
+OAI/NumberTheory/Beal/Profile/RasterDensity.lean part 0 of 1 finished
