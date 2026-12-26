@@ -1,2 +1,2 @@
-export GOLF_LOGS=$OUT/logs; mkdir -p $GOLF_LOGS $OUT/ctx; export PATH=$HOME/.elan/bin:$PATH
-xargs -P 4 -n 1 timeout 900 python3 -u dump.py $OUT/ctx < files.txt
+export GOLF_LOGS=$OUT/logs; mkdir -p $GOLF_LOGS; export PATH=$HOME/.elan/bin:$PATH
+timeout 100 python3 -u t4.py OAI/NumberTheory/Transcendence/Shared/SpectralBooks/Fermion.lean
