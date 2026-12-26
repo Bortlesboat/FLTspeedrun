@@ -1,113 +1,11 @@
-pkill: killing pid 864 failed: Operation not permitted
-pkill: killing pid 1248 failed: Operation not permitted
 
-real	0m3.747s
-user	0m2.735s
-sys	0m1.264s
+real	0m4.131s
+user	0m2.838s
+sys	0m1.562s
 == OAI.M274.lean
-OAI.M274.lean:62:102: error: could not synthesize default value for parameter 'h' using tactics
-OAI.M274.lean:62:102: error: unsolved goals
-case left
-K : Type
-inst✝⁴ : NFld «K»
-q : ℕ
-A J : Type
-inst✝³ : Fintype A
-inst✝² : DecidableEq A
-inst✝¹ : Fintype «J»
-s : Nat.SweepData «K» q A «J»
-g : OAI.NumberTheory.Beal.Rate
-v : FinPlace «K»
-κ : ℝ
-L₁ : v.ScaledModel κ
-r : L₁.SweepPack s.P.angle.cut g.sweepDataSpan (g.r 12000)
-inst✝ : L₁.WindowLaws
-hs : s.Valid g
-W : L₁.series.World
-x : «W».Val fun x => s.P.Assign
-hx : «W».Sees r.sweepDataTags.markers x
-a : A
-j : «J»
-ha : j ∈ s.labels a
-x✝ : ℝ
-hd : x✝ ∈ Set.Icc s.base (g.r 12000)
-i : Fin q
-⊢ 4 * g.r 12000 ≤ g.r (?m.295 hx ha x✝ hd i)
-OAI.M274.lean:62:102: error: could not synthesize default value for parameter 'h'' using tactics
-OAI.M274.lean:62:102: error: Expected type must not contain metavariables
-  ?m.295 hx ha x✝ hd i ≤ 200000
-OAI.M274.lean:92:35: warning: Variable name `σ` is not explicitly referenced.
-
-Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
-  [apply] _σ
-
-Note: This linter can be disabled with `set_option linter.unusedVariables false`
-OAI.M274.lean:92:37: warning: Variable name `a` is not explicitly referenced.
-
-Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
-  [apply] _a
-
-Note: This linter can be disabled with `set_option linter.unusedVariables false`
-OAI.M274.lean:340:12: error: could not synthesize default value for parameter 'h' using tactics
-OAI.M274.lean:340:12: error: unsolved goals
-case left
-K : Type
-inst✝³ : NFld «K»
-inst✝² : IsGalois ℚ «K»
-inst✝¹ : Profiles
-inst✝ : JetAPI «K»
-S : WindowPrice.System «K»
-hN : BddAbove ((fun v => ↑v.resPrime) '' {x | ¬(Place.fin x).abv ↑(NumberField.discr «K») = 1})
-C : ℝ := ⋯
-this✝¹ : Filter.Tendsto (fun g => Real.exp (2 * g.r 70000)) Filter.atTop Filter.atTop
-g : OAI.NumberTheory.Beal.Rate
-hg : ↑(Exists.choose hN) ≤ Real.exp (2 * g.r 70000)
-hc : 4 * «C» ≤ Real.exp (2 * g.r 70000)
-hK : ↑(Module.finrank ℚ «K») ≤ g.r 1
-hent : Real.SweepEntropy «K» (g.r 11)
-hx : 1 ≤ Real.exp (2 * g.r 70000)
-p : ℕ
-p₂ : Nat.Prime «p» ∧ ⌊Real.exp (2 * g.r 70000)⌋₊ < «p» ∧ «p» ≤ 2 * ⌊Real.exp (2 * g.r 70000)⌋₊
-this✝ : Fact (Nat.Prime «p»)
-v : FinPlace «K»
-hv : ↑v.resPrime = «p»
-this : 0 ≤ Real.exp (2 * g.r 70000)
-hh : Real.exp (2 * g.r 70000) < ↑↑v.resPrime
-σ : «K» →+* ℂ
-z : Nat.ModO «K» (↑v.resPrime ^ 2)
-⊢ 3 * (2 * g.r 70000) ≤ g.r ?m.2958
-OAI.M274.lean:340:12: error: could not synthesize default value for parameter 'h'' using tactics
-OAI.M274.lean:340:12: error: Expected type must not contain metavariables
-  ?m.2958 ≤ 490000
-OAI.M274.lean:337:22: error: unsolved goals
-K : Type
-inst✝³ : NFld «K»
-inst✝² : IsGalois ℚ «K»
-inst✝¹ : Profiles
-inst✝ : JetAPI «K»
-S : WindowPrice.System «K»
-hN : BddAbove ((fun v => ↑v.resPrime) '' {x | ¬(Place.fin x).abv ↑(NumberField.discr «K») = 1})
-C : ℝ := (RingOfIntegers.basis «K»).repConstant
-this✝¹ : Filter.Tendsto (fun g => Real.exp (2 * g.r 70000)) Filter.atTop Filter.atTop
-g : OAI.NumberTheory.Beal.Rate
-hg : ↑(Exists.choose hN) ≤ Real.exp (2 * g.r 70000)
-hc : 4 * «C» ≤ Real.exp (2 * g.r 70000)
-hK : ↑(Module.finrank ℚ «K») ≤ g.r 1
-hent : Real.SweepEntropy «K» (g.r 11)
-hx : 1 ≤ Real.exp (2 * g.r 70000)
-p : ℕ
-p₂ : Nat.Prime «p» ∧ ⌊Real.exp (2 * g.r 70000)⌋₊ < «p» ∧ «p» ≤ 2 * ⌊Real.exp (2 * g.r 70000)⌋₊
-this✝ : Fact (Nat.Prime «p»)
-v : FinPlace «K»
-hv : ↑v.resPrime = «p»
-this : 0 ≤ Real.exp (2 * g.r 70000)
-hh : Real.exp (2 * g.r 70000) < ↑↑v.resPrime
-σ : «K» →+* ℂ
-z : Nat.ModO «K» (↑v.resPrime ^ 2)
-⊢ 3 * (2 * g.r 70000) ≤ g.r 490000
-OAI.M274.lean:372:56: error: could not synthesize default value for parameter 'h' using tactics
-OAI.M274.lean:372:56: error: unsolved goals
-case left
+OAI.M274.lean:574:8: error: could not synthesize default value for parameter 'h' using tactics
+OAI.M274.lean:574:8: error: unsolved goals
+case left.hx.hy.hy.h.a
 K : Type
 inst✝⁷ : NFld «K»
 inst✝⁶ : IsGalois ℚ «K»
@@ -116,7 +14,7 @@ inst✝⁴ : JetAPI «K»
 S : WindowPrice.System «K»
 hN : BddAbove ((fun v => ↑v.resPrime) '' {x | ¬(Place.fin x).abv ↑(NumberField.discr «K») = 1})
 C : ℝ := ⋯
-this✝⁴ : Filter.Tendsto (fun g => Real.exp (2 * g.r 70000)) Filter.atTop Filter.atTop
+this✝⁵ : Filter.Tendsto (fun g => Real.exp (2 * g.r 70000)) Filter.atTop Filter.atTop
 g : OAI.NumberTheory.Beal.Rate
 hg : ↑(Exists.choose hN) ≤ Real.exp (2 * g.r 70000)
 hc : 4 * «C» ≤ Real.exp (2 * g.r 70000)
@@ -125,3 +23,60 @@ hent : Real.SweepEntropy «K» (g.r 11)
 hx : 1 ≤ Real.exp (2 * g.r 70000)
 p : ℕ
 p₂ : Nat.Prime «p» ∧ ⌊Real.exp (2 * g.r 70000)⌋₊ < «p» ∧ «p» ≤ 2 * ⌊Real.exp (2 * g.r 70000)⌋₊
+this✝⁴ : Fact (Nat.Prime «p»)
+v : FinPlace «K»
+hv : ↑v.resPrime = «p»
+this✝³ : 0 ≤ Real.exp (2 * g.r 70000)
+hh : Real.exp (2 * g.r 70000) < ↑↑v.resPrime
+hp : g.PrimeOK v
+q : ℕ
+A J : Type
+inst✝³ : Fintype A
+inst✝² : DecidableEq A
+inst✝¹ : Nonempty A
+inst✝ : Fintype «J»
+s : Nat.SweepData «K» q A «J»
+localDepth : ∀ (a : A), s.depth a = s.h a + max (s.base - s.h a) 0
+this✝² : 0 < q
+this✝¹ : 0 < s.P.angle.ω
+this✝ : 0 < ↑q * s.P.angle.ω * ↑(Fintype.card A)
+κ : ℝ
+hk : κ ∈ Set.Ioi 0
+L : v.ScaledModel κ
+r : «L».SweepPack s.P.angle.cut g.sweepDataSpan (g.r 12000)
+localVal : ℝ := ⋯
+c : ℝ := ⋯
+H : ℝ := ⋯
+e : ℝ := ⋯
+ht : s.base ≤ s.top
+this : Real.exp localVal ≤ g.r (-10000000000)
+q_pos✝ : 0 < q
+angle✝ : s.P.angle.η = g.r (-1000000000)
+tame✝ : ∀ (a : A), s.P.stage.Tame (s.P.leaf a) (g.r 10)
+width✝ : ∀ (a : A), (s.P.leaf a).width ∈ Set.Icc (g.r 490000) (g.r 510000)
+base✝ : s.base ∈ Set.Icc 0 (g.r 12000)
+depth✝ : ∀ (a : A), s.h a ≤ g.r 12000
+top✝ : s.top = g.r 200000
+slots✝ : ∀ (a : A), s.slots a = ∑ j, if a ∈ (s.reb j).active then {(s.reb j).slot} else 0
+rebate✝ : ∀ (j : «J»), (s.reb j).Valid s.B s.h
+freq_lo✝ : ∀ (j : «J»), Real.exp (-g.r 70000) ≤ (s.reb j).slot.band.lo
+freq_hi✝ : ∀ (j : «J»), (s.reb j).slot.band.hi ≤ Real.exp (g.r 70000)
+apart✝ :
+  ∀ (j «k» : «J»),
+    j ≠ «k» →
+      (s.reb j).slot.band = (s.reb «k»).slot.band ∧ (s.reb j).slot.σ ≠ (s.reb «k»).slot.σ ∨
+        (s.reb j).slot.band.hi ≤ (s.reb «k»).slot.band.lo ∨ (s.reb «k»).slot.band.hi ≤ (s.reb j).slot.band.lo
+count✝ : Fintype.card «J» ≤ g.n 12000
+diag✝ : ∀ (σ : «K» →+* ℂ) (a : A), s.lo σ a a = 1
+tri✝ : ∀ (σ : «K» →+* ℂ) (a b : A), s.lo σ a b ≠ 0 → a = b ∨ s.rank b < s.rank a ∧ s.h a ≤ s.h b
+norm_sq✝ :
+  ∀ (σ : «K» →+* ℂ) (a : A),
+    ∑ b, ‖(s.lo σ * s.B.map fun x => σ ↑x) a b‖ ^ 2 * Real.exp (2 * (2 * (s.P.leaf b).width)) ≤ Real.exp (2 * s.len σ a)
+total✝ : ∀ (σ : «K» →+* ℂ), ∑ a, s.len σ a = ∑ a, 2 * (s.P.leaf a).width
+len✝ : ∀ (σ : «K» →+* ℂ) (a : A), s.len σ a ∈ Set.Icc 0 (g.r 600000)
+mean✝ : 𝔼 a, s.h a ≤ s.base + g.r 6000
+tail✝ : 𝔼 a, max (s.base - s.h a) 0 ≤ g.r (-9000000)
+⊢ Real.exp (2 * g.r 70000) ≤ 6 * s.P.angle.η
+real	0m21.136s
+user	0m23.567s
+sys	0m1.338s
