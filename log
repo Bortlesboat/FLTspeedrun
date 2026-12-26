@@ -73,3 +73,26 @@ but is expected
      1 expand: #:# Application type mismatch: The argument
   Nat.cast_ne_zero.mpr (Nat.Prime.ne_z
      1 prefix
+OAI/M83.lean decls 186 ok 181 model-bad 0 tries 45 dropped-type tokens 297 load 37s work 13s
+     2 expand: #:# Application type mismatch: The argument
+  i
+has type
+  ?m.#
+but is expected to
+     1 expand: #:# Type mismatch
+  c
+has type
+  ∀ a ∈ «S», s.temp a ≤ c✝
+of sort `Prop` but is ex
+     1 expand: changed Eq.mass_add OLD [['I', #, [], 'Cone.Sector'], ['J', #, [], 'Cone.Sector'],
+     1 expand: changed Cone.PriceModel.bodyView_mono OLD [['X', #, [], 'Type'], ['L', #, [], 'Con
+OAI/NumberTheory/Transcendence/Tensor/Diagonal/SoupFast.lean decls 493 ok 487 model-bad 0 tries 17 dropped-type tokens 417 load 153s work 8s
+     1 expand: changed Function.tab_reindex OLD [['I', #, [], 'Type u_#'], ['J', #, [], 'Type u_#
+     1 expand: changed Eq.exists_tab_of_map_eq OLD [['I', #, [], 'Type u_#'], ['X', #, [], 'Type 
+     1 expand: #:# Type mismatch
+  w'
+has type
+  s.Small n «w»
+of sort `Prop` but is expected to 
+     1 expand: missing Prod.mk.hinj
+     1 prefix
