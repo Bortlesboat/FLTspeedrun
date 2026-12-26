@@ -89,3 +89,6 @@ OAI/M246.lean memory 5.7 free 9.1 hung 0 at 2429s
 OAI/M246.lean memory 5.7 free 9.1 hung 0 at 2549s
 OAI/M246.lean memory 5.7 free 9.2 hung 0 at 2669s
 OAI/M246.lean memory 5.7 free 9.2 hung 0 at 2789s
+OAI/M246.lean searched 29 of 29 commands: 7429 -> 7332 (97) in 2905s gain {'span': 41, 'proof': 27, 'close tauto': 3, 'header': 18, 'close omega': 1, 'close contradiction': 1, 'close grind': 6} undone {'span': 20, 'close grind': 1, 'close simp_all': 2, 'proof': 4, 'hint exact': 1, 'hint grind': 1}
+    {'local': 96852, 'local ms': 6179214, 'search': 713, 'search ms': 1519418, 'search hit': 1, 's closers': 3594, 'span ok': 280, 'span': 71726, 's spans': 941, 'tclose': 12155, 'tclose ms': 2314740, 's proofs': 1058, 's drop': 117, 'proof hit': 41, 'span full no': 104, 'item unusable': 9, 'full': 12010, 'full ms': 2481096, 's header': 374, 'undone': 29, 'header unusable': 1}
+OAI/M246.lean part 0 of 1 finished
