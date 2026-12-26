@@ -48,3 +48,5 @@ OAI/NumberTheory/Transcendence/Shared/SpectralBooks/Fermion.lean memory 5.0 free
 OAI/NumberTheory/Transcendence/Shared/SpectralBooks/Fermion.lean memory 5.0 free 8.5 hung 0 at 1851s
 OAI/NumberTheory/Transcendence/Shared/SpectralBooks/Fermion.lean memory 5.0 free 8.5 hung 0 at 1971s
 OAI/NumberTheory/Transcendence/Shared/SpectralBooks/Fermion.lean memory 5.1 free 8.5 hung 0 at 2091s
+OAI/NumberTheory/Transcendence/Shared/SpectralBooks/Fermion.lean memory 5.1 free 8.5 hung 0 at 2211s
+OAI/NumberTheory/Transcendence/Shared/SpectralBooks/Fermion.lean 10/98 commands 3007 -> 2857 (150) 2223s {'hint grind': 20, 'span': 76, 'proof': 19, 'hint apply': 4, 'hint simp_all': 3, 'drop step': 8, 'close grind': 11, 'header': 2, 'close simpa': 2, 'close norm_num': 2, 'close linarith': 2}
