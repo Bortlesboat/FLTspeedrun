@@ -30,3 +30,5 @@ OAI/M208.lean memory 4.8 free 9.4 hung 0 at 2935s
 OAI/M208.lean memory 4.8 free 9.4 hung 0 at 3055s
 OAI/M208.lean memory 4.8 free 9.4 hung 0 at 3175s
 OAI/M208.lean memory 4.8 free 9.4 hung 0 at 3295s
+OAI/M208.lean memory 4.8 free 9.4 hung 0 at 3415s
+OAI/M208.lean 20/55 commands 6123 -> 5954 (169) 3420s {'close grind': 7, 'span': 76, 'proof': 49, 'drop step': 12, 'hint apply': 5, 'header': 9, 'hint simp_all': 15}
