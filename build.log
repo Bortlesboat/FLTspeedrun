@@ -1581,3 +1581,114 @@ Note: This linter can be disabled with `set_option linter.unusedVariables false`
 warning: OAI/NumberTheory/Beal/Profile/Saturation.lean:36:0: Definition `Set.IsBand.saturationRadial` is a proposition; use `theorem` instead of `def`
 
 Note: This linter can be disabled with `set_option linter.defProp false`
+⚠ [8953/8986] Built OAI.NumberTheory.ExtendedRiemannHypothesis.Price.Envelope.Close (97s)
+info: OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Envelope/Close.lean:57:0: Error in Linarith.normalizeDenominatorsLHS: Expr.rewrite may not produce subgoals.
+warning: OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Envelope/Close.lean:75:4: Unused tactic linter: `push_cast` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+info: OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Envelope/Close.lean:162:2: Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+warning: OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Envelope/Close.lean:156:53: This simp argument is unused:
+  ite_mul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Prod.ext_iff, funext_iff, Finset.prod_boole, ite_and]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Envelope/Close.lean:156:71: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Envelope/Close.lean:374:0: Definition `Flat.Cap.bits_mul` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Envelope/Close.lean:587:0: Definition `Function.OrbitCone.le` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Envelope/Close.lean:620:0: Definition `Eq.orbitConeStep` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Envelope/Close.lean:706:0: Definition `Function.OrbitCone.extract` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Envelope/Close.lean:772:0: Definition `AbsoluteValue.FlexPrice.rate_map` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Envelope/Close.lean:775:0: Definition `AbsoluteValue.FlexPrice.rate_map_mul` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Envelope/Close.lean:779:0: Definition `AbsoluteValue.FlexPrice.rate_pull` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Envelope/Close.lean:799:4: try 'simp' instead of 'simpa'
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+warning: OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Envelope/Close.lean:816:0: Definition `Layout.q_upper` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Envelope/Close.lean:885:22: Variable name `x` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _x
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Envelope/Close.lean:886:0: Definition `AbsoluteValue.logSup_le` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Envelope/Close.lean:1646:8: This simp argument is unused:
+  Fintype.card_fun
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Schanuel.Cube.Batch.cubeBudget, mul_assoc]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Envelope/Close.lean:1993:0: Definition `Function.Price.Tower.grows_project` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+⚠ [8954/8986] Built OAI.M41 (95s)
+warning: OAI/M41.lean:557:2: try 'simp' instead of 'simpa'
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+warning: OAI/M41.lean:781:75: Variable name `n` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _n
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: OAI/M41.lean:781:0: Definition `Nat.tendsto_div_const` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/M41.lean:972:14: This simp argument is unused:
+  nsmul_eq_mul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [m]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: OAI/M41.lean:1171:71: This simp argument is unused:
+  and_assoc
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [q, cost.1, Patch.Space.Strand.Ok, Patch.send_inj.eq_iff, and_comm, and_left_comm, eq_comm]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: OAI/M41.lean:1173:71: This simp argument is unused:
+  this
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [c, cost.2, Finset.sum_insert hi, Nat.Edge.inc, Nat.patchHit]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: OAI/M41.lean:1297:47: This simp argument is unused:
+  (Nat.succ_pos _).ne'
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [this, hi]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: OAI/M41.lean:1355:17: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
