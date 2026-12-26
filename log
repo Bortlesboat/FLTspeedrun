@@ -162,3 +162,5 @@ OAI/NumberTheory/Transcendence/Schanuel/TensorHeight/Signs.lean round 13 tokens 
      315 L13 abbrev _root_.RingHom.placeAbove v := {«w» // Plac :: changed RingHom.placeAbove OLD {}K {}L []inst []inst ()i ()v NEW {}K {}L []inst []inst ()i ()v WHY concl Type.{u_2} || Sort.{max 1 (succ u_2)}
      322 L13 abbrev _root_.RingHom.finPlaceAbove v := {«w» // F :: changed RingHom.finPlaceAbove OLD {}K {}L []inst []inst ()i ()v NEW {}K {}L []inst []inst ()i ()v WHY concl Type.{u_2} || Sort.{max 1 (succ u_2)}
 OAI/NumberTheory/Transcendence/Schanuel/TensorHeight/Signs.lean NOT OK saved 0 of 13745 after 14 rounds 591s
+OAI/M264.lean round 10 tokens 15000 -> 14940 (60) errors 2 changed 0 bad 1 lines 0 72s {'ok': 110, 'kept': 39, 'sections dropped': 4, 'merged': 3, 'from headers': 53, 'new variables': 1, 'lines joined': 7, 'name lost': 9}
+     50 L9 theorem _root_.FinPlace.Candidates.encode: FinPlac :: <s.vec x i - s.vec y i) = 0 := by simp> unsolved goals K : Type inst✝¹ : Field «K» inst✝ : NumberField «K» q₁ : ℕ v₃ : FinPlace «K» B₁ L W C₁ : ℝ d₁ : ℕ s : v₃.Candidates B₁ «L» «W» C₁ q₁ d₁ hB : 0 ≤ B₁ hL : 2 < «L» hC : 0 ≤ C₁ hshort : 2 *
