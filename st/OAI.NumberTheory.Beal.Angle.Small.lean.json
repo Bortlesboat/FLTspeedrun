@@ -1,0 +1,1 @@
+{"err": 0, "used": {"add_zero": [19], "div_pos_iff_of_pos_right": [19], "zero_div": [19], "sub_zero": [19], "sub_self": [19], "Nat.ofNat_pos": [19], "Lean.Grind.Semiring.one_mul": [31, 33, 34, 35, 51, 54, 55, 56], "add_self_div_two": [40], "neg_div": [40], "even_two": [40], "Even.all": [40], "Even.neg_pow": [40], "sub_neg_eq_add": [40], "Lean.Grind.iff_eq": [55, 56, 56]}}

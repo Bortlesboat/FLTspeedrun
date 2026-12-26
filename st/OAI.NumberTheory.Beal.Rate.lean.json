@@ -1,0 +1,1 @@
+{"err": 0, "used": {"Nat.cast_lt": [41], "Nat.cast_one": [41], "r_eq": [54, 55, 58], "eq_self": [54, 55, 58, 74], "zpow_neg": [55], "zpow_mul": [58], "n_eq": [74], "pow_add": [74], "r_neg": [110], "Function.comp_def": [110], "inv_inv": [110]}}

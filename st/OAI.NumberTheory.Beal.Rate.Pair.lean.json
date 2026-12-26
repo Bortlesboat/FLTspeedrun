@@ -1,0 +1,1 @@
+{"err": 0, "used": {"beq_iff_eq": [103], "ite_eq_left": [104], "ite_eq_right": [104], "Nat.cast_nonneg": [104], "Nat.one_le_cast": [104], "neg_le_neg_iff": [104], "and_true": [104], "Left.neg_nonpos_iff": [104], "true_and": [104], "L_zero": [104], "Nat.cast_le_one": [104], "Nat.cast_nonpos": [104], "Nat.le_zero_eq": [105, 108], "Nat.cast_ofNat": [106], "Nat.cast_le": [106]}}

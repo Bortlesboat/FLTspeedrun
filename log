@@ -53,3 +53,17 @@ OAI/NumberTheory/Beal/ScaledModel/ProfileClosure.lean errors 0 names 71 13 s
 FLT/Terms.lean errors 0 names 0 9 s
 OAI/NumberTheory/Beal/JetBounds/Taper.lean errors 0 names 48 20 s
 OAI/NumberTheory/Beal/Rate/Tactic.lean errors 0 names 0 4 s
+OAI/NumberTheory/Transcendence/Tensor/Diagonal/DiskRouting.lean errors 0 names 203 57 s
+OAI/NumberTheory/Beal/WindowPrice/Existence.lean errors 0 names 174 37 s
+OAI/NumberTheory/Transcendence/Tensor/Diagonal/Bound.lean errors 0 names 0 3 s
+OAI/NumberTheory/Beal/PowerPrice/Zoom.lean errors 0 names 155 18 s
+OAI/NumberTheory/Beal/Profile/Saturation.lean errors 0 names 119 18 s
+OAI/NumberTheory/Transcendence/Tensor/Diagonal/BoundCore.lean errors 0 names 16 2 s
+OAI/NumberTheory/Beal/Rate.lean errors 0 names 11 2 s
+OAI/M74.lean errors 0 names 140 30 s
+OAI/NumberTheory/Beal/Rate/Upper.lean errors 0 names 35 4 s
+OAI/NumberTheory/Beal/Rate/Pair.lean errors 0 names 15 2 s
+OAI/NumberTheory/Transcendence/Tensor/Diagonal/Scale.lean errors 0 names 0 1 s
+OAI/NumberTheory/Beal/Mean/Refine.lean errors 0 names 61 32 s
+OAI/NumberTheory/Beal/Rate/Ladder.lean errors 0 names 9 2 s
+OAI/NumberTheory/Beal/Angle/Small.lean errors 0 names 14 9 s

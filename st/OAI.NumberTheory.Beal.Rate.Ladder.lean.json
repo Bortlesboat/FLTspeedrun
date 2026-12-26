@@ -1,0 +1,1 @@
+{"err": 0, "used": {"eq_self": [12, 24, 25], "Int.cast_ofNat": [12, 43], "Int.cast_zero": [24], "zero_mul": [24], "exp_zero": [24], "exp_neg": [25], "neg_mul": [25], "Int.cast_neg": [25], "ne_eq": [43]}}
