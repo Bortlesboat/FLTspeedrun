@@ -28,3 +28,4 @@ lemmas in sight 323 switchable 323 commands 30 17s []
 OAI/NumberTheory/Beal/WindowPrice/Recession.lean SD done 30 of 30 needs 50 with a stand-in 4 {'tests': 655} 334s
 OAI/NumberTheory/Beal/WindowProtocol/Main.lean loaded 25 s 56 commands, errors 0
 lemmas in sight 328 switchable 328 commands 9 27s []
+OAI/NumberTheory/Beal/WindowProtocol/Main.lean SD done 9 of 9 needs 7 with a stand-in 2 {'tests': 148} 231s
