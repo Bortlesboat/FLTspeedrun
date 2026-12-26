@@ -6,3 +6,4 @@ lemmas in sight 332 switchable 332 commands 46 44s []
 OAI/M278.lean SD done 46 of 46 needs 8 with a stand-in 1 {'tests': 214} 529s
 OAI/NumberTheory/Beal/Cone/PriceModel.lean loaded 18 s 232 commands, errors 0
 lemmas in sight 97 switchable 97 commands 56 18s []
+OAI/NumberTheory/Beal/Cone/PriceModel.lean SD done 56 of 56 needs 49 with a stand-in 32 {'tests': 656} 135s
