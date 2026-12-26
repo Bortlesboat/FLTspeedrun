@@ -24,3 +24,6 @@ OAI/NumberTheory/Transcendence/Tensor/WireGeometry/Crossing.lean theorems 2 read
 OAI/NumberTheory/Beal/ScaledModel/ProfileClosure.lean theorems 22 read 13 failed [] 31 s
 OAI/NumberTheory/Beal/SectorTap/Tile.lean theorems 15 read 9 failed [] 65 s
 OAI/NumberTheory/Beal/Cyclic/Bridge.lean theorems 1 read 0 failed [] 137 s
+OAI/NumberTheory/Beal/Degree/ExposedDeterminant.lean theorems 5 read 1 failed [] 60 s
+OAI/NumberTheory/Beal/JetBounds/Taper.lean theorems 19 read 12 failed [] 52 s
+OAI/NumberTheory/Beal/Mean/Refine.lean theorems 25 read 18 failed [] 70 s
