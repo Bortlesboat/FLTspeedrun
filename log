@@ -13,3 +13,5 @@ files changed  56 files changed, 7200 insertions(+), 7917 deletions(-) tokens 54
 67s ⚠ [8938/8991] Built OAI.M83 (13s)
 74s ✔ [8939/8991] Built OAI.M74 (19s)
 74s ⚠ [8940/8991] Built OAI.NumberTheory.Beal.Gauss.Sign (20s)
+99s ⚠ [8941/8991] Built OAI.M86 (24s)
+111s ⚠ [8942/8991] Built OAI.NumberTheory.Beal.Sensor.Trajectory (12s)
