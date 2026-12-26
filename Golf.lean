@@ -500,6 +500,56 @@ def identsJson (ts : Array TNode) : IO Json := do
       out := out.push <| Json.arr #[x, y, c, hd, p, t.ti.isBinder]
   return Json.arr out
 
+/-- For each place (start, end, constant) of the text: the largest application of that constant around it,
+with the names and brackets of its parameters and the arguments as they are there. -/
+def usesJson (r : Recorded) (spots : Array (Nat × Nat × Name)) : IO Json := do
+  let mut out := #[]
+  for (a, b, n) in spots do
+    let mut best : Option (Nat × Nat × TNode × Expr) := none
+    for t in r.terms ++ r.idents do
+      let (x, y) := rng t.ti.stx
+      if x ≤ a && b ≤ y then
+        let e ← within t.ci t.ci.mctx t.ti.lctx 20000 (do
+          let e ← instantiateMVars t.ti.expr
+          return e.consumeMData.headBeta.consumeMData)
+        if let .ok e := e then
+          if e.getAppFn.isConstOf n then
+            let better := match best with
+              | none => true
+              | some (x', y', _, e') => y - x > y' - x' || (y - x == y' - x' && e.getAppNumArgs > e'.getAppNumArgs)
+            if better then best := some (x, y, t, e)
+    match best with
+    | none => out := out.push Json.null
+    | some (x, y, t, e) =>
+      let j ← within t.ci t.ci.mctx t.ti.lctx 200000 (do
+        let mut ps : Array (String × Nat) := #[]
+        let mut ty := (← getConstInfo n).type
+        repeat
+          match ty with
+          | .forallE m _ c bi =>
+            ps := ps.push (m.eraseMacroScopes.toString, match bi with | .default => 0 | .implicit => 1 | .strictImplicit => 2 | .instImplicit => 3)
+            ty := c
+          | .mdata _ c => ty := c
+          | _ => break
+        let mut js := #[]
+        let args := e.getAppArgs
+        for h : i in [0:args.size] do
+          let v := (← instantiateMVars args[i]).consumeMData
+          let (nm, k) := ps[i]?.getD ("", 0)
+          if v.isFVar then
+            let d ← v.fvarId!.getDecl
+            js := js.push (Json.arr #[nm, k, (1 : Nat), toString d.userName.eraseMacroScopes, d.userName.hasMacroScopes])
+          else
+            let s ← try ppE v catch _ => pure "?"
+            js := js.push (Json.arr #[nm, k, (0 : Nat), s, v.hasExprMVar])
+        let ns := (← getLCtx).foldl (init := #[]) fun ns d => if d.isImplementationDetail then ns else ns.push (Json.str (toString d.userName.eraseMacroScopes))
+        return Json.mkObj [("a", x), ("b", y), ("kind", t.ti.stx.getKind.toString), ("args", Json.arr js), ("np", ps.size), ("ctx", Json.arr ns),
+          ("exp", t.ti.expectedType?.isSome)])
+      match j with
+      | .ok j => out := out.push j
+      | .error e => out := out.push (Json.str e)
+  return Json.arr out
+
 structure FileState where
   input : String
   cmds : Array Cmd
@@ -679,6 +729,17 @@ unsafe def main (args : List String) : IO Unit := do
           return Json.mkObj [("ok", true), ("ms", ms), ("steps", stepsJson r.steps), ("terms", ← proofTerms r.terms),
             ("idents", ← identsJson r.idents), ("tree", treeJson stx)]
         else return Json.mkObj [("ok", false), ("ms", ms), ("err", toJson errs)]
+    | "uses" =>             -- where constants are used in the text given to `base`
+      let r := (← recs.get).getD (nat "i") {}
+      let sp := (j.getObjValAs? (Array (Nat × Nat × String)) "spots").toOption.getD #[]
+      bg (nat "id") do
+        return Json.mkObj [("ok", true), ("uses", ← usesJson r (sp.map fun (a, b, n) => (a, b, n.toName)))]
+    | "sig" =>
+      let some c := f.cmds[nat "i"]? | say (Json.mkObj [("id", nat "id"), ("ok", false)]); continue
+      bg (nat "id") do
+        let mut out := #[]
+        for k in c.consts do out := out.push (Json.mkObj [("name", k.name.toString), ("args", ← argsOf c.after.env k.type)])
+        return Json.mkObj [("ok", true), ("sigs", Json.arr out)]
     | "forget" =>
       let i := nat "i"
       bases.modify (·.erase i); recs.modify (·.erase i); keys.modify (·.filter fun k _ => k.1 != i)
