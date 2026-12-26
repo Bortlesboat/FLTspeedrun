@@ -71,3 +71,6 @@ OAI/NumberTheory/Transcendence/Schanuel/TensorHeight/Signs.lean 70/92 commands 4
 OAI/NumberTheory/Transcendence/Schanuel/TensorHeight/Signs.lean 80/92 commands 4529 -> 4403 (126) 1651s {'span': 38, 'hint grind': 12, 'proof': 53, 'header': 21, 'header proof': 2}
 OAI/NumberTheory/Transcendence/Schanuel/TensorHeight/Signs.lean 90/92 commands 4649 -> 4523 (126) 1681s {'span': 38, 'hint grind': 12, 'proof': 53, 'header': 21, 'header proof': 2}
 OAI/NumberTheory/Transcendence/Schanuel/TensorHeight/Signs.lean memory 5.7 free 9.2 hung 0 at 1710s
+OAI/NumberTheory/Transcendence/Schanuel/TensorHeight/Signs.lean searched 92 of 92 commands: 7288 -> 7162 (126) in 1732s gain {'span': 38, 'hint grind': 12, 'proof': 53, 'header': 21, 'header proof': 2} undone {'proof': 5, 'span': 7, 'close infer_instance': 1, 'close grind': 1, 'hint grind': 2, 'close nlinarith': 1}
+    {'local': 66243, 'local ms': 3718234, 'search': 557, 'search ms': 1231903, 's closers': 2482, 'span ok': 229, 'span': 61105, 's spans': 975, 'tclose': 8558, 'tclose ms': 1231585, 's proofs': 769, 's drop': 38, 'full': 23219, 'full ms': 2652871, 'span full no': 142, 's header': 676, 'proof hit': 35, 'item unusable': 16, 'undone': 17, 'time': 2, 'header unusable': 6}
+OAI/NumberTheory/Transcendence/Schanuel/TensorHeight/Signs.lean part 0 of 2 finished
