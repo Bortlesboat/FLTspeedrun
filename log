@@ -24,3 +24,5 @@ OAI/M246.lean DEAD 0 of 1 out, saved 0 in 45s
 OAI/NumberTheory/Transcendence/Tensor/Diagonal/SoupFast.lean DEAD 0 of 1 out, saved 0 in 83s
     2 out: Type mismatch: After simplification, term   congrFun e ↑s  has type   @Eq («L».Leg ↑s) («L».legEquiv x ↑s) (f ⟨↑s, ⋯⟩) but is expected to ha
     3 out: unsolved goals x : Map.Plane ⊢ [].mapArea = 0
+    9 out: cannot omit referenced section variable `inst✝²`
+    6 out: Invalid rewrite argument: The pattern to be substituted is a metavariable (`?m.108`) in this equality   ?m.108 = exp (log ?m.108)
