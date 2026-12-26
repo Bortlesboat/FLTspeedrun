@@ -10,3 +10,4 @@ OAI/NumberTheory/Beal/SpectralBound/Inequality.lean memory 5.6 free 9.3 hung 0 a
 OAI/NumberTheory/Beal/SpectralBound/Inequality.lean memory 5.6 free 9.3 hung 0 at 781s
 OAI/NumberTheory/Beal/SpectralBound/Inequality.lean memory 5.6 free 9.3 hung 0 at 901s
 OAI/NumberTheory/Beal/SpectralBound/Inequality.lean memory 5.6 free 9.3 hung 0 at 1021s
+STUCK local '  have htr x i : r.ans r.bwd x w .inl .inr i = r.T.N * r.ans _ .inl .inr i + S j r.T.A i j\n      * r.ans r.fwd x w .inl .inl j'
