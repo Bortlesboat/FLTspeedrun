@@ -11,3 +11,5 @@ OAI/M147.lean merge 1 tokens 16810 -> 16775 (35) errors 0 changed 0 bad 0 other 
 OAI/M147.lean GD OK saved 35 of 16810 in 186s
 OAI/M147.lean: loaded in 62s, 284 commands, errors 0
 OAI/M147.lean memory 2.3 free 12.8 hung 0 at 66s
+OAI/M147.lean memory 2.6 free 12.1 hung 0 at 186s
+OAI/M147.lean 10/167 commands 4308 -> 4253 (55) 200s {'pattern let': 36, 'join': 4, 'by exact': 2, 'fold plain': 12, 'bullet': 4, 'fold typed': 1}
