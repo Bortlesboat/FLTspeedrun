@@ -1,8 +1,116 @@
-real	0m3.856s
-user	0m3.202s
-sys	0m0.860s
-=== OAI.M38.lean
+/home/runner/work/FLTspeedrun/FLTspeedrun/proof-tokens/.lake/packages/mathlib
+Mathlib/NumberTheory/LSeries/Nonvanishing.lean
+Mathlib/NumberTheory/Chebyshev.lean
+---
+86:theorem psi_nonneg (x : ℝ) : 0 ≤ ψ x := sum_nonneg fun _ _ ↦ (by simp)
+88:theorem theta_nonneg (x : ℝ) : 0 ≤ θ x := sum_nonneg fun _ _ ↦ log_nonneg (by aesop)
+90:theorem theta_pos {x : ℝ} (hy : 2 ≤ x) : 0 < θ x := by
+96:theorem psi_eq_sum_Icc (x : ℝ) :
+100:theorem theta_eq_sum_Icc (x : ℝ) :
+104:theorem theta_eq_sum_primesLE (x : ℝ) :
+108:theorem theta_eq_sum_primesLE_log (n : ℕ) : θ n = ∑ p ∈ primesLE n, log p := by
+111:theorem psi_eq_zero_of_lt_two {x : ℝ} (hx : x < 2) : ψ x = 0 := by
+120:theorem psi_eq_zero_iff {x : ℝ} : ψ x = 0 ↔ x < 2 := by
+128:theorem psi_eq_zero_of_le_one {x : ℝ} (hx : x ≤ 1) : ψ x = 0 :=
+132:theorem psi_zero : ψ 0 = 0 := psi_eq_zero_of_lt_two zero_lt_two
+135:theorem psi_one : ψ 1 = 0 := psi_eq_zero_of_lt_two one_lt_two
+137:theorem theta_eq_zero_of_lt_two {x : ℝ} (hx : x < 2) : θ x = 0 := by
+146:theorem theta_eq_zero_iff {x : ℝ} : θ x = 0 ↔ x < 2 := by
+155:theorem theta_eq_zero_of_le_one {x : ℝ} (hx : x ≤ 1) : θ x = 0 :=
+159:theorem theta_zero : θ 0 = 0 := theta_eq_zero_of_lt_two zero_lt_two
+162:theorem theta_one : θ 1 = 0 := theta_eq_zero_of_lt_two one_lt_two
+164:theorem psi_eq_psi_coe_floor (x : ℝ) : ψ x = ψ ⌊x⌋₊ := by
+168:theorem theta_eq_theta_coe_floor (x : ℝ) : θ x = θ ⌊x⌋₊ := by
+173:theorem psi_mono : Monotone ψ := by
+180:theorem theta_mono : Monotone θ := by
+187:theorem theta_eq_log_primorial (x : ℝ) : θ x = log (primorial ⌊x⌋₊) := by
+194:theorem theta_le_log4_mul_x {x : ℝ} (hx : 0 ≤ x) : θ x ≤ log 4 * x := by
+215:theorem lcmUpto_ne_zero (n : ℕ) : lcmUpto n ≠ 0 := by simp [lcmUpto]
+217:theorem lcmUpto_pos (n : ℕ) : 0 < lcmUpto n := pos_of_ne_zero <| lcmUpto_ne_zero n
+219:theorem factorization_lcmUpto (n : ℕ) {p : ℕ} (hp : p.Prime) :
+232:theorem lcmUpto_dvd_factorial (n : ℕ) : lcmUpto n ∣ n ! := by
+235:theorem primeFactors_lcmUpto (n : ℕ) : primeFactors (lcmUpto n) = primesLE n := by
+244:theorem primorial_dvd_lcmUpto (n : ℕ) : primorial n ∣ lcmUpto n := by
+249:theorem lcmUpto_eq_prod (n : ℕ) :
+256:theorem lcmUpto_eq_prod_pow_log (n : ℕ) : lcmUpto n = ∏ p ∈ primesLE n, p ^ p.log n := by
+261:theorem lcmUpto_eq_prod_pow_floor (n : ℕ) :
+269:theorem psi_eq_sum_mul_log_prime (n : ℕ) : ψ n = ∑ p ∈ primesLE n, p.log n * log p := calc
+293:theorem psi_le_primeCounting_mul_log (n : ℕ) : ψ n ≤ (π n) * log n := by
+301:theorem psi_le_primeCounting_mul_log' (x : ℝ) : ψ x ≤ (π ⌊x⌋₊) * log x := by
+310:theorem psi_eq_log_lcmUpto (n : ℕ) : ψ n = log (lcmUpto n) := by
+315:theorem choose_dvd_lcmUpto {n k : ℕ} (hkn : k ≤ n) : choose n k ∣ lcmUpto n := by
+321:theorem two_pow_le_mul_lcmUpto (n : ℕ) : 2 ^ n ≤ (n + 1) * lcmUpto n := calc
+336:theorem sum_PrimePow_eq_sum_sum' {R : Type*} [AddCommMonoid R] (f : ℕ → R) {x : ℝ} (hx : 0 ≤ x)
+375:theorem sum_PrimePow_eq_sum_sum {R : Type*} [AddCommMonoid R] (f : ℕ → R) {x : ℝ} (hx : 0 ≤ x) :
+380:theorem psi_eq_sum_theta' {x : ℝ} (hx : 0 ≤ x) {N : ℕ} (hN : ⌊log x / log 2⌋₊ ≤ N) :
+387:theorem psi_eq_sum_theta {x : ℝ} (hx : 0 ≤ x) :
+391:theorem psi_eq_theta_add_sum_theta' {x : ℝ} (hx : 2 ≤ x) {N : ℕ} (hN : ⌊log x / log 2⌋₊ ≤ N) :
+400:theorem psi_eq_theta_add_sum_theta {x : ℝ} (hx : 2 ≤ x) :
+404:theorem theta_le_psi (x : ℝ) : θ x ≤ ψ x := by
+413:theorem abs_psi_sub_theta_le_sqrt_mul_log {x : ℝ} (hx : 1 ≤ x) :
+444:theorem psi_le {x : ℝ} (hx : 1 ≤ x) :
+456:theorem psi_le_const_mul_self {x : ℝ} (hx : 0 ≤ x) :
+472:theorem psi_sub_theta_eq_sum_not_prime (x : ℝ) :
+481:theorem psi_ge (n : ℕ) : n * log 2 - log (n + 1) ≤ ψ n := by
+486:theorem psi_ge' {x : ℝ} (hx : 0 ≤ x) : (x - 1) * log 2 - log (x + 2) ≤ ψ x := by
+493:theorem psi_sub_theta_le {x : ℝ} (hx : 1 ≤ x) : ψ x - θ x ≤ 2 * √x * log x := by
+498:theorem theta_ge (n : ℕ) : n * log 2 - log (n + 1) - 2 * √n * log n ≤ θ n := by
+503:theorem theta_ge' {x : ℝ} (hx : 1 ≤ x) :
+523:private theorem b_antitone (hx : 0 ≤ x) : AntitoneOn (b x) (.Ici 1) := by
+532:private theorem psi_pow_eq_sum_b (hx : 0 ≤ x) : ∃ M, ∀ N ≥ M,
+540:private theorem sum_b_eq_b_add_sum_add_sum_add_sum (N : ℕ) :
+556:private theorem psi_sub_theta_bounds {x : ℝ} (hx : 0 ≤ x) :
+584:theorem psi_sub_theta_le_psi_add_psi_add_psi (x : ℝ) :
+590:theorem psi_sub_theta_ge_psi_add_psi_add_psi {x : ℝ} (hx : 0 ≤ x) :
+595:theorem psi_sub_theta_le_mul_sqrt : ∃ C, ∀ x, ψ x - θ x ≤ C * x.sqrt := by
+606:theorem isBigO_psi_sub_theta_sqrt : IsBigO atTop (ψ - θ) sqrt := by
+625:theorem integrableOn_theta_div_id_mul_log_sq (x : ℝ) :
+635:theorem primeCounting_eq_theta_div_log_add_integral {x : ℝ} (hx : 2 ≤ x) :
+672:theorem theta_eq_primeCounting_mul_log_sub_integral {x : ℝ} (hx : 2 ≤ x) :
+696:theorem intervalIntegrable_one_div_log_sq {a b : ℝ} (one_lt_a : 1 < a) (one_lt_b : 1 < b) :
+706:private theorem integral_1_div_log_sq_le {a b : ℝ} (hab : a ≤ b) (one_lt : 1 < a) :
+716:private theorem integral_one_div_log_sq_le_explicit {x : ℝ} (hx : 4 ≤ x) :
+729:private theorem sqrt_isLittleO :
+740:theorem integral_one_div_log_sq_isBigO :
+758:theorem integral_theta_div_log_sq_isBigO :
+783:theorem integral_theta_div_log_sq_isLittleO :
+791:theorem primeCounting_sub_theta_div_log_isBigO :
+799:theorem eventually_primeCounting_le {ε : ℝ} (εpos : 0 < ε) :
+809:theorem pi_ge (n : ℕ) : (n * log 2 - log (n + 1)) / log n ≤ π n := by
+815:theorem pi_ge' {x : ℝ} (hx : 1 < x) :
+820:theorem theta_le_pi_mul_log (n : ℕ) : θ n ≤ (π n) * log n :=
+823:theorem theta_le_pi_mul_log' (x : ℝ) : θ x ≤ (π ⌊x⌋₊) * log x := by
+826:private theorem pi_mul_log_sqrt_le {x : ℝ} (hx : 1 ≤ x) :
+849:theorem pi_le_log4_mul_div {x : ℝ} (hx : 1 < x) : π ⌊x⌋₊ ≤ log 4 * x / log √x + √x := by
+---
+Mathlib/NumberTheory/Harmonic:
+Bounds.lean
+Defs.lean
+EulerMascheroni.lean
+GammaDeriv.lean
+Int.lean
+ZetaAsymp.lean
 
-real	0m18.753s
-user	0m51.655s
-sys	0m1.039s
+Mathlib/NumberTheory/LSeries:
+AbstractFuncEq.lean
+Basic.lean
+Convergence.lean
+Convolution.lean
+Deriv.lean
+Dirichlet.lean
+DirichletContinuation.lean
+HurwitzZeta.lean
+HurwitzZetaEven.lean
+HurwitzZetaOdd.lean
+HurwitzZetaValues.lean
+Injectivity.lean
+Linearity.lean
+MellinEqDirichlet.lean
+Nonvanishing.lean
+Positivity.lean
+PrimesInAP.lean
+RiemannZeta.lean
+RiemannZetaLogDeriv.lean
+SumCoeff.lean
+ZMod.lean
+ZetaZeros.lean
