@@ -4,3 +4,7 @@ pkill: killing pid 1440 failed: Operation not permitted
 976s ✔ [8991/8991] Built FLT (27s)
 BUILD OK 976 s
 OAI/M86.lean: loaded in 53s, 473 commands, errors 0
+STUCK local "  have := .«mk» i.pos.ne'"
+STUCK local "  have n := .«mk» i.pos.ne'"
+STUCK local "  have NeZero n := .«mk» i.pos.ne'"
+STUCK local "  have : _ := .«mk» i.pos.ne'"
