@@ -1,3 +1,4 @@
 pkill: killing pid 869 failed: Operation not permitted
 pkill: killing pid 1183 failed: Operation not permitted
 OAI/NumberTheory/Beal/Jets/WittScale.lean loaded 29s
+OAI/NumberTheory/Beal/Jets/WittScale.lean commands 74 places 100 worked 48 in 136s {'sites': 100, 'done': 48}
