@@ -2406,3 +2406,20 @@ info: OAI/M248.lean:842:4: Try this:
   [apply] rwa [← t.exp_pos.mul_le_mul_iff_left₀, Real.primeEstimate_δ, ← exp_sub, ← exp_add,
     show -d * √t - d * √t + t = t - c * √t by ring, ← t.exp_pos.abs_of_pos, ← abs_mul, Real.primeEstimateE, sub_mul,
     one_mul, mul_assoc, ← exp_add, neg_add_cancel, exp_zero, mul_one]
+⚠ [8977/8991] Built OAI.M176 (52s)
+warning: OAI/M176.lean:105:0: Definition `Cone.Env.Mux.Schedule.Run.val_noiseCoeff` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/M176.lean:427:73: Variable name `k` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _k
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: OAI/M176.lean:521:27: This simp argument is unused:
+  auxLemma'
+
+Hint: Omit it from the simp argument list.
+  [apply] simp_all [Cone.Env.Mux.Schedule.Run.codes_zero]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
