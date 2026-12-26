@@ -36,3 +36,47 @@ OAI/M178.lean memory 3.8 free 10.6 hung 0 at 2366s
 OAI/M178.lean memory 3.1 free 11.4 hung 0 at 2486s
 OAI/M178.lean searched 123 of 123 commands: 14249 -> 14120 (129) in 2514s gain {'pattern let': 38, 'fold plain': 11, 'this': 1, 'join': 8, 'pattern obtain': 7, 'fold typed': 47, 'pattern rintro': 6, 'bullet': 1, 'have small': 7} undone {}
     {'local': 417, 'local ms': 1007904, 'block unusable': 8, 'full': 197, 'full ms': 5687145, 'try join': 52, 'try unused have': 39, 'try have small': 8, 'try this': 13, 'try pattern let': 159, 'hit pattern let': 11, 'try fold plain': 16, 'hit fold plain': 5, 'try fold typed': 198, 'hit this': 1, 'hit join': 5, 'try pattern obtain': 48, 'hit pattern obtain': 1, 'try pattern rintro': 7, 'try bullet': 1, 'hit bullet': 1, 'hit have small': 2, 'hit fold typed': 7, 'hit pattern rintro': 1}
+OAI/M178.lean merge 0 tokens 15098 -> 14969 (129) errors 0 changed 0 bad 0 other 0 75s
+OAI/M178.lean GD OK saved 129 of 15098 in 2590s
+772 sections
+217 end section
+64 two declarations, others include
+47 two declarations, others 
+43 end end
+35 one declaration, others include
+20 one declaration, others 
+12 two include in a row
+10 two variable commands in a row
+5 two declarations, others local
+5 one declaration, others open
+3 no declaration
+3 one declaration, others omit
+3 two open in a row
+2 two declarations, others include local
+2 one declaration, others include omit
+2 two declarations, others end include section
+2 two declarations, others include open
+1 two declarations, others include omit
+1 one declaration, others set_option
+1 one declaration, others include open
+1 two declarations, others universe
+1 one declaration, others local
+1 one declaration, others end include local section set_option
+1 one declaration, others include local set_option
+1 one declaration, others local set_option
+1 two declarations, others open
+1 two declarations, others end include omit open section
+1 two declarations, others local open
+v2 ['OAI/M208.lean:1074', 'OAI/NumberTheory/Beal/JetBounds/Aligned.lean:979', 'OAI/NumberTheory/Beal/JetBounds/Aligned.lean:1022', 'OAI/NumberTheory/Beal/JetBounds/Aligned.lean:1023', 'OAI/NumberTheory/Beal/JetBounds/Aligned.lean:1025', 'OAI/NumberTheory/Beal/JetBounds/Aligned.lean:1136', 'OAI/NumberTheory/Beal/Jets/WittScale.lean:1687', 'OAI/NumberTheory/Beal/Jets/WittScale.lean:1859']
+one  ['OAI/M176.lean:438', 'OAI/M176.lean:579', 'OAI/M178.lean:392', 'OAI/M178.lean:925', 'OAI/M246.lean:24', 'OAI/M246.lean:548', 'OAI/M86.lean:1082', 'OAI/M86.lean:1413']
+one include ['OAI/M178.lean:135', 'OAI/M178.lean:689', 'OAI/M178.lean:856', 'OAI/M208.lean:184', 'OAI/M208.lean:644', 'OAI/M226.lean:326', 'OAI/M246.lean:439', 'OAI/M278.lean:344']
+none ['OAI/M176.lean:460', 'OAI/M264.lean:1155', 'OAI/NumberTheory/Beal/SpectralBound/Inequality.lean:313']
+endfile []
+Traceback (most recent call last):
+  File "/mnt/w/cmd/gdrun.py", line 14, in <module>
+    w = golf.Worker(rel, threads=int(os.environ.get('GOLF_THREADS', '2')), path=os.path.abspath(src))
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/w/cmd/golf.py", line 102, in __init__
+    assert self.info and self.info["op"] == "loaded", self.info
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: None
