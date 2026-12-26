@@ -1,13 +1,2 @@
 pkill: killing pid 871 failed: Operation not permitted
 pkill: killing pid 1171 failed: Operation not permitted
-OAI/NumberTheory/Beal/Jets/WittScale.lean loaded 41s
-OAI/NumberTheory/Beal/Jets/WittScale.lean commands 77 places 106 worked 42 in 103s {'occ': 108, 'occ failed': 0, 'sites': 106, 'done': 42}
-OAI/NumberTheory/Beal/JetBounds/Aligned.lean loaded 36s
-OAI/NumberTheory/Beal/JetBounds/Aligned.lean commands 46 places 82 worked 37 in 110s {'occ': 79, 'occ failed': 0, 'sites': 82, 'done': 37}
-OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Envelope/Close.lean loaded 50s
-OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Envelope/Close.lean commands 34 places 77 worked 33 in 199s {'occ': 67, 'occ failed': 0, 'sites': 77, 'done': 33}
-OAI/M40.lean loaded 37s
-OAI/M40.lean commands 18 places 53 worked 14 in 294s {'occ': 38, 'occ failed': 0, 'sites': 53, 'done': 14}
-OAI/M278.lean loaded 46s
-OAI/M278.lean commands 14 places 41 worked 17 in 264s {'occ': 36, 'occ failed': 0, 'sites': 41, 'done': 17}
-OAI/M176.lean loaded 29s
