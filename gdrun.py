@@ -14,11 +14,19 @@ t0 = time.time(); raw = open(src, 'rb').read(); a0 = golf.count(raw.decode('utf-
 w = golf.Worker(rel, threads=int(os.environ.get('GOLF_THREADS', '2')), path=os.path.abspath(src))
 print(f"{rel}: loaded in {time.time()-t0:.0f}s, {len(w.cmds)} commands, errors {sum(1 for c in w.cmds if c['errs'])}", flush=True)
 todo = [c for c in w.cmds if c['consts'] and not c['errs']]; todo.sort(key=lambda c: -len(c['text']))
+PK, PN = (int(sys.argv[5]), int(sys.argv[6])) if len(sys.argv) > 6 else (0, 0)          # a share of the commands: no merging then
 got = {}; lk = threading.Lock(); tot = [0, 0, 0]
 part = os.path.join(new, dot + '.part.json'); DONE = {}          # text of a command -> the texts found for it (kept for a restart)
 if os.path.exists(part): DONE = json.load(open(part, encoding='utf-8')); print(rel, 'known commands', len(DONE), flush=True)
 from store import key
+KEYS = os.path.join(new, dot + '.keys.json')            # results from other places (mkpart.py), by the key of the command
+if os.path.exists(KEYS):
+    KEYS = json.load(open(KEYS, encoding='utf-8'))
+    for c in w.cmds:
+        if key(c['text']) in KEYS: DONE[c['text']] = KEYS[key(c['text'])]
+    print(rel, 'results from elsewhere', len(KEYS), 'known now', len(DONE), flush=True)
 SEEN = set(json.load(open('searched.json')).get(os.path.basename(out), [])) if os.path.exists('searched.json') else set()          # commands that this search has been through before
+if PN: todo = [c for c in todo if key(c['text']) not in SEEN]; todo = [c for j, c in enumerate(todo) if j % PN == PK]
 SAVED = [time.time()]
 meta = os.path.join(new, dot + '.meta.json'); META = {'t': 0, 'busy': {}, 'restarts': 0}
 if os.path.exists(meta): META = json.load(open(meta, encoding='utf-8'))
@@ -87,6 +95,7 @@ print('   ', {k: round(v) for k, v in gd.STAT.items()}, flush=True)
 CLOSED.append(1); META['t'] += time.time() - t0; json.dump(META, open(meta, 'w', encoding='utf-8'), ensure_ascii=False)
 keep(True); cmds = {c['i']: c for c in w.cmds}; w.close(); time.sleep(1)
 json.dump({str(i): {'names': cmds[i]['consts'][:3], 'old': cmds[i]['text'], 'new': v[-1]} for i, v in got.items()}, open(os.path.join(new, dot + '.gd.json'), 'w'), ensure_ascii=False)
+if PN: print(f"{rel} part {PK} of {PN} finished", flush=True); sys.exit(0)
 owner = {n: c['i'] for c in w.cmds for n in c['consts']}
 for r in range(10):
     if not got: break
