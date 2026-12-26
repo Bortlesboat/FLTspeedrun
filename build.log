@@ -1,0 +1,230 @@
+⚠ [8933/8991] Built OAI.NumberTheory.Beal.Mean.Refine (57s)
+warning: OAI/NumberTheory/Beal/Mean/Refine.lean:41:8: Variable name `a` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _a
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: OAI/NumberTheory/Beal/Mean/Refine.lean:47:0: Definition `Mean.const_le` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/NumberTheory/Beal/Mean/Refine.lean:49:0: Definition `Mean.nonempty` of class type is semireducible. Most type class instances should be instance-reducible, so consider marking this
+definition with `@[instance_reducible]`. If it is intentionally semireducible, this warning can be disabled with `set_option warn.classDefReducibility false`.
+warning: OAI/NumberTheory/Beal/Mean/Refine.lean:49:0: Definition `Mean.nonempty` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/NumberTheory/Beal/Mean/Refine.lean:194:46: Variable name `p` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _p
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: OAI/NumberTheory/Beal/Mean/Refine.lean:194:50: Variable name `j` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _j
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: OAI/NumberTheory/Beal/Mean/Refine.lean:201:11: Variable name `p` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _p
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: OAI/NumberTheory/Beal/Mean/Refine.lean:206:21: Variable name `i` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _i
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+✖ [8934/8991] Building OAI.NumberTheory.ExtendedRiemannHypothesis.Price.Arch (63s)
+trace: .> LEAN_PATH=/home/runner/work/FLTspeedrun/FLTspeedrun/proof-tokens/.lake/packages/Cli/.lake/build/lib/lean:/home/runner/work/FLTspeedrun/FLTspeedrun/proof-tokens/.lake/packages/batteries/.lake/build/lib/lean:/home/runner/work/FLTspeedrun/FLTspeedrun/proof-tokens/.lake/packages/Qq/.lake/build/lib/lean:/home/runner/work/FLTspeedrun/FLTspeedrun/proof-tokens/.lake/packages/aesop/.lake/build/lib/lean:/home/runner/work/FLTspeedrun/FLTspeedrun/proof-tokens/.lake/packages/proofwidgets/.lake/build/lib/lean:/home/runner/work/FLTspeedrun/FLTspeedrun/proof-tokens/.lake/packages/importGraph/.lake/build/lib/lean:/home/runner/work/FLTspeedrun/FLTspeedrun/proof-tokens/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/home/runner/work/FLTspeedrun/FLTspeedrun/proof-tokens/.lake/packages/plausible/.lake/build/lib/lean:/home/runner/work/FLTspeedrun/FLTspeedrun/proof-tokens/.lake/packages/mathlib/.lake/build/lib/lean:/home/runner/work/FLTspeedrun/FLTspeedrun/proof-tokens/.lake/build/lib/lean /home/runner/.elan/toolchains/leanprover--lean4---v4.34.1/bin/lean /home/runner/work/FLTspeedrun/FLTspeedrun/proof-tokens/OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Arch.lean -o /home/runner/work/FLTspeedrun/FLTspeedrun/proof-tokens/.lake/build/lib/lean/OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Arch.olean -i /home/runner/work/FLTspeedrun/FLTspeedrun/proof-tokens/.lake/build/lib/lean/OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Arch.ilean -c /home/runner/work/FLTspeedrun/FLTspeedrun/proof-tokens/.lake/build/ir/OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Arch.c --setup /home/runner/work/FLTspeedrun/FLTspeedrun/proof-tokens/.lake/build/ir/OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Arch.setup.json --json
+warning: OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Arch.lean:9:0: Definition `Nat.prime_log_pos` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Arch.lean:154:0: Definition `FinPlace.step_pos` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Arch.lean:181:0: Definition `FinPlace.abv_le_one` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+info: OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Arch.lean:353:72: Try this:
+  [apply] rwa [this]
+warning: OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Arch.lean:492:4: Overlapping instance parameters in `Spectral.Flag.slope`:
+
+⚠️ `[Ring
+   «R»]` and `[Field
+   «R»]` can be used to infer conflicting versions of `[AddCommMagma
+   «R»]`, `[AddSemigroup
+   «R»]`, `[AddZero
+   «R»]`, `[Distrib
+   «R»]`, `[IntCast
+   «R»]`, `[MulOne
+   «R»]`, `[MulZeroClass
+   «R»]`, `[NPow
+   «R»]`, `[NSMul
+   «R»]`, `[NatCast «R»]`, `[Neg «R»]`, `[Semigroup «R»]`, `[SemigroupWithZero «R»]`, `[Sub «R»]`, and `[ZSMul «R»]`.
+💡️ Of these, `[Ring «R»]` may be removed.
+
+When a data-carrying type class has multiple potential instances coming from different instance parameters, then these potential instances are incompatible. This is an example of an "instance diamond", which leads to unexpected unification failures.
+
+Delete or combine some of your instance parameters to avoid this.
+
+Note: This linter can be disabled with `set_option linter.overlappingInstances false`
+warning: OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Arch.lean:575:0: Definition `Nat.VExact.bound_iff` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Arch.lean:577:0: Definition `Nat.VExact.unique` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Arch.lean:580:0: Definition `Nat.VExact.norm_lt` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Arch.lean:589:0: Definition `Nat.VExact.ne` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Arch.lean:598:0: Definition `Nat.VExact.mul` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Arch.lean:600:0: Definition `Nat.VExact.inv` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Arch.lean:605:0: Definition `Nat.VExact.pow` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Arch.lean:622:78: try 'simp' instead of 'simpa'
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+warning: OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Arch.lean:623:78: try 'simp' instead of 'simpa'
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+warning: OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Arch.lean:696:0: Definition `Real.JBound.exact` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Arch.lean:697:0: Definition `Real.JBound.mono` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Arch.lean:701:0: Definition `Real.JBound.der_val` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Arch.lean:715:0: Definition `Real.JBound.neg` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Arch.lean:717:0: Definition `Real.JExact.neg` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Arch.lean:850:0: Definition `Profile.exp_measurableEmbedding` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Arch.lean:924:0: Definition `Real.Radial.lower` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Arch.lean:927:0: Definition `Real.Radial.of_le` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Arch.lean:944:0: Definition `Real.Radial.map₂` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Arch.lean:961:0: Definition `Real.Radial.sup₂` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Arch.lean:964:0: Definition `Real.Radial.sup` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Arch.lean:966:0: Definition `Real.Radial.inf₂` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Arch.lean:969:0: Definition `Real.Radial.inf` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Arch.lean:973:0: Definition `Function.Window.inf` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Arch.lean:975:0: Definition `Real.Radial.raise` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Arch.lean:977:0: Definition `Real.Radial.shift` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Arch.lean:979:0: Definition `Real.Radial.const_mul` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Arch.lean:981:0: Definition `Real.Radial.tilt` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Arch.lean:984:0: Definition `Real.Radial.dilate` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Arch.lean:1103:0: Definition `Function.Window.logIntegrable` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Arch.lean:1163:2: try 'simp' instead of 'simpa'
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+warning: OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Arch.lean:1207:0: Definition `Layout.symm` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Arch.lean:1268:0: Definition `Layout.rel_of_notMem` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+error: OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Arch.lean:1492:7: unexpected token 'variable'; expected 'lemma'
+warning: OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Arch.lean:1538:2: try 'simp' instead of 'simpa'
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+warning: OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Arch.lean:1536:2: Try this: intro h _
+warning: OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Arch.lean:1553:64: Variable name `x` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _x
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Arch.lean:1553:66: Variable name `y` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _y
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Arch.lean:1760:25: Variable name `L` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _L
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Arch.lean:2040:0: Definition `ExtendedRiemannHypothesis.View.rel_of_notMem` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Arch.lean:2165:72: Variable name `s` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _s
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Arch.lean:2170:9: Variable name `f` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _f
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Arch.lean:2190:32: Variable name `x` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _x
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Arch.lean:2190:34: Variable name `y` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _y
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Arch.lean:2258:4: Overlapping instance parameters in `TensorPrice.Obj`:
+
+⚠️ There are 2 `[Field «K»]` instances; one is sufficient.
+
+Note: This linter can be disabled with `set_option linter.overlappingInstances false`
+warning: OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Arch.lean:2333:0: Definition `Not.iso_of` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Arch.lean:2386:2: Unused tactic linter: `change r.lay.Res r.val s.lay 0` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`

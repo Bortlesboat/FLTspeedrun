@@ -5,3 +5,19 @@ Mem:              15           0           6           0           8          14
 Swap:             14           0          14
 kept a copy 2 s
 files changed  56 files changed, 7192 insertions(+), 7947 deletions(-) tokens 549155 -> 543118 6037
+66s ⚠ [8933/8991] Built OAI.NumberTheory.Beal.Mean.Refine (57s)
+72s ✖ [8934/8991] Building OAI.NumberTheory.ExtendedRiemannHypothesis.Price.Arch (63s)
+72s error: OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Arch.lean:1492:7: unexpected token 'variable'; expected 'lemma'
+72s warning: OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Arch.lean:1538:2: try 'simp' instead of 'simpa'
+72s 
+72s Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+72s warning: OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Arch.lean:1536:2: Try this: intro h _
+72s warning: OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Arch.lean:1553:64: Variable name `x` is not explicitly referenced.
+72s 
+72s Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+72s   [apply] _x
+72s 
+72s Note: This linter can be disabled with `set_option linter.unusedVariables false`
+72s warning: OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Arch.lean:1553:66: Variable name `y` is not explicitly referenced.
+72s 
+72s Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
