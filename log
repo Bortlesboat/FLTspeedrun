@@ -36,7 +36,8 @@
 2382 3
 2382 1
 !! 2382 maximum recursion depth has been reached
+2382 case h || ⊢ autoParam («p».K.grammarOverhead e (12 ^ r * s.B m) ((«p».K + 2) ^ r * s.B (t + 50)) d ≤ 2 ^ ?i) By.bounds._auto_1 || ⊢ (12 ^ r * s.B m + 1) * (2 * ((«p».K + 1) * (2 * ((«p».K + 2) ^ r * s.B (t + 50)) + 1) ^ d)) * ((12 ^ r * s.B m + 12 ^ r * s.B m + 2) ^ 1000 * (12 ^ r * s.B m + 2) ^ e) * ((12 ^ r * s.B m + 1) * (2 * ((«p».K + 1) * (2 * ((«p».K + 2) ^ r * s.B (t + 50)) + 1) ^ d)) * ((12 ^ r * s.B m + 12 ^ r * s.B m + 2) ^ 1000 * (12 ^ r * s.B m + 2) ^ e) * 4) ^ 4 + 2 ≤ 2 ^ ?h.i || ⊢ (12 ^ r * s.B m + 1) * (2 * ((«p».K + 1) * (2 * ((«p».K + 2) ^ r * s.B (t + 50)) + 1) ^ d)) * ((12 ^ r * s.B m + 12 ^ r * s.B m + 2) ^ 1000 * (12 ^ r * s.B m + 2) ^ e) * ((12 ^ r * s.B m + 1) * (2 * ((«p».K + 1) * (2 * ((«p».K + 2) ^ r * s.B (t + 50)) + 1) ^ d)) * ((12 ^ r * s.B m + 12 ^ r * s.B m + 2) ^ 1000 * (12 ^ r * s.B m + 2) ^ e) * 4) ^ 4 ≤ 2 ^ ?h.h.i || ⊢ (12 ^ r * s.B m + 1) * (2 * ((«p».K + 1) * (2 * ((«p».K + 2) ^ r * s.B (t + 50)) + 1) ^ d)) * ((12 ^ r * s.B m + 12 ^ r * s.B m + 2) ^ 1000 * (12 ^ r * s.B m + 2) ^ e) ≤ 2 ^ ?h.h.h.i || ⊢ (12 ^ r * s.B m + 1) * (2 * ((«p».K + 1) * (2 * ((«p».K + 2) ^ r * s.B (t + 50)) + 1) ^ d)) ≤ 2 ^ ?h.h.h.h.i || ⊢ 12 ^ r * s.B m + 1 ≤ 2 ^ ?h.h.h.h.h.i
 
-real	0m38.498s
-user	1m0.773s
-sys	0m1.948s
+real	0m39.443s
+user	1m0.950s
+sys	0m1.963s
