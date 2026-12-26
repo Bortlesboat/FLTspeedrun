@@ -3,7 +3,7 @@ pkill: killing pid 1183 failed: Operation not permitted
                total        used        free      shared  buff/cache   available
 Mem:              15           0           5           0           9          14
 Swap:             14           0          14
-files changed  56 files changed, 7201 insertions(+), 7917 deletions(-) tokens 549155 -> 543622 5533
+files changed  56 files changed, 7200 insertions(+), 7917 deletions(-) tokens 549155 -> 543625 5530
 3s warning: OAI/NumberTheory/Beal/WindowPrice/Recession.lean:75:4: Overlapping instance parameters in `Cone.Env.Mux.Schedule.error`:
 3s 
 3s ⚠️ There are 2 `[Fintype «J»]` instances; one is sufficient.
@@ -18,31 +18,3 @@ files changed  56 files changed, 7201 insertions(+), 7917 deletions(-) tokens 54
 3s Note: This linter can be disabled with `set_option linter.overlappingInstances false`
 3s warning: OAI/NumberTheory/Beal/WindowPrice/Recession.lean:93:4: Overlapping instance parameters in `Cone.Env.Mux.Schedule.Run.protocol`:
 3s 
-59s ⚠ [8977/8991] Built OAI.M248 (56s)
-75s ⚠ [8978/8991] Built OAI.M147 (72s)
-79s ⚠ [8979/8991] Built OAI.NumberTheory.ExtendedRiemannHypothesis.Price.Envelope.Close (76s)
-89s ✔ [8980/8991] Built OAI.NumberTheory.Beal.WindowProtocol.Main (29s)
-100s ⚠ [8981/8991] Built OAI.M205 (96s)
-126s ⚠ [8982/8991] Built OAI.M149 (46s)
-134s ⚠ [8983/8991] Built OAI.M274 (34s)
-151s ⚠ [8984/8991] Built OAI.M278 (62s)
-159s ✖ [8985/8991] Building OAI.M246 (33s)
-159s error: OAI/M246.lean:596:10: Type mismatch
-159s   Schanuel.Cube.Challenge.wins
-159s has type
-159s   ∀ (c : Schanuel.Cube.Challenge ?m.152 ?m.151) [Nonempty ?m.151], c.Won
-159s but is expected to have type
-159s   ∀ (c : Schanuel.Cube.Challenge «K» ι✝), c.Won
-159s warning: OAI/M246.lean:834:64: `if_pos` has been deprecated: Use `ite_eq_left` instead
-173s ⚠ [8986/8991] Built OAI.NumberTheory.Beal.WindowPrice.Existence (39s)
-173s warning: OAI/NumberTheory/Beal/WindowPrice/Existence.lean:10:0: Definition `Cone.Env.Test.cost_bdd` is a proposition; use `theorem` instead of `def`
-173s 
-173s Note: This linter can be disabled with `set_option linter.defProp false`
-173s warning: OAI/NumberTheory/Beal/WindowPrice/Existence.lean:16:0: Definition `Mean.mean_transfer` is a proposition; use `theorem` instead of `def`
-173s 
-173s Note: This linter can be disabled with `set_option linter.defProp false`
-175s ⚠ [8987/8991] Built OAI.M264 (99s)
-178s ⚠ [8988/8991] Built OAI.M208 (27s)
-189s ⚠ [8989/8991] Built OAI.NumberTheory.Beal.Segre.Thermal (30s)
-190s error: build failed
-BUILD NOT OK 190 s
