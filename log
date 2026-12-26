@@ -56,3 +56,5 @@ OAI/M264.lean memory 5.7 free 8.9 hung 0 at 2505s
 OAI/M264.lean memory 5.7 free 9.0 hung 0 at 2625s
 OAI/M264.lean 10/74 commands 3694 -> 3661 (33) 2723s {'span': 24, 'header': 2, 'hint simpa': 7}
 OAI/M264.lean memory 5.7 free 9.0 hung 0 at 2745s
+OAI/M264.lean memory 5.6 free 8.9 hung 0 at 2865s
+OAI/M264.lean 20/74 commands 6099 -> 6063 (36) 2882s {'span': 24, 'header': 5, 'hint simpa': 7}
