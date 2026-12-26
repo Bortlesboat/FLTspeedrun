@@ -5,3 +5,14 @@ OAI/M178.lean memory 2.3 free 12.8 hung 0 at 86s
 OAI/M178.lean memory 3.0 free 11.4 hung 0 at 206s
 OAI/M178.lean memory 3.5 free 10.8 hung 0 at 326s
 OAI/M178.lean 10/123 commands 5241 -> 5173 (68) 348s {'pattern let': 24, 'fold plain': 3, 'this': 1, 'join': 5, 'pattern obtain': 7, 'fold typed': 38}
+OAI/M178.lean 20/123 commands 6460 -> 6388 (72) 402s {'pattern let': 24, 'fold plain': 6, 'this': 1, 'join': 5, 'pattern obtain': 7, 'fold typed': 39}
+OAI/M178.lean 30/123 commands 7161 -> 7089 (72) 404s {'pattern let': 24, 'fold plain': 6, 'this': 1, 'join': 5, 'pattern obtain': 7, 'fold typed': 39}
+OAI/M178.lean 40/123 commands 7680 -> 7608 (72) 404s {'pattern let': 24, 'fold plain': 6, 'this': 1, 'join': 5, 'pattern obtain': 7, 'fold typed': 39}
+OAI/M178.lean 50/123 commands 8092 -> 8020 (72) 405s {'pattern let': 24, 'fold plain': 6, 'this': 1, 'join': 5, 'pattern obtain': 7, 'fold typed': 39}
+OAI/M178.lean 60/123 commands 8412 -> 8334 (78) 407s {'pattern let': 24, 'fold plain': 6, 'this': 1, 'join': 5, 'pattern obtain': 7, 'fold typed': 39, 'pattern rintro': 6}
+OAI/M178.lean 70/123 commands 8691 -> 8613 (78) 408s {'pattern let': 24, 'fold plain': 6, 'this': 1, 'join': 5, 'pattern obtain': 7, 'fold typed': 39, 'pattern rintro': 6}
+OAI/M178.lean 80/123 commands 8961 -> 8883 (78) 408s {'pattern let': 24, 'fold plain': 6, 'this': 1, 'join': 5, 'pattern obtain': 7, 'fold typed': 39, 'pattern rintro': 6}
+OAI/M178.lean 90/123 commands 9246 -> 9168 (78) 408s {'pattern let': 24, 'fold plain': 6, 'this': 1, 'join': 5, 'pattern obtain': 7, 'fold typed': 39, 'pattern rintro': 6}
+OAI/M178.lean 100/123 commands 9468 -> 9390 (78) 409s {'pattern let': 24, 'fold plain': 6, 'this': 1, 'join': 5, 'pattern obtain': 7, 'fold typed': 39, 'pattern rintro': 6}
+OAI/M178.lean 110/123 commands 9624 -> 9546 (78) 409s {'pattern let': 24, 'fold plain': 6, 'this': 1, 'join': 5, 'pattern obtain': 7, 'fold typed': 39, 'pattern rintro': 6}
+OAI/M178.lean 120/123 commands 9731 -> 9653 (78) 409s {'pattern let': 24, 'fold plain': 6, 'this': 1, 'join': 5, 'pattern obtain': 7, 'fold typed': 39, 'pattern rintro': 6}
