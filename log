@@ -60,3 +60,7 @@ OAI/NumberTheory/Beal/Gauss/Sign.lean memory 5.4 free 8.9 hung 0 at 746s
 OAI/NumberTheory/Beal/Gauss/Sign.lean memory 5.4 free 8.9 hung 0 at 866s
 OAI/NumberTheory/Beal/Gauss/Sign.lean memory 5.4 free 8.9 hung 0 at 986s
 OAI/NumberTheory/Beal/Gauss/Sign.lean memory 5.4 free 8.9 hung 0 at 1106s
+OAI/NumberTheory/Beal/Gauss/Sign.lean 30/30 commands 3374 -> 3350 (24) 1128s {'proof': 8, 'header': 9, 'header proof': 1, 'this': 1, 'span': 1, 'drop step': 4}
+OAI/NumberTheory/Beal/Gauss/Sign.lean searched 30 of 30 commands: 3374 -> 3350 (24) in 1128s gain {'proof': 8, 'header': 9, 'header proof': 1, 'this': 1, 'span': 1, 'drop step': 4} undone {'span': 8, 'close tauto': 1, 'close grind': 2, 'proof': 1}
+    {'local': 27812, 'local ms': 2962779, 'search': 253, 'search ms': 656628, 's closers': 1550, 'span ok': 97, 'span': 24752, 's spans': 333, 'tclose': 3135, 'tclose ms': 692131, 'proof hit': 9, 's proofs': 328, 's drop': 47, 'full': 9756, 'full ms': 1087187, 'span full no': 77, 's header': 239, 'header unusable': 2, 'item unusable': 7, 'undone': 12}
+OAI/NumberTheory/Beal/Gauss/Sign.lean part 0 of 1 finished
