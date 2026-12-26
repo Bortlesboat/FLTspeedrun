@@ -16,3 +16,11 @@ OAI/M93.lean merge 1 tokens 25583 -> 25443 (140) errors 4 changed 0 bad 0 other 
      1265 Application type mismatch: The argument   Filter.Eventually.of_forall (By.tauto ?m.526) has type   ∀ᶠ (x : ?m.522) in ?m.524, ?m.523 x of sort `Prop` but is expected to have type   ι → Type of sort `T
      1250 unsolved goals ι : Type u : Ultrafilter ι L : «u».Series X C : ι → Type inst✝⁵ : Function.Each Finite «C» inst✝⁴ : Function.Each Nonempty «C» D : ι → Type inst✝³ : Function.Each Finite D inst✝² : Func
 OAI/M93.lean takes back 1 definitions
+OAI/M93.lean merge 2 tokens 25583 -> 25445 (138) errors 4 changed 0 bad 0 other 4 50s
+     1238 Application type mismatch: The argument   Filter.Eventually.of_forall ?m.148 has type   ∀ᶠ (x : ?m.145) in ?m.147, ?m.146 x of sort `Prop` but is expected to have type   ι → Type of sort `Type 1` in t
+     1239 No goals to be solved
+     1265 Application type mismatch: The argument   Filter.Eventually.of_forall (By.tauto ?m.526) has type   ∀ᶠ (x : ?m.522) in ?m.524, ?m.523 x of sort `Prop` but is expected to have type   ι → Type of sort `T
+     1250 unsolved goals ι : Type u : Ultrafilter ι L : «u».Series X C : ι → Type inst✝⁵ : Function.Each Finite «C» inst✝⁴ : Function.Each Nonempty «C» D : ι → Type inst✝³ : Function.Each Finite D inst✝² : Func
+OAI/M93.lean takes back 0 definitions
+OAI/M93.lean GD NOT OK [{'col': 11, 'line': 1238, 'msg': 'Application type mismatch: The argument\n  Filter.Eventually.of_forall ?m.148\nhas type\n  ∀ᶠ (x : ?m.145) in ?m.147, ?m.146 x\nof sort `Prop` but is expected to have type\n  ι → Type\nof sort `Type 1` in the application\n  @hs (Filter.Eventually.of_forall ?m.148)', 'op': 'error'}, {'col': 2, 'line': 1239, 'msg': 'No goals to be solved', 'op': 'error'}, {'col': 39, 'line': 1265, 'msg': 'Application type mismatch: The argument\n  Filter.Eventually.of_forall (By.tauto ?m.526)\nhas type\n  ∀ᶠ (x : ?m.522) in ?m.524, ?m.523 x\nof sort `Prop` but is expected to have type\n  ι → Type\nof sort `Type 1` in the application\n  @hs (Filter.Eventually.of_forall (By.tauto ?m.526))', 'op': 'error'}]
+cp: cannot stat '/mnt/w/out/gd2/new/OAI.M93.lean': No such file or directory
