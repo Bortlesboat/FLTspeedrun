@@ -44,7 +44,7 @@ def multi(q):
 
 
 def w_item(it, col, o):
-    prev = ''
+    prev = ''; pb = -9
     for k, x in enumerate(it.atoms):
         ws = x.ws if k else ''
         if x.seq:
@@ -53,14 +53,14 @@ def w_item(it, col, o):
             elif not multi(q) and '\n' not in ws: o.put(ws or ' '); w_item(q.items[0], o.cur, o)
             elif prev in ('·', '('): o.put('' if '\n' in ws else ws); w_seq(q, o.cur, o)
             else: c = o.ind + 2; o.nl(c); w_seq(q, c, o)
-            prev = ' '; continue
+            prev = ' '; pb = -9; continue
         if k and '\n' in ws:
             if ws.strip(): o.put(ws)                    # a comment
             else: ind = len(ws) - ws.rfind('\n') - 1; o.nl(ind if it.col == 0 == col and it.top else max(col + ind - it.col, col + 1))
         else:
-            if k and not ws and prev and (gd.WORD_END.search(prev[-1]) and gd.WORD_START.match(x.text) or prev in ('·',)): ws = ' '
+            if k and not ws and prev and x.a != pb and (gd.WORD_END.search(prev[-1]) and gd.WORD_START.match(x.text) or prev in ('·',)): ws = ' '
             o.put(ws)
-        o.put(x.text); prev = x.text
+        o.put(x.text); prev = x.text; pb = x.b if x.b >= 0 else -9
 
 
 def w_seq(q, col, o):
@@ -367,6 +367,56 @@ class Mv(gd.Command):
         if q.items[i].atoms[0].text in ('have', 'let'):
             try: self.this(q, i)
             except Bad: pass
+        if i < len(q.items) and q.items[i].a == it.a:
+            for f in (self.by_exact, self.join):
+                try: f(q, i)
+                except Bad: pass
+
+    def join(self, q, i):
+        """two steps in one"""
+        if i + 1 >= len(q.items): return
+        x, y = q.items[i], q.items[i + 1]; a, b = x.atoms, y.atoms; rest = q.items[i + 2:]
+        if a[0].seq or b[0].seq: return
+        u, v = a[0].text, b[0].text; cs = []; tx = [z.text for z in a]; ty = [z.text for z in b]
+        def out(at): cs.append([new_item(x, at)] + rest)
+        if u == v and u in ('rw', 'unfold', 'intro', 'simp_rw', 'ext', 'funext', 'subst', 'rintro', 'erw', 'delta'):
+            if '[' in tx and '[' in ty:
+                def loc(t): k = len(t) - 1 - t[::-1].index(']'); return k, [z for z in t[k + 1:]]
+                (ka, la), (kb, lb) = loc(tx), loc(ty)
+                if la == lb and tx[1] == '[' and ty[1] == '[': out(a[:ka] + [cp(z) for z in A(',', '')] + [cp(b[2], ' ')] + b[3:])
+            elif '[' not in tx and '[' not in ty and 'at' not in tx and 'at' not in ty: out(a + [cp(b[1], ' ')] + b[2:] if len(b) > 1 else a)
+        if u in ('refine', 'apply', 'exact') and v in ('exact', 'refine', 'apply') and len(b) > 1:
+            js = [k for k, z in enumerate(a) if z.text == 'J']; w = v
+            for k in ([js[0]] if js else []) + ([len(a)] if u == 'apply' else []):
+                at = a[1:k] + ([cp(b[1], a[k].ws if k < len(a) else ' ')] + b[2:]) + a[k + 1:]; out(A(w, '') + at)
+                if len(b) > 2: at = a[1:k] + A('(', a[k].ws if k < len(a) else ' ') + [cp(b[1], '')] + b[2:] + A(')', '') + a[k + 1:]; out(A(w, '') + at)
+                if len(b) > 2 and k == len(a): out(A(w, '') + a[1:k] + A('F') + [cp(b[1], ' ')] + b[2:]); out(A(w, '') + a[1:k] + A('<|') + [cp(b[1], ' ')] + b[2:])
+        if u in ('refine', 'apply') and len(b) == 1 and v in BYC:
+            js = [k for k, z in enumerate(a) if z.text == 'J']
+            for k in ([js[0]] if js else []) + ([len(a)] if u == 'apply' else []):
+                for f in ('exact', 'refine', 'apply'): out(A(f, '') + a[1:k] + A('By.' + v, a[k].ws if k < len(a) else ' ') + a[k + 1:])
+        if u in ('rw', 'simp', 'simp_all', 'norm_num', 'push_cast', 'field_simp', 'simp_rw') and v == 'exact' and len(b) == 2:
+            h = b[1].text
+            if u == 'rw': out(A('rwa', '') + a[1:])
+            if u == 'simp' and h and 'at' in tx and tx[tx.index('at') + 1:] == [h]: k = tx.index('at'); out(A('simpa', '') + a[1:k] + A('using ' + h))
+            if u == 'simp' and 'at' not in tx: out(A('simpa', '') + a[1:] + A('using ' + h))
+        if u == 'rw' and v in ('assumption', 'rfl') and len(b) == 1: out(A('rwa', '') + a[1:])
+        if v in ('exact', 'refine', 'apply') and u == 'rw' and len(b) > 2 and tx[1] == '[' and tx[-1] == ']' and ',' not in tx:        # rw [h] exact x
+            at = a[2:-1]; back = at[0].text in ('←', '<-'); at = at[1:] if back else at
+            out(A(v, '') + [cp(at[0], ' ')] + at[1:] + ([] if back else A('.symm', '')) + A('▸') + [cp(b[1], ' ')] + b[2:])
+        self.attempt(q, i, cs, 'join')
+
+    def by_exact(self, q, i):
+        """`by exact x` is x"""
+        it = q.items[i]
+        for k in reversed(range(1, len(it.atoms))):
+            at = q.items[i].atoms
+            if k < len(at) and at[k].seq and not at[k - 1].seq and at[k - 1].text == 'by' and len(at[k].seq.items) == 1:
+                z = at[k].seq.items[0].atoms
+                if len(z) > 1 and not z[0].seq and z[0].text == 'exact':
+                    v = z[1:]; new = [cp(v[0], at[k - 1].ws)] + v[1:]; cs = [at[:k - 1] + new + at[k + 1:]]
+                    if len(v) > 1: cs.append(at[:k - 1] + A('(', at[k - 1].ws) + [cp(v[0], '')] + v[1:] + A(')', '') + at[k + 1:])
+                    self.attempt(q, i, [[new_item(q.items[i], c)] + q.items[i + 1:] for c in cs], 'by exact')
 
     # a pattern becomes one name
     def paths(self, pat, a=0, b=0, ty=0, s=None, k=0):
