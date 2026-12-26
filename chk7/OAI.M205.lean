@@ -984,10 +984,10 @@ lemma _root_.Nat.Primes.Fontaine.lifts : F.prism K₁ |>.Lifts where
     use RingHom.overPair F f.comp this.choose o, P Jets.Over.pair_r
     rintro _ ⟨y,hy,rfl⟩
     let mk z hθ := this.choose_spec y hy
-    use z, Jets.Over.pair_l .. R By.simp_all, ν σ F.ev_incl .. R J
+    use z, Jets.Over.pair_l .. R congrArg f hθ.1, ν σ F.ev_incl .. R J
     simp [F.atShift_T _ hy, hθ.2]
-  hom_ext hp f g ho ht:= Algebra.TensorProduct.ringHom_ext (F.hom_ext hp _ _ μ x
-      hx ht _ By.tauto) <| RingHom.ext ho
+  hom_ext hp f g ho ht:= Algebra.TensorProduct.ringHom_ext (F.hom_ext hp eK f.comp eK g.comp μ x
+      hx ht _ receipt x hx rfl) <| RingHom.ext ho
 end
 section
 variable [NFld ι] [IsGalois ℚ ι] {v₂ : FinPlace ι} («Z» : v₂.ScaledModel κ) [«Z».WindowLaws] (hκ b)
