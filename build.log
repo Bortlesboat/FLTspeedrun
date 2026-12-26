@@ -2011,3 +2011,21 @@ Note: This linter can be disabled with `set_option linter.defProp false`
 warning: OAI/NumberTheory/Transcendence/Tensor/Diagonal/SoupFast.lean:3308:0: Definition `Diagonal.Graded.Source.Amount.lt` is a proposition; use `theorem` instead of `def`
 
 Note: This linter can be disabled with `set_option linter.defProp false`
+⚠ [8965/8991] Built OAI.NumberTheory.Beal.ScaledModel.ProfileClosure (18s)
+warning: OAI/NumberTheory/Beal/ScaledModel/ProfileClosure.lean:30:0: Definition `FinPlace.ScaledModel.RealizesProfile.mono` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/NumberTheory/Beal/ScaledModel/ProfileClosure.lean:50:0: Definition `FinPlace.ScaledModel.RealizesProfile.smul` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+⚠ [8966/8991] Built OAI.NumberTheory.Beal.SectorTap.Tile (26s)
+warning: OAI/NumberTheory/Beal/SectorTap/Tile.lean:78:0: Definition `Module.Basis.exists_bound` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/NumberTheory/Beal/SectorTap/Tile.lean:128:53: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+⚠ [8967/8991] Built OAI.NumberTheory.Beal.SectorTap.Sweep (25s)
+warning: OAI/NumberTheory/Beal/SectorTap/Sweep.lean:285:0: Definition `Cone.Env.Win.glob_typed` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
