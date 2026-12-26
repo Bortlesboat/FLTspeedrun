@@ -511,7 +511,7 @@ def usesJson (r : Recorded) (spots : Array (Nat × Nat × Name)) : IO Json := do
     for t in r.terms ++ r.idents do
       let (x, y) := rng t.ti.stx
       if x ≤ a && b ≤ y then
-        let e ← within t.ci t.ci.mctx t.ti.lctx 20000 (do
+        let e ← within (← IO.CancelToken.new) t.ci t.ci.mctx t.ti.lctx 20000 (do
           let e ← instantiateMVars t.ti.expr
           return e.consumeMData.headBeta.consumeMData)
         if let .ok e := e then
@@ -533,7 +533,7 @@ def usesJson (r : Recorded) (spots : Array (Nat × Nat × Name)) : IO Json := do
     match best with
     | none => out := out.push Json.null
     | some (x, y, t, e) =>
-      let j ← within t.ci t.ci.mctx t.ti.lctx 200000 (do
+      let j ← within (← IO.CancelToken.new) t.ci t.ci.mctx t.ti.lctx 200000 (do
         let mut ps : Array (String × Nat) := #[]
         let mut ty := (← getConstInfo n).type
         repeat
