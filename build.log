@@ -2606,3 +2606,48 @@ warning: OAI/M205.lean:1135:2: try 'simp' instead of 'simpa'
 Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
 info: OAI/M205.lean:1572:2: Try this:
   [apply] rwa [Band.hi_scale, mul_assoc, mul_comm D.hi, hk.inv_mul_le_iff₀]
+⚠ [8978/8986] Built OAI.M149 (70s)
+warning: OAI/M149.lean:11:0: Definition `AlgEquiv.tapped_conj` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+info: OAI/M149.lean:55:0: Error in Linarith.normalizeDenominatorsLHS: Expr.rewrite may not produce subgoals.
+warning: OAI/M149.lean:474:14: This simp argument is unused:
+  Cone.Env.Signals.neutralSubstitutionSignal
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [e]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [8979/8986] Built OAI.M274 (43s)
+warning: OAI/M274.lean:91:35: Variable name `σ` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _σ
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: OAI/M274.lean:91:37: Variable name `a` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _a
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+info: OAI/M274.lean:499:6: Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+warning: OAI/M274.lean:225:27: This simp argument is unused:
+  hg'
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [y, hg]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: OAI/M274.lean:522:49: This simp argument is unused:
+  Finset.sum_div
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Finset.mul_sum, Nat.Leaf.width]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
