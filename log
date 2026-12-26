@@ -65,3 +65,4 @@ OAI/M274.lean merge 0 tokens 4729 -> 4651 (78) errors 0 changed 0 bad 0 other 0 
 OAI/M274.lean GD OK saved 78 of 4729 in 366s
 OAI/M74.lean: loaded in 32s, 13 commands, errors 0
 OAI/M74.lean memory 2.2 free 13.0 hung 0 at 36s
+OAI/M74.lean memory 2.4 free 12.7 hung 0 at 156s
