@@ -1,3 +1,107 @@
 @ 690 («G».cross (P₁.key ∘ r) + 1) * (1 + Nat.card «L».D) + (s₁.N * 2 + «G».cross (P₁.key ∘ r) * 2) ≤ s₁.N * s₁.B (OAI.NumberTheory.Transcendence.Tensor.Diagonal.peak - OAI.NumberTheory.Transcendence.Tensor.Diagonal.gap)
      hd : Nat.card «L».D ≤ s₁.B 1
 @ 693 Nat.card «W» + s₁.mesoSize * (s₁.N * s₁.L) ≤ s₁.B (2 * OAI.NumberTheory.Transcendence.Tensor.Diagonal.gap) * (s₁.N * s₁.B (OAI.NumberTheory.Transcendence.Tensor.Diagonal.peak - 3 * OAI.NumberTheory.Transcendence.Tensor.Diagonal.gap / 2))
+     hd : Nat.card «L».D ≤ s₁.B 1
+@ 1255 (Codec.tiny «B».kit.R).len ≤ s₁.mesoWidth
+     tn : (Codec.tiny «B».kit.R).len ≤ s₁.B 200
+@ 1263 s₁.D ≤ 2 ^ s₁.B (10 ^ 9)
+     tn : (Codec.tiny «B».kit.R).len ≤ s₁.B 200
+     nar : (Codec.tiny «B».kit.R).len ≤ max 4 s₁.mesoWidth
+@ 1268 s₁.D ≤ 2 ^ s₁.B (10 ^ 9)
+     tn : (Codec.tiny «B».kit.R).len ≤ s₁.B 200
+     nar : (Codec.tiny «B».kit.R).len ≤ max 4 s₁.mesoWidth
+@ 1270 s₁.D + s₁.D ≤ 2 ^ s₁.B (10 ^ 9)
+     tn : (Codec.tiny «B».kit.R).len ≤ s₁.B 200
+     nar : (Codec.tiny «B».kit.R).len ≤ max 4 s₁.mesoWidth
+@ 1271 (s₁.B (10 ^ 9) + 2) * ((s₁.B (10 ^ 9) + 2) * (0 + (s₁.B (10 ^ 9) + 2) * (0 + 3) + 3 * (s₁.B (10 ^ 9) + 2)) + 0 + 3) ≤ s₁.B (10 ^ 12)
+     tn : (Codec.tiny «B».kit.R).len ≤ s₁.B 200
+     nar : (Codec.tiny «B».kit.R).len ≤ max 4 s₁.mesoWidth
+@ 1274 2 ^ s₁.B (10 ^ 9) ≤ 2 ^ s₁.loomBudget
+     tn : (Codec.tiny «B».kit.R).len ≤ s₁.B 200
+     nar : (Codec.tiny «B».kit.R).len ≤ max 4 s₁.mesoWidth
+@ 1279 s₁.D + 2 ^ s₁.B 1 ≤ 2 ^ s₁.B (10 ^ 9)
+     tn : (Codec.tiny «B».kit.R).len ≤ s₁.B 200
+     nar : (Codec.tiny «B».kit.R).len ≤ max 4 s₁.mesoWidth
+     this : 2 ^ s₁.B (10 ^ 9) ≤ 2 ^ s₁.loomBudget
+@ 1285 2 ^ s₁.B 1 + (s₁.D + s₁.D) ≤ 2 ^ s₁.B (10 ^ 9)
+     tn : (Codec.tiny «B».kit.R).len ≤ s₁.B 200
+     nar : (Codec.tiny «B».kit.R).len ≤ max 4 s₁.mesoWidth
+     this : 2 ^ s₁.B (10 ^ 9) ≤ 2 ^ s₁.loomBudget
+@ 1286 s₁.B (10 ^ 9) + ((Codec.tiny «B».kit.R).len + 1) + 1 ≤ s₁.loomBudget
+     tn : (Codec.tiny «B».kit.R).len ≤ s₁.B 200
+     nar : (Codec.tiny «B».kit.R).len ≤ max 4 s₁.mesoWidth
+     this : 2 ^ s₁.B (10 ^ 9) ≤ 2 ^ s₁.loomBudget
+@ 1296 Nat.clog 2 (Nat.card «B».kit.R) + 2 + (Nat.clog 2 (Nat.card «B».kit.R) + 2) ≤ s₁.mesoWidth
+     nar : (Codec.tiny «B».kit.R).len ≤ max 4 s₁.mesoWidth
+     this✝¹ : 2 ^ s₁.B (10 ^ 9) ≤ 2 ^ s₁.loomBudget
+     tn : Nat.clog 2 (Nat.card «B».kit.R) ≤ s₁.B 200
+@ 1305 1 + s₁.headerCodec.len * (0 + 0 + 2) + 1 + s₁.L * (1 + (s₁.pidCodec.len * (0 + (0 + 1) + 2) + s₁.pinCodec.len * (0 + 0 + 2) + 1) + 1 + 1) + 1 ≤ s₁.B (10 ^ 10)
+     tn : (Codec.tiny «B».kit.R).len ≤ s₁.B 200
+     nar : (Codec.tiny «B».kit.R).len ≤ max 4 s₁.mesoWidth
+     this✝¹ : 2 ^ s₁.B (10 ^ 9) ≤ 2 ^ s₁.loomBudget
+@ 1311 s₁.headerLen * (0 + 1 + (0 + 1 + 0 + 1) + 1 + 1) + 4 * (s₁.B (10 ^ 10) + 1) + 1 ≤ s₁.loomBudget
+     tn : (Codec.tiny «B».kit.R).len ≤ s₁.B 200
+     nar : (Codec.tiny «B».kit.R).len ≤ max 4 s₁.mesoWidth
+     this✝ : 2 ^ s₁.B (10 ^ 9) ≤ 2 ^ s₁.loomBudget
+@ 1316 1 ≤ s₁.loomBudget
+     tn : (Codec.tiny «B».kit.R).len ≤ s₁.B 200
+     nar : (Codec.tiny «B».kit.R).len ≤ max 4 s₁.mesoWidth
+     this : 2 ^ s₁.B (10 ^ 9) ≤ 2 ^ s₁.loomBudget
+@ 1320 (s₁.B 1000000000 + 2) * (1 + s₁.L * 2 + 1 + (s₁.B 1000000000 + 2) * 3 + 1 + 1 + 2) ≤ s₁.loomBudget
+     tn : (Codec.tiny «B».kit.R).len ≤ s₁.B 200
+     nar : (Codec.tiny «B».kit.R).len ≤ max 4 s₁.mesoWidth
+     this : 2 ^ s₁.B (10 ^ 9) ≤ 2 ^ s₁.loomBudget
+@ 1329 (s₁.B 1000000000 + 2) * (1 + (1 + s₁.L * 2 + 1 + s₁.B 1000000000000 + 1) + 2) ≤ s₁.loomBudget
+     tn : (Codec.tiny «B».kit.R).len ≤ s₁.B 200
+     nar : (Codec.tiny «B».kit.R).len ≤ max 4 s₁.mesoWidth
+     this : 2 ^ s₁.B (10 ^ 9) ≤ 2 ^ s₁.loomBudget
+@ 1334 s₁.arity ≤ s₁.B PhaseA.z
+@ 1347 s.B (OAI.NumberTheory.Transcendence.Tensor.Diagonal.peak + 10 ^ 9) ≤ s.B (10 ^ 1200)
+     hs : this.choose ≤ s.T
+@ 1358 (s.arity + s.B (10 ^ 1200) + 6) ^ 4 ≤ s.B PhaseA.p
+     hs : this.choose ≤ s.T
+@ 1358 2 * s.B 50 + 16 ≤ s.B 100
+     hs : this.choose ≤ s.T
+@ 1369 s.loomBudget ≤ s.B (10 ^ 200)
+     hs : this✝.choose ≤ s.T
+@ 1392 s.loomBudget + s.mesoBudget + 1 + 4 * (s.loomBudget + s.mesoBudget + 1 + 3 + 1 + 1) + 1 + (s.loomBudget + s.mesoBudget + 1) < s.B 100000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+     hs : this✝².choose ≤ s.T
+     this✝ : s.loomBudget ≤ s.B (10 ^ 200)
+@ 1397 s.mesoBudget ≤ s.B 100000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+     hs : this✝¹.choose ≤ s.T
+     this : s.loomBudget ≤ s.B (10 ^ 200)
+@ 1405 (Nat.clog 2 s.mesoNames + 3) * 3 ≤ s.B (10 ^ 200)
+     hs : this✝¹.choose ≤ s.T
+     this : s.loomBudget ≤ s.B (10 ^ 200)
+@ 1414 s.B 1 ≤ s.mesoWidth
+     hs : this✝².choose ≤ s.T
+     this✝ : s.loomBudget ≤ s.B (10 ^ 200)
+     this : (Codec.tiny c.bus.loom.D).len ≤ s.B 1
+@ 1416 3 * (1 + (s.L + 1 + 1) + 1 + (3 * ((Codec.tiny c.bus.loom.D).len + 1 + (s.loomBudget + s.mesoBudget + 1 + 3 + 1 + (s.loomBudget + s.mesoBudget + 1 + 3 + 1) + 1)) + 5)) + 5 ≤ s.B (10 ^ 200)
+     hs : this✝².choose ≤ s.T
+     this✝ : s.loomBudget ≤ s.B (10 ^ 200)
+     this : (Codec.tiny c.bus.loom.D).len ≤ s.B 1
+@ 1423 Nat.card c.bus.loom.D ≤ s.loomBudget
+     hs : this✝².choose ≤ s.T
+     this✝ : s.loomBudget ≤ s.B (10 ^ 200)
+@ 1427 s.loomBudget + 1 + (s.loomBudget + 1) + (s.loomBudget + 4 * (1 + 1)) ≤ s.B (10 ^ 200)
+     hs : this✝².choose ≤ s.T
+     this✝ : s.loomBudget ≤ s.B (10 ^ 200)
+@ 1429 s.loomBudget + 1 + (s.loomBudget + 1) ≤ s.B (10 ^ 200)
+     hs : this✝¹.choose ≤ s.T
+     this : s.loomBudget ≤ s.B (10 ^ 200)
+@ 1474 s.N * s.B PhaseA.z * s.B 1 ≤ s.loomCap
+     hs : this✝².choose ≤ s.T
+     this✝ : ∑ x, s.arity ≤ s.N * s.B PhaseA.z
+     this : ∑ i, (t.snd i).rows.card ≤ s.N * s.B PhaseA.z * s.B 1 ∧ -↑s.D ≤ c.costGate.exponent (s.shift t.fst.1) (∑ i, (c.kit ()).cost (t.snd i).rows) ∧ c.costGate.exponent (s.shift t.fst.1) (∑ i, (c.kit ()).cost (t.snd i).rows) ≤ 0
+@ 1527 s.N * s.B PhaseA.z + 2 ≤ s.N * s.B PhaseA.z * s.B 1
+     hs : this✝¹.choose ≤ s.T
+     this : ∑ x, s.arity ≤ s.N * s.B PhaseA.z
+@ 1904 Finset.capsuleVolume «p» * s.recutTape ≤ s.recutVolume
+@ 1908 3 * (s.recutFuel + (3 * 1 + 1)) + 5 ≤ s.B (10 ^ 210)
+@ 1912 s.B (10 ^ 210) + (7 * s.amountFuel + 37) + 1 ≤ s.B (10 ^ 225)
+@ 1917 s.recutFuel + s.B (10 ^ 225) + 1 ≤ s.recutTape
+
+real	1m42.502s
+user	1m27.390s
+sys	0m2.555s

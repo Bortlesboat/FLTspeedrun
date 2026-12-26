@@ -1,0 +1,175 @@
+@ 2346 s.T ≤ s.B 1
+     a✝ : 100 ≤ t
+     hK✝ : 0 < «K»
+     left✝ : 0 < «M»
+     hs : m + t + 50 + z + e + «p».K + «p».a + «p».L + hw.choose + 4 * «p».a * «p».K + 12 * «p».K + «p».K * «p».q ^ «p».K + «p».B + («p».H + «p».M) * 2 + «p».K + 1 ≤ s.T
+     hm : m ≤ s.T
+     ht : t + 50 ≤ s.T
+     hK : «p».K ≤ s.T
+@ 2357 s.T.paramsDim ≤ s.B 1
+     a✝ : 100 ≤ t
+     hK✝ : 0 < «K»
+     left✝ : 0 < «M»
+     hs : m + t + 50 + z + e + «p».K + «p».a + «p».L + hw.choose + 4 * «p».a * «p».K + 12 * «p».K + «p».K * «p».q ^ «p».K + «p».B + («p».H + «p».M) * 2 + «p».K + 1 ≤ s.T
+     hm : m ≤ s.T
+     ht : t + 50 ≤ s.T
+     hK : «p».K ≤ s.T
+     this : s.T ≤ s.B 1
+@ 2360 m * s.T + 1 ≤ s.B 1
+     a✝ : 100 ≤ t
+     hK✝ : 0 < «K»
+     left✝ : 0 < «M»
+     hs : m + t + 50 + z + e + «p».K + «p».a + «p».L + hw.choose + 4 * «p».a * «p».K + 12 * «p».K + «p».K * «p».q ^ «p».K + «p».B + («p».H + «p».M) * 2 + «p».K + 1 ≤ s.T
+     hm : m ≤ s.T
+     ht : t + 50 ≤ s.T
+     hK : «p».K ≤ s.T
+     this : s.T ≤ s.B 1
+@ 2370 s.N * (2 * «p».L * (4096 ^ r * 2 ^ ((t + 1) * s.T)).patchBits * («p».a ^ (s.T - r) * (2 ^ (z * s.T) * s.B 1))) ≤ s.D
+     a✝ : 100 ≤ t
+     hK✝ : 0 < «K»
+     left✝ : 0 < «M»
+     hs : m + t + 50 + z + e + «p».K + «p».a + «p».L + hw.choose + 4 * «p».a * «p».K + 12 * «p».K + «p».K * «p».q ^ «p».K + «p».B + («p».H + «p».M) * 2 + «p».K + 1 ≤ s.T
+     hm : m ≤ s.T
+     ht : t + 50 ≤ s.T
+     hK : «p».K ≤ s.T
+     this : s.T ≤ s.B 1
+     hr : r ≤ s.T
+@ 2375 «p».K.grammarOverhead e (12 ^ r * 2 ^ (m * s.T)) ((«p».K + 2) ^ r * 2 ^ ((t + 50) * s.T)) d ≤ 2 ^ s.B 1
+     a✝ : 100 ≤ t
+     hK✝ : 0 < «K»
+     left✝ : 0 < «M»
+     hs : m + t + 50 + z + e + «p».K + «p».a + «p».L + hw.choose + 4 * «p».a * «p».K + 12 * «p».K + «p».K * «p».q ^ «p».K + «p».B + («p».H + «p».M) * 2 + «p».K + 1 ≤ s.T
+     hm : m ≤ s.T
+     ht : t + 50 ≤ s.T
+     hK : «p».K ≤ s.T
+     this : s.T ≤ s.B 1
+     hr : r ≤ s.T
+     hd : d ≤ r.paramsDim
+@ 2382 («p».K + 2) ^ s.T * 2 ^ ((t + 50) * s.T) ≤ 2 ^ s.B 1
+     a✝ : 100 ≤ t
+     hK✝ : 0 < «K»
+     left✝ : 0 < «M»
+     hs : m + t + 50 + z + e + «p».K + «p».a + «p».L + hw.choose + 4 * «p».a * «p».K + 12 * «p».K + «p».K * «p».q ^ «p».K + «p».B + («p».H + «p».M) * 2 + «p».K + 1 ≤ s.T
+     hm : m ≤ s.T
+     ht : t + 50 ≤ s.T
+     hK : «p».K ≤ s.T
+     this : s.T ≤ s.B 1
+@ 3220 (Nat.clog 2 (s₁.D + 1) + 3) * 3 + 1 + 1 ≤ s₁.B (10 ^ 8)
+     this : Nat.clog 2 (s₁.D + 1) ≤ 2 * s₁.L + 1
+@ 3221 s₁.L + (1 + s₁.B (10 ^ 8) + 1) + 1 ≤ s₁.B (10 ^ 9)
+@ 3227 s₁.L * (s₁.n + 1) ≤ s₁.B (OAI.NumberTheory.Transcendence.Tensor.Diagonal.peak + 100000000)
+@ 3229 s₁.B (10 ^ 9) + s₁.B (OAI.NumberTheory.Transcendence.Tensor.Diagonal.peak + 10 ^ 8) + 1 ≤ s₁.B (OAI.NumberTheory.Transcendence.Tensor.Diagonal.peak + 10 ^ 9)
+@ 3392 4 * («S».scale.fastCost 14 * («S».scale.fastCost 14 + 2) + («S».scale.fastCost 14 + («S».scale.fastCost 14 + 1 + 1 + 2) * («S».scale.fastCost 14 + 1 + 2) + 2) * («S».scale.fastCost 14 + («S».scale.fastCost 14 + 1 + 1 + 2) * («S».scale.fastCost 14 + 1 + 2) + 2) + 1 + 1) ≤ «S».scale.fastCost 18
+     room : 1024 * «Q» ≤ 2 ^ «S».scale.fastCost 0
+     time : t ≤ «S».scale.fastCost 0
+@ 3398 4 * ((«S».scale.fastCost 14 + («S».scale.fastCost 14 + 1 + 1 + 2) * («S».scale.fastCost 14 + 1 + 2) + 3) * («S».scale.fastCost 14 + («S».scale.fastCost 14 + 1 + 1 + 2) * («S».scale.fastCost 14 + 1 + 2) + 3) + 1 + 1) + («S».scale.fastCost 14 + ((«S».scale.fastCost 14 + 1 + 2) * («S».scale.fastCost 14 + 1 + 2) + «S».scale.fastCost 14 * («S».scale.fastCost 14 + 2) + 1) + 1 + («S».scale.fastCost 14 + 1 + («S».scale.fastCost 18 + 4 * ((«S».scale.fastCost 14 + («S».scale.fastCost 14 + 1 + 1 + 2) * («S».scale.fastCost 14 + 1 + 2) + 2) * («S».scale.fastCost 14 + («S».scale.fastCost 14 + 1 + 1 + 2) * («S».scale.fastCost 14 + 1 + 2) + 2) + ((«S».scale.fastCost 14 + 2 + 3) * («S».scale.fastCost 14 + 2 + 3) + 1) + 1 + 1) + 1) + 1) + 1) < «S».scale.fastCost 23
+     room : 1024 * «Q» ≤ 2 ^ «S».scale.fastCost 0
+     time : t ≤ «S».scale.fastCost 0
+@ 3404 («S».scale.fastCost 14 + 1 + 2) * («S».scale.fastCost 14 + 1 + 2) + 1 + «S».scale.fastCost 14 * («S».scale.fastCost 14 + «S».scale.fastCost 14 + 2) + 1 + «S».scale.fastCost 14 + 1 + 1 ≤ «S».scale.fastCost 18
+     room : 1024 * «Q» ≤ 2 ^ «S».scale.fastCost 0
+     time : t ≤ «S».scale.fastCost 0
+@ 3408 «S».scale.fastCost 23 + («S».scale.fastCost 14 + («S».scale.fastCost 24 + Separator.Fast.addPair (Separator.Fast.addPair («S».scale.fastCost 18)) + 1 + 2) * («S».scale.fastCost 24 + Separator.Fast.addPair (Separator.Fast.addPair («S».scale.fastCost 18)) + 2) + 2) * («S».scale.fastCost 14 + («S».scale.fastCost 24 + Separator.Fast.addPair (Separator.Fast.addPair («S».scale.fastCost 18)) + 1 + 2) * («S».scale.fastCost 24 + Separator.Fast.addPair (Separator.Fast.addPair («S».scale.fastCost 18)) + 2) + 2) + 1 + («S».scale.fastCost 14 + («S».scale.fastCost 14 + «S».scale.fastCost 14 + 2) * («S».scale.fastCost 14 + «S».scale.fastCost 14 + 2) + 1 + 4 * («S».scale.fastCost 14 * («S».scale.fastCost 14 + «S».scale.fastCost 14 + 2) + 1) + 1) < «S».scale.fastCost 28
+     room : 1024 * «Q» ≤ 2 ^ «S».scale.fastCost 0
+     time : t ≤ «S».scale.fastCost 0
+@ 3413 ((«S».scale.fastCost 0 + «S».scale.fastCost 12 + 2) * (0 + «S».scale.fastCost 12 + 3 * («S».scale.fastCost 0 + «S».scale.fastCost 12 + 2)) + «S».scale.fastCost 12 + 1 + 2) * ((«S».scale.fastCost 0 + «S».scale.fastCost 12 + 2) * (0 + «S».scale.fastCost 12 + 3 * («S».scale.fastCost 0 + «S».scale.fastCost 12 + 2)) + «S».scale.fastCost 12 + 2) ≤ «S».scale.fastCost 14
+     room : 1024 * «Q» ≤ 2 ^ «S».scale.fastCost 0
+     time : t ≤ «S».scale.fastCost 0
+@ 3420 «S».scale.fastCost 11 + «S».scale.fastCost 11 ≤ «S».scale.fastCost 12
+     room : 1024 * «Q» ≤ 2 ^ «S».scale.fastCost 0
+     time : t ≤ «S».scale.fastCost 0
+@ 3422 «S».scale.fastCost 11 + «S».scale.fastCost 11 ≤ «S».scale.fastCost 12
+     room : 1024 * «Q» ≤ 2 ^ «S».scale.fastCost 0
+     time : t✝ ≤ «S».scale.fastCost 0
+@ 3424 «S».scale.fastCost 11 ≤ «S».scale.fastCost 12
+     room : 1024 * «Q» ≤ 2 ^ «S».scale.fastCost 0
+     time : t✝ ≤ «S».scale.fastCost 0
+@ 3430 1 ≤ «S».scale.fastCost 24
+     room : 1024 * «Q» ≤ 2 ^ «S».scale.fastCost 0
+     time : t ≤ «S».scale.fastCost 0
+@ 3437 («S».scale.fastCost 12 + «S».scale.fastCost 12 + 3) * («S».scale.fastCost 12 + «S».scale.fastCost 12 + 3) ≤ «S».scale.fastCost 19
+     room : 1024 * «Q» ≤ 2 ^ «S».scale.fastCost 0
+     time : t✝¹ ≤ «S».scale.fastCost 0
+@ 3439 «S».scale.fastCost 12 * («S».scale.fastCost 12 + «S».scale.fastCost 12 + 2) ≤ «S».scale.fastCost 19
+     room : 1024 * «Q» ≤ 2 ^ «S».scale.fastCost 0
+     time : t✝¹ ≤ «S».scale.fastCost 0
+@ 3445 «S».scale.fastCost 12 * («S».scale.fastCost 12 + «S».scale.fastCost 12 + 2) + ((«S».scale.fastCost 14 + «S».scale.fastCost 14 + 3) * («S».scale.fastCost 14 + «S».scale.fastCost 14 + 3) + ((«S».scale.fastCost 14 + «S».scale.fastCost 14 + 2) * («S».scale.fastCost 14 + «S».scale.fastCost 14 + 2) + («S».scale.fastCost 12 + «S».scale.fastCost 12 + 3) * («S».scale.fastCost 12 + «S».scale.fastCost 12 + 3) + 1) + 1 + «S».scale.fastCost 12 * («S».scale.fastCost 12 + «S».scale.fastCost 12 + 2) + 1) + 1 ≤ «S».scale.fastCost 19
+     room : 1024 * «Q» ≤ 2 ^ «S».scale.fastCost 0
+     time : t✝¹ ≤ «S».scale.fastCost 0
+@ 3447 Separator.Fast.addPair (Separator.Fast.addPair («S».scale.fastCost 12 * («S».scale.fastCost 12 + «S».scale.fastCost 12 + 2) + 1 + «S».scale.fastCost 19 + 1 + 1 + 1 + 1)) ≤ «S».scale.fastCost 24
+     room : 1024 * «Q» ≤ 2 ^ «S».scale.fastCost 0
+     time : t ≤ «S».scale.fastCost 0
+@ 3450 «S».scale.fastCost 11 + «S».scale.fastCost 11 ≤ «S».scale.fastCost 12
+     room : 1024 * «Q» ≤ 2 ^ «S».scale.fastCost 0
+     time : t ≤ «S».scale.fastCost 0
+@ 3452 «S».scale.fastCost 11 + «S».scale.fastCost 11 ≤ «S».scale.fastCost 12
+     room : 1024 * «Q» ≤ 2 ^ «S».scale.fastCost 0
+     time : t✝ ≤ «S».scale.fastCost 0
+@ 3461 1024 ≤ 2 ^ «S».scale.fastCost 0
+     room : 1024 * «Q» ≤ 2 ^ «S».scale.fastCost 0
+     time : t ≤ «S».scale.fastCost 0
+@ 3467 («S».scale.fastCost 12 + 1 + 2) * («S».scale.fastCost 12 + 1 + 2) + «S».scale.fastCost 12 * («S».scale.fastCost 12 + «S».scale.fastCost 12 + 2) + 1 + ((«S».scale.fastCost 12 + 1 + 2) * («S».scale.fastCost 12 + 1 + 2) + 1 + (((«S».scale.fastCost 0 + «S».scale.fastCost 12 + 2) * (0 + «S».scale.fastCost 12 + 3 * («S».scale.fastCost 0 + «S».scale.fastCost 12 + 2)) + («S».scale.fastCost 0 + «S».scale.fastCost 12 + 2) * (0 + «S».scale.fastCost 12 + 3 * («S».scale.fastCost 0 + «S».scale.fastCost 12 + 2)) + 3) * ((«S».scale.fastCost 0 + «S».scale.fastCost 12 + 2) * (0 + «S».scale.fastCost 12 + 3 * («S».scale.fastCost 0 + «S».scale.fastCost 12 + 2)) + («S».scale.fastCost 0 + «S».scale.fastCost 12 + 2) * (0 + «S».scale.fastCost 12 + 3 * («S».scale.fastCost 0 + «S».scale.fastCost 12 + 2)) + 3) + 1 + ((«S».scale.fastCost 0 + «S».scale.fastCost 12 + 2) * (0 + «S».scale.fastCost 12 + 3 * («S».scale.fastCost 0 + «S».scale.fastCost 12 + 2)) + («S».scale.fastCost 0 + («S».scale.fastCost 12 + «S».scale.fastCost 12 + 1 + 2) * («S».scale.fastCost 12 + «S».scale.fastCost 12 + 2) + 2) * (0 + («S».scale.fastCost 12 + «S».scale.fastCost 12 + 1 + 2) * («S».scale.fastCost 12 + «S».scale.fastCost 12 + 2) + 3 * («S».scale.fastCost 0 + («S».scale.fastCost 12 + «S».scale.fastCost 12 + 1 + 2) * («S».scale.fastCost 12 + «S».scale.fastCost 12 + 2) + 2)) + 3) * ((«S».scale.fastCost 0 + «S».scale.fastCost 12 + 2) * (0 + «S».scale.fastCost 12 + 3 * («S».scale.fastCost 0 + «S».scale.fastCost 12 + 2)) + («S».scale.fastCost 0 + («S».scale.fastCost 12 + «S».scale.fastCost 12 + 1 + 2) * («S».scale.fastCost 12 + «S».scale.fastCost 12 + 2) + 2) * (0 + («S».scale.fastCost 12 + «S».scale.fastCost 12 + 1 + 2) * («S».scale.fastCost 12 + «S».scale.fastCost 12 + 2) + 3 * («S».scale.fastCost 0 + («S».scale.fastCost 12 + «S».scale.fastCost 12 + 1 + 2) * («S».scale.fastCost 12 + «S».scale.fastCost 12 + 2) + 2)) + 3) + 1) + 1) + 1 ≤ «S».scale.fastCost 18
+     room✝ : 1024 * «Q» ≤ 2 ^ «S».scale.fastCost 0
+     time : t ≤ «S».scale.fastCost 0
+     room : 1024 ≤ 2 ^ «S».scale.fastCost 0
+@ 3473 («S».scale.fastCost 12 + «S».scale.fastCost 12 + 2) * («S».scale.fastCost 12 + «S».scale.fastCost 12 + 2) + ((«S».scale.fastCost 12 + «S».scale.fastCost 12 + 2) * («S».scale.fastCost 12 + «S».scale.fastCost 12 + 2) + (1024 * («S».scale.fastCost 18 + 1) + (1024 * ((«S».scale.fastCost 14 + («S».scale.fastCost 0 + «S».scale.fastCost 12 + 2) * («S».scale.fastCost 12 + 3 * («S».scale.fastCost 0 + «S».scale.fastCost 12 + 2)) + 3) * («S».scale.fastCost 14 + («S».scale.fastCost 0 + «S».scale.fastCost 12 + 2) * («S».scale.fastCost 12 + 3 * («S».scale.fastCost 0 + «S».scale.fastCost 12 + 2)) + 3) + 1 + 1) + «S».scale.fastCost 12 * («S».scale.fastCost 12 + «S».scale.fastCost 12 + 2) + 1 + 1024 * ((«S».scale.fastCost 14 + («S».scale.fastCost 0 + «S».scale.fastCost 12 + 2) * («S».scale.fastCost 12 + 3 * («S».scale.fastCost 0 + «S».scale.fastCost 12 + 2)) + 3) * («S».scale.fastCost 14 + («S».scale.fastCost 0 + «S».scale.fastCost 12 + 2) * («S».scale.fastCost 12 + 3 * («S».scale.fastCost 0 + «S».scale.fastCost 12 + 2)) + 3) + («S».scale.fastCost 12 * («S».scale.fastCost 12 + «S».scale.fastCost 12 + 2) + 1024 * ((«S».scale.fastCost 14 + («S».scale.fastCost 0 + «S».scale.fastCost 12 + 2) * («S».scale.fastCost 12 + 3 * («S».scale.fastCost 0 + «S».scale.fastCost 12 + 2)) + 3) * («S».scale.fastCost 14 + («S».scale.fastCost 0 + «S».scale.fastCost 12 + 2) * («S».scale.fastCost 12 + 3 * («S».scale.fastCost 0 + «S».scale.fastCost 12 + 2)) + 3) + 1 + 1) + 1) + 1 + 1) + 1) + 1) + 1) < «S».scale.fastCost 24
+     room : 1024 * «Q» ≤ 2 ^ «S».scale.fastCost 0
+     time : t ≤ «S».scale.fastCost 0
+@ 3481 «S».scale.fastCost 12 + «S».scale.fastCost 12 ≤ «S».scale.fastCost 14
+     room : 1024 * «Q» ≤ 2 ^ «S».scale.fastCost 0
+     time : t ≤ «S».scale.fastCost 0
+@ 3482 «S».scale.fastCost 12 * («S».scale.fastCost 12 + «S».scale.fastCost 12 + 2) + («S».scale.fastCost 12 + «S».scale.fastCost 12) + («S».scale.fastCost 12 + 2) + 1 ≤ «S».scale.fastCost 14
+     room : 1024 * «Q» ≤ 2 ^ «S».scale.fastCost 0
+     time : t ≤ «S».scale.fastCost 0
+@ 3483 «S».scale.fastCost 12 ≤ «S».scale.fastCost 14
+     room : 1024 * «Q» ≤ 2 ^ «S».scale.fastCost 0
+     time : t ≤ «S».scale.fastCost 0
+@ 3484 «S».scale.fastCost 11 * («S».scale.fastCost 11 + «S».scale.fastCost 11 + 2) ≤ «S».scale.fastCost 14
+     room : 1024 * «Q» ≤ 2 ^ «S».scale.fastCost 0
+     time : t ≤ «S».scale.fastCost 0
+@ 3489 4 * («S».scale.fastCost 12 * («S».scale.fastCost 12 + «S».scale.fastCost 12 + 2) + «S».scale.fastCost 12 * («S».scale.fastCost 12 + «S».scale.fastCost 12 + 2) + 1 + 1) + (3074 * («S».scale.fastCost 28 + 1) + «S».scale.fastCost 24 + 1) < «S».scale.fastCost 31
+     room : 1024 * «Q» ≤ 2 ^ «S».scale.fastCost 0
+     time : t ≤ «S».scale.fastCost 0
+@ 3493 «S».scale.fastCost 9 + («S».scale.fastCost 9 + «S».scale.fastCost 9) ≤ «S».scale.fastCost 11
+     room : 1024 * «Q» ≤ 2 ^ «S».scale.fastCost 0
+     time : t ≤ «S».scale.fastCost 0
+@ 3496 «S».scale.fastCost 9 + («S».scale.fastCost 9 + «S».scale.fastCost 9) ≤ «S».scale.fastCost 11
+     room : 1024 * «Q» ≤ 2 ^ «S».scale.fastCost 0
+     time : t ≤ «S».scale.fastCost 0
+@ 3498 «S».scale.fastCost 9 ≤ «S».scale.fastCost 11
+     room : 1024 * «Q» ≤ 2 ^ «S».scale.fastCost 0
+     time : t ≤ «S».scale.fastCost 0
+@ 3502 «S».scale.fastCost 9 * («S».scale.fastCost 9 + «S».scale.fastCost 9 + 2) + t * («S».scale.fastCost 31 + «S».scale.fastCost 9 * («S».scale.fastCost 9 + «S».scale.fastCost 9 + 2) + 1 + 1) < «S».scale.fastCost 34
+     room : 1024 * «Q» ≤ 2 ^ «S».scale.fastCost 0
+     time : t ≤ «S».scale.fastCost 0
+@ 3508 4 * s₁.mesoNames + 1 ≤ this
+@ 3511 (Nat.clog 2 m + 3) * 3 ≤ s₁.fastCost 1
+     room : 4 * s₁.mesoNames + 1 ≤ this
+     hk : m ≤ this
+@ 3519 (t + 1) * (s₁.fastCost 1 + 1) + t * (s₁.fastCost 1 + (s₁.fastCost 1 + (s₁.fastCost 1 + 1024 * (s₁.fastCost 1 + 1) + 1) + 1) + 1 + 3074 * (s₁.fastCost 1 + 3 + 1 + (s₁.fastCost 1 + s₁.fastCost 1 + 1) + 1 + 1) + 1 + 1) < s₁.fastCost 8
+     room : 4 * s₁.mesoNames + 1 ≤ this✝
+@ 3520 2 * s₁.mesoShrink ≤ s₁.B (10 ^ 902)
+     room : 4 * s₁.mesoNames + 1 ≤ this✝
+@ 3520 4 * s₁.B (10 ^ 902) ≤ 2 ^ (10 ^ 905 * s₁.T)
+     room : 4 * s₁.mesoNames + 1 ≤ this✝
+@ 3521 1025 ^ t * (s₁.B (10 ^ 902) * 4 + 1) ≤ s₁.mesoSize
+     room : 4 * s₁.mesoNames + 1 ≤ this✝
+@ 3522 s₁.fastCost 8 ≤ s₁.mesoBudget
+     room : 4 * s₁.mesoNames + 1 ≤ this✝
+@ 3528 s₁.fastCost 1 + s₁.fastCost 8 + 1 ≤ s₁.fastCost 9
+     room : 4 * s₁.mesoNames + 1 ≤ this✝
+@ 3532 2 ≤ s₁.fastCost 9
+     room : 4 * s₁.mesoNames + 1 ≤ this✝¹
+     this : (s₁.mesoNames.codecFin.prod (s₁.mesoNames.fastAlphabet t)).len ≤ s₁.fastCost 9
+@ 3533 1024 * s₁.B (10 ^ 902) ≤ 2 ^ { scale := s₁, inputs := src }.scale.fastCost 0
+     room : 4 * s₁.mesoNames + 1 ≤ this✝¹
+     this : (s₁.mesoNames.codecFin.prod (s₁.mesoNames.fastAlphabet t)).len ≤ s₁.fastCost 9
+@ 3534 { scale := s₁, inputs := src }.scale.fastCost 34 ≤ s₁.mesoBudget
+     room : 4 * s₁.mesoNames + 1 ≤ this✝¹
+     this : (s₁.mesoNames.codecFin.prod (s₁.mesoNames.fastAlphabet t)).len ≤ s₁.fastCost 9
+@ 3535 t < { scale := s₁, inputs := src }.scale.fastCost 0
+     room : 4 * s₁.mesoNames + 1 ≤ this✝¹
+     this : (s₁.mesoNames.codecFin.prod (s₁.mesoNames.fastAlphabet t)).len ≤ s₁.fastCost 9
+
+real	1m50.449s
+user	1m53.884s
+sys	0m2.545s
