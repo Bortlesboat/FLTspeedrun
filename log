@@ -1,150 +1,124 @@
-Play.lean:8:19: error(lean.invalidField): Invalid field `H`: The environment does not contain `Subtype.H`, so it is not possible to project the field `H` from an expression
-  g
-of type `{ x // x ∈ Rate }`
-Play.lean:9:23: error: unexpected token '⌋₊'; expected term
-Play.lean:13:24: error(lean.invalidField): Invalid field `r`: The environment does not contain `Subtype.r`, so it is not possible to project the field `r` from an expression
-  g
-of type `{ x // x ∈ Rate }`
-Play.lean:14:30: error(lean.invalidField): Invalid field `H`: The environment does not contain `Subtype.H`, so it is not possible to project the field `H` from an expression
-  g
-of type `{ x // x ∈ Rate }`
-Play.lean:14:118: error(lean.unknownIdentifier): Unknown identifier `g.step`
-Play.lean:15:18: error(lean.invalidField): Invalid field `H`: The environment does not contain `Subtype.H`, so it is not possible to project the field `H` from an expression
-  g
-of type `{ x // x ∈ Rate }`
-Play.lean:15:32: error(lean.invalidField): Invalid field `H`: The environment does not contain `Subtype.H`, so it is not possible to project the field `H` from an expression
-  g
-of type `{ x // x ∈ Rate }`
-Play.lean:15:40: error(lean.invalidField): Invalid field `H`: The environment does not contain `Subtype.H`, so it is not possible to project the field `H` from an expression
-  g
-of type `{ x // x ∈ Rate }`
-Play.lean:15:47: error: unsolved goals
-⊢ sorry () = sorry () * sorry ()
-Play.lean:15:56: warning: This simp argument is unused:
-  H
-
-Hint: Omit it from the simp argument list.
-  [apply] simp [add_mul, exp_add]
-
-Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
-Play.lean:15:59: warning: This simp argument is unused:
-  add_mul
-
-Hint: Omit it from the simp argument list.
-  [apply] simp [H, exp_add]
-
-Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
-Play.lean:15:68: warning: This simp argument is unused:
-  exp_add
-
-Hint: Omit it from the simp argument list.
-  [apply] simp [H, add_mul]
-
-Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
-Play.lean:16:38: error(lean.invalidField): Invalid field `H`: The environment does not contain `Subtype.H`, so it is not possible to project the field `H` from an expression
-  g
-of type `{ x // x ∈ Rate }`
-Play.lean:16:68: error(lean.unknownIdentifier): Unknown identifier `g.step`
-Play.lean:16:54: warning: This simp argument is unused:
-  H
-
-Hint: Omit it from the simp argument list.
-  [apply] simp
-
-Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
-Play.lean:18:24: error(lean.invalidField): Invalid field `H`: The environment does not contain `Subtype.H`, so it is not possible to project the field `H` from an expression
-  g
-of type `{ x // x ∈ Rate }`
-Play.lean:18:41: error(lean.invalidField): Invalid field `H`: The environment does not contain `Subtype.H`, so it is not possible to project the field `H` from an expression
-  g
-of type `{ x // x ∈ Rate }`
-Play.lean:18:58: error(lean.invalidField): Invalid field `H`: The environment does not contain `Subtype.H`, so it is not possible to project the field `H` from an expression
-  g
-of type `{ x // x ∈ Rate }`
-Play.lean:19:13: error(lean.unknownIdentifier): Unknown identifier `g.H_mono.monotone`
-Play.lean:18:77: error: unsolved goals
+Play.lean:79:75: error: unsolved goals
+g : Rate
+x✝ y : ℝ
+a b : ℤ
+c x : ℝ
+h : g.r (-1) ≤ c
+h' : g.r 24000 ≤ √x
+⊢ 1 ≤ c * √x
+Play.lean:79:75: error: could not synthesize default value for parameter 'h'' using tactics
+Play.lean:79:75: error: Tactic `decide` proved that the proposition
+  2 ≤ 0
+is false
+Play.lean:80:114: error: could not synthesize default value for parameter 'h' using tactics
+Play.lean:80:114: error: unsolved goals
+case left.hx
+g : Rate
 x y : ℝ
-hx : x ≤ sorry
-hy : y ≤ sorry
-⊢ x + y ≤ sorry
-Play.lean:24:24: error(lean.invalidField): Invalid field `H`: The environment does not contain `Subtype.H`, so it is not possible to project the field `H` from an expression
-  g
-of type `{ x // x ∈ Rate }`
-Play.lean:24:41: error(lean.invalidField): Invalid field `H`: The environment does not contain `Subtype.H`, so it is not possible to project the field `H` from an expression
-  g
-of type `{ x // x ∈ Rate }`
-Play.lean:24:70: error(lean.invalidField): Invalid field `H`: The environment does not contain `Subtype.H`, so it is not possible to project the field `H` from an expression
-  g
-of type `{ x // x ∈ Rate }`
-Play.lean:25:6: error(lean.unknownIdentifier): Unknown identifier `H_add`
-Play.lean:24:83: error: unsolved goals
-x y : ℝ
-hx : x ≤ sorry
-hy : y ≤ sorry
-h : 0 ≤ x
-⊢ x * y ≤ sorry
-Play.lean:27:24: error(lean.invalidField): Invalid field `H`: The environment does not contain `Subtype.H`, so it is not possible to project the field `H` from an expression
-  g
-of type `{ x // x ∈ Rate }`
-Play.lean:27:37: error(lean.invalidField): Invalid field `H`: The environment does not contain `Subtype.H`, so it is not possible to project the field `H` from an expression
-  g
-of type `{ x // x ∈ Rate }`
-Play.lean:27:58: error(lean.invalidField): Invalid field `H`: The environment does not contain `Subtype.H`, so it is not possible to project the field `H` from an expression
-  g
-of type `{ x // x ∈ Rate }`
-Play.lean:28:13: error(lean.unknownIdentifier): Unknown identifier `g.H`
-Play.lean:32:21: error(lean.invalidField): Invalid field `H`: The environment does not contain `Subtype.H`, so it is not possible to project the field `H` from an expression
-  g
-of type `{ x // x ∈ Rate }`
-Play.lean:32:38: error(lean.invalidField): Invalid field `H`: The environment does not contain `Subtype.H`, so it is not possible to project the field `H` from an expression
-  g
-of type `{ x // x ∈ Rate }`
-Play.lean:32:51: error(lean.invalidField): Invalid field `H`: The environment does not contain `Subtype.H`, so it is not possible to project the field `H` from an expression
-  g
-of type `{ x // x ∈ Rate }`
-Play.lean:33:6: error(lean.unknownIdentifier): Unknown identifier `H_add`
-Play.lean:32:72: error: unsolved goals
-x y : ℝ
-hx : sorry ≤ x
-hy : sorry ≤ y
-⊢ sorry ≤ x * y
-Play.lean:35:23: error(lean.invalidField): Invalid field `H`: The environment does not contain `Subtype.H`, so it is not possible to project the field `H` from an expression
-  g
-of type `{ x // x ∈ Rate }`
-Play.lean:35:36: error(lean.invalidField): Invalid field `H`: The environment does not contain `Subtype.H`, so it is not possible to project the field `H` from an expression
-  g
-of type `{ x // x ∈ Rate }`
-Play.lean:36:13: error(lean.unknownIdentifier): Unknown identifier `g.H_mono.monotone`
-Play.lean:37:36: error(lean.invalidField): Invalid field `r`: The environment does not contain `Subtype.r`, so it is not possible to project the field `r` from an expression
-  g
-of type `{ x // x ∈ Rate }`
-Play.lean:37:54: error(lean.unknownIdentifier): Unknown identifier `g.H_mono`
-Play.lean:38:24: error(lean.invalidField): Invalid field `r`: The environment does not contain `Subtype.r`, so it is not possible to project the field `r` from an expression
-  g
-of type `{ x // x ∈ Rate }`
-Play.lean:38:38: error(lean.invalidField): Invalid field `r`: The environment does not contain `Subtype.r`, so it is not possible to project the field `r` from an expression
-  g
-of type `{ x // x ∈ Rate }`
-Play.lean:38:46: error(lean.invalidField): Invalid field `r`: The environment does not contain `Subtype.r`, so it is not possible to project the field `r` from an expression
-  g
-of type `{ x // x ∈ Rate }`
-Play.lean:38:62: error(lean.unknownIdentifier): Unknown identifier `r`
-Play.lean:38:74: error(lean.unknownIdentifier): Unknown identifier `H_add`
-Play.lean:38:53: error: unsolved goals
-i : ?m.2
-j : ?m.12 i
-⊢ sorry () = sorry () * sorry ()
-Play.lean:38:65: warning: This simp argument is unused:
-  add_mul
+a b : ℤ
+d U t : ℝ
+h : d ≤ g.r 12000
+h' : U ≤ g.r 1
+h0 : 0 ≤ d + U
+h'' : g.r 200000 ≤ t
+⊢ 4 ≤ g.r b
+Play.lean:80:114: error: could not synthesize default value for parameter 'h'' using tactics
+Play.lean:80:114: error: Expected type must not contain free variables
+  b + (max 12000 1 + 1) ≤ 200000
 
-Hint: Omit it from the simp argument list.
-  [apply] simp [r, H_add]
+Hint: Use the `+revert` option to automatically clean up and revert free variables
+Play.lean:84:17: error: unexpected token 'w'; expected '_' or identifier
+Play.lean:87:10: error: unexpected token 'E'; expected '}'
+Play.lean:89:40: error: unsolved goals
+g : Rate
+x y : ℝ
+a b : ℤ
+⊢ False
+Play.lean:90:10: error: unexpected token 'w'; expected '}'
+Play.lean:91:21: error: unexpected token 'w'; expected '_' or identifier
+Play.lean:93:68: error: unsolved goals
+g : Rate
+x y : ℝ
+a b : ℤ
+H η n : ℝ
+h : H ≤ g.r 500000
+h1 : η ≤ g.r (-1000000000)
+h2 : 2 * n ≤ g.r 200000000
+h3 : g.r 4500000 ≤ √(2 * n)
+h4 : 0 ≤ η
+h5 : 0 ≤ n
+⊢ 22 * η + 4 * η * (2 * n) + 2 / (√2 * √n) ≤ 1000000000000000000000000000000
+Play.lean:93:68: error: could not synthesize default value for parameter 'h'' using tactics
+Play.lean:93:68: error: Tactic `decide` proved that the proposition
+  500000 + 1 ≤ -2000000
+is false
+Play.lean:94:91: error: unsolved goals
+g : Rate
+x y : ℝ
+a b : ℤ
+m q : ℕ
+h : 1 ≤ ↑m
+h1 : g.n 10000000 ≤ q
+⊢ 1 ≤ 2 * (↑m * ↑q)
+Play.lean:94:91: error: could not synthesize default value for parameter 'h'' using tactics
+Play.lean:94:91: error: Tactic `decide` proved that the proposition
+  9000000 ≤ 0
+is false
+Play.lean:95:46: error: could not synthesize default value for parameter 'h' using tactics
+Play.lean:95:46: error: unsolved goals
+case left.hx
+g : Rate
+x y : ℝ
+a b : ℤ
+⊢ 3 ≤ g.r b
 
-Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
-Play.lean:39:19: error(lean.invalidField): Invalid field `r`: The environment does not contain `Subtype.r`, so it is not possible to project the field `r` from an expression
-  g
-of type `{ x // x ∈ Rate }`
-Play.lean:39:39: error(lean.unknownIdentifier): Unknown identifier `r`
-Play.lean:39:30: error: unsolved goals
-⊢ sorry () = 1
-Play.lean:39:42: warning: This simp argument is unused:
+case left.hy.hx
+g : Rate
+x y : ℝ
+a b : ℤ
+⊢ 2 ≤ g.r b
+Play.lean:95:46: error: could not synthesize default value for parameter 'h'' using tactics
+Play.lean:95:46: error: Expected type must not contain free variables
+  b + (b + 70000) ≤ 490000
+
+Hint: Use the `+revert` option to automatically clean up and revert free variables
+Play.lean:97:41: error: could not synthesize default value for parameter 'h' using tactics
+Play.lean:97:41: error: unsolved goals
+case left.hx
+g : Rate
+x y : ℝ
+a b : ℤ
+⊢ 2 ≤ g.r b
+Play.lean:97:41: error: could not synthesize default value for parameter 'h'' using tactics
+Play.lean:97:41: error: Expected type must not contain free variables
+  b + 510000 ≤ 510001
+
+Hint: Use the `+revert` option to automatically clean up and revert free variables
+Play.lean:98:9: error: unexpected token 'K'; expected '_' or identifier
+Play.lean:100:100: error: unsolved goals
+g : Rate
+x✝ y✝ : ℝ
+a b : ℤ
+l x y : ℝ
+h : 0 ≤ l
+h1 : |x| ≤ g.r 1
+⊢ -l ≤ 1000000000000000000000000000000
+Play.lean:101:9: error: unexpected token 'w'; expected '_' or identifier
+Play.lean:103:67: error: unsolved goals
+g : Rate
+x y : ℝ
+a b : ℤ
+c f : ℕ
+l h : ℝ
+hc : c ≤ g.n 1
+hf : f ≤ g.n 1
+hl : l ≤ g.r 1
+hh : h ≤ g.r 12000
+h0 : 0 ≤ l
+h1 : 0 ≤ h
+⊢ 2 * l * g.r 12000 * (↑c * h + ↑f) ≤ 1000000000000000000000000000000
+Play.lean:104:26: error: unexpected token 'k'; expected '}'
+
+real	0m3.776s
+user	0m4.066s
+sys	0m0.840s
