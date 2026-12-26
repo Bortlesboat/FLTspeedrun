@@ -9,3 +9,15 @@ FLT.olean.hash
 real	0m8.444s
 user	0m9.653s
 sys	0m1.678s
+OAI.M40.lean 0 errors real	1m16.385s
+OAI.NumberTheory.Transcendence.Tensor.Diagonal.SoupFast.lean 4 errors real	1m29.541s
+=== OAI.NumberTheory.Transcendence.Tensor.Diagonal.SoupFast.lean
+!! 2382 could not synthesize default value for parameter 'h' using tactics
+!! 2382 maximum recursion depth has been reached
+!! 2382 could not synthesize default value for parameter 'h' using tactics
+!! 2382 unsolved goals || ⊢ sorry ≤ s.g ?left.h.h.h.h.h'.n ?left.h.h.h.h.h'.i || ⊢ sorry ≤ s.g ?left.h.h.h.h.h'.m ?left.h.h.h.h.h'.j || ⊢ sorry ≤ s.g ?left.h.h.h.m ?left.h.h.h.j || ⊢ sorry ≤ s.g ?left.h.h.m ?left.h.h.j
+
+real	1m29.541s
+user	2m6.820s
+sys	0m2.257s
+SHADOW DONE
