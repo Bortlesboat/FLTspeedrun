@@ -3,3 +3,6 @@ pkill: killing pid 1248 failed: Operation not permitted
 OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Arch.lean theorems 402 read 322 failed [] 80 s
 OAI/M208.lean theorems 90 read 59 failed [] 89 s
 OAI/NumberTheory/Transcendence/Tensor/WireGeometry/Comparison.lean theorems 62 read 46 failed [] 94 s
+OAI/M203.lean theorems 36 read 23 failed [] 60 s
+OAI/NumberTheory/Beal/Mean/Refine.lean theorems 25 read 18 failed [] 62 s
+FLT/Terms.lean theorems 15 read 11 failed [] 19 s
