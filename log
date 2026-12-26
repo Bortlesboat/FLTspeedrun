@@ -1,3 +1,8 @@
 pkill: killing pid 1068 failed: Operation not permitted
 pkill: killing pid 1414 failed: Operation not permitted
 OAI/NumberTheory/Beal/Jets/WittScale.lean results for 5 commands 3037 -> 2879 158
+OAI/NumberTheory/Beal/Jets/WittScale.lean: loaded in 58s, 595 commands, errors 0
+OAI/NumberTheory/Beal/Jets/WittScale.lean results from elsewhere 5 known now 5
+OAI/NumberTheory/Beal/Jets/WittScale.lean searched 5 of 353 commands: 3037 -> 2879 (158) in 58s gain {} undone {}
+    {}
+OAI/NumberTheory/Beal/Jets/WittScale.lean memory 0.0 free 99.0 hung 0 at 120s
