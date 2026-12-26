@@ -127,3 +127,4 @@ OAI/NumberTheory/Beal/LocalModel/Construction.lean 10/39 commands 1105 -> 1102 (
 OAI/NumberTheory/Beal/LocalModel/Construction.lean memory 2.2 free 13.0 hung 0 at 23s
 OAI/NumberTheory/Beal/LocalModel/Construction.lean 20/39 commands 1404 -> 1401 (3) 23s {'pattern let': 2, 'fold plain': 1}
 OAI/NumberTheory/Beal/LocalModel/Construction.lean 30/39 commands 1591 -> 1588 (3) 24s {'pattern let': 2, 'fold plain': 2, 'bullet': 2, 'fold typed': 2, 'join': 1}
+OAI/NumberTheory/Beal/LocalModel/Construction.lean memory 2.3 free 12.8 hung 0 at 143s
