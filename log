@@ -65,3 +65,6 @@ lemmas in sight 4 switchable 4 commands 23 44s []
 OAI/NumberTheory/Transcendence/Shared/SpectralBooks/Fermion.lean SD done 23 of 23 needs 6 with a stand-in 1 {'tests': 77} 92s
 OAI/M274.lean loaded 38 s 21 commands, errors 0
 lemmas in sight 331 switchable 331 commands 3 40s []
+OAI/M274.lean SD done 3 of 3 needs 7 with a stand-in 0 {'tests': 108} 1299s
+OAI/M151.lean loaded 19 s 135 commands, errors 0
+lemmas in sight 321 switchable 321 commands 20 19s []
