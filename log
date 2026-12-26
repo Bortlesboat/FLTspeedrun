@@ -5,3 +5,11 @@ FLT/Terms.lean memory 2.2 free 12.9 hung 0 at 15s
 FLT/Terms.lean 10/204 commands 821 -> 577 (244) 70s {'header': 190, 'close grind': 18, 'close ring': 6, 'span': 14, 'drop step': 11, 'proof': 5}
 FLT/Terms.lean 20/204 commands 1321 -> 1069 (252) 96s {'header': 191, 'close grind': 18, 'close ring': 6, 'span': 18, 'drop step': 11, 'proof': 5, 'header proof': 3}
 FLT/Terms.lean 30/204 commands 1635 -> 1378 (257) 108s {'header': 191, 'close grind': 18, 'close ring': 6, 'span': 23, 'drop step': 11, 'proof': 5, 'header proof': 3}
+FLT/Terms.lean 40/204 commands 1897 -> 1610 (287) 120s {'header': 200, 'close grind': 18, 'close ring': 6, 'span': 29, 'drop step': 11, 'proof': 5, 'header proof': 14, 'hint grind': 4}
+FLT/Terms.lean 50/204 commands 2124 -> 1806 (318) 129s {'header': 234, 'close grind': 18, 'close ring': 6, 'span': 29, 'drop step': 11, 'proof': 5, 'header proof': 19, 'hint grind': 4}
+FLT/Terms.lean memory 5.4 free 9.2 hung 0 at 135s
+FLT/Terms.lean 60/204 commands 2327 -> 1979 (348) 137s {'header': 256, 'close grind': 18, 'close ring': 6, 'span': 29, 'drop step': 11, 'proof': 5, 'header proof': 19, 'hint grind': 4}
+FLT/Terms.lean 70/204 commands 2505 -> 2128 (377) 141s {'header': 285, 'close grind': 18, 'close ring': 6, 'span': 29, 'drop step': 11, 'proof': 5, 'header proof': 19, 'hint grind': 4}
+FLT/Terms.lean 80/204 commands 2684 -> 2275 (409) 147s {'header': 322, 'close grind': 18, 'close ring': 6, 'span': 29, 'drop step': 11, 'proof': 5, 'header proof': 19, 'hint grind': 4}
+FLT/Terms.lean 90/204 commands 2846 -> 2409 (437) 152s {'header': 345, 'close grind': 18, 'close ring': 6, 'span': 29, 'drop step': 11, 'proof': 5, 'header proof': 19, 'hint grind': 4}
+FLT/Terms.lean 100/204 commands 3006 -> 2556 (450) 156s {'header': 358, 'close grind': 18, 'close ring': 6, 'span': 29, 'drop step': 11, 'proof': 5, 'header proof': 19, 'hint grind': 4}
