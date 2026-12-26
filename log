@@ -14,3 +14,7 @@ OAI/NumberTheory/Transcendence/Tensor/Diagonal/SeparatorConstruction.lean 10/55 
 OAI/NumberTheory/Transcendence/Tensor/Diagonal/SeparatorConstruction.lean memory 5.5 free 9.2 hung 3 at 744s
 OAI/NumberTheory/Transcendence/Tensor/Diagonal/SeparatorConstruction.lean memory 5.5 free 9.2 hung 3 at 864s
 OAI/NumberTheory/Transcendence/Tensor/Diagonal/SeparatorConstruction.lean 20/55 commands 1885 -> 1809 (76) 906s {'span': 13, 'proof': 5, 'hint grind': 2, 'drop step': 31, 'header': 17, 'hint simpa': 8}
+OAI/NumberTheory/Transcendence/Tensor/Diagonal/SeparatorConstruction.lean 30/55 commands 2185 -> 2108 (77) 968s {'span': 13, 'proof': 5, 'hint grind': 2, 'drop step': 31, 'header': 18, 'hint simpa': 8}
+OAI/NumberTheory/Transcendence/Tensor/Diagonal/SeparatorConstruction.lean memory 5.6 free 9.2 hung 3 at 984s
+OAI/NumberTheory/Transcendence/Tensor/Diagonal/SeparatorConstruction.lean 40/55 commands 2337 -> 2260 (77) 984s {'span': 13, 'proof': 5, 'hint grind': 2, 'drop step': 31, 'header': 18, 'hint simpa': 8}
+OAI/NumberTheory/Transcendence/Tensor/Diagonal/SeparatorConstruction.lean 50/55 commands 2452 -> 2374 (78) 996s {'span': 13, 'proof': 5, 'hint grind': 2, 'drop step': 31, 'header': 19, 'hint simpa': 8}
