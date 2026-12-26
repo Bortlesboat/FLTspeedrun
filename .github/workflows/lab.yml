@@ -3,7 +3,7 @@
 name: Shorter proofs lab
 on:
   push:
-    branches: ['lab-*']
+    branches: ['lab-base', 'lab-run*']
 permissions:
   contents: read
 defaults:
