@@ -8,3 +8,4 @@ OAI/M96.lean memory 4.1 free 10.8 hung 0 at 421s
 OAI/M96.lean memory 4.1 free 10.9 hung 0 at 541s
 OAI/M96.lean 10/229 commands 966 -> 934 (32) 612s {'header': 23, 'header proof': 2, 'span': 2, 'proof': 5}
 OAI/M96.lean memory 4.1 free 10.9 hung 0 at 661s
+OAI/M96.lean memory 4.1 free 10.9 hung 0 at 781s
