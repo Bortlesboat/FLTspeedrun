@@ -86,3 +86,5 @@ OAI/NumberTheory/Beal/SectorTap/Tile.lean 10/19 commands 881 -> 878 (3) 41s {'pa
 OAI/NumberTheory/Beal/SectorTap/Tile.lean memory 2.3 free 12.8 hung 0 at 154s
 OAI/NumberTheory/Beal/SectorTap/Tile.lean memory 2.3 free 12.8 hung 0 at 274s
 OAI/NumberTheory/Beal/SectorTap/Tile.lean memory 2.3 free 12.8 hung 0 at 394s
+OAI/NumberTheory/Beal/SectorTap/Tile.lean searched 19 of 19 commands: 3727 -> 3679 (48) in 437s gain {'pattern let': 27, 'join': 5, 'by exact': 2, 'fold typed': 13, 'this': 1} undone {}
+    {'local': 123, 'local ms': 137232, 'try fold typed': 62, 'try join': 25, 'hit join': 3, 'try unused have': 37, 'try pattern let': 86, 'hit pattern let': 11, 'full': 156, 'full ms': 598718, 'try by exact': 1, 'hit by exact': 1, 'try fold plain': 14, 'block unusable': 2, 'try have small': 6, 'hit fold typed': 3, 'try this': 2, 'try pattern rintro': 4, 'hit this': 1, 'try pattern intro': 2, 'try pattern obtain': 18}
