@@ -3,3 +3,5 @@ pkill: killing pid 1440 failed: Operation not permitted
 9s warning: OAI/NumberTheory/Beal/WindowPrice/Recession.lean:93:4: Overlapping instance parameters in `Cone.Env.Mux.Schedule.Run.protocol`:
 9s 
 BUILD OK 9 s
+OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Arch.lean: loaded in 35s, 799 commands, errors 0
+OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Arch.lean memory 2.4 free 12.7 hung 0 at 39s
