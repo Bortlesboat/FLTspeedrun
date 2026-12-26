@@ -52,3 +52,5 @@ OAI/M205.lean merge 0 tokens 13716 -> 13553 (163) errors 3 changed 0 bad 1 other
      1167 unsolved goals case refine_4 K : Type inst✝² : NFld «K» inst✝¹ : Profiles inst✝ : IsGalois ℚ «K» hzero : ∀ {n : ℕ}, 0 ≤ n hj2 : 1 ≤ 2 lo : Jets.Lower «K» ⊢ ∀ {v : FinPlace «K»} {κ : ℝ} {«L» : v.Scaled
 OAI/M205.lean merge 1 tokens 13716 -> 13619 (97) errors 0 changed 0 bad 0 other 0 91s
 OAI/M205.lean GD OK saved 97 of 13716 in 728s
+OAI/NumberTheory/Transcendence/Tensor/WireGeometry/Crossing.lean: loaded in 56s, 17 commands, errors 0
+OAI/NumberTheory/Transcendence/Tensor/WireGeometry/Crossing.lean memory 2.2 free 12.9 hung 0 at 60s
