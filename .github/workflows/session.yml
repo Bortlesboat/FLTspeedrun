@@ -17,7 +17,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        bench: ['', '-b', '-c', '-d', '-e', '-f', '-g', '-h', '-i', '-j', '-k']
+        bench: ['-l', '-m', '-n', '-o', '-p', '-q', '-r']
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
       - name: Toolchain
@@ -36,4 +36,8 @@ jobs:
           mkdir -p proof-tokens/.lake && tar -C proof-tokens/.lake -I zstd -xf /mnt/w/oleans/oleans.tar.zst && rm /mnt/w/oleans/oleans.tar.zst
           tail -3 /mnt/w/oleans/build.log
       - name: Workbench
-        run: python3 lab/session.py 5.7 "${{ matrix.bench }}"
+        run: |
+          df -h / /mnt; swapon --show
+          sudo fallocate -l 12G /swap2 && sudo chmod 600 /swap2 && sudo mkswap /swap2 && sudo swapon /swap2 || true
+          for p in $(pgrep -f 'Runner\.|hosted-compute|provjobd'); do echo -900 | sudo tee /proc/$p/oom_score_adj > /dev/null || true; done
+          python3 lab/session.py 5.7 "${{ matrix.bench }}"

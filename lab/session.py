@@ -41,7 +41,8 @@ while time.time() < END:
     print("run", c, flush=True)
     log = open(OUT + "/log", "wb"); t = time.time(); shown = 0
     env = dict(os.environ, FLT_ROOT=REPO, OUT=OUT)
-    p = subprocess.Popen(["bash", "cmd.sh"], cwd=WORK, stdout=log, stderr=subprocess.STDOUT, env=env, start_new_session=True)
+    p = subprocess.Popen(["bash", "cmd.sh"], cwd=WORK, stdout=log, stderr=subprocess.STDOUT, env=env, start_new_session=True,
+                         preexec_fn=lambda: open("/proc/self/oom_score_adj", "w").write("600"))
     while p.poll() is None:
         time.sleep(1)
         if int(time.time() - t) // 40 > shown:         # something to read while it runs, and stop on request
