@@ -13,3 +13,4 @@ STUCK local '  let L r φ hr hφ := eK .id'
 STUCK local '  let L r φ hr hφ := .id'
 STUCK local '    have eqn x := .and G auxLemma x s'
 STUCK local '    have H y := .and (Filter.eventually_all.mpr ν x m.mul F\n        «T» x F f fee x y)'
+OAI/M83.lean 25/186 commands 2488 -> 2417 (71) 1425s
