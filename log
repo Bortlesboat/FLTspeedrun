@@ -1,15 +1,50 @@
 pkill: killing pid 1065 failed: Operation not permitted
 pkill: killing pid 1371 failed: Operation not permitted
-OAI/M86.lean: loaded in 81s, 473 commands, errors 0
-OAI/M86.lean memory 2.2 free 12.8 hung 0 at 85s
-OAI/M86.lean memory 2.3 free 12.7 hung 0 at 205s
-OAI/M86.lean memory 2.3 free 12.7 hung 0 at 325s
-OAI/M86.lean memory 2.3 free 12.7 hung 0 at 445s
-OAI/M86.lean memory 2.3 free 12.8 hung 0 at 565s
-HIT 16 -> 11 440ms Cone.PriceModel.bodyTaps.congr_simp :: rw [← Finset.singleton_union] ;   grind [ Cone.PriceModel.Body.taps_union, Cone.PriceModel.Body.taps_singleton] <= rename_i h ih rw [h.sum_insert, ← Finset.singleton_union, Cone.PriceModel.Body.taps_union, Cone.PriceModel.Body.taps_singleton, ih]
-HIT 6 -> 1 1084ms Cone.Proof.slide_ord :: grind <= linear_combination h i + h' j
-OAI/M86.lean memory 2.3 free 12.8 hung 0 at 685s
-HIT 11 -> 8 107ms LE.le.antitone_of_convex_bdd :: rw [div_le_iff₀] at * ;   linarith ;   positivity <= rwa [div_le_iff₀ By.positivity, MulZeroClass.zero_mul, sub_nonpos] at this
-OAI/M86.lean memory 2.3 free 12.7 hung 0 at 805s
-OAI/M86.lean 10/75 commands 2104 -> 2096 (8) 832s {'deep rw': 8}
-HIT 16 -> 2 1647ms Cone.PriceModel.Body.slide_sum :: simp_all ;   tauto <= rename_i i s hi ih simpa [hi.sum_insert] using X h i By.simp add By.simp_all
+   with SEM: r = request(self.w, m)
+                  ^^^^^^^^^^^^^^^^^^
+  File "/mnt/w/cmd/gd.py", line 149, in request
+    f = w.ask(dict(m, ms=int(limit * 1000)))        # Lean stops the work by itself after this time
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/w/cmd/golf.py", line 144, in ask
+    self.send(m)
+  File "/mnt/w/cmd/golf.py", line 136, in send
+    self.p.stdin.flush()
+BrokenPipeError: [Errno 32] Broken pipe
+
+329 ['Cone.PriceModel.ord_std'] ^^^^^^^^^^^
+  File "/mnt/w/cmd/gd.py", line 256, in local
+    with SEM: r = request(self.w, m)
+                  ^^^^^^^^^^^^^^^^^^
+  File "/mnt/w/cmd/gd.py", line 149, in request
+    f = w.ask(dict(m, ms=int(limit * 1000)))        # Lean stops the work by itself after this time
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/w/cmd/golf.py", line 144, in ask
+    self.send(m)
+  File "/mnt/w/cmd/golf.py", line 136, in send
+    self.p.stdin.flush()
+BrokenPipeError: [Errno 32] Broken pipe
+355problem ['Cone.Proof.backed_pi']  200 ['Cone.PriceModel.Body.Gen.total_ne_zero']
+ ^^^^^^^^^^^
+  File "/mnt/w/cmd/gd.py", line 256, in local
+    with SEM: r = request(self.w, m)
+                  ^^^^^^^^^^^^^^^^^^
+  File "/mnt/w/cmd/gd.py", line 149, in request
+    f = w.ask(dict(m, ms=int(limit * 1000)))        # Lean stops the work by itself after this time
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/w/cmd/golf.py", line 144, in ask
+    self.send(m)
+  File "/mnt/w/cmd/golf.py", line 136, in send
+    self.p.stdin.flush()
+BrokenPipeError: [Errno 32] Broken pipe
+
+    with SEM: r = request(self.w, m)
+                  ^^^^^^^^^^^^^^^^^^
+  File "/mnt/w/cmd/gd.py", line 149, in request
+    f = w.ask(dict(m, ms=int(limit * 1000)))        # Lean stops the work by itself after this time
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/w/cmd/golf.py", line 144, in ask
+    self.send(m)
+  File "/mnt/w/cmd/golf.py", line 135, in send
+    self.p.stdin.write((json.dumps(m, ensure_ascii=False) + "\n").encode("utf-8"))
+BrokenPipeError: [Errno 32] Broken pipe
+
