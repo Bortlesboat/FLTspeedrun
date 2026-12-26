@@ -3,3 +3,4 @@ pkill: killing pid 1138 failed: Operation not permitted
 778s ⚠ [8990/8991] Built OAI.NumberTheory.Beal.SpectralBound.Inequality (37s)
 801s ✔ [8991/8991] Built FLT (23s)
 BUILD OK 802 s
+OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Envelope/Close.lean: loaded in 51s, 201 commands, errors 0
