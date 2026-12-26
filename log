@@ -1,3 +1,4 @@
 pkill: killing pid 874 failed: Operation not permitted
 pkill: killing pid 1204 failed: Operation not permitted
 OAI/M93.lean loaded 56 s 759 commands errors 127
+OAI/M93.lean 9 for ( x : Q i «L».Samples → «X» i ) uses 2 V  total 9 tests 283 108s
