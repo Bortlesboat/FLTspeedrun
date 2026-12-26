@@ -99,3 +99,6 @@ NumberTheory/Transcendence/Shared/SpectralBooks/Fermion.lean round 0 errors 12 5
    !! ndence/Shared/SpectralBooks/Fermion.lean SpectralBooks.Fermion.normal_mul_normal typeclass instance problem is stuck Algebra ?m.116 «E» Note: Lean will not try to resolve this typeclass instance problem because the first and third type arguments to `Algebra` contain metavariables. These arguments must be fully determined before Lean will t
    !! ndence/Shared/SpectralBooks/Fermion.lean SpectralBooks.Fermion.wickSum_reverse 'change' tactic failed, pattern ∑ x, 1 • Function.fermionNormal «k» «C» A r = ?m.128 is not definitionally equal to target Function.wickSum (fun x y => -κ y x) (Function.fermionNormal «k» «C» A) [] r = (-1) ^ ([].length * r.length) • (Function.fermionNormal «k
    !! ndence/Shared/SpectralBooks/Fermion.lean SpectralBooks.Fermion.normal_matrix_apply too many variable names provided
+OAI/M203.lean round 0 errors 0 60s
+OAI/M274.lean round 0 errors 0 60s
+OAI/NumberTheory/Beal/Sensor/Trajectory.lean round 0 errors 0 20s
