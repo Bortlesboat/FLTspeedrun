@@ -1,4 +1,88 @@
+=== a
+107 g1 a
+108 Used 6299 heartbeats, which is less than the current maximum of 1600000.
+110 g2 a
+111 Used 31785 heartbeats, which is less than the current maximum of 1600000.
+113 g3 a
+114 Used 179283 heartbeats, which is less than the current maximum of 1600000.
+116 g4 a
+117 Used 220043 heartbeats, which is less than the current maximum of 1600000.
+119 g5 a
+!! 121 could not synthesize default value for parameter 'h' using tactics
+!! 121 unsolved goals || ⊢ s.g ?right.h.h.h.n ?right.h.h.h.i ≤ s.D.pow 0 || ⊢ s.g ?right.h.h.h.h'.h.n ?right.h.h.h.h'.h.i ≤ s.N.pow 0 || ⊢ s.g ?right.h.h.h'.h.n ?right.h.h.h'.h.i ≤ s.N.pow 0 || ⊢ s.g ?right.h.h'.h.n ?right.h.h'.h.i ≤ s.N.pow 0
+120 Used 43253 heartbeats, which is less than the current maximum of 1600000.
 
-real	0m5.398s
-user	0m5.522s
-sys	0m1.469s
+real	0m26.195s
+user	0m22.995s
+sys	0m1.595s
+=== b
+!! 91 linarith failed to find a contradiction || ⊢ False failed
+111 g1 b
+112 Used 1421 heartbeats, which is less than the current maximum of 1600000.
+114 g2 b
+115 Used 2670 heartbeats, which is less than the current maximum of 1600000.
+117 g3 b
+118 Used 9446 heartbeats, which is less than the current maximum of 1600000.
+120 g4 b
+121 Used 8117 heartbeats, which is less than the current maximum of 1600000.
+123 g5 b
+!! 125 could not synthesize default value for parameter 'h' using tactics
+!! 125 unsolved goals || ⊢ s.g ?right.h.h.h.n ?right.h.h.h.i ≤ s.D.pow 0 || ⊢ s.g ?right.h.h.h.h'.h.n ?right.h.h.h.h'.h.i ≤ s.N.pow 0 || ⊢ s.g ?right.h.h.h'.h.n ?right.h.h.h'.h.i ≤ s.N.pow 0 || ⊢ s.g ?right.h.h'.h.n ?right.h.h'.h.i ≤ s.N.pow 0
+124 Used 33440 heartbeats, which is less than the current maximum of 1600000.
+
+real	0m11.853s
+user	0m7.132s
+sys	0m1.664s
+=== c
+!! 96 linarith failed to find a contradiction || ⊢ False failed
+116 g1 c
+117 Used 501 heartbeats, which is less than the current maximum of 1600000.
+119 g2 c
+120 Used 916 heartbeats, which is less than the current maximum of 1600000.
+122 g3 c
+123 Used 2972 heartbeats, which is less than the current maximum of 1600000.
+125 g4 c
+126 Used 3818 heartbeats, which is less than the current maximum of 1600000.
+128 g5 c
+!! 130 could not synthesize default value for parameter 'h' using tactics
+!! 130 unsolved goals || ⊢ s.g ?right.h.h.h.n ?right.h.h.h.i ≤ s.D.pow 0 || ⊢ s.g ?right.h.h.h.h'.h.n ?right.h.h.h.h'.h.i ≤ s.N.pow 0 || ⊢ s.g ?right.h.h.h'.h.n ?right.h.h.h'.h.i ≤ s.N.pow 0 || ⊢ s.g ?right.h.h'.h.n ?right.h.h'.h.i ≤ s.N.pow 0
+129 Used 13120 heartbeats, which is less than the current maximum of 1600000.
+
+real	0m8.741s
+user	0m5.561s
+sys	0m1.359s
+=== d
+107 g1 d
+108 Used 4413 heartbeats, which is less than the current maximum of 1600000.
+110 g2 d
+111 Used 20273 heartbeats, which is less than the current maximum of 1600000.
+113 g3 d
+114 Used 111738 heartbeats, which is less than the current maximum of 1600000.
+116 g4 d
+117 Used 135696 heartbeats, which is less than the current maximum of 1600000.
+119 g5 d
+!! 121 could not synthesize default value for parameter 'h' using tactics
+!! 121 unsolved goals || ⊢ s.g ?right.h.h.h.n ?right.h.h.h.i ≤ s.D.pow 0 || ⊢ s.g ?right.h.h.h.h'.h.n ?right.h.h.h.h'.h.i ≤ s.N.pow 0 || ⊢ s.g ?right.h.h.h'.h.n ?right.h.h.h'.h.i ≤ s.N.pow 0 || ⊢ s.g ?right.h.h'.h.n ?right.h.h'.h.i ≤ s.N.pow 0
+120 Used 39659 heartbeats, which is less than the current maximum of 1600000.
+
+real	0m21.566s
+user	0m16.627s
+sys	0m1.610s
+=== e
+!! 91 linarith failed to find a contradiction || ⊢ False failed
+111 g1 e
+112 Used 1549 heartbeats, which is less than the current maximum of 1600000.
+114 g2 e
+115 Used 3062 heartbeats, which is less than the current maximum of 1600000.
+117 g3 e
+118 Used 11204 heartbeats, which is less than the current maximum of 1600000.
+120 g4 e
+121 Used 9935 heartbeats, which is less than the current maximum of 1600000.
+123 g5 e
+!! 125 could not synthesize default value for parameter 'h' using tactics
+!! 125 unsolved goals || ⊢ s.g ?right.h.h.h.n ?right.h.h.h.i ≤ s.D.pow 0 || ⊢ s.g ?right.h.h.h.h'.h.n ?right.h.h.h.h'.h.i ≤ s.N.pow 0 || ⊢ s.g ?right.h.h.h'.h.n ?right.h.h.h'.h.i ≤ s.N.pow 0 || ⊢ s.g ?right.h.h'.h.n ?right.h.h'.h.i ≤ s.N.pow 0
+124 Used 33922 heartbeats, which is less than the current maximum of 1600000.
+
+real	0m11.312s
+user	0m7.552s
+sys	0m1.388s

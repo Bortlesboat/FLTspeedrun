@@ -1,0 +1,16 @@
+107 g1 a
+108 Used 6299 heartbeats, which is less than the current maximum of 1600000.
+110 g2 a
+111 Used 31785 heartbeats, which is less than the current maximum of 1600000.
+113 g3 a
+114 Used 179283 heartbeats, which is less than the current maximum of 1600000.
+116 g4 a
+117 Used 220043 heartbeats, which is less than the current maximum of 1600000.
+119 g5 a
+!! 121 could not synthesize default value for parameter 'h' using tactics
+!! 121 unsolved goals || ⊢ s.g ?right.h.h.h.n ?right.h.h.h.i ≤ s.D.pow 0 || ⊢ s.g ?right.h.h.h.h'.h.n ?right.h.h.h.h'.h.i ≤ s.N.pow 0 || ⊢ s.g ?right.h.h.h'.h.n ?right.h.h.h'.h.i ≤ s.N.pow 0 || ⊢ s.g ?right.h.h'.h.n ?right.h.h'.h.i ≤ s.N.pow 0
+120 Used 43253 heartbeats, which is less than the current maximum of 1600000.
+
+real	0m26.195s
+user	0m22.995s
+sys	0m1.595s

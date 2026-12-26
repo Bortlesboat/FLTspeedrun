@@ -1,0 +1,17 @@
+!! 96 linarith failed to find a contradiction || ⊢ False failed
+116 g1 c
+117 Used 501 heartbeats, which is less than the current maximum of 1600000.
+119 g2 c
+120 Used 916 heartbeats, which is less than the current maximum of 1600000.
+122 g3 c
+123 Used 2972 heartbeats, which is less than the current maximum of 1600000.
+125 g4 c
+126 Used 3818 heartbeats, which is less than the current maximum of 1600000.
+128 g5 c
+!! 130 could not synthesize default value for parameter 'h' using tactics
+!! 130 unsolved goals || ⊢ s.g ?right.h.h.h.n ?right.h.h.h.i ≤ s.D.pow 0 || ⊢ s.g ?right.h.h.h.h'.h.n ?right.h.h.h.h'.h.i ≤ s.N.pow 0 || ⊢ s.g ?right.h.h.h'.h.n ?right.h.h.h'.h.i ≤ s.N.pow 0 || ⊢ s.g ?right.h.h'.h.n ?right.h.h'.h.i ≤ s.N.pow 0
+129 Used 13120 heartbeats, which is less than the current maximum of 1600000.
+
+real	0m8.741s
+user	0m5.561s
+sys	0m1.359s
