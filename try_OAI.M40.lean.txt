@@ -1,0 +1,26 @@
+691 BAD
+!! 691 Unknown identifier `apply`
+!! 691 unsolved goals
+s₁ : OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale
+L : s₁.Loom
+P₁ : «L».CutParams
+hL : «L».Regular
+hd : Nat.card «L».D ≤ s₁.B 1
+x : s₁.Input
+W : Type
+w✝ : Finite «W»
+f : «W» → «L».R
+this : «L».Valid x (Function.multisetTab f)
+G : Map «W»
+r : «W» → P₁.Row
+hu :
+  (fun f => Multiset.map f (Function.multisetTab r)) P₁.base = Function.multisetTab f ∧
+    P₁.soup.Valid x (Function.multisetTab r) ∧
+      «G».Match (Function.onPorts P₁.sock r) ∧
+        «G».Cut (⇑P₁.name ∘ f) (P₁.k
+!! 691 diag_bound failed. Direct: unsupported term Option.rec ((fun _ => 0) ())
+  (fun val => (fun val => (fun a => id a) val) val)
+  ((MonoidWithZeroHom.ofClass Cardinal.toENat) (Cardinal.mk { d // (P₁.key ∘ r) d.1 ≠ (P₁.key ∘ r) («G».flip d).1 }))
+Log: unsupported term Option.rec ((fun _ => 0) ()) (fun val => (fun val => (fun a => id a) val) val)
+  ((MonoidWithZeroHom.ofClass Cardinal.toENat) (Cardinal.mk { d // (P₁.key ∘ r) d.1 ≠ (P₁.key ∘ r) («G».flip d).1 }))
+!! 691 unexpected identifier; expected command
