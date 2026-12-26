@@ -658,6 +658,58 @@ partial def occurrences (n : Name) (cs : Array ConstantInfo) : MetaM (Array Json
     if let some v := c.value? (allowOpaque := true) then go v
   out.get
 
+/-! ### Projections instead of patterns -/
+
+/-- The parts of `h` that the pattern `p` (a leaf is not an array, a tuple is an array) names: for a leaf its projections
+`{"p": ".choose_spec.1"}`, for a tuple also its parts, two by two as Lean splits them. -/
+partial def projTree (h : Expr) (pre : String) (p : Json) : MetaM Json := do
+  let .arr l := p | return Json.mkObj [("p", pre), ("n", p)]
+  if l.size == 0 then throwError "empty"
+  let ty ← Meta.whnfD (← instantiateMVars (← Meta.inferType h))
+  let .const c _ := ty.getAppFn | throwError "no parts"
+  let rest (h' : Expr) (pre' : String) (l' : Array Json) : MetaM Json :=
+    if l'.size == 1 then projTree h' pre' l'[0]! else projTree h' pre' (.arr l')
+  if c == ``Nonempty then
+    if l.size != 1 then throwError "Nonempty"
+    let x ← Meta.mkAppOptM ``Nonempty.some #[none, h]
+    return Json.mkObj [("p", pre), ("c", Json.arr #[← projTree x (pre ++ ".some") l[0]!])]
+  if c == ``Exists then
+    if l.size < 2 then throwError "Exists"
+    let x ← Meta.mkAppOptM ``Exists.choose #[none, none, h]
+    let hx ← Meta.mkAppOptM ``Exists.choose_spec #[none, none, h]
+    return Json.mkObj [("p", pre), ("c", Json.arr #[← projTree x (pre ++ ".choose") l[0]!, ← rest hx (pre ++ ".choose_spec") (l.extract 1 l.size)])]
+  let some info := getStructureInfo? (← getEnv) c | throwError "no structure"
+  let fs := info.fieldNames
+  if l.size < fs.size then throwError "fields"
+  let mut out := #[]
+  for i in [0:fs.size] do
+    let x ← Meta.mkProjection h fs[i]!
+    let pr := s!"{pre}.{i+1}"
+    if i + 1 < fs.size then out := out.push (← projTree x pr l[i]!) else out := out.push (← rest x pr (l.extract i l.size))
+  return Json.mkObj [("p", pre), ("c", Json.arr out)]
+
+/-- `projTree` for the term (or, with `ty`, for a proof of the statement) at the bytes a to b of the recorded text. -/
+def pathsTerm (tk : IO.CancelToken) (r : Recorded) (a b : Nat) (ty : Bool) (p : Json) : IO (Except String Json) := do
+  let mut err := "no term"
+  for t in r.terms ++ r.idents do
+    if rng t.ti.stx == (a, b) then
+      let x ← within tk t.ci t.ci.mctx t.ti.lctx 100000 (do
+        let e ← instantiateMVars t.ti.expr
+        if ty then Meta.withLocalDeclD `h e fun h => projTree h "" p else projTree e "" p)
+      match x with
+      | .ok j => return .ok j
+      | .error e => err := e
+  return .error err
+
+/-- `projTree` for the k-th variable that the goal before a step introduces. -/
+def pathsIntro (tk : IO.CancelToken) (s : Step) (k : Nat) (p : Json) : IO (Except String Json) :=
+  within tk s.ci s.ti.mctxBefore {} 100000 (do
+    let some g := s.ti.goalsBefore.head? | throwError "no goal"
+    g.withContext do
+      Meta.forallTelescopeReducing (← instantiateMVars (← g.getType)) fun xs _ => do
+        let some x := xs[k]? | throwError "fewer variables"
+        projTree x "" p)
+
 structure FileState where
   input : String
   cmds : Array Cmd
@@ -895,6 +947,16 @@ unsafe def main (args : List String) : IO Unit := do
         match r with
         | .ok j => return Json.mkObj [("ok", true), ("vars", j)]
         | .error _ => return fail 0 "error"
+    | "paths" =>            -- the projections that lead to the names of a pattern
+      let r := (← recs.get).getD (nat "i") {}
+      let p := (j.getObjVal? "pat").toOption.getD Json.null
+      bgStop (nat "id") (nat "ms") fun tk _ => do
+        let x ← match r.steps[nat "s" - 1]? with
+          | some s => if nat "s" == 0 then pathsTerm tk r (nat "a") (nat "b") (nat "ty" == 1) p else pathsIntro tk s (nat "k") p
+          | none => pathsTerm tk r (nat "a") (nat "b") (nat "ty" == 1) p
+        match x with
+        | .ok j => return Json.mkObj [("ok", true), ("tree", j)]
+        | .error e => return fail 0 e
     | "sig" =>
       let some c := f.cmds[nat "i"]? | say (Json.mkObj [("id", nat "id"), ("ok", false)]); continue
       bg (nat "id") do
