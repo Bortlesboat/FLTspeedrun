@@ -228,3 +228,52 @@ Note: This linter can be disabled with `set_option linter.defProp false`
 warning: OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Arch.lean:2386:2: Unused tactic linter: `change r.lay.Res r.val s.lay 0` does nothing
 
 Note: This linter can be disabled with `set_option linter.unusedTactic false`
+⚠ [8938/8991] Built OAI.NumberTheory.Transcendence.Shared.SpectralBooks.Fermion (67s)
+warning: OAI/NumberTheory/Transcendence/Shared/SpectralBooks/Fermion.lean:106:31: This simp argument is unused:
+  dite_eq_left
+
+Hint: Omit it from the simp argument list.
+  [apply] simp_all [Finset.stateMinor]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: OAI/NumberTheory/Transcendence/Shared/SpectralBooks/Fermion.lean:316:4: Overlapping instance parameters in `List.Matching.weight`:
+
+⚠️ There are 2 `[CommRing «k»]` instances; one is sufficient.
+
+Note: This linter can be disabled with `set_option linter.overlappingInstances false`
+warning: OAI/NumberTheory/Transcendence/Shared/SpectralBooks/Fermion.lean:465:11: This simp argument is unused:
+  ha
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [h, show α.erase r₁.val = α.val.erase r₁.val from rfl,
+    (Subtype.ext h.insert_erase : V α.erase r₁ insert r₁ = α), Membership.mem.wedgeSign_erase .., mul_ite, this]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: OAI/NumberTheory/Transcendence/Shared/SpectralBooks/Fermion.lean:467:8: This simp argument is unused:
+  mul_ite
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [h, ha, show α.erase r₁.val = α.val.erase r₁.val from rfl,
+    (Subtype.ext h.insert_erase : V α.erase r₁ insert r₁ = α), Membership.mem.wedgeSign_erase .., this]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [8976/8991] Built OAI.NumberTheory.Transcendence.Tensor.WireGeometry.Comparison (74s)
+warning: OAI/NumberTheory/Transcendence/Tensor/WireGeometry/Comparison.lean:185:0: Definition `Schanuel.Cube.Batch.side_pos` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/NumberTheory/Transcendence/Tensor/WireGeometry/Comparison.lean:308:0: Definition `Function.Frame.bill_nonneg` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/NumberTheory/Transcendence/Tensor/WireGeometry/Comparison.lean:487:0: Definition `Function.Net.bound` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/NumberTheory/Transcendence/Tensor/WireGeometry/Comparison.lean:527:36: This simp argument is unused:
+  he
+
+Hint: Omit it from the simp argument list.
+  [apply] simp_all [y, Nat.cubeCell, Nat.add_mul_div_right, Nat.cubeStep]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Some required targets logged failures:
+- OAI.NumberTheory.ExtendedRiemannHypothesis.Price.Arch
+error: build failed

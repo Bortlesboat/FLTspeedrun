@@ -21,3 +21,7 @@ files changed  56 files changed, 7192 insertions(+), 7947 deletions(-) tokens 54
 72s warning: OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Arch.lean:1553:66: Variable name `y` is not explicitly referenced.
 72s 
 72s Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+76s ⚠ [8938/8991] Built OAI.NumberTheory.Transcendence.Shared.SpectralBooks.Fermion (67s)
+84s ⚠ [8976/8991] Built OAI.NumberTheory.Transcendence.Tensor.WireGeometry.Comparison (74s)
+84s error: build failed
+BUILD NOT OK 84 s
