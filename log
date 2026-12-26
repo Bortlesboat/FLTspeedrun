@@ -16,3 +16,7 @@ OAI/NumberTheory/Beal/JetBounds/Taper.lean round 0 tokens 2960 -> 2877 (83) erro
      line 53 <{x y a₁ D₁ H₁ N₁} («S» : «T».Taper a₁ D₁ H₁ N₁) (τ) {t «u»}> Invalid field `Taper`: The environment does not contain `Ultrafilter.Series.Frame.Taper`, so it is
 OAI/NumberTheory/Beal/Mean/Refine.lean round 0 tokens 3126 -> 3105 (21) errors 0 changed 0 bad 0 lines 0 51s {'kept': 5, 'ok': 24, 'types dropped': 2, 'from headers': 15, 'lines joined': 4, 'name lost': 1}
 OAI/NumberTheory/Beal/Mean/Refine.lean OK saved 21 of 3126 after 1 rounds 51s
+OAI/NumberTheory/Beal/JetBounds/Taper.lean round 1 tokens 2960 -> 2882 (78) errors 0 changed 0 bad 0 lines 0 35s {'ok': 30, 'kept': 2, 'sections dropped': 5, 'types dropped': 4, 'merged': 6, 'from headers': 10, 'lines joined': 5, 'name lost': 3}
+OAI/NumberTheory/Beal/JetBounds/Taper.lean OK saved 78 of 2960 after 2 rounds 76s
+OAI/M208.lean round 1 tokens 15140 -> 15019 (121) errors 0 changed 1 bad 1 lines 0 78s {'ok': 101, 'kept': 9, 'sections dropped': 4, 'types dropped': 6, 'merged': 21, 'from headers': 16, 'lines joined': 14, 'name lost': 2}
+     173 L0 def _root_.Function.Radial.deriv_zero (hx : x ≤ 0) :: changed Function.Radial.deriv_zero OLD {}F {}x ()h ()hx NEW {}F₁ {}x₁ ()h ()hx WHY arg 3 LE.le.{0} Real (Preorder.toLE.{0} Real Real.instPreorder) arg.1 (OfNat.ofNat.{0} Real 0 (Zero.toOfNat0.{0} Real Real.instZero)) || LEFT [LE.le.{0} Real Real.instLE arg.1 (OfNat.ofNat.{0} Real 0 (Zero.toOfNat0.{0} Real Real.instZero))]
