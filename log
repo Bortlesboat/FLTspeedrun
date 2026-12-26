@@ -47,3 +47,5 @@ OAI/M248.lean 20/48 commands 2173 -> 2167 (6) 46s {'fold plain': 1, 'pattern let
 OAI/M248.lean 30/48 commands 2354 -> 2348 (6) 47s {'fold plain': 1, 'pattern let': 3, 'join': 1}
 OAI/M248.lean 40/48 commands 2498 -> 2492 (6) 47s {'fold plain': 1, 'pattern let': 3, 'join': 1}
 OAI/M248.lean memory 2.5 free 12.4 hung 0 at 155s
+OAI/M248.lean searched 48 of 48 commands: 7010 -> 6932 (78) in 236s gain {'fold plain': 1, 'pattern let': 19, 'join': 2, 'have small': 5, 'fold typed': 33, 'unused have': 9, 'pattern obtain': 4} undone {}
+    {'local': 302, 'local ms': 329482, 'block unusable': 5, 'full': 43, 'full ms': 48405, 'try fold typed': 120, 'try unused have': 67, 'try have small': 10, 'try fold plain': 13, 'hit fold plain': 1, 'try pattern let': 77, 'hit pattern let': 6, 'try this': 4, 'try join': 14, 'hit join': 2, 'hit fold typed': 5, 'hit have small': 2, 'hit unused have': 1, 'try pattern obtain': 4, 'hit pattern obtain': 1}
