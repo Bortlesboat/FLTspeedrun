@@ -29,7 +29,7 @@ for f in bsites.FILES:
         if m != 1: print('!!', f, m, 'matches for', old[:100]); continue
         t2 = k.sub(lambda _: new, t2)
     o = 'set_option exponentiation.threshold 6000\n'; t2 = t2.replace(o, '')
-    t2 = re.sub(r'((?:^import .*\n)+)', lambda m: m.group(1) + o + (bsites.HB.replace('400000', '1000000') if f == 'OAI.M31.lean' else ''), t2, count=1, flags=re.M)
+    t2 = re.sub(r'((?:^import .*\n)+)', lambda m: m.group(1) + o + ('' if 'M38' in f else bsites.HB.replace('400000', '1000000')), t2, count=1, flags=re.M)
     open(O + '/' + f, 'w', encoding='utf8', newline='\n').write(t2)
 edit(D + 'SoupFast.lean', [('import ' + D + 'Bound\n', ''), ('s.T_pos', bsites.TPOS)] if hasattr(bsites, 'TPOS') else [('import ' + D + 'Bound\n', '')])
 edit(D + 'DiskBasic.lean', [('import ' + D + 'Scale\n', '')])

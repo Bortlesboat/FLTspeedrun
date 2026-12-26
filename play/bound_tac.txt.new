@@ -1,0 +1,28 @@
+theorem _root_.By.bound (h : x ≤ s.g n i ∧ s.g m j ≤ y := by
+    constructor <;> repeat' first
+    | apply OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.lit; decide
+    | exact OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.eB.le
+    | exact OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.eN.le
+    | exact OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.eT
+    | apply OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.pow
+    | apply OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.mul
+    | apply OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.add
+    | apply OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.max
+    | exact OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.eB.ge
+    | exact OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.eN.ge
+    | apply OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.lmul
+    | apply le_max_of_le_right
+    | rw [Nat.succ_eq_add_one]
+    | apply le_trans; assumption) (h' : n ≤ m ∧ i ≤ j := by decide) : x ≤ y :=
+  h.1.trans <| V g_mono h' trans h.2
+theorem _root_.By.bounds (h : x ≤ 2 ^ i := by
+    repeat' first
+    | show _ ≤ 2 ^ 5000; decide
+    | exact le_rfl
+    | apply OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.epow
+    | apply OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.emul
+    | apply OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.eadd
+    | rw [Nat.succ_eq_add_one]
+    | apply le_trans; assumption
+    | exact Nat.lt_two_pow_self.le) (h' : i ≤ j := by exact By.bound) : x ≤ 2 ^ j :=
+  h.trans <| Nat.pow_le_pow_right By.decide h'
