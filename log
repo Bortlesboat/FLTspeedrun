@@ -63,3 +63,29 @@ files changed  12 files changed, 1059 insertions(+), 1475 deletions(-) tokens 57
 936s ⚠ [8968/8983] Built OAI.M248 (97s)
 960s ⚠ [8969/8983] Built OAI.M176 (54s)
 1012s ⚠ [8970/8983] Built OAI.M38 (78s)
+1063s ✖ [8971/8983] Building OAI.M147 (168s)
+1063s error: OAI/M147.lean:1491:4: `grind` failed
+1063s case grind.1
+1063s A₁ K₂ : Type
+1063s q : ℕ
+1063s inst : NFld K₂
+1063s s₁ : Spectral.Input K₂
+1063s inst_1 : Fintype A₁
+1063s z : s₁.Scene
+1063s S₁ : s₁.State q A₁
+1063s g : OAI.NumberTheory.Beal.Rate
+1063s ε : ℝ
+1063s m : ℕ
+1063s C : WindowPrice.TestPrice K₂
+1063s W : FinPlace K₂ → WindowPrice.TestPrice K₂
+1063s error: OAI/M147.lean:1588:33: unknown tactic
+1063s warning: OAI/M147.lean:1689:0: Definition `Ultrafilter.Series.Read.Afford.weaken` is a proposition; use `theorem` instead of `def`
+1063s 
+1063s Note: This linter can be disabled with `set_option linter.defProp false`
+1063s info: OAI/M147.lean:1914:2: Try this:
+1063s   [apply] ring_nf
+1063s 
+1063s   The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+1063s 
+1063s   Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+1070s ✔ [8976/8983] Built OAI.NumberTheory.Beal.WindowProtocol.Main (58s)

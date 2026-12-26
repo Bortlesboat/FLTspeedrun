@@ -2455,3 +2455,265 @@ Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
 warning: OAI/M38.lean:920:19: try 'simp' instead of 'simpa'
 
 Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+✖ [8971/8983] Building OAI.M147 (168s)
+trace: .> LEAN_PATH=/home/runner/work/FLTspeedrun/FLTspeedrun/proof-tokens/.lake/packages/Cli/.lake/build/lib/lean:/home/runner/work/FLTspeedrun/FLTspeedrun/proof-tokens/.lake/packages/batteries/.lake/build/lib/lean:/home/runner/work/FLTspeedrun/FLTspeedrun/proof-tokens/.lake/packages/Qq/.lake/build/lib/lean:/home/runner/work/FLTspeedrun/FLTspeedrun/proof-tokens/.lake/packages/aesop/.lake/build/lib/lean:/home/runner/work/FLTspeedrun/FLTspeedrun/proof-tokens/.lake/packages/proofwidgets/.lake/build/lib/lean:/home/runner/work/FLTspeedrun/FLTspeedrun/proof-tokens/.lake/packages/importGraph/.lake/build/lib/lean:/home/runner/work/FLTspeedrun/FLTspeedrun/proof-tokens/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/home/runner/work/FLTspeedrun/FLTspeedrun/proof-tokens/.lake/packages/plausible/.lake/build/lib/lean:/home/runner/work/FLTspeedrun/FLTspeedrun/proof-tokens/.lake/packages/mathlib/.lake/build/lib/lean:/home/runner/work/FLTspeedrun/FLTspeedrun/proof-tokens/.lake/build/lib/lean /home/runner/.elan/toolchains/leanprover--lean4---v4.34.1/bin/lean /home/runner/work/FLTspeedrun/FLTspeedrun/proof-tokens/OAI/M147.lean -o /home/runner/work/FLTspeedrun/FLTspeedrun/proof-tokens/.lake/build/lib/lean/OAI/M147.olean -i /home/runner/work/FLTspeedrun/FLTspeedrun/proof-tokens/.lake/build/lib/lean/OAI/M147.ilean -c /home/runner/work/FLTspeedrun/FLTspeedrun/proof-tokens/.lake/build/ir/OAI/M147.c --setup /home/runner/work/FLTspeedrun/FLTspeedrun/proof-tokens/.lake/build/ir/OAI/M147.setup.json --json
+warning: OAI/M147.lean:27:80: Variable name `D` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _D
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: OAI/M147.lean:27:82: Variable name `D'` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _D'
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: OAI/M147.lean:27:87: Variable name `p` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _p
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: OAI/M147.lean:382:27: `if_pos` has been deprecated: Use `ite_eq_left` instead
+warning: OAI/M147.lean:872:86: Variable name `a` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _a
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: OAI/M147.lean:875:19: Variable name `a` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _a
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: OAI/M147.lean:875:23: Variable name `k` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _k
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: OAI/M147.lean:987:41: Variable name `a` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _a
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: OAI/M147.lean:1110:68: Variable name `z` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _z
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: OAI/M147.lean:1358:8: Variable name `a` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _a
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: OAI/M147.lean:1358:17: Variable name `i` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _i
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: OAI/M147.lean:1359:8: Variable name `a` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _a
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: OAI/M147.lean:1359:17: Variable name `i` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _i
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: OAI/M147.lean:1439:0: Definition `Spectral.Input.Scene.t_pos` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+error: OAI/M147.lean:1491:4: `grind` failed
+case grind.1
+A₁ K₂ : Type
+q : ℕ
+inst : NFld K₂
+s₁ : Spectral.Input K₂
+inst_1 : Fintype A₁
+z : s₁.Scene
+S₁ : s₁.State q A₁
+g : OAI.NumberTheory.Beal.Rate
+ε : ℝ
+m : ℕ
+C : WindowPrice.TestPrice K₂
+W : FinPlace K₂ → WindowPrice.TestPrice K₂
+h : z.Settled S₁ g ε m «C» «W»
+localVal' : ℝ := S₁.cost «C» (S₁.pureTest z.U z.t)
+v : FinPlace K₂
+T : Cone.Env.Test K₂ S₁.P.env
+ht : ?m.244 v «T»
+change : ℝ
+moved : S₁.cost «C» (S₁.marks + «T») ≤ localVal' + change
+bare : S₁.cost «C» «T» ≤ localVal' - S₁.budget + g.r 40000
+l saving : ℝ
+hn : 0 ≤ l
+hl : l ≤ S₁.top
+shallow_bound : S₁.cost («W» v) (S₁.shallow l) ≤ S₁.capAt l - saving
+h_1 :
+  ¬(6 * S₁.P.angle.η * (↑(Fintype.card (((Fin s₁.m ⊕ Fin 2) ⊕ Fin 2) ⊕ (Fin s₁.m ⊕ Fin 2) ⊕ Fin 2)) * S₁.h + ↑tail) +
+          Real.exp (40000 * g.l) * S₁.top⁻¹) *
+        l =
+      2 * (s₁.band.len + 3 * S₁.P.angle.η) * l *
+          (↑(Fintype.card (((Fin s₁.m ⊕ Fin 2) ⊕ Fin 2) ⊕ (Fin s₁.m ⊕ Fin 2) ⊕ Fin 2)) * S₁.h + ↑tail) +
+        l * S₁.top⁻¹ *
+          (Real.exp (40000 * g.l) -
+            2 * s₁.band.len * S₁.top *
+              (↑(Fintype.card (((Fin s₁.m ⊕ Fin 2) ⊕ Fin 2) ⊕ (Fin s₁.m ⊕ Fin 2) ⊕ Fin 2)) * S₁.h + ↑tail))
+h_2 : S₁.top = 0
+⊢ False
+[grind] Goal diagnostics
+  [facts] Asserted facts
+    [prop] z.Settled S₁ g ε m «C» «W»
+    [prop] S₁.cost «C» (S₁.marks + «T») ≤ S₁.cost «C» (S₁.pureTest z.U z.t) + change
+    [prop] S₁.cost «C» «T» ≤ S₁.cost «C» (S₁.pureTest z.U z.t) - S₁.budget + Real.exp (40000 * g.l)
+    [prop] 0 ≤ l
+    [prop] l ≤ S₁.top
+    [prop] S₁.cost («W» v) (S₁.shallow l) ≤ S₁.capAt l - saving
+    [prop] ¬(6 * S₁.P.angle.η *
+                  (↑(Fintype.card (((Fin s₁.m ⊕ Fin 2) ⊕ Fin 2) ⊕ (Fin s₁.m ⊕ Fin 2) ⊕ Fin 2)) * S₁.h + ↑tail) +
+                Real.exp (40000 * g.l) * S₁.top⁻¹) *
+              l =
+            2 * (s₁.band.len + 3 * S₁.P.angle.η) * l *
+                (↑(Fintype.card (((Fin s₁.m ⊕ Fin 2) ⊕ Fin 2) ⊕ (Fin s₁.m ⊕ Fin 2) ⊕ Fin 2)) * S₁.h + ↑tail) +
+              l * S₁.top⁻¹ *
+                (Real.exp (40000 * g.l) -
+                  2 * s₁.band.len * S₁.top *
+                    (↑(Fintype.card (((Fin s₁.m ⊕ Fin 2) ⊕ Fin 2) ⊕ (Fin s₁.m ⊕ Fin 2) ⊕ Fin 2)) * S₁.h + ↑tail))
+    [prop] if S₁.top = 0 then S₁.top⁻¹ = 0 else S₁.top * S₁.top⁻¹ = 1
+    [prop] S₁.top = 0
+  [eqc] True propositions
+    [prop] NumberField K₂
+    [prop] S₁.top⁻¹ = 0
+    [prop] S₁.top = 0
+    [prop] l ≤ S₁.top
+    [prop] 0 ≤ l
+    [prop] S₁.cost «C» «T» ≤ S₁.cost «C» (S₁.pureTest z.U z.t) - S₁.budget + Real.exp (40000 * g.l)
+    [prop] S₁.cost «C» (S₁.marks + «T») ≤ S₁.cost «C» (S₁.pureTest z.U z.t) + change
+    [prop] S₁.cost («W» v) (S₁.shallow l) ≤ S₁.capAt l - saving
+    [prop] if S₁.top = 0 then S₁.top⁻¹ = 0 else S₁.top * S₁.top⁻¹ = 1
+    [prop] z.Settled S₁ g ε m «C» «W»
+  [eqc] False propositions
+    [prop] (6 * S₁.P.angle.η *
+                (↑(Fintype.card (((Fin s₁.m ⊕ Fin 2) ⊕ Fin 2) ⊕ (Fin s₁.m ⊕ Fin 2) ⊕ Fin 2)) * S₁.h + ↑tail) +
+              Real.exp (40000 * g.l) * S₁.top⁻¹) *
+            l =
+          2 * (s₁.band.len + 3 * S₁.P.angle.η) * l *
+              (↑(Fintype.card (((Fin s₁.m ⊕ Fin 2) ⊕ Fin 2) ⊕ (Fin s₁.m ⊕ Fin 2) ⊕ Fin 2)) * S₁.h + ↑tail) +
+            l * S₁.top⁻¹ *
+              (Real.exp (40000 * g.l) -
+                2 * s₁.band.len * S₁.top *
+                  (↑(Fintype.card (((Fin s₁.m ⊕ Fin 2) ⊕ Fin 2) ⊕ (Fin s₁.m ⊕ Fin 2) ⊕ Fin 2)) * S₁.h + ↑tail))
+  [eqc] Equivalence classes
+    [eqc] {S₁.top⁻¹, 0, S₁.top}
+    [eqc] {1,
+        ((6 * S₁.P.angle.η *
+                  (↑(Fintype.card (((Fin s₁.m ⊕ Fin 2) ⊕ Fin 2) ⊕ (Fin s₁.m ⊕ Fin 2) ⊕ Fin 2)) * S₁.h + ↑tail) +
+                Real.exp (40000 * g.l) * S₁.top⁻¹) *
+              l -
+            (2 * (s₁.band.len + 3 * S₁.P.angle.η) * l *
+                (↑(Fintype.card (((Fin s₁.m ⊕ Fin 2) ⊕ Fin 2) ⊕ (Fin s₁.m ⊕ Fin 2) ⊕ Fin 2)) * S₁.h + ↑tail) +
+              l * S₁.top⁻¹ *
+                (Real.exp (40000 * g.l) -
+                  2 * s₁.band.len * S₁.top *
+                    (↑(Fintype.card (((Fin s₁.m ⊕ Fin 2) ⊕ Fin 2) ⊕ (Fin s₁.m ⊕ Fin 2) ⊕ Fin 2)) * S₁.h + ↑tail)))) *
+          ((6 * S₁.P.angle.η *
+                    (↑(Fintype.card (((Fin s₁.m ⊕ Fin 2) ⊕ Fin 2) ⊕ (Fin s₁.m ⊕ Fin 2) ⊕ Fin 2)) * S₁.h + ↑tail) +
+                  Real.exp (40000 * g.l) * S₁.top⁻¹) *
+                l -
+              (2 * (s₁.band.len + 3 * S₁.P.angle.η) * l *
+                  (↑(Fintype.card (((Fin s₁.m ⊕ Fin 2) ⊕ Fin 2) ⊕ (Fin s₁.m ⊕ Fin 2) ⊕ Fin 2)) * S₁.h + ↑tail) +
+                l * S₁.top⁻¹ *
+                  (Real.exp (40000 * g.l) -
+                    2 * s₁.band.len * S₁.top *
+                      (↑(Fintype.card (((Fin s₁.m ⊕ Fin 2) ⊕ Fin 2) ⊕ (Fin s₁.m ⊕ Fin 2) ⊕ Fin 2)) * S₁.h + ↑tail))))⁻¹}
+    [eqc] {l * S₁.top⁻¹, l * S₁.top}
+  [cases] Case analyses
+    [cases] [1/2]: if S₁.top = 0 then S₁.top⁻¹ = 0 else S₁.top * S₁.top⁻¹ = 1
+      [cases] source: Initial goal
+  [ematch] E-matching patterns
+    [thm] Set.subset_def: [@LE.le _ _ #1 #0]
+  [cutsat] Assignment satisfying linear constraints
+    [assign] q := 7
+    [assign] g := 8
+    [assign] m := 9
+    [assign] Fintype.card (((Fin s₁.m ⊕ Fin 2) ⊕ Fin 2) ⊕ (Fin s₁.m ⊕ Fin 2) ⊕ Fin 2) := 11
+    [assign] s₁.m := 10
+    [assign] tail := 12
+  [linarith] Linarith assignment for `ℝ`
+    [assign] ε := 2
+    [assign] localVal' := 3
+    [assign] change := 1
+    [assign] l := 0
+    [assign] saving := -1
+    [assign] S₁.P.angle.η := 43
+    [assign] s₁.band.len := 54
+    [assign] g.l := 18
+    [assign] Real.exp (40000 * g.l) := 1
+    [assign] z.U := 5
+    [assign] z.t := 6
+    [assign] S₁.top := 0
+    [assign] S₁.budget := 0
+    [assign] S₁.capAt l := 0
+    [assign] S₁.h := 47
+    [assign] S₁.cost «C» «T» := 0
+    [assign] S₁.cost «C» (S₁.marks + «T») := 0
+    [assign] S₁.cost «C» (S₁.pureTest z.U z.t) := 0
+    [assign] S₁.cost («W» v) (S₁.shallow l) := 0
+  [ring] Ring `ℝ`
+    [basis] Basis
+      [_] 2 *
+                  (l * ↑(Fintype.card (((Fin s₁.m ⊕ Fin 2) ⊕ Fin 2) ⊕ (Fin s₁.m ⊕ Fin 2) ⊕ Fin 2)) * S₁.h *
+                      s₁.band.len *
+                    ((6 * S₁.P.angle.η *
+                              (↑(Fintype.card (((Fin s₁.m ⊕ Fin 2) ⊕ Fin 2) ⊕ (Fin s₁.m ⊕ Fin 2) ⊕ Fin 2)) * S₁.h +
+                                ↑tail) +
+                            Real.exp (40000 * g.l) * S₁.top⁻¹) *
+                          l -
+                        (2 * (s₁.band.len + 3 * S₁.P.angle.η) * l *
+                            (↑(Fintype.card (((Fin s₁.m ⊕ Fin 2) ⊕ Fin 2) ⊕ (Fin s₁.m ⊕ Fin 2) ⊕ Fin 2)) * S₁.h +
+                              ↑tail) +
+                          l * S₁.top⁻¹ *
+                            (Real.exp (40000 * g.l) -
+                              2 * s₁.band.len * S₁.top *
+                                (↑(Fintype.card (((Fin s₁.m ⊕ Fin 2) ⊕ Fin 2) ⊕ (Fin s₁.m ⊕ Fin 2) ⊕ Fin 2)) * S₁.h +
+                                  ↑tail))))⁻¹) +
+                2 *
+                  (l * ↑tail * s₁.band.len *
+                    ((6 * S₁.P.angle.η *
+                              (↑(Fintype.card (((Fin s₁.m ⊕ Fin 2) ⊕ Fin 2) ⊕ (Fin s₁.m ⊕ Fin 2) ⊕ Fin 2)) * S₁.h +
+                                ↑tail) +
+                            Real.exp (40000 * g.l) * S₁.top⁻¹) *
+                          l -
+                        (2 * (s₁.band.len + 3 * S₁.P.angle.η) * l *
+                            (↑(Fintype.card (((Fin s₁.m ⊕ Fin 2) ⊕ Fin 2) ⊕ (Fin s₁.m ⊕ Fin 2) ⊕ Fin 2)) * S₁.h +
+                              ↑tail) +
+                          l * S₁.top⁻¹ *
+                            (Real.exp (40000 * g.l) -
+                              2 * s₁.band.len * S₁.top *
+                                (↑(Fintype.card (((Fin s₁.m ⊕ Fin 2) ⊕ Fin 2) ⊕ (Fin s₁.m ⊕ Fin 2) ⊕ Fin 2)) * S₁.h +
+                                  ↑tail))))⁻¹) +
+              1 =
+            0
+      [_] S₁.top = 0
+      [_] S₁.top⁻¹ = 0
+error: OAI/M147.lean:1588:33: unknown tactic
+warning: OAI/M147.lean:1689:0: Definition `Ultrafilter.Series.Read.Afford.weaken` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+info: OAI/M147.lean:1914:2: Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+✔ [8976/8983] Built OAI.NumberTheory.Beal.WindowProtocol.Main (58s)
