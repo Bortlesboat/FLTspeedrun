@@ -104,3 +104,6 @@ files changed  36 files changed, 3201 insertions(+), 3454 deletions(-) tokens 21
 345s warning: OAI/NumberTheory/Transcendence/Tensor/Diagonal/SoupFast.lean:158:80: `if_false` has been deprecated: Use `ite_false` instead
 345s warning: OAI/NumberTheory/Transcendence/Tensor/Diagonal/SoupFast.lean:110:2: Unused tactic linter: `push_cast` does nothing
 345s 
+370s ⚠ [8981/8991] Built OAI.M40 (25s)
+383s ⚠ [8982/8991] Built OAI.M178 (97s)
+397s ⚠ [8987/8991] Built OAI.M38 (26s)
