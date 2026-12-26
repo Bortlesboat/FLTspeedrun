@@ -179,7 +179,10 @@ class Plan:
             for piece in t.refs:
                 if not isinstance(piece, str): out[piece[0]].refd = True
             if t.kind == 3 and t.deps:
-                t.owner = max(t.deps); out[t.owner].own.append(q)
+                ds = set(t.deps)
+                while any(out[d].kind == 3 for d in ds):
+                    ds = {e for d in ds for e in (out[d].deps if out[d].kind == 3 else [d])}
+                if ds: t.owner = max(ds); out[t.owner].own.append(q)
             if t.kind == 3 and t.key is None: t.key = key_of(t.ty, {n: k for n, k in ((out[k].name, k) for k in range(q)) if n})
             if t.key is None: t.key = ('text',) + key_of(t.ty, {n: k for n, k in ((out[k].name, k) for k in range(q)) if n})
         # which arguments does Lean include because the statement mentions them

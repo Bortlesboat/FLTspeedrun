@@ -1,4 +1,5 @@
-pkill -9 -x lean; pkill -9 -f "python3 -u p[0-9]"; sleep 1
-export GOLF_LOGS=$OUT/logs; mkdir -p $GOLF_LOGS; export PATH=$HOME/.elan/bin:$PATH; rm -f $OUT/p1/*.json; free -g | head -2
-xargs -P 3 -n 1 timeout 1800 python3 -u p1.py $OUT/p1 < qh.txt; free -g | head -2
-# 1798256859 h
+pkill -9 -x lean; pkill -9 -f "python3 -u"; sleep 1
+export GOLF_LOGS=$OUT/logs; mkdir -p $GOLF_LOGS; export PATH=$HOME/.elan/bin:$PATH
+mkdir -p $OUT/fix; echo 'work/' > $OUT/fix/.gitignore
+printf '%s\n' OAI/M149.lean OAI/M246.lean OAI/NumberTheory/Beal/Mean/Refine.lean | xargs -P 3 -n 1 timeout 1500 python3 -u fix3.py $OUT/fix; free -g | head -2
+# 1798257739 h
