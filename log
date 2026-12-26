@@ -22,3 +22,4 @@ OAI/M264.lean 120/149 commands 9882 -> 9823 (59) 729s {'unused have': 3, 'bullet
 OAI/M264.lean 130/149 commands 9969 -> 9910 (59) 729s {'unused have': 3, 'bullet': 3, 'this': 4, 'pattern let': 21, 'have small': 8, 'pattern intro': 4, 'fold typed': 11, 'join': 1, 'pattern obtain': 8}
 OAI/M264.lean 140/149 commands 10058 -> 9999 (59) 730s {'unused have': 3, 'bullet': 3, 'this': 4, 'pattern let': 21, 'have small': 8, 'pattern intro': 4, 'fold typed': 11, 'join': 1, 'pattern obtain': 8}
 OAI/M264.lean memory 2.5 free 12.3 hung 0 at 816s
+OAI/M264.lean memory 2.3 free 12.5 hung 0 at 936s
