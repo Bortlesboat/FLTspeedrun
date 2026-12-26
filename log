@@ -1,2 +1,5 @@
 pkill: killing pid 871 failed: Operation not permitted
 pkill: killing pid 1171 failed: Operation not permitted
+OAI/NumberTheory/Beal/WindowPrice/Existence.lean round 0 tokens 2937 -> 2933 (4) errors 3 changed 1 bad 2 lines 0 42s {'ok': 10, 'kept': 2, 'merged': 2}
+     18 L0 def _root_.RingHom.System.Zoom.poolFrame : WindowP :: <intro v «k» hk> No goals to be solved
+     30 L0 set_option maxHeartbeats 400000 in theorem _root_. :: <let «F» := «Z».poolFrame v₀> don't know how to synthesize implicit argument `D`   @RingHom.System.Zoom.poolFrame «K» inst✝.toField ⋯ (AlgebraicClosure «K»)     { toField := AlgebraicClosure.instField «K», toCharZero := ⋯ } ⋯ (alg
