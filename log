@@ -59,3 +59,16 @@ OAI/M178.lean round 2 tokens 15203 -> 14994 (209) errors 20 changed 4 bad 4 line
      250 L0 def _root_.Nat.Primes.LocalModel.ι.rearScene : «L» :: <h> Unknown identifier `h`
 OAI/M151.lean round 0 tokens 3962 -> 3913 (49) errors 1 changed 0 bad 0 lines 1 23s {'ok': 94, 'kept': 7, 'sections dropped': 2, 'merged': 2, 'from headers': 39, 'lines joined': 10, 'swapped local names': 2}
      line 71 <variable (U t : ℝ) («T» : s.Trans) (v s) {m₁}> Invalid field `Trans`: The environment does not contain `Spectral.Input.Trans`, so it is not possible to project
+OAI/M151.lean round 1 tokens 3962 -> 3917 (45) errors 0 changed 0 bad 0 lines 0 26s {'ok': 94, 'kept': 7, 'sections dropped': 2, 'merged': 2, 'from headers': 39, 'lines joined': 8, 'swapped local names': 2}
+OAI/M151.lean OK saved 45 of 3962 after 2 rounds 50s
+OAI/NumberTheory/Beal/JetBounds/Aligned.lean round 3 tokens 12029 -> 11911 (118) errors 0 changed 6 bad 0 lines 0 76s {'ok': 156, 'kept': 21, 'sections dropped': 12, 'types dropped': 4, 'merged': 6, 'from headers': 112, 'new variables': 3, 'shared names': 3, 'lines joined': 14, 'name lost': 1}
+     accepted with a statement written in another way: ['Nat.Primes.Fontaine.ev_test', 'Nat.Primes.Branch.branch_norm', 'Nat.Primes.Fontaine.ev_const', 'Nat.Primes.Branch.Match.overlap', 'Nat.Primes.Fontaine.ev_succ_test', 'Eq.unram_ext']
+OAI/NumberTheory/Beal/JetBounds/Aligned.lean OK saved 118 of 12029 after 4 rounds 324s
+OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Envelope/Close.lean round 2 tokens 17095 -> 16987 (108) errors 0 changed 0 bad 0 lines 0 100s {'ok': 105, 'kept': 14, 'sections dropped': 3, 'merged': 15, 'from headers': 88, 'new variables': 2, 'lines joined': 11}
+OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Envelope/Close.lean OK saved 108 of 17095 after 3 rounds 342s
+OAI/M178.lean round 3 tokens 15203 -> 14994 (209) errors 20 changed 4 bad 4 lines 1 61s {'ok': 113, 'kept': 10, 'sections dropped': 8, 'types dropped': 5, 'merged': 30, 'from headers': 74, 'new variables': 4, 'lines joined': 15}
+     line 211 <[Fintype Y] [DecidableEq Y] [NeZero n₁]> typeclass instance problem is stuck   Zero ?m.1  Note: Lean will not try to resolve this typeclass instance problem be
+     212 L1 def _root_.Nat.degreeMean d (n : ℕ) [NeZero n] (g  :: <ro n] (g : FnR <| FnN Y) := 𝔼 m : n.degreeKeys d, g mk> failed to synthesize instance of type class   Fintype (n.degreeKeys d)  Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+     215 L1 def _root_.Nat.sceneLoss (n : ℕ) (d : FnN I) (a t  :: <(d : FnN Y) (a t «w» : ℝ) := (S i C M M 3 a F d i M B M n₂ t J C> failed to synthesize instance of type class   Fintype Y  Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+     216 L0.5 set_option maxHeartbeats 400000 in theorem _root_. :: <.Scene.Good.gain {ε a t} (h : C₂.Good s₂ ε n₁ d) (hq : OVal s) {«S»}> failed to synthesize instance of type class   Fintype Y  Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+     250 L1 def _root_.Nat.Primes.LocalModel.ι.rearScene : «L» :: <h> Unknown identifier `h`
