@@ -96,3 +96,25 @@ has type
 of sort `Prop` but is expected to 
      1 expand: missing Prod.mk.hinj
      1 prefix
+OAI/NumberTheory/Transcendence/Tensor/Diagonal/DiskBasic.lean decls 429 ok 402 model-bad 0 tries 138 dropped-type tokens 378 load 127s work 20s
+     11 prefix
+     2 expand: #:# Application type mismatch: The argument
+  «K»
+has type
+  Field K✝
+of sort `Typ
+     2 expand: #:# Application type mismatch: The argument
+  x
+has type
+  I → ℕ × ℕ
+but is expect
+     1 expand: #:# overloaded, errors 
+  failed to synthesize instance of type class
+    Singleto
+     1 expand: #:# Application type mismatch: The argument
+  xc✝
+has type
+  ?m.#
+but is expected 
+               total        used        free      shared  buff/cache   available
+Mem:              15           2           6           0           7          13
