@@ -152,8 +152,10 @@ def argsJson (ty : Expr) : MetaM Json := Meta.forallTelescope ty fun xs r => do
   return Json.arr out
 
 def argsOf (env : Environment) (ty : Expr) : IO Json := do
-  let r ← ((argsJson ty).run' {} {} |>.toIO { fileName := "", fileMap := default, maxHeartbeats := 100000000,
-    options := ({} : Options).setNat `pp.maxSteps 100000 |>.setNat `format.width 1000000 } { env }) |>.toBaseIO
+  let opts : Options := ((({} : Options).setNat `pp.maxSteps 100000).setNat `format.width 1000000)
+  let ctx : Core.Context := { fileName := "", fileMap := default, maxHeartbeats := 100000000, options := opts }
+  let act : CoreM Json := (argsJson ty).run' {} {}
+  let r ← (act.toIO ctx { env }).toBaseIO
   return match r with
     | .ok (j, _) => j
     | .error _ => Json.null
