@@ -325,7 +325,7 @@ namespace OAI.NumberTheory.Beal.Rate
 variable (g : OAI.NumberTheory.Beal.Rate) {x y : ℝ} {a b : ℤ} {i j : ℕ}
 noncomputable def l := log (⌈exp (10 ^ 30)⌉₊ + g : ℕ)
 noncomputable abbrev r (i : ℤ) := exp (i * g.l)
-noncomputable def n (i : ℕ) := ⌊g.r i⌋₊
+noncomputable abbrev n (i : ℕ) := ⌈g.r i⌉₊
 theorem big : 10 ^ 30 ≤ g.l :=
   (le_log_iff_exp_le By.positivity).2 <| (Nat.le_ceil _).trans By.simp
 theorem r_pos i : 0 < g.r i := exp_pos _
@@ -339,11 +339,9 @@ theorem r_sub a b : g.r (a - b) = g.r a / g.r b := by simp [r, sub_mul, exp_sub]
   have : g.r i = ((⌈exp (10 ^ 30)⌉₊ + g) ^ i : ℕ) := by
     simp only [r, l, Int.cast_natCast, exp_nat_mul, Nat.cast_pow]
     rw [exp_log By.positivity]
-  rw [n, this, Nat.floor_natCast]
-theorem n_pos i : 0 < g.n i := by
-  have := g.cast_n i ▸ g.r_pos i
-  exact_mod_cast this
-theorem n_mono : Monotone g.n := fun _ _ h => Nat.floor_mono (g.r_strictMono.monotone (by simpa))
+  rw [n, this, Nat.ceil_natCast]
+theorem n_pos i : 0 < g.n i := By.positivity
+theorem n_mono : Monotone g.n := fun _ _ h => Nat.ceil_mono (g.r_strictMono.monotone (by simpa))
 theorem big_r x : ∀ᶠ g : OAI.NumberTheory.Beal.Rate in atTop, x ≤ g.r 1 := by
   filter_upwards [eventually_ge_atTop ⌈x⌉₊] with g h
   simp [r, l, exp_log (by positivity : (0 : ℝ) < ⌈exp (10 ^ 30)⌉₊ + g)]

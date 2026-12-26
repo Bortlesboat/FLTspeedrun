@@ -1659,8 +1659,8 @@ theorem _root_.WindowPrice.System.widthGood : P.family.Good C.C.cost g D₁ ε :
             exact aux eK P.reshape this
         have hd : T 2 ℝ * P.S.d = P.q
         exact_mod_cast P.S.len.symm
-        have := hs.q_lo
-        have := hs.q_hi
+        have lo := hs.q_lo
+        have hi := hs.q_hi
         apply le_trans _ eK p W gain ht this (hd ▸ By.rates) (hd ▸ By.rates)
         have : OVal Module.finrank ℚ ι := Module.finrank_pos
         rw [hd, P.leaf_zero, P.S.width P.pos, FinPlace.widthStart, Nat.card_eq_fintype_card]

@@ -119,7 +119,7 @@ theorem _root_.Ultrafilter.Series.noiseBound {v} (hs : s.Valid g) (hp :
     linarith [s.P.angle.all_hi, s.P.angle.all_lo]
     intro a
     let  := hs.width a
-    grind [OAI.NumberTheory.Beal.Rate.r_pos]
+    grind [Real.exp_pos]
     intro σ a x
     refine le_trans ?_ w Real.exp_le_exp.mpr le_rfl.add_le_add hd
     set «M» := 2 * V s.P.leaf a width + g.r 10
