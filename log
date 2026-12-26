@@ -11,3 +11,5 @@ pkill: killing pid 1224 failed: Operation not permitted
     self.p.stdin.flush()
 BrokenPipeError: [Errno 32] Broken pipe
 
+OAI/M86.lean loaded 47 s 473 commands, errors 0
+lemmas in sight 175 switchable 175 commands 116 47s []
