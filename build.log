@@ -2025,3 +2025,29 @@ Note: This linter can be disabled with `set_option linter.defProp false`
 warning: OAI/NumberTheory/Beal/SectorTap/Tile.lean:128:53: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
 
 Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+⚠ [8959/8983] Built OAI.NumberTheory.Beal.SectorTap.Sweep (31s)
+warning: OAI/NumberTheory/Beal/SectorTap/Sweep.lean:289:0: Definition `Cone.Env.Win.glob_typed` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+⚠ [8960/8983] Built OAI.M151 (23s)
+warning: OAI/M151.lean:119:0: Definition `Spectral.Input.State.Regular.q_pos` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/M151.lean:120:0: Definition `Spectral.Input.State.Regular.top_pos` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/M151.lean:122:0: Definition `Spectral.Input.State.Regular.denom_pos` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/M151.lean:172:0: Definition `Nat.Act.idle_unit` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/M151.lean:173:0: Definition `IsUnit.xOnly_unit` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/M151.lean:187:68: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: OAI/M151.lean:195:2: try 'simp' instead of 'simpa'
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`

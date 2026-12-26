@@ -37,3 +37,5 @@ files changed  12 files changed, 1059 insertions(+), 1475 deletions(-) tokens 57
 770s ⚠ [8956/8983] Built OAI.NumberTheory.Beal.ScaledModel.ProfileClosure (22s)
 775s ⚠ [8957/8983] Built OAI.NumberTheory.Transcendence.Tensor.Diagonal.SoupFast (153s)
 781s ⚠ [8958/8983] Built OAI.NumberTheory.Beal.SectorTap.Tile (34s)
+813s ⚠ [8959/8983] Built OAI.NumberTheory.Beal.SectorTap.Sweep (31s)
+837s ⚠ [8960/8983] Built OAI.M151 (23s)
