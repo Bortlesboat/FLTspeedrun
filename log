@@ -18,3 +18,40 @@ has type
   «B»
 but is expected to 
      1 expand: changed Slot.mk OLD [['K', #, [], 'Type'], ['inst', #, [#], 'Field «K»'], ['inst',
+OAI/M86.lean decls 301 ok 293 model-bad 0 tries 129 dropped-type tokens 699 load 160s work 25s
+     2 expand: #:# Application type mismatch: The argument
+  «S»
+has type
+  Field «K»
+of sort `Ty
+     1 expand: #:# Application type mismatch: The argument
+  «X»
+has type
+  (s : «S») → ι s → ℝ
+o
+     1 expand: #:# Application type mismatch: The argument
+  «L»
+has type
+  ℝ
+of sort `Type` but 
+     1 expand: #:# Unknown identifier `Y`
+
+Note: It is not possible to treat `Y` as an implicitly
+     1 expand: changed Function.price_add_sum OLD [['M', #, [], 'Type u_#'], ['inst', #, [#], 'Ad
+OAI/M96.lean decls 261 ok 242 model-bad 0 tries 62 dropped-type tokens 735 load 175s work 16s
+     3 expand: #:# Application type mismatch: The argument
+  «X» i
+has type
+  κ → Type
+but is exp
+     3 expand: #:# Application type mismatch: The argument
+  A i
+has type
+  (j : κ) → Cone.Env («
+     2 prefix
+     2 expand: #:# Application type mismatch: The argument
+  D
+has type
+  ι × κ → Type
+but is exp
+     1 expand: changed LE.le.probePull_mono OLD [['ι', #, [], 'Type'], ['u', #, [#], 'Ultrafilter
