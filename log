@@ -1,2 +1,7 @@
 pkill: killing pid 871 failed: Operation not permitted
 pkill: killing pid 1171 failed: Operation not permitted
+849s ⚠ [8989/8991] Built OAI.M264 (93s)
+886s ⚠ [8990/8991] Built OAI.NumberTheory.Beal.SpectralBound.Inequality (37s)
+909s ✔ [8991/8991] Built FLT (22s)
+BUILD OK 909 s
+3 /mnt/w/out/unused.jsonl

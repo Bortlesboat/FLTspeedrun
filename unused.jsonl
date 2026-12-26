@@ -1,0 +1,3 @@
+/mnt/w/cmd/Unused.lean:23:85: error(lean.invalidField): Invalid field `isThm`: The environment does not contain `Lean.ConstantInfo.isThm`, so it is not possible to project the field `isThm` from an expression
+  c
+of type `ConstantInfo`
