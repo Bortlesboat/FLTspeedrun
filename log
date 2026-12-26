@@ -128,3 +128,6 @@ OAI/NumberTheory/Beal/SectorTap/Tile.lean round 0 errors 0 36s
 OAI/NumberTheory/Beal/Cyclic/Bridge.lean round 0 errors 0 101s
 OAI/NumberTheory/Beal/JetBounds/BoundedProbes.lean round 0 errors 0 17s
 OAI/NumberTheory/Beal/Degree/ExposedDeterminant.lean round 0 errors 0 26s
+OAI/NumberTheory/Beal/Gauss/Sign.lean round 0 errors 0 53s
+OAI/NumberTheory/Beal/ScaledModel/ProfileClosure.lean round 0 errors 0 18s
+OAI/NumberTheory/Beal/WindowPrice/Existence.lean round 0 errors 0 55s
