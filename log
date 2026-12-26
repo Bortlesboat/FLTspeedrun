@@ -75,3 +75,7 @@ OAI/NumberTheory/Beal/PowerPrice/Zoom.lean: loaded in 16s, 35 commands, errors 0
 OAI/NumberTheory/Beal/PowerPrice/Zoom.lean 10/19 commands 376 -> 376 (0) 16s {}
 OAI/NumberTheory/Beal/PowerPrice/Zoom.lean memory 2.2 free 13.0 hung 0 at 20s
 OAI/NumberTheory/Beal/PowerPrice/Zoom.lean memory 2.3 free 12.9 hung 0 at 140s
+OAI/NumberTheory/Beal/PowerPrice/Zoom.lean searched 19 of 19 commands: 2240 -> 2236 (4) in 189s gain {'this': 1, 'bullet': 1} undone {'fold plain': 2, 'fold typed': 2}
+    {'local': 81, 'local ms': 113141, 'try join': 20, 'try unused have': 11, 'try have small': 4, 'try fold typed': 21, 'try this': 1, 'hit this': 1, 'try bullet': 1, 'hit bullet': 1, 'try fold plain': 2, 'hit fold plain': 2, 'try pattern let': 10, 'hit pattern let': 2, 'hit fold typed': 2, 'full': 10, 'full ms': 63687, 'undone': 4}
+OAI/NumberTheory/Beal/PowerPrice/Zoom.lean merge 0 tokens 2444 -> 2440 (4) errors 0 changed 0 bad 0 other 0 13s
+OAI/NumberTheory/Beal/PowerPrice/Zoom.lean GD OK saved 4 of 2444 in 203s
