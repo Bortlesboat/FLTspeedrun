@@ -62,3 +62,4 @@ OAI/NumberTheory/Beal/Segre/Thermal.lean: loaded in 31s, 26 commands, errors 0
 OAI/NumberTheory/Beal/Segre/Thermal.lean 10/15 commands 341 -> 341 (0) 31s {}
 OAI/NumberTheory/Beal/Segre/Thermal.lean memory 2.3 free 12.6 hung 0 at 35s
 OAI/NumberTheory/Beal/Segre/Thermal.lean memory 2.4 free 12.3 hung 0 at 155s
+OAI/NumberTheory/Beal/Segre/Thermal.lean memory 2.4 free 12.3 hung 0 at 275s
