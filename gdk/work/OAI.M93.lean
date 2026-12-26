@@ -973,7 +973,7 @@ abbrev _root_.Ultrafilter.Series.Raw.pi {κ} [Fintype κ] {«X» : κ → TyOn �
     rename_i j _ hj ih
     simp_rw [hj.sum_insert]
     exact Ultrafilter.Series.Weak.add (Ultrafilter.Series.probeCalculusValid.weak V «P» j valid
-        |>.comap By.norm_num) ih
+        |>.comap k cap rfl) ih
     filter_upwards [Filter.eventually_all.mpr J V «P» sep] with i hi
     simpa [Function.comp_def] using V Cone.PriceModel.Body.sep_pi hi comap names x y e by
         ext j <;> have := Prod.mk.inj F e.congrFun j <;> tauto
