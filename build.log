@@ -283,3 +283,143 @@ Hint: Omit it from the simp argument list.
   [apply] simp_all [y, Nat.cubeCell, Nat.add_mul_div_right, Nat.cubeStep]
 
 Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [8932/8986] Built OAI.NumberTheory.Beal.Cone.PriceModel (14s)
+warning: OAI/NumberTheory/Beal/Cone/PriceModel.lean:17:0: Definition `Cone.PriceAt.ultra` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/NumberTheory/Beal/Cone/PriceModel.lean:42:0: Definition `ExtendedRiemannHypothesis.expBot_injective` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/NumberTheory/Beal/Cone/PriceModel.lean:73:0: Definition `LE.le.logBot_mono` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/NumberTheory/Beal/Cone/PriceModel.lean:102:0: Definition `LT.lt.scaleBot_strictMono` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/NumberTheory/Beal/Cone/PriceModel.lean:201:68: Variable name `x` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _x
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: OAI/NumberTheory/Beal/Cone/PriceModel.lean:201:70: Variable name `y` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _y
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: OAI/NumberTheory/Beal/Cone/PriceModel.lean:201:0: Definition `AbsoluteValue.ultraPow` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/NumberTheory/Beal/Cone/PriceModel.lean:310:11: Variable name `v` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _v
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: OAI/NumberTheory/Beal/Cone/PriceModel.lean:310:13: Variable name `j` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _j
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: OAI/NumberTheory/Beal/Cone/PriceModel.lean:311:27: Variable name `r` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _r
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: OAI/NumberTheory/Beal/Cone/PriceModel.lean:318:11: Variable name `v` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _v
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: OAI/NumberTheory/Beal/Cone/PriceModel.lean:318:13: Variable name `κ` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _κ
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: OAI/NumberTheory/Beal/Cone/PriceModel.lean:428:0: Definition `Nat.Primes.LocalModel.av_le_one` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/NumberTheory/Beal/Cone/PriceModel.lean:429:0: Definition `Nat.Primes.LocalModel.av_le_one_of_mem` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/NumberTheory/Beal/Cone/PriceModel.lean:430:0: Definition `Nat.Primes.LocalModel.eventually_mem_S` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/NumberTheory/Beal/Cone/PriceModel.lean:432:0: Definition `Nat.Primes.LocalModel.av_p_pos` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/NumberTheory/Beal/Cone/PriceModel.lean:449:0: Definition `Nat.Primes.LocalModel.red_eq_iff` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/NumberTheory/Beal/Cone/PriceModel.lean:458:0: Definition `Nat.Primes.LocalModel.red_add` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/NumberTheory/Beal/Cone/PriceModel.lean:461:0: Definition `Nat.Primes.LocalModel.red_mul` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/NumberTheory/Beal/Cone/PriceModel.lean:464:0: Definition `Nat.Primes.LocalModel.red_sub` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/NumberTheory/Beal/Cone/PriceModel.lean:489:0: Definition `Nat.Primes.LocalModel.lift_red_sub` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/NumberTheory/Beal/Cone/PriceModel.lean:569:0: Definition `Function.Price.val_sum_le_soft` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/NumberTheory/Beal/Cone/PriceModel.lean:617:0: Definition `Function.Price.val_sum_le` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/NumberTheory/Beal/Cone/PriceModel.lean:627:0: Definition `Function.Price.exists_term_real` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/NumberTheory/Beal/Cone/PriceModel.lean:639:0: Definition `Function.Price.val_add_le` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/NumberTheory/Beal/Cone/PriceModel.lean:752:6: try 'simp' instead of 'simpa'
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+warning: OAI/NumberTheory/Beal/Cone/PriceModel.lean:825:0: Definition `Filter.Model.price_limit` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+⚠ [8933/8986] Built OAI.M83 (17s)
+warning: OAI/M83.lean:328:0: Definition `Cone.Fam.Init.tmul` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/M83.lean:388:0: Definition `Cone.PriceModel.Leg.Gen.unique` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/M83.lean:474:0: Definition `Cone.PriceModel.Body.Gen.unique` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/M83.lean:481:0: Definition `Cone.PriceModel.Body.Gen.reindex` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/M83.lean:523:0: Definition `LE.le.bodyComap_mono` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/M83.lean:539:0: Definition `LE.le.map_mono` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/M83.lean:578:2: Try this: intro (receipt s c mk g he) _
+⚠ [8934/8986] Built OAI.NumberTheory.Beal.Gauss.Sign (28s)
+warning: OAI/NumberTheory/Beal/Gauss/Sign.lean:57:0: Definition `Nat.int_coeff_pow` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/NumberTheory/Beal/Gauss/Sign.lean:216:12: Variable name `v` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _v
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: OAI/NumberTheory/Beal/Gauss/Sign.lean:216:14: Variable name `t` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _t
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+✔ [8935/8986] Built OAI.M74 (28s)
