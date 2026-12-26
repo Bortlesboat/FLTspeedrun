@@ -1,0 +1,6 @@
+OAI/M93.lean
+OAI/M205.lean
+OAI/M246.lean
+OAI/NumberTheory/Beal/WindowPrice/Recession.lean
+OAI/NumberTheory/Beal/Cyclic/Bridge.lean
+OAI/NumberTheory/Beal/WindowPrice/Existence.lean

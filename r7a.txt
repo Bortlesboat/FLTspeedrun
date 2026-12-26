@@ -1,0 +1,6 @@
+OAI/NumberTheory/Transcendence/Tensor/Diagonal/SoupFast.lean
+OAI/M31.lean
+OAI/NumberTheory/Beal/SpectralBound/Inequality.lean
+OAI/NumberTheory/Beal/Segre/Thermal.lean
+OAI/NumberTheory/Beal/Mean/Refine.lean
+OAI/NumberTheory/Beal/PowerPrice/Zoom.lean

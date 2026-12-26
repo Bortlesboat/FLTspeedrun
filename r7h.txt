@@ -1,0 +1,7 @@
+OAI/M147.lean
+OAI/M208.lean
+OAI/NumberTheory/Transcendence/Schanuel/TensorHeight/Signs.lean
+OAI/NumberTheory/Transcendence/Tensor/Diagonal/SeparatorConstruction.lean
+OAI/NumberTheory/Beal/WindowProtocol/Main.lean
+OAI/NumberTheory/Beal/Degree/ExposedDeterminant.lean
+OAI/M74.lean

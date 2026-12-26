@@ -1,0 +1,6 @@
+OAI/NumberTheory/Beal/Profile/RasterDensity.lean
+OAI/M278.lean
+OAI/NumberTheory/Beal/Profile/ProductBinary.lean
+OAI/M83.lean
+OAI/M149.lean
+OAI/NumberTheory/Beal/Gauss/Sign.lean

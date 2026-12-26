@@ -131,6 +131,12 @@ class Plan3(p2.Plan):
             for u in w:
                 v = F.vars[u]
                 if v.kind != 3 and v.name and any((c.split('.')[-1].strip('«»'), v.name) in self.named for c in self.bycmd[i].info.get('consts', [])): self.S[self.slotof[u]].fixed = v.name
+        for x in self.F.cmds:                           # a field with the name of a variable that the structure uses: the name stays
+            fn = self.fnames(x) if x.decl else ()
+            if not fn: continue
+            for u in ([t.u for t in self.items[x.i] if t.o == 'v'] if x.i in self.items else self.keptD[x.i][0] if x.i in self.keptD else ()):
+                v = F.vars[u]
+                if v.kind != 3 and v.name and v.name in fn: self.S[self.slotof[u]].fixed = v.name
         self.rec = {}
         for i in self.items:
             r = self.ok[i]; last = {c.split('.')[-1].strip('«»') for c in self.bycmd[i].info.get('consts', [])[:1]}
@@ -911,10 +917,10 @@ class Plan3(p2.Plan):
             if not r or r.get('kw') not in ('structure', 'inductive', 'class', 'class inductive'): continue
             if x.i in self.items: mine = {y for y in self.map[x.i].values() if y != 'H'}
             else: mine = {self.uidslot[u] for u in self.keptD[x.i][0]}
-            ws = self.words(x.text); fn = self.fnames(x)
-            for y in mine: self.forbid[y] |= fn
+            ws = self.words(x.text); fn = self.fnames(x); old = {v.name for v in x.vars if v.name}
+            for y in mine: self.forbid[y] |= {z for z in fn if z != self.S[y].fixed}
             for s in self.S:
-                if s.alive and s.kind != 3 and s.id not in mine and self.vis(s, x.i): self.forbid[s.id] |= ws
+                if s.alive and s.kind != 3 and s.id not in mine and self.vis(s, x.i): self.forbid[s.id] |= ws - ({s.fixed} & old)
         for x in self.F.cmds:                           # a declaration cannot have the short name of a variable in scope
             r = self.p1.get(x.i) if x.decl else None
             if r and r.get('name'):

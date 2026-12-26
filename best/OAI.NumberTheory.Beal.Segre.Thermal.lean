@@ -10,15 +10,15 @@ structure _root_.Angle.Small (g : Angle) (D : Band) (d : ℝ) where
   low : 12*d < D.lo * C B g.left.lo g.right.lo M 2 g.wide.lo
   high : 12*d < D.lo * C M 2 g.wide.hi B g.left.hi g.right.hi
 variable {g₁ D₁ d₁ t₁}
-structure _root_.Angle.Grid g₁ D₁ (d₁ t₁ : ℝ) where
-  small : Angle.Small g₁ D₁ d₁
-  ht : Z t₁
+structure _root_.Angle.Grid g D (d t : ℝ) where
+  small : Angle.Small g D d
+  ht : Z t
   «C» : ℝ
   pos : OVal «C»
-  large : t₁ * D₁.hi ≤ «C» * d₁^2
+  large : t * D.hi ≤ «C» * d^2
   net : Finset ℝ
-  subset : T net F Set ℝ ⊆ Set.Icc J C D₁.lo 2 J C D₁.hi 2
-  dense : J Local r G Set.Icc J C D₁.lo 2 J C D₁.hi 2 ∃ j : net, |r-j.val| ≤ d₁
+  subset : T net F Set ℝ ⊆ Set.Icc J C D.lo 2 J C D.hi 2
+  dense : J Local r G Set.Icc J C D.lo 2 J C D.hi 2 ∃ j : net, |r-j.val| ≤ d
 variable («G» : Angle.Grid g₁ D₁ d₁ t₁) (j : «G».net)
 abbrev _root_.Angle.Grid.paid := D₁.lo/2 ≤ j.val - 3*d₁ ∧ j.val + 3*d₁ ≤ D₁.hi/2
 def _root_.Angle.Grid.positive := D₁.pos.half_pos.trans_le J mk G.subset j.prop
@@ -243,7 +243,7 @@ lemma _root_.Nat.mainTerm_nonneg : Z n.mainTerm := by
   refine sub_nonneg.mpr <| (Real.sqrt_le_left By.positivity).mpr J
   push_cast
   nlinarith
-variable {g} {D} {t}
+variable {g D t}
 set_option maxHeartbeats 400000 in
 lemma _root_.FinPlace.ScaledModel.meshCompare [Z.WindowLaws] {«M» : Segre.Mesh} [Bose]
     [Degree.SegreTheory] : M.Fits g D t → Z.U.asymptoticConst M n.mainTerm M g.ω M.gain ≤ X

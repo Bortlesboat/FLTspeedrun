@@ -1,0 +1,6 @@
+OAI/NumberTheory/Transcendence/Tensor/Diagonal/DiskBasic.lean
+OAI/M41.lean
+OAI/M176.lean
+OAI/NumberTheory/Beal/Sensor/Trajectory.lean
+OAI/NumberTheory/Beal/SectorTap/Tile.lean
+OAI/NumberTheory/Beal/Profile/Saturation.lean

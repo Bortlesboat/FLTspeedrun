@@ -1,0 +1,7 @@
+OAI/M86.lean
+OAI/M264.lean
+OAI/NumberTheory/Beal/Cone/PriceModel.lean
+OAI/NumberTheory/Transcendence/Shared/SpectralBooks/Fermion.lean
+OAI/NumberTheory/Transcendence/Tensor/Diagonal/DiskRouting.lean
+OAI/NumberTheory/Beal/JetBounds/Taper.lean
+OAI/NumberTheory/Beal/JetBounds/BoundedProbes.lean

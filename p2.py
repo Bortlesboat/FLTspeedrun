@@ -4,7 +4,7 @@ Input: the text, the commands (golf.Worker or the ctx files) and what p1.py foun
 declaration.  A `Slot` is one variable of the new file.  Every declaration maps its binders to slots or
 keeps them in its header."""
 import collections, json, os, re, sys
-import golf, model
+import golf, align, model
 from model import root, BR
 from p1 import ATOMS, write_name
 
@@ -51,6 +51,11 @@ ARITYJ = {'Local': (3,), 'B': (1,), 'C': (2,), 'OVal': (2,), 'P': (2,), 'V': (2,
           'W': (2,), 'G': (2,), 'T': (1,), 'X': (1,)}
 
 
+KEYW = set('''by from show exact apply using then else if in at with have let refine rw simp simpa fun only calc suffices change rwa simp_all linarith nlinarith
+grind norm_num convert obtain rcases use exists left right constructor intro rintro cases induction refine' apply' exact_mod_cast omega positivity theorem lemma def
+abbrev instance structure where return do match nth_rw unfold dsimp field_simp ring_nf push_cast erw replace specialize set generalize subst'''.split())
+
+
 def field_spots(text):
     """offsets of the names that a notation uses as the name of a field: V f x name, X f x y name, J V x name, x K name y"""
     ts = golf.ltoks(text); n = len(ts); st = []; op = {}; out = set(); memo = {}
@@ -92,7 +97,9 @@ def field_spots(text):
         if s in ('V', 'X') and not (j and ts[j - 1][3] == 'J' and s == 'X'):
             c = {'V': 2, 'X': 3}[s]; e = many(j + 1, 1 if s == 'V' and j and ts[j - 1][3] == 'J' else c)
             if e is not None and ident(e): out.add(ts[e][0])
-        elif s == 'K' and j and ts[j - 1][3] not in golf.OPEN and ident(j + 1): out.add(ts[j + 1][0])
+        elif s == 'K' and j and ident(j + 1):           # only between two terms; in front of a term it says that the term is 0
+            z = ts[j - 1][3]
+            if z in golf.CLOSE or z[0].isdigit() or z in ('J', '_', '..') or z[0] in '.«"' or z not in ATOMS and z not in KEYW and NAME.match(z): out.add(ts[j + 1][0])
     return out
 
 
@@ -809,6 +816,7 @@ class Plan:
                 if x.decl: self.argren[x.i] = ren
                 r = self.p1.get(x.i); sp = r['sp'] if r and 'sp' in r else None; sub = self.argsub(t, x.i, sp)
                 if ren or sub: t = self.rename(t, ren, {a for a, b, k, e in sp or ()}, 0, sub)
+            if x.decl and t != x.text: t = align.realign(x.text, t)
             put(t, x.i)
         put(raw[pos:].decode('utf-8'))
         return ''.join(out)
@@ -827,6 +835,8 @@ def load(rel, d='ctx', p='p1'):
     F = model.File(rel, raw, c['cmds'])
     p1 = json.load(open(os.path.join(golf.TOOLS, p, m + '.p1.json'), encoding='utf-8'))['decls']; by = {x.i: x for x in F.cmds}
     for r in p1:
+        if 'sp' in r:                                   # `{a, b}` is a set, not a structure with the fields a and b
+            t = by[r['i']].text; r['sp'] = [z for z in r['sp'] if not (z[2] == 'field' and t[z[1]:].lstrip()[:1] in (',', '}'))]
         if hidden(F, by[r['i']], r): r['ok'] = False; r['why'] = 'hidden variable'
     return F, p1
 

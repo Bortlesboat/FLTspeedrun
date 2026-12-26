@@ -1,0 +1,7 @@
+OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Arch.lean
+OAI/M40.lean
+OAI/M237.lean
+OAI/M203.lean
+OAI/NumberTheory/Beal/SectorTap/Sweep.lean
+OAI/NumberTheory/Beal/LocalModel/Construction.lean
+OAI/NumberTheory/Beal/Angle/Small.lean

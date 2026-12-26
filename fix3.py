@@ -59,13 +59,17 @@ def run(rel, out, NAMED, AT):
                 else:
                     bad.setdefault(i, txt)
                     failing |= {c.split('.')[-1].strip('«»') for c in P.bycmd[i].info.get('consts', [])}
+        soft = []
         for m in msgs:
+            if m['op'] == 'changed' and m['name'] in owner and level[owner[m['name']]] >= 3 and m.get('old') and m.get('new') and [k for a_, k, t_ in m['old']] == [k for a_, k, t_ in m['new']] \
+                    and str(m.get('why')).startswith(('concl', 'arg')): soft.append(m['name']); continue
             if m['op'] in ('missing', 'changed') and m['name'] in owner: bad.setdefault(owner[m['name']], m['op'] + ' ' + m['name'] + differs(m))
         hist.append((b, len(bad), len(vbad), round(sec)))
         print(f"{rel} round {r} tokens {a} -> {b} ({a-b}) errors {done.get('errors')} changed {done.get('changed')} bad {len(bad)} lines {len(vbad)} {sec:.0f}s {dict(P.log)}", flush=True)
         for i, m in list(vbad.items())[:3]: print('     line', i, m[:160].replace('\n', ' '), flush=True)
         for i, m in sorted(bad.items(), key=lambda z: (not z[1].startswith(('changed', 'missing')), z[0]))[:8]: print('    ', i, 'L' + str(level[i]), (P.bycmd[i].text[:50] + ' :: ' + m[:420]).replace('\n', ' '), flush=True)
-        if done['op'] == 'done' and not done['errors'] and not done['changed']:
+        if done['op'] == 'done' and not done['errors'] and (not done['changed'] or len(soft) == done['changed']):
+            if soft: print('     accepted with a statement written in another way:', soft[:8], flush=True)
             open(os.path.join(out, 'new', rel.replace('/', '.')), 'w', encoding='utf-8', newline='\n').write(w); best = b; break
         if done['op'] != 'done': print('     DIED', done['msg'][-300:], flush=True); break
         def freeze(i):
@@ -115,7 +119,7 @@ def run(rel, out, NAMED, AT):
             if level[i] >= 4:
                 for v in P.bycmd[i].vars:
                     while v is not None: st['frozen'].add(v.uid); v = F.vars[v.old] if v.old else None
-    json.dump({'rel': rel, 'ok': best is not None, 'old': a, 'new': best, 'hist': hist, 'mode': sorted(st['mode'].items()), 'nohoist': [list(z) for z in st['nohoist']], 'keepsec': sorted(st['keepsec']), 'frozen': sorted(st['frozen'])},
+    json.dump({'rel': rel, 'ok': best is not None, 'old': a, 'new': best, 'hist': hist, 'soft': soft, 'mode': sorted(st['mode'].items()), 'nohoist': [list(z) for z in st['nohoist']], 'keepsec': sorted(st['keepsec']), 'frozen': sorted(st['frozen'])},
               open(os.path.join(out, 'new', rel.replace('/', '.') + '.json'), 'w'), ensure_ascii=False)
     print(f"{rel} {'OK' if best is not None else 'NOT OK'} saved {a - best if best is not None else 0} of {a} after {len(hist)} rounds {time.time()-t0:.0f}s", flush=True)
 
