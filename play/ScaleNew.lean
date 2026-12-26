@@ -13,7 +13,7 @@ structure Scale where
   T_le : «T» ≤ b
   large : 10 ^ 1500 ≤ b
 namespace Scale
-variable (s : Scale) {x y n m i j : ℕ}
+variable (s : Scale)
 abbrev n := s.B peak
 abbrev «L» := s.B 1000000
 def N := 2 ^ s.L
@@ -33,9 +33,9 @@ theorem exists_large t : ∃ s : Scale, t ≤ s.T := by
 theorem N_pos : 0 < s.N := by unfold N; positivity
 theorem B_pos i : 0 < s.B i := by rw [s.B_eq]; positivity
 theorem B_add i j : s.B (i + j) = s.B i * s.B j := by simp [s.B_eq, add_mul, pow_add]
-theorem B_mono : Monotone s.B := fun _ _ h => by simp [s.B_eq]; gcongr; simp
+theorem B_mono : Monotone s.B := fun _ _ h => by simp [s.B_eq]; gcongr
 def g n i := s.N ^ n * s.b ^ i
-variable {s}
+variable {s} {x y n m i j : ℕ}
 theorem g_add : s.g (n + m) (i + j) = s.g n i * s.g m j := by simp [g, pow_add]; ring
 theorem g_mono (h : n ≤ m ∧ i ≤ j) : s.g n i ≤ s.g m j := by
   have := s.large
@@ -47,7 +47,7 @@ theorem lit (h : x ≤ 10 ^ 1500) : x ≤ s.g 0 1 := by simpa [g] using h.trans 
 theorem add (h : x ≤ s.g n i) (h' : y ≤ s.g m j) : x + y ≤ s.g (max n m) (max i j + 1) := by
   have := h.trans (g_mono (m := max n m) (j := max i j) By.simp)
   have := h'.trans (g_mono (m := max n m) (j := max i j) By.simp)
-  have := s.large
+  have : 2 ≤ s.b := le_trans By.norm_num s.large
   simp only [g, pow_succ] at *
   nlinarith
 theorem mul (h : x ≤ s.g n i) (h' : y ≤ s.g m j) : x * y ≤ s.g (n + m) (i + j) :=
