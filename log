@@ -11,3 +11,6 @@ OAI/M86.lean memory 2.3 free 12.7 hung 0 at 684s
 OAI/M86.lean 10/75 commands 1537 -> 1537 (0) 713s {}
 HIT 9 -> 2 436ms Fin.expect_step :: simp ;     grind <= simp [not_ne_iff.mp J w hk P auxLemma]
 OAI/M86.lean memory 2.3 free 12.7 hung 0 at 804s
+HIT 7 -> 5 215ms Cone.Proof.taps_split :: ext; constructor ;   simp_all ;   simp_all <= ext simpa [h] using forall_comm
+OAI/M86.lean 20/75 commands 2515 -> 2506 (9) 870s {'deep simp': 7, 'deep ext;': 2}
+HIT 12 -> 1 1ms TensorPrice.Price.d_pull :: simp <= simp [TensorPrice.Price.d] exact congrArg names x «p» TensorPrice.Raw.obj <| By.simp
