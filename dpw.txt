@@ -1,0 +1,7 @@
+OAI/NumberTheory/Beal/Jets/WittScale.lean 0 3
+OAI/M86.lean 0 4
+OAI/M226.lean 0 4
+OAI/M208.lean 0 4
+OAI/M41.lean 0 4
+OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Envelope/Close.lean 3 5
+OAI/M147.lean 2 4

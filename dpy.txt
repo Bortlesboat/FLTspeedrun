@@ -1,0 +1,7 @@
+OAI/M86.lean 3 4
+OAI/NumberTheory/Transcendence/Schanuel/TensorHeight/Signs.lean 2 3
+OAI/M226.lean 3 4
+OAI/M208.lean 3 4
+OAI/M41.lean 3 4
+OAI/M176.lean 1 2
+OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Envelope/Close.lean 2 5
