@@ -90,3 +90,5 @@ OAI/M274.lean memory 5.7 free 9.2 hung 0 at 6763s
 OAI/M274.lean searched 15 of 15 commands: 4525 -> 4303 (222) in 6865s gain {'proof': 44, 'span': 111, 'drop step': 2, 'hint simpa': 18, 'header': 8, 'close grind': 18, 'hint simp_all': 6, 'close ring': 3, 'close nlinarith': 6, 'hint grind': 6} undone {'span': 6}
     {'local': 87326, 'local ms': 13189409, 'search': 634, 'search ms': 2275794, 's closers': 4432, 'item unusable': 3, 's spans': 1711, 's proofs': 1145, 's drop': 354, 'span ok': 361, 'span': 61350, 'tclose': 11341, 'tclose ms': 2897353, 'proof hit': 22, 'span full no': 252, 'full': 7319, 'full ms': 3159894, 's header': 783, 'time': 43, 'undone': 6}
 OAI/M274.lean part 0 of 1 finished
+OAI/M176.lean: loaded in 43s, 158 commands, errors 0
+OAI/M176.lean memory 2.4 free 12.7 hung 0 at 47s
