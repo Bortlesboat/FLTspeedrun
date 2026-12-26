@@ -10,3 +10,5 @@ OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Arch.lean merge 0 tokens 21723 
      969 Application type mismatch: The argument   Measurable.max measurable_fst measurable_snd has type   Measurable fun a => max a.1 a.2 of sort `Prop` but is expected to have type   ℝ → ℝ → ℝ of sort `Type`
      971 Application type mismatch: The argument   Measurable.min measurable_fst measurable_snd has type   Measurable fun a => min a.1 a.2 of sort `Prop` but is expected to have type   ℝ → ℝ → ℝ of sort `Type`
      1342 Application type mismatch: The argument   x has type   Plane but is expected to have type   Finset Plane in the application   Finset.Nonempty.ins x
+OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Arch.lean merge 1 tokens 21723 -> 21511 (212) errors 0 changed 0 bad 0 other 0 35s
+OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Arch.lean GD OK saved 212 of 21723 in 108s
