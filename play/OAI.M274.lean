@@ -570,5 +570,6 @@ theorem _root_.Calibration.sweepUpper [IsGalois ℚ «K»] [Profiles] [JetAPI «
   have : localVal.exp ≤ g.r _ := g.exp_le_r <| by
     unfold localVal
     linarith [(By.rates : 4 * g.r 2 ≤ g.r 11)]
+  rw [hs.angle, hs.top]
   cases hs
   exact By.rates

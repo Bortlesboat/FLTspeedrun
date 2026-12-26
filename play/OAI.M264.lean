@@ -1561,6 +1561,7 @@ theorem _root_.WindowPrice.System.widthGood : P.family.Good C.C.cost g D₁ ε :
   apply sub_le_sub
   grind
   unfold OAI.NumberTheory.Beal.Rate.ρ
+  rw [mul_comm]
   exact By.rates
   have gain {H} (hH ) (hh : H ≤ g.r 500000) {n : ℕ} (lo : g.r 9000000 ≤ ν n)
     (hi : ν n ≤ g.r 200000000) («F» : Type) [Finite «F»] [Nonempty «F»] :
@@ -1578,7 +1579,8 @@ theorem _root_.WindowPrice.System.widthGood : P.family.Good C.C.cost g D₁ ε :
   apply mul_le_mul_of_nonneg_left _ this.le
   rw [OAI.NumberTheory.Beal.Rate.ρ]
   have : g.r 4500000 ≤ √«u»
-  exact le_sqrt_of_sq_le By.rates
+  apply le_sqrt_of_sq_le
+  exact By.rates
   exact By.rates
   have total {H} : Z H → H ≤ g.r 500000 → P.angle.ω * P.q * M M (G) F log D₁ C H g.ρ ≤ P.totalGain H
   intro hH hh
@@ -1705,6 +1707,6 @@ theorem _root_.WindowPrice.System.of_saturated [Profiles] (sat : ∀
   reserve := C₁.widthReserve
   eventual D hD ε hε := by
     filter_upwards [hD.exists_setup (K₁ := ι) hε] with g this
-    let mk a ha := (Angle.exists_angle tail g.r_pos 1000000000 By.rates)
+    let mk a ha := (Angle.exists_angle (g.r_pos (-1000000000)) By.rates)
     obtain ⟨«P», rfl, hP⟩ := this a
     exact mk _ C₁.widthGood sat «P» hP ha

@@ -1307,6 +1307,7 @@ theorem _root_.Spectral.Input.eventually_old_fee :
         linarith
   have : g.r _ ≤ exp F g.r 49000 := g.r_le_exp By.rates
   have := hr.h_le
+  have := S.h_nonneg
   exact By.rates
 end
 section
@@ -1615,9 +1616,10 @@ theorem _root_.PrimeEstimate.Result.spectralBoundBound [IsGalois ℚ K₂] (hp :
   have := hr.h_le
   use By.positivity, By.rates
   refine ⟨hold.trans By.rates, J, μ v hv by
-    have := hr.top
+    have := z.low_pos
     have := abs_le'.mp <| hchange v hv
-    linarith [(By.rates : S.margin g * z.low + z.low / S.top * (-z.change v - ε) ≤ ε)], _, hdis, J⟩
+    rw [hr.top]
+    linarith [(By.rates : S.margin g * z.low + z.low / g.r 200000 * (-z.change v - ε) ≤ ε)], _, hdis, J⟩
   · rw [Spectral.Input.State.marks, map_add, mul_add, add_div]
     let := ABC.logRootDiscriminant K₂ / 2 + s₁.band.spectralTheta + ε
     refine hold.add_le_add (d := (tail) * M M 2 V S.P.angle.leaf s₁.band width B
@@ -1669,11 +1671,15 @@ theorem _root_.PrimeEstimate.Result.spectralBoundBound [IsGalois ℚ K₂] (hp :
     apply hc.sum_amount _ S.κ_pos
     apply (le_sub_iff_add_le.mpr By.rates).trans eK ha.sub_le_sub_right
     rw [hh, sub_eq_add_neg]
-    exact X add_le_add F hb.add_le_add hlog hlen trans By.rates
+    apply X add_le_add F hb.add_le_add hlog hlen trans
+    exact By.rates
   unfold m
   simp only [Band.echoDepth, ← Finset.mul_sum]
   linear_combination (by
     have := hr.h_le
+    have := S.h_nonneg
+    have := s₁.band.width_pos
+    have := s₁.band.pos
     exact By.rates : 4 * s₁.band.width * g.r J M 1000000 * S.h + Spectral.Input.State.margin «S» g
         *
       (2 / s₁.band.lo * ∑ «p» ∈ Real.echoPrimes F g.r 48000 <| g.r 71000, J C F Real.log p.val
