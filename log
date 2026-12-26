@@ -1,4 +1,7 @@
 pkill: killing pid 879 failed: Operation not permitted
 pkill: killing pid 1239 failed: Operation not permitted
-OAI/NumberTheory/Beal/Sensor/Trajectory.lean loaded 13s
-OAI/NumberTheory/Beal/Sensor/Trajectory.lean commands 15 places 27 worked 6 in 20s {'sites': 27, 'done': 6}
+               total        used        free      shared  buff/cache   available
+Mem:              15           0           7           0           7          14
+Swap:              2           0           2
+kept a copy 3 s
+files changed  56 files changed, 7200 insertions(+), 7917 deletions(-) tokens 549155 -> 543625 5530
