@@ -1137,3 +1137,154 @@ Hint: The binding can be removed (if unused) or named `_` (if used implicitly). 
   [apply] _i
 
 Note: This linter can be disabled with `set_option linter.unusedVariables false`
+✖ [8961/8991] Building OAI.NumberTheory.Beal.Profile.RasterDensity (31s)
+trace: .> LEAN_PATH=/home/runner/work/FLTspeedrun/FLTspeedrun/proof-tokens/.lake/packages/Cli/.lake/build/lib/lean:/home/runner/work/FLTspeedrun/FLTspeedrun/proof-tokens/.lake/packages/batteries/.lake/build/lib/lean:/home/runner/work/FLTspeedrun/FLTspeedrun/proof-tokens/.lake/packages/Qq/.lake/build/lib/lean:/home/runner/work/FLTspeedrun/FLTspeedrun/proof-tokens/.lake/packages/aesop/.lake/build/lib/lean:/home/runner/work/FLTspeedrun/FLTspeedrun/proof-tokens/.lake/packages/proofwidgets/.lake/build/lib/lean:/home/runner/work/FLTspeedrun/FLTspeedrun/proof-tokens/.lake/packages/importGraph/.lake/build/lib/lean:/home/runner/work/FLTspeedrun/FLTspeedrun/proof-tokens/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/home/runner/work/FLTspeedrun/FLTspeedrun/proof-tokens/.lake/packages/plausible/.lake/build/lib/lean:/home/runner/work/FLTspeedrun/FLTspeedrun/proof-tokens/.lake/packages/mathlib/.lake/build/lib/lean:/home/runner/work/FLTspeedrun/FLTspeedrun/proof-tokens/.lake/build/lib/lean /home/runner/.elan/toolchains/leanprover--lean4---v4.34.1/bin/lean /home/runner/work/FLTspeedrun/FLTspeedrun/proof-tokens/OAI/NumberTheory/Beal/Profile/RasterDensity.lean -o /home/runner/work/FLTspeedrun/FLTspeedrun/proof-tokens/.lake/build/lib/lean/OAI/NumberTheory/Beal/Profile/RasterDensity.olean -i /home/runner/work/FLTspeedrun/FLTspeedrun/proof-tokens/.lake/build/lib/lean/OAI/NumberTheory/Beal/Profile/RasterDensity.ilean -c /home/runner/work/FLTspeedrun/FLTspeedrun/proof-tokens/.lake/build/ir/OAI/NumberTheory/Beal/Profile/RasterDensity.c --setup /home/runner/work/FLTspeedrun/FLTspeedrun/proof-tokens/.lake/build/ir/OAI/NumberTheory/Beal/Profile/RasterDensity.setup.json --json
+warning: OAI/NumberTheory/Beal/Profile/RasterDensity.lean:120:0: Definition `Profile.Shape.ext` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/NumberTheory/Beal/Profile/RasterDensity.lean:159:10: Variable name `c` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _c
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: OAI/NumberTheory/Beal/Profile/RasterDensity.lean:159:12: Variable name `x` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _x
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: OAI/NumberTheory/Beal/Profile/RasterDensity.lean:159:14: Variable name `y` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _y
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: OAI/NumberTheory/Beal/Profile/RasterDensity.lean:160:10: Variable name `c` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _c
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: OAI/NumberTheory/Beal/Profile/RasterDensity.lean:160:12: Variable name `x` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _x
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: OAI/NumberTheory/Beal/Profile/RasterDensity.lean:160:14: Variable name `y` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _y
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: OAI/NumberTheory/Beal/Profile/RasterDensity.lean:289:0: Definition `Angle.omega_pos` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/NumberTheory/Beal/Profile/RasterDensity.lean:290:0: Definition `Angle.mid_le` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/NumberTheory/Beal/Profile/RasterDensity.lean:291:0: Definition `Angle.left_lt_right` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/NumberTheory/Beal/Profile/RasterDensity.lean:292:0: Definition `Angle.radii` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/NumberTheory/Beal/Profile/RasterDensity.lean:654:0: Definition `Membership.mem.approxStage_val` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/NumberTheory/Beal/Profile/RasterDensity.lean:656:0: Definition `Membership.mem.π_approxStage` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/NumberTheory/Beal/Profile/RasterDensity.lean:712:63: Variable name `i` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _i
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: OAI/NumberTheory/Beal/Profile/RasterDensity.lean:741:0: Definition `Nat.Primes.LocalModel.bose` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/NumberTheory/Beal/Profile/RasterDensity.lean:843:0: Definition `Nat.Primes.LocalModel.teich_integral'` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/NumberTheory/Beal/Profile/RasterDensity.lean:844:0: Definition `Nat.Primes.LocalModel.teich_pow'` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/NumberTheory/Beal/Profile/RasterDensity.lean:966:82: Variable name `a` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _a
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: OAI/NumberTheory/Beal/Profile/RasterDensity.lean:987:64: Variable name `x` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _x
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: OAI/NumberTheory/Beal/Profile/RasterDensity.lean:1095:0: Definition `Nat.Packet.taps_taps` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/NumberTheory/Beal/Profile/RasterDensity.lean:1279:0: Definition `MeasureTheory.Measure.integral_le` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/NumberTheory/Beal/Profile/RasterDensity.lean:1288:0: Definition `Real.Radial.cost_base` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/NumberTheory/Beal/Profile/RasterDensity.lean:1301:0: Definition `Real.Radial.cost_int` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/NumberTheory/Beal/Profile/RasterDensity.lean:1611:0: Definition `Real.Span.defect` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/NumberTheory/Beal/Profile/RasterDensity.lean:1975:2: try 'simp' instead of 'simpa'
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+warning: OAI/NumberTheory/Beal/Profile/RasterDensity.lean:2056:0: Definition `Real.Radial.local_tent` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/NumberTheory/Beal/Profile/RasterDensity.lean:2128:0: Definition `Segre.typed_output` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/NumberTheory/Beal/Profile/RasterDensity.lean:2295:0: Definition `Beal.Cut.mem_parts` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+info: OAI/NumberTheory/Beal/Profile/RasterDensity.lean:2384:74: Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+info: OAI/NumberTheory/Beal/Profile/RasterDensity.lean:2384:74: Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+info: OAI/NumberTheory/Beal/Profile/RasterDensity.lean:2384:74: Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+info: OAI/NumberTheory/Beal/Profile/RasterDensity.lean:2384:74: Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+error: OAI/NumberTheory/Beal/Profile/RasterDensity.lean:2388:40: Unknown identifier `aux`
+error: OAI/NumberTheory/Beal/Profile/RasterDensity.lean:2388:45: Unknown identifier `lev`
+error: OAI/NumberTheory/Beal/Profile/RasterDensity.lean:2388:2: `simp` made no progress
+warning: OAI/NumberTheory/Beal/Profile/RasterDensity.lean:2387:88: This simp argument is unused:
+  mul_add
+
+Hint: Omit it from the simp argument list.
+  [apply] simp_all [WindowPrice.TapList.raise]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Some required targets logged failures:
+- OAI.NumberTheory.Transcendence.Schanuel.TensorHeight.Signs
+- OAI.NumberTheory.Beal.Profile.RasterDensity
+error: build failed

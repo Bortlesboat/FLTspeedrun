@@ -33,3 +33,19 @@ files changed  56 files changed, 7193 insertions(+), 7945 deletions(-) tokens 54
 232s ⚠ [8946/8991] Built OAI.NumberTheory.Transcendence.Tensor.WireGeometry.Crossing (91s)
 238s ⚠ [8959/8991] Built OAI.NumberTheory.Beal.PowerPrice.Zoom (23s)
 274s ⚠ [8960/8991] Built OAI.M96 (60s)
+306s ✖ [8961/8991] Building OAI.NumberTheory.Beal.Profile.RasterDensity (31s)
+306s error: OAI/NumberTheory/Beal/Profile/RasterDensity.lean:2388:40: Unknown identifier `aux`
+306s error: OAI/NumberTheory/Beal/Profile/RasterDensity.lean:2388:45: Unknown identifier `lev`
+306s error: OAI/NumberTheory/Beal/Profile/RasterDensity.lean:2388:2: `simp` made no progress
+306s warning: OAI/NumberTheory/Beal/Profile/RasterDensity.lean:2387:88: This simp argument is unused:
+306s   mul_add
+306s 
+306s Hint: Omit it from the simp argument list.
+306s   [apply] simp_all [WindowPrice.TapList.raise]
+306s 
+306s Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+306s Some required targets logged failures:
+306s - OAI.NumberTheory.Transcendence.Schanuel.TensorHeight.Signs
+306s - OAI.NumberTheory.Beal.Profile.RasterDensity
+306s error: build failed
+BUILD NOT OK 306 s
