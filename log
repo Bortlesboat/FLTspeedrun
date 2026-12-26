@@ -7,3 +7,5 @@ OAI/NumberTheory/Beal/Cone/PriceModel.lean: loaded in 21s, 223 commands, errors 
 STUCK search ''
 STUCK search ''
 STUCK search ''
+STUCK local '  let := .«mk» x hxA'
+STUCK local '  let A := .«mk» x hxA'
