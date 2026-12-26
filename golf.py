@@ -81,7 +81,7 @@ class Worker:
         self.fut = {}
         self.n = 0
         self.q = queue.Queue()
-        self.lock = threading.Lock()
+        self.lock = threading.Lock(); self.out = threading.Lock()
         threading.Thread(target=self._read, daemon=True).start()
         self.info = self.q.get(timeout=1800)
         assert self.info and self.info["op"] == "loaded", self.info
@@ -113,8 +113,9 @@ class Worker:
                 f.set_result({"ok": False, "err": ["worker died"], "dead": True})
 
     def send(self, m):
-        self.p.stdin.write((json.dumps(m, ensure_ascii=False) + "\n").encode("utf-8"))
-        self.p.stdin.flush()
+        with self.out:
+            self.p.stdin.write((json.dumps(m, ensure_ascii=False) + "\n").encode("utf-8"))
+            self.p.stdin.flush()
 
     def ask(self, m):
         f = Future()

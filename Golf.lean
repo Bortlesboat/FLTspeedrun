@@ -306,17 +306,44 @@ def ppE (e : Expr) : MetaM String := do
 
 def fail (ms : Nat) (why : String) : Json := Json.mkObj [("ok", false), ("ms", ms), ("why", why)]
 
+/-- The metavariables in the statements and hypotheses of the goals. -/
+def openMVars (gs : List MVarId) : MetaM (Array MVarId) := do
+  let mut st : CollectMVars.State := {}
+  for g in gs do
+    let d ← g.getDecl
+    st := (← instantiateMVars d.type).collectMVars st
+    for ld in d.lctx do
+      if ld.isImplementationDetail then continue
+      st := (← instantiateMVars ld.type).collectMVars st
+      if let some v := ld.value? then st := (← instantiateMVars v).collectMVars st
+  return st.result.filter fun m => !gs.contains m
+
+/-- Did the metavariables `ms` get other values than in `mctx`? -/
+def otherValues (ms : Array MVarId) (mctx : MetavarContext) : MetaM Bool := do
+  for m in ms do
+    let a ← instantiateMVars (mkMVar m)
+    let b ← Meta.withMCtx mctx (instantiateMVars (mkMVar m))
+    unless a == b do
+      let a := if a.hasLevelMVar then a.replaceLevel fun l => if l.isMVar then some (.param `lvl) else none else a
+      let b := if b.hasLevelMVar then b.replaceLevel fun l => if l.isMVar then some (.param `lvl) else none else b
+      unless a == b do return true
+  return false
+
 /-- Run the tactics `text` where step `s` started.  With `after` they must leave exactly these goals,
 otherwise they must close the first goal and leave the others alone. -/
-def localCheck (s : Step) (after : Option (Array GoalKey)) (text : String) (hb : Nat) : IO Json := do
+def localCheck (s : Step) (e? : Option Step) (after : Option (Array GoalKey)) (text : String) (hb : Nat) : IO Json := do
   let t0 ← IO.monoMsNow
   let stx ← match parseSeq s.ci.env text with
     | .ok stx => pure stx
     | .error _ => return fail 0 "parse"
   let gs := s.ti.goalsBefore
   let r ← within s.ci s.ti.mctxBefore {} hb do
+    let ms ← openMVars gs
     let rest ← runSeq gs stx
     if (← getThe Core.State).messages.hasErrors then throwError "logged errors"
+    if let some e := e? then
+      if ms.size > 0 then
+        if ← otherValues ms e.ti.mctxAfter then return "metavariables"
     match after with
     | some keys => return keyDiff (← goalKeys rest) keys
     | none =>
@@ -512,8 +539,8 @@ unsafe def main (args : List String) : IO Unit := do
   say <| Json.mkObj [("op", "loaded"), ("n", f.cmds.size), ("ms", (← IO.monoMsNow) - t0),
     ("errors", (f.cmds.filter (·.errs.size > 0)).size)]
   let bases ← IO.mkRef (∅ : Std.HashMap Nat Base)
-  let rec_ ← IO.mkRef ({} : Recorded)
-  let keys ← IO.mkRef ({} : Std.HashMap Nat (Array GoalKey))
+  let recs ← IO.mkRef ({} : Std.HashMap Nat Recorded)
+  let keys ← IO.mkRef ({} : Std.HashMap (Nat × Nat) (Array GoalKey))
   let bg (id : Nat) (x : IO Json) : IO Unit := do
     discard <| IO.asTask (prio := .dedicated) do
       let r ← try x catch e => pure <| Json.mkObj [("ok", false), ("err", toJson #[toString e])]
@@ -533,32 +560,40 @@ unsafe def main (args : List String) : IO Unit := do
     | "tree" =>
       let some c := f.cmds[nat "i"]? | continue
       say <| Json.mkObj [("op", "tree"), ("i", nat "i"), ("tree", treeJson c.stx)]
-    | "base" =>
+    | "base" =>             -- elaborate the text and record its goals, names and proofs
       let i := nat "i"
-      let some c := f.cmds[i]? | continue
-      let t0 ← IO.monoMsNow
+      let some c := f.cmds[i]? | say (Json.mkObj [("id", nat "id"), ("ok", false)]); continue
       let h := nat "hb"
-      let (ictx, snap, _, log) ← runText (withHeartbeats c.before h) text none
-      let errs ← errorsOf log
-      if errs.isEmpty || nat "force" == 1 then
-        bases.modify fun m => (m.filter fun k _ => k == i).insert i { text, ictx, snap }
-      say <| Json.mkObj [("op", "base"), ("i", i), ("ok", errs.isEmpty), ("err", toJson errs), ("ms", (← IO.monoMsNow) - t0)]
-    | "steps" =>            -- goals, names and proofs of the last base
-      let some b := (← bases.get)[nat "i"]? | say (Json.mkObj [("op", "nobase")]); continue
-      let r := collect b.text (treesOf b.snap)
-      rec_.set r
-      keys.set {}
-      say <| Json.mkObj [("op", "steps"), ("steps", stepsJson r.steps), ("terms", ← proofTerms r.terms),
-        ("idents", ← identsJson r.idents)]
+      bg (nat "id") do
+        let t0 ← IO.monoMsNow
+        let (ictx, snap, _, log) ← runText (withHeartbeats c.before h) text none
+        let errs ← errorsOf log
+        let ms := (← IO.monoMsNow) - t0
+        if errs.isEmpty then
+          bases.modify (·.insert i { text, ictx, snap })
+          let r := collect text (treesOf snap)
+          recs.modify (·.insert i r)
+          keys.modify (·.filter fun k _ => k.1 != i)
+          let scope := c.before.scopes.head!
+          let pmctx := { env := c.before.env, options := scope.opts, currNamespace := scope.currNamespace, openDecls := scope.openDecls }
+          let (stx, _, _) := Parser.parseCommand (Parser.mkInputContext text "cand") pmctx {} {}
+          return Json.mkObj [("ok", true), ("ms", ms), ("steps", stepsJson r.steps), ("terms", ← proofTerms r.terms),
+            ("idents", ← identsJson r.idents), ("tree", treeJson stx)]
+        else return Json.mkObj [("ok", false), ("ms", ms), ("err", toJson errs)]
+    | "forget" =>
+      let i := nat "i"
+      bases.modify (·.erase i); recs.modify (·.erase i); keys.modify (·.filter fun k _ => k.1 != i)
     | "local" =>
-      let r ← rec_.get
-      let some s := r.steps[nat "s"]? | continue
+      let i := nat "i"
+      let r := (← recs.get).getD i {}
+      let s? := r.steps[nat "s"]?
       let e? := r.steps[nat "e"]?
       let whole := nat "close" == 1
       bg (nat "id") do
-        if whole then localCheck s none text (nat "hb") else
+        let some s := s? | return fail 0 "no step"
+        if whole then localCheck s e? none text (nat "hb") else
           let some e := e? | return fail 0 "no step"
-          let k ← match (← keys.get)[nat "e"]? with
+          let k ← match (← keys.get)[(i, nat "e")]? with
             | some k => pure (Except.ok k)
             | none =>
               let k ← within e.ci e.ti.mctxAfter {} 1000000 (do
@@ -566,29 +601,25 @@ unsafe def main (args : List String) : IO Unit := do
                 for g in e.ti.goalsAfter do
                   unless ← g.isAssigned <||> g.isDelayedAssigned do gs := gs ++ [g]
                 goalKeys gs)
-              if let .ok k := k then keys.modify (·.insert (nat "e") k)
+              if let .ok k := k then keys.modify (·.insert (i, nat "e") k)
               pure k
           match k with
-          | .ok k => localCheck s (some k) text (nat "hb")
+          | .ok k => localCheck s (some e) (some k) text (nat "hb")
           | .error e => return fail 0 e
     | "tclose" =>
-      let some t := (← rec_.get).terms[nat "t"]? | continue
-      bg (nat "id") (termClose t text (nat "hb"))
+      let t? := ((← recs.get).getD (nat "i") {}).terms[nat "t"]?
+      bg (nat "id") do
+        let some t := t? | return fail 0 "no term"
+        termClose t text (nat "hb")
     | "search" =>
-      let r ← rec_.get
-      if nat "term" == 1 then
-        let some t := r.terms[nat "s"]? | continue
-        bg (nat "id") (searchTerm t (nat "hb"))
-      else
-        let some s := r.steps[nat "s"]? | continue
-        bg (nat "id") (searchStep s (nat "hb"))
-    | "parse" =>
-      let some c := f.cmds[nat "i"]? | continue
-      let scope := c.before.scopes.head!
-      let ictx := Parser.mkInputContext text "cand"
-      let pmctx := { env := c.before.env, options := scope.opts, currNamespace := scope.currNamespace, openDecls := scope.openDecls }
-      let (stx, _, log) := Parser.parseCommand ictx pmctx {} {}
-      say <| Json.mkObj [("op", "tree"), ("i", nat "i"), ("ok", !log.hasErrors), ("tree", treeJson stx)]
+      let r := (← recs.get).getD (nat "i") {}
+      bg (nat "id") do
+        if nat "term" == 1 then
+          let some t := r.terms[nat "s"]? | return fail 0 "no term"
+          searchTerm t (nat "hb")
+        else
+          let some s := r.steps[nat "s"]? | return fail 0 "no step"
+          searchStep s (nat "hb")
     | "try" =>
       let i := nat "i"
       let some c := f.cmds[i]? | continue

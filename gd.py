@@ -165,11 +165,9 @@ class Command:
         self.w, self.c, self.i, self.text, self.deadline = w, c, c["i"], text, deadline
         self.ok = False
         t0 = time.time()
-        b = w.base(self.i, text)
-        if not b["ok"]: return
-        self.basems = b["ms"]
-        w.send({"op": "steps", "i": self.i}); st = w.q.get(timeout=1800)
-        w.send({"op": "parse", "i": self.i, "text": text}); tr = w.q.get(timeout=600)
+        with SEM: st = tr = request(w, {"op": "base", "i": self.i, "text": text}, 900)
+        if not st["ok"]: STAT["base failed"] += 1; return
+        self.basems = st["ms"]
         raw = text.encode("utf-8")
         # byte offsets to character offsets
         self.ch = ch = [0] * (len(raw) + 2)
@@ -252,7 +250,7 @@ class Command:
 
     def local(self, s, e, col, text, hb, close=False):
         STAT["local"] += 1
-        m = {"op": "local", "s": s, "e": s if e is None else e, "text": " " * col + text, "hb": hb}
+        m = {"op": "local", "i": self.i, "s": s, "e": s if e is None else e, "text": " " * col + text, "hb": hb}
         if close: m["close"] = 1
         with SEM: r = request(self.w, m)
         STAT["local ms"] += r.get("ms", 0)
@@ -318,7 +316,7 @@ class Command:
             tc = sum(x.total() for x in q.items[i:m + 1]) + sum(x.sep.count(";") for x in q.items[i + 1:m + 1])
             if tc < 2: i = i + 1; continue
             s, col = it.s, it.col
-            rs = list(POOL2.map(lambda c: (c, self.local(s, None, col, c, 14000, True)), C1))
+            rs = list(POOL2.map(lambda c: (c, self.local(s, last.e, col, c, 14000, True)), C1))
             ok = [(r["ms"], c) for c, r in rs if r["ok"]]
             if ok:
                 ms, c = min(ok)
@@ -331,27 +329,27 @@ class Command:
                     for f in ("simp", "grind", "simp_all", "simpa"): jobs.append(f"{f} [{', '.join(hs)}]")
                 for h in hs[:7]: jobs += [f"simpa using {h}", f"exact {h}", f"exact {h} ..", f"apply {h}"]
                 jobs = [j for j in dict.fromkeys(jobs) if cost(j) < tc]
-                rs = list(POOL2.map(lambda c: (c, self.local(s, None, col, c, 14000, True)), jobs))
+                rs = list(POOL2.map(lambda c: (c, self.local(s, last.e, col, c, 14000, True)), jobs))
                 ok = [(cost(c), r["ms"], c) for c, r in rs if r["ok"]]
                 if ok: best = min(ok)
             if tc >= 4 and (best is None or best[0] > 3):
-                with SEM: r = request(self.w, {"op": "search", "s": s, "hb": 30000}, 40)
+                with SEM: r = request(self.w, {"op": "search", "i": self.i, "s": s, "hb": 30000}, 40)
                 STAT["search"] += 1; STAT["search ms"] += r.get("ms", 0)
                 for t in r.get("terms", [])[:6]:
                     t = " ".join(t.split())
                     if "sorry" in t or "?" in t or cost(t) >= (best[0] if best else tc): continue
-                    if self.local(s, None, col, t, 30000, True)["ok"]: best = (cost(t), 0, t); STAT["search hit"] += 1
+                    if self.local(s, last.e, col, t, 30000, True)["ok"]: best = (cost(t), 0, t); STAT["search hit"] += 1
             if best and best[0] < tc:
-                c = self.shrink_text(s, col, best[2])
+                c = self.shrink_text(s, last.e, col, best[2])
                 self.replace_tail(q, i, m, c, "hint " + c.split()[0], tc - cost(c), s); i += 1; continue
             i += 1
 
-    def shrink_text(self, s, col, text):
+    def shrink_text(self, s, e0, col, text):
         """Shorten a closing step that was found, as long as it closes the goal."""
         cur = lex(text)
         for _ in range(3):
             eds = [e for e in spans(cur, maxlen=8)]
-            rs = list(POOL2.map(lambda e: (e, self.local(s, None, col, render(do(cur, e)), 20000, True)), eds))
+            rs = list(POOL2.map(lambda e: (e, self.local(s, e0, col, render(do(cur, e)), 20000, True)), eds))
             ok = [e for e, r in rs if r["ok"]]
             if not ok: break
             cur = do(cur, ok[0])
@@ -472,7 +470,7 @@ class Command:
             p, q = idx[a], ide[b]
 
             def close(c):
-                with SEM: r = request(self.w, {"op": "tclose", "t": t, "text": c, "hb": 9000})
+                with SEM: r = request(self.w, {"op": "tclose", "i": self.i, "t": t, "text": c, "hb": 9000})
                 STAT["tclose"] += 1; STAT["tclose ms"] += r.get("ms", 0)
                 return (r.get("ms", 0), c) if r["ok"] else None
             ok = sorted(x for x in POOL2.map(close, BY) if x)
@@ -516,9 +514,10 @@ class Command:
             STAT["header unusable"] += 1; return
         hb = 9000 + 60 * r0["ms"]
         chk = lambda t: self.full(t, hb, thm)["ok"]
-        new, g = self.shorten(self.top, chk, lambda n: True, self.nodes if len(self.top) < 400 else (), "header")
+        real = lambda n: self.full(render(n), 0, thm)["ok"]
+        new, g = self.shorten(self.top, chk, real, self.nodes if len(self.top) < 400 else (), "header")
         if new: self.set(self, "top", new, "header", g)
-        new, g = self.proofs(self.top, lambda n: self.full(render(n, thm), 0, thm)["ok"], "proof")
+        new, g = self.proofs(self.top, real, "proof")
         if new: self.set(self, "top", new, "header proof", g)
 
     def finish(self):
@@ -577,7 +576,7 @@ class DEPTH:
 BAD = collections.Counter()
 SEM = threading.Semaphore(int(os.environ.get("GOLF_JOBS", "5")))
 POOL1 = ThreadPoolExecutor(4)
-POOL2 = ThreadPoolExecutor(24)
+POOL2 = ThreadPoolExecutor(40)
 
 
 def main():
@@ -595,11 +594,12 @@ def main():
     todo = [c for j, c in enumerate(todo) if j % n == k]
     if only: todo = [c for c in todo if c["i"] in set(map(int, only.split(",")))]
     todo.sort(key=lambda c: -len(c["text"]))
-    before = after = 0
-    for c in todo:
-        if time.time() - t0 > secs or w.p.poll() is not None: break
+    tot = [0, 0]; lk = threading.Lock()
+
+    def one(c):
+        if time.time() - t0 > secs or w.p.poll() is not None: return
         a = cost(c["text"]); text = c["text"]; t = time.time(); best = None
-        lim = min(t + max(60, 1.2 * a), t0 + secs + 60)
+        lim = min(t + max(90, 2.5 * a), t0 + secs + 60)
         for rnd in range(2):
             try:
                 cmd = Command(w, c, text, lim)
@@ -608,13 +608,18 @@ def main():
                 import traceback
                 print("problem", c["i"], c["consts"][:1], traceback.format_exc()[-600:], flush=True); r = None
             if not r: break
-            text, ms = r; best = (text, ms)
-            if a - cost(text) < 3: break
-        b = cost(text); before += a; after += b
-        if best:
-            log.write(json.dumps({"file": rel, "i": c["i"], "names": c["consts"][:3], "old": c["text"], "new": text, "saved": a - b,
-                                  "ms": [c["ms"], best[1]]}, ensure_ascii=False) + "\n"); log.flush()
-        print(f"{time.time()-t0:6.0f}s {c['i']:4d} {(c['consts'] or ['?'])[0][:60]:60s} {a:5d} -> {b:5d}  {time.time()-t:5.1f}s", flush=True)
+            before, (text, ms) = text, r; best = (text, ms)
+            if cost(before) - cost(text) < 3: break
+        w.send({"op": "forget", "i": c["i"]})
+        b = cost(text)
+        with lk:
+            tot[0] += a; tot[1] += b
+            if best:
+                log.write(json.dumps({"file": rel, "i": c["i"], "names": c["consts"][:3], "old": c["text"], "new": text, "saved": a - b,
+                                      "ms": [c["ms"], best[1]]}, ensure_ascii=False) + "\n"); log.flush()
+            print(f"{time.time()-t0:6.0f}s {c['i']:4d} {(c['consts'] or ['?'])[0][:60]:60s} {a:5d} -> {b:5d}  {time.time()-t:5.1f}s", flush=True)
+    with ThreadPoolExecutor(int(os.environ.get("GOLF_CMDS", "3"))) as ex: list(ex.map(one, todo))
+    before, after = tot
     print(f"{rel}: {before} -> {after} (-{before-after}) in {time.time()-t0:.0f}s"); print("gain", dict(GAIN)); print("undone", dict(BAD)); print({k: round(v) for k, v in STAT.items()}, flush=True)
     for k, v in sorted(TIMES.items(), key=lambda x: -x[1][1])[:45]: print(f"  {k:28s} tries {v[0]:5d}  {v[1]/1000:7.1f}s  ok {v[2]:4d}")
     w.close()
