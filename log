@@ -3,3 +3,5 @@ pkill: killing pid 1248 failed: Operation not permitted
 11s warning: OAI/NumberTheory/Beal/WindowPrice/Recession.lean:93:4: Overlapping instance parameters in `Cone.Env.Mux.Schedule.Run.protocol`:
 11s 
 BUILD OK 11 s
+OAI/NumberTheory/Beal/Profile/RasterDensity.lean: loaded in 44s, 613 commands, errors 0
+OAI/NumberTheory/Beal/Profile/RasterDensity.lean memory 2.5 free 12.7 hung 0 at 48s
