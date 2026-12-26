@@ -4,3 +4,5 @@ pkill: killing pid 1138 failed: Operation not permitted
     1 out: Unknown identifier `WindowPrice.fuel_run`
     10 out: cannot omit referenced section variable `inst✝²`
     2 out: too many variable names provided
+OAI/NumberTheory/Beal/WindowPrice/Recession.lean DEAD 1 of 2 out, saved 19 in 80s
+    6 out: unsolved goals x : Map.Plane ⊢ [].mapArea = 0
