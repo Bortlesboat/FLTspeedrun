@@ -5,3 +5,4 @@ OAI/NumberTheory/Beal/SpectralBound/Inequality.lean: loaded in 42s, 49 commands,
 STUCK local '    let receipt l hlpos hleaf := .exists'
 STUCK local "    obtain ⟨U,hU',htu,hu⟩ := (.and w V\n        Filter.eventually_gt_atTop t and Filter.eventually_gt_atTop B t names b).exists"
 STUCK local "    obtain ⟨U,hU',htu,hu⟩ := .exists"
+STUCK local '          apply Beal.Cut.tapMod_ne_zero'
