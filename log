@@ -44,3 +44,5 @@ OAI/NumberTheory/Beal/JetBounds/Taper.lean fine without 17 25s
 OAI/NumberTheory/Beal/JetBounds/Aligned.lean fine without 17 68s
 OAI/NumberTheory/Beal/Mean/Refine.lean none apply
 OAI/NumberTheory/Beal/LocalModel/Construction.lean fine without 17 27s
+OAI/NumberTheory/Beal/PowerPrice/Zoom.lean fine without 9 26s
+OAI/NumberTheory/Beal/Jets/WittScale.lean fine without 17 72s
