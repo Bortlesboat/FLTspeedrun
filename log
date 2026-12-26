@@ -1,3 +1,29 @@
 real	0m5.258s
 user	0m3.970s
 sys	0m1.509s
+!! 2358 could not synthesize default value for parameter 'h' using tactics
+!! 2358 maximum recursion depth has been reached
+use `set_option maxRecDepth <num>` to increase limit
+use `set_option diagnostics true` to get diagnostic information
+!! 2358 could not synthesize default value for parameter 'h'' using tactics
+!! 2363 could not synthesize default value for parameter 'h' using tactics
+!! 2363 maximum recursion depth has been reached
+use `set_option maxRecDepth <num>` to increase limit
+use `set_option diagnostics true` to get diagnostic information
+!! 2363 could not synthesize default value for parameter 'h'' using tactics
+!! 2378 could not synthesize default value for parameter 'h' using tactics
+!! 2378 maximum recursion depth has been reached
+use `set_option maxRecDepth <num>` to increase limit
+use `set_option diagnostics true` to get diagnostic information
+!! 2378 could not synthesize default value for parameter 'h'' using tactics
+!! 2388 could not synthesize default value for parameter 'h' using tactics
+!! 2388 (deterministic) timeout at `isDefEq`, maximum number of heartbeats (400000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+!! 2329 (deterministic) timeout at `whnf`, maximum number of heartbeats (400000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
