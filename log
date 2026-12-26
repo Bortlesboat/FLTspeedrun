@@ -2,3 +2,6 @@ pkill: killing pid 874 failed: Operation not permitted
 pkill: killing pid 1204 failed: Operation not permitted
 OAI/NumberTheory/Beal/Profile/RasterDensity.lean errors 0 names 437 65 s
 OAI/M93.lean errors 0 names 368 67 s
+OAI/NumberTheory/Transcendence/Tensor/Diagonal/SoupFast.lean errors 0 names 512 97 s
+OAI/NumberTheory/Transcendence/Tensor/Diagonal/DiskBasic.lean errors 0 names 532 104 s
+OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Arch.lean errors 0 names 381 48 s
