@@ -17,3 +17,15 @@ OAI/M31.lean round 0 tokens 11318 -> 11198 (120) errors 3 changed 1 bad 2 lines 
      line 266 <«σ» → A.Public → ℤ} (r : «S».publicCodec.Emissions> Invalid field `publicCodec`: The environment does not contain `OAI.NumberTheory.Transcendence.Tensor.Diagon
      74 L0 def _root_.Fin.prev {n} : n.Fin → Fin n := by   in :: changed Fin.prev OLD {}n ()a NEW {}n {}k ()a WHY arg 1 LT.lt.{0} Nat instLTNat (HSub.hSub.{0, 0, 0} Nat Nat Nat (instHSub.{0} Nat instSubNat) arg.0 (OfNat.ofNat.{0} Nat 1 (instOfNatNat 1))) arg.0 || LEFT [Fin arg.0]
      139 L0 theorem _root_.OAI.NumberTheory.Transcendence.Tens :: <rw [Nat.Net.last_trace, sh, msg,> Unknown identifier `sh`
+OAI/NumberTheory/Beal/JetBounds/BoundedProbes.lean round 1 tokens 2855 -> 2794 (61) errors 1 changed 1 bad 1 lines 0 25s {'ok': 53, 'kept': 25, 'sections dropped': 5, 'merged': 1, 'from headers': 32, 'new variables': 1, 'lines joined': 6, 'name lost': 2}
+     2 L0 theorem _root_.LE.le.pull_push_of_kernel : X i Fun :: <robe «L» I «X» x → (R i «w» K f i G x i «w») →> Unknown identifier `f`  Note: It is not possible to treat `f` as an implicitly bound variable here because the `autoImplicit` option is set to `false`.
+OAI/NumberTheory/Beal/JetBounds/BoundedProbes.lean round 2 tokens 2855 -> 2794 (61) errors 1 changed 1 bad 1 lines 0 23s {'ok': 53, 'kept': 25, 'sections dropped': 5, 'merged': 1, 'from headers': 32, 'new variables': 1, 'lines joined': 6, 'name lost': 2}
+     2 L1 theorem _root_.LE.le.pull_push_of_kernel : X i Fun :: <robe «L» I «X» x → (R i «w» K f i G x i «w») →> Unknown identifier `f`  Note: It is not possible to treat `f` as an implicitly bound variable here because the `autoImplicit` option is set to `false`.
+OAI/NumberTheory/Transcendence/Tensor/WireGeometry/Comparison.lean round 1 tokens 11259 -> 11180 (79) errors 9 changed 7 bad 7 lines 0 74s {'ok': 117, 'kept': 11, 'sections dropped': 5, 'types dropped': 2, 'merged': 9, 'from headers': 64, 'new variables': 2, 'shared names': 1, 'lines joined': 8, 'name lost': 3}
+     131 L1 def _root_.Function.trend (v : k) r b i x :=   r.h :: <def _root_.Function.trend r b i x :=> declaration uses `sorry`
+     143 L1 def _root_.Function.lossBound (v : k) i t :=   Rea :: <def _root_.Function.lossBound i t :=> declaration uses `sorry`
+     145 L0.5 def _root_.Function.pairBound (v : k) i j t :=   l :: <def _root_.Function.pairBound i j t :=> declaration uses `sorry`
+     149 L0.5 def _root_.Function.billBound (v : k) t := S i v.l :: <def _root_.Function.billBound t := S i v₁.lo> declaration uses `sorry`
+     150 L0.5 lemma _root_.Function.Frame.bill_avg : 𝔼 x ∈ D.m.c :: <lemma _root_.Function.Frame.bill_avg : 𝔼 x ∈ D> declaration uses `sorry`
+     152 L0.5 @[fun_prop] lemma _root_.Function.Frame.continuous :: <@[fun_prop] lemma _root_.Function.Frame.continuous_billBou> declaration uses `sorry`
+     153 L0.5 lemma _root_.Function.Frame.billBound_zero : K v.b :: <have herr i : v.frameErr i 0 = 0> Unknown identifier `v.frameErr`
