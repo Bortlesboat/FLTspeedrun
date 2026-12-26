@@ -120,6 +120,9 @@ for r in range(10):
         if m['op'] == 'error': print('    ', m['line'], m['msg'][:200].replace('\n', ' '), flush=True)
     if done['op'] == 'done' and not done['errors'] and not done['changed']:
         open(os.path.join(new, dot), 'w', encoding='utf-8', newline='\n').write(wr); print(f"{rel} GD OK saved {a0-b} of {a0} in {time.time()-t0:.0f}s", flush=True); break
+    if not bad:         # errors in commands that did not change: a definition before them reads differently now
+        bad = {i for i in got if not (cmds[i].get('proofs') and len(cmds[i]['proofs']) == len(cmds[i]['consts']))}
+        print(f"{rel} takes back {len(bad)} definitions", flush=True)
     if not bad: print(f"{rel} GD NOT OK", msgs[:3], flush=True); break
     for i in bad:
         got[i].pop()

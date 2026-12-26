@@ -121,6 +121,23 @@ partial def sameArgs : Expr → Expr → Bool
     i == j && (n.eraseMacroScopes == m.eraseMacroScopes || n.hasMacroScopes && m.hasMacroScopes || i == .instImplicit) && sameArgs a b
   | _, _ => true
 
+/-- the same brackets at every `∀` inside, which `==` does not look at -/
+partial def sameBi (a b : Expr) : StateM (Std.HashSet Expr) Bool := do
+  match a, b with
+  | .mdata _ a, b => sameBi a b
+  | a, .mdata _ b => sameBi a b
+  | .bvar .., _ | .const .., _ | .sort .., _ | .lit .., _ | .fvar .., _ | .mvar .., _ => return true
+  | a, b =>
+    if (← get).contains a then return true
+    modify (·.insert a)
+    match a, b with
+    | .forallE _ t u i, .forallE _ t' u' j => pure (i == j) <&&> sameBi t t' <&&> sameBi u u'
+    | .lam _ t u _, .lam _ t' u' _ => sameBi t t' <&&> sameBi u u'
+    | .app f x, .app g y => sameBi f g <&&> sameBi x y
+    | .letE _ t v u _, .letE _ t' v' u' _ => sameBi t t' <&&> sameBi v v' <&&> sameBi u u'
+    | .proj _ _ x, .proj _ _ y => sameBi x y
+    | _, _ => return true
+
 def sameConst (c d : ConstantInfo) (isProof : Bool) : Bool := Id.run do
   if c.levelParams.length != d.levelParams.length then return false
   let ls := c.levelParams.map mkLevelParam
@@ -128,7 +145,7 @@ def sameConst (c d : ConstantInfo) (isProof : Bool) : Bool := Id.run do
   unless sameArgs c.type d.type do return false
   if isProof then return true
   match c, d with
-  | .defnInfo x, .defnInfo y => return y.value.instantiateLevelParams y.levelParams ls == x.value
+  | .defnInfo x, .defnInfo y => return y.value.instantiateLevelParams y.levelParams ls == x.value && ((sameBi x.value y.value).run' {}).run
   | .thmInfo _, .thmInfo _ => return true
   | .inductInfo x, .inductInfo y => return x.ctors == y.ctors && x.numParams == y.numParams
   | .ctorInfo _, .ctorInfo _ => return true
