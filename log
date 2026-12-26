@@ -3,3 +3,4 @@ pkill: killing pid 1499 failed: Operation not permitted
 OAI/M86.lean: loaded in 58s, 473 commands, errors 0
 OAI/M86.lean memory 2.5 free 12.6 hung 0 at 62s
 OAI/M86.lean memory 5.5 free 9.3 hung 0 at 182s
+OAI/M86.lean memory 5.5 free 9.2 hung 0 at 302s
