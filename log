@@ -34,3 +34,7 @@ OAI/M147.lean 30/83 commands 3587 -> 3514 (73) 3247s {'close simp_all': 3, 'proo
 OAI/M147.lean memory 5.7 free 9.1 hung 0 at 3325s
 OAI/M147.lean 40/83 commands 3943 -> 3862 (81) 3342s {'close simp_all': 3, 'proof': 15, 'span': 25, 'this': 1, 'hint grind': 1, 'header proof': 3, 'hint exact': 6, 'header': 27}
 OAI/M147.lean 50/83 commands 4176 -> 4095 (81) 3380s {'close simp_all': 3, 'proof': 15, 'span': 25, 'this': 1, 'hint grind': 1, 'header proof': 3, 'hint exact': 6, 'header': 27}
+OAI/M147.lean 60/83 commands 4437 -> 4344 (93) 3442s {'close simp_all': 3, 'proof': 15, 'span': 25, 'this': 1, 'hint grind': 1, 'header proof': 3, 'hint exact': 6, 'header': 39}
+OAI/M147.lean memory 5.7 free 9.1 hung 0 at 3445s
+OAI/M147.lean 70/83 commands 4636 -> 4536 (100) 3462s {'close simp_all': 3, 'proof': 15, 'span': 25, 'this': 1, 'hint grind': 1, 'header proof': 3, 'hint exact': 6, 'header': 46}
+OAI/M147.lean 80/83 commands 4760 -> 4660 (100) 3469s {'close simp_all': 3, 'proof': 15, 'span': 25, 'this': 1, 'hint grind': 1, 'header proof': 3, 'hint exact': 6, 'header': 46}
