@@ -1,3 +1,10 @@
 real	0m5.506s
 user	0m4.031s
 sys	0m1.723s
+  47 /mnt/w/out/try_OAI.M31.lean.txt
+   0 /mnt/w/out/try_OAI.M38.lean.txt
+  11 /mnt/w/out/try_OAI.M40.lean.txt
+ 118 /mnt/w/out/try_OAI.NumberTheory.Transcendence.Tensor.Diagonal.SoupFast.lean.txt
+ 176 total
+=== FILES
+head: cannot open '/mnt/w/out/try_FILES.txt' for reading: No such file or directory
