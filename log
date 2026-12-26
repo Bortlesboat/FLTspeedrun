@@ -25,3 +25,6 @@ OAI/M278.lean memory 5.3 free 9.6 hung 0 at 2344s
 OAI/M278.lean memory 5.3 free 9.7 hung 0 at 2464s
 OAI/M278.lean 20/66 commands 3286 -> 3191 (95) 2496s {'proof': 31, 'span': 27, 'close grind': 3, 'hint simpa': 26, 'header proof': 1, 'header': 7}
 OAI/M278.lean 30/66 commands 5669 -> 5564 (105) 2555s {'proof': 31, 'span': 27, 'close grind': 6, 'hint simpa': 26, 'header proof': 4, 'header': 7, 'hint simp_all': 7, 'drop step': 1}
+OAI/M278.lean 40/66 commands 5968 -> 5856 (112) 2581s {'proof': 31, 'span': 29, 'close grind': 6, 'hint simpa': 26, 'header proof': 5, 'header': 7, 'hint simp_all': 7, 'drop step': 1}
+OAI/M278.lean memory 5.3 free 9.7 hung 0 at 2584s
+OAI/M278.lean 50/66 commands 6197 -> 6085 (112) 2599s {'proof': 31, 'span': 29, 'close grind': 6, 'hint simpa': 26, 'header proof': 5, 'header': 7, 'hint simp_all': 7, 'drop step': 1}
