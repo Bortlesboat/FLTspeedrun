@@ -16,3 +16,4 @@ OAI/M178.lean 90/123 commands 9246 -> 9168 (78) 408s {'pattern let': 24, 'fold p
 OAI/M178.lean 100/123 commands 9468 -> 9390 (78) 409s {'pattern let': 24, 'fold plain': 6, 'this': 1, 'join': 5, 'pattern obtain': 7, 'fold typed': 39, 'pattern rintro': 6}
 OAI/M178.lean 110/123 commands 9624 -> 9546 (78) 409s {'pattern let': 24, 'fold plain': 6, 'this': 1, 'join': 5, 'pattern obtain': 7, 'fold typed': 39, 'pattern rintro': 6}
 OAI/M178.lean 120/123 commands 9731 -> 9653 (78) 409s {'pattern let': 24, 'fold plain': 6, 'this': 1, 'join': 5, 'pattern obtain': 7, 'fold typed': 39, 'pattern rintro': 6}
+OAI/M178.lean memory 3.1 free 11.3 hung 0 at 446s
