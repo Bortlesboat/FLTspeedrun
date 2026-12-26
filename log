@@ -6,3 +6,4 @@ OAI/NumberTheory/Transcendence/Tensor/Diagonal/DiskRouting.lean memory 2.4 free 
 HIT 5 -> 1 142ms SparseGenus.assemblyStep :: linarith <= unfold success at this linarith
 OAI/NumberTheory/Transcendence/Tensor/Diagonal/DiskRouting.lean memory 2.4 free 12.1 hung 0 at 410s
 OAI/NumberTheory/Transcendence/Tensor/Diagonal/DiskRouting.lean memory 2.4 free 12.2 hung 0 at 530s
+OAI/NumberTheory/Transcendence/Tensor/Diagonal/DiskRouting.lean memory 2.5 free 12.3 hung 0 at 650s
