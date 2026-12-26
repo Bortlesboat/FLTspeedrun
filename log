@@ -14,3 +14,4 @@ OAI/M86.lean memory 5.5 free 9.2 hung 0 at 1142s
 OAI/M86.lean memory 5.5 free 9.2 hung 0 at 1262s
 OAI/M86.lean memory 5.6 free 9.2 hung 0 at 1382s
 OAI/M86.lean memory 5.6 free 9.2 hung 0 at 1502s
+OAI/M86.lean 10/101 commands 2549 -> 2479 (70) 1536s {'hint simpa': 7, 'hint grind': 9, 'hint simp': 1, 'span': 23, 'proof': 14, 'header': 7, 'hint simp_all': 8}
