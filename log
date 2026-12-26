@@ -39,3 +39,5 @@ OAI/NumberTheory/Beal/Cone/PriceModel.lean 140/144 commands 7950 -> 7708 (242) 2
 OAI/NumberTheory/Beal/Cone/PriceModel.lean searched 144 of 144 commands: 7972 -> 7729 (243) in 2541s gain {'span': 49, 'proof': 35, 'drop step': 6, 'header': 117, 'hint simpa': 3, 'hint grind': 15, 'close ac_rfl': 4, 'header proof': 13} undone {'span': 8, 'close fun_prop': 3, 'close simp_all': 4, 'close simpa': 2, 'close norm_num': 3, 'close simp': 2}
     {'local': 62900, 'local ms': 3858182, 'search': 525, 'search ms': 1635101, 's closers': 3787, 'span ok': 476, 'span': 92147, 's spans': 1012, 'tclose': 8767, 'tclose ms': 1168863, 'proof hit': 34, 's proofs': 1013, 's drop': 62, 'span full no': 351, 'full': 55892, 'full ms': 6663903, 's header': 1516, 'undone': 22, 'header unusable': 10, 'item unusable': 2}
 OAI/NumberTheory/Beal/Cone/PriceModel.lean part 0 of 1 finished
+OAI/NumberTheory/Transcendence/Tensor/Diagonal/SoupFast.lean: loaded in 51s, 744 commands, errors 0
+OAI/NumberTheory/Transcendence/Tensor/Diagonal/SoupFast.lean memory 2.9 free 12.3 hung 0 at 55s
