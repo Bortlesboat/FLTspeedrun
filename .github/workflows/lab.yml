@@ -1,0 +1,106 @@
+# Search for shorter proofs of the lemmas in proof-tokens/.  Runs only in this fork, on lab-*
+# branches.  Submissions are made from clean branches that do not contain these files.
+name: Shorter proofs lab
+on:
+  push:
+    branches: ['lab-*']
+permissions:
+  contents: read
+defaults:
+  run:
+    shell: bash
+jobs:
+  build:
+    if: github.repository == 'Bortlesboat/FLTspeedrun'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    outputs:
+      tree: ${{ steps.key.outputs.tree }}
+      plan: ${{ steps.key.outputs.plan }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - id: key
+        run: |
+          echo "tree=$(git rev-parse HEAD:proof-tokens)" >> "$GITHUB_OUTPUT"
+          echo "plan=$(jq -c . lab/plan.json)" >> "$GITHUB_OUTPUT"
+      - id: done
+        uses: actions/cache/restore@v4
+        with:
+          path: proof-tokens/.lake/build
+          key: oleans-${{ steps.key.outputs.tree }}
+          lookup-only: true
+      - name: Toolchain
+        if: steps.done.outputs.cache-hit != 'true'
+        run: .github/scripts/prepare_host.sh --free-disk 18 --toolchain "$(python3 -I judge/cfg.py build.toolchain)"
+      - uses: actions/cache@v4
+        if: steps.done.outputs.cache-hit != 'true'
+        with:
+          path: ~/.cache/mathlib
+          key: mathlib-d13f23b7
+      - name: Build
+        if: steps.done.outputs.cache-hit != 'true'
+        run: |
+          cd proof-tokens
+          lake exe cache get > /dev/null
+          time lake build +FLT > ../build.log 2>&1 || { grep -A6 'error' ../build.log | head -80; exit 1; }
+          grep -E 'Built (OAI|FLT)' ../build.log | tail -5
+          du -sh .lake/build
+      - uses: actions/cache/save@v4
+        if: steps.done.outputs.cache-hit != 'true'
+        with:
+          path: proof-tokens/.lake/build
+          key: oleans-${{ steps.key.outputs.tree }}
+      - name: Pack for local use
+        if: steps.done.outputs.cache-hit != 'true'
+        run: tar -C proof-tokens/.lake -c build | zstd -T0 -10 -o oleans.tar.zst && ls -la oleans.tar.zst
+      - uses: actions/upload-artifact@v4
+        if: steps.done.outputs.cache-hit != 'true'
+        with:
+          name: oleans
+          path: |
+            oleans.tar.zst
+            build.log
+          compression-level: 0
+          retention-days: 5
+  work:
+    needs: build
+    if: needs.build.outputs.plan != '[]'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 355
+    strategy:
+      fail-fast: false
+      max-parallel: 18
+      matrix:
+        job: ${{ fromJSON(needs.build.outputs.plan) }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Toolchain
+        run: .github/scripts/prepare_host.sh --free-disk 16 --toolchain "$(python3 -I judge/cfg.py build.toolchain)"
+      - uses: actions/cache/restore@v4
+        with:
+          path: ~/.cache/mathlib
+          key: mathlib-d13f23b7
+      - uses: actions/cache/restore@v4
+        with:
+          path: proof-tokens/.lake/build
+          key: oleans-${{ needs.build.outputs.tree }}
+          fail-on-cache-miss: true
+      - name: Mathlib
+        run: cd proof-tokens && lake exe cache get > /dev/null && df -h . && free -g
+      - name: ${{ matrix.job.name }}
+        env:
+          FLT_ROOT: ${{ github.workspace }}
+          JOB_ARGS: ${{ matrix.job.args }}
+        run: |
+          mkdir -p out
+          python3 lab/${{ matrix.job.script }} $JOB_ARGS
+      - uses: actions/upload-artifact@v4
+        if: ${{ !cancelled() }}
+        with:
+          name: out-${{ matrix.job.name }}
+          path: out
+          retention-days: 10
