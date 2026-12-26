@@ -108,3 +108,4 @@ OAI/M176.lean memory 5.4 free 9.1 hung 0 at 1008s
 OAI/M176.lean 60/82 commands 2355 -> 2317 (38) 1019s {'hint grind': 2, 'span': 4, 'proof': 9, 'drop step': 11, 'header': 10, 'hint simpa': 1, 'header proof': 1}
 OAI/M176.lean 70/82 commands 2509 -> 2471 (38) 1034s {'hint grind': 2, 'span': 4, 'proof': 9, 'drop step': 11, 'header': 10, 'hint simpa': 1, 'header proof': 1}
 OAI/M176.lean 80/82 commands 2647 -> 2609 (38) 1044s {'hint grind': 2, 'span': 4, 'proof': 9, 'drop step': 11, 'header': 10, 'hint simpa': 1, 'header proof': 1}
+OAI/M176.lean memory 5.4 free 9.1 hung 0 at 1128s
