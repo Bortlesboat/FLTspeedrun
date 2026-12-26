@@ -56,3 +56,4 @@ OAI/M205.lean memory 5.3 free 9.1 hung 0 at 306s
 OAI/M205.lean memory 5.3 free 9.1 hung 0 at 426s
 OAI/M205.lean 10/49 commands 870 -> 849 (21) 529s {'proof': 13, 'drop step': 2, 'header': 6, 'hint grind': 3}
 OAI/M205.lean memory 5.4 free 9.1 hung 0 at 546s
+OAI/M205.lean memory 5.4 free 9.0 hung 0 at 666s
