@@ -10,3 +10,14 @@ OAI/M264.lean 10/149 commands 6495 -> 6436 (59) 684s {'unused have': 3, 'bullet'
 OAI/M264.lean memory 2.7 free 12.3 hung 0 at 696s
 OAI/M264.lean 20/149 commands 7197 -> 7138 (59) 700s {'unused have': 3, 'bullet': 3, 'this': 4, 'pattern let': 19, 'have small': 6, 'pattern intro': 4, 'fold typed': 9, 'join': 1, 'pattern obtain': 4}
 OAI/M264.lean 30/149 commands 7821 -> 7762 (59) 714s {'unused have': 3, 'bullet': 3, 'this': 4, 'pattern let': 19, 'have small': 8, 'pattern intro': 4, 'fold typed': 11, 'join': 1, 'pattern obtain': 4}
+OAI/M264.lean 40/149 commands 8281 -> 8222 (59) 721s {'unused have': 3, 'bullet': 3, 'this': 4, 'pattern let': 21, 'have small': 8, 'pattern intro': 4, 'fold typed': 11, 'join': 1, 'pattern obtain': 8}
+OAI/M264.lean 50/149 commands 8603 -> 8544 (59) 726s {'unused have': 3, 'bullet': 3, 'this': 4, 'pattern let': 21, 'have small': 8, 'pattern intro': 4, 'fold typed': 11, 'join': 1, 'pattern obtain': 8}
+OAI/M264.lean 60/149 commands 8837 -> 8778 (59) 726s {'unused have': 3, 'bullet': 3, 'this': 4, 'pattern let': 21, 'have small': 8, 'pattern intro': 4, 'fold typed': 11, 'join': 1, 'pattern obtain': 8}
+OAI/M264.lean 70/149 commands 9037 -> 8978 (59) 727s {'unused have': 3, 'bullet': 3, 'this': 4, 'pattern let': 21, 'have small': 8, 'pattern intro': 4, 'fold typed': 11, 'join': 1, 'pattern obtain': 8}
+OAI/M264.lean 80/149 commands 9253 -> 9194 (59) 727s {'unused have': 3, 'bullet': 3, 'this': 4, 'pattern let': 21, 'have small': 8, 'pattern intro': 4, 'fold typed': 11, 'join': 1, 'pattern obtain': 8}
+OAI/M264.lean 90/149 commands 9411 -> 9352 (59) 728s {'unused have': 3, 'bullet': 3, 'this': 4, 'pattern let': 21, 'have small': 8, 'pattern intro': 4, 'fold typed': 11, 'join': 1, 'pattern obtain': 8}
+OAI/M264.lean 100/149 commands 9594 -> 9535 (59) 728s {'unused have': 3, 'bullet': 3, 'this': 4, 'pattern let': 21, 'have small': 8, 'pattern intro': 4, 'fold typed': 11, 'join': 1, 'pattern obtain': 8}
+OAI/M264.lean 110/149 commands 9741 -> 9682 (59) 729s {'unused have': 3, 'bullet': 3, 'this': 4, 'pattern let': 21, 'have small': 8, 'pattern intro': 4, 'fold typed': 11, 'join': 1, 'pattern obtain': 8}
+OAI/M264.lean 120/149 commands 9882 -> 9823 (59) 729s {'unused have': 3, 'bullet': 3, 'this': 4, 'pattern let': 21, 'have small': 8, 'pattern intro': 4, 'fold typed': 11, 'join': 1, 'pattern obtain': 8}
+OAI/M264.lean 130/149 commands 9969 -> 9910 (59) 729s {'unused have': 3, 'bullet': 3, 'this': 4, 'pattern let': 21, 'have small': 8, 'pattern intro': 4, 'fold typed': 11, 'join': 1, 'pattern obtain': 8}
+OAI/M264.lean 140/149 commands 10058 -> 9999 (59) 730s {'unused have': 3, 'bullet': 3, 'this': 4, 'pattern let': 21, 'have small': 8, 'pattern intro': 4, 'fold typed': 11, 'join': 1, 'pattern obtain': 8}
