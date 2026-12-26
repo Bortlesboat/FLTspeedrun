@@ -2077,3 +2077,191 @@ Note: This linter can be disabled with `set_option linter.defProp false`
 warning: OAI/NumberTheory/Transcendence/Tensor/Diagonal/SoupFast.lean:3318:0: Definition `Diagonal.Graded.Source.Amount.lt` is a proposition; use `theorem` instead of `def`
 
 Note: This linter can be disabled with `set_option linter.defProp false`
+⚠ [8965/8986] Built OAI.M151 (18s)
+warning: OAI/M151.lean:119:0: Definition `Spectral.Input.State.Regular.q_pos` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/M151.lean:120:0: Definition `Spectral.Input.State.Regular.top_pos` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/M151.lean:122:0: Definition `Spectral.Input.State.Regular.denom_pos` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/M151.lean:172:0: Definition `Nat.Act.idle_unit` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/M151.lean:173:0: Definition `IsUnit.xOnly_unit` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/M151.lean:187:68: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: OAI/M151.lean:195:2: try 'simp' instead of 'simpa'
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+⚠ [8966/8986] Built OAI.NumberTheory.Beal.JetBounds.Aligned (49s)
+info: OAI/NumberTheory/Beal/JetBounds/Aligned.lean:216:2: Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+warning: OAI/NumberTheory/Beal/JetBounds/Aligned.lean:497:0: Definition `Ultrafilter.Series.World.SuppliesAtCut.add` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/NumberTheory/Beal/JetBounds/Aligned.lean:527:0: Definition `Ultrafilter.Series.Frame.supply_eta` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/NumberTheory/Beal/JetBounds/Aligned.lean:699:24: Variable name `i` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _i
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: OAI/NumberTheory/Beal/JetBounds/Aligned.lean:700:23: Variable name `i` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _i
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: OAI/NumberTheory/Beal/JetBounds/Aligned.lean:701:27: Variable name `i` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _i
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: OAI/NumberTheory/Beal/JetBounds/Aligned.lean:702:27: Variable name `i` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _i
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: OAI/NumberTheory/Beal/JetBounds/Aligned.lean:1044:8: `mul_le_one₀` has been deprecated: No replacement, use constituent lemmas from proof.
+warning: OAI/NumberTheory/Beal/JetBounds/Aligned.lean:1087:0: Definition `Nat.Primes.Fontaine.norm_ev_xi_succ` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/NumberTheory/Beal/JetBounds/Aligned.lean:1118:0: Definition `Nat.Primes.Branch.Match.overlap` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+⚠ [8967/8986] Built OAI.NumberTheory.Beal.WindowPrice.Recession (24s)
+warning: OAI/NumberTheory/Beal/WindowPrice/Recession.lean:75:4: Overlapping instance parameters in `Cone.Env.Mux.Schedule.error`:
+
+⚠️ There are 2 `[Fintype «J»]` instances; one is sufficient.
+⚠️ There are 2 `[Fintype D]` instances; one is sufficient.
+
+Note: This linter can be disabled with `set_option linter.overlappingInstances false`
+warning: OAI/NumberTheory/Beal/WindowPrice/Recession.lean:91:4: Overlapping instance parameters in `Cone.Env.Mux.Schedule.Run.raw`:
+
+⚠️ There are 2 `[Fintype «J»]` instances; one is sufficient.
+⚠️ There are 2 `[Fintype D]` instances; one is sufficient.
+
+Note: This linter can be disabled with `set_option linter.overlappingInstances false`
+warning: OAI/NumberTheory/Beal/WindowPrice/Recession.lean:93:4: Overlapping instance parameters in `Cone.Env.Mux.Schedule.Run.protocol`:
+
+⚠️ There are 2 `[Fintype «J»]` instances; one is sufficient.
+⚠️ There are 2 `[Fintype D]` instances; one is sufficient.
+
+Note: This linter can be disabled with `set_option linter.overlappingInstances false`
+warning: OAI/NumberTheory/Beal/WindowPrice/Recession.lean:94:4: Overlapping instance parameters in `Cone.Env.Mux.Schedule.Run.backing`:
+
+⚠️ There are 2 `[Fintype «J»]` instances; one is sufficient.
+⚠️ There are 2 `[Fintype D]` instances; one is sufficient.
+
+Note: This linter can be disabled with `set_option linter.overlappingInstances false`
+warning: OAI/NumberTheory/Beal/WindowPrice/Recession.lean:96:4: Overlapping instance parameters in `Cone.Env.Mux.Schedule.Run.Bracket`:
+
+⚠️ There are 2 `[Fintype «J»]` instances; one is sufficient.
+⚠️ There are 2 `[Fintype D]` instances; one is sufficient.
+
+Note: This linter can be disabled with `set_option linter.overlappingInstances false`
+warning: OAI/NumberTheory/Beal/WindowPrice/Recession.lean:136:6: Variable name `v` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _v
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: OAI/NumberTheory/Beal/WindowPrice/Recession.lean:136:8: Variable name `κ` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _κ
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: OAI/NumberTheory/Beal/WindowPrice/Recession.lean:154:86: Variable name `i` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _i
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: OAI/NumberTheory/Beal/WindowPrice/Recession.lean:181:51: Variable name `i` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _i
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: OAI/NumberTheory/Beal/WindowPrice/Recession.lean:181:0: Definition `WindowPrice.Frame.cold` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/NumberTheory/Beal/WindowPrice/Recession.lean:189:0: Definition `WindowPrice.Frame.discount_zero` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/NumberTheory/Beal/WindowPrice/Recession.lean:225:54: Variable name `r` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _r
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: OAI/NumberTheory/Beal/WindowPrice/Recession.lean:223:0: Definition `WindowPrice.TestPrice.At.cost_congr` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/NumberTheory/Beal/WindowPrice/Recession.lean:227:0: Definition `WindowPrice.TestPrice.At.cost_le` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/NumberTheory/Beal/WindowPrice/Recession.lean:229:0: Definition `WindowPrice.TestPrice.At.cost_le_of_ub` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/NumberTheory/Beal/WindowPrice/Recession.lean:277:0: Definition `WindowPrice.TestPrice.At.mix` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/NumberTheory/Beal/WindowPrice/Recession.lean:291:0: Definition `Cone.Env.Test.Pure.read_scale_zero` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/NumberTheory/Beal/WindowPrice/Recession.lean:434:0: Definition `WindowPrice.all_pull` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/NumberTheory/Beal/WindowPrice/Recession.lean:436:0: Definition `WindowPrice.discount_pull` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/NumberTheory/Beal/WindowPrice/Recession.lean:455:0: Definition `WindowPrice.fuel_run` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/NumberTheory/Beal/WindowPrice/Recession.lean:457:0: Definition `WindowPrice.fuel_pull` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/NumberTheory/Beal/WindowPrice/Recession.lean:490:0: Definition `Cone.Env.Mux.solo_scale_one` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/NumberTheory/Beal/WindowPrice/Recession.lean:494:0: Definition `Cone.Env.Mux.solo_scale_comm` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/NumberTheory/Beal/WindowPrice/Recession.lean:499:0: Definition `Cone.Env.Mux.solo_scale_empty` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/NumberTheory/Beal/WindowPrice/Recession.lean:525:0: Definition `Nat.WindowProtocol.lt_gridOffset` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/NumberTheory/Beal/WindowPrice/Recession.lean:548:0: Definition `Cone.Env.Mux.limit_gridFee` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+⚠ [8968/8986] Built OAI.NumberTheory.Beal.JetBounds.Taper (25s)
+warning: OAI/NumberTheory/Beal/JetBounds/Taper.lean:74:0: Definition `Nat.Primes.Budget.Chart.flat` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/NumberTheory/Beal/JetBounds/Taper.lean:87:0: Definition `Nat.Primes.Budget.Chart.area_cool` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+info: OAI/NumberTheory/Beal/JetBounds/Taper.lean:175:4: Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.

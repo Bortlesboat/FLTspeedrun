@@ -39,3 +39,21 @@ files changed  64 files changed, 16757 insertions(+), 18034 deletions(-) tokens 
 609s ⚠ [8962/8986] Built OAI.NumberTheory.Beal.SectorTap.Tile (30s)
 630s ⚠ [8963/8986] Built OAI.NumberTheory.Beal.SectorTap.Sweep (20s)
 637s ⚠ [8964/8986] Built OAI.NumberTheory.Transcendence.Tensor.Diagonal.SoupFast (103s)
+648s ⚠ [8965/8986] Built OAI.M151 (18s)
+651s ⚠ [8966/8986] Built OAI.NumberTheory.Beal.JetBounds.Aligned (49s)
+654s ⚠ [8967/8986] Built OAI.NumberTheory.Beal.WindowPrice.Recession (24s)
+654s warning: OAI/NumberTheory/Beal/WindowPrice/Recession.lean:75:4: Overlapping instance parameters in `Cone.Env.Mux.Schedule.error`:
+654s 
+654s ⚠️ There are 2 `[Fintype «J»]` instances; one is sufficient.
+654s ⚠️ There are 2 `[Fintype D]` instances; one is sufficient.
+654s 
+654s Note: This linter can be disabled with `set_option linter.overlappingInstances false`
+654s warning: OAI/NumberTheory/Beal/WindowPrice/Recession.lean:91:4: Overlapping instance parameters in `Cone.Env.Mux.Schedule.Run.raw`:
+654s 
+654s ⚠️ There are 2 `[Fintype «J»]` instances; one is sufficient.
+654s ⚠️ There are 2 `[Fintype D]` instances; one is sufficient.
+654s 
+654s Note: This linter can be disabled with `set_option linter.overlappingInstances false`
+654s warning: OAI/NumberTheory/Beal/WindowPrice/Recession.lean:93:4: Overlapping instance parameters in `Cone.Env.Mux.Schedule.Run.protocol`:
+654s 
+677s ⚠ [8968/8986] Built OAI.NumberTheory.Beal.JetBounds.Taper (25s)
