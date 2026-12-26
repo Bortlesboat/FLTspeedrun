@@ -155,3 +155,64 @@ Function.Radial.integral_hinge 249 -> 249 edits 0 4s
 Function.Radial.ν_Ioc 82 -> 82 edits 0 0s
 Function.Radial.negExp_me 16 -> 16 edits 0 0s
 Nat.Primes.LocalModel.testPrice_vandermonde 121 -> 121 edits 0 0s
+MeasureTheory.Integrable.weak_of_Ioc 676 -> 636 edits 8 64s
+       @@ -7 +7 @@
+       -  let receipt g hk receipt herr hc hg := hf.exists_hasCompactSupport_integral_sub_le this
+       +  have hg := hf.exists_hasCompactSupport_integral_sub_le this
+       @@ -9 +9 @@
+       -  rw [dist_eq_norm, ← MeasureTheory.integral_sub F hf.mono_measure hμ <| hg.mono_measure hμ]
+       +  rw [dist_eq_norm, ← MeasureTheory.integral_sub F hf.mono_measure hμ <| hg.choose_spec.2.2.2.mono_measure hμ]
+       @@ -11,2 +11,2 @@
+       -      (.of_forall receipt norm_nonneg) V hf.sub hg norm R herr
+       -  have : tail i l Dist.dist (∫ x, g x ∂ «ν» i) (∫ x, g x ∂ρ) < ε/3 := by
+       +      (.of_forall receipt norm_nonneg) V hf.sub hg.choose_spec.2.2.2 norm R hg.choose_spec.2.1
+       +  filter_upwards [hν, show tail i l Dist.dist (∫ x, hg.choose x ∂ «ν» i) (∫ x, hg.choose x ∂ρ) < ε/3 by
+       @@ -14,3 +14,3 @@
+       -    let receipt r hr hs := hk.isCompact.isBounded.subset_ball_lt 0 0
+       -    have := hr.neg_lt_self
+       -    have e «μ» : ∫ x in -r..r, g x ∂«μ» = ∫ x, g x ∂«μ»
+       +    have hs := hg.choose_spec.1.isCompact.isBounded.subset_ball_lt 0 0
+       +    have := hs.choose_spec.1.neg_lt_self
+       +    have e «μ» : ∫ x in -hs.choose..hs.choose, hg.choose x ∂«μ» = ∫ x, hg.choose x ∂«μ»
+       @@ -21 +21 @@
+       -    have := hs <| subset_tsupport _ hfx
+       +    have := hs.choose_spec.2 <| subset_tsupport _ hfx
+       @@ -23,2 +23,2 @@
+       -    have aux {a b ε } : a < b → OVal ε → tail i l Dist.dist (∫ x in a..b, g x ∂ «ν» i) (∫ x in
+       -        a..b, g
+       +    have aux {a b ε } : a < b → OVal ε → tail i l Dist.dist (∫ x in a..b, hg.choose x ∂ «ν» i) (∫ x in
+       +        a..b, hg.choose
+       @@ -26 +25,0 @@
+       -      have hc := hk.uniformContinuous_of_continuous hc
+       @@ -30,3 +29,3 @@
+       -      let receipt δ hδ hcont := Metric.uniformContinuous_iff.mp hc _ this
+       -      let mk n hn := pow_unbounded_of_one_lt J C C b a δ <| show 1 < 2 by norm_num
+       -      rw [hδ.div_lt_iff₀] at hn
+       +      have hcont := Metric.uniformContinuous_iff.mp (hg.choose_spec.1.uniformContinuous_of_continuous hg.choose_spec.2.2.1) _ this
+       +      let mk n hn := pow_unbounded_of_one_lt J C C b a hcont.choose <| show 1 < 2 by norm_num
+       +      rw [hcont.choose_spec.1.div_lt_iff₀] at hn
+       @@ -34,29 +33,28 @@
+       -      ·
+       -        have hm x (hx : x ∈ Set.Ioc a b) : Dist.dist F g x F g a ≤ ε / 3 :=
+       -          (hcont <| by rw [Real.dist_eq]; grind).le
+       -        filter_upwards [hν, Metric.tendsto_nhds.mp w (h₃ a b hab).mul_const g a _ w this.mul_pos
+       -            sub_pos.mpr hab] with i hi hsmall
+       -        apply (dist_triangle4 _ M eK V «ν» i real F g a M eK ρ.real F g a _).trans_lt
+       -        rw [dist_comm _ <| ∫ x in a..b, g x ∂ρ]
+       -        have cell {ρ} (hρ : ρ ≤ MeasureTheory.MeasureSpace.volume) : Dist.dist (∫ x in a..b, g x
+       -            ∂ρ) (ρ.real G Set.Ioc a b * g a) ≤ ε/3 * C b a
+       -        have hvol : MeasureTheory.MeasureSpace.volume G Set.Ioc a b < ∞
+       -        simp
+       -        have hh := hvol.lt_of_le_of_lt eK hρ
+       -        rw [hab.le.integral_of_le, dist_eq_norm, ← smul_eq_mul, ← MeasureTheory.setIntegral_const,
+       -          ← MeasureTheory.integral_sub V hg.mono_measure hρ integrableOn hh.ne.integrableOn_const]
+       -        refine MeasureTheory.norm_setIntegral_le_of_norm_le_const hh hm R mul_le_mul_of_nonneg_left
+       -            J this.le
+       -        simpa [MeasureTheory.Measure.real, hab.le] using ENNReal.toReal_mono hvol.ne eK hρ
+       -        linarith [cell hi, cell hρ]
+       -      · rename_i n ih
+       -        let := B a b/2
+       -        rw [pow_succ] at hn
+       -        filter_upwards [hν, @ih a this By.grind By.grind, @ih this b By.grind By.grind]
+total [5779, 5682] 97 layout bad 0 {'join': 1, 'pattern let': 42, 'fold plain': 21, 'bullet': 7, 'fold typed': 23} undone {}
+{'full': 70, 'full ms': 62142, 'local': 163, 'local ms': 180684, 'try fold plain': 22, 'try join': 20, 'hit join': 1, 'try pattern let': 54, 'hit pattern let': 12, 'try unused have': 8, 'try fold typed': 34, 'hit fold plain': 5, 'block unusable': 4, 'try bullet': 7, 'hit bullet': 7, 'try have small': 2, 'time': 2, 'hit fold typed': 2}
