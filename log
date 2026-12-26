@@ -3,3 +3,269 @@ real	0m4.458s
 user	0m3.109s
 sys	0m1.709s
 == OAI.M147.lean
+OAI.M147.lean:1310:8: error: could not synthesize default value for parameter 'h' using tactics
+OAI.M147.lean:1310:8: error: unsolved goals
+case left.h
+K₂ : Type
+inst✝² : NFld K₂
+s₁ : Spectral.Input K₂
+g : OAI.NumberTheory.Beal.Rate
+hcard : Fintype.card s₁.m.calibrationLetter ≤ g.n 1
+hdisc : ABC.logRootDiscriminant K₂ ≤ g.r 1
+htheta : s₁.band.spectralTheta ≤ g.r 1
+q : ℕ
+A : Type
+inst✝¹ : Fintype A
+inst✝ : Nonempty A
+S : s₁.State q A
+ε : ℝ
+hr : «S».Regular g ε
+hε : ε ≤ 1
+this✝ : g.r 10000000000 ≤ rexp (g.r 49000)
+this : «S».h ≤ g.r 12000
+⊢ 0 ≤ «S».h
+OAI.M147.lean:1620:15: error: could not synthesize default value for parameter 'h' using tactics
+OAI.M147.lean:1620:15: error: unsolved goals
+case left.hy.h
+K₂ : Type
+inst✝¹ : NFld K₂
+s₁ : Spectral.Input K₂
+inst✝ : IsGalois ℚ K₂
+hp : PrimeEstimate.Result
+C : WindowPrice.TestPrice K₂
+z : s₁.Scene
+hz :
+  ∀ {q : ℕ} {A : Type} [inst : Fintype A] [Nonempty A] («S» : s₁.State q A) (m : ℕ) (H : ℝ),
+    z.Ready «S» m H → ∃ «W», z.Record «S» m H «C» «W»
+hcold : s₁.Calibrated «C»
+r : OAI.NumberTheory.Beal.Rate
+hr✝ :
+  ∀ᶠ (g : OAI.NumberTheory.Beal.Rate) in Filter.atTop,
+    ∃ q A x, ∃ (_ : Nonempty A), ∃ «S» m, 0 < m ∧ z.M ∣ m ∧ «S».Good «C» z.U z.t z.small g (r.r (-500)) m
+ε : ℝ := ⋯
+g : OAI.NumberTheory.Beal.Rate
+q : ℕ
+A : Type
+w✝¹ : Fintype A
+w✝ : Nonempty A
+S : s₁.State q A
+m : ℕ
+hm : 0 < m
+hM : z.M ∣ m
+hgood : «S».Good «C» z.U z.t z.small g (r.r (-500)) m
+hU : z.U ≤ g.r 1
+hlow✝ : z.low ≤ g.r 1
+hfar : 2 / s₁.band.lo ≤ g.r 1
+hold✝ :
+  ∀ {q : ℕ} {A : Type} [inst : Fintype A] [Nonempty A] («S» : s₁.State q A) {ε : ℝ},
+    «S».Regular g ε → ε ≤ 1 → «S».κ * Cone.Env.Test.fee «S».oldMarks / «S».denom ≤ g.r (-10000000)
+hdisc : ABC.logRootDiscriminant K₂ ≤ g.r 1
+htheta : s₁.band.spectralTheta ≤ g.r 1
+hcard : Fintype.card s₁.m.calibrationLetter ≤ g.n 1
+hrank : tail ≤ g.n 1
+hlow : g.r (-1) ≤ z.low ∧ z.low ≤ g.r 1
+hchange : ∀ i ∈ z.small, |z.change i| ≤ g.r 1
+hdis : Disjoint z.small (Finset.overPrimes K₂ (SpectralBound.rangeOf g))
+hc : (g.r 48000).Clear (g.r (-1000000))
+hlo : g.r (-1) ≤ s₁.band.lo ∧ s₁.band.lo ≤ g.r 1
+hhi : Real.log s₁.band.hi ≤ g.r 1
+hlog : 4 ≤ g.r 1
+hlen : s₁.band.len ≤ g.r 1
+hw : g.r (-1) ≤ s₁.band.width ∧ s₁.band.width ≤ g.r 1
+hr : «S».Regular g (r.r (-500))
+this✝³ : z.Ready «S» m (g.r 500000)
+W : FinPlace K₂ → WindowPrice.TestPrice K₂
+hrecord : z.Record «S» m (g.r 500000) «C» «W»
+hε : g.r (-1) ≤ ε
+this✝² : ε ≤ 1
+hold : «S».κ * Cone.Env.Test.fee «S».oldMarks / «S».denom ≤ g.r (-10000000)
+this✝¹ : «S».margin g ∈ Set.Icc 0 (g.r (-150000))
+v : FinPlace K₂
+hv : v ∈ z.small
+this✝ : «S».top = g.r 200000
+this : z.change v ≤ g.r 1 ∧ -z.change v ≤ g.r 1
+⊢ 0 ≤ z.low / «S».top
+OAI.M147.lean:1672:55: error: could not synthesize default value for parameter 'h'' using tactics
+OAI.M147.lean:1672:55: error: Expected type must not contain metavariables
+  max (max 70000 1 + 1) 1 + 1 ≤ ?m.2678
+OAI.M147.lean:1677:10: error: could not synthesize default value for parameter 'h' using tactics
+OAI.M147.lean:1677:10: error: unsolved goals
+case left.hx.h
+K₂ : Type
+inst✝¹ : NFld K₂
+s₁ : Spectral.Input K₂
+inst✝ : IsGalois ℚ K₂
+hp : PrimeEstimate.Result
+C : WindowPrice.TestPrice K₂
+z : s₁.Scene
+hz :
+  ∀ {q : ℕ} {A : Type} [inst : Fintype A] [Nonempty A] («S» : s₁.State q A) (m : ℕ) (H : ℝ),
+    z.Ready «S» m H → ∃ «W», z.Record «S» m H «C» «W»
+hcold : s₁.Calibrated «C»
+r : OAI.NumberTheory.Beal.Rate
+hr✝ :
+  ∀ᶠ (g : OAI.NumberTheory.Beal.Rate) in Filter.atTop,
+    ∃ q A x, ∃ (_ : Nonempty A), ∃ «S» m, 0 < m ∧ z.M ∣ m ∧ «S».Good «C» z.U z.t z.small g (r.r (-500)) m
+ε : ℝ := ⋯
+g : OAI.NumberTheory.Beal.Rate
+q : ℕ
+A : Type
+w✝¹ : Fintype A
+w✝ : Nonempty A
+S : s₁.State q A
+m✝ : ℕ
+hm : 0 < m✝
+hM : z.M ∣ m✝
+hgood : «S».Good «C» z.U z.t z.small g (r.r (-500)) m✝
+hU : z.U ≤ g.r 1
+hlow✝ : z.low ≤ g.r 1
+hfar : 2 / s₁.band.lo ≤ g.r 1
+hold✝ :
+  ∀ {q : ℕ} {A : Type} [inst : Fintype A] [Nonempty A] («S» : s₁.State q A) {ε : ℝ},
+    «S».Regular g ε → ε ≤ 1 → «S».κ * Cone.Env.Test.fee «S».oldMarks / «S».denom ≤ g.r (-10000000)
+hdisc : ABC.logRootDiscriminant K₂ ≤ g.r 1
+htheta : s₁.band.spectralTheta ≤ g.r 1
+hcard : Fintype.card s₁.m.calibrationLetter ≤ g.n 1
+hrank : tail ≤ g.n 1
+hlow : g.r (-1) ≤ z.low ∧ z.low ≤ g.r 1
+hchange : ∀ i ∈ z.small, |z.change i| ≤ g.r 1
+hdis : Disjoint z.small (Finset.overPrimes K₂ (SpectralBound.rangeOf g))
+hc : (g.r 48000).Clear (g.r (-1000000))
+hlo : g.r (-1) ≤ s₁.band.lo ∧ s₁.band.lo ≤ g.r 1
+hhi : Real.log s₁.band.hi ≤ g.r 1
+hlog : 4 ≤ g.r 1
+hlen : s₁.band.len ≤ g.r 1
+hw : g.r (-1) ≤ s₁.band.width ∧ s₁.band.width ≤ g.r 1
+hr : «S».Regular g (r.r (-500))
+this✝³ : z.Ready «S» m✝ (g.r 500000)
+W : FinPlace K₂ → WindowPrice.TestPrice K₂
+hrecord : z.Record «S» m✝ (g.r 500000) «C» «W»
+hε : g.r (-1) ≤ ε
+this✝² : ε ≤ 1
+hold : «S».κ * Cone.Env.Test.fee «S».oldMarks / «S».denom ≤ g.r (-10000000)
+this✝¹ : «S».margin g ∈ Set.Icc 0 (g.r (-150000))
+this✝ : ∑ «p» ∈ (g.r 48000).echoPrimes (g.r 71000), Real.log ↑↑«p» / ↑↑«p» ≤ g.r 71000 - g.r 48000 + g.r (-1000000)
+m : ℝ := ⋯
+this : «S».h ≤ g.r 12000
+⊢ 0 ≤ 4 * s₁.band.width * g.r (-1000000)
+
+case left.hx.hx.h
+K₂ : Type
+inst✝¹ : NFld K₂
+s₁ : Spectral.Input K₂
+inst✝ : IsGalois ℚ K₂
+hp : PrimeEstimate.Result
+C : WindowPrice.TestPrice K₂
+z : s₁.Scene
+hz :
+  ∀ {q : ℕ} {A : Type} [inst : Fintype A] [Nonempty A] («S» : s₁.State q A) (m : ℕ) (H : ℝ),
+    z.Ready «S» m H → ∃ «W», z.Record «S» m H «C» «W»
+hcold : s₁.Calibrated «C»
+r : OAI.NumberTheory.Beal.Rate
+hr✝ :
+  ∀ᶠ (g : OAI.NumberTheory.Beal.Rate) in Filter.atTop,
+    ∃ q A x, ∃ (_ : Nonempty A), ∃ «S» m, 0 < m ∧ z.M ∣ m ∧ «S».Good «C» z.U z.t z.small g (r.r (-500)) m
+ε : ℝ := ⋯
+g : OAI.NumberTheory.Beal.Rate
+q : ℕ
+A : Type
+w✝¹ : Fintype A
+w✝ : Nonempty A
+S : s₁.State q A
+m✝ : ℕ
+hm : 0 < m✝
+hM : z.M ∣ m✝
+hgood : «S».Good «C» z.U z.t z.small g (r.r (-500)) m✝
+hU : z.U ≤ g.r 1
+hlow✝ : z.low ≤ g.r 1
+hfar : 2 / s₁.band.lo ≤ g.r 1
+hold✝ :
+  ∀ {q : ℕ} {A : Type} [inst : Fintype A] [Nonempty A] («S» : s₁.State q A) {ε : ℝ},
+    «S».Regular g ε → ε ≤ 1 → «S».κ * Cone.Env.Test.fee «S».oldMarks / «S».denom ≤ g.r (-10000000)
+hdisc : ABC.logRootDiscriminant K₂ ≤ g.r 1
+htheta : s₁.band.spectralTheta ≤ g.r 1
+hcard : Fintype.card s₁.m.calibrationLetter ≤ g.n 1
+hrank : tail ≤ g.n 1
+hlow : g.r (-1) ≤ z.low ∧ z.low ≤ g.r 1
+hchange : ∀ i ∈ z.small, |z.change i| ≤ g.r 1
+hdis : Disjoint z.small (Finset.overPrimes K₂ (SpectralBound.rangeOf g))
+hc : (g.r 48000).Clear (g.r (-1000000))
+hlo : g.r (-1) ≤ s₁.band.lo ∧ s₁.band.lo ≤ g.r 1
+hhi : Real.log s₁.band.hi ≤ g.r 1
+hlog : 4 ≤ g.r 1
+hlen : s₁.band.len ≤ g.r 1
+hw : g.r (-1) ≤ s₁.band.width ∧ s₁.band.width ≤ g.r 1
+hr : «S».Regular g (r.r (-500))
+this✝³ : z.Ready «S» m✝ (g.r 500000)
+W : FinPlace K₂ → WindowPrice.TestPrice K₂
+hrecord : z.Record «S» m✝ (g.r 500000) «C» «W»
+hε : g.r (-1) ≤ ε
+this✝² : ε ≤ 1
+hold : «S».κ * Cone.Env.Test.fee «S».oldMarks / «S».denom ≤ g.r (-10000000)
+this✝¹ : «S».margin g ∈ Set.Icc 0 (g.r (-150000))
+this✝ : ∑ «p» ∈ (g.r 48000).echoPrimes (g.r 71000), Real.log ↑↑«p» / ↑↑«p» ≤ g.r 71000 - g.r 48000 + g.r (-1000000)
+m : ℝ := ⋯
+this : «S».h ≤ g.r 12000
+⊢ 0 ≤ 4 * s₁.band.width
+
+case left.hy.hy.h
+K₂ : Type
+inst✝¹ : NFld K₂
+s₁ : Spectral.Input K₂
+inst✝ : IsGalois ℚ K₂
+hp : PrimeEstimate.Result
+C : WindowPrice.TestPrice K₂
+z : s₁.Scene
+hz :
+  ∀ {q : ℕ} {A : Type} [inst : Fintype A] [Nonempty A] («S» : s₁.State q A) (m : ℕ) (H : ℝ),
+    z.Ready «S» m H → ∃ «W», z.Record «S» m H «C» «W»
+hcold : s₁.Calibrated «C»
+r : OAI.NumberTheory.Beal.Rate
+hr✝ :
+  ∀ᶠ (g : OAI.NumberTheory.Beal.Rate) in Filter.atTop,
+    ∃ q A x, ∃ (_ : Nonempty A), ∃ «S» m, 0 < m ∧ z.M ∣ m ∧ «S».Good «C» z.U z.t z.small g (r.r (-500)) m
+ε : ℝ := ⋯
+g : OAI.NumberTheory.Beal.Rate
+q : ℕ
+A : Type
+w✝¹ : Fintype A
+w✝ : Nonempty A
+S : s₁.State q A
+m✝ : ℕ
+hm : 0 < m✝
+hM : z.M ∣ m✝
+hgood : «S».Good «C» z.U z.t z.small g (r.r (-500)) m✝
+hU : z.U ≤ g.r 1
+hlow✝ : z.low ≤ g.r 1
+hfar : 2 / s₁.band.lo ≤ g.r 1
+hold✝ :
+  ∀ {q : ℕ} {A : Type} [inst : Fintype A] [Nonempty A] («S» : s₁.State q A) {ε : ℝ},
+    «S».Regular g ε → ε ≤ 1 → «S».κ * Cone.Env.Test.fee «S».oldMarks / «S».denom ≤ g.r (-10000000)
+hdisc : ABC.logRootDiscriminant K₂ ≤ g.r 1
+htheta : s₁.band.spectralTheta ≤ g.r 1
+hcard : Fintype.card s₁.m.calibrationLetter ≤ g.n 1
+hrank : tail ≤ g.n 1
+hlow : g.r (-1) ≤ z.low ∧ z.low ≤ g.r 1
+hchange : ∀ i ∈ z.small, |z.change i| ≤ g.r 1
+hdis : Disjoint z.small (Finset.overPrimes K₂ (SpectralBound.rangeOf g))
+hc : (g.r 48000).Clear (g.r (-1000000))
+hlo : g.r (-1) ≤ s₁.band.lo ∧ s₁.band.lo ≤ g.r 1
+hhi : Real.log s₁.band.hi ≤ g.r 1
+hlog : 4 ≤ g.r 1
+hlen : s₁.band.len ≤ g.r 1
+hw : g.r (-1) ≤ s₁.band.width ∧ s₁.band.width ≤ g.r 1
+hr : «S».Regular g (r.r (-500))
+this✝³ : z.Ready «S» m✝ (g.r 500000)
+W : FinPlace K₂ → WindowPrice.TestPrice K₂
+hrecord : z.Record «S» m✝ (g.r 500000) «C» «W»
+hε : g.r (-1) ≤ ε
+this✝² : ε ≤ 1
+hold : «S».κ * Cone.Env.Test.fee «S».oldMarks / «S».denom ≤ g.r (-10000000)
+this✝¹ : «S».margin g ∈ Set.Icc 0 (g.r (-150000))
+this✝ : ∑ «p» ∈ (g.r 48000).echoPrimes (g.r 71000), Real.log ↑↑«p» / ↑↑«p» ≤ g.r 71000 - g.r 48000 + g.r (-1000000)
+m : ℝ := ⋯
+this : «S».h ≤ g.r 12000
+⊢ 0 ≤ 2 / s₁.band.lo
+real	0m53.563s
+user	1m10.922s
+sys	0m2.173s
