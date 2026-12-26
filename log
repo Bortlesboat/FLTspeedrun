@@ -1,9 +1,14 @@
-  1401  11006  82492 /mnt/w/out/goals_OAI.M31.lean.txt
-  2738  23888 147295 /mnt/w/out/goals_OAI.M38.lean.txt
-  1104   8904  57676 /mnt/w/out/goals_OAI.M40.lean.txt
-  2708  21544 138079 /mnt/w/out/goals_OAI.NumberTheory.Transcendence.Tensor.Diagonal.SoupFast.lean.txt
-  7951  65342 425542 total
-/mnt/w/out/goals_OAI.M31.lean.txt:0
-/mnt/w/out/goals_OAI.M38.lean.txt:0
-/mnt/w/out/goals_OAI.M40.lean.txt:0
-/mnt/w/out/goals_OAI.NumberTheory.Transcendence.Tensor.Diagonal.SoupFast.lean.txt:0
+a b : Nat$
+h : a = b$
+M-bM-^JM-" b = a$
+# keep of the output of lean: position, the goal (from ⊢ on) and errors
+import sys, re
+on = False; err = False
+for l in sys.stdin:
+    m = re.match(r'(\S+\.lean):(\d+):(\d+): (error|warning|)', l)
+    if m:
+        on = False; err = m.group(4) == 'error'
+        if m.group(4) == '': print('@', m.group(2), flush=True)
+        if m.group(4) == 'warning': err = False
+    if '⊢' in l: on = True
+    if on or err or l.startswith('real'): sys.stdout.write(l)
