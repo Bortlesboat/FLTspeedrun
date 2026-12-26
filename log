@@ -14,3 +14,5 @@ OAI/M205.lean memory 4.9 free 8.5 hung 0 at 1267s
 OAI/M205.lean 20/59 commands 3118 -> 3063 (55) 1337s {'close grind': 22, 'span': 32, 'proof': 36, 'hint apply': 15, 'header': 6}
 OAI/M205.lean memory 4.9 free 8.5 hung 0 at 1387s
 OAI/M205.lean 30/59 commands 3504 -> 3443 (61) 1475s {'close grind': 22, 'span': 32, 'proof': 36, 'hint apply': 15, 'header': 10, 'header proof': 2}
+OAI/M205.lean memory 4.9 free 8.5 hung 0 at 1507s
+OAI/M205.lean 40/59 commands 3738 -> 3670 (68) 1516s {'close grind': 22, 'span': 32, 'proof': 36, 'hint apply': 15, 'header': 16, 'header proof': 3}
