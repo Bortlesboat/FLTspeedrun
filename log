@@ -1,2 +1,5 @@
 pkill: killing pid 1061 failed: Operation not permitted
 pkill: killing pid 1536 failed: Operation not permitted
+OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Arch.lean: loaded in 41s, 799 commands, errors 42
+OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Arch.lean known commands 41
+OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Arch.lean memory 2.7 free 12.4 hung 0 at 826s
