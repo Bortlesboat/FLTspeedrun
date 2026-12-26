@@ -1,38 +1,17 @@
 pkill: killing pid 864 failed: Operation not permitted
 pkill: killing pid 1248 failed: Operation not permitted
-files changed  64 files changed, 16758 insertions(+), 18033 deletions(-) tokens 584875 -> 566778 18097
-4s warning: OAI/NumberTheory/Beal/WindowPrice/Recession.lean:75:4: Overlapping instance parameters in `Cone.Env.Mux.Schedule.error`:
-4s 
-4s ⚠️ There are 2 `[Fintype «J»]` instances; one is sufficient.
-4s ⚠️ There are 2 `[Fintype D]` instances; one is sufficient.
-4s 
-4s Note: This linter can be disabled with `set_option linter.overlappingInstances false`
-4s warning: OAI/NumberTheory/Beal/WindowPrice/Recession.lean:91:4: Overlapping instance parameters in `Cone.Env.Mux.Schedule.Run.raw`:
-4s 
-4s ⚠️ There are 2 `[Fintype «J»]` instances; one is sufficient.
-4s ⚠️ There are 2 `[Fintype D]` instances; one is sufficient.
-4s 
-4s Note: This linter can be disabled with `set_option linter.overlappingInstances false`
-4s warning: OAI/NumberTheory/Beal/WindowPrice/Recession.lean:93:4: Overlapping instance parameters in `Cone.Env.Mux.Schedule.Run.protocol`:
-4s 
-34s ⚠ [8976/8986] Built OAI.NumberTheory.Beal.JetBounds.Aligned (30s)
-57s ⚠ [8977/8986] Built OAI.NumberTheory.Beal.JetBounds.Taper (22s)
-66s ✖ [8978/8986] Building OAI.M147 (62s)
-66s error: OAI/M147.lean:1491:4: `grind` failed
-66s case grind.1
-66s A₁ K₂ : Type
-66s q : ℕ
-66s inst : NFld K₂
-66s s₁ : Spectral.Input K₂
-66s inst_1 : Fintype A₁
-66s z : s₁.Scene
-66s S₁ : s₁.State q A₁
-66s g : OAI.NumberTheory.Beal.Rate
-66s ε : ℝ
-66s m : ℕ
-66s C : WindowPrice.TestPrice K₂
-66s W : FinPlace K₂ → WindowPrice.TestPrice K₂
-68s ⚠ [8983/8986] Built OAI.M203 (34s)
-123s ⚠ [8984/8986] Built OAI.M205 (54s)
-123s error: build failed
-BUILD NOT OK 123 s
+files changed  64 files changed, 16758 insertions(+), 18033 deletions(-) tokens 584875 -> 566775 18100
+3s warning: OAI/NumberTheory/Beal/WindowPrice/Recession.lean:75:4: Overlapping instance parameters in `Cone.Env.Mux.Schedule.error`:
+3s 
+3s ⚠️ There are 2 `[Fintype «J»]` instances; one is sufficient.
+3s ⚠️ There are 2 `[Fintype D]` instances; one is sufficient.
+3s 
+3s Note: This linter can be disabled with `set_option linter.overlappingInstances false`
+3s warning: OAI/NumberTheory/Beal/WindowPrice/Recession.lean:91:4: Overlapping instance parameters in `Cone.Env.Mux.Schedule.Run.raw`:
+3s 
+3s ⚠️ There are 2 `[Fintype «J»]` instances; one is sufficient.
+3s ⚠️ There are 2 `[Fintype D]` instances; one is sufficient.
+3s 
+3s Note: This linter can be disabled with `set_option linter.overlappingInstances false`
+3s warning: OAI/NumberTheory/Beal/WindowPrice/Recession.lean:93:4: Overlapping instance parameters in `Cone.Env.Mux.Schedule.Run.protocol`:
+3s 

@@ -2209,7 +2209,141 @@ Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus fa
 warning: OAI/M151.lean:195:2: try 'simp' instead of 'simpa'
 
 Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
-⚠ [8968/8986] Replayed OAI.M208
+⚠ [8968/8986] Replayed OAI.NumberTheory.Beal.JetBounds.Aligned
+info: OAI/NumberTheory/Beal/JetBounds/Aligned.lean:216:2: Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+warning: OAI/NumberTheory/Beal/JetBounds/Aligned.lean:497:0: Definition `Ultrafilter.Series.World.SuppliesAtCut.add` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/NumberTheory/Beal/JetBounds/Aligned.lean:527:0: Definition `Ultrafilter.Series.Frame.supply_eta` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/NumberTheory/Beal/JetBounds/Aligned.lean:699:24: Variable name `i` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _i
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: OAI/NumberTheory/Beal/JetBounds/Aligned.lean:700:23: Variable name `i` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _i
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: OAI/NumberTheory/Beal/JetBounds/Aligned.lean:701:27: Variable name `i` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _i
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: OAI/NumberTheory/Beal/JetBounds/Aligned.lean:702:27: Variable name `i` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _i
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: OAI/NumberTheory/Beal/JetBounds/Aligned.lean:1044:8: `mul_le_one₀` has been deprecated: No replacement, use constituent lemmas from proof.
+warning: OAI/NumberTheory/Beal/JetBounds/Aligned.lean:1087:0: Definition `Nat.Primes.Fontaine.norm_ev_xi_succ` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/NumberTheory/Beal/JetBounds/Aligned.lean:1118:0: Definition `Nat.Primes.Branch.Match.overlap` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+⚠ [8969/8986] Replayed OAI.M203
+warning: OAI/M203.lean:261:0: Definition `FinPlace.ScaledModel.Project.pull_push` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/M203.lean:264:0: Definition `FinPlace.ScaledModel.Project.len_push` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/M203.lean:282:0: Definition `FinPlace.ScaledModel.Project.tracks` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/M203.lean:439:2: Unused tactic linter: `rw [] at this` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: OAI/M203.lean:503:85: Variable name `j` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _j
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: OAI/M203.lean:512:43: Variable name `j` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _j
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+info: OAI/M203.lean:551:2: Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+warning: OAI/M203.lean:553:15: Variable name `j` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _j
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [8970/8986] Replayed OAI.NumberTheory.Beal.JetBounds.Taper
+warning: OAI/NumberTheory/Beal/JetBounds/Taper.lean:74:0: Definition `Nat.Primes.Budget.Chart.flat` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/NumberTheory/Beal/JetBounds/Taper.lean:87:0: Definition `Nat.Primes.Budget.Chart.area_cool` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+info: OAI/NumberTheory/Beal/JetBounds/Taper.lean:175:4: Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+⚠ [8971/8986] Replayed OAI.M205
+warning: OAI/M205.lean:219:88: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: OAI/M205.lean:376:0: Definition `Nat.Primes.Budget.Strip.On.le` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/M205.lean:381:0: Definition `Nat.Primes.Budget.Strip.On.tilt_le` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/M205.lean:395:0: Definition `Jets.ample_energy` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/M205.lean:720:43: Variable name `σ` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _σ
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: OAI/M205.lean:895:0: automatically included section variable(s) unused in theorem `Nat.Primes.Fontaine.dualEv_incl`:
+  [IsGalois ℚ K₁]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [IsGalois ℚ K₁] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: OAI/M205.lean:897:0: automatically included section variable(s) unused in theorem `Nat.Primes.Fontaine.dualEv_const`:
+  [IsGalois ℚ K₁]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [IsGalois ℚ K₁] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: OAI/M205.lean:928:26: `TensorProduct.induction_on` has been deprecated: Use `TensorProduction.inductionOn` instead
+warning: OAI/M205.lean:1119:0: Definition `Ultrafilter.Series.World.Gets.mono` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/M205.lean:1135:2: try 'simp' instead of 'simpa'
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+info: OAI/M205.lean:1572:2: Try this:
+  [apply] rwa [Band.hi_scale, mul_assoc, mul_comm D.hi, hk.inv_mul_le_iff₀]
+⚠ [8972/8986] Replayed OAI.M208
 warning: OAI/M208.lean:86:45: Variable name `W` is not explicitly referenced.
 
 Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
@@ -2310,7 +2444,7 @@ info: OAI/M208.lean:1485:0: Error in Linarith.normalizeDenominatorsLHS: Expr.rew
 warning: OAI/M208.lean:1658:0: Definition `Nat.Primes.LocalModel.BoseImpl.μ_eq` is a proposition; use `theorem` instead of `def`
 
 Note: This linter can be disabled with `set_option linter.defProp false`
-⚠ [8969/8986] Replayed OAI.M237
+⚠ [8973/8986] Replayed OAI.M237
 warning: OAI/M237.lean:13:0: Definition `TensorPrice.Price.AtMost.mono` is a proposition; use `theorem` instead of `def`
 
 Note: This linter can be disabled with `set_option linter.defProp false`
@@ -2322,7 +2456,7 @@ warning: OAI/M237.lean:793:4: Overlapping instance parameters in `Schanuel.Cube.
 ⚠️ There are 2 `[Field «K»]` instances; one is sufficient.
 
 Note: This linter can be disabled with `set_option linter.overlappingInstances false`
-⚠ [8970/8986] Replayed OAI.NumberTheory.ExtendedRiemannHypothesis.Price.Envelope.Close
+⚠ [8974/8986] Replayed OAI.NumberTheory.ExtendedRiemannHypothesis.Price.Envelope.Close
 info: OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Envelope/Close.lean:57:0: Error in Linarith.normalizeDenominatorsLHS: Expr.rewrite may not produce subgoals.
 warning: OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Envelope/Close.lean:75:4: Unused tactic linter: `push_cast` does nothing
 
@@ -2389,7 +2523,7 @@ Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
 warning: OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Envelope/Close.lean:1993:0: Definition `Function.Price.Tower.grows_project` is a proposition; use `theorem` instead of `def`
 
 Note: This linter can be disabled with `set_option linter.defProp false`
-⚠ [8971/8986] Replayed OAI.M246
+⚠ [8975/8986] Replayed OAI.M246
 warning: OAI/M246.lean:52:0: Definition `RingHom.exists_arch` is a proposition; use `theorem` instead of `def`
 
 Note: This linter can be disabled with `set_option linter.defProp false`
@@ -2407,7 +2541,7 @@ info: OAI/M246.lean:536:8: Try this:
     
   Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
 warning: OAI/M246.lean:838:66: `if_pos` has been deprecated: Use `ite_eq_left` instead
-⚠ [8972/8986] Replayed OAI.M248
+⚠ [8976/8986] Replayed OAI.M248
 warning: OAI/M248.lean:133:0: Definition `LT.lt.W_eq` is a proposition; use `theorem` instead of `def`
 
 Note: This linter can be disabled with `set_option linter.defProp false`
@@ -2438,7 +2572,7 @@ info: OAI/M248.lean:598:2: Try this:
 warning: OAI/M248.lean:745:0: Definition `Nat.Primes.wt_nonneg` is a proposition; use `theorem` instead of `def`
 
 Note: This linter can be disabled with `set_option linter.defProp false`
-⚠ [8973/8986] Replayed OAI.NumberTheory.Beal.WindowPrice.Existence
+⚠ [8977/8986] Replayed OAI.NumberTheory.Beal.WindowPrice.Existence
 warning: OAI/NumberTheory/Beal/WindowPrice/Existence.lean:10:0: Definition `Cone.Env.Test.cost_bdd` is a proposition; use `theorem` instead of `def`
 
 Note: This linter can be disabled with `set_option linter.defProp false`
@@ -2485,7 +2619,7 @@ Hint: Omit it from the simp argument list.
   [apply] simp [WindowPrice.discount_pull, ← hp]
 
 Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
-⚠ [8974/8986] Replayed OAI.NumberTheory.Transcendence.Tensor.Diagonal.DiskRouting
+⚠ [8978/8986] Replayed OAI.NumberTheory.Transcendence.Tensor.Diagonal.DiskRouting
 warning: OAI/NumberTheory/Transcendence/Tensor/Diagonal/DiskRouting.lean:91:30: This simp argument is unused:
   Fin.val_one'
 
@@ -2494,7 +2628,7 @@ Hint: Omit it from the simp argument list.
     Fin.add_def]
 
 Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
-⚠ [8975/8986] Replayed OAI.M41
+⚠ [8979/8986] Replayed OAI.M41
 warning: OAI/M41.lean:557:2: try 'simp' instead of 'simpa'
 
 Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
@@ -2538,405 +2672,3 @@ Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
 warning: OAI/M41.lean:1355:17: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
 
 Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
-⚠ [8976/8986] Built OAI.NumberTheory.Beal.JetBounds.Aligned (30s)
-info: OAI/NumberTheory/Beal/JetBounds/Aligned.lean:216:2: Try this:
-  [apply] ring_nf
-  
-  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
-    
-  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
-warning: OAI/NumberTheory/Beal/JetBounds/Aligned.lean:497:0: Definition `Ultrafilter.Series.World.SuppliesAtCut.add` is a proposition; use `theorem` instead of `def`
-
-Note: This linter can be disabled with `set_option linter.defProp false`
-warning: OAI/NumberTheory/Beal/JetBounds/Aligned.lean:527:0: Definition `Ultrafilter.Series.Frame.supply_eta` is a proposition; use `theorem` instead of `def`
-
-Note: This linter can be disabled with `set_option linter.defProp false`
-warning: OAI/NumberTheory/Beal/JetBounds/Aligned.lean:699:24: Variable name `i` is not explicitly referenced.
-
-Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
-  [apply] _i
-
-Note: This linter can be disabled with `set_option linter.unusedVariables false`
-warning: OAI/NumberTheory/Beal/JetBounds/Aligned.lean:700:23: Variable name `i` is not explicitly referenced.
-
-Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
-  [apply] _i
-
-Note: This linter can be disabled with `set_option linter.unusedVariables false`
-warning: OAI/NumberTheory/Beal/JetBounds/Aligned.lean:701:27: Variable name `i` is not explicitly referenced.
-
-Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
-  [apply] _i
-
-Note: This linter can be disabled with `set_option linter.unusedVariables false`
-warning: OAI/NumberTheory/Beal/JetBounds/Aligned.lean:702:27: Variable name `i` is not explicitly referenced.
-
-Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
-  [apply] _i
-
-Note: This linter can be disabled with `set_option linter.unusedVariables false`
-warning: OAI/NumberTheory/Beal/JetBounds/Aligned.lean:1044:8: `mul_le_one₀` has been deprecated: No replacement, use constituent lemmas from proof.
-warning: OAI/NumberTheory/Beal/JetBounds/Aligned.lean:1087:0: Definition `Nat.Primes.Fontaine.norm_ev_xi_succ` is a proposition; use `theorem` instead of `def`
-
-Note: This linter can be disabled with `set_option linter.defProp false`
-warning: OAI/NumberTheory/Beal/JetBounds/Aligned.lean:1118:0: Definition `Nat.Primes.Branch.Match.overlap` is a proposition; use `theorem` instead of `def`
-
-Note: This linter can be disabled with `set_option linter.defProp false`
-⚠ [8977/8986] Built OAI.NumberTheory.Beal.JetBounds.Taper (22s)
-warning: OAI/NumberTheory/Beal/JetBounds/Taper.lean:74:0: Definition `Nat.Primes.Budget.Chart.flat` is a proposition; use `theorem` instead of `def`
-
-Note: This linter can be disabled with `set_option linter.defProp false`
-warning: OAI/NumberTheory/Beal/JetBounds/Taper.lean:87:0: Definition `Nat.Primes.Budget.Chart.area_cool` is a proposition; use `theorem` instead of `def`
-
-Note: This linter can be disabled with `set_option linter.defProp false`
-info: OAI/NumberTheory/Beal/JetBounds/Taper.lean:175:4: Try this:
-  [apply] ring_nf
-  
-  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
-    
-  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
-✖ [8978/8986] Building OAI.M147 (62s)
-trace: .> LEAN_PATH=/home/runner/work/FLTspeedrun/FLTspeedrun/proof-tokens/.lake/packages/Cli/.lake/build/lib/lean:/home/runner/work/FLTspeedrun/FLTspeedrun/proof-tokens/.lake/packages/batteries/.lake/build/lib/lean:/home/runner/work/FLTspeedrun/FLTspeedrun/proof-tokens/.lake/packages/Qq/.lake/build/lib/lean:/home/runner/work/FLTspeedrun/FLTspeedrun/proof-tokens/.lake/packages/aesop/.lake/build/lib/lean:/home/runner/work/FLTspeedrun/FLTspeedrun/proof-tokens/.lake/packages/proofwidgets/.lake/build/lib/lean:/home/runner/work/FLTspeedrun/FLTspeedrun/proof-tokens/.lake/packages/importGraph/.lake/build/lib/lean:/home/runner/work/FLTspeedrun/FLTspeedrun/proof-tokens/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/home/runner/work/FLTspeedrun/FLTspeedrun/proof-tokens/.lake/packages/plausible/.lake/build/lib/lean:/home/runner/work/FLTspeedrun/FLTspeedrun/proof-tokens/.lake/packages/mathlib/.lake/build/lib/lean:/home/runner/work/FLTspeedrun/FLTspeedrun/proof-tokens/.lake/build/lib/lean /home/runner/.elan/toolchains/leanprover--lean4---v4.34.1/bin/lean /home/runner/work/FLTspeedrun/FLTspeedrun/proof-tokens/OAI/M147.lean -o /home/runner/work/FLTspeedrun/FLTspeedrun/proof-tokens/.lake/build/lib/lean/OAI/M147.olean -i /home/runner/work/FLTspeedrun/FLTspeedrun/proof-tokens/.lake/build/lib/lean/OAI/M147.ilean -c /home/runner/work/FLTspeedrun/FLTspeedrun/proof-tokens/.lake/build/ir/OAI/M147.c --setup /home/runner/work/FLTspeedrun/FLTspeedrun/proof-tokens/.lake/build/ir/OAI/M147.setup.json --json
-warning: OAI/M147.lean:27:80: Variable name `D` is not explicitly referenced.
-
-Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
-  [apply] _D
-
-Note: This linter can be disabled with `set_option linter.unusedVariables false`
-warning: OAI/M147.lean:27:82: Variable name `D'` is not explicitly referenced.
-
-Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
-  [apply] _D'
-
-Note: This linter can be disabled with `set_option linter.unusedVariables false`
-warning: OAI/M147.lean:27:87: Variable name `p` is not explicitly referenced.
-
-Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
-  [apply] _p
-
-Note: This linter can be disabled with `set_option linter.unusedVariables false`
-warning: OAI/M147.lean:381:27: `if_pos` has been deprecated: Use `ite_eq_left` instead
-warning: OAI/M147.lean:869:86: Variable name `a` is not explicitly referenced.
-
-Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
-  [apply] _a
-
-Note: This linter can be disabled with `set_option linter.unusedVariables false`
-warning: OAI/M147.lean:872:19: Variable name `a` is not explicitly referenced.
-
-Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
-  [apply] _a
-
-Note: This linter can be disabled with `set_option linter.unusedVariables false`
-warning: OAI/M147.lean:872:23: Variable name `k` is not explicitly referenced.
-
-Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
-  [apply] _k
-
-Note: This linter can be disabled with `set_option linter.unusedVariables false`
-warning: OAI/M147.lean:987:41: Variable name `a` is not explicitly referenced.
-
-Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
-  [apply] _a
-
-Note: This linter can be disabled with `set_option linter.unusedVariables false`
-warning: OAI/M147.lean:1110:68: Variable name `z` is not explicitly referenced.
-
-Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
-  [apply] _z
-
-Note: This linter can be disabled with `set_option linter.unusedVariables false`
-warning: OAI/M147.lean:1357:8: Variable name `a` is not explicitly referenced.
-
-Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
-  [apply] _a
-
-Note: This linter can be disabled with `set_option linter.unusedVariables false`
-warning: OAI/M147.lean:1357:17: Variable name `i` is not explicitly referenced.
-
-Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
-  [apply] _i
-
-Note: This linter can be disabled with `set_option linter.unusedVariables false`
-warning: OAI/M147.lean:1358:8: Variable name `a` is not explicitly referenced.
-
-Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
-  [apply] _a
-
-Note: This linter can be disabled with `set_option linter.unusedVariables false`
-warning: OAI/M147.lean:1358:17: Variable name `i` is not explicitly referenced.
-
-Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
-  [apply] _i
-
-Note: This linter can be disabled with `set_option linter.unusedVariables false`
-warning: OAI/M147.lean:1438:0: Definition `Spectral.Input.Scene.t_pos` is a proposition; use `theorem` instead of `def`
-
-Note: This linter can be disabled with `set_option linter.defProp false`
-error: OAI/M147.lean:1491:4: `grind` failed
-case grind.1
-A₁ K₂ : Type
-q : ℕ
-inst : NFld K₂
-s₁ : Spectral.Input K₂
-inst_1 : Fintype A₁
-z : s₁.Scene
-S₁ : s₁.State q A₁
-g : OAI.NumberTheory.Beal.Rate
-ε : ℝ
-m : ℕ
-C : WindowPrice.TestPrice K₂
-W : FinPlace K₂ → WindowPrice.TestPrice K₂
-h : z.Settled S₁ g ε m «C» «W»
-localVal' : ℝ := S₁.cost «C» (S₁.pureTest z.U z.t)
-v : FinPlace K₂
-T : Cone.Env.Test K₂ S₁.P.env
-ht : ?m.244 v «T»
-change : ℝ
-moved : S₁.cost «C» (S₁.marks + «T») ≤ localVal' + change
-bare : S₁.cost «C» «T» ≤ localVal' - S₁.budget + g.r 40000
-l saving : ℝ
-hn : 0 ≤ l
-hl : l ≤ S₁.top
-shallow_bound : S₁.cost («W» v) (S₁.shallow l) ≤ S₁.capAt l - saving
-x : ℝ
-h_1 :
-  ¬(6 * S₁.P.angle.η * (↑(Fintype.card (((Fin s₁.m ⊕ Fin 2) ⊕ Fin 2) ⊕ (Fin s₁.m ⊕ Fin 2) ⊕ Fin 2)) * S₁.h + ↑tail) +
-          x * S₁.top⁻¹) *
-        l =
-      2 * (s₁.band.len + 3 * S₁.P.angle.η) * l *
-          (↑(Fintype.card (((Fin s₁.m ⊕ Fin 2) ⊕ Fin 2) ⊕ (Fin s₁.m ⊕ Fin 2) ⊕ Fin 2)) * S₁.h + ↑tail) +
-        l * S₁.top⁻¹ *
-          (x -
-            2 * s₁.band.len * S₁.top *
-              (↑(Fintype.card (((Fin s₁.m ⊕ Fin 2) ⊕ Fin 2) ⊕ (Fin s₁.m ⊕ Fin 2) ⊕ Fin 2)) * S₁.h + ↑tail))
-h_2 : S₁.top = 0
-⊢ False
-[grind] Goal diagnostics
-  [facts] Asserted facts
-    [prop] z.Settled S₁ g ε m «C» «W»
-    [prop] S₁.cost «C» (S₁.marks + «T») ≤ S₁.cost «C» (S₁.pureTest z.U z.t) + change
-    [prop] S₁.cost «C» «T» ≤ S₁.cost «C» (S₁.pureTest z.U z.t) - S₁.budget + Real.exp (40000 * g.l)
-    [prop] 0 ≤ l
-    [prop] l ≤ S₁.top
-    [prop] S₁.cost («W» v) (S₁.shallow l) ≤ S₁.capAt l - saving
-    [prop] ¬(6 * S₁.P.angle.η *
-                  (↑(Fintype.card (((Fin s₁.m ⊕ Fin 2) ⊕ Fin 2) ⊕ (Fin s₁.m ⊕ Fin 2) ⊕ Fin 2)) * S₁.h + ↑tail) +
-                x * S₁.top⁻¹) *
-              l =
-            2 * (s₁.band.len + 3 * S₁.P.angle.η) * l *
-                (↑(Fintype.card (((Fin s₁.m ⊕ Fin 2) ⊕ Fin 2) ⊕ (Fin s₁.m ⊕ Fin 2) ⊕ Fin 2)) * S₁.h + ↑tail) +
-              l * S₁.top⁻¹ *
-                (x -
-                  2 * s₁.band.len * S₁.top *
-                    (↑(Fintype.card (((Fin s₁.m ⊕ Fin 2) ⊕ Fin 2) ⊕ (Fin s₁.m ⊕ Fin 2) ⊕ Fin 2)) * S₁.h + ↑tail))
-    [prop] if S₁.top = 0 then S₁.top⁻¹ = 0 else S₁.top * S₁.top⁻¹ = 1
-    [prop] S₁.top = 0
-  [eqc] True propositions
-    [prop] NumberField K₂
-    [prop] S₁.top⁻¹ = 0
-    [prop] S₁.top = 0
-    [prop] l ≤ S₁.top
-    [prop] 0 ≤ l
-    [prop] S₁.cost «C» «T» ≤ S₁.cost «C» (S₁.pureTest z.U z.t) - S₁.budget + Real.exp (40000 * g.l)
-    [prop] S₁.cost «C» (S₁.marks + «T») ≤ S₁.cost «C» (S₁.pureTest z.U z.t) + change
-    [prop] S₁.cost («W» v) (S₁.shallow l) ≤ S₁.capAt l - saving
-    [prop] if S₁.top = 0 then S₁.top⁻¹ = 0 else S₁.top * S₁.top⁻¹ = 1
-    [prop] z.Settled S₁ g ε m «C» «W»
-  [eqc] False propositions
-    [prop] (6 * S₁.P.angle.η *
-                (↑(Fintype.card (((Fin s₁.m ⊕ Fin 2) ⊕ Fin 2) ⊕ (Fin s₁.m ⊕ Fin 2) ⊕ Fin 2)) * S₁.h + ↑tail) +
-              x * S₁.top⁻¹) *
-            l =
-          2 * (s₁.band.len + 3 * S₁.P.angle.η) * l *
-              (↑(Fintype.card (((Fin s₁.m ⊕ Fin 2) ⊕ Fin 2) ⊕ (Fin s₁.m ⊕ Fin 2) ⊕ Fin 2)) * S₁.h + ↑tail) +
-            l * S₁.top⁻¹ *
-              (x -
-                2 * s₁.band.len * S₁.top *
-                  (↑(Fintype.card (((Fin s₁.m ⊕ Fin 2) ⊕ Fin 2) ⊕ (Fin s₁.m ⊕ Fin 2) ⊕ Fin 2)) * S₁.h + ↑tail))
-  [eqc] Equivalence classes
-    [eqc] {S₁.top⁻¹, 0, S₁.top}
-    [eqc] {1,
-        ((6 * S₁.P.angle.η *
-                  (↑(Fintype.card (((Fin s₁.m ⊕ Fin 2) ⊕ Fin 2) ⊕ (Fin s₁.m ⊕ Fin 2) ⊕ Fin 2)) * S₁.h + ↑tail) +
-                x * S₁.top⁻¹) *
-              l -
-            (2 * (s₁.band.len + 3 * S₁.P.angle.η) * l *
-                (↑(Fintype.card (((Fin s₁.m ⊕ Fin 2) ⊕ Fin 2) ⊕ (Fin s₁.m ⊕ Fin 2) ⊕ Fin 2)) * S₁.h + ↑tail) +
-              l * S₁.top⁻¹ *
-                (x -
-                  2 * s₁.band.len * S₁.top *
-                    (↑(Fintype.card (((Fin s₁.m ⊕ Fin 2) ⊕ Fin 2) ⊕ (Fin s₁.m ⊕ Fin 2) ⊕ Fin 2)) * S₁.h + ↑tail)))) *
-          ((6 * S₁.P.angle.η *
-                    (↑(Fintype.card (((Fin s₁.m ⊕ Fin 2) ⊕ Fin 2) ⊕ (Fin s₁.m ⊕ Fin 2) ⊕ Fin 2)) * S₁.h + ↑tail) +
-                  x * S₁.top⁻¹) *
-                l -
-              (2 * (s₁.band.len + 3 * S₁.P.angle.η) * l *
-                  (↑(Fintype.card (((Fin s₁.m ⊕ Fin 2) ⊕ Fin 2) ⊕ (Fin s₁.m ⊕ Fin 2) ⊕ Fin 2)) * S₁.h + ↑tail) +
-                l * S₁.top⁻¹ *
-                  (x -
-                    2 * s₁.band.len * S₁.top *
-                      (↑(Fintype.card (((Fin s₁.m ⊕ Fin 2) ⊕ Fin 2) ⊕ (Fin s₁.m ⊕ Fin 2) ⊕ Fin 2)) * S₁.h + ↑tail))))⁻¹}
-    [eqc] {l * S₁.top⁻¹, l * S₁.top}
-  [cases] Case analyses
-    [cases] [1/2]: if S₁.top = 0 then S₁.top⁻¹ = 0 else S₁.top * S₁.top⁻¹ = 1
-      [cases] source: Initial goal
-  [ematch] E-matching patterns
-    [thm] Set.subset_def: [@LE.le _ _ #1 #0]
-  [cutsat] Assignment satisfying linear constraints
-    [assign] q := 7
-    [assign] g := 8
-    [assign] m := 9
-    [assign] Fintype.card (((Fin s₁.m ⊕ Fin 2) ⊕ Fin 2) ⊕ (Fin s₁.m ⊕ Fin 2) ⊕ Fin 2) := 11
-    [assign] s₁.m := 10
-    [assign] tail := 12
-  [linarith] Linarith assignment for `ℝ`
-    [assign] ε := 2
-    [assign] localVal' := 3
-    [assign] change := 1
-    [assign] l := 0
-    [assign] saving := -1
-    [assign] x := 39
-    [assign] S₁.P.angle.η := 44
-    [assign] s₁.band.len := 55
-    [assign] g.l := 18
-    [assign] Real.exp (40000 * g.l) := 1
-    [assign] z.U := 5
-    [assign] z.t := 6
-    [assign] S₁.top := 0
-    [assign] S₁.budget := 0
-    [assign] S₁.capAt l := 0
-    [assign] S₁.h := 48
-    [assign] S₁.cost «C» «T» := 0
-    [assign] S₁.cost «C» (S₁.marks + «T») := 0
-    [assign] S₁.cost «C» (S₁.pureTest z.U z.t) := 0
-    [assign] S₁.cost («W» v) (S₁.shallow l) := 0
-  [ring] Ring `ℝ`
-    [basis] Basis
-      [_] 2 *
-                  (l * ↑(Fintype.card (((Fin s₁.m ⊕ Fin 2) ⊕ Fin 2) ⊕ (Fin s₁.m ⊕ Fin 2) ⊕ Fin 2)) * S₁.h *
-                      s₁.band.len *
-                    ((6 * S₁.P.angle.η *
-                              (↑(Fintype.card (((Fin s₁.m ⊕ Fin 2) ⊕ Fin 2) ⊕ (Fin s₁.m ⊕ Fin 2) ⊕ Fin 2)) * S₁.h +
-                                ↑tail) +
-                            x * S₁.top⁻¹) *
-                          l -
-                        (2 * (s₁.band.len + 3 * S₁.P.angle.η) * l *
-                            (↑(Fintype.card (((Fin s₁.m ⊕ Fin 2) ⊕ Fin 2) ⊕ (Fin s₁.m ⊕ Fin 2) ⊕ Fin 2)) * S₁.h +
-                              ↑tail) +
-                          l * S₁.top⁻¹ *
-                            (x -
-                              2 * s₁.band.len * S₁.top *
-                                (↑(Fintype.card (((Fin s₁.m ⊕ Fin 2) ⊕ Fin 2) ⊕ (Fin s₁.m ⊕ Fin 2) ⊕ Fin 2)) * S₁.h +
-                                  ↑tail))))⁻¹) +
-                2 *
-                  (l * ↑tail * s₁.band.len *
-                    ((6 * S₁.P.angle.η *
-                              (↑(Fintype.card (((Fin s₁.m ⊕ Fin 2) ⊕ Fin 2) ⊕ (Fin s₁.m ⊕ Fin 2) ⊕ Fin 2)) * S₁.h +
-                                ↑tail) +
-                            x * S₁.top⁻¹) *
-                          l -
-                        (2 * (s₁.band.len + 3 * S₁.P.angle.η) * l *
-                            (↑(Fintype.card (((Fin s₁.m ⊕ Fin 2) ⊕ Fin 2) ⊕ (Fin s₁.m ⊕ Fin 2) ⊕ Fin 2)) * S₁.h +
-                              ↑tail) +
-                          l * S₁.top⁻¹ *
-                            (x -
-                              2 * s₁.band.len * S₁.top *
-                                (↑(Fintype.card (((Fin s₁.m ⊕ Fin 2) ⊕ Fin 2) ⊕ (Fin s₁.m ⊕ Fin 2) ⊕ Fin 2)) * S₁.h +
-                                  ↑tail))))⁻¹) +
-              1 =
-            0
-      [_] S₁.top = 0
-      [_] S₁.top⁻¹ = 0
-info: OAI/M147.lean:1555:4: Try this:
-  [apply] rwa [Spectral.Input.targetL, Spectral.Input.targetR, add_le_add_iff_right,
-    mul_le_mul_iff_right₀ <| Nat.cast_pos.mpr Module.finrank_pos] at this
-warning: OAI/M147.lean:1699:0: Definition `Ultrafilter.Series.Read.Afford.weaken` is a proposition; use `theorem` instead of `def`
-
-Note: This linter can be disabled with `set_option linter.defProp false`
-info: OAI/M147.lean:1925:2: Try this:
-  [apply] ring_nf
-  
-  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
-    
-  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
-⚠ [8983/8986] Built OAI.M203 (34s)
-warning: OAI/M203.lean:261:0: Definition `FinPlace.ScaledModel.Project.pull_push` is a proposition; use `theorem` instead of `def`
-
-Note: This linter can be disabled with `set_option linter.defProp false`
-warning: OAI/M203.lean:264:0: Definition `FinPlace.ScaledModel.Project.len_push` is a proposition; use `theorem` instead of `def`
-
-Note: This linter can be disabled with `set_option linter.defProp false`
-warning: OAI/M203.lean:282:0: Definition `FinPlace.ScaledModel.Project.tracks` is a proposition; use `theorem` instead of `def`
-
-Note: This linter can be disabled with `set_option linter.defProp false`
-warning: OAI/M203.lean:439:2: Unused tactic linter: `rw [] at this` does nothing
-
-Note: This linter can be disabled with `set_option linter.unusedTactic false`
-warning: OAI/M203.lean:503:85: Variable name `j` is not explicitly referenced.
-
-Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
-  [apply] _j
-
-Note: This linter can be disabled with `set_option linter.unusedVariables false`
-warning: OAI/M203.lean:512:43: Variable name `j` is not explicitly referenced.
-
-Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
-  [apply] _j
-
-Note: This linter can be disabled with `set_option linter.unusedVariables false`
-info: OAI/M203.lean:551:2: Try this:
-  [apply] ring_nf
-  
-  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
-    
-  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
-warning: OAI/M203.lean:553:15: Variable name `j` is not explicitly referenced.
-
-Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
-  [apply] _j
-
-Note: This linter can be disabled with `set_option linter.unusedVariables false`
-⚠ [8984/8986] Built OAI.M205 (54s)
-warning: OAI/M205.lean:219:88: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
-
-Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
-warning: OAI/M205.lean:376:0: Definition `Nat.Primes.Budget.Strip.On.le` is a proposition; use `theorem` instead of `def`
-
-Note: This linter can be disabled with `set_option linter.defProp false`
-warning: OAI/M205.lean:381:0: Definition `Nat.Primes.Budget.Strip.On.tilt_le` is a proposition; use `theorem` instead of `def`
-
-Note: This linter can be disabled with `set_option linter.defProp false`
-warning: OAI/M205.lean:395:0: Definition `Jets.ample_energy` is a proposition; use `theorem` instead of `def`
-
-Note: This linter can be disabled with `set_option linter.defProp false`
-warning: OAI/M205.lean:720:43: Variable name `σ` is not explicitly referenced.
-
-Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
-  [apply] _σ
-
-Note: This linter can be disabled with `set_option linter.unusedVariables false`
-warning: OAI/M205.lean:895:0: automatically included section variable(s) unused in theorem `Nat.Primes.Fontaine.dualEv_incl`:
-  [IsGalois ℚ K₁]
-consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
-  omit [IsGalois ℚ K₁] in theorem ...
-
-Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
-warning: OAI/M205.lean:897:0: automatically included section variable(s) unused in theorem `Nat.Primes.Fontaine.dualEv_const`:
-  [IsGalois ℚ K₁]
-consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
-  omit [IsGalois ℚ K₁] in theorem ...
-
-Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
-warning: OAI/M205.lean:928:26: `TensorProduct.induction_on` has been deprecated: Use `TensorProduction.inductionOn` instead
-warning: OAI/M205.lean:1119:0: Definition `Ultrafilter.Series.World.Gets.mono` is a proposition; use `theorem` instead of `def`
-
-Note: This linter can be disabled with `set_option linter.defProp false`
-warning: OAI/M205.lean:1135:2: try 'simp' instead of 'simpa'
-
-Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
-info: OAI/M205.lean:1572:2: Try this:
-  [apply] rwa [Band.hi_scale, mul_assoc, mul_comm D.hi, hk.inv_mul_le_iff₀]
-Some required targets logged failures:
-- OAI.M147
-error: build failed
