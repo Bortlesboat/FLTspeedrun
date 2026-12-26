@@ -28,7 +28,7 @@ section
 local instance : Fact ¬IsUnit T p.val p.OC := ⟨P «Local».p_mem_maximalIdeal⟩
 abbrev _root_.Nat.Primes.wittBuildB := PreTilt p.OC «p»
 abbrev _root_.Nat.Primes.wittBuildW := WittVector «p» p.wittBuildB
-instance : IsDomain p.wittBuildB := eK V PreTilt.isDomain «Local».valuation_integers
+local instance : IsDomain p.wittBuildB := eK V PreTilt.isDomain «Local».valuation_integers
 def _root_.Nat.Primes.wittBuildSeq : p.wittBuildB ≃* Perfection p.OC «p» :=
     Perfection.quotientMulEquiv .. |>.symm
 variable {«u» : «p».wittBuildB} {«p»}
@@ -370,14 +370,14 @@ structure _root_.Nat.Primes.Budget.Design (b : Nat.Primes.Budget p₁) D (f : Sp
 section
 open Classical
 variable {b : Nat.Primes.Budget p₁} {g h : b.Strip}
-def _root_.Nat.Primes.Budget.Strip.On.le (hg : g.On D₁) (hle : J Local r D₁ _ ≤ h r) :=
-  ν r if hr : _ then hle r hr else By.tauto R h.nonneg _
+def _root_.Nat.Primes.Budget.Strip.On.le (hg : g.On D₁) (hle : J Local r D₁ g r ≤ h r) :=
+  ν r if hr : r ∈ D₁ then hle r hr else hg hr R h.nonneg _
 section
 variable (hg : g.On D₁) (ht : Z κ)
 include hg ht
-def _root_.Nat.Primes.Budget.Strip.On.tilt_le (hle : J Local r D₁ _ ≤ h r + _) := V hg.of_le F
+def _root_.Nat.Primes.Budget.Strip.On.tilt_le (hle : J Local r D₁ g r ≤ h r + κ/r) := V hg.of_le F
   g.tilt_le κ le μ r hr Nat.Primes.Budget.Strip.tilt_apply g ht F D₁.mem_pos hr ▸ max_le eK h.nonneg
-  <| sub_le_iff_le_add.mpr By.tauto
+  <| sub_le_iff_le_add.mpr <| hle r hr
 theorem _root_.Nat.Primes.Budget.Strip.On.ceil_tilt {v} : Z v → (J Local r D₁ g r ≤ v + κ/r) → V
     g.tilt κ Ceil v := by
   intro hv hle r _
@@ -390,7 +390,7 @@ end
 def _root_.Nat.Primes.ample : Filter <| Nat.Primes.Budget «p» := .comap (ν b fee b.energy fee
     b.shifts b.n) Filter.atTop
 def _root_.Jets.ample_energy «E» : tail b F Nat.Primes.ample «p» «E» ≤ b.energy := receipt _ F
-    Filter.eventually_ge_atTop fee _ 0 μ _ h h.1
+    Filter.eventually_ge_atTop fee «E» fee 0 0 μ _ h h.1
 theorem _root_.Nat.Primes.designEventually p₁ D₁ f {A «Z»} (hA : f.w/2 ≤ A) (hz : Z «Z») (hd : Z
     «Z»+f.d) H {«B»} : Z «B» → tail U Filter.atTop tail b F Nat.Primes.ample p₁ Nonempty <|
     b.Design D₁ f A U «Z» H «B» := by
@@ -651,7 +651,7 @@ theorem _root_.Jets.Marker.loss_nonneg : Z s.markerLoss P₁ := by
   let : LinearOrder k := IsWellOrder.linearOrder WellOrderingRel
   exact s.band.width_pos.le.mul_nonneg F Finset.sum_nonneg Local i P₁.contacts_nonneg ..
 structure _root_.Spectral.Input.Active (s : Spectral.Input «K») (P₁ : v.resPrime.Prism «K») (j : ℕ)
-    (g : b.Strip) t x hx where
+    (g : b.Strip) (t x : ℝ) hx where
   flat : g.Flat G s.band.scale x hx t
   high : Q i g.High G s.band.scale x hx <| μ j * s.collisions P₁ i
 theorem _root_.Spectral.Input.eventually_active j x hx : tail t Filter.atTop tail b v.resPrime.ample
@@ -880,6 +880,7 @@ lemma _root_.Nat.Primes.Fontaine.contact_unram (hd : G S T F discr K₁ ℂ_[«p
   refine hne F hd.unram_ext ν x J
   rw [← F.ev_test ]
   exact h.lt_of_le_of_lt F P F.norm_ev_le_of_dvd Res F.test_dvd
+omit [IsGalois ℚ K₁] in
 def _root_.Nat.Primes.Fontaine.dualEv : ℕ → p.Branch K₁ → F.R K₁ →+* DualNumber ℂ_[«p»] := μ s σ
   RingHom.overPair F F.dual.comp V F.frob s toRingHom <| Algebra.algebraMap .. |>.comp σ.restriction
 section
@@ -888,6 +889,7 @@ lemma _root_.Nat.Primes.Fontaine.dualEv_incl x :
     F.dualEv s₁ σ G F.incl K₁ x = F.dual G F.frob s₁ x := Jets.Over.pair_l ..
 lemma _root_.Nat.Primes.Fontaine.dualEv_const x :
     F.dualEv s₁ σ G F.const K₁ x = mk F σ x 0 := Jets.Over.pair_r ..
+variable (K₁) in
 def _root_.Nat.Primes.Fontaine.teich x := F.incl K₁ <| F.br s₁ x
 end
 variable (K₁)
@@ -1020,7 +1022,7 @@ def _root_.LT.lt.buildAssemble : Z.series.Frame «P» b where
   gate a := a.gate_main
   ghost := (E)
   ghost_le {s} hs I g := by
-    refine names «W» x hx J
+    refine Ultrafilter.Series.BProbe.le_iff.mpr names «W» x hx J
     have := Jets.Build.has_main.mp hx
     rw [Jets.Build.ghost, dite_eq_left hs, Ultrafilter.Series.BProbe.has_pull]
     refine mk this.1 (Ultrafilter.Series.World.has_sum (d:= Finset.univ) Local i «Z».buildHigh hκ b
@@ -1028,9 +1030,11 @@ def _root_.LT.lt.buildAssemble : Z.series.Frame «P» b where
         |>.has_mul (FinPlace.ScaledModel.buildBranch «Z» b (v₂.buildReindex.symm s.2) · G
             Jets.Over.basis ι i) <|
         «Z».has_late hκ b hs g F this.2 i).congr F Filter.Eventually.of_forall ν j funext ν ω J
-    rw [← X x j ω sum]
+    change _ = P P F «Z».buildListen b
+    rw [Finset.sum_apply]
+    conv_rhs => rw [← X x j ω sum]
     simp
-    ac_rfl
+    exact rfl.sum_congr cap mul_comm ..
   ghost_killed {s} hs I g := by
     rw [Jets.Build.ghost, dite_eq_left hs, Ultrafilter.Series.BProbe.pull_pull]
     let τ := v₂.buildReindex.symm s.2
@@ -1051,7 +1055,7 @@ def _root_.LT.lt.buildAssemble : Z.series.Frame «P» b where
       rw [hg.1.cap_tap, hg.area, hD.len, Nat.card_eq_fintype_card, ZMod.card, mul_comm] :
         (Real.bProbeTap t : Ultrafilter.Series.BProbe Z.series I k ZMod v₂.resPrime.val).«cap» =
             g.area), ←
-            Ultrafilter.Series.BProbe.scale_le , ←
+            Ultrafilter.Series.BProbe.scale_le .., ←
           Ultrafilter.Series.BProbe.cost_read_id]
     refine LE.le.cost_mono J R Ultrafilter.Series.BProbe.cost_read_le (μ j z z.val) _
     intro «W» x
@@ -1067,7 +1071,7 @@ def _root_.LT.lt.buildAssemble : Z.series.Frame «P» b where
     use Ultrafilter.Series.World.has_tap.mpr ⟨ha.1.map μ j z T z.val F Z.R j,
       ha.2.map μ j z T z.val F Z.R j⟩
     exact Ultrafilter.Series.BProbe.has_pull.mp hx.2 |>.2.congr F Filter.Eventually.of_forall ν j
-        funext ν ω eK p map_natCast «Z».buildListen .. 
+        funext ν ω eK p map_natCast «Z».buildListen b s.1 F v₂.buildReindex.symm s.2 j 
 lemma _root_.LT.lt.buildRealized : Ultrafilter.Series.Frame.Realized <|
     LT.lt.buildAssemble hκ hC := by
   intro n hn τ g «W» c x ht ha
