@@ -38,3 +38,4 @@ OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Envelope/Close.lean 90/119 comm
 OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Envelope/Close.lean 100/119 commands 13158 -> 13012 (146) 412s {'pattern let': 86, 'fold typed': 17, 'join': 4, 'have small': 12, 'fold plain': 10, 'this': 2, 'bullet': 2, 'pattern obtain': 8, 'pattern intro': 7}
 OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Envelope/Close.lean 110/119 commands 13849 -> 13696 (153) 412s {'pattern let': 86, 'fold typed': 17, 'join': 4, 'have small': 12, 'fold plain': 10, 'this': 2, 'bullet': 2, 'pattern obtain': 8, 'pattern intro': 7}
 OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Envelope/Close.lean memory 2.3 free 12.6 hung 0 at 437s
+OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Envelope/Close.lean memory 2.4 free 12.7 hung 0 at 557s
