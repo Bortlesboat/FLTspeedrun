@@ -1,50 +1,7 @@
 pkill: killing pid 868 failed: Operation not permitted
 pkill: killing pid 1284 failed: Operation not permitted
-6s warning: OAI/NumberTheory/Beal/WindowPrice/Recession.lean:93:4: Overlapping instance parameters in `Cone.Env.Mux.Schedule.Run.protocol`:
-6s 
-BUILD OK 6 s
-lean says: /mnt/w/cmd/Golf.lean:73:80: error: Nested action `← m.data.toString` must be nested inside a `do` expression.
-Traceback (most recent call last):
-  File "/mnt/w/cmd/gdrun.py", line 12, in <module>
-    w = golf.Worker(rel, threads=int(os.environ.get('GOLF_THREADS', '2')), path=os.path.abspath(src))
-        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/mnt/w/cmd/golf.py", line 102, in __init__
-    assert self.info and self.info["op"] == "loaded", self.info
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-AssertionError: None
-lean says: /mnt/w/cmd/Golf.lean:73:80: error: Nested action `← m.data.toString` must be nested inside a `do` expression.
-Traceback (most recent call last):
-  File "/mnt/w/cmd/gdrun.py", line 12, in <module>
-    w = golf.Worker(rel, threads=int(os.environ.get('GOLF_THREADS', '2')), path=os.path.abspath(src))
-        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/mnt/w/cmd/golf.py", line 102, in __init__
-    assert self.info and self.info["op"] == "loaded", self.info
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-AssertionError: None
-lean says: /mnt/w/cmd/Golf.lean:73:80: error: Nested action `← m.data.toString` must be nested inside a `do` expression.
-Traceback (most recent call last):
-  File "/mnt/w/cmd/gdrun.py", line 12, in <module>
-    w = golf.Worker(rel, threads=int(os.environ.get('GOLF_THREADS', '2')), path=os.path.abspath(src))
-        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/mnt/w/cmd/golf.py", line 102, in __init__
-    assert self.info and self.info["op"] == "loaded", self.info
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-AssertionError: None
-lean says: /mnt/w/cmd/Golf.lean:73:80: error: Nested action `← m.data.toString` must be nested inside a `do` expression.
-Traceback (most recent call last):
-  File "/mnt/w/cmd/gdrun.py", line 12, in <module>
-    w = golf.Worker(rel, threads=int(os.environ.get('GOLF_THREADS', '2')), path=os.path.abspath(src))
-        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/mnt/w/cmd/golf.py", line 102, in __init__
-    assert self.info and self.info["op"] == "loaded", self.info
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-AssertionError: None
-lean says: /mnt/w/cmd/Golf.lean:73:80: error: Nested action `← m.data.toString` must be nested inside a `do` expression.
-Traceback (most recent call last):
-  File "/mnt/w/cmd/gdrun.py", line 12, in <module>
-    w = golf.Worker(rel, threads=int(os.environ.get('GOLF_THREADS', '2')), path=os.path.abspath(src))
-        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/mnt/w/cmd/golf.py", line 102, in __init__
-    assert self.info and self.info["op"] == "loaded", self.info
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-AssertionError: None
+3s warning: OAI/NumberTheory/Beal/WindowPrice/Recession.lean:93:4: Overlapping instance parameters in `Cone.Env.Mux.Schedule.Run.protocol`:
+3s 
+BUILD OK 3 s
+OAI/M208.lean: loaded in 26s, 216 commands, errors 0
+OAI/M208.lean memory 2.2 free 12.7 hung 0 at 30s
