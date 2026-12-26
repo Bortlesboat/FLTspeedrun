@@ -25,3 +25,5 @@ OAI/M151.lean 100/101 commands 3628 -> 3550 (78) 1283s {'header': 32, 'proof': 4
 OAI/M151.lean searched 101 of 101 commands: 3637 -> 3559 (78) in 1283s gain {'header': 32, 'proof': 4, 'hint grind': 7, 'span': 22, 'header proof': 4, 'hint simpa': 9} undone {'span': 1}
     {'full': 29918, 'full ms': 5922932, 'local': 10883, 'local ms': 877983, 'span ok': 69, 'span': 35406, 's header': 1597, 'search': 114, 'search ms': 365410, 's closers': 1687, 's spans': 235, 'tclose': 1364, 'tclose ms': 69334, 's proofs': 47, 's drop': 39, 'span full no': 41, 'header unusable': 1, 'undone': 1, 'proof hit': 4}
 OAI/M151.lean part 0 of 1 finished
+OAI/M178.lean: loaded in 83s, 238 commands, errors 0
+OAI/M178.lean memory 2.6 free 12.3 hung 0 at 87s
