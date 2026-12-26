@@ -17,3 +17,4 @@ OAI/M147.lean memory 5.4 free 9.4 hung 0 at 1505s
 OAI/M147.lean 10/82 commands 2321 -> 2243 (78) 1610s {'span': 63, 'proof': 6, 'header': 11, 'hint grind': 5, 'close norm_cast': 1}
 OAI/M147.lean memory 5.5 free 9.4 hung 0 at 1625s
 OAI/M147.lean memory 5.4 free 9.4 hung 0 at 1745s
+OAI/M147.lean 20/82 commands 3039 -> 2947 (92) 1826s {'span': 63, 'proof': 6, 'header': 16, 'hint grind': 5, 'close norm_cast': 1}
