@@ -3,3 +3,8 @@ pkill: killing pid 1385 failed: Operation not permitted
 kept a copy 0 s
 files changed  12 files changed, 1059 insertions(+), 1475 deletions(-) tokens 572162 -> 567303 4859
 15s ✔ [8924/8983] Built FLT.Terms (11s)
+86s ⚠ [8925/8983] Built OAI.NumberTheory.Beal.Mean.Refine (70s)
+88s ⚠ [8926/8983] Built OAI.NumberTheory.Transcendence.Shared.SpectralBooks.Fermion (72s)
+95s ⚠ [8927/8983] Built OAI.NumberTheory.ExtendedRiemannHypothesis.Price.Arch (79s)
+102s ⚠ [8928/8983] Built OAI.NumberTheory.Transcendence.Tensor.WireGeometry.Comparison (86s)
+114s ⚠ [8929/8983] Built OAI.NumberTheory.Beal.Cone.PriceModel (19s)
