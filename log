@@ -16,3 +16,6 @@ files changed  64 files changed, 16756 insertions(+), 18033 deletions(-) tokens 
 3s warning: OAI/NumberTheory/Beal/WindowPrice/Recession.lean:93:4: Overlapping instance parameters in `Cone.Env.Mux.Schedule.Run.protocol`:
 3s 
 40s ⚠ [8984/8986] Built OAI.M278 (36s)
+78s ⚠ [8985/8986] Built OAI.NumberTheory.Beal.SpectralBound.Inequality (37s)
+111s ✔ [8986/8986] Built FLT (32s)
+BUILD OK 111 s
