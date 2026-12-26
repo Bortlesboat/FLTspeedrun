@@ -1,2 +1,12 @@
 pkill: killing pid 864 failed: Operation not permitted
 pkill: killing pid 1248 failed: Operation not permitted
+OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Arch.lean round 0 tokens 21941 -> 21688 (253) errors 76 changed 34 bad 56 lines 3 63s {'ok': 480, 'kept': 76, 'sections dropped': 28, 'types dropped': 5, 'merged': 59, 'from headers': 159, 'shared names': 4, 'name lost': 6, 'swapped local names': 8}
+     line 659 <variable (H)> Failed to infer type of binder `H`
+     line 551 <Y₁} {T₁ T' : S'' → K₁} {U₁ V₂}> Failed to infer type of binder `V₂`
+     line 529 <variable {S' g}> Failed to infer type of binder `g`
+     4 L0 lemma _root_.Nat.prime_one_lt : 1 < T «p» ℝ := by  :: << T p₁ ℝ := by exact_mod_cast h.out.one_lt> Unknown identifier `h.out.one_lt`
+     101 L0 lemma _root_.FinPlace.abv_eq_one_iff : v.abv x = 1 :: <bv_eq_one_iff : v.abv x = 1 ↔ x ∉ v.asIdeal := by> failed to synthesize instance of type class   Membership «J» (Ideal (𝓞 «J»))  Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command
+     111 L0 lemma _root_.FinPlace.isEquiv_iff {«w» : AbsoluteV :: <x ∈ v.asIdeal ↔ «w» x < 1 := by> unsolved goals case this J : Type u_2 inst✝ : NFld «J» v : FinPlace «J» w : AbsoluteValue «J» ℝ hw : IsNonarchimedean ⇑«w» h : ∀ (x : 𝓞 «J»), x ∈ v.asIdeal ↔ «w» ↑x < 1 x : «J» hx : v.abv x < 1 a : 𝓞 
+     139 L0 lemma _root_.Nat.PPlace.card_fiber «F» [NormedFiel :: <lemma _root_.Nat.PPlace.card_fiber «F» [Normed> declaration uses `sorry`
+     395 L0 lemma _root_.Real.Radial.integrable_of_support : s :: <let mk «M» hM := hf.bdd> Unknown identifier `hf.bdd`
+     396 L0 lemma _root_.Real.Radial.integrable (hμ : J OVal l :: <let receipt l hl h := hf.lower> Unknown identifier `hf.lower`
