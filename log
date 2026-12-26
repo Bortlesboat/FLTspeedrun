@@ -2,3 +2,7 @@ pkill: killing pid 864 failed: Operation not permitted
 pkill: killing pid 1248 failed: Operation not permitted
 files changed  64 files changed, 16757 insertions(+), 18034 deletions(-) tokens 584875 -> 566768 18107
 12s ✔ [8927/8986] Built FLT.Terms (8.1s)
+64s ⚠ [8928/8986] Built OAI.NumberTheory.Beal.Mean.Refine (52s)
+67s ⚠ [8929/8986] Built OAI.NumberTheory.Transcendence.Shared.SpectralBooks.Fermion (55s)
+70s ⚠ [8930/8986] Built OAI.NumberTheory.ExtendedRiemannHypothesis.Price.Arch (58s)
+75s ⚠ [8931/8986] Built OAI.NumberTheory.Transcendence.Tensor.WireGeometry.Comparison (63s)
