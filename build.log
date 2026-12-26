@@ -2764,3 +2764,264 @@ info: OAI/M147.lean:1925:2: Try this:
   The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
     
   Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+✖ [8981/8986] Building OAI.M274 (41s)
+trace: .> LEAN_PATH=/home/runner/work/FLTspeedrun/FLTspeedrun/proof-tokens/.lake/packages/Cli/.lake/build/lib/lean:/home/runner/work/FLTspeedrun/FLTspeedrun/proof-tokens/.lake/packages/batteries/.lake/build/lib/lean:/home/runner/work/FLTspeedrun/FLTspeedrun/proof-tokens/.lake/packages/Qq/.lake/build/lib/lean:/home/runner/work/FLTspeedrun/FLTspeedrun/proof-tokens/.lake/packages/aesop/.lake/build/lib/lean:/home/runner/work/FLTspeedrun/FLTspeedrun/proof-tokens/.lake/packages/proofwidgets/.lake/build/lib/lean:/home/runner/work/FLTspeedrun/FLTspeedrun/proof-tokens/.lake/packages/importGraph/.lake/build/lib/lean:/home/runner/work/FLTspeedrun/FLTspeedrun/proof-tokens/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/home/runner/work/FLTspeedrun/FLTspeedrun/proof-tokens/.lake/packages/plausible/.lake/build/lib/lean:/home/runner/work/FLTspeedrun/FLTspeedrun/proof-tokens/.lake/packages/mathlib/.lake/build/lib/lean:/home/runner/work/FLTspeedrun/FLTspeedrun/proof-tokens/.lake/build/lib/lean /home/runner/.elan/toolchains/leanprover--lean4---v4.34.1/bin/lean /home/runner/work/FLTspeedrun/FLTspeedrun/proof-tokens/OAI/M274.lean -o /home/runner/work/FLTspeedrun/FLTspeedrun/proof-tokens/.lake/build/lib/lean/OAI/M274.olean -i /home/runner/work/FLTspeedrun/FLTspeedrun/proof-tokens/.lake/build/lib/lean/OAI/M274.ilean -c /home/runner/work/FLTspeedrun/FLTspeedrun/proof-tokens/.lake/build/ir/OAI/M274.c --setup /home/runner/work/FLTspeedrun/FLTspeedrun/proof-tokens/.lake/build/ir/OAI/M274.setup.json --json
+warning: OAI/M274.lean:91:35: Variable name `σ` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _σ
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: OAI/M274.lean:91:37: Variable name `a` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _a
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+error: OAI/M274.lean:122:4: `grind` failed
+case grind.1.1
+K : Type
+inst : NFld «K»
+q : ℕ
+A J : Type
+inst_1 : Fintype A
+inst_2 : DecidableEq A
+inst_3 : Fintype «J»
+s : Nat.SweepData «K» q A «J»
+g : OAI.NumberTheory.Beal.Rate
+ι : Type
+u : Ultrafilter ι
+inst_4 : Fact ¬CountableInterFilter ↑«u»
+L : «u».Series
+v : FinPlace «K»
+hs : s.Valid g
+hp : g.PrimeOK v
+d R : ℝ
+hd : g.r 10 + 1 ≤ d
+hdr : d ≤ «R»
+hr : 2 * g.r 510000 ≤ «R»
+hEnt : Real.SweepEntropy «K» d
+this_1 : ℝ := d * g.r 12000 * «R» * Real.exp (-d / 4)
+i : Fin q
+h : i ∈ Finset.univ
+a : A
+this : (s.P.leaf a).width ∈ Set.Icc (g.r 490000) (g.r 510000) := hs.width a
+h_1 : 2 * (s.P.leaf a).width ∉ Set.Icc 0 «R»
+h_2 : ¬0 ≤ 2 * (s.P.leaf a).width
+h_3 : 490000 * g.l = 510000 * g.l
+⊢ False
+[grind] Goal diagnostics
+  [facts] Asserted facts
+    [prop] Fact ¬CountableInterFilter ↑«u»
+    [prop] s.Valid g
+    [prop] g.PrimeOK v
+    [prop] Real.exp (10 * g.l) + 1 ≤ d
+    [prop] d ≤ «R»
+    [prop] 2 * Real.exp (510000 * g.l) ≤ «R»
+    [prop] Real.SweepEntropy «K» d
+    [prop] i ∈ Finset.univ
+    [prop] (s.P.leaf a).width ∈ Set.Icc (Real.exp (490000 * g.l)) (Real.exp (510000 * g.l))
+    [prop] 2 * (s.P.leaf a).width ∉ Set.Icc 0 «R»
+    [prop] i ∈ Finset.univ
+    [prop] (2 * (s.P.leaf a).width ∈ Set.Icc 0 «R») = (0 ≤ 2 * (s.P.leaf a).width ∧ 2 * (s.P.leaf a).width ≤ «R»)
+    [prop] ((s.P.leaf a).width ∈ Set.Icc (Real.exp (490000 * g.l)) (Real.exp (510000 * g.l))) =
+          (Real.exp (490000 * g.l) ≤ (s.P.leaf a).width ∧ (s.P.leaf a).width ≤ Real.exp (510000 * g.l))
+    [prop] ¬0 ≤ 2 * (s.P.leaf a).width
+    [prop] 490000 * g.l = 510000 * g.l
+  [eqc] True propositions
+    [prop] Fact ¬CountableInterFilter ↑«u»
+    [prop] NumberField «K»
+    [prop] 10 * g.l = 490000 * g.l
+    [prop] 10 * g.l = 510000 * g.l
+    [prop] 490000 * g.l = 510000 * g.l
+    [prop] Real.SweepEntropy «K» d
+    [prop] d ≤ «R»
+    [prop] Real.exp (10 * g.l) + 1 ≤ d
+    [prop] 2 * Real.exp (510000 * g.l) ≤ «R»
+    [prop] g.PrimeOK v
+    [prop] (s.P.leaf a).width ∈ Set.Icc (Real.exp (490000 * g.l)) (Real.exp (510000 * g.l))
+    [prop] i ∈ Finset.univ
+    [prop] s.Valid g
+    [prop] Real.exp (490000 * g.l) ≤ (s.P.leaf a).width ∧ (s.P.leaf a).width ≤ Real.exp (510000 * g.l)
+    [prop] ((s.P.leaf a).width ∈ Set.Icc (Real.exp (490000 * g.l)) (Real.exp (510000 * g.l))) =
+          (Real.exp (490000 * g.l) ≤ (s.P.leaf a).width ∧ (s.P.leaf a).width ≤ Real.exp (510000 * g.l))
+    [prop] (2 * (s.P.leaf a).width ∈ Set.Icc 0 «R») = (0 ≤ 2 * (s.P.leaf a).width ∧ 2 * (s.P.leaf a).width ≤ «R»)
+    [prop] Real.exp (490000 * g.l) ≤ (s.P.leaf a).width
+    [prop] (s.P.leaf a).width ≤ Real.exp (510000 * g.l)
+    [prop] 2 * (s.P.leaf a).width ≤ «R»
+  [eqc] False propositions
+    [prop] 2 * (s.P.leaf a).width ∈ Set.Icc 0 «R»
+    [prop] 0 ≤ 2 * (s.P.leaf a).width ∧ 2 * (s.P.leaf a).width ≤ «R»
+    [prop] 0 ≤ 2 * (s.P.leaf a).width
+  [eqc] Equivalence classes
+    [eqc] {g.l, 0, 10 * g.l, 490000 * g.l, 510000 * g.l}
+    [eqc] {Real.exp (10 * g.l), Real.exp (490000 * g.l), Real.exp (510000 * g.l), (s.P.leaf a).width}
+    [eqc] {-1 • «R» + (2 • Real.exp (510000 * g.l) + 0 • One.one), -1 • «R» + (2 • (s.P.leaf a).width + 0 • One.one)}
+    [eqc] {-1 • Real.exp (10 * g.l) + (1 • Real.exp (510000 * g.l) + 0 • One.one),
+        -1 • Real.exp (510000 * g.l) + (1 • Real.exp (490000 * g.l) + 0 • One.one),
+        -1 • Real.exp (510000 * g.l) + (1 • (s.P.leaf a).width + 0 • One.one),
+        -1 • (s.P.leaf a).width + (1 • Real.exp (490000 * g.l) + 0 • One.one)}
+    [eqc] {-1 • Real.exp (490000 * g.l) + 0 • One.one,
+        -1 • Real.exp (510000 * g.l) + 0 • One.one,
+        -1 • (s.P.leaf a).width + 0 • One.one}
+    [eqc] {1 • Real.exp (10 * g.l) + (-1 • Real.exp (510000 * g.l) + 0 • One.one),
+        1 • Real.exp (510000 * g.l) + (-1 • Real.exp (490000 * g.l) + 0 • One.one),
+        1 • Real.exp (510000 * g.l) + (-1 • (s.P.leaf a).width + 0 • One.one)}
+    [eqc] {1 • Real.exp (510000 * g.l) + 0 • One.one,
+        1 • Real.exp (490000 * g.l) + 0 • One.one,
+        1 • (s.P.leaf a).width + 0 • One.one}
+    [eqc] {2 • Real.exp (510000 * g.l) + 0 • One.one, 2 • (s.P.leaf a).width + 0 • One.one}
+    [eqc] {2 * Real.exp (510000 * g.l), 2 * (s.P.leaf a).width}
+    [eqc] {-1 • Real.exp (10 * g.l),
+        -1 • Real.exp (490000 * g.l),
+        -1 • Real.exp (510000 * g.l),
+        -1 • (s.P.leaf a).width}
+    [eqc] {1 • Real.exp (10 * g.l), 1 • Real.exp (510000 * g.l), 1 • Real.exp (490000 * g.l), 1 • (s.P.leaf a).width}
+    [eqc] {2 • Real.exp (510000 * g.l), 2 • (s.P.leaf a).width}
+  [cases] Case analyses
+    [cases] [1/2]: 0 ≤ 2 * (s.P.leaf a).width ∧ 2 * (s.P.leaf a).width ≤ «R»
+      [cases] source: E-matching `Set.mem_Icc`
+    [cases] [1/2]: 490000 * g.l = 510000 * g.l
+      [cases] source: Model-based theory combination at argument #0 of
+            Real.exp (490000 * g.l)
+          and
+            Real.exp (510000 * g.l)
+  [ematch] E-matching patterns
+    [thm] Set.subset_def: [@LE.le _ _ #1 #0]
+    [thm] Inclusion.IntervalDyadicReal.mem_iff_mem_map: [@Membership.mem `[ℝ] `[Inclusion.Interval
+           Dyadic] `[Inclusion.instMembershipOfToSet] #0 #1]
+    [thm] Inclusion.Interval.mem_def: [@Membership.mem #3 (Inclusion.Interval _) _ #0 #1]
+    [thm] Multiset.mem_add: [@Membership.mem #3 _ _ (@HAdd.hAdd _ _ _ _ #1 #0) #2]
+    [thm] Multiset.notMem_zero: [@Membership.mem #1 _ _ (@OfNat.ofNat _ `[0] _) #0]
+    [thm] Finset.subset_iff: [@LE.le (Finset #2) _ #1 #0]
+    [thm] Finset.mem_univ: [@Membership.mem #2 (Finset _) _ (@Finset.univ _ #1) #0]
+    [thm] Set.mem_Icc: [@Membership.mem #4 _ _ (@Set.Icc _ #3 #2 #1) #0]
+    [thm] OAI.NumberTheory.Beal.Rate.r_pos: [Real.exp (@HMul.hMul `[ℝ] `[ℝ] `[ℝ] `[instHMul] (@IntCast.intCast `[ℝ] `[Real.instIntCast] #0) (OAI.NumberTheory.Beal.Rate.l #1))]
+  [cutsat] Assignment satisfying linear constraints
+    [assign] q := 3
+    [assign] g := 4
+  [linarith] Linarith assignment for `ℝ`
+    [assign] d := 1
+    [assign] «R» := 2
+    [assign] this_1 := 22
+    [assign] g.l := 0
+    [assign] Real.exp (10 * g.l) := -1
+    [assign] Real.exp (490000 * g.l) := -1
+    [assign] Real.exp (510000 * g.l) := -1
+    [assign] (s.P.leaf a).width := -1
+  [ring] Ring `ℝ`
+    [basis] Basis
+      [_] g.l = 0
+      [_] Real.exp (10 * g.l) + -1 * Real.exp (490000 * g.l) = 0
+      [_] Real.exp (510000 * g.l) + -1 * Real.exp (490000 * g.l) = 0
+      [_] (s.P.leaf a).width + -1 * Real.exp (490000 * g.l) = 0
+[grind] Diagnostics
+  [thm] E-Matching instances
+    [thm] Set.mem_Icc ↦ 2
+    [thm] Finset.mem_univ ↦ 1
+info: OAI/M274.lean:499:6: Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+warning: OAI/M274.lean:225:27: This simp argument is unused:
+  hg'
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [y, hg]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: OAI/M274.lean:522:49: This simp argument is unused:
+  Finset.sum_div
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Finset.mul_sum, Nat.Leaf.width]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+✖ [8982/8986] Building OAI.M278 (65s)
+trace: .> LEAN_PATH=/home/runner/work/FLTspeedrun/FLTspeedrun/proof-tokens/.lake/packages/Cli/.lake/build/lib/lean:/home/runner/work/FLTspeedrun/FLTspeedrun/proof-tokens/.lake/packages/batteries/.lake/build/lib/lean:/home/runner/work/FLTspeedrun/FLTspeedrun/proof-tokens/.lake/packages/Qq/.lake/build/lib/lean:/home/runner/work/FLTspeedrun/FLTspeedrun/proof-tokens/.lake/packages/aesop/.lake/build/lib/lean:/home/runner/work/FLTspeedrun/FLTspeedrun/proof-tokens/.lake/packages/proofwidgets/.lake/build/lib/lean:/home/runner/work/FLTspeedrun/FLTspeedrun/proof-tokens/.lake/packages/importGraph/.lake/build/lib/lean:/home/runner/work/FLTspeedrun/FLTspeedrun/proof-tokens/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/home/runner/work/FLTspeedrun/FLTspeedrun/proof-tokens/.lake/packages/plausible/.lake/build/lib/lean:/home/runner/work/FLTspeedrun/FLTspeedrun/proof-tokens/.lake/packages/mathlib/.lake/build/lib/lean:/home/runner/work/FLTspeedrun/FLTspeedrun/proof-tokens/.lake/build/lib/lean /home/runner/.elan/toolchains/leanprover--lean4---v4.34.1/bin/lean /home/runner/work/FLTspeedrun/FLTspeedrun/proof-tokens/OAI/M278.lean -o /home/runner/work/FLTspeedrun/FLTspeedrun/proof-tokens/.lake/build/lib/lean/OAI/M278.olean -i /home/runner/work/FLTspeedrun/FLTspeedrun/proof-tokens/.lake/build/lib/lean/OAI/M278.ilean -c /home/runner/work/FLTspeedrun/FLTspeedrun/proof-tokens/.lake/build/ir/OAI/M278.c --setup /home/runner/work/FLTspeedrun/FLTspeedrun/proof-tokens/.lake/build/ir/OAI/M278.setup.json --json
+warning: OAI/M278.lean:100:0: Definition `Calibration.Tree.Frame.card_slots_le` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/M278.lean:127:0: Definition `Calibration.Tree.Frame.active_const` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/M278.lean:139:0: Definition `Calibration.Tree.Frame.sound_erase` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/M278.lean:326:0: Definition `Spectral.Input.Run.q_pos` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/M278.lean:347:0: Definition `Spectral.Input.Run.Valid.band_len` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/M278.lean:587:0: Definition `Spectral.Input.xi_ne` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/M278.lean:966:14: Try this: intro _ _
+warning: OAI/M278.lean:966:14: Try this: intro _ _
+warning: OAI/M278.lean:1112:24: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: OAI/M278.lean:1227:0: Definition `LE.le.level_r` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/M278.lean:1328:0: Definition `Spectral.Input.Run.Chosen.regular` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/M278.lean:1488:63: This simp argument is unused:
+  Fintype.sum_empty
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [← this.f.active_const, Calibration.Tree.Frame.row, -Fintype.sum_sum_type]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+error: OAI/M278.lean:1530:33: could not synthesize default value for parameter 'h' using tactics
+error: OAI/M278.lean:1530:33: failed to prove positivity/nonnegativity/nonzeroness
+info: OAI/M278.lean:1534:8: Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+error: OAI/M278.lean:1525:66: unsolved goals
+K₂ : Type
+inst✝¹ : NFld K₂
+C : WindowPrice.TestPrice K₂
+inst✝ : IsGalois ℚ K₂
+s : Spectral.Input K₂
+width : Function.API fun {«X»} [Finite «X»] [Nonempty «X»] {A} => «C».cost
+sweep :
+  ∀ᶠ (g : OAI.NumberTheory.Beal.Rate) in Filter.atTop,
+    OAI.NumberTheory.Beal.Rate.SweepUpper K₂ g fun {«X»} [Finite «X»] [Nonempty «X»] {e} => «C».cost
+D : ℕ
+hD : 1 < D
+hL : 1 ≤ Real.log ↑D
+ε : ℝ
+hε : 0 < ε
+g : OAI.NumberTheory.Beal.Rate
+b : s.Bounds D g
+sw : OAI.NumberTheory.Beal.Rate.SweepUpper K₂ g fun {«X»} [Finite «X»] [Nonempty «X»] {e} => «C».cost
+f : ∃ «F», «F».Good (fun {«X»} [Finite «X»] [Nonempty «X»] {A} => «C».cost) g D ε
+this : s.Run «C» D g ε :=
+  { fam := f.choose, good := ⋯, one := hD, log_one := hL, bounds := b, width := width, sweep := ⋯ }
+auxLemma :
+  ∀ (s : ℕ → Set ℝ) (b τ : ℝ) (n : ℕ),
+    (∃ x ∈ s 0, b ≤ x) → (∀ x ∈ s n, x < b + ↑n * τ) → ∃ l < n, ∃ x ∈ s l, ∀ y ∈ s (l + 1), y ≤ x + τ
+⊢ -(g.r (-10000) * this.fam.angle.ω * ↑this.fam.q) +
+      g.r 11000 * ↑S * (this.fam.leaf (g.n 500000)).width * this.fam.angle.ω * ↑this.fam.q * 2 =
+    -(g.r (-10000) * this.fam.angle.ω * ↑this.fam.q) +
+      ↑S * (this.fam.leaf (g.n 500000)).width * this.fam.angle.ω * ↑this.fam.q * (Complex.exp (↑g.l * 11000)).1 * 2
+⚠ [8983/8986] Built OAI.M149 (67s)
+warning: OAI/M149.lean:11:0: Definition `AlgEquiv.tapped_conj` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+info: OAI/M149.lean:55:0: Error in Linarith.normalizeDenominatorsLHS: Expr.rewrite may not produce subgoals.
+warning: OAI/M149.lean:474:14: This simp argument is unused:
+  Cone.Env.Signals.neutralSubstitutionSignal
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [e]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`

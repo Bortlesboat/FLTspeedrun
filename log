@@ -16,3 +16,42 @@ files changed  64 files changed, 16758 insertions(+), 18033 deletions(-) tokens 
 3s warning: OAI/NumberTheory/Beal/WindowPrice/Recession.lean:93:4: Overlapping instance parameters in `Cone.Env.Mux.Schedule.Run.protocol`:
 3s 
 49s ⚠ [8980/8986] Built OAI.M147 (45s)
+91s ✖ [8981/8986] Building OAI.M274 (41s)
+91s error: OAI/M274.lean:122:4: `grind` failed
+91s case grind.1.1
+91s K : Type
+91s inst : NFld «K»
+91s q : ℕ
+91s A J : Type
+91s inst_1 : Fintype A
+91s inst_2 : DecidableEq A
+91s inst_3 : Fintype «J»
+91s s : Nat.SweepData «K» q A «J»
+91s g : OAI.NumberTheory.Beal.Rate
+91s ι : Type
+91s u : Ultrafilter ι
+91s inst_4 : Fact ¬CountableInterFilter ↑«u»
+115s ✖ [8982/8986] Building OAI.M278 (65s)
+115s error: OAI/M278.lean:1530:33: could not synthesize default value for parameter 'h' using tactics
+115s error: OAI/M278.lean:1530:33: failed to prove positivity/nonnegativity/nonzeroness
+115s info: OAI/M278.lean:1534:8: Try this:
+115s   [apply] ring_nf
+115s 
+115s   The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+115s 
+115s   Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+115s error: OAI/M278.lean:1525:66: unsolved goals
+115s K₂ : Type
+115s inst✝¹ : NFld K₂
+115s C : WindowPrice.TestPrice K₂
+115s inst✝ : IsGalois ℚ K₂
+115s s : Spectral.Input K₂
+115s width : Function.API fun {«X»} [Finite «X»] [Nonempty «X»] {A} => «C».cost
+115s sweep :
+115s   ∀ᶠ (g : OAI.NumberTheory.Beal.Rate) in Filter.atTop,
+115s     OAI.NumberTheory.Beal.Rate.SweepUpper K₂ g fun {«X»} [Finite «X»] [Nonempty «X»] {e} => «C».cost
+115s D : ℕ
+115s hD : 1 < D
+115s hL : 1 ≤ Real.log ↑D
+115s ε : ℝ
+116s ⚠ [8983/8986] Built OAI.M149 (67s)
