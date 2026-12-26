@@ -1,0 +1,3 @@
+pkill: killing pid 880 failed: Operation not permitted
+pkill: killing pid 1234 failed: Operation not permitted
+Mem:           15983        3309         244          45    
