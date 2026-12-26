@@ -18,3 +18,6 @@ OAI/NumberTheory/Beal/Sensor/Trajectory.lean SD done 30 of 30 needs 20 with a st
 OAI/NumberTheory/Beal/SectorTap/Sweep.lean loaded 17 s 84 commands, errors 0
 lemmas in sight 320 switchable 320 commands 28 18s []
 OAI/NumberTheory/Beal/SectorTap/Sweep.lean SD done 28 of 28 needs 20 with a stand-in 6 {'tests': 343} 419s
+OAI/NumberTheory/Beal/LocalModel/Construction.lean loaded 21 s 64 commands, errors 0
+lemmas in sight 274 switchable 274 commands 15 21s []
+OAI/NumberTheory/Beal/LocalModel/Construction.lean SD done 15 of 15 needs 2 with a stand-in 0 {'tests': 55} 30s
