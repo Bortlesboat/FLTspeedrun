@@ -6,3 +6,4 @@ OAI/NumberTheory/Beal/WindowProtocol/Main.lean: loaded in 32s, 56 commands, erro
 OAI/M147.lean: loaded in 52s, 269 commands, errors 0
 STUCK search ''
 STUCK local '    simpa using .div_const 2 |>.const_mul _ |>.const_add _'
+STUCK local '        apply .trans'
