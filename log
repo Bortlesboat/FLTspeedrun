@@ -40,3 +40,9 @@ OAI/NumberTheory/Beal/Profile/RasterDensity.lean searched 348 of 348 commands: 2
     {'local': 528, 'local ms': 181558, 'block unusable': 9, 'full': 133, 'full ms': 155610, 'try join': 87, 'try unused have': 59, 'try pattern obtain': 30, 'hit pattern obtain': 2, 'try this': 2, 'hit this': 2, 'try pattern let': 226, 'hit pattern let': 27, 'try pattern rintro': 17, 'try fold plain': 22, 'hit unused have': 1, 'try have small': 10, 'hit fold plain': 2, 'try fold typed': 66, 'no paths': 7, 'hit fold typed': 6, 'try bullet': 2, 'hit bullet': 2, 'try pattern intro': 11, 'hit pattern intro': 5, 'hit pattern rintro': 2, 'try by exact': 1, 'hit by exact': 1, 'hit join': 2}
 OAI/NumberTheory/Beal/Profile/RasterDensity.lean merge 0 tokens 22343 -> 22121 (222) errors 0 changed 0 bad 0 other 0 34s
 OAI/NumberTheory/Beal/Profile/RasterDensity.lean GD OK saved 222 of 22343 in 151s
+OAI/M248.lean: loaded in 31s, 76 commands, errors 0
+OAI/M248.lean memory 2.3 free 12.9 hung 0 at 35s
+OAI/M248.lean 10/48 commands 1450 -> 1447 (3) 45s {'fold plain': 1, 'pattern let': 3, 'join': 1}
+OAI/M248.lean 20/48 commands 2173 -> 2167 (6) 46s {'fold plain': 1, 'pattern let': 3, 'join': 1}
+OAI/M248.lean 30/48 commands 2354 -> 2348 (6) 47s {'fold plain': 1, 'pattern let': 3, 'join': 1}
+OAI/M248.lean 40/48 commands 2498 -> 2492 (6) 47s {'fold plain': 1, 'pattern let': 3, 'join': 1}
