@@ -2582,3 +2582,100 @@ warning: OAI/M205.lean:1130:2: try 'simp' instead of 'simpa'
 Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
 info: OAI/M205.lean:1567:2: Try this:
   [apply] rwa [Band.hi_scale, mul_assoc, mul_comm D.hi, hk.inv_mul_le_iff₀]
+⚠ [8982/8991] Built OAI.M149 (46s)
+warning: OAI/M149.lean:11:0: Definition `AlgEquiv.tapped_conj` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+info: OAI/M149.lean:55:0: Error in Linarith.normalizeDenominatorsLHS: Expr.rewrite may not produce subgoals.
+warning: OAI/M149.lean:459:10: This simp argument is unused:
+  Cone.Env.Signals.neutralSubstitutionSignal
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [e]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [8983/8991] Built OAI.M274 (34s)
+warning: OAI/M274.lean:92:35: Variable name `σ` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _σ
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: OAI/M274.lean:92:37: Variable name `a` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _a
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+info: OAI/M274.lean:503:6: Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+warning: OAI/M274.lean:228:25: This simp argument is unused:
+  hg'
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [y, hg]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: OAI/M274.lean:526:49: This simp argument is unused:
+  Finset.sum_div
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Finset.mul_sum, Nat.Leaf.width]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [8984/8991] Built OAI.M278 (62s)
+warning: OAI/M278.lean:100:0: Definition `Calibration.Tree.Frame.card_slots_le` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/M278.lean:127:0: Definition `Calibration.Tree.Frame.active_const` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/M278.lean:139:0: Definition `Calibration.Tree.Frame.sound_erase` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/M278.lean:327:0: Definition `Spectral.Input.Run.q_pos` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/M278.lean:348:0: Definition `Spectral.Input.Run.Valid.band_len` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/M278.lean:582:0: Definition `Spectral.Input.xi_ne` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/M278.lean:956:14: Try this: intro _ _
+warning: OAI/M278.lean:956:14: Try this: intro _ _
+warning: OAI/M278.lean:1097:24: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: OAI/M278.lean:1212:0: Definition `LE.le.level_r` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/M278.lean:1311:0: Definition `Spectral.Input.Run.Chosen.regular` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/M278.lean:1474:63: This simp argument is unused:
+  Fintype.sum_empty
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [← this.f.active_const, Calibration.Tree.Frame.row, -Fintype.sum_sum_type]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+info: OAI/M278.lean:1435:6: Try this:
+  [apply] rwa [Spectral.Input.Run.gap, sub_le_iff_le_add', Spectral.Input.Run.price,
+    (by
+      rw [Nat.SweepData.test, Spectral.Input.Move.test,
+        (by
+          funext i
+          dsimp [Spectral.Input.Run.data, Spectral.Input.Run.child]
+          rw [Calibration.Tree.Frame.slots_tensor, Spectral.Input.Move.slots]
+          split
+          rfl
+          abel : V r.data _ slots = if a.mark then «S».oldSlots + «S».newSlots else «S».oldSlots)]
+      split
+      simp [Nat.Packet.markers, Finset.sum_add_distrib]
+      rfl
+      rfl : V r.data(W r.child l x a)test = a.test «S»)] at this
