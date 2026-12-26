@@ -6,54 +6,6 @@ FLT.ilean.hash
 FLT.olean
 FLT.olean.hash
 
-real	0m8.365s
-user	0m9.490s
-sys	0m1.721s
-OAI.M38.lean 0 errors real	1m11.236s
-OAI.M40.lean 1 errors real	2m27.312s
-OAI.NumberTheory.Transcendence.Tensor.Diagonal.SoupFast.lean 8 errors real	2m44.000s
-OAI.M264.lean 0 errors real	3m12.038s
-FLT.lean 0 errors real	1m2.942s
-OAI.M31.lean 0 errors real	2m26.687s
-OAI.NumberTheory.Transcendence.Tensor.Diagonal.DiskBasic.lean 0 errors real	1m16.138s
-=== OAI.NumberTheory.Transcendence.Tensor.Diagonal.SoupFast.lean
-!! 2381 could not synthesize default value for parameter 'h' using tactics
-!! 2381 maximum recursion depth has been reached
-!! 2381 could not synthesize default value for parameter 'h' using tactics
-!! 2381 unsolved goals || ⊢ sorry ≤ s.g ?left.h.h.h.h.h'.n ?left.h.h.h.h.h'.i || ⊢ sorry ≤ s.g ?left.h.h.h.h.h'.m ?left.h.h.h.h.h'.j || ⊢ sorry ≤ s.g ?left.h.h.h.m ?left.h.h.h.j || ⊢ sorry ≤ s.g ?left.h.h.m ?left.h.h.j
-!! 2426 Type mismatch
-  LE.le.trans
-    (Eq.ge
-      (OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.B_add s
-        (m + t + 50 + z + e + «p».K + «p».a + «p».L + hw.choose + 4 * «p».a * «p».K + 12 * «p».K +
-                «p».K * «p».q ^ «p».K +
-              «p».B +
-            («p».H + «p».M) * 2 +
-          «p».K)
-        1))
-    (OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.B_mono s (By.omega hs✝))
-has type
-  s.B
-        (m + t + 50 + z + e + «p».K + «p».a + «p».L + hw.choose + 4 * «p».a * «p».K + 12 * «p».K +
-                «p».K * «p».q ^ «p».K +
-              «p».B +
-            («p».H + «p».M) * 2 +
-          «p».K) *
-      s.B 1 ≤
-    s.B s.T
-but is expected to have type
-  s.B m ≤ 2 ^ ((m + 1) * s.T) * s.B 1
-!! 3469 could not synthesize default value for parameter 'h' using tactics
-!! 3355 (deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has been reached
-!! 3505 (kernel) unknown constant 'Separator.Fast.test'
-
-real	2m44.000s
-user	2m27.453s
-sys	0m2.744s
-=== OAI.M40.lean
-!! 1347 (deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has been reached
-
-real	2m27.312s
-user	1m53.989s
-sys	0m2.169s
-SHADOW DONE
+real	0m8.444s
+user	0m9.653s
+sys	0m1.678s
