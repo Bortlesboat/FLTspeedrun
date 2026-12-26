@@ -202,7 +202,7 @@ class Plan:
         hyp = {q for q, t in enumerate(out) if q not in inc and t.kind == 0}
         for q in hyp: close(list(out[q].deps), inc)
         for q, t in enumerate(out): t.ment = q in inc
-        if r['kw'] in ('def', 'abbrev') and not r.get('type') and close([back[d] for d in concl[2] if d in back], set()):
+        if r['kw'] in ('definition', 'abbrev') and not r.get('type') and close([back[d] for d in concl[2] if d in back], set()):
             for t in out:                               # Lean can not work out a type that mentions variables only the value uses
                 if t.o == 'h': t.ment = False
         # structural fingerprint

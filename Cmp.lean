@@ -172,15 +172,15 @@ partial def run (path : String) (mod : Name) (old : System.FilePath) (out : Stri
   let t1 ← IO.monoMsNow
   let (data, _) ← readModuleData old
   let mut nch : Nat := 0
-  let mut ps : Perms := {}
+  let mut pm : Perms := {}
   -- in the order of the file, so that what a statement mentions has been compared before it
   for c in ← ordered data.constants do
     if isNoise c.name then continue
     match st.env.find? c.name with
     | none => nch := nch + 1; say <| Json.mkObj [("op", "missing"), ("name", c.name.toString)]
     | some d =>
-      let (same, ps') := sameType ps c d
-      ps := ps'
+      let (same, pm') := sameType pm c d
+      pm := pm'
       unless same do
         nch := nch + 1
         say <| Json.mkObj [("op", "changed"), ("name", c.name.toString), ("old", ← argsOf st.env c.type), ("new", ← argsOf st.env d.type)]
