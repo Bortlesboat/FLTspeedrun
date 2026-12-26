@@ -17,3 +17,5 @@ OAI/NumberTheory/Transcendence/Schanuel/TensorHeight/Signs.lean round 0 tokens 1
      17 L0 def _root_.Cyclic.LocalBridge := ∀ «p» q (hq : 1 < :: <Primes.shapeLocal «p» q t d → hq.Witness «w» z d> Invalid field notation: Field projection operates on types of the form `C ...` where C is a constant. The expression   hq has type `?m.10.1 1 q` which does not have the necessary form.
      19 L0 theorem _root_.Cyclic.psi_freq («F» : Spectral.Fla :: <theorem _root_.Cyclic.psi_freq («F» : Spectral.F> declaration uses `sorry`
      264 L0 def _root_.FinPlace.bridgeCorr «w» z (v : FinPlace :: <def _root_.FinPlace.bridgeCorr «w» z (v : Fi> declaration uses `sorry`
+OAI/NumberTheory/Beal/WindowProtocol/Main.lean round 0 tokens 4376 -> 4344 (32) errors 0 changed 0 bad 0 lines 0 51s {'ok': 30, 'kept': 1, 'sections dropped': 2, 'types dropped': 1, 'merged': 5, 'from headers': 22, 'lines joined': 4}
+OAI/NumberTheory/Beal/WindowProtocol/Main.lean OK saved 32 of 4376 after 1 rounds 52s
