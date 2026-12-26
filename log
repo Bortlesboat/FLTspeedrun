@@ -26,3 +26,4 @@ OAI/M86.lean searched 100 of 100 commands: 6189 -> 6056 (133) in 1463s gain {'sp
 OAI/M86.lean part 2 of 3 finished
 OAI/NumberTheory/Transcendence/Tensor/Diagonal/DiskBasic.lean: loaded in 43s, 660 commands, errors 0
 OAI/NumberTheory/Transcendence/Tensor/Diagonal/DiskBasic.lean memory 2.4 free 12.4 hung 0 at 47s
+OAI/NumberTheory/Transcendence/Tensor/Diagonal/DiskBasic.lean memory 5.5 free 8.8 hung 0 at 167s
