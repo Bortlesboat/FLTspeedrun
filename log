@@ -47,3 +47,8 @@ OAI/NumberTheory/Beal/Segre/Thermal.lean memory 4.4 free 10.7 hung 0 at 3883s
 OAI/NumberTheory/Beal/Segre/Thermal.lean memory 4.3 free 10.6 hung 0 at 4003s
 OAI/NumberTheory/Beal/Segre/Thermal.lean memory 4.4 free 10.7 hung 0 at 4123s
 OAI/NumberTheory/Beal/Segre/Thermal.lean memory 4.3 free 10.6 hung 0 at 4243s
+OAI/NumberTheory/Beal/Segre/Thermal.lean memory 4.3 free 10.6 hung 0 at 4364s
+OAI/NumberTheory/Beal/Segre/Thermal.lean searched 15 of 15 commands: 5130 -> 4930 (200) in 4378s gain {'span': 129, 'proof': 30, 'header': 6, 'hint simpa': 2, 'close grind': 12, 'drop step': 2, 'hint exact': 19} undone {'span': 12, 'drop step': 2}
+    {'local': 100586, 'local ms': 9366391, 'search': 750, 'search ms': 2074300, 's closers': 4068, 'span ok': 186, 'span': 68662, 's spans': 908, 's proofs': 720, 's drop': 236, 'span full no': 81, 'tclose': 9416, 'tclose ms': 1789916, 'proof hit': 11, 'full': 6119, 'full ms': 1260149, 's header': 138, 'search hit': 1, 'item unusable': 35, 'undone': 14}
+OAI/NumberTheory/Beal/Segre/Thermal.lean part 0 of 1 finished
+OAI/NumberTheory/Beal/JetBounds/BoundedProbes.lean: loaded in 14s, 106 commands, errors 0
