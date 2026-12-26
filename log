@@ -39,3 +39,15 @@ OAI/M96.lean merge 1 tokens 15895 -> 15775 (120) errors 40 changed 20 bad 0 othe
 OAI/M96.lean GD NOT OK [{'col': 62, 'line': 752, 'msg': 'Application type mismatch: The argument\n  fun i x => Real.log ↑(Set.range (f i)).ncard\nhas type\n  (i : ι) → ?m.122 i → ℝ\nof sort `Sort (max 1 ?u.79)` but is expected to have type\n  ∀ᶠ (i : ι) in ↑«u», (A i).Typed ?m.107 (?m.116 i)\nof sort `Prop` in the application\n  Plane.eval_move_tap_le hx a b ?m.116 fun i x => Real.log ↑(Set.range (f i)).ncard', 'op': 'error'}, {'col': 11, 'line': 754, 'msg': 'Unknown constant `Real.of_forall`\n\nNote: Inferred this name from the expected resulting type of `.of_forall`:\n  (i : ι) → ?m.105 i → ℝ', 'op': 'error'}, {'col': 4, 'line': 755, 'msg': 'No goals to be solved', 'op': 'error'}]
 OAI/NumberTheory/Transcendence/Tensor/WireGeometry/Comparison.lean: loaded in 30s, 199 commands, errors 0
 OAI/NumberTheory/Transcendence/Tensor/WireGeometry/Comparison.lean memory 2.3 free 12.5 hung 0 at 34s
+OAI/NumberTheory/Transcendence/Tensor/WireGeometry/Comparison.lean 10/128 commands 4015 -> 4003 (12) 87s {'pattern let': 11, 'fold plain': 1}
+OAI/NumberTheory/Transcendence/Tensor/WireGeometry/Comparison.lean 20/128 commands 4648 -> 4634 (14) 88s {'pattern let': 11, 'fold plain': 1, 'fold typed': 2}
+OAI/NumberTheory/Transcendence/Tensor/WireGeometry/Comparison.lean 30/128 commands 5099 -> 5085 (14) 89s {'pattern let': 11, 'fold plain': 1, 'fold typed': 2}
+OAI/NumberTheory/Transcendence/Tensor/WireGeometry/Comparison.lean 40/128 commands 5409 -> 5395 (14) 89s {'pattern let': 11, 'fold plain': 1, 'fold typed': 2}
+OAI/NumberTheory/Transcendence/Tensor/WireGeometry/Comparison.lean 50/128 commands 5685 -> 5671 (14) 89s {'pattern let': 11, 'fold plain': 1, 'fold typed': 2}
+OAI/NumberTheory/Transcendence/Tensor/WireGeometry/Comparison.lean 60/128 commands 5927 -> 5913 (14) 89s {'pattern let': 11, 'fold plain': 1, 'fold typed': 2}
+OAI/NumberTheory/Transcendence/Tensor/WireGeometry/Comparison.lean 70/128 commands 6146 -> 6132 (14) 90s {'pattern let': 11, 'fold plain': 1, 'fold typed': 2}
+OAI/NumberTheory/Transcendence/Tensor/WireGeometry/Comparison.lean 80/128 commands 6324 -> 6310 (14) 90s {'pattern let': 11, 'fold plain': 1, 'fold typed': 2}
+OAI/NumberTheory/Transcendence/Tensor/WireGeometry/Comparison.lean 90/128 commands 6472 -> 6458 (14) 90s {'pattern let': 11, 'fold plain': 1, 'fold typed': 2}
+OAI/NumberTheory/Transcendence/Tensor/WireGeometry/Comparison.lean 100/128 commands 6603 -> 6589 (14) 90s {'pattern let': 11, 'fold plain': 1, 'fold typed': 2}
+OAI/NumberTheory/Transcendence/Tensor/WireGeometry/Comparison.lean 110/128 commands 6721 -> 6707 (14) 90s {'pattern let': 11, 'fold plain': 1, 'fold typed': 2}
+OAI/NumberTheory/Transcendence/Tensor/WireGeometry/Comparison.lean 120/128 commands 6812 -> 6798 (14) 90s {'pattern let': 11, 'fold plain': 1, 'fold typed': 2}
