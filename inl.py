@@ -290,7 +290,7 @@ def main():
         ch[len(raw)] = k; inv = {v: q for q, v in ch.items()}
         r['csteps'] = [(ch[s[0]], ch[s[1]], s[2]) for s in r['steps'] if s[0] in ch and s[1] in ch]
         u = w.ask({'op': 'uses', 'i': c['i'], 'spots': [[inv[a], [inv[b], n]] for a, b, s, n in hit]}).result(300)['uses']
-        hb = max(200, 40 + r['ms'] // 5)
+        hb = 0
         for (a, b, s, n), v in zip(hit, u):
             if not isinstance(v, dict): continue
             T = INFO[n]; x, y = ch[v['a']], ch[v['b']]; best = None; tried = 0; err = ''
@@ -314,7 +314,7 @@ def main():
                 if best: break
             st['sites'] += 1; st['done'] += bool(best)
             with lk:
-                log.write(json.dumps({'T': n, 'U': c['consts'][0], 'i': c['i'], 'a': a, 'b': b, 'edit': best, 'tried': tried, 'err': '' if best else err, 'forms': len(fs)}, ensure_ascii=False) + '\n'); log.flush()
+                log.write(json.dumps({'T': n, 'U': c['consts'][0], 'i': c['i'], 'a': a, 'b': b, 'edit': best, 'tried': tried, 'err': '' if best else err, 'forms': len(fs), 'first': [z[3] for z in fs[:3]] if not best else []}, ensure_ascii=False) + '\n'); log.flush()
         w.send({'op': 'forget', 'i': c['i']})
     with ThreadPoolExecutor(int(os.environ.get('GOLF_CMDS', '3'))) as ex:
         for f in [ex.submit(one, z) for z in todo]:
