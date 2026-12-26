@@ -671,7 +671,7 @@ partial def projTree (h : Expr) (pre : String) (p : Json) : MetaM Json := do
     if l'.size == 1 then projTree h' pre' l'[0]! else projTree h' pre' (.arr l')
   if c == ``Nonempty then
     if l.size != 1 then throwError "Nonempty"
-    let x ← Meta.mkAppOptM ``Nonempty.some #[none, h]
+    let x ← Meta.mkAppOptM `Nonempty.some #[none, h]
     return Json.mkObj [("p", pre), ("c", Json.arr #[← projTree x (pre ++ ".some") l[0]!])]
   if c == ``Exists then
     if l.size < 2 then throwError "Exists"
