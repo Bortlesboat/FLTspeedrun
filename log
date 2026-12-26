@@ -25,3 +25,4 @@ OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Arch.lean memory 5.5 free 9.2 h
 OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Arch.lean memory 5.5 free 9.2 hung 0 at 1720s
 OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Arch.lean 50/556 commands 6105 -> 5936 (169) 1796s {'close grind': 29, 'span': 39, 'proof': 24, 'header': 56, 'drop step': 11, 'header proof': 2, 'hint simpa': 8}
 OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Arch.lean memory 5.5 free 9.2 hung 0 at 1840s
+OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Arch.lean memory 5.5 free 9.2 hung 0 at 1960s
