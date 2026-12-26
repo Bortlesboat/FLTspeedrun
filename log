@@ -25,3 +25,10 @@ OAI/M86.lean 40/101 commands 5725 -> 5627 (98) 2006s {'hint simpa': 7, 'hint gri
 OAI/M86.lean 50/101 commands 6088 -> 5987 (101) 2083s {'hint simpa': 7, 'hint grind': 9, 'hint simp': 4, 'span': 32, 'proof': 14, 'header': 23, 'hint simp_all': 10, 'close norm_cast': 1}
 OAI/M86.lean memory 5.5 free 9.2 hung 0 at 2102s
 OAI/M86.lean 60/101 commands 6425 -> 6315 (110) 2130s {'hint simpa': 7, 'hint grind': 9, 'hint simp': 4, 'span': 32, 'proof': 14, 'header': 28, 'hint simp_all': 10, 'close norm_cast': 1, 'header proof': 4}
+OAI/M86.lean 70/101 commands 6656 -> 6526 (130) 2170s {'hint simpa': 7, 'hint grind': 9, 'hint simp': 4, 'span': 32, 'proof': 14, 'header': 44, 'hint simp_all': 14, 'close norm_cast': 1, 'header proof': 4}
+OAI/M86.lean 80/101 commands 6857 -> 6724 (133) 2181s {'hint simpa': 7, 'hint grind': 9, 'hint simp': 4, 'span': 32, 'proof': 14, 'header': 45, 'hint simp_all': 14, 'close norm_cast': 1, 'header proof': 6}
+OAI/M86.lean 90/101 commands 7015 -> 6875 (140) 2188s {'hint simpa': 7, 'hint grind': 9, 'hint simp': 4, 'span': 32, 'proof': 14, 'header': 52, 'hint simp_all': 14, 'close norm_cast': 1, 'header proof': 6}
+OAI/M86.lean 100/101 commands 7160 -> 7015 (145) 2190s {'hint simpa': 7, 'hint grind': 9, 'hint simp': 4, 'span': 32, 'proof': 14, 'header': 57, 'hint simp_all': 14, 'close norm_cast': 1, 'header proof': 6}
+OAI/M86.lean searched 101 of 101 commands: 7170 -> 7025 (145) in 2190s gain {'hint simpa': 7, 'hint grind': 9, 'hint simp': 4, 'span': 32, 'proof': 14, 'header': 57, 'hint simp_all': 14, 'close norm_cast': 1, 'header proof': 6} undone {'span': 14, 'this': 1, 'close tauto': 1, 'close simpa': 2}
+    {'local': 56474, 'local ms': 5011777, 'search': 464, 'search ms': 1709138, 's closers': 3794, 'span ok': 257, 'span': 68481, 's spans': 848, 's proofs': 545, 's drop': 146, 'tclose': 5984, 'tclose ms': 881253, 'span full no': 160, 'proof hit': 22, 'full': 36230, 'full ms': 3639224, 's header': 940, 'undone': 18, 'item unusable': 15, 'header unusable': 2}
+OAI/M86.lean part 0 of 3 finished
