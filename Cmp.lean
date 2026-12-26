@@ -54,38 +54,86 @@ def freeVar (i : Nat) : Expr := .fvar ⟨.num `arg i⟩
 /-- Match the arguments of `n` from number `j` on with unused arguments of `o`: explicit ones in order,
 the others in any order.  `m` holds what the earlier ones were matched with. -/
 partial def matchArgs (o n : Tele) (oty : Array Expr) (oc : Expr) (j : Nat) (m : Array Expr) (used : Array Bool) :
-    StateM Nat Bool := do
-  if (← get) == 0 then return false
+    StateM Nat (Bool × Array Expr) := do
+  if (← get) == 0 then return (false, m)
   modify (· - 1)
-  if j == n.types.size then return n.concl.instantiateRev m == oc
+  if j == n.types.size then return (n.concl.instantiateRev m == oc, m)
   let ty := (n.types[j]!).instantiateRev m
   let k := n.infos[j]!
   for i in [0:o.types.size] do
     if used[i]! || o.infos[i]! != k then continue
     if oty[i]! == ty then
-      if ← matchArgs o n oty oc (j + 1) (m.push (freeVar i)) (used.set! i true) then return true
-    if k == .default then return false
-  return false
+      let r ← matchArgs o n oty oc (j + 1) (m.push (freeVar i)) (used.set! i true)
+      if r.1 then return r
+    if k == .default then return (false, m)
+  return (false, m)
 
 partial def perms (l : List Name) : List (List Name) :=
   if l.isEmpty then [[]] else l.flatMap fun x => (perms (l.erase x)).map (x :: ·)
 
+/-- for a constant whose arguments come in another order now: new position ↦ old position, and the same for universes -/
+abbrev Perms := Std.HashMap Name (Array Nat × List Nat)
+
+partial def normal (p : Perms) (e : Expr) : Expr :=
+  match e with
+  | .app .. | .const .. =>
+    let f := e.getAppFn
+    let args := e.getAppArgs.map (normal p)
+    match f with
+    | .const n us =>
+      match p[n]? with
+      | some (q, ul) =>
+        let us' := ul.map fun i => us.getD i .zero
+        if args.size < q.size then mkAppN f args else
+        let old := (List.range q.size).toArray.map fun i => args[(q.idxOf? i).getD 0]!
+        mkAppN (.const n us') (old ++ args.extract q.size args.size)
+      | none => mkAppN f args
+    | _ => mkAppN (normal p f) args
+  | .lam n t b i => .lam n (normal p t) (normal p b) i
+  | .forallE n t b i => .forallE n (normal p t) (normal p b) i
+  | .letE n t v b i => .letE n (normal p t) (normal p v) (normal p b) i
+  | .mdata _ b => normal p b
+  | .proj n i b => .proj n i (normal p b)
+  | e => e
+
+def freeIdx : Expr → Nat
+  | .fvar ⟨.num _ i⟩ => i
+  | _ => 0
+
 /-- the same statement, where implicit arguments may come in another order and names may differ -/
-def sameType (c d : ConstantInfo) : Bool := Id.run do
-  if c.levelParams.length != d.levelParams.length then return false
-  let o := tele c.type
+def sameType (ps : Perms) (c d : ConstantInfo) : Bool × Perms := Id.run do
+  if c.levelParams.length != d.levelParams.length then return (false, ps)
+  let ct := normal {} c.type
+  let o := tele ct
   let ot := o.types.size
   let vars := (Array.range ot).map freeVar
   let oty := o.types.mapIdx fun i t => t.instantiateRev (vars.extract 0 i)
   let oc := o.concl.instantiateRev vars
+  let dt := normal ps d.type
   for ls in (c.levelParams :: (if c.levelParams.length ≤ 4 then perms c.levelParams else [])) do
-    let t := d.type.instantiateLevelParams d.levelParams (ls.map mkLevelParam)
-    if t == c.type && (tele t).infos == o.infos then return true
+    let t := dt.instantiateLevelParams d.levelParams (ls.map mkLevelParam)
+    let ul := c.levelParams.map fun n => (ls.idxOf? n).getD 0
     let n := tele t
-    if n.types.size != ot then return false
-    let (r, _) := (matchArgs o n oty oc 0 #[] (Array.replicate ot false)).run 3000
-    if r then return true
-  return false
+    if n.types.size != ot then return (false, ps)
+    if t == ct && n.infos == o.infos then
+      return (true, if ls == c.levelParams then ps else ps.insert c.name ((Array.range ot), ul))
+    let ((r, m), _) := (matchArgs o n oty oc 0 #[] (Array.replicate ot false)).run 3000
+    if r then return (true, ps.insert c.name (m.map freeIdx, ul))
+  return (false, ps)
+
+/-- constants of a file sorted so that each comes after the ones its type mentions -/
+partial def ordered (cs : Array ConstantInfo) : IO (Array ConstantInfo) := do
+  let all : Std.HashMap Name ConstantInfo := cs.foldl (fun m c => m.insert c.name c) {}
+  let seen ← IO.mkRef ({} : NameSet)
+  let out ← IO.mkRef (#[] : Array ConstantInfo)
+  let rec go (c : ConstantInfo) : IO Unit := do
+    if (← seen.get).contains c.name then return
+    seen.modify (·.insert c.name)
+    for n in c.type.getUsedConstants do
+      if let some d := all[n]? then go d
+    out.modify (·.push c)
+  for c in cs do go c
+  out.get
 
 partial def run (path : String) (mod : Name) (old : System.FilePath) (out : String) : IO Unit := do
   let t0 ← IO.monoMsNow
@@ -124,12 +172,16 @@ partial def run (path : String) (mod : Name) (old : System.FilePath) (out : Stri
   let t1 ← IO.monoMsNow
   let (data, _) ← readModuleData old
   let mut nch : Nat := 0
-  for c in data.constants do
+  let mut ps : Perms := {}
+  -- in the order of the file, so that what a statement mentions has been compared before it
+  for c in ← ordered data.constants do
     if isNoise c.name then continue
     match st.env.find? c.name with
     | none => nch := nch + 1; say <| Json.mkObj [("op", "missing"), ("name", c.name.toString)]
     | some d =>
-      unless sameType c d do
+      let (same, ps') := sameType ps c d
+      ps := ps'
+      unless same do
         nch := nch + 1
         say <| Json.mkObj [("op", "changed"), ("name", c.name.toString), ("old", ← argsOf st.env c.type), ("new", ← argsOf st.env d.type)]
   if nerr == 0 && out != "" then writeModule st.env out

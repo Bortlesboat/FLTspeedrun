@@ -292,13 +292,13 @@ class Plan3(p2.Plan):
 
     # ------------------------------------------------------------ steps
     def snapshot(self):
-        return (list(self.parent), {i: dict(u) for i, u in self.use.items()}, [(s.alive, s.cmd, s.seq, set(s.users), s.fixed, collections.Counter(s.names)) for s in self.S],
+        return (list(self.parent), {i: dict(u) for i, u in self.use.items()}, [(s.alive, s.cmd, s.seq, set(s.users), s.fixed, collections.Counter(s.names), list(s.ty)) for s in self.S],
                 list(self.kept_secs), dict(self.hc), len(self.S))
 
     def restore(self, z):
         self.parent, self.use, ss, self.kept_secs, self.hc, n = z[0][:], {i: dict(u) for i, u in z[1].items()}, z[2], list(z[3]), dict(z[4]), z[5]
         del self.S[n:]
-        for s, (a, c, q, u, f, nm) in zip(self.S, ss): s.alive, s.cmd, s.seq, s.users, s.fixed, s.names = a, c, q, set(u), f, collections.Counter(nm)
+        for s, (a, c, q, u, f, nm, ty) in zip(self.S, ss): s.alive, s.cmd, s.seq, s.users, s.fixed, s.names, s.ty = a, c, q, set(u), f, collections.Counter(nm), list(ty)
         self.anch(); self.refresh(); self.remap_kinds()
 
     def bad(self, who):
@@ -352,6 +352,18 @@ class Plan3(p2.Plan):
         self.parent[b] = b; B.alive = True; A.users = ua; A.cmd, A.seq, A.fixed = old
         self.anch(); self.refresh(); self.remap_kinds()
         return False
+
+    def take_type(self, X, Y):
+        """X replaces Y: it needs a type if Y had one that somebody needs"""
+        if X.ty or not Y.ty or X.kind == 3 or not self.typed(Y): return True
+        p = self.pos(X)
+        if any(not isinstance(q, str) and self.pos(self.S[self.find(q[0])]) >= p for q in Y.ty): return False
+        X.ty = list(Y.ty); org = X.cmd
+        txt = ''.join(q if isinstance(q, str) else ' ' for q in X.ty)
+        lo, hi = min(X.cmd, Y.cmd), max(X.cmd, Y.cmd)
+        if not self.free_since(txt, lo, hi, False): return False
+        ats = {x.atoms[0] for x in self.F.cmds if x.word == 'local notation' and lo <= x.i < hi and x.atoms}
+        return not (ats and any(t[3] in ats for t in golf.ltoks(txt)))
 
     def hoistable(self, s, a):
         """can the declaration of s move in front of command a?"""
@@ -407,6 +419,7 @@ class Plan3(p2.Plan):
             self.restore(z); self.cur = cur; return False
         for x, y in [(a, b)] + pairs:
             X, Y = self.S[x], self.S[y]
+            if not self.take_type(X, Y): self.restore(z); self.cur = cur; return False
             self.parent[y] = x; Y.alive = False; X.users = X.users | Y.users; X.fixed = X.fixed or Y.fixed; X.names += Y.names
         self.anch(); self.refresh(); self.remap_kinds()
         who = {(i if i >= 0 else -i - 1) for i in A.users}
