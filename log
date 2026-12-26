@@ -8,3 +8,7 @@ OAI/NumberTheory/Beal/WindowPrice/Recession.lean DEAD 1 of 2 out, saved 19 in 80
     6 out: unsolved goals x : Map.Plane ⊢ [].mapArea = 0
     1 out: too many variable names provided
     5 out: Type mismatch: After simplification, term   congrFun e ↑s  has type   @Eq («L».Leg ↑s) («L».legEquiv x ↑s) (f ⟨↑s, ⋯⟩) but is expected to ha
+OAI/M86.lean DEAD 2 of 2 out, saved 53 in 94s
+    3 out: unsolved goals x : Map.Plane ⊢ [].mapArea = 0
+    1 out: Unknown identifier `Jets.emb_apply`
+OAI/NumberTheory/Beal/JetBounds/Aligned.lean DEAD 0 of 2 out, saved 0 in 192s
