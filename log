@@ -74,3 +74,4 @@ OAI/NumberTheory/Beal/Segre/Thermal.lean GD OK saved 42 of 5262 in 824s
 OAI/NumberTheory/Beal/WindowPrice/Existence.lean: loaded in 21s, 30 commands, errors 0
 OAI/NumberTheory/Beal/WindowPrice/Existence.lean 10/12 commands 368 -> 368 (0) 21s {'pattern obtain': 3}
 OAI/NumberTheory/Beal/WindowPrice/Existence.lean memory 2.2 free 12.6 hung 0 at 25s
+OAI/NumberTheory/Beal/WindowPrice/Existence.lean memory 2.3 free 12.5 hung 0 at 145s
