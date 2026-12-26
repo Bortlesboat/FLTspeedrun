@@ -6,4 +6,4 @@ f=$(grep "^$BN " fixgd.txt | cut -d' ' -f2); d=$(echo $f | tr / .)
 python3 mkpart.py best $OUT/gdk $f gd
 python3 -u gdrun.py $OUT/gdk best 1 $f
 cp $OUT/gdk/new/$d cur/$d && GOLF_CLASS=mv timeout 3000 python3 -u gdrun.py $OUT/mv1 cur 2500 $f
-# 1798299687 m
+# 1798299688 d
