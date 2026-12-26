@@ -47,3 +47,7 @@ OAI/NumberTheory/Transcendence/Tensor/WireGeometry/Comparison.lean round 2 token
      150 L1.0 lemma _root_.Function.Frame.bill_avg : 𝔼 x ∈ D.m.c :: <lemma _root_.Function.Frame.bill_avg : 𝔼 x ∈ D> declaration uses `sorry`
      152 L1.0 @[fun_prop] lemma _root_.Function.Frame.continuous :: <@[fun_prop] lemma _root_.Function.Frame.continuous_billBou> declaration uses `sorry`
      153 L1.0 lemma _root_.Function.Frame.billBound_zero : K v.b :: <have herr i : v.frameErr i 0 = 0> Unknown identifier `v.frameErr`
+OAI/NumberTheory/Transcendence/Tensor/WireGeometry/Comparison.lean round 3 tokens 11259 -> 11195 (64) errors 0 changed 0 bad 0 lines 0 67s {'ok': 114, 'kept': 14, 'sections dropped': 5, 'types dropped': 2, 'merged': 9, 'from headers': 60, 'new variables': 1, 'shared names': 1, 'lines joined': 7, 'name lost': 3}
+OAI/NumberTheory/Transcendence/Tensor/WireGeometry/Comparison.lean OK saved 64 of 11259 after 4 rounds 289s
+OAI/M31.lean round 2 tokens 11318 -> 11202 (116) errors 0 changed 0 bad 0 lines 0 91s {'ok': 204, 'kept': 19, 'sections dropped': 8, 'merged': 4, 'from headers': 148, 'new variables': 5, 'lines joined': 10}
+OAI/M31.lean OK saved 116 of 11318 after 3 rounds 301s
