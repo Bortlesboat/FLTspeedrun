@@ -1,0 +1,4 @@
+OAI/M208.lean
+OAI/NumberTheory/Transcendence/Schanuel/TensorHeight/Signs.lean
+OAI/NumberTheory/Beal/SectorTap/Sweep.lean
+OAI/NumberTheory/Beal/JetBounds/BoundedProbes.lean

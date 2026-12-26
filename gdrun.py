@@ -17,6 +17,8 @@ todo = [c for c in w.cmds if c['consts'] and not c['errs']]; todo.sort(key=lambd
 got = {}; lk = threading.Lock(); tot = [0, 0, 0]
 part = os.path.join(new, dot + '.part.json'); DONE = {}          # text of a command -> the texts found for it (kept for a restart)
 if os.path.exists(part): DONE = json.load(open(part, encoding='utf-8')); print(rel, 'known commands', len(DONE), flush=True)
+from store import key
+SEEN = set(json.load(open('searched.json')).get(os.path.basename(out), [])) if os.path.exists('searched.json') else set()          # commands that this search has been through before
 SAVED = [time.time()]
 meta = os.path.join(new, dot + '.meta.json'); META = {'t': 0, 'busy': {}, 'restarts': 0}
 if os.path.exists(meta): META = json.load(open(meta, encoding='utf-8'))
@@ -58,6 +60,7 @@ def one(c):
             if b < a: got[c['i']] = list(DONE[text])
         return
     if time.time() - t0 > secs or w.p.poll() is not None or META['busy'].get(text, 0) >= 2: return
+    if key(text) in SEEN: return
     lim = min(t + max(BUDGET[0], BUDGET[1] * a), t0 + secs + 60); BUSY[c['i']] = text
     for rnd in range(ROUNDS):
         try:

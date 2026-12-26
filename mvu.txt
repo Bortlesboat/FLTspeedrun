@@ -1,0 +1,4 @@
+OAI/M40.lean
+OAI/NumberTheory/Beal/JetBounds/Aligned.lean
+OAI/NumberTheory/Beal/WindowPrice/Recession.lean
+OAI/NumberTheory/Beal/Degree/ExposedDeterminant.lean
