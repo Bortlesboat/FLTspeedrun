@@ -23,3 +23,4 @@ OAI/M205.lean searched 59 of 59 commands: 5012 -> 4873 (139) in 1712s gain {'clo
 OAI/M205.lean part 1 of 2 finished
 OAI/NumberTheory/Transcendence/Schanuel/TensorHeight/Signs.lean: loaded in 31s, 298 commands, errors 0
 OAI/NumberTheory/Transcendence/Schanuel/TensorHeight/Signs.lean memory 2.3 free 12.5 hung 0 at 35s
+OAI/NumberTheory/Transcendence/Schanuel/TensorHeight/Signs.lean memory 4.9 free 8.4 hung 0 at 155s
