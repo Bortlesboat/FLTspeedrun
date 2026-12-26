@@ -56,3 +56,6 @@ files changed  57 files changed, 14591 insertions(+), 15144 deletions(-) tokens 
 273s warning: OAI/NumberTheory/Beal/Profile/RasterDensity.lean:160:10: Variable name `c` is not explicitly referenced.
 273s 
 273s Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+285s ⚠ [8962/8991] Built OAI.NumberTheory.Beal.JetBounds.BoundedProbes (11s)
+285s ✔ [8963/8991] Built OAI.NumberTheory.Beal.Angle.Small (12s)
+303s ⚠ [8964/8991] Built OAI.NumberTheory.Beal.Profile.ProductBinary (30s)

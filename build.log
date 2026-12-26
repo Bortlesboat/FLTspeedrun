@@ -1342,3 +1342,49 @@ Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus fa
 warning: OAI/NumberTheory/Beal/Profile/RasterDensity.lean:2403:69: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
 
 Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+⚠ [8962/8991] Built OAI.NumberTheory.Beal.JetBounds.BoundedProbes (11s)
+warning: OAI/NumberTheory/Beal/JetBounds/BoundedProbes.lean:198:24: Variable name `j` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _j
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: OAI/NumberTheory/Beal/JetBounds/BoundedProbes.lean:237:0: Definition `Ultrafilter.Series.BProbe.eq_semantic` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/NumberTheory/Beal/JetBounds/BoundedProbes.lean:249:74: Variable name `i` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _i
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: OAI/NumberTheory/Beal/JetBounds/BoundedProbes.lean:318:37: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+✔ [8963/8991] Built OAI.NumberTheory.Beal.Angle.Small (12s)
+⚠ [8964/8991] Built OAI.NumberTheory.Beal.Profile.ProductBinary (30s)
+warning: OAI/NumberTheory/Beal/Profile/ProductBinary.lean:18:0: Definition `Real.Completion.of_cert` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/NumberTheory/Beal/Profile/ProductBinary.lean:204:19: This simp argument is unused:
+  add_div
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Real.bend]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: OAI/NumberTheory/Beal/Profile/ProductBinary.lean:447:0: Definition `LT.lt.unary_law` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/NumberTheory/Beal/Profile/ProductBinary.lean:472:0: Definition `LT.lt.raster_pull_unary_le` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/NumberTheory/Beal/Profile/ProductBinary.lean:476:0: Definition `Real.Radial.raster_pull_unary` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/NumberTheory/Beal/Profile/ProductBinary.lean:878:4: try 'simp' instead of 'simpa'
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+warning: OAI/NumberTheory/Beal/Profile/ProductBinary.lean:886:0: Definition `Segre.roof_nonneg` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
