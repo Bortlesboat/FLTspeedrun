@@ -479,10 +479,9 @@ def caseTexts (g : MVarId) : MetaM (Array String) := g.withContext do
 def pairs (tk : IO.CancelToken) (s : Step) (openers closers : Array String) (hb1 hb2 budget : Nat) (cs : Bool) : IO Json := do
   let t0 ← IO.monoMsNow
   let env := s.ci.env
-  let mut cl := #[]
-  for c in closers do
-    if let .ok stx := parseSeq env c then cl := cl.push (c, stx)
-  let cl := cl
+  let cl := closers.filterMap fun c => match parseSeq env c with
+    | .ok stx => some (c, stx)
+    | .error _ => none
   let r ← within tk s.ci s.ti.mctxBefore {} 100000000 do
     let gs := s.ti.goalsBefore
     let some g := gs.head? | throwError "no goal"
