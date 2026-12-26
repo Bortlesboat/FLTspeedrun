@@ -78,3 +78,11 @@ OAI/NumberTheory/Beal/Sensor/Trajectory.lean 70/147 commands 3677 -> 3587 (90) 8
 OAI/NumberTheory/Beal/Sensor/Trajectory.lean 80/147 commands 3887 -> 3794 (93) 857s {'proof': 13, 'span': 9, 'header': 51, 'drop step': 5, 'header proof': 17, 'close simpa': 1}
 OAI/NumberTheory/Beal/Sensor/Trajectory.lean memory 4.8 free 8.6 hung 0 at 863s
 OAI/NumberTheory/Beal/Sensor/Trajectory.lean 90/147 commands 4089 -> 3987 (102) 879s {'proof': 13, 'span': 9, 'header': 56, 'drop step': 5, 'header proof': 18, 'close simpa': 1}
+OAI/NumberTheory/Beal/Sensor/Trajectory.lean 100/147 commands 4291 -> 4183 (108) 913s {'proof': 13, 'span': 9, 'header': 62, 'drop step': 5, 'header proof': 18, 'close simpa': 1}
+OAI/NumberTheory/Beal/Sensor/Trajectory.lean 110/147 commands 4463 -> 4349 (114) 922s {'proof': 13, 'span': 9, 'header': 68, 'drop step': 5, 'header proof': 18, 'close simpa': 1}
+OAI/NumberTheory/Beal/Sensor/Trajectory.lean 120/147 commands 4606 -> 4483 (123) 931s {'proof': 13, 'span': 9, 'header': 80, 'drop step': 5, 'header proof': 18, 'close simpa': 1}
+OAI/NumberTheory/Beal/Sensor/Trajectory.lean 130/147 commands 4711 -> 4585 (126) 936s {'proof': 13, 'span': 9, 'header': 80, 'drop step': 5, 'header proof': 18, 'close simpa': 1}
+OAI/NumberTheory/Beal/Sensor/Trajectory.lean 140/147 commands 4835 -> 4709 (126) 942s {'proof': 13, 'span': 9, 'header': 80, 'drop step': 5, 'header proof': 18, 'close simpa': 1}
+OAI/NumberTheory/Beal/Sensor/Trajectory.lean searched 147 of 147 commands: 4900 -> 4774 (126) in 944s gain {'proof': 13, 'span': 9, 'header': 80, 'drop step': 5, 'header proof': 18, 'close simpa': 1} undone {'span': 3, 'close rfl': 1, 'header': 1, 'close simpa': 3, 'close simp': 3, 'close simp_all': 2}
+    {'local': 23569, 'local ms': 922010, 'search': 197, 'search ms': 965559, 's closers': 1339, 'span ok': 103, 'span': 47989, 's spans': 257, 'tclose': 5148, 'tclose ms': 368367, 's proofs': 146, 's drop': 22, 'proof hit': 15, 'item unusable': 5, 'full': 34600, 'full ms': 2403735, 'span full no': 57, 's header': 914, 'undone': 13}
+OAI/NumberTheory/Beal/Sensor/Trajectory.lean part 0 of 1 finished
