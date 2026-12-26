@@ -64,3 +64,11 @@ OAI/M264.lean memory 4.3 free 10.1 hung 0 at 3549s
 OAI/M264.lean searched 74 of 74 commands: 5661 -> 5519 (142) in 3644s gain {'proof': 10, 'span': 94, 'close assumption': 1, 'hint grind': 2, 'header': 16, 'close grind': 10, 'drop step': 9} undone {'span': 11, 'close simp': 1}
     {'local': 71785, 'local ms': 11086615, 'search': 590, 'search ms': 1559539, 's closers': 4333, 'span ok': 257, 'span': 56762, 's spans': 1674, 's proofs': 995, 's drop': 219, 'tclose': 8107, 'tclose ms': 1878431, 'proof hit': 7, 'span full no': 144, 'item unusable': 22, 'time': 128, 'full': 15280, 'full ms': 1662596, 's header': 375, 'undone': 12, 'header unusable': 3}
 OAI/M264.lean part 1 of 2 finished
+OAI/NumberTheory/Beal/Cone/PriceModel.lean: loaded in 20s, 232 commands, errors 39
+OAI/NumberTheory/Beal/Cone/PriceModel.lean searched 0 of 0 commands: 0 -> 0 (0) in 20s gain {} undone {}
+    {}
+OAI/NumberTheory/Beal/Cone/PriceModel.lean part 0 of 1 finished
+OAI/M246.lean: loaded in 23s, 60 commands, errors 4
+OAI/M246.lean searched 0 of 0 commands: 0 -> 0 (0) in 23s gain {} undone {}
+    {}
+OAI/M246.lean part 0 of 1 finished
