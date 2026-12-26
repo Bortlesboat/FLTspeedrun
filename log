@@ -1,21 +1,2 @@
 pkill: killing pid 1068 failed: Operation not permitted
 pkill: killing pid 1493 failed: Operation not permitted
-OAI/M41.lean round 0 errors 1 3s
-   !! OAI/M41.lean None import OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale failed, environment already contains 'OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.mk._flat_ctor' from FLT.Terms
-OAI/NumberTheory/Beal/JetBounds/Taper.lean round 0 errors 0 26s
-OAI/M208.lean round 0 errors 2 37s
-   !! OAI/M208.lean RingHom.System.Zoom.cold_bounds Application type mismatch: The argument A has type Type of sort `Type 1` but is expected to have type ℝ of sort `Type` in the application I.sensor A
-    OAI/M208.lean definitions taken back
-OAI/M208.lean round 1 errors 0 28s
-CHK DONE 64s taken back 6 not good ['OAI/M41.lean']
-OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Arch.lean theorems 402 read 322 failed [] 107 s
-OAI/M278.lean theorems 69 read 41 failed [] 177 s
-OAI/M86.lean theorems 205 read 169 failed [] 223 s
-Traceback (most recent call last):
-  File "/mnt/w/cmd/tinfo2.py", line 84, in <module>
-    w = golf.Worker(rel, threads=4, path=os.path.abspath(src)); L = [c for c in w.cmds if c['proofs'] and not c['errs']]
-        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/mnt/w/cmd/golf.py", line 102, in __init__
-    assert self.info and self.info["op"] == "loaded", self.info
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-AssertionError: None
