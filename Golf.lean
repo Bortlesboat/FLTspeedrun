@@ -865,6 +865,36 @@ unsafe def main (args : List String) : IO Unit := do
       let sp := (j.getObjValAs? (Array (Nat × Nat × String)) "spots").toOption.getD #[]
       bg (nat "id") do
         return Json.mkObj [("ok", true), ("uses", ← usesJson r (sp.map fun (a, b, n) => (a, b, n.toName)))]
+    | "hdr" =>              -- the variables in scope where the proof (bytes a to b of the text given to `base`) begins
+      let r := (← recs.get).getD (nat "i") {}
+      let a := nat "a"
+      let b := nat "b"
+      bg (nat "id") do
+        let mut best : Option (Nat × Nat × ContextInfo × MetavarContext × LocalContext) := none
+        for s in r.steps do
+          let (x, y) := rng s.ti.stx
+          if a ≤ x && y ≤ b then
+            if let some d := s.ti.goalsBefore.head?.bind s.ti.mctxBefore.findDecl? then
+              let better := match best with
+                | none => true
+                | some (x', y', _) => x < x' || (x == x' && y > y')
+              if better then best := some (x, y, s.ci, s.ti.mctxBefore, d.lctx)
+        let mut own := false
+        for t in r.terms ++ r.idents do
+          if !own && rng t.ti.stx == (a, b) && nat "by" == 0 then
+            best := some (a, b, t.ci, t.ci.mctx, t.ti.lctx); own := true
+        let some (_, _, ci, mctx, lctx) := best | return fail 0 "no place"
+        let r ← ({ ci with mctx }.runMetaM lctx (do
+          let mut out := #[]
+          for d in lctx do
+            if d.isImplementationDetail || d.isAuxDecl then continue
+            let k := match d.binderInfo with | .default => 0 | .implicit => 1 | .strictImplicit => 2 | .instImplicit => 3
+            let p ← try Meta.isProp d.type catch _ => pure false
+            out := out.push (Json.arr #[d.userName.eraseMacroScopes.toString, toJson (k : Nat), p])
+          return Json.arr out)).toBaseIO
+        match r with
+        | .ok j => return Json.mkObj [("ok", true), ("vars", j)]
+        | .error _ => return fail 0 "error"
     | "sig" =>
       let some c := f.cmds[nat "i"]? | say (Json.mkObj [("id", nat "id"), ("ok", false)]); continue
       bg (nat "id") do
