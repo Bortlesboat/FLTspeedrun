@@ -65,3 +65,10 @@ OAI/NumberTheory/Beal/WindowPrice/Recession.lean 50/90 commands 3599 -> 3592 (7)
 OAI/NumberTheory/Beal/WindowPrice/Recession.lean 60/90 commands 3834 -> 3827 (7) 18s {'pattern let': 4, 'fold plain': 3}
 OAI/NumberTheory/Beal/WindowPrice/Recession.lean 70/90 commands 4050 -> 4043 (7) 19s {'pattern let': 4, 'fold plain': 3}
 OAI/NumberTheory/Beal/WindowPrice/Recession.lean 80/90 commands 4207 -> 4200 (7) 19s {'pattern let': 4, 'fold plain': 3}
+OAI/NumberTheory/Beal/WindowPrice/Recession.lean 90/90 commands 4817 -> 4804 (13) 28s {'pattern let': 10, 'fold plain': 3}
+OAI/NumberTheory/Beal/WindowPrice/Recession.lean searched 90 of 90 commands: 4817 -> 4804 (13) in 28s gain {'pattern let': 10, 'fold plain': 3} undone {}
+    {'local': 90, 'local ms': 28165, 'try pattern let': 48, 'hit pattern let': 3, 'try have small': 3, 'full': 3, 'full ms': 2174, 'try join': 7, 'try fold typed': 10, 'try unused have': 5, 'try fold plain': 2, 'hit fold plain': 1, 'no paths': 2, 'try pattern obtain': 2}
+OAI/NumberTheory/Beal/WindowPrice/Recession.lean merge 0 tokens 5550 -> 5537 (13) errors 0 changed 0 bad 0 other 0 11s
+OAI/NumberTheory/Beal/WindowPrice/Recession.lean GD OK saved 13 of 5550 in 40s
+OAI/NumberTheory/Beal/Degree/ExposedDeterminant.lean: loaded in 16s, 20 commands, errors 0
+OAI/NumberTheory/Beal/Degree/ExposedDeterminant.lean 10/15 commands 227 -> 227 (0) 16s {}
