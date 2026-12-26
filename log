@@ -69,3 +69,7 @@ OAI/NumberTheory/Beal/JetBounds/Taper.lean memory 5.5 free 9.0 hung 0 at 1344s
 OAI/NumberTheory/Beal/JetBounds/Taper.lean 10/32 commands 1998 -> 1940 (58) 1365s {'proof': 42, 'span': 5, 'drop step': 10, 'this': 1}
 OAI/NumberTheory/Beal/JetBounds/Taper.lean 20/32 commands 2305 -> 2245 (60) 1457s {'proof': 42, 'span': 5, 'drop step': 10, 'this': 1, 'header proof': 4, 'header': 2}
 OAI/NumberTheory/Beal/JetBounds/Taper.lean memory 5.5 free 9.0 hung 0 at 1464s
+OAI/NumberTheory/Beal/JetBounds/Taper.lean 30/32 commands 2488 -> 2410 (78) 1482s {'proof': 42, 'span': 5, 'drop step': 10, 'this': 1, 'header proof': 4, 'header': 16}
+OAI/NumberTheory/Beal/JetBounds/Taper.lean searched 32 of 32 commands: 2524 -> 2439 (85) in 1484s gain {'proof': 42, 'span': 5, 'drop step': 10, 'this': 1, 'header proof': 4, 'header': 23} undone {'span': 3, 'drop step': 1, 'proof': 1}
+    {'local': 18788, 'local ms': 5620171, 'search': 149, 'search ms': 602497, 's closers': 1706, 'span ok': 54, 'span': 19354, 's spans': 1634, 'tclose': 3806, 'tclose ms': 571735, 's proofs': 383, 's drop': 76, 'item unusable': 4, 'proof hit': 24, 'time': 140, 'span full no': 35, 'full': 7927, 'full ms': 1276585, 's header': 401, 'header unusable': 5, 'undone': 5}
+OAI/NumberTheory/Beal/JetBounds/Taper.lean part 0 of 1 finished
