@@ -4,3 +4,9 @@ OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Arch.lean: loaded in 36s, 799 c
 OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Arch.lean known commands 121
 OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Arch.lean searched 121 of 556 commands: 10238 -> 9933 (305) in 36s gain {} undone {}
     {}
+OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Arch.lean memory 0.0 free 99.0 hung 0 at 75s
+OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Arch.lean merge 0 tokens 21723 -> 21418 (305) errors 43 changed 36 bad 20 other 25 36s
+     350 Application type mismatch: The argument   (FinPlace.isEquiv_iff v hw).mpr hj has type   v.abv.IsEquiv «w» of sort `Prop` but is expected to have type   AbsoluteValue «K» ℝ of sort `Type u_1` in the ap
+     969 Application type mismatch: The argument   Measurable.max measurable_fst measurable_snd has type   Measurable fun a => max a.1 a.2 of sort `Prop` but is expected to have type   ℝ → ℝ → ℝ of sort `Type`
+     971 Application type mismatch: The argument   Measurable.min measurable_fst measurable_snd has type   Measurable fun a => min a.1 a.2 of sort `Prop` but is expected to have type   ℝ → ℝ → ℝ of sort `Type`
+     1342 Application type mismatch: The argument   x has type   Plane but is expected to have type   Finset Plane in the application   Finset.Nonempty.ins x
