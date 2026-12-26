@@ -6,3 +6,7 @@ OAI/M93.lean theorems 387 read 339 failed [] 130 s
 OAI/NumberTheory/Beal/Sensor/Trajectory.lean theorems 99 read 74 failed [] 30 s
 OAI/NumberTheory/Beal/SectorTap/Tile.lean theorems 15 read 10 failed [] 61 s
 OAI/NumberTheory/Beal/Profile/ProductBinary.lean theorems 51 read 41 failed [] 106 s
+OAI/NumberTheory/Transcendence/Tensor/WireGeometry/Crossing.lean theorems 2 read 0 failed [] 130 s
+OAI/NumberTheory/Beal/Gauss/Sign.lean theorems 17 read 12 failed [] 54 s
+OAI/NumberTheory/Beal/Profile/Saturation.lean theorems 4 read 2 failed [] 50 s
+TI9 DONE
