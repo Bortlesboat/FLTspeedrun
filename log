@@ -100,3 +100,5 @@ STUCK local '      grind []'
 STUCK local '      grind [ log_pos <| by sorry]'
 STUCK local '    rw [measurableSet_Ici.setIntegral_indicator, (by\n      grind [show OVal p.primeEstimateLp from log_pos <| by exact_mod_cast p.property.one_lt] :\n          Set.Ioc\n          0 x ∩ Set.Ici _ = _
 STUCK local '    rw [measurableSet_Ici.setIntegral_indicator, (by\n      grind [show OVal p.primeEstimateLp from log_pos <| by exact_mod_cast p.property.one_lt] :\n          _ ∩ Set.Ici _ = Set.Icc _ x),\n       
+STUCK local '    rw [measurableSet_Ici.setIntegral_indicator, (by\n      grind [show OVal p.primeEstimateLp from log_pos <| by exact_mod_cast p.property.one_lt] :\n          _ ∩ _ = _),\n              MeasureTheo
+STUCK local '    rw [measurableSet_Ici.setIntegral_indicator, (by\n      grind [show OVal p.primeEstimateLp from log_pos <| by exact_mod_cast p.property.one_lt] :\n          _ ∩ _ = Set.Icc _ x),\n              M
