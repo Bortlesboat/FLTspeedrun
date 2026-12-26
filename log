@@ -47,3 +47,5 @@ OAI/NumberTheory/Beal/ScaledModel/ProfileClosure.lean memory 4.1 free 10.9 hung 
 OAI/NumberTheory/Beal/ScaledModel/ProfileClosure.lean memory 4.1 free 10.9 hung 0 at 1579s
 OAI/NumberTheory/Beal/ScaledModel/ProfileClosure.lean memory 4.1 free 10.9 hung 0 at 1699s
 OAI/NumberTheory/Beal/ScaledModel/ProfileClosure.lean memory 4.1 free 10.9 hung 0 at 1819s
+OAI/NumberTheory/Beal/ScaledModel/ProfileClosure.lean 10/25 commands 3000 -> 2988 (12) 1932s {'header': 12}
+OAI/NumberTheory/Beal/ScaledModel/ProfileClosure.lean memory 4.1 free 10.8 hung 0 at 1939s
