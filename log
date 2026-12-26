@@ -25,3 +25,16 @@ OAI/M41.lean merge 0 tokens 13758 -> 13623 (135) errors 0 changed 0 bad 0 other 
 OAI/M41.lean GD OK saved 135 of 13758 in 707s
 OAI/M278.lean: loaded in 34s, 222 commands, errors 0
 OAI/M278.lean memory 2.4 free 12.9 hung 0 at 38s
+OAI/M278.lean 10/133 commands 3790 -> 3759 (31) 106s {'fold plain': 14, 'pattern let': 21, 'join': 3, 'this': 1}
+OAI/M278.lean 20/133 commands 4905 -> 4873 (32) 109s {'fold plain': 14, 'pattern let': 22, 'join': 3, 'this': 1}
+OAI/M278.lean 30/133 commands 5490 -> 5458 (32) 118s {'fold plain': 14, 'pattern let': 22, 'join': 3, 'this': 1}
+OAI/M278.lean 40/133 commands 5973 -> 5941 (32) 119s {'fold plain': 14, 'pattern let': 22, 'join': 3, 'this': 1}
+OAI/M278.lean 50/133 commands 6440 -> 6408 (32) 119s {'fold plain': 14, 'pattern let': 22, 'join': 3, 'this': 1}
+OAI/M278.lean 60/133 commands 6794 -> 6762 (32) 120s {'fold plain': 14, 'pattern let': 22, 'join': 3, 'this': 1}
+OAI/M278.lean 70/133 commands 7085 -> 7052 (33) 127s {'fold plain': 14, 'pattern let': 22, 'join': 4, 'this': 1}
+OAI/M278.lean 80/133 commands 7324 -> 7291 (33) 128s {'fold plain': 14, 'pattern let': 22, 'join': 4, 'this': 1}
+OAI/M278.lean 90/133 commands 7577 -> 7544 (33) 128s {'fold plain': 14, 'pattern let': 22, 'join': 4, 'this': 1}
+OAI/M278.lean 100/133 commands 7764 -> 7731 (33) 130s {'fold plain': 14, 'pattern let': 22, 'join': 4, 'this': 1}
+OAI/M278.lean 110/133 commands 9001 -> 8958 (43) 131s {'fold plain': 14, 'pattern let': 22, 'join': 4, 'this': 1}
+OAI/M278.lean 120/133 commands 9136 -> 9093 (43) 131s {'fold plain': 14, 'pattern let': 22, 'join': 4, 'this': 1}
+OAI/M278.lean 130/133 commands 9240 -> 9197 (43) 131s {'fold plain': 14, 'pattern let': 22, 'join': 4, 'this': 1}
