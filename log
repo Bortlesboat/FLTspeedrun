@@ -9,3 +9,5 @@ OAI/NumberTheory/Beal/Jets/WittScale.lean memory 0.0 free 99.0 hung 0 at 120s
 OAI/NumberTheory/Beal/Jets/WittScale.lean merge 0 tokens 22385 -> 22227 (158) errors 2 changed 12 bad 1 other 2 56s
      1355 Application type mismatch: The argument   fun x x_1 => rfl has type   ∀ (x : ?m.63) (x_1 : ?m.67 x), ?m.69 x x_1 = ?m.69 x x_1 of sort `Prop` but is expected to have type   b.Strip of sort `Type` in t
      1406 Application type mismatch: The argument   hs has type   s.1 ≤ b.shifts of sort `Prop` but is expected to have type   «p».jetsSlot «K» of sort `Type` in the application   «T».interp_ghost hs
+OAI/NumberTheory/Beal/Jets/WittScale.lean merge 1 tokens 22385 -> 22264 (121) errors 0 changed 0 bad 0 other 0 56s
+OAI/NumberTheory/Beal/Jets/WittScale.lean GD OK saved 121 of 22385 in 171s
