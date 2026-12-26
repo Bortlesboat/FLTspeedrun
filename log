@@ -131,3 +131,4 @@ OAI/M40.lean 80/118 commands 4993 -> 4937 (56) 1778s {'proof': 21, 'hint simp_al
 OAI/M40.lean 90/118 commands 5114 -> 5053 (61) 1784s {'proof': 21, 'hint simp_all': 4, 'hint grind': 3, 'this': 2, 'span': 28, 'close grind': 64, 'header': 23, 'hint apply': 6, 'hint simpa': 3, 'close ac_rfl': 1}
 OAI/M40.lean 100/118 commands 5206 -> 5145 (61) 1791s {'proof': 21, 'hint simp_all': 4, 'hint grind': 3, 'this': 2, 'span': 28, 'close grind': 64, 'header': 23, 'hint apply': 6, 'hint simpa': 3, 'close ac_rfl': 1}
 OAI/M40.lean 110/118 commands 5284 -> 5223 (61) 1793s {'proof': 21, 'hint simp_all': 4, 'hint grind': 3, 'this': 2, 'span': 28, 'close grind': 64, 'header': 23, 'hint apply': 6, 'hint simpa': 3, 'close ac_rfl': 1}
+OAI/M40.lean memory 5.6 free 9.1 hung 0 at 1844s
