@@ -28,3 +28,4 @@ BrokenPipeError: [Errno 32] Broken pipe
 BUILD OK 7 s
 OAI/NumberTheory/Transcendence/Tensor/Diagonal/SoupFast.lean: loaded in 59s, 744 commands, errors 0
 OAI/NumberTheory/Transcendence/Tensor/Diagonal/SoupFast.lean memory 2.4 free 12.7 hung 0 at 63s
+OAI/NumberTheory/Transcendence/Tensor/Diagonal/SoupFast.lean memory 5.6 free 9.1 hung 0 at 183s
