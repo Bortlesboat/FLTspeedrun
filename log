@@ -54,3 +54,7 @@ OAI/NumberTheory/Transcendence/Tensor/WireGeometry/Comparison.lean 120/128 comma
 OAI/NumberTheory/Transcendence/Tensor/WireGeometry/Comparison.lean memory 2.4 free 12.2 hung 0 at 154s
 OAI/NumberTheory/Transcendence/Tensor/WireGeometry/Comparison.lean searched 128 of 128 commands: 10792 -> 10711 (81) in 213s gain {'pattern let': 19, 'fold plain': 6, 'fold typed': 13, 'this': 9, 'unused have': 19, 'pattern obtain': 13, 'pattern intro': 1, 'join': 1} undone {}
     {'local': 246, 'local ms': 299270, 'try join': 18, 'try pattern obtain': 40, 'try fold typed': 104, 'try pattern intro': 6, 'try pattern let': 68, 'hit pattern let': 6, 'try fold plain': 18, 'full': 122, 'try have small': 5, 'block unusable': 5, 'full ms': 164323, 'try unused have': 56, 'try this': 11, 'hit this': 9, 'hit unused have': 3, 'hit fold plain': 3, 'try pattern rintro': 8, 'hit pattern obtain': 3, 'hit fold typed': 3, 'hit pattern intro': 1, 'hit join': 1, 'no paths': 2}
+OAI/NumberTheory/Transcendence/Tensor/WireGeometry/Comparison.lean merge 0 tokens 11195 -> 11114 (81) errors 1 changed 0 bad 1 other 0 26s
+     443 expected '*' or checkColGt
+OAI/NumberTheory/Transcendence/Tensor/WireGeometry/Comparison.lean merge 1 tokens 11195 -> 11138 (57) errors 0 changed 0 bad 0 other 0 28s
+OAI/NumberTheory/Transcendence/Tensor/WireGeometry/Comparison.lean GD OK saved 57 of 11195 in 268s
