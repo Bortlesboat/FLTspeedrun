@@ -1,0 +1,44 @@
+!! 818 could not synthesize default value for parameter 'h' using tactics
+!! 818 unsolved goals
+case right.h
+site : ℕ
+s s₁ : OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale
+p₁ : s.Payload
+u : s.Packet
+v₁ : s.Plans
+x₂ : s.Input
+h : s.Header
+u₁ : s.hostPlan
+this : s₁.hostRequests ≤ s₁.B (10 ^ 710)
+⊢ s₁.g ?right.n ?right.i ≤
+    OAI.NumberTheory.Transcendence.Tensor.Diagonal.peak - OAI.NumberTheory.Transcendence.Tensor.Diagonal.gap / 20
+
+case right.h'
+site : ℕ
+s s₁ : OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale
+p₁ : s.Payload
+u : s.Packet
+v₁ : s.Plans
+x₂ : s.Input
+h : s.Header
+u₁ : s.hostPlan
+this : s₁.hostRequests ≤ s₁.B (10 ^ 710)
+⊢ s₁.g ?right.m ?right.j ≤ s₁.T
+
+case right.n
+site : ℕ
+s s₁ : OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale
+p₁ : s.Payload
+u : s.Packet
+v₁ : s.Plans
+x₂ : s.Input
+h : s.Header
+u₁ : s.hostPlan
+this : s₁.hostRequests ≤ s₁.B (10 ^ 710)
+⊢ ℕ
+
+case right.m
+site : ℕ
+s s₁ : OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale
+p₁ :
+!! 818 could not synthesize default value for parameter 'h'' using tactics
