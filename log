@@ -32,3 +32,5 @@ OAI/M41.lean memory 5.6 free 9.1 hung 0 at 2818s
 OAI/M41.lean searched 62 of 62 commands: 7928 -> 7842 (86) in 2848s gain {'close grind': 17, 'hint simp': 1, 'span': 22, 'proof': 18, 'hint simp_all': 1, 'this': 1, 'header proof': 3, 'header': 21, 'hint grind': 2} undone {'close grind': 7, 'span': 13, 'hint grind': 1, 'hint simpa': 1, 'proof': 2}
     {'local': 90195, 'local ms': 7803396, 'search': 691, 'search ms': 1906700, 's closers': 4593, 's spans': 730, 's proofs': 855, 's drop': 104, 'span ok': 260, 'span': 72256, 'tclose': 7601, 'tclose ms': 1539470, 'span full no': 154, 'item unusable': 16, 'proof hit': 36, 'full': 17050, 'full ms': 1431994, 's header': 307, 'undone': 24, 'header unusable': 1}
 OAI/M41.lean part 0 of 2 finished
+OAI/M178.lean: loaded in 79s, 238 commands, errors 2
+OAI/M178.lean memory 2.4 free 12.2 hung 0 at 83s
