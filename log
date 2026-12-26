@@ -1,3 +1,50 @@
-real	0m7.239s
-user	0m5.957s
-sys	0m1.563s
+BoundOld.lean:52:52: error: could not synthesize default value for parameter 'h' using tactics
+BoundOld.lean:52:52: error: unsolved goals
+case left.h.h.h.h.h'
+s✝ : Scale
+x y n m i j : ℕ
+s : Scale
+⊢ 0 ≤ s.N ^ ?left.h.h.h.h.m * s.b ^ ?left.h.h.h.h.j
+
+case left.h.h.h.h.m
+s✝ : Scale
+x y n m i j : ℕ
+s : Scale
+⊢ ℕ
+
+case left.h.h.h.h.j
+s✝ : Scale
+x y n m i j : ℕ
+s : Scale
+⊢ ℕ
+BoundOld.lean:52:52: error: could not synthesize default value for parameter 'h'' using tactics
+BoundOld.lean:52:52: error: could not synthesize default value for parameter 'h'' using tactics
+BoundOld.lean:53:52: error: could not synthesize default value for parameter 'h' using tactics
+BoundOld.lean:53:52: error: unsolved goals
+case left.h.h.h.h.h.h.h'
+s✝ : Scale
+x y n m i j : ℕ
+s : Scale
+⊢ 0 ≤ s.N ^ ?left.h.h.h.h.h.h.m * s.b ^ ?left.h.h.h.h.h.h.j
+
+case left.h.h.h.h.h.h.m
+s✝ : Scale
+x y n m i j : ℕ
+s : Scale
+⊢ ℕ
+
+case left.h.h.h.h.h.h.j
+s✝ : Scale
+x y n m i j : ℕ
+s : Scale
+⊢ ℕ
+BoundOld.lean:53:52: error: could not synthesize default value for parameter 'h'' using tactics
+BoundOld.lean:53:52: error: could not synthesize default value for parameter 'h'' using tactics
+BoundOld.lean:54:57: error: could not synthesize default value for parameter 'h' using tactics
+BoundOld.lean:54:57: error: unsolved goals
+case left.h.h.h.h.h.h.h'
+s✝ : Scale
+x y n m i j : ℕ
+s : Scale
+h : x ≤ s.T
+⊢ 0 ≤ s.N ^ ?left.h.h.h.h.h.h.m * s.b ^ ?left.h.h.h.h.h.h.j
