@@ -67,3 +67,6 @@ STUCK local '  use .«mk» «B» a (C₀.lab s) _ _ (μ v t «M» ..) fun {v t} 
 STUCK local '  use .«mk» «B» a (C₀.lab s) _ _ (μ v t «M» ..) (fun {v t} ht => by\n      simpa [«u», ht] using! base t v) s b .. |>.good\n    s |>.generic'
 STUCK local '  use .«mk» «B» a (C₀.lab s) _ _ (μ v t «M» ..) (fun {v t} ht => by\n      simpa [«u», ht] using! base t v) _ b .. |>.good\n    s |>.generic'
 STUCK local '  use .«mk» «B» a (C₀.lab s) _ _ (μ v t «M» ..) (fun {v t} ht => by\n      simpa [«u», ht] using! base t v) ν b .. |>.good\n    s |>.generic'
+STUCK local '  use .«mk» «B» a (C₀.lab s) _ _ (μ v t «M» ..) (fun {v t} ht => by\n      simpa [«u», ht] using! base t v) ν _ .. |>.good\n    s |>.generic'
+STUCK local '  use .«mk» «B» a (C₀.lab s) _ _ (μ v t «M» ..) (fun {v t} ht => by\n      simpa [«u», ht] using! base t v) ν s .. |>.good\n    s |>.generic'
+STUCK local '  use .«mk» «B» a (C₀.lab s) _ _ (μ v t «M» ..) (fun {v t} ht => by\n      simpa [«u», ht] using! base t v) ν s b .. |>.\n    s |>.generic'
