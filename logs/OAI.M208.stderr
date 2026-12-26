@@ -26428,3 +26428,4 @@ backtrace:
 /home/runner/.elan/toolchains/leanprover--lean4---v4.34.1/bin/../lib/lean/libleanshared.so(Lean.profileitIOUnsafe [λ, arity↓]+0xb) [0x7f2bd2c29a4b]
 /home/runner/.elan/toolchains/leanprover--lean4---v4.34.1/bin/../lib/lean/libleanshared.so(<apply/1>+0xb5a) [0x7f2bd890b76a]
 /home/runner/.elan/toolchains/leanprover--lean4---v4.34.1/bin/../lib/lean/libleanshared.so(<apply/1>+0xb5a) [0x7f2bd890b76a]
+Error in Linarith.normalizeDenominatorsLHS: Expr.rewrite may not produce subgoals.
