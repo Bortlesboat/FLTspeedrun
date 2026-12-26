@@ -93,3 +93,4 @@ OAI/NumberTheory/Beal/Mean/Refine.lean 10/29 commands 580 -> 580 (0) 27s {}
 OAI/NumberTheory/Beal/Mean/Refine.lean memory 2.2 free 13.0 hung 0 at 28s
 OAI/NumberTheory/Beal/Mean/Refine.lean 20/29 commands 853 -> 841 (12) 41s {'pattern intro': 32, 'join': 2, 'pattern let': 6, 'fold typed': 6}
 OAI/NumberTheory/Beal/Mean/Refine.lean memory 2.6 free 12.4 hung 0 at 149s
+OAI/NumberTheory/Beal/Mean/Refine.lean memory 2.7 free 12.3 hung 0 at 269s
