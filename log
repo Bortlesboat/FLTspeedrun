@@ -3,3 +3,7 @@ pkill: killing pid 1551 failed: Operation not permitted
 OAI/M31.lean theorems 56 read 45 failed [] 169 s
 OAI/M86.lean theorems 205 read 169 failed [] 173 s
 OAI/NumberTheory/Transcendence/Shared/SpectralBooks/Fermion.lean theorems 32 read 28 failed [] 109 s
+OAI/M149.lean theorems 4 read 2 failed [] 146 s
+OAI/M178.lean theorems 56 read 44 failed [] 324 s
+OAI/NumberTheory/Beal/Degree/ExposedDeterminant.lean theorems 5 read 1 failed [] 57 s
+OAI/NumberTheory/Beal/JetBounds/BoundedProbes.lean theorems 66 read 62 failed [] 23 s
