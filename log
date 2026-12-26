@@ -21,3 +21,6 @@ files changed  56 files changed, 7200 insertions(+), 7917 deletions(-) tokens 54
 41s ⚠ [8987/8991] Built OAI.NumberTheory.ExtendedRiemannHypothesis.Price.Envelope.Close (37s)
 52s ⚠ [8988/8991] Built OAI.M205 (49s)
 56s ⚠ [8989/8991] Built OAI.M246 (15s)
+83s ⚠ [8990/8991] Built OAI.NumberTheory.Beal.SpectralBound.Inequality (26s)
+102s ✔ [8991/8991] Built FLT (18s)
+BUILD OK 102 s
