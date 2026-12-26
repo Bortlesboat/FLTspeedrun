@@ -1,8 +1,17 @@
-real	0m3.679s
-user	0m3.038s
-sys	0m0.827s
-=== OAI.M40.lean
+real	0m3.899s
+user	0m3.255s
+sys	0m0.836s
+=== HB_OAI.M38.lean
+599 4
+!! 599 unsolved goals || ⊢ autoParam (10 ^ 960 * s.T ≤ s.B 20000) By.bounds._auto_3
+599 4
+!! 599 unsolved goals || ⊢ autoParam (10 ^ 960 * s.T ≤ s.B 20000) By.bounds._auto_3
+599 2
+599 4
+599 0
+!! 599 unsolved goals || ⊢ autoParam (10 ^ 230 * s.T + 5000 ≤ s.B 20000) By.bounds._auto_3
+!! 599 Tactic `apply` failed: could not unify the conclusion of `@By.bounds` || ⊢ 3 * (s.B 1000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000 + (3 * (s.B 21000 + (3 * (s.recutFuel + (s.recutFuel + s.B 21000 + 1 + (3 * (s.B 21000 + s.B 21000 + 1 + (s.B 21000 + s.B 21000 + 1)) + 5) + 1)) + 5)) + 5)) + 5 ≤ s.B 1000000000
 
-real	0m28.845s
-user	0m37.178s
-sys	0m1.017s
+real	0m19.237s
+user	0m53.041s
+sys	0m1.057s
