@@ -82,18 +82,18 @@ def _root_.RingHom.System.loss «w» {v t} (s : S.Ω v t) :=
   S.coldPrice T₁ «w» - T₁.price S.arena F S.lab s «w»
 structure _root_.RingHom.System.Valid where
   hom {«ν» «X» : Type} [Finite «ν»] [Finite «X»] [Nonempty «X»] (T₁: Gauss.Trial A «ν» «X») «w»
-      g: OVal g → S.coldPrice F T₁.scale g (g • «w») = g * S.coldPrice T₁ «w»
+      {g}: OVal g → S.coldPrice F T₁.scale g (g • «w») = g * S.coldPrice T₁ «w»
   nonneg {«ν» «X» : Type} [Finite «ν»] [Finite «X»] [Nonempty «X»] (T₁ : Gauss.Trial A «ν» «X») «w»
-      v t (ht : OVal t) (s : S.Ω v t) : Z S.loss T₁ «w» s
+      {v t} (ht : OVal t) (s : S.Ω v t) : Z S.loss T₁ «w» s
   bdd {«ν» «X» : Type} [Finite «ν»] [Finite «X»] [Nonempty «X»]
-      (T₁ : Gauss.Trial A «ν» «X») «w» v t : OVal t → Function.Bdd (S.loss T₁ «w» : S.Ω v t → ℝ)
+      (T₁ : Gauss.Trial A «ν» «X») «w» v {t} : OVal t → Function.Bdd (S.loss T₁ «w» : S.Ω v t → ℝ)
   bound {«ν» «X» : Type} [Finite «ν»] [Finite «X»] [Nonempty «X»] (T₁ : Gauss.Trial A «ν» «X») v :
     E «C» Q «w» Q t OVal t → S.mean v t G S.loss T₁ «w» ≤ t * «C»
   pf {
     «ν» «X» : Type} [Finite «ν»] [Fintype «X»] [Nonempty «X»]
-    (T₁ : Gauss.Trial A «ν» «X») «w» «V» t (ht : OVal t)
-    «M» (w₁ w₂ : _ → «ν» → ℝ) q (hq : Z q)
-    «J» [Fintype «J»] [Nonempty «J»] (sign : «J» → «ν» → Bool)
+    (T₁ : Gauss.Trial A «ν» «X») «w» «V» {t} (ht : OVal t)
+    «M» (w₁ w₂ : («K» →+* ℂ) → «ν» → ℝ) q (hq : Z q)
+    {«J»} [Fintype «J»] [Nonempty «J»] (sign : «J» → «ν» → Bool)
     : T₁.Arch i
       (μ σ j B C G w₁ σ j F «w» j M q C G w₂ σ j F «w» j / t) «M» sign → L v «V» M
         v.place.weight W S.mean v t G S.loss T₁ «w» ≤
@@ -118,17 +118,17 @@ theorem _root_.RingHom.System.Zoom.loss_cold («Q» : «S».Zoom) (h : S.Valid) 
   exact hpos.mono ν d P hc
 def _root_.Gauss.MatchBody {«p» q : Cone.PriceAt «B»} (b : p.lab.Body «X») (c :
     q.lab.Body «X») := ∃ t : Cone.Fam «B» «X», b.Gen t ∧ c.Gen t
-theorem _root_.Gauss.Trial.price_scale [Cone.Costs] [Nonempty «X»] g (hg : OVal g) : T.price F
+theorem _root_.Gauss.Trial.price_scale [Cone.Costs] [Nonempty «X»] {g} (hg : OVal g) : T.price F
     a.scale g F p.scale hg w₃ = g⁻¹ * V T.scale g price a «p» (g •
     w₃) := by
   rw [Gauss.Trial.price, Gauss.Trial.price]
   let b := T.body F a.scale g F p.scale hg w₃
   let c := T.body a «p» <| g • w₃
-  have : c.map _ = V T.scale g body a ..
+  have : c.map _ = V T.scale g body a «p» _
   simp [c, Gauss.Trial.body]
   rfl
   rw [← this]
-  change b.cost T.env = _ * V c.map _ cost T.env
+  change b.cost T.env = g⁻¹ * V c.map _ cost T.env
   generalize T.env = «E»
   obtain ⟨«R»,rfl⟩ := E.rows_exists
   apply tendsto_nhds_unique F «R».costsTendsto_cost Res T.body_sep
@@ -136,18 +136,19 @@ theorem _root_.Gauss.Trial.price_scale [Cone.Costs] [Nonempty «X»] g (hg : OVa
       hg const_mul _ congr
   intro r
   have h' : Gauss.MatchBody Res b.backed <| c.backed «R» r :=
-    receipt _ G Cone.PriceModel.Body.Gen.add G Cone.PriceModel.Body.Gen.add By.tauto
-        (Cone.PriceModel.Body.gen_sum ν s T.gen_leg .. |>.atSite _)
-    By.tauto Cone.PriceModel.Body.Gen.add G
-                Cone.PriceModel.Body.Gen.add By.tauto
-                    (Cone.PriceModel.Body.gen_sum ν s T.gen_leg .. |>.atSite _) By.tauto
+    receipt _ G Cone.PriceModel.Body.Gen.add G Cone.PriceModel.Body.Gen.add Res
+    Cone.PriceModel.Body.view_gen (Cone.PriceModel.Body.gen_sum ν s T.gen_leg .. |>.atSite _)
+    Res Cone.PriceModel.Body.view_gen Cone.PriceModel.Body.Gen.add G
+                Cone.PriceModel.Body.Gen.add Res Cone.PriceModel.Body.view_gen
+                    (Cone.PriceModel.Body.gen_sum ν s T.gen_leg .. |>.atSite _) Res
+                        Cone.PriceModel.Body.view_gen
   have : V R.backs r map (g • ·) = R.backs M g r
   simp [Cone.Rows.backs, ExtendedRiemannHypothesis.View.map]
   grind [smul_smul]
   rw [(by
     obtain ⟨t,h',«k»⟩ := h'
     rw [Cone.Costs.ord_eq h', Cone.Costs.ord_eq eK k.map]
-    exact Cone.PriceAt.scale_real .. : X b.backed «R» r ord = _ * (c.backed .. |>.map _).ord)]
+    exact Cone.PriceAt.scale_real .. : X b.backed «R» r ord = g⁻¹ * (c.backed .. |>.map _).ord)]
   simp [Cone.PriceModel.Body.backed]
   grind
 end
@@ -450,7 +451,7 @@ theorem _root_.Cone.Sector.Bisect.pair : k → I.Partition {«J»,«K»} := by
   simp [h.apart, h.apart.symm]
   simpa using ν r V h.mem r mp
 end
-theorem _root_.Cone.Sector.Partition.sum α [AddCommMonoid α] (h : I.Partition «p») (f :
+theorem _root_.Cone.Sector.Partition.sum {α} [AddCommMonoid α] (h : I.Partition «p») (f :
     Cone.Sector → α)
   (hf : ∀ ⦃I «J» «K»⦄, I.Split «J» «K» → f I = f «J» + f «K») : f I = L «J» «p» F f «J» := by
   classical
