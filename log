@@ -76,3 +76,6 @@ OAI/NumberTheory/Beal/WindowPrice/Existence.lean memory 5.6 free 9.1 hung 0 at 3
 OAI/NumberTheory/Beal/WindowPrice/Existence.lean memory 5.6 free 9.1 hung 0 at 3152s
 OAI/NumberTheory/Beal/WindowPrice/Existence.lean memory 5.6 free 9.1 hung 0 at 3272s
 OAI/NumberTheory/Beal/WindowPrice/Existence.lean memory 5.6 free 9.1 hung 0 at 3392s
+OAI/NumberTheory/Beal/WindowPrice/Existence.lean searched 12 of 12 commands: 2688 -> 2591 (97) in 3483s gain {'span': 65, 'drop step': 8, 'header': 3, 'close grind': 2, 'close ac_rfl': 2, 'proof': 8, 'hint simp': 9} undone {'span': 10}
+    {'local': 50048, 'local ms': 5603822, 'search': 406, 'search ms': 899380, 's closers': 1810, 'span ok': 105, 'span': 31598, 's spans': 588, 'tclose': 5775, 'tclose ms': 1269304, 's proofs': 480, 's drop': 134, 'full': 1936, 'full ms': 673872, 's header': 36, 'header unusable': 3, 'item unusable': 12, 'span full no': 40, 'proof hit': 5, 'undone': 10}
+OAI/NumberTheory/Beal/WindowPrice/Existence.lean part 0 of 1 finished
