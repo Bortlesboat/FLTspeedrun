@@ -1,0 +1,45 @@
+!! 1308 Unknown identifier `By.rates`
+!! 1311 Unknown identifier `By.rates`
+!! 1559 Invalid argument name `a` for function `OAI.NumberTheory.Beal.Rate.tendsto_atTop`
+
+Hint: Perhaps you meant one of the following parameter names:
+  • `k`: a̵k̲
+  • `h`: a̵h̲
+  • `U`: a̵U̲
+!! 1559 could not synthesize default value for parameter 'h' using tactics
+!! 1559 Expected type must not contain metavariables
+  0 < ?m.177
+!! 1581 Invalid argument name `a` for function `OAI.NumberTheory.Beal.Rate.tendsto_atTop`
+
+Hint: Perhaps you meant one of the following parameter names:
+  • `k`: a̵k̲
+  • `h`: a̵h̲
+  • `U`: a̵U̲
+!! 1582 Expected type must not contain metavariables
+  0 < ?m.352
+!! 1585 Unknown identifier `By.rates`
+!! 1586 Function expected at
+  hg
+but this term has type
+  g ∈ ?m.349
+
+Note: Expected a function because this term is being applied to the argument
+  x
+!! 1588 No goals to be solved
+!! 1603 Type mismatch
+  Spectral.Input.Scene.Settled.bound
+    { ready := this, record := Exists.choose_spec (hz «S» m (g.r 500000) this), good := hgood, balanced := ?m.920 }
+has type
+  s₁.targetL ≤ s₁.targetR + z.penalty * r.r (-500)
+but is expected to have type
+  s₁.targetL ≤ ↑tail * (s₁.band.width * (s₁.j + 2 * s₁.band.len + 4 * s₁.band.spectralTheta)) + z.penalty * r.r (-500)
+1914 Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+
+real	0m44.168s
+user	0m53.213s
+sys	0m1.677s

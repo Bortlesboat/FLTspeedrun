@@ -1,2 +1,133 @@
 pkill: killing pid 874 failed: Operation not permitted
 pkill: killing pid 1204 failed: Operation not permitted
+== ArchT
+!! 100 Type mismatch: After simplification, term
+  FinPlace.resPrime_mem (FinPlace.comap g «w»)
+ has type
+  Membership.mem.{u_1, u_1} (FinPlace.comap g «w»).asIdeal ↑↑(FinPlace.comap g «w»).resPrime
+but is expected to have type
+  Membership.mem.{u_2, u_2} «w».asIdeal ↑↑(FinPlace.comap g «w»).resPrime
+!! 134 unsolved goals || ⊢ (Place.inf (v✝.comap f)).base = (Place.inf v✝).base || ⊢ (Place.fin (FinPlace.comap f v✝)).base = (Place.fin v✝).base
+!! 171 Invalid rewrite argument: The pattern to be substituted is a metavariable (`?m.108`) in this equality
+  ?m.108 = exp (log ?m.108)
+!! 454 unsolved goals || ⊢ (I.scale c₁ hc).lo ≤ r ∧ r < (I.scale c₁ hc).hi ↔ c₁ * I.lo ≤ r ∧ r < c₁ * I.hi
+!! 460 unsolved goals || ⊢ (I.scale c₁ hc).lo⁻¹ - (I.scale c₁ hc).hi⁻¹ = I.lo⁻¹ * c₁⁻¹ - I.hi⁻¹ * c₁⁻¹
+!! 463 `simp` made no progress
+!! 463 `simp` made no progress
+!! 1136 Function expected at
+  I.lid a t c
+but this term has type
+  ℝ
+
+Note: Expected a function because this term is being applied to the argument
+  r
+!! 1137 Function expected at
+  I.lid a t c
+but this term has type
+  ℝ
+
+Note: Expected a function because this term is being applied to the argument
+  r
+!! 1138 don't know how to synthesize implicit argument `r` || ⊢ ℝ
+!! 1139 Tactic `apply` failed: could not unify the type of `Set.IsBand.window (Band.isBand I) ?m.11 (fun x x_1 => sorry) ?m.18 || ⊢ Function.Window a fun x => I.lid a t c
+!! 1151 don't know how to synthesize implicit argument `r` || ⊢ ℝ
+!! 1154 Tactic `rfl` failed: The left-hand side || ⊢ (fun x => if ?m.7 ∈ I then max a (t + 0 / ?m.7) else a) = I.up a t
+!! 1208 could not synthesize default value for parameter 'h' using tactics
+!! 1208 Tactic `tauto` failed || ⊢ ∀ (x : «X» × Y), L₁.rel s x.1 x.1 ∧ «M».rel s x.2 x.2
+!! 1218 could not synthesize default value for parameter 'h' using tactics
+!! 1218 Tactic `tauto` failed || ⊢ ∀ (x : (i : I) → A i) (i : I), («L» i).rel s (x i) (x i)
+!! 1223 could not synthesize default value for parameter 'h' using tactics
+!! 1223 Tactic `tauto` failed || ⊢ ∀ (x : Y), L₁.rel s (e x) (e x)
+!! 1231 could not synthesize default value for parameter 'h' using tactics
+!! 1231 Tactic `tauto` failed || ⊢ ∀ (x : «X») (s : «S»), f s = t → L₁.rel s x x
+!! 1420 unsolved goals || ⊢ t = s₁
+!! 1430 `simp` made no progress
+!! 1439 Tactic `assumption` failed || ⊢ ¬(«L».comap e).rel x✝¹ (e.symm x) (e.symm y)
+!! 1456 `simp` made no progress
+!! 1459 could not synthesize default value for parameter 'h' using tactics
+!! 1459 simp_all made no progress
+!! 1464 could not synthesize default value for parameter 'h' using tactics
+!! 1464 unsolved goals || ⊢ x✝ = y✝
+!! 1468 could not synthesize default value for parameter 'h' using tactics
+!! 1468 simp_all made no progress
+!! 1468 could not synthesize default value for parameter 'h' using tactics
+!! 1468 simp_all made no progress
+!! 1482 Application type mismatch: The argument
+  ht
+has type
+  t ∉ «L».supp
+of sort `Prop` but is expected to have type
+  «S»
+of sort `Type` in the application
+  Layout.rel_of_notMem «L» ht
+!! 1482 `simp` made no progress
+!! 1484 could not synthesize default value for parameter 'h' using tactics
+!! 1484 Tactic `tauto` failed || ⊢ «L».Local «M» fun x => y
+!! 1485 could not synthesize default value for parameter 'h' using tactics
+!! 1485 unsolved goals || ⊢ ∀ (a : X₁) (b : «X») (a_1 : X₁) (b_1 : «X»), («L».prod «M»).rel x✝ (a, b) (a_1, b_1) → «L».rel x✝ a a_1
+!! 1486 could not synthesize default value for parameter 'h' using tactics
+!! 1486 unsolved goals || ⊢ ∀ (a : X₁) (b : «X») (a_1 : X₁) (b_1 : «X»), («L».prod «M»).rel x✝ (a, b) (a_1, b_1) → «M».rel x✝ b b_1
+!! 1512 Application type mismatch: The argument
+  h s ?m.101
+has type
+  ∀ (y : X₁), «L».rel s ?m.101 y → «M».rel s (g ?m.101) (g y)
+but is expected to have type
+  «M».rel s (g this.choose) ?m.99
+in the application
+  Layout.trans «M» (h s ?m.101)
+!! 1512 `grind` failed || ⊢ False [grind] Goal diagnostics [facts] Asserted facts [prop] «L».Local «M» g [prop] Function.Injective g [prop] «M».rel s (g x) (g y) [prop] ∃ x_1, ∀ (s_1 : «S»), «L».rel s_1 x_1 (if s_1 = s then x else y) [prop] ∀ (s_1 : «S»), «L».rel s_1 «w» (if s_1 = s then x else y) [eqc] True propositions [prop] Nonempty X₁ [prop] ∃ x_1, ∀ (s_1 : «S»), «L».rel s_1 x_1 (if s_1 = s then x else y) [prop] Funct
+!! 1533 could not synthesize default value for parameter 'h' using tactics
+!! 1533 `simp` made no progress
+!! 1556 Type mismatch: After simplification, term
+  congrFun (Exists.choose_spec this) ↑s
+ has type
+  @Eq («L».Leg ↑s) («L».legEquiv this.choose ↑s) (f ⟨↑s, ⋯⟩)
+but is expected to have type
+  @Eq («L».Leg ↑s) («L».coord (↑s) this.choose) (f s)
+!! 1625 could not synthesize default value for parameter 'h' using tactics
+!! 162== M147T
+!! 1308 Unknown identifier `By.rates`
+!! 1311 Unknown identifier `By.rates`
+!! 1559 Invalid argument name `a` for function `OAI.NumberTheory.Beal.Rate.tendsto_atTop`
+
+Hint: Perhaps you meant one of the following parameter names:
+  • `k`: a̵k̲
+  • `h`: a̵h̲
+  • `U`: a̵U̲
+!! 1559 could not synthesize default value for parameter 'h' using tactics
+!! 1559 Expected type must not contain metavariables
+  0 < ?m.177
+!! 1581 Invalid argument name `a` for function `OAI.NumberTheory.Beal.Rate.tendsto_atTop`
+
+Hint: Perhaps you meant one of the following parameter names:
+  • `k`: a̵k̲
+  • `h`: a̵h̲
+  • `U`: a̵U̲
+!! 1582 Expected type must not contain metavariables
+  0 < ?m.352
+!! 1585 Unknown identifier `By.rates`
+!! 1586 Function expected at
+  hg
+but this term has type
+  g ∈ ?m.349
+
+Note: Expected a function because this term is being applied to the argument
+  x
+!! 1588 No goals to be solved
+!! 1603 Type mismatch
+  Spectral.Input.Scene.Settled.bound
+    { ready := this, record := Exists.choose_spec (hz «S» m (g.r 500000) this), good := hgood, balanced := ?m.920 }
+has type
+  s₁.targetL ≤ s₁.targetR + z.penalty * r.r (-500)
+but is expected to have type
+  s₁.targetL ≤ ↑tail * (s₁.band.width * (s₁.j + 2 * s₁.band.len + 4 * s₁.band.spectralTheta)) + z.penalty * r.r (-500)
+1914 Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+
+real	0m44.168s
+user	0m53.213s
+sys	0m1.677s
