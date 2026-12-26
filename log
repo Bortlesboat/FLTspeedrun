@@ -1,0 +1,5 @@
+pkill: killing pid 1061 failed: Operation not permitted
+pkill: killing pid 1551 failed: Operation not permitted
+               total        used        free      shared  buff/cache   available
+Mem:              15           1           1           0          13          14
+OAI/NumberTheory/Transcendence/Tensor/Diagonal/SeparatorConstruction.lean: loaded in 38s, 86 commands, errors 0
