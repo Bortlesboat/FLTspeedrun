@@ -1,2 +1,4 @@
 pkill: killing pid 869 failed: Operation not permitted
 pkill: killing pid 1183 failed: Operation not permitted
+OAI/M41.lean: loaded in 50s, 163 commands, errors 0
+OAI/M41.lean memory 2.4 free 12.9 hung 0 at 54s
