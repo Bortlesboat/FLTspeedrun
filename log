@@ -8,3 +8,6 @@ OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Arch.lean errors 0 names 381 48
 OAI/NumberTheory/Beal/Jets/WittScale.lean errors 0 names 304 66 s
 OAI/M86.lean errors 0 names 496 79 s
 OAI/M96.lean errors 0 names 251 82 s
+OAI/M147.lean errors 0 names 352 91 s
+OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Envelope/Close.lean errors 0 names 391 98 s
+OAI/M208.lean errors 0 names 299 46 s
