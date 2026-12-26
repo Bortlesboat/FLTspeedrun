@@ -134,3 +134,6 @@ OAI/M40.lean 110/118 commands 5284 -> 5223 (61) 1793s {'proof': 21, 'hint simp_a
 OAI/M40.lean memory 5.6 free 9.1 hung 0 at 1844s
 OAI/M40.lean memory 5.6 free 9.1 hung 0 at 1964s
 OAI/M40.lean memory 5.6 free 9.1 hung 0 at 2084s
+OAI/M40.lean searched 118 of 118 commands: 6671 -> 6508 (163) in 2107s gain {'proof': 21, 'hint simp_all': 4, 'hint grind': 3, 'this': 2, 'span': 29, 'close grind': 64, 'header': 30, 'hint apply': 6, 'hint simpa': 3, 'close ac_rfl': 1} undone {'span': 15, 'proof': 2, 'close simpa': 1, 'close infer_instance': 1}
+    {'local': 64846, 'local ms': 4127701, 'search': 522, 'search ms': 1555514, 's closers': 3399, 'span ok': 254, 'span': 65768, 's spans': 480, 'tclose': 7216, 'tclose ms': 1230705, 'proof hit': 18, 's proofs': 700, 's drop': 58, 'span full no': 136, 'item unusable': 13, 'full': 26946, 'full ms': 2710185, 's header': 673, 'undone': 19, 'header unusable': 1}
+OAI/M40.lean part 1 of 2 finished
