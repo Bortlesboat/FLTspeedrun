@@ -17,3 +17,4 @@ OAI/M278.lean memory 5.7 free 8.9 hung 0 at 1730s
 OAI/M278.lean memory 5.7 free 8.9 hung 0 at 1850s
 STUCK local '            let mk n hn := hδ\n            have hu : ¬ T v.resPrime.val ℤ ∣ discr A₁\n            simpa [← v.intCast_mem,← v.abv_eq_one_iff] using hv.unram\n            have h := Nat.cast_dvd_cast hp
 OAI/M278.lean memory 5.7 free 8.9 hung 1 at 1970s
+OAI/M278.lean memory 5.7 free 8.9 hung 1 at 2090s
