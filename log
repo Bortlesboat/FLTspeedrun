@@ -11,3 +11,5 @@ OAI/NumberTheory/Beal/Jets/WittScale.lean merge 0 tokens 22385 -> 22227 (158) er
      1406 Application type mismatch: The argument   hs has type   s.1 ≤ b.shifts of sort `Prop` but is expected to have type   «p».jetsSlot «K» of sort `Type` in the application   «T».interp_ghost hs
 OAI/NumberTheory/Beal/Jets/WittScale.lean merge 1 tokens 22385 -> 22264 (121) errors 0 changed 0 bad 0 other 0 56s
 OAI/NumberTheory/Beal/Jets/WittScale.lean GD OK saved 121 of 22385 in 171s
+OAI/NumberTheory/Beal/Jets/WittScale.lean: loaded in 57s, 595 commands, errors 0
+OAI/NumberTheory/Beal/Jets/WittScale.lean memory 2.3 free 12.9 hung 0 at 61s
