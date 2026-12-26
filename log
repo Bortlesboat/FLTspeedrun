@@ -3,3 +3,4 @@ OAI/NumberTheory/Beal/Profile/Saturation.lean round 0 errors 0 21s
 OAI/M203.lean round 0 errors 0 29s
 OAI/M86.lean round 0 errors 0 46s
 CHK DONE 46s taken back 0 not good []
+OAI/NumberTheory/Beal/Jets/WittScale.lean theorems 261 read 206 failed [] 83 s
