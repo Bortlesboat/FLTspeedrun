@@ -518,3 +518,69 @@ warning: OAI/NumberTheory/Beal/Sensor/Trajectory.lean:536:24: `if_pos` has been 
 warning: OAI/NumberTheory/Beal/Sensor/Trajectory.lean:563:0: Definition `Cone.Env.Mux.weight_pos` is a proposition; use `theorem` instead of `def`
 
 Note: This linter can be disabled with `set_option linter.defProp false`
+⚠ [8935/8983] Built OAI.NumberTheory.Transcendence.Schanuel.TensorHeight.Signs (68s)
+warning: OAI/NumberTheory/Transcendence/Schanuel/TensorHeight/Signs.lean:69:0: Definition `Place.fin_injective` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/NumberTheory/Transcendence/Schanuel/TensorHeight/Signs.lean:381:0: Definition `FinPlace.finite_sum` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/NumberTheory/Transcendence/Schanuel/TensorHeight/Signs.lean:402:0: Definition `TensorHeight.LocalIndex.LocalBound.neg` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/NumberTheory/Transcendence/Schanuel/TensorHeight/Signs.lean:406:0: Definition `TensorHeight.LocalIndex.LocalBound.mono` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/NumberTheory/Transcendence/Schanuel/TensorHeight/Signs.lean:444:0: Definition `Function.IntegralEntries.fits` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/NumberTheory/Transcendence/Schanuel/TensorHeight/Signs.lean:454:0: Definition `TensorHeight.LocalIndex.LocalBound.unit` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/NumberTheory/Transcendence/Schanuel/TensorHeight/Signs.lean:571:95: Variable name `X` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _X
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: OAI/NumberTheory/Transcendence/Schanuel/TensorHeight/Signs.lean:572:6: Variable name `L` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _L
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: OAI/NumberTheory/Transcendence/Schanuel/TensorHeight/Signs.lean:710:2: Try this: intro hv g _
+warning: OAI/NumberTheory/Transcendence/Schanuel/TensorHeight/Signs.lean:819:0: Definition `Cyclic.Shape.Root.conj` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/NumberTheory/Transcendence/Schanuel/TensorHeight/Signs.lean:894:0: Definition `Real.Total.finite'` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/NumberTheory/Transcendence/Schanuel/TensorHeight/Signs.lean:895:0: Definition `Real.Total.congr` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/NumberTheory/Transcendence/Schanuel/TensorHeight/Signs.lean:949:33: Variable name `p` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _p
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: OAI/NumberTheory/Transcendence/Schanuel/TensorHeight/Signs.lean:972:0: Definition `RingHom.size_pos` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/NumberTheory/Transcendence/Schanuel/TensorHeight/Signs.lean:1188:11: this parameter is redundant, environment already contains `abs_div` annotated with `@[grind =]`
+warning: OAI/NumberTheory/Transcendence/Schanuel/TensorHeight/Signs.lean:1357:0: Definition `Function.Light.hasFiniteSupport` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/NumberTheory/Transcendence/Schanuel/TensorHeight/Signs.lean:1362:0: Definition `Real.HasMean.le` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/NumberTheory/Transcendence/Schanuel/TensorHeight/Signs.lean:1374:0: Definition `Real.HasMean.add` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/NumberTheory/Transcendence/Schanuel/TensorHeight/Signs.lean:1517:0: Definition `Place.abvMax_le` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/NumberTheory/Transcendence/Schanuel/TensorHeight/Signs.lean:1540:0: Definition `Eq.over'` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
