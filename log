@@ -2,3 +2,5 @@ pkill: killing pid 1068 failed: Operation not permitted
 pkill: killing pid 1493 failed: Operation not permitted
 OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Arch.lean theorems 402 read 353 failed [] 88 s
 OAI/M226.lean theorems 136 read 120 failed [] 236 s
+OAI/M248.lean theorems 33 read 29 failed [] 162 s
+OAI/M205.lean theorems 62 read 52 failed [{'i': 84, 'fail': "header ['p', 'ι', 'K', 'κ', 'u', 'inst', 'v', 's', 'v₁', 'L', 'P', 'b'] ['p'] Jets.ample_neBot"}] 270 s
