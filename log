@@ -53,3 +53,5 @@ OAI/M86.lean merge 0 tokens 21187 -> 21058 (129) errors 0 changed 0 bad 0 other 
 OAI/M86.lean GD OK saved 129 of 21187 in 247s
 OAI/M246.lean: loaded in 28s, 60 commands, errors 0
 OAI/M246.lean memory 2.3 free 12.9 hung 0 at 32s
+OAI/M246.lean 10/29 commands 1334 -> 1324 (10) 53s {'this': 1, 'pattern let': 9}
+OAI/M246.lean 20/29 commands 1663 -> 1653 (10) 54s {'this': 1, 'pattern let': 9}
