@@ -15,7 +15,7 @@ theorem r_strictMono : StrictMono g.r := fun _ _ h => by
   gcongr
 theorem r_add a b : g.r (a + b) = g.r a * g.r b := by simp [r, add_mul, exp_add]
 theorem r_sub a b : g.r (a - b) = g.r a / g.r b := by simp [r, sub_mul, exp_sub]
-theorem cast_n i : g.n i = g.r i := by
+@[simp] theorem cast_n i : g.n i = g.r i := by
   have : g.r i = ((⌈exp (10 ^ 30)⌉₊ + g) ^ i : ℕ) := by
     simp only [r, l, Int.cast_natCast, exp_nat_mul, Nat.cast_pow]
     rw [exp_log By.positivity]
@@ -39,9 +39,12 @@ theorem key : 10000000000 * g.l ≤ g.r 2 := by
   have := add_one_le_exp g.l
   simp [r, two_mul, exp_add]
   nlinarith
-variable {g}
+theorem r_pow a (i : ℕ) : g.r a ^ i = g.r (a * i) := by
+  simp [r, ← exp_nat_mul]
+  ring_nf
 theorem exp_le_r (h : x ≤ -g.r 2) : exp x ≤ g.r (-10000000000) := by simp [r]; linarith [g.key]
 theorem r_le_exp (h : g.r 2 ≤ x) : g.r 10000000000 ≤ exp x := by simp [r]; linarith [g.key]
+variable {g}
 theorem lit (h : x ≤ 10 ^ 30) : x ≤ g.r 1 := by simp [r]; linarith [g.big, add_one_le_exp g.l]
 theorem add (hx : x ≤ g.r a) (hy : y ≤ g.r b) : x + y ≤ g.r (max a b + 1) := by
   have := g.r_strictMono.monotone (le_max_left a b)
