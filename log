@@ -15,3 +15,4 @@ OAI/M93.lean round 1 errors 3 107s
    !! OAI/M93.lean Gauss.Trial.price_scale Application type mismatch: The argument b.backed ?m.329 ?m.330 has type («p».scale hg).lab.Body «X» but is expected to have type Cone.PriceAt ?m.323 in the application @Gauss.MatchBody ?m.323 ?m.324 ?m.325 (b.backed ?m.329 ?m.330)
     OAI/M93.lean definitions taken back
 OAI/NumberTheory/Transcendence/Tensor/Diagonal/SoupFast.lean round 0 errors 0 226s
+OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Arch.lean round 0 errors 0 71s
