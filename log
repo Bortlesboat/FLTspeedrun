@@ -68,3 +68,8 @@ OAI/NumberTheory/Transcendence/Schanuel/TensorHeight/Signs.lean: loaded in 42s, 
 OAI/NumberTheory/Transcendence/Schanuel/TensorHeight/Signs.lean searched 0 of 0 commands: 0 -> 0 (0) in 42s gain {} undone {}
     {}
 OAI/NumberTheory/Transcendence/Schanuel/TensorHeight/Signs.lean part 0 of 1 finished
+OAI/NumberTheory/Beal/Gauss/Sign.lean: loaded in 36s, 55 commands, errors 3
+OAI/NumberTheory/Beal/Gauss/Sign.lean searched 0 of 0 commands: 0 -> 0 (0) in 36s gain {} undone {}
+    {}
+OAI/NumberTheory/Beal/Gauss/Sign.lean part 0 of 1 finished
+OAI/M151.lean: loaded in 21s, 135 commands, errors 3
