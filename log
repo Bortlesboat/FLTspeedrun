@@ -8,3 +8,7 @@ STUCK local '    exact ν «p» s₁.neighbor_induct «p» .refl names _ i _ G .
 STUCK local '    exact ν «p» s₁.neighbor_induct «p» .refl names _ i ih G .«mk» 0 s₁.n_pos rfl'
 STUCK local '    exact ν names _ i ih .«tail» ih mk fee i G .«mk» 0 s₁.n_pos rfl'
 STUCK local '    exact ν _ names _ i ih .«tail» ih mk fee i G .«mk» 0 s₁.n_pos rfl'
+STUCK local '    exact ν «p» names _ i ih .«tail» ih mk fee i G .«mk» 0 s₁.n_pos rfl'
+STUCK local '    exact ν «p» s₁.neighbor_induct names _ i ih .«tail» ih mk fee i G .«mk» 0 s₁.n_pos rfl'
+STUCK local '    exact ν «p» s₁.neighbor_induct «p» .refl names _ i ih .«tail» ih mk _ G .«mk» 0 s₁.n_pos rfl'
+STUCK local '    exact names _ i ih .«tail» ih mk fee i G .«mk» 0 s₁.n_pos rfl'
