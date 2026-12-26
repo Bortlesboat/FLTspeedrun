@@ -11,3 +11,4 @@ OAI/M149.lean searched 7 of 7 commands: 3967 -> 3967 (0) in 445s gain {} undone 
 OAI/M149.lean part 0 of 1 finished
 OAI/NumberTheory/Beal/Cone/PriceModel.lean: loaded in 23s, 232 commands, errors 0
 OAI/NumberTheory/Beal/Cone/PriceModel.lean memory 2.2 free 12.7 hung 0 at 27s
+OAI/NumberTheory/Beal/Cone/PriceModel.lean memory 2.2 free 12.7 hung 0 at 147s
