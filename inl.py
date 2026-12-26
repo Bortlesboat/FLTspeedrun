@@ -34,7 +34,7 @@ def subst(text, mp, used=None):
         if k + 1 < len(ts) and ts[k + 1][3] == ':=' and k and ts[k - 1][3] in ('(', '{', ',', 'with'): continue      # a named argument or a field
         v = mp[root(s)]; rest = s[m.end():]
         if used is not None: used.add(root(s))
-        if v is None: raise No('value of ' + s)
+        if v is None or v == '_' and rest: raise No('value of ' + s)
         out.append(text[last:a])
         if rest and v[0].isdigit() or not atomic(v): v = '(' + v + ')'
         elif rest and v[0] in '([{⟨' : pass

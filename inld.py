@@ -13,4 +13,4 @@ for l in g('show',f'fork/lab-out{"" if b=="a" else "-"+b}:{sys.argv[5] if len(sy
     k+=1
     if not lo<=k<=hi: continue
     T=info[r['T']]
-    print(f"#{k} {r['T']} in {r['U'][-40:]} forms {r['forms']} | params {[(p[0],p[1]) for p in T['params']]} nh {T['nh']}\n   S: {T['S'][:200]!r}\n   P: {T['P'][:200]!r}\n   SITE: {r['pre']!r}\n   ARGS {r['u'][2]}\n   ERR {r['err'][:200]!r}")
+    print(f"#{k} {r['T']} in {r['U'][-40:]} forms {r['forms']} | params {[(p[0],p[1]) for p in T['params']]} nh {T['nh']}\n   S: {T['S'][:200]!r}\n   P: {T['P'][:200]!r}\n   SITE: {r['pre']!r}\n   ARGS {r['u'][2]}\n   ERR {r["err"][:200]!r}\n   OCC {r.get("occ")}\n   FIRST {[[z[0][:230],z[1][:150]] for z in r.get("first",[])[:4]]}")
