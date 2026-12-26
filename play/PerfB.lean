@@ -83,51 +83,51 @@ theorem bd_v3 (h : x ≤ s.g n i ∧ s.g m j ≤ y := by
     | apply le_max_of_le_right) (h' : n ≤ m ∧ i ≤ j := by decide) : x ≤ y :=
   h.1.trans <| (g_mono h').trans h.2
 #print "g1 v0"
-count_heartbeats in
+#count_heartbeats in
 example (s : Scale) : s.fc 14 + s.fc 14 ≤ s.fc 18 := bd_v0
 #print "g1 v1"
-count_heartbeats in
+#count_heartbeats in
 example (s : Scale) : s.fc 14 + s.fc 14 ≤ s.fc 18 := bd_v1
 #print "g1 v2"
-count_heartbeats in
+#count_heartbeats in
 example (s : Scale) : s.fc 14 + s.fc 14 ≤ s.fc 18 := bd_v2
 #print "g1 v3"
-count_heartbeats in
+#count_heartbeats in
 example (s : Scale) : s.fc 14 + s.fc 14 ≤ s.fc 18 := bd_v3
 #print "g2 v0"
-count_heartbeats in
+#count_heartbeats in
 example (s : Scale) : aP (s.fc 14) ≤ s.fc 18 := bd_v0
 #print "g2 v1"
-count_heartbeats in
+#count_heartbeats in
 example (s : Scale) : aP (s.fc 14) ≤ s.fc 18 := bd_v1
 #print "g2 v2"
-count_heartbeats in
+#count_heartbeats in
 example (s : Scale) : aP (s.fc 14) ≤ s.fc 18 := bd_v2
 #print "g2 v3"
-count_heartbeats in
+#count_heartbeats in
 example (s : Scale) : aP (s.fc 14) ≤ s.fc 18 := bd_v3
 #print "g3 v0"
-count_heartbeats in
+#count_heartbeats in
 example (s : Scale) : aP (aP (s.fc 14)) ≤ s.fc 18 := bd_v0
 #print "g3 v1"
-count_heartbeats in
+#count_heartbeats in
 example (s : Scale) : aP (aP (s.fc 14)) ≤ s.fc 18 := bd_v1
 #print "g3 v2"
-count_heartbeats in
+#count_heartbeats in
 example (s : Scale) : aP (aP (s.fc 14)) ≤ s.fc 18 := bd_v2
 #print "g3 v3"
-count_heartbeats in
+#count_heartbeats in
 example (s : Scale) : aP (aP (s.fc 14)) ≤ s.fc 18 := bd_v3
 #print "g4 v0"
-count_heartbeats in
+#count_heartbeats in
 example (s : Scale) : (s.fc 14 + (s.fc 24 + 7 + 1 + 2) * (s.fc 24 + 5 + 2) + 2) * (s.fc 14 + (s.fc 24 + 8 + 1 + 2) * (s.fc 24 + 9 + 2) + 2) + 1 + (s.fc 14 + (s.fc 14 + s.fc 14 + 2) * (s.fc 14 + s.fc 14 + 2) + 1 + 4 * (s.fc 14 * (s.fc 14 + s.fc 14 + 2) + 1) + 1) < s.fc 28 := bd_v0
 #print "g4 v1"
-count_heartbeats in
+#count_heartbeats in
 example (s : Scale) : (s.fc 14 + (s.fc 24 + 7 + 1 + 2) * (s.fc 24 + 5 + 2) + 2) * (s.fc 14 + (s.fc 24 + 8 + 1 + 2) * (s.fc 24 + 9 + 2) + 2) + 1 + (s.fc 14 + (s.fc 14 + s.fc 14 + 2) * (s.fc 14 + s.fc 14 + 2) + 1 + 4 * (s.fc 14 * (s.fc 14 + s.fc 14 + 2) + 1) + 1) < s.fc 28 := bd_v1
 #print "g4 v2"
-count_heartbeats in
+#count_heartbeats in
 example (s : Scale) : (s.fc 14 + (s.fc 24 + 7 + 1 + 2) * (s.fc 24 + 5 + 2) + 2) * (s.fc 14 + (s.fc 24 + 8 + 1 + 2) * (s.fc 24 + 9 + 2) + 2) + 1 + (s.fc 14 + (s.fc 14 + s.fc 14 + 2) * (s.fc 14 + s.fc 14 + 2) + 1 + 4 * (s.fc 14 * (s.fc 14 + s.fc 14 + 2) + 1) + 1) < s.fc 28 := bd_v2
 #print "g4 v3"
-count_heartbeats in
+#count_heartbeats in
 example (s : Scale) : (s.fc 14 + (s.fc 24 + 7 + 1 + 2) * (s.fc 24 + 5 + 2) + 2) * (s.fc 14 + (s.fc 24 + 8 + 1 + 2) * (s.fc 24 + 9 + 2) + 2) + 1 + (s.fc 14 + (s.fc 14 + s.fc 14 + 2) * (s.fc 14 + s.fc 14 + 2) + 1 + 4 * (s.fc 14 * (s.fc 14 + s.fc 14 + 2) + 1) + 1) < s.fc 28 := bd_v3
 end OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale

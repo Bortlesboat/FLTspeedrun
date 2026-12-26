@@ -22,6 +22,6 @@ G={'g1':'s.fc 14 + s.fc 14 ≤ s.fc 18',
  'g3':'aP (aP (s.fc 14)) ≤ s.fc 18',
  'g4':'(s.fc 14 + (s.fc 24 + 7 + 1 + 2) * (s.fc 24 + 5 + 2) + 2) * (s.fc 14 + (s.fc 24 + 8 + 1 + 2) * (s.fc 24 + 9 + 2) + 2) + 1 + (s.fc 14 + (s.fc 14 + s.fc 14 + 2) * (s.fc 14 + s.fc 14 + 2) + 1 + 4 * (s.fc 14 * (s.fc 14 + s.fc 14 + 2) + 1) + 1) < s.fc 28'}
 for g,t in G.items():
-    for k in V: o+='#print "%s %s"\ncount_heartbeats in\nexample (s : Scale) : %s := bd_%s\n'%(g,k,t,k)
+    for k in V: o+='#print "%s %s"\n#count_heartbeats in\nexample (s : Scale) : %s := bd_%s\n'%(g,k,t,k)
 o+='end OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale\n'
 open('PerfB.lean','w',encoding='utf8',newline='\n').write(o)
