@@ -1,3 +1,8 @@
 pkill: killing pid 869 failed: Operation not permitted
 pkill: killing pid 1138 failed: Operation not permitted
 files changed  57 files changed, 14591 insertions(+), 15144 deletions(-) tokens 571535 -> 561346 10189
+38s ⚠ [8934/8991] Built OAI.NumberTheory.Beal.Mean.Refine (34s)
+40s ⚠ [8935/8991] Built OAI.NumberTheory.ExtendedRiemannHypothesis.Price.Arch (37s)
+45s ⚠ [8936/8991] Built OAI.NumberTheory.Transcendence.Tensor.WireGeometry.Comparison (41s)
+54s ⚠ [8937/8991] Built OAI.NumberTheory.Beal.Cone.PriceModel (13s)
+70s ⚠ [8938/8991] Built OAI.M83 (16s)
