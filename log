@@ -30,3 +30,4 @@ OAI/M38.lean memory 5.5 free 9.0 hung 0 at 3067s
 OAI/M38.lean memory 5.5 free 9.0 hung 0 at 3187s
 OAI/M38.lean 10/95 commands 2893 -> 2834 (59) 3272s {'close ac_rfl': 6, 'hint grind': 6, 'close tauto': 2, 'span': 24, 'proof': 20, 'close grind': 3, 'drop step': 5, 'header': 1}
 OAI/M38.lean memory 5.5 free 9.0 hung 0 at 3307s
+OAI/M38.lean memory 5.6 free 9.0 hung 0 at 3427s
