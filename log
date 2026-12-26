@@ -123,3 +123,5 @@ OAI/NumberTheory/Beal/SectorTap/Sweep.lean round 0 errors 0 30s
 OAI/M151.lean round 0 errors 0 19s
 OAI/M149.lean round 0 errors 0 108s
 OAI/NumberTheory/Beal/WindowProtocol/Main.lean round 0 errors 0 55s
+OAI/NumberTheory/Beal/LocalModel/Construction.lean round 0 errors 0 38s
+OAI/NumberTheory/Beal/SectorTap/Tile.lean round 0 errors 0 36s
