@@ -36,3 +36,5 @@ BrokenPipeError: [Errno 32] Broken pipe
     self.p.stdin.flush()
 BrokenPipeError: [Errno 32] Broken pipe
 
+OAI/M226.lean: loaded in 83s, 277 commands, errors 0
+OAI/M226.lean memory 2.2 free 12.8 hung 0 at 87s
