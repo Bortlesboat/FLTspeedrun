@@ -1692,3 +1692,14 @@ Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
 warning: OAI/M41.lean:1355:17: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
 
 Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+⚠ [8955/8986] Built OAI.NumberTheory.Transcendence.Tensor.Diagonal.SeparatorConstruction (42s)
+warning: OAI/NumberTheory/Transcendence/Tensor/Diagonal/SeparatorConstruction.lean:635:4: exponent 3074 exceeds the threshold 256, exponentiation operation was not evaluated, use `set_option exponentiation.threshold <num>` to set a new threshold
+⚠ [8956/8986] Built OAI.NumberTheory.Transcendence.Tensor.Diagonal.DiskRouting (116s)
+warning: OAI/NumberTheory/Transcendence/Tensor/Diagonal/DiskRouting.lean:91:30: This simp argument is unused:
+  Fin.val_one'
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [← Equiv.Perm.mul_apply, ← pow_succ', this.pow_apply_eq_pow_apply F Finset.mem_univ a, Nat.ModEq,
+    Fin.add_def]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
