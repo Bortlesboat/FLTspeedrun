@@ -14,3 +14,4 @@ OAI/M151.lean 20/101 commands 1602 -> 1583 (19) 901s {'header': 12, 'proof': 2, 
 OAI/M151.lean memory 4.2 free 11.0 hung 0 at 978s
 OAI/M151.lean 30/101 commands 1984 -> 1949 (35) 1046s {'header': 14, 'proof': 4, 'hint grind': 4, 'span': 22, 'header proof': 2, 'hint simpa': 8}
 OAI/M151.lean memory 4.1 free 11.0 hung 0 at 1098s
+OAI/M151.lean 40/101 commands 2677 -> 2619 (58) 1147s {'header': 14, 'proof': 4, 'hint grind': 7, 'span': 22, 'header proof': 2, 'hint simpa': 9}
