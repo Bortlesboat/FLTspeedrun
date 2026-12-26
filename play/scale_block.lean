@@ -7,6 +7,7 @@ structure Scale where
   «T» : ℕ
   b : ℕ
   «B» : ℕ → ℕ
+  T_pos : 0 < «T»
   B_eq i : «B» i = 2 ^ (i * «T»)
   b_pow i : «B» i = b ^ (1024 * i)
   T_le : «T» ≤ b
@@ -20,7 +21,7 @@ abbrev pid := Fin s.L → Bool
 abbrev Input := s.pid → Bool
 abbrev D := s.N ^ 2
 theorem exists_large t : ∃ s : Scale, t ≤ s.T := by
-  use ⟨1024 * (2 * (t + 5000)), 2 ^ (2 * (t + 5000)), _, fun _ => rfl, fun i => ?_, ?_, ?_⟩
+  use ⟨1024 * (2 * (t + 5000)), 2 ^ (2 * (t + 5000)), _, By.positivity, fun _ => rfl, fun i => ?_, ?_, ?_⟩
   · grind
   · rw [← pow_mul]
     ring_nf
@@ -41,6 +42,7 @@ theorem g_mono (h : n ≤ m ∧ i ≤ j) : s.g n i ≤ s.g m j := by
   exact Nat.mul_le_mul (Nat.pow_le_pow_right s.N_pos h.1) (Nat.pow_le_pow_right (by linarith) h.2)
 theorem eB : s.B i = s.g 0 (1024 * i) := by simp [g, s.b_pow]
 theorem eN : s.N = s.g 1 0 := by simp [g]
+theorem tw : 2 ^ (i * s.T) = s.g 0 (1024 * i) := s.B_eq i ▸ eB
 theorem eT : s.T ≤ s.g 0 1 := by simpa [g] using s.T_le
 theorem lit (h : x ≤ 10 ^ 1500) : x ≤ s.g 0 1 := by simpa [g] using h.trans s.large
 theorem add (h : x ≤ s.g n i) (h' : y ≤ s.g m j) : x + y ≤ s.g (max n m) (max i j + 1) := by
