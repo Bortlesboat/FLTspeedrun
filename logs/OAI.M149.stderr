@@ -32388,3 +32388,4 @@ backtrace:
 /home/runner/.elan/toolchains/leanprover--lean4---v4.34.1/bin/../lib/lean/libleanshared.so(Lean.Elab.Term.elabTermAux [λ, private]+0x350f) [0x7fb025b885ef]
 /home/runner/.elan/toolchains/leanprover--lean4---v4.34.1/bin/../lib/lean/libleanshared.so(Lean.Elab.Term.elabTermAux [boxed, λ, private]+0x91) [0x7fb025b89ac1]
 /home/runner/.elan/toolchains/leanprover--lean4---v4.34.1/bin/../lib/lean/libleanshared.so(<apply/3>+0x2b4) [0x7fb02a10eb54]
+Error in Linarith.normalizeDenominatorsLHS: Expr.rewrite may not produce subgoals.
