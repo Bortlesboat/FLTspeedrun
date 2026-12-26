@@ -1,76 +1,150 @@
-OAI/M147.lean: loaded in 41s, 284 commands, errors 0
-OAI/M147.lean memory 2.3 free 12.5 hung 0 at 45s
-OAI/M147.lean 10/167 commands 4768 -> 4715 (53) 156s {'pattern let': 34, 'join': 4, 'by exact': 2, 'fold plain': 8, 'bullet': 4, 'fold typed': 1}
-OAI/M147.lean 20/167 commands 6099 -> 6032 (67) 162s {'pattern let': 51, 'join': 4, 'by exact': 2, 'fold plain': 8, 'bullet': 5, 'fold typed': 1, 'pattern obtain': 3}
-OAI/M147.lean 30/167 commands 6917 -> 6838 (79) 164s {'pattern let': 56, 'join': 4, 'by exact': 2, 'fold plain': 8, 'bullet': 5, 'fold typed': 1, 'pattern obtain': 3}
-OAI/M147.lean memory 2.5 free 12.0 hung 0 at 165s
-OAI/M147.lean 40/167 commands 7609 -> 7530 (79) 169s {'pattern let': 56, 'join': 4, 'by exact': 2, 'fold plain': 8, 'bullet': 5, 'fold typed': 1, 'pattern obtain': 3}
-OAI/M147.lean 50/167 commands 8157 -> 8075 (82) 170s {'pattern let': 59, 'join': 4, 'by exact': 2, 'fold plain': 8, 'bullet': 5, 'fold typed': 1, 'pattern obtain': 3}
-OAI/M147.lean 60/167 commands 8620 -> 8534 (86) 171s {'pattern let': 63, 'join': 4, 'by exact': 2, 'fold plain': 8, 'bullet': 5, 'fold typed': 1, 'pattern obtain': 3}
-OAI/M147.lean 70/167 commands 8999 -> 8913 (86) 172s {'pattern let': 63, 'join': 4, 'by exact': 2, 'fold plain': 8, 'bullet': 5, 'fold typed': 1, 'pattern obtain': 3}
-OAI/M147.lean 80/167 commands 9352 -> 9266 (86) 173s {'pattern let': 63, 'join': 4, 'by exact': 2, 'fold plain': 8, 'bullet': 5, 'fold typed': 1, 'pattern obtain': 3}
-OAI/M147.lean 90/167 commands 9652 -> 9566 (86) 173s {'pattern let': 63, 'join': 4, 'by exact': 2, 'fold plain': 8, 'bullet': 5, 'fold typed': 1, 'pattern obtain': 3}
-OAI/M147.lean 100/167 commands 9884 -> 9798 (86) 174s {'pattern let': 63, 'join': 4, 'by exact': 2, 'fold plain': 8, 'bullet': 5, 'fold typed': 1, 'pattern obtain': 3}
-OAI/M147.lean 110/167 commands 10164 -> 10078 (86) 174s {'pattern let': 63, 'join': 4, 'by exact': 2, 'fold plain': 8, 'bullet': 5, 'fold typed': 1, 'pattern obtain': 3}
-OAI/M147.lean 120/167 commands 10421 -> 10335 (86) 174s {'pattern let': 63, 'join': 4, 'by exact': 2, 'fold plain': 8, 'bullet': 5, 'fold typed': 1, 'pattern obtain': 3}
-OAI/M147.lean 130/167 commands 10632 -> 10546 (86) 174s {'pattern let': 63, 'join': 4, 'by exact': 2, 'fold plain': 8, 'bullet': 5, 'fold typed': 1, 'pattern obtain': 3}
-OAI/M147.lean 140/167 commands 10830 -> 10744 (86) 174s {'pattern let': 63, 'join': 4, 'by exact': 2, 'fold plain': 8, 'bullet': 5, 'fold typed': 1, 'pattern obtain': 3}
-OAI/M147.lean 150/167 commands 10984 -> 10898 (86) 175s {'pattern let': 63, 'join': 4, 'by exact': 2, 'fold plain': 8, 'bullet': 5, 'fold typed': 1, 'pattern obtain': 3}
-OAI/M147.lean 160/167 commands 11095 -> 11009 (86) 175s {'pattern let': 63, 'join': 4, 'by exact': 2, 'fold plain': 8, 'bullet': 5, 'fold typed': 1, 'pattern obtain': 3}
-OAI/M147.lean memory 3.0 free 11.5 hung 0 at 285s
-OAI/M147.lean memory 3.6 free 11.0 hung 0 at 405s
-OAI/M147.lean memory 3.0 free 11.6 hung 0 at 525s
-OAI/M147.lean memory 3.1 free 11.5 hung 0 at 645s
-OAI/M147.lean memory 2.8 free 11.8 hung 0 at 765s
-OAI/M147.lean memory 2.8 free 11.8 hung 0 at 886s
-OAI/M147.lean memory 2.8 free 11.5 hung 0 at 1006s
-OAI/M147.lean memory 2.9 free 11.4 hung 0 at 1126s
-OAI/M147.lean memory 2.7 free 11.8 hung 0 at 1246s
-OAI/M147.lean memory 2.8 free 11.8 hung 0 at 1366s
-OAI/M147.lean memory 2.7 free 11.8 hung 0 at 1486s
-OAI/M147.lean memory 3.1 free 11.1 hung 0 at 1606s
-OAI/M147.lean memory 2.6 free 11.8 hung 0 at 1726s
-OAI/M147.lean searched 167 of 167 commands: 15758 -> 15567 (191) in 1781s gain {'pattern let': 75, 'join': 7, 'by exact': 2, 'fold plain': 11, 'bullet': 6, 'fold typed': 15, 'pattern obtain': 64, 'this': 4, 'unused have': 5} undone {}
-    {'local': 427, 'local ms': 276263, 'block unusable': 9, 'full': 358, 'try have small': 6, 'try join': 59, 'full ms': 4049609, 'try fold plain': 33, 'try pattern let': 209, 'try fold typed': 179, 'hit pattern let': 21, 'try unused have': 70, 'try bullet': 12, 'hit bullet': 6, 'try this': 6, 'try by exact': 1, 'hit by exact': 1, 'hit join': 4, 'hit fold plain': 5, 'try pattern rintro': 6, 'no paths': 9, 'try pattern obtain': 108, 'hit fold typed': 4, 'hit pattern obtain': 12, 'hit this': 4, 'hit unused have': 1}
-OAI/M147.lean merge 0 tokens 16733 -> 16542 (191) errors 0 changed 2 bad 1 other 0 47s
-OAI/M147.lean merge 1 tokens 16733 -> 16546 (187) errors 0 changed 2 bad 0 other 0 47s
-OAI/M147.lean GD NOT OK [{'name': 'Spectral.Input.State.harvest', 'new': [['K₁', 1, 'Type'], ['K₂', 1, 'Type'], ['q', 1, 'ℕ'], ['inst', 3, 'NFld K₂'], ['s₁', 1, 'Spectral.Input K₂'], ['inst', 3, 'Fintype K₁'], ['S', 0, 's₁.State q K₁'], ['v₂', 1, 'FinPlace K₂'], ['κ', 1, 'ℝ'], ['L₂', 1, 'v₂.ScaledModel κ'], ['H₂', 1, 'ℝ'], ['N₁', 1, 'ℕ'], ['inst', 3, 'NeZero N₁'], ['J₂', 0, 'L₂.TaperPack «S».P.angle «S».band H₂ N₁'], ['W', 1, 'L₂.series.World'], ['z', 1, '«W».Val fun j => «S».P.Assign'], ['h', 0, '0 < H₂'], ['hδ', 0, '↑↑v₂.resPrime ∣ «S».P.stage.δ'], ['ht', 0, '«W».Sees («S».taperTint L₂ H₂) z'], ['U', 1, 'ℝ'], ['t', 1, 'ℝ'], ['j', 0, 'K₁ × Fin q'], ['y', 0, 'Fin 2'], ['hv', 0, 's₁.taperAux v₂ y'], ['d', 0, 'ℝ'], ['floor', 0, '«W».HasTapMod «S».P.angle.cut d 0 fun n «w» => «S».resp (s₁.actPure U t) j (z n «w») (s₁.endpoint y)'], ['reserve', 0, '∀ (i : s₁.m.calibrationLetter),\n  i ≠ s₁.endpoint y → «W».HasTapMod «S».P.angle.cut H₂ N₁ fun n «w» => «S».resp (s₁.actPure U t) j (z n «w») i'], ['', 9, '«W».HasResidue ((J₂.crop j.2 d).focus «S».P.angle.all 0) fun n «w» =>\n  «S».resp (s₁.actPure U t) j (z n «w») (s₁.endpoint y)']], 'old': [['K₁', 1, 'Type'], ['K₂', 1, 'Type'], ['q', 1, 'ℕ'], ['inst', 3, 'NFld K₂'], ['s₁', 1, 'Spectral.Input K₂'], ['inst', 3, 'Fintype K₁'], ['S', 0, 's₁.State q K₁'], ['v₂', 1, 'FinPlace K₂'], ['κ', 1, 'ℝ'], ['L₂', 1, 'v₂.ScaledModel κ'], ['H₂', 1, 'ℝ'], ['N₁', 1, 'ℕ'], ['inst', 3, 'NeZero N₁'], ['J₂', 0, 'L₂.TaperPack «S».P.angle «S».band H₂ N₁'], ['W', 1, 'L₂.series.World'], ['z', 1, '«W».Val fun j => «S».P.Assign'], ['h', 0, '0 < H₂'], ['hδ', 0, '↑↑v₂.resPrime ∣ «S».P.stage.δ'], ['ht', 0, '«W».Sees («S».taperTint L₂ H₂) z'], ['U', 1, 'ℝ'], ['t', 1, 'ℝ'], ['j', 0, 'K₁ × Fin q'], ['y', 1, 'Fin 2'], ['hv', 0, 's₁.taperAux v₂ y'], ['d', 1, 'ℝ'], ['floor', 0, '«W».HasTapMod «S».P.angle.cut d 0 fun n «w» => «S».resp (s₁.actPure U t) j (z n «w») (s₁.endpoint y)'], ['reserve', 0, '∀ (i : s₁.m.calibrationLetter),\n  i ≠ s₁.endpoint y → «W».HasTapMod «S».P.angle.cut H₂ N₁ fun n «w» => «S».resp (s₁.actPure U t) j (z n «w») i'], ['', 9, '«W».HasResidue ((J₂.crop j.2 d).focus «S».P.angle.all 0) fun n «w» =>\n  «S».resp (s₁.actPure U t) j (z n «w») (s₁.endpoint y)']], 'op': 'changed', 'why': 'arg 22 Fin (OfNat.ofNat.{0} Nat 2 (instOfNatNat 2)) || LEFT [Fin (OfNat.ofNat.{0} Nat 2 (instOfNatNat 2)), Spectral.Input.taperAux arg.1 arg.3 arg.4 arg.7 arg.22, Real, Ultrafilter.Series.World.HasTapMod (FinPlace.ScaledModel.ι arg.1 (NFld.toField.{0} arg.1 arg.3) (NFld.toNumberField.{0} arg.1 arg.3) arg.7 arg.8 arg.9) (FinPlace.ScaledModel.U arg.1 (NFld.toField.{0} arg.1 arg.3) (NFld.toNumberField.{0} arg.1 arg.3) arg.7 arg.8 arg.9) (FinPlace.ScaledModel.series arg.1 (NFld.toField.{0} arg.1 arg.3) (NFld.toNumberField.{0} arg.1 arg.3) arg.7 arg.8 arg.9) arg.1 (NFld.toField.{0} arg.1 arg.3) arg.14 (Angle.cut (Nat.Packet.angle arg.1 (NFld.toField.{0} arg.1 arg.3) arg.2 (Prod.{0, 0} arg.0 (Nat.calibrationLetter (Spectral.Input.m arg.1 (NFld.toField.{0} arg.1 arg.3) (NFld.toNumberField.{0} arg.1 arg.3) arg.4))) (Spectral.Input.State.P arg.1 (NFld.toField.{0} arg.1 arg.3) (NFld.toNumberField.{0} arg.1 arg.3) arg.4 arg.2 arg.0 arg.6))) arg.24 (OfNat.ofNat.{0} Nat 0 (instOfNatNat 0)) (fun (n : FinPlace.ScaledModel.ι arg.1 (NFld.toField.{0} arg.1 arg.3) (NFld.toNumberField.{0} arg.1 arg.3) arg.7 arg.8 arg.9) (w : Ultrafilter.Series.World.Ω (FinPlace.ScaledModel.ι arg.1 (NFld.toField.{0} arg.1 arg.3) (NFld.toNumberField.{0} arg.1 arg.3) arg.7 arg.8 arg.9) (FinPlace.ScaledModel.U arg.1 (NFld.toField.{0} arg.1 arg.3) (NFld.toNumberField.{0} arg.1 arg.3) arg.7 arg.8 arg.9) (FinPlace.ScaledModel.series arg.1 (NFld.toField.{0} arg.1 arg.3) (NFld.toNumberField.{0} arg.1 arg.3) arg.7 arg.8 a'}, {'name': 'FinPlace.ScaledModel.Plan.bound', 'new': [['A₁', 1, 'Type'], ['K₂', 1, 'Type'], ['q', 1, 'ℕ'], ['inst', 3, 'NFld K₂'], ['v₁', 1, 'FinPlace K₂'], ['s₁', 1, 'Spectral.Input K₂'], ['inst', 3, 'Fintype A₁'], ['S', 1, 's₁.State q A₁'], ['L', 1, 'v₁.ScaledModel «S».κ'], ['l', 1, 'ℝ'], ['inst', 3, '«L».WindowLaws'], ['z', 0, 's₁.Scene'], ['m', 0, 'ℕ'], ['H', 0, 'ℝ'], ['d', 0, 'ℝ'], ['coupon', 0, 'Slot K₂ → ℝ'], ['h', 0, '«L».Plan l d coupon'], ['hl', 0, '0 ≤ l'], ['hr', 0, 'z.Ready «S» m H'], ['inst', 3, 'Nonempty A₁'], ['', 9, '«S».cost «L».testPrice («S».shallow l) ≤ «S».capAt l - 2 * d - 2 * 𝔼 x, ∑ o, coupon o.fst']], 'old': [['A₁', 1, 'Type'], ['K₂', 1, 'Type'], ['q', 1, 'ℕ'], ['inst', 3, 'NFld K₂'], ['v₁', 1, 'FinPlace K₂'], ['s₁', 1, 'Spectral.Input K₂'], ['inst', 3, 'Fintype A₁'], ['S', 1, 's₁.State q A₁'], ['L', 1, 'v₁.ScaledModel «S».κ'], ['l', 1, 'ℝ'], ['inst', 3, '«L».WindowLaws'], ['z', 1, 's₁.Scene'], ['m', 1, 'ℕ'], ['H', 1, 'ℝ'], ['d', 1, 'ℝ'], ['coupon', 1, 'Slot K₂ → ℝ'], ['h', 0, '«L».Plan l d coupon'], ['hl', 0, '0 ≤ l'], ['hr', 0, 'z.Ready «S» m H'], ['inst', 3, 'Nonempty A₁'], ['', 9, '«S».cost «L».testPrice («S».shallow l) ≤ «S».capAt l - 2 * d - 2 * 𝔼 x, ∑ o, coupon o.fst']], 'op': 'changed', 'why': 'arg 11 Spectral.Input.Scene arg.1 arg.3 arg.5 || LEFT [Spectral.Input.Scene arg.1 arg.3 arg.5, Nat, Real, Real, (Slot arg.1 (NFld.toField.{0} arg.1 arg.3) (NFld.toCharZero.{0} arg.1 arg.3)) -> Real, FinPlace.ScaledModel.Plan arg.0 arg.1 arg.2 arg.3 arg.4 arg.5 arg.6 arg.7 arg.8 arg.9 arg.14 arg.15, LE.le.{0} Real Real.instLE (OfNat.ofNat.{0} Real 0 (Zero.toOfNat0.{0} Real Real.instZero)) arg.9, Spectral.Input.Scene.Ready arg.0 arg.1 arg.2 arg.3 arg.5 arg.11 arg.7 arg.12 arg.13, Nonempty.{1} arg.0]'}, {'changed': 2, 'errors': 0, 'ms': 44562, 'op': 'done'}]
-OAI/M237.lean: loaded in 32s, 62 commands, errors 0
-OAI/M237.lean memory 2.3 free 12.6 hung 0 at 36s
-OAI/M237.lean memory 2.5 free 12.3 hung 0 at 156s
-OAI/M237.lean memory 2.5 free 12.0 hung 0 at 276s
-OAI/M237.lean 10/31 commands 6404 -> 6318 (86) 331s {'pattern let': 52, 'join': 8, 'fold typed': 16, 'fold plain': 7, 'pattern obtain': 30, 'this': 1, 'pattern intro': 5}
-OAI/M237.lean 20/31 commands 6901 -> 6809 (92) 335s {'pattern let': 52, 'join': 8, 'fold typed': 16, 'fold plain': 7, 'pattern obtain': 30, 'this': 1, 'pattern intro': 29}
-OAI/M237.lean 30/31 commands 7463 -> 7347 (116) 351s {'pattern let': 58, 'join': 8, 'fold typed': 16, 'fold plain': 7, 'pattern obtain': 30, 'this': 1, 'pattern intro': 29}
-OAI/M237.lean memory 2.4 free 12.3 hung 0 at 396s
-OAI/M237.lean searched 31 of 31 commands: 8489 -> 8336 (153) in 509s gain {'pattern let': 58, 'join': 8, 'fold typed': 16, 'fold plain': 7, 'pattern obtain': 30, 'this': 1, 'pattern intro': 29} undone {}
-    {'local': 673, 'local ms': 1709654, 'try join': 46, 'hit join': 6, 'block unusable': 3, 'full': 159, 'full ms': 384894, 'try pattern rintro': 19, 'try pattern let': 306, 'try pattern obtain': 166, 'hit pattern let': 16, 'try have small': 9, 'try fold typed': 106, 'try fold plain': 33, 'try unused have': 56, 'hit pattern obtain': 7, 'hit fold plain': 3, 'hit fold typed': 7, 'time': 23, 'no paths': 3, 'try by exact': 2, 'try this': 1, 'hit this': 1, 'try pattern intro': 29, 'hit pattern intro': 8}
-OAI/M237.lean merge 0 tokens 8708 -> 8555 (153) errors 3 changed 0 bad 1 other 0 31s
-     566 unexpected identifier; expected ')', ',' or ':'
-     565 Function expected at   TensorHeight.WeightedPrices.PowerBound.res (Function.IntegralEntries.of_fits h ha) ?m.330 ?m.331 but this term has type   ∃ «X» x «L» v,     («L».rawOf v).obj.Res ?m.327 ∧      
-     546 unsolved goals K S : Type inst✝² : Field «K» inst✝¹ : NumberField «K» inst✝ : TensorHeight.Places «K» D Y s : TensorPrice.Menu «K» «S» h : TensorHeight.PriceComparison (fun «p» => «p».pay D - «p».pay 
-OAI/M237.lean merge 1 tokens 8708 -> 8567 (141) errors 0 changed 0 bad 0 other 0 31s
-OAI/M237.lean GD OK saved 141 of 8708 in 571s
-OAI/NumberTheory/Transcendence/Shared/SpectralBooks/Fermion.lean: loaded in 30s, 128 commands, errors 0
-OAI/NumberTheory/Transcendence/Shared/SpectralBooks/Fermion.lean memory 2.2 free 12.6 hung 0 at 34s
-OAI/NumberTheory/Transcendence/Shared/SpectralBooks/Fermion.lean 10/98 commands 2366 -> 2360 (6) 60s {'fold typed': 5, 'this': 1, 'fold plain': 4}
-OAI/NumberTheory/Transcendence/Shared/SpectralBooks/Fermion.lean 20/98 commands 3492 -> 3479 (13) 72s {'fold typed': 5, 'this': 1, 'fold plain': 7}
-OAI/NumberTheory/Transcendence/Shared/SpectralBooks/Fermion.lean 30/98 commands 4101 -> 4085 (16) 73s {'fold typed': 5, 'this': 1, 'fold plain': 7, 'join': 1, 'by exact': 2}
-OAI/NumberTheory/Transcendence/Shared/SpectralBooks/Fermion.lean 40/98 commands 4497 -> 4481 (16) 74s {'fold typed': 5, 'this': 1, 'fold plain': 7, 'join': 1, 'by exact': 2, 'pattern let': 4}
-OAI/NumberTheory/Transcendence/Shared/SpectralBooks/Fermion.lean 50/98 commands 4806 -> 4790 (16) 74s {'fold typed': 5, 'this': 1, 'fold plain': 7, 'join': 1, 'by exact': 2, 'pattern let': 4}
-OAI/NumberTheory/Transcendence/Shared/SpectralBooks/Fermion.lean 60/98 commands 4984 -> 4968 (16) 74s {'fold typed': 5, 'this': 1, 'fold plain': 7, 'join': 1, 'by exact': 2, 'pattern let': 4}
-OAI/NumberTheory/Transcendence/Shared/SpectralBooks/Fermion.lean 70/98 commands 5167 -> 5151 (16) 74s {'fold typed': 5, 'this': 1, 'fold plain': 7, 'join': 1, 'by exact': 2, 'pattern let': 4}
-OAI/NumberTheory/Transcendence/Shared/SpectralBooks/Fermion.lean 80/98 commands 5310 -> 5294 (16) 74s {'fold typed': 5, 'this': 1, 'fold plain': 7, 'join': 1, 'by exact': 2, 'pattern let': 4}
-OAI/NumberTheory/Transcendence/Shared/SpectralBooks/Fermion.lean 90/98 commands 5419 -> 5403 (16) 75s {'fold typed': 5, 'this': 1, 'fold plain': 7, 'join': 1, 'by exact': 2, 'pattern let': 4}
-OAI/NumberTheory/Transcendence/Shared/SpectralBooks/Fermion.lean searched 98 of 98 commands: 6344 -> 6317 (27) in 124s gain {'fold typed': 8, 'this': 2, 'fold plain': 10, 'join': 1, 'by exact': 2, 'pattern let': 4} undone {}
-    {'local': 162, 'local ms': 161970, 'try have small': 4, 'try unused have': 25, 'try fold typed': 66, 'hit fold typed': 4, 'try join': 8, 'try pattern rintro': 1, 'full': 25, 'try this': 2, 'hit this': 2, 'full ms': 63199, 'block unusable': 4, 'try fold plain': 12, 'hit fold plain': 3, 'try pattern let': 31, 'hit pattern let': 1, 'hit join': 1, 'try by exact': 1, 'hit by exact': 1, 'no paths': 1}
-OAI/NumberTheory/Transcendence/Shared/SpectralBooks/Fermion.lean merge 0 tokens 6604 -> 6577 (27) errors 0 changed 0 bad 0 other 0 30s
-OAI/NumberTheory/Transcendence/Shared/SpectralBooks/Fermion.lean GD OK saved 27 of 6604 in 155s
-OAI/NumberTheory/Beal/ScaledModel/ProfileClosure.lean: loaded in 12s, 54 commands, errors 0
-OAI/NumberTheory/Beal/ScaledModel/ProfileClosure.lean 10/25 commands 2488 -> 2488 (0) 14s {}
-OAI/NumberTheory/Beal/ScaledModel/ProfileClosure.lean 20/25 commands 2874 -> 2874 (0) 15s {'pattern intro': 3}
-OAI/NumberTheory/Beal/ScaledModel/ProfileClosure.lean memory 2.2 free 12.6 hung 0 at 16s
-OAI/NumberTheory/Beal/ScaledModel/ProfileClosure.lean searched 25 of 25 commands: 3571 -> 3562 (9) in 26s gain {'pattern intro': 3, 'pattern let': 6} undone {}
-    {'local': 43, 'local ms': 15678, 'try fold typed': 9, 'block unusable': 1, 'full': 5, 'try fold plain': 5, 'full ms': 3476, 'try pattern intro': 3, 'hit pattern intro': 1, 'try unused have': 2, 'try join': 5, 'try pattern let': 11, 'hit pattern let': 1, 'try have small': 2}
-OAI/NumberTheory/Beal/ScaledModel/ProfileClosure.lean merge 0 tokens 3757 -> 3748 (9) errors 0 changed 0 bad 0 other 0 10s
-OAI/NumberTheory/Beal/ScaledModel/ProfileClosure.lean GD OK saved 9 of 3757 in 38s
+Play.lean:7:3: error: unexpected token 'L'; expected identifier
+Play.lean:8:7: error: unexpected token 'k'; expected '_' or identifier
+Play.lean:9:7: error: unexpected token 'k'; expected '_' or identifier
+Play.lean:13:13: error: unexpected token 'k'; expected ':'
+Play.lean:14:30: error(lean.invalidField): Invalid field `L`: The environment does not contain `Subtype.L`, so it is not possible to project the field `L` from an expression
+  g
+of type `{ x // x ∈ Rate }`
+Play.lean:14:118: error(lean.unknownIdentifier): Unknown identifier `g.step`
+Play.lean:15:57: error: unexpected token ','; expected term
+Play.lean:15:18: error(lean.invalidField): Invalid field `L`: The environment does not contain `Subtype.L`, so it is not possible to project the field `L` from an expression
+  g
+of type `{ x // x ∈ Rate }`
+Play.lean:15:32: error(lean.invalidField): Invalid field `L`: The environment does not contain `Subtype.L`, so it is not possible to project the field `L` from an expression
+  g
+of type `{ x // x ∈ Rate }`
+Play.lean:15:40: error(lean.invalidField): Invalid field `L`: The environment does not contain `Subtype.L`, so it is not possible to project the field `L` from an expression
+  g
+of type `{ x // x ∈ Rate }`
+Play.lean:15:47: error: unsolved goals
+⊢ sorry () = sorry () * sorry ()
+Play.lean:16:55: error: unexpected token ']'; expected term
+Play.lean:16:38: error(lean.invalidField): Invalid field `L`: The environment does not contain `Subtype.L`, so it is not possible to project the field `L` from an expression
+  g
+of type `{ x // x ∈ Rate }`
+Play.lean:16:45: error: unsolved goals
+x : ℝ
+h : x ≤ 10 ^ 24
+⊢ x ≤ sorry ()
+Play.lean:18:24: error(lean.invalidField): Invalid field `L`: The environment does not contain `Subtype.L`, so it is not possible to project the field `L` from an expression
+  g
+of type `{ x // x ∈ Rate }`
+Play.lean:18:41: error(lean.invalidField): Invalid field `L`: The environment does not contain `Subtype.L`, so it is not possible to project the field `L` from an expression
+  g
+of type `{ x // x ∈ Rate }`
+Play.lean:18:58: error(lean.invalidField): Invalid field `L`: The environment does not contain `Subtype.L`, so it is not possible to project the field `L` from an expression
+  g
+of type `{ x // x ∈ Rate }`
+Play.lean:19:13: error(lean.unknownIdentifier): Unknown identifier `g.L_mono.monotone`
+Play.lean:18:77: error: unsolved goals
+x y : ℝ
+hx : x ≤ sorry
+hy : y ≤ sorry
+⊢ x + y ≤ sorry
+Play.lean:24:24: error(lean.invalidField): Invalid field `L`: The environment does not contain `Subtype.L`, so it is not possible to project the field `L` from an expression
+  g
+of type `{ x // x ∈ Rate }`
+Play.lean:24:41: error(lean.invalidField): Invalid field `L`: The environment does not contain `Subtype.L`, so it is not possible to project the field `L` from an expression
+  g
+of type `{ x // x ∈ Rate }`
+Play.lean:24:70: error(lean.invalidField): Invalid field `L`: The environment does not contain `Subtype.L`, so it is not possible to project the field `L` from an expression
+  g
+of type `{ x // x ∈ Rate }`
+Play.lean:25:6: error(lean.unknownIdentifier): Unknown identifier `L_add`
+Play.lean:24:83: error: unsolved goals
+x y : ℝ
+hx : x ≤ sorry
+hy : y ≤ sorry
+h : 0 ≤ x
+⊢ x * y ≤ sorry
+Play.lean:27:24: error(lean.invalidField): Invalid field `L`: The environment does not contain `Subtype.L`, so it is not possible to project the field `L` from an expression
+  g
+of type `{ x // x ∈ Rate }`
+Play.lean:27:37: error(lean.invalidField): Invalid field `L`: The environment does not contain `Subtype.L`, so it is not possible to project the field `L` from an expression
+  g
+of type `{ x // x ∈ Rate }`
+Play.lean:27:58: error(lean.invalidField): Invalid field `L`: The environment does not contain `Subtype.L`, so it is not possible to project the field `L` from an expression
+  g
+of type `{ x // x ∈ Rate }`
+Play.lean:28:13: error(lean.unknownIdentifier): Unknown identifier `g.L`
+Play.lean:32:21: error(lean.invalidField): Invalid field `L`: The environment does not contain `Subtype.L`, so it is not possible to project the field `L` from an expression
+  g
+of type `{ x // x ∈ Rate }`
+Play.lean:32:38: error(lean.invalidField): Invalid field `L`: The environment does not contain `Subtype.L`, so it is not possible to project the field `L` from an expression
+  g
+of type `{ x // x ∈ Rate }`
+Play.lean:32:51: error(lean.invalidField): Invalid field `L`: The environment does not contain `Subtype.L`, so it is not possible to project the field `L` from an expression
+  g
+of type `{ x // x ∈ Rate }`
+Play.lean:33:6: error(lean.unknownIdentifier): Unknown identifier `L_add`
+Play.lean:32:72: error: unsolved goals
+x y : ℝ
+hx : sorry ≤ x
+hy : sorry ≤ y
+⊢ sorry ≤ x * y
+Play.lean:35:23: error(lean.invalidField): Invalid field `L`: The environment does not contain `Subtype.L`, so it is not possible to project the field `L` from an expression
+  g
+of type `{ x // x ∈ Rate }`
+Play.lean:35:36: error(lean.invalidField): Invalid field `L`: The environment does not contain `Subtype.L`, so it is not possible to project the field `L` from an expression
+  g
+of type `{ x // x ∈ Rate }`
+Play.lean:36:13: error(lean.unknownIdentifier): Unknown identifier `g.L_mono.monotone`
+Play.lean:37:36: error(lean.invalidField): Invalid field `r`: The environment does not contain `Subtype.r`, so it is not possible to project the field `r` from an expression
+  g
+of type `{ x // x ∈ Rate }`
+Play.lean:37:54: error(lean.unknownIdentifier): Unknown identifier `g.L_mono`
+Play.lean:38:24: error(lean.invalidField): Invalid field `r`: The environment does not contain `Subtype.r`, so it is not possible to project the field `r` from an expression
+  g
+of type `{ x // x ∈ Rate }`
+Play.lean:38:38: error(lean.invalidField): Invalid field `r`: The environment does not contain `Subtype.r`, so it is not possible to project the field `r` from an expression
+  g
+of type `{ x // x ∈ Rate }`
+Play.lean:38:46: error(lean.invalidField): Invalid field `r`: The environment does not contain `Subtype.r`, so it is not possible to project the field `r` from an expression
+  g
+of type `{ x // x ∈ Rate }`
+Play.lean:38:62: error(lean.unknownIdentifier): Unknown identifier `r`
+Play.lean:38:74: error(lean.unknownIdentifier): Unknown identifier `L_add`
+Play.lean:38:53: error: unsolved goals
+i : ?m.2
+j : ?m.12 i
+⊢ sorry () = sorry () * sorry ()
+Play.lean:38:65: warning: This simp argument is unused:
+  add_mul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [r, L_add]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Play.lean:39:43: error: unexpected token ']'; expected term
+Play.lean:39:19: error(lean.invalidField): Invalid field `r`: The environment does not contain `Subtype.r`, so it is not possible to project the field `r` from an expression
+  g
+of type `{ x // x ∈ Rate }`
+Play.lean:39:39: error(lean.unknownIdentifier): Unknown identifier `r`
+Play.lean:39:30: error: unsolved goals
+⊢ sorry () = 1
+Play.lean:41:14: error: unexpected token 'k'; expected '_' or identifier
+Play.lean:43:16: error: unexpected token 'k'; expected '_' or identifier
+Play.lean:44:19: error: unexpected token 'k'; expected '_' or identifier
+Play.lean:45:23: error: unexpected token 'k'; expected '_' or identifier
+Play.lean:50:12: error(lean.invalidField): Invalid field `r`: The environment does not contain `Subtype.r`, so it is not possible to project the field `r` from an expression
+  g
+of type `{ x // x ∈ Rate }`
+Play.lean:50:33: error(lean.invalidField): Invalid field `r`: The environment does not contain `Subtype.r`, so it is not possible to project the field `r` from an expression
+  g
+of type `{ x // x ∈ Rate }`
+Play.lean:50:49: error: could not synthesize default value for parameter 'h' using tactics
+Play.lean:50:49: error: Expected type must not contain metavariables
+  ?m.8 ≤ ?m.9
+Play.lean:51:21: error(lean.invalidField): Invalid field `r`: The environment does not contain `Subtype.r`, so it is not possible to project the field `r` from an expression
+  g
+of type `{ x // x ∈ Rate }`
+Play.lean:51:41: error(lean.invalidField): Invalid field `r`: The environment does not contain `Subtype.r`, so it is not possible to project the field `r` from an expression
+  g
+of type `{ x // x ∈ Rate }`
+Play.lean:51:58: error(lean.invalidField): Invalid field `r`: The environment does not contain `Subtype.r`, so it is not possible to project the field `r` from an expression
+  g
+of type `{ x // x ∈ Rate }`
+Play.lean:51:73: error: could not synthesize default value for parameter 'h' using tactics
+Play.lean:51:73: error: Expected type must not contain metavariables
+  ?m.31 ≤ ?m.32
+Play.lean:52:27: error(lean.invalidField): Invalid field `r`: The environment does not contain `Subtype.r`, so it is not possible to project the field `r` from an expression
