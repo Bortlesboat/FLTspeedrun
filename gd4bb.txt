@@ -1,0 +1,3 @@
+OAI/NumberTheory/Beal/Profile/RasterDensity.lean 0 1
+OAI/NumberTheory/Beal/WindowProtocol/Main.lean 0 1
+OAI/NumberTheory/Beal/Degree/ExposedDeterminant.lean 0 1

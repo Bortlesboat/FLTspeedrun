@@ -1,0 +1,3 @@
+OAI/M41.lean 1 2
+OAI/M178.lean 1 2
+OAI/NumberTheory/Beal/PowerPrice/Zoom.lean 0 1
