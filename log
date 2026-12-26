@@ -8,3 +8,8 @@ OAI/M96.lean merge 0 tokens 16027 -> 15868 (159) errors 41 changed 22 bad 14 oth
      751 Unknown constant `Real.of_forall`  Note: Inferred this name from the expected resulting type of `.of_forall`:   (i : ι) → ?m.105 i → ℝ
      752 No goals to be solved
      771 Application type mismatch: The argument   c has type   (i : ι) → Y i → ℝ of sort `Type` but is expected to have type   ∀ᶠ (i : ι) in ↑«u», (A i).Typed ?m.180 (?m.220 i) of sort `Prop` in the applicati
+OAI/M96.lean merge 1 tokens 16027 -> 15923 (104) errors 4 changed 1 bad 1 other 4 41s
+     749 Application type mismatch: The argument   fun i x => Real.log ↑(Set.range (f i)).ncard has type   (i : ι) → ?m.122 i → ℝ of sort `Sort (max 1 ?u.79)` but is expected to have type   ∀ᶠ (i : ι) in ↑«u»,
+     751 Unknown constant `Real.of_forall`  Note: Inferred this name from the expected resulting type of `.of_forall`:   (i : ι) → ?m.105 i → ℝ
+     752 No goals to be solved
+     771 Application type mismatch: The argument   c has type   (i : ι) → Y i → ℝ of sort `Type` but is expected to have type   ∀ᶠ (i : ι) in ↑«u», (A i).Typed ?m.180 (?m.220 i) of sort `Prop` in the applicati
