@@ -11,3 +11,6 @@ OAI/NumberTheory/Transcendence/Tensor/Diagonal/DiskBasic.lean memory 4.2 free 10
 STUCK local '    linarith'
 STUCK local '    nlinarith'
 OAI/NumberTheory/Transcendence/Tensor/Diagonal/DiskBasic.lean start again: memory 4.2 free 10.7 hung 6 in progress 3
+OAI/NumberTheory/Transcendence/Tensor/Diagonal/DiskBasic.lean: loaded in 76s, 660 commands, errors 0
+OAI/NumberTheory/Transcendence/Tensor/Diagonal/DiskBasic.lean known commands 0
+OAI/NumberTheory/Transcendence/Tensor/Diagonal/DiskBasic.lean memory 2.4 free 12.6 hung 0 at 418s
