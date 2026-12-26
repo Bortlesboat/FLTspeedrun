@@ -93,3 +93,4 @@ OAI/M38.lean 60/95 commands 2132 -> 2129 (3) 93s {'pattern let': 3}
 OAI/M38.lean 70/95 commands 2231 -> 2228 (3) 93s {'pattern let': 3}
 OAI/M38.lean 80/95 commands 2314 -> 2311 (3) 93s {'pattern let': 3}
 OAI/M38.lean 90/95 commands 2372 -> 2369 (3) 93s {'pattern let': 3}
+OAI/M38.lean memory 2.4 free 12.6 hung 0 at 188s
