@@ -4,6 +4,7 @@ import collections, json, os, re, sys, threading, time, traceback
 from concurrent.futures import ThreadPoolExecutor
 import golf, gd, comp
 if os.environ.get('GOLF_CLASS') == 'mv': import mv; CLASS = mv.Mv; ROUNDS = 3; BUDGET = (300, 5)
+elif os.environ.get('GOLF_CLASS') == 'deep': import deep; CLASS = deep.Deep; ROUNDS = 1; BUDGET = (300, 12)
 else: CLASS = gd.Command; ROUNDS = 2; BUDGET = (90, 2.5)
 
 out, d, secs, rel = sys.argv[1], sys.argv[2], float(sys.argv[3]), sys.argv[4]

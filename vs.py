@@ -98,6 +98,7 @@ def solve(G, s):
         elif x.kind is None and not x.c['consts']: C0[k] = True
         else: C0[k] = True if not inst and not (set(nm) & x.toks) and k > hi else test(k, [G], [], set()) if inst or set(nm) & x.toks else True
     with ThreadPoolExecutor(4) as ex: list(ex.map(one, K))
+    decl = {q for p in plan for q, o in p[1] if 'V' in o}; ends = {q for p in plan for q, o in p[1] if o == 'E'}; secs_ = {q for p in plan for q, o in p[1] if 'S' in o}
     INF = -10**9; ST = 5; best = [INF] * ST; best[0] = 0; back = []; ic = 1 + len(nm)
     for k in K:
         x = L[k]; thm = x.kind in ('theorem', 'lemma'); real = x.kind is not None or bool(x.c['consts'])
@@ -111,6 +112,7 @@ def solve(G, s):
         for b in range(ST):
             v = st[b][0]; own = scope[k] == s
             if st[b][2] and not own: v = cand[b][0]; st[b] = cand[b]                 # only at the level of this section
+            if b and 'V' not in st[b][2] and (k in decl or k in ends or k in secs_ and b > 2): v = INF     # the order of the variables and the nesting stay as they were tested
             if b in (3, 4) and own and x.first in PERSIST and ' in ' not in ' '.join(x.t.split()[:12]) and x.kind is None: v = INF
             if b in (1, 3): v = v + (c if T0.get(k) else 0) if (T0.get(k) or C0[k]) else INF
             if b in (2, 4):

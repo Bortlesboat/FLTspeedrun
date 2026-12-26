@@ -441,6 +441,88 @@ def localCheck (tk : IO.CancelToken) (s : Step) (e? : Option Step) (after : Opti
   | .ok d => return Json.mkObj [("ok", false), ("ms", ms), ("why", "diff"), ("diff", d)]
   | .error e => return Json.mkObj [("ok", false), ("ms", ms), ("why", "error"), ("err", (e.take 160).toString)]
 
+/-- Run `x` with its own heartbeat limit (in thousands); when it fails the state is as before. -/
+def limited {α} (hb : Nat) (x : MetaM α) : MetaM (Option α) := do
+  let st ← saveState
+  let r ← tryCatchRuntimeEx (do
+      let h0 ← IO.getNumHeartbeats
+      let a ← withTheReader Core.Context (fun c => { c with maxHeartbeats := hb * 1000, initHeartbeats := h0 }) x
+      if (← getThe Core.State).messages.hasErrors then return none
+      return some a) (fun _ => return none)
+  if r.isNone then st.restore
+  return r
+
+/-- `cases x`, `induction x` for the variables and hypotheses of an inductive type. -/
+def caseTexts (g : MVarId) : MetaM (Array String) := g.withContext do
+  let mut out := #[]
+  let tgt ← instantiateMVars (← g.getType)
+  for d in (← getLCtx) do
+    if d.isImplementationDetail || d.userName.hasMacroScopes || d.isLet then continue
+    let s := d.userName.toString
+    if s == "this" then continue
+    let ty ← try Meta.whnfR (← instantiateMVars d.type) catch _ => continue
+    let .const n _ := ty.getAppFn | continue
+    let some (.inductInfo i) := (← getEnv).find? n | continue
+    if isClass (← getEnv) n then continue
+    if i.ctors.length > 6 || i.ctors.length == 0 then continue
+    let prop ← try Meta.isProp ty catch _ => continue
+    if !prop && !tgt.containsFVar d.fvarId then continue
+    if n == ``Eq then
+      out := out.push s!"subst {s}"
+    else if n == ``LE.le || n == ``LT.lt then continue
+    else
+      out := out.push s!"cases {s}"
+      if i.isRec || n == ``Nat then out := out.push s!"induction {s}"
+  return if out.size > 12 then out.extract (out.size - 12) out.size else out
+
+/-- Pairs of a first step and closing steps for each goal that it leaves. -/
+def pairs (tk : IO.CancelToken) (s : Step) (openers closers : Array String) (hb1 hb2 budget : Nat) (cs : Bool) : IO Json := do
+  let t0 ← IO.monoMsNow
+  let env := s.ci.env
+  let mut cl := #[]
+  for c in closers do
+    if let .ok stx := parseSeq env c then cl := cl.push (c, stx)
+  let cl := cl
+  let r ← within tk s.ci s.ti.mctxBefore {} 100000000 do
+    let gs := s.ti.goalsBefore
+    let some g := gs.head? | throwError "no goal"
+    let ms ← openMVars gs
+    if ms.size > 0 then return (#[], 0, 0)
+    let mut seen := #[← goalKeys [g]]
+    let mut hits : Array Json := #[]
+    let mut opened := 0
+    let mut n := 0
+    let more ← if cs then caseTexts g else pure #[]
+    for o in openers ++ more do
+      if (← IO.monoMsNow) - t0 > budget then break
+      let .ok stx := parseSeq env o | continue
+      n := n + 1
+      let st ← saveState
+      let some rest ← limited hb1 (runSeq [g] stx) | continue
+      if rest.length > 8 then st.restore; continue
+      if rest.isEmpty then
+        hits := hits.push (Json.arr #[o, Json.arr #[]]); st.restore; continue
+      let some ks ← limited 100000 (goalKeys rest) | st.restore; continue
+      if seen.any fun k => keyDiff ks k == "" then st.restore; continue
+      seen := seen.push ks; opened := opened + 1
+      let mut done := #[]
+      let mut ok := true
+      for g' in rest do
+        if ← g'.isAssigned <||> g'.isDelayedAssigned then continue
+        let mut found := false
+        for (c, cstx) in cl do
+          if (← IO.monoMsNow) - t0 > budget then break
+          if let some true ← limited hb2 (do let l ← runSeq [g'] cstx; if l.isEmpty then return true else throwError "open") then
+            done := done.push (Json.str c); found := true; break
+        unless found do ok := false; break
+      if ok then hits := hits.push (Json.arr #[o, Json.arr done])
+      st.restore
+    return (hits, n, opened)
+  let ms := (← IO.monoMsNow) - t0
+  match r with
+  | .ok (hits, n, opened) => return Json.mkObj [("ok", decide (hits.size > 0)), ("ms", ms), ("hits", Json.arr hits), ("n", n), ("opened", opened)]
+  | .error e => return Json.mkObj [("ok", false), ("ms", ms), ("err", (e.take 160).toString)]
+
 /-- A fresh goal for the statement that the term proves. -/
 def goalOf (t : TNode) : MetaM MVarId := do
   let ty ← match t.ti.expectedType? with
@@ -1028,6 +1110,12 @@ unsafe def main (args : List String) : IO Unit := do
           match k with
           | .ok k => localCheck tk s (some e) (some k) text (nat "hb")
           | .error e => return fail 0 e
+    | "pairs" =>
+      let r := (← recs.get).getD (nat "i") {}
+      let l (k : String) := (j.getObjValAs? (Array String) k).toOption.getD #[]
+      bgStop (nat "id") (nat "ms") fun tk _ => do
+        let some s := r.steps[nat "s"]? | return fail 0 "no step"
+        pairs tk s (l "openers") (l "closers") (nat "hb1") (nat "hb2") (nat "budget") (nat "cases" == 1)
     | "tclose" =>
       let t? := ((← recs.get).getD (nat "i") {}).terms[nat "t"]?
       bgStop (nat "id") (nat "ms") fun tk _ => do
