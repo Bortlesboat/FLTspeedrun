@@ -1,0 +1,3 @@
+@ 690 («G».cross (P₁.key ∘ r) + 1) * (1 + Nat.card «L».D) + (s₁.N * 2 + «G».cross (P₁.key ∘ r) * 2) ≤ s₁.N * s₁.B (OAI.NumberTheory.Transcendence.Tensor.Diagonal.peak - OAI.NumberTheory.Transcendence.Tensor.Diagonal.gap)
+     hd : Nat.card «L».D ≤ s₁.B 1
+@ 693 Nat.card «W» + s₁.mesoSize * (s₁.N * s₁.L) ≤ s₁.B (2 * OAI.NumberTheory.Transcendence.Tensor.Diagonal.gap) * (s₁.N * s₁.B (OAI.NumberTheory.Transcendence.Tensor.Diagonal.peak - 3 * OAI.NumberTheory.Transcendence.Tensor.Diagonal.gap / 2))

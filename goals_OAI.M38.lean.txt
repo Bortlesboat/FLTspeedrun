@@ -1,0 +1,204 @@
+@ 522 s.recutWidth ≤ s.stageW
+@ 526 Nat.card «E».C.D < s.B 2
+     wd : s.recutWidth ≤ s.stageW
+@ 531 (Nat.clog 2 (Nat.card «X») + 3) * 3 ≤ s.B 21000
+     wd : s.recutWidth ≤ s.stageW
+     sc : Fintype.card «E».Small ≤ s.B 2
+     h : Nat.card «X» ≤ 2 ^ s.B 20000
+@ 535 s.packetLimit * 2 ^ s.B 10100 ≤ 2 ^ s.B 19999
+     wd : s.recutWidth ≤ s.stageW
+     sc : Fintype.card «E».Small ≤ s.B 2
+@ 536 2 ^ s.B 19999 ≤ 2 ^ s.B 20000
+     wd : s.recutWidth ≤ s.stageW
+     sc : Fintype.card «E».Small ≤ s.B 2
+     tc : Nat.card «E».Tile ≤ 2 ^ s.B 19999
+@ 537 s.B 21000 ≤ max 4 s.stageW
+     wd : s.recutWidth ≤ s.stageW
+     sc : Fintype.card «E».Small ≤ s.B 2
+     tc : Nat.card «E».Tile ≤ 2 ^ s.B 19999
+@ 546 Fintype.card «X» ≤ b 200
+     wd : s.recutWidth ≤ s.stageW
+     sc : Fintype.card «E».Small ≤ s.B 2
+     tc : Nat.card «E».Tile ≤ 2 ^ s.B 19999
+     tl : (Codec.tiny «E».Tile).len ≤ max 4 s.stageW
+     hc : Fintype.card «X» ≤ s.B 2
+@ 549 s.L * 2 + b 200 < b 220
+     wd : s.recutWidth ≤ s.stageW
+     sc : Fintype.card «E».Small ≤ s.B 2
+     tc : Nat.card «E».Tile ≤ 2 ^ s.B 19999
+     tl : (Codec.tiny «E».Tile).len ≤ max 4 s.stageW
+     hc : Fintype.card «X» ≤ s.B 2
+@ 560 1 + s.amountFuel < b 250
+     wd : s.recutWidth ≤ s.stageW
+     sc : Fintype.card «E».Small ≤ s.B 2
+     tc : Nat.card «E».Tile ≤ 2 ^ s.B 19999
+     tl : (Codec.tiny «E».Tile).len ≤ max 4 s.stageW
+@ 564 a.natAbs * («E».post r A.hot).natAbs ≤ 2 ^ b 260
+     wd : s.recutWidth ≤ s.stageW
+     sc : Fintype.card «E».Small ≤ s.B 2
+     tc : Nat.card «E».Tile ≤ 2 ^ s.B 19999
+     tl : (Codec.tiny «E».Tile).len ≤ max 4 s.stageW
+     ha : |a| ≤ 1
+@ 568 2 ^ s.B 1 + 2 ^ b 260 ≤ 2 ^ b 270
+     wd : s.recutWidth ≤ s.stageW
+     sc : Fintype.card «E».Small ≤ s.B 2
+     tc : Nat.card «E».Tile ≤ 2 ^ s.B 19999
+     tl : (Codec.tiny «E».Tile).len ≤ max 4 s.stageW
+     ha : |a| ≤ 1
+@ 574 (b 270 + 2) * (1 + (b 260 + 2) * (0 + A.publicCodec.len.evalCost (b 250) 0 + 3 * (b 260 + 2)) + 2) ≤ b 300
+     wd : s.recutWidth ≤ s.stageW
+     sc : Fintype.card «E».Small ≤ s.B 2
+     tc : Nat.card «E».Tile ≤ 2 ^ s.B 19999
+     tl : (Codec.tiny «E».Tile).len ≤ max 4 s.stageW
+     ha : |a| ≤ 1
+@ 583 s.recutFuel + s.B 21000 + 1 + s.B (10 ^ 225) + 1 + (0 + 1 + 1 + A.packetCodec.len * (0 + 2) + 1) + 1 ≤ s.B (10 ^ 600)
+     wd : s.recutWidth ≤ s.stageW
+     sc : Fintype.card «E».Small ≤ s.B 2
+     tc : Nat.card «E».Tile ≤ 2 ^ s.B 19999
+     tl : (Codec.tiny «E».Tile).len ≤ max 4 s.stageW
+@ 584 s.recutFuel ≤ s.B (10 ^ 600)
+     wd : s.recutWidth ≤ s.stageW
+     sc : Fintype.card «E».Small ≤ s.B 2
+     tc : Nat.card «E».Tile ≤ 2 ^ s.B 19999
+     tl : (Codec.tiny «E».Tile).len ≤ max 4 s.stageW
+@ 587 Nat.card «E».Tile * 8 ≤ 2 ^ s.B 20000
+     wd : s.recutWidth ≤ s.stageW
+     sc : Fintype.card «E».Small ≤ s.B 2
+     tc : Nat.card «E».Tile ≤ 2 ^ s.B 19999
+     tl : (Codec.tiny «E».Tile).len ≤ max 4 s.stageW
+@ 590 Nat.card «E».Small ≤ 2 ^ s.B 20000
+     wd : s.recutWidth ≤ s.stageW
+     sc : Fintype.card «E».Small ≤ s.B 2
+     tc : Nat.card «E».Tile ≤ 2 ^ s.B 19999
+     tl : (Codec.tiny «E».Tile).len ≤ max 4 s.stageW
+@ 592 s.packetLimit ≤ 2 ^ s.B 20000
+     wd : s.recutWidth ≤ s.stageW
+     sc : Fintype.card «E».Small ≤ s.B 2
+     tc : Nat.card «E».Tile ≤ 2 ^ s.B 19999
+     tl : (Codec.tiny «E».Tile).len ≤ max 4 s.stageW
+@ 598 s.recutFuel + 0 + 1 + (0 + (0 + 0 + 1) + 1) + 1 ≤ s.B (10 ^ 600)
+     wd : s.recutWidth ≤ s.stageW
+     sc : Fintype.card «E».Small ≤ s.B 2
+     tc : Nat.card «E».Tile ≤ 2 ^ s.B 19999
+     tl : (Codec.tiny «E».Tile).len ≤ max 4 s.stageW
+@ 602 2 ^ b 270 ≤ 2 ^ s.B (10 ^ 600)
+     wd : s.recutWidth ≤ s.stageW
+     sc : Fintype.card «E».Small ≤ s.B 2
+     tc : Nat.card «E».Tile ≤ 2 ^ s.B 19999
+     tl : (Codec.tiny «E».Tile).len ≤ max 4 s.stageW
+@ 602 b 300 ≤ s.B (10 ^ 600)
+     wd : s.recutWidth ≤ s.stageW
+     sc : Fintype.card «E».Small ≤ s.B 2
+     tc : Nat.card «E».Tile ≤ 2 ^ s.B 19999
+     tl : (Codec.tiny «E».Tile).len ≤ max 4 s.stageW
+@ 611 2 ^ b 270 ≤ 2 ^ b 300
+     wd : s.recutWidth ≤ s.stageW
+     sc : Fintype.card «E».Small ≤ s.B 2
+     tc : Nat.card «E».Tile ≤ 2 ^ s.B 19999
+     tl : (Codec.tiny «E».Tile).len ≤ max 4 s.stageW
+@ 612 Fintype.card «E».Small ≤ b 300
+     wd : s.recutWidth ≤ s.stageW
+     sc : Fintype.card «E».Small ≤ s.B 2
+     tc : Nat.card «E».Tile ≤ 2 ^ s.B 19999
+     tl : (Codec.tiny «E».Tile).len ≤ max 4 s.stageW
+@ 621 s.recutTape * 2 ≤ b 250
+     wd : s.recutWidth ≤ s.stageW
+     sc : Fintype.card «E».Small ≤ s.B 2
+     tc : Nat.card «E».Tile ≤ 2 ^ s.B 19999
+     tl : (Codec.tiny «E».Tile).len ≤ max 4 s.stageW
+@ 630 (Codec.tiny «E».Tile).len + 1 ≤ max 4 s.stageW
+     wd : s.recutWidth ≤ s.stageW
+     sc : Fintype.card «E».Small ≤ s.B 2
+     tc : Nat.card «E».Tile ≤ 2 ^ s.B 19999
+     tl : (Codec.tiny «E».Tile).len ≤ max 4 s.stageW
+@ 640 4 * (1 + 1) + b 250 ≤ b 260
+     wd : s.recutWidth ≤ s.stageW
+     sc : Fintype.card «E».Small ≤ s.B 2
+     tc : Nat.card «E».Tile ≤ 2 ^ s.B 19999
+     tl : (Codec.tiny «E».Tile).len ≤ max 4 s.stageW
+@ 648 b 250 + (b 300 + (1 + b 260)) ≤ s.B (10 ^ 600)
+     wd : s.recutWidth ≤ s.stageW
+     sc : Fintype.card «E».Small ≤ s.B 2
+     tc : Nat.card «E».Tile ≤ 2 ^ s.B 19999
+     tl : (Codec.tiny «E».Tile).len ≤ max 4 s.stageW
+@ 661 A.cap ≤ 2 ^ b 200
+     wd : s.recutWidth ≤ s.stageW
+     sc : Fintype.card «E».Small ≤ s.B 2
+     tc : Nat.card «E».Tile ≤ 2 ^ s.B 19999
+     tl : (Codec.tiny «E».Tile).len ≤ max 4 s.stageW
+@ 663 3 ≤ s.B 2
+     wd : s.recutWidth ≤ s.stageW
+     sc : Fintype.card «E».Small ≤ s.B 2
+     tc : Nat.card «E».Tile ≤ 2 ^ s.B 19999
+     tl : (Codec.tiny «E».Tile).len ≤ max 4 s.stageW
+@ 666 s.recutQuota ≤ 2 ^ b 200
+     wd : s.recutWidth ≤ s.stageW
+     sc : Fintype.card «E».Small ≤ s.B 2
+     tc : Nat.card «E».Tile ≤ 2 ^ s.B 19999
+     tl : (Codec.tiny «E».Tile).len ≤ max 4 s.stageW
+@ 670 s.D ≤ 2 ^ b 200
+     wd : s.recutWidth ≤ s.stageW
+     sc : Fintype.card «E».Small ≤ s.B 2
+     tc : Nat.card «E».Tile ≤ 2 ^ s.B 19999
+     tl : (Codec.tiny «E».Tile).len ≤ max 4 s.stageW
+@ 671 s.recutFuel + b 220 + (b 220 + 0) ≤ s.B (10 ^ 600)
+     wd : s.recutWidth ≤ s.stageW
+     sc : Fintype.card «E».Small ≤ s.B 2
+     tc : Nat.card «E».Tile ≤ 2 ^ s.B 19999
+     tl : (Codec.tiny «E».Tile).len ≤ max 4 s.stageW
+@ 703 Function.diagonalLoad (A.charges g) + 3 ≤ s.packetLimit
+     hs : hT.choose ≤ s.T
+     hm : g.card ≤ s.recutBlock
+     h1 : 0 < Function.diagonalLoad (A.publicSum g)
+@ 718 g.card * 2 ^ s.recutFuel ≤ 2 ^ s.amountFuel
+     hs : hT.choose ≤ s.T
+     hm : g.card ≤ s.recutBlock
+     h1 : 0 < Function.diagonalLoad (A.publicSum g)
+     h2 : Function.diagonalLoad (A.publicSum g) ≤ s.packetLimit
+@ 723 g.card * (s.recutFuel * 2 ^ s.recutFuel) ≤ 2 ^ s.amountFuel
+     hs : hT.choose ≤ s.T
+     hm : g.card ≤ s.recutBlock
+     h1 : 0 < Function.diagonalLoad (A.publicSum g)
+     h2 : Function.diagonalLoad (A.publicSum g) ≤ s.packetLimit
+     this : (A.exponent g).natAbs ≤ 2 ^ s.amountFuel
+@ 725 g.card ≤ 2 ^ s.amountFuel
+     hs : hT.choose ≤ s.T
+     hm : g.card ≤ s.recutBlock
+     h1 : 0 < Function.diagonalLoad (A.publicSum g)
+     h2 : Function.diagonalLoad (A.publicSum g) ≤ s.packetLimit
+     this : (A.exponent g).natAbs ≤ 2 ^ s.amountFuel
+@ 829 s.recutFuel + Nat.card n.recutSlots * (s.B (10 ^ 225) + 1) + 1 + s.recutBlock * (3 * s.recutFuel + 1 + 1) + 1 ≤ s.B (10 ^ 1100)
+     hs : hT.choose ≤ s.T
+@ 843 Nat.card n.recutSlots * ((s.amountFuel + 2) * (0 + 2) + 1 + 1) + Nat.card n.recutSlots * (Nat.card n.recutSlots * (0 + (B'.publicCodec.len + 3) * (0 + 0 + 3) + 1 + 1) + 1) + 1 ≤ this
+     hs : hT.choose ≤ s.T
+@ 851 s.recutBlock * ((1 + B'.data.key.len) * (s.recutFuel + 1 + 2) + 1 + 1) ≤ this
+     hs : hT.choose ≤ s.T
+@ 867 s.recutFuel + (s.recutFuel + 2) * (s.recutFuel + 3) ≤ s.B 100000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+     hs : hT.choose ≤ s.T
+@ 875 s.recutBlock * (s.B 100000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000 + 1) ≤ this
+     hs : hT.choose ≤ s.T
+@ 880 s.recutBlock * (s.recutBlock * ((1 + B'.data.row.len + 3) * 3 + 1 + 1 + 1) + 1) ≤ this
+     hs : hT.choose ≤ s.T
+@ 889 Nat.card n.recutSlots * ((s.amountFuel + 2) * (0 + 3)) ≤ this
+     hs : hT.choose ≤ s.T
+@ 897 this✝ + this✝ ≤ s.B (10 ^ 990)
+     hs : hT.choose ≤ s.T
+@ 898 this✝ + (this✝ + (this✝ + B'.publicCodec.len.zeroCost (s.B (10 ^ 990)) + 1) + 1) + 1 ≤ s.B (10 ^ 1000)
+     hs : hT.choose ≤ s.T
+@ 907 s.B 10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000 + s.recutBlock * (2 * (s.recutFuel + 1 + 6)) < s.B 100000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+     hs : hT.choose ≤ s.T
+@ 908 (Fin.recutTerminals n + s.B (10 ^ 1100) + 6) ^ 4 ≤ s.B (10 ^ 1400)
+     hs : hT.choose ≤ s.T
+@ 910 2 * s.recutWidth + 16 ≤ s.B 10000
+     hs : hT.choose ≤ s.T
+@ 915 s.recutVolume * s.B 1 ≤ s.N * s.B (OAI.NumberTheory.Transcendence.Tensor.Diagonal.peak - OAI.NumberTheory.Transcendence.Tensor.Diagonal.gap / 10)
+     hs : hT.choose ≤ s.T
+@ 960 (Nat.card B'.Key * (s.packetLimit * (s.packetLimit * Nat.card B'.Packet)) + 1) ^ s.recutQuota ≤ 2 ^ s.recutVolume
+     hs : hT.choose ≤ s.T
+     tgt : Type := { m // m.card ≤ s.recutQuota }
+@ 960 s.recutVolume + 2 ≤ s.recutVolume * s.B 1
+     hs : hT.choose ≤ s.T
+
+real	1m5.213s
+user	1m35.372s
+sys	0m2.185s
