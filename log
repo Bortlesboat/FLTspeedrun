@@ -41,3 +41,4 @@ OAI/M205.lean round 0 errors 10 92s
    !! OAI/M205.lean Nat.Primes.Fontaine.prism Application type mismatch: The argument K₁ has type Type of sort `Type 1` but is expected to have type ℕ of sort `Type` in the application «F».teich K₁
    !! OAI/M205.lean Nat.Primes.Fontaine.lifts Invalid field notation: Function `Nat.Primes.Fontaine.prism` does not have a usable parameter of type `Nat.Primes.Fontaine ...` for which to substitute `«F»` Note: Such a parameter must be explicit, or implicit with a unique name, to be used by field notation
    !! OAI/M205.lean Jets.jets Invalid field notation: Function `Nat.Primes.Fontaine.prism` does not have a usable parameter of type `Nat.Primes.Fontaine ...` for which to substitute `v.resPrime.wittBuildModel` Note: Such a parameter must be explicit, or implicit with a unique name, to be u
+/NumberTheory/Transcendence/Schanuel/TensorHeight/Signs.lean round 0 errors 0 95s
