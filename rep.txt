@@ -1,0 +1,71 @@
+rough total 20833
+148 18 M93.lean ( x : J Q i «C» «X» i )
+121 7 Pair.lean { x y a b } ( hx : Fits s x a ) ( hy : Fits s y b )
+115 25 DiskBasic.lean ( «G» : Map «V» )
+103 55 DiskBasic.lean «w» «S» «k»
+95 51 Arch.lean s x y
+82 30 RasterDensity.lean «S» a c s
+81 44 M93.lean tail i «u»
+73 40 M93.lean _ _ _
+73 27 Arch.lean [ Finite «X» ]
+72 12 M93.lean [ Finite.Each «X» ] [ AddCommGroup.Each «X» ]
+70 16 M93.lean ( Γ : «L».Ctx «C» )
+65 8 M96.lean ( f : Q i «X» i →+ Y i )
+63 35 M96.lean tail i «u»
+61 23 M86.lean [ Finite «X» ]
+60 14 M86.lean ( «R» : Cone.Rows «X» )
+60 14 M93.lean ( «P» : «L».Raw «X» )
+60 14 M93.lean ( Γ : Ultrafilter.Series.Ctx .. )
+60 14 M93.lean D _ _ Δ f e
+59 5 ProductBinary.lean { «B» } [ FieldZero «B» ] { «p» } { «L» : Nat.Primes.LocalModel «B» «p» }
+58 10 M93.lean ( «T» : Gauss.Trial A «ν» «X» )
+58 10 M93.lean [ Finite.Each D ] [ Nonempty.Each D ]
+58 8 RasterDensity.lean { «B» } [ FieldZero «B» ] { «p» }
+57 32 M93.lean J Q i
+57 32 SoupFast.lean «w» «S» «k»
+55 5 ProfileClosure.lean ( hk : OVal κ ) ( hu : v.abv F discr «K» = 1 )
+55 11 Arch.lean ( «L» : Layout «S» «X» )
+55 7 BoundCore.lean ( up : Bool ) ( x y : ℕ )
+51 5 PriceModel.lean { «X» } [ Finite «X» ] «L» ( «T» : «X» → A )
+51 8 ProfileClosure.lean { v : FinPlace «K» } { κ }
+51 9 SoupFast.lean mk I receipt _ hI ⟨ r ⟩
+51 9 Comparison.lean [ Fintype I ] [ Nonempty I ]
+50 12 M96.lean D _ _ Γ x hx
+50 12 Recession.lean { A : Cone.Env «X» }
+49 28 M93.lean ι → Type
+49 7 M96.lean ( f : J Q i «X» Y i )
+49 10 Aligned.lean ( hs : s.1 ≤ b.shifts )
+49 28 Aligned.lean T.jet I s
+49 10 Close.lean ( «T» : «X» → «K» )
+47 14 M93.lean ( «L» : «u».Series )
+47 5 WittScale.lean { ι } { «u» : Ultrafilter ι } { «L» : «u».Series }
+46 4 M264.lean { A } [ Fintype A ] [ DecidableEq A ] ( r : Nat.Setup.Run «P» A )
+46 4 M93.lean { «ν» «X» : Type } [ Finite «ν» ] [ Finite «X» ] [ Nonempty «X» ]
+45 26 M208.lean I h s
+45 11 SoupFast.lean { «G» : Map «V» }
+44 8 M147.lean { q A } [ Fintype A ]
+44 8 M96.lean [ Finite.Each «X» ] [ AddCommGroup.Each «X» ]
+44 8 SeparatorConstruction.lean { v // «p» v = i }
+43 5 M237.lean receipt «J» hj receipt «T» ft receipt i hi receipt «P» ext receipt
+43 17 M96.lean Cone.Sector.Probe «L» I «X»
+43 17 RasterDensity.lean [ CommRing «R» ]
+43 9 Arch.lean ( f : «S» → S' )
+43 25 Arch.lean «X» → «K»
+43 7 SoupFast.lean { I : Type } [ Fintype I ]
+43 7 SoupFast.lean ⟨ «V» , _ , f , rfl ⟩
+40 10 M278.lean ( s : Spectral.Input «K» )
+40 6 M86.lean { d } ( h : b.FrameLE c d )
+40 16 M93.lean ν i b i
+40 6 WittScale.lean { s } ( hs : s.1 ≤ b.shifts )
+40 4 WittScale.lean { «K» } [ NFld «K» ] { v : FinPlace «K» } { κ }
+40 10 ProfileClosure.lean ( «L» : v.ScaledModel κ )
+40 6 ProfileClosure.lean Z «u» → «u» ≤ t → t ≤ H
+40 16 Arch.lean [ Field «K» ]
+39 3 M176.lean { «X» } { A : Cone.Env «X» } { «J» D N } { «P» : A.Mux «K» «J» D N }
+39 12 Bound.lean ( m : Mode )
+37 8 M147.lean { «K» } [ NFld «K» ]
+37 7 M86.lean { b c : Cone.PriceModel.Body «L» «X» }
+37 7 M93.lean ν i A i K prod «B» i
+37 7 M96.lean [ Finite.Each Y ] [ AddCommGroup.Each Y ]
+37 4 M96.lean { ι «u» } { «L» : Ultrafilter.Series «u» } { «W» : «L».World }
+37 8 Aligned.lean ( hm : m ≤ b.shifts )
