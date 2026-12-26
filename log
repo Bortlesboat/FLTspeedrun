@@ -4,3 +4,5 @@ OAI/NumberTheory/Transcendence/Schanuel/TensorHeight/Signs.lean theorems 123 rea
 OAI/M86.lean theorems 205 read 175 failed [] 207 s
 OAI/M176.lean theorems 35 read 31 failed [] 134 s
 OAI/M147.lean theorems 80 read 55 failed [] 250 s
+OAI/NumberTheory/Beal/ScaledModel/ProfileClosure.lean theorems 22 read 15 failed [] 33 s
+OAI/M203.lean theorems 36 read 26 failed [] 91 s
