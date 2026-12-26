@@ -19,3 +19,4 @@ STUCK local '            let mk n hn := hδ\n            have hu : ¬ T v.resPri
 OAI/M278.lean memory 5.7 free 8.9 hung 1 at 1970s
 OAI/M278.lean memory 5.7 free 8.9 hung 1 at 2090s
 OAI/M278.lean memory 5.7 free 8.9 hung 1 at 2210s
+OAI/M278.lean memory 5.7 free 8.9 hung 1 at 2330s
