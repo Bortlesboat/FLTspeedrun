@@ -2,3 +2,4 @@ pkill: killing pid 1055 failed: Operation not permitted
 pkill: killing pid 1560 failed: Operation not permitted
 OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Envelope/Close.lean: loaded in 63s, 201 commands, errors 0
 OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Envelope/Close.lean memory 2.2 free 12.8 hung 0 at 67s
+OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Envelope/Close.lean memory 4.2 free 10.8 hung 0 at 187s
