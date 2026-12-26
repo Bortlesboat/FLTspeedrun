@@ -1,2 +1,4 @@
 pkill: killing pid 1061 failed: Operation not permitted
 pkill: killing pid 1385 failed: Operation not permitted
+OAI/M246.lean theorems 15 read 7 failed [] 99 s
+FLT.lean theorems 1 read 0 failed [] 112 s
