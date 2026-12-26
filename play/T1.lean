@@ -2360,34 +2360,34 @@ theorem _root_.PatchImpliesCompression.assemblyStep
   apply Nat.pow_le_pow_right By.decide
   apply le_trans _ <| Nat.mul_le_mul_left _ (by
       have := hm
-      have : m * s.T + 1 ≤ s.g 0 2 := by
-        try exact OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.eB.le
-        trace "0"
-        try exact OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.eT
-        trace "1"
-        try (apply OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.lit; decide)
-        trace "2"
-        try exact OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.eN.le
-        trace "3"
-        try exact OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.tw.le
-        trace "4"
-        trace_state; apply OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.add; trace "added"
-        trace "5"
-        all_goals try exact OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.eB.le
-        trace "6"
-        all_goals try exact OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.eT
-        trace "7"
-        all_goals try (apply OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.lit; decide)
-        trace "8"
-        trace_state; all_goals try exact OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.eN.le
-        trace "9"
-        all_goals try exact OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.tw.le
-        trace "10"
-        trace_state; apply OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.mul
-        trace "11"
-        all_goals sorry
-        trace "12"
-      exact By.bound : u M m s.T ≤ s.B 1)
+      refine le_trans (b := s.g ?n ?i) ?_ ?_
+      try exact OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.eB.le
+      trace "0"
+      try exact OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.eT
+      trace "1"
+      try (apply OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.lit; decide)
+      trace "2"
+      try exact OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.eN.le
+      trace "3"
+      try exact OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.tw.le
+      trace "4"
+      apply OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.add
+      trace "5"
+      all_goals try exact OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.eB.le
+      trace "6"
+      all_goals try exact OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.eT
+      trace "7"
+      all_goals try (apply OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.lit; decide)
+      trace "8"
+      trace_state; all_goals try exact OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.eN.le
+      trace "9"
+      all_goals try exact OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.tw.le
+      trace "10"
+      trace_state; apply OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.mul
+      trace "11"
+      trace_state; all_goals sorry
+      trace "12"
+      done : u M m s.T ≤ s.B 1)
   exact Nat.add_le_add_right G Nat.le_mul_of_pos_left _ eK s.B_pos _
   intro r hr
   rw [Grammar.Params.buffer, Nat.patchBits, ← mul_assoc]
