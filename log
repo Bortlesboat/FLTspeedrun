@@ -10,3 +10,15 @@ HIT 55 -> 1 10ms TensorPrice.Price.scale :: tauto <= intro h use (c * «p» ·) 
 OAI/M86.lean memory 2.3 free 12.7 hung 0 at 409s
 OAI/M86.lean 20/75 commands 2469 -> 2469 (0) 431s {}
 HIT 16 -> 1 4ms Function.rawLabel.congr_simp :: simp_all <= simp [TensorPrice.Price.width] exact congrArg names r «p» TensorPrice.Raw.obj <| by simp [Function.layoutShared]
+OAI/M86.lean 30/75 commands 2907 -> 2907 (0) 453s {}
+HIT 21 -> 4 3ms Cone.PriceModel.Body.FrameLE.trans :: apply h.trans ;   assumption ;   assumption <= rw [add_comm d, ← add_assoc] exact h f s hs R add_le_add W «k» f s hs le_rfl
+HIT 8 -> 5 141ms Cone.Proof.batch_power :: simp [Nat.proofPower] ;   rfl <= simp [Nat.proofPower, Cone.PriceModel.Body.batch, Function.comp_def]
+OAI/M86.lean 40/75 commands 3254 -> 3251 (3) 467s {'deep simp': 3}
+HIT 9 -> 2 16ms instFintypeScoreKeysOfFinite :: apply Fintype.ofFinite <= haveI : Finite L₁.supp := L₁.finite_supp exact Fintype.ofFinite _
+HIT 6 -> 4 91ms Fin.weakCompositionMore :: convert Finset.sum_add_distrib ;   omega ;   simp <= simp [ Finset.sum_add_distrib, «k».2]
+OAI/M86.lean 50/75 commands 3479 -> 3474 (5) 475s {'deep simp': 3, 'deep convert': 2}
+HIT 6 -> 1 5ms TensorPrice.Price.one :: simp <= have := p.mul one_ne_zero one_ne_zero grind
+HIT 6 -> 1 1ms Cone.Env.rel_refl :: simp <= rw [← A.rows_env] tauto
+OAI/M86.lean 60/75 commands 3659 -> 3654 (5) 475s {'deep simp': 3, 'deep convert': 2}
+OAI/M86.lean 70/75 commands 3795 -> 3790 (5) 475s {'deep simp': 3, 'deep convert': 2}
+HIT 6 -> 4 29ms Tensor.bits_eq :: simp [bits] <= rw [bits, Nat.card_eq_fintype_card]
