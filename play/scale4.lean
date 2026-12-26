@@ -16,10 +16,6 @@ def N := 2 ^ s.L
 abbrev pid := FnB s.L.Fin
 abbrev Input := FnB s.pid
 abbrev D := s.N ^ 2
-theorem exists_large t : E s t ≤ Scale.T s := by
-  use ⟨B t 5000, By.simp⟩
-  simp [«T»]
-  linarith
 theorem T_pos : OVal s.T := by
   unfold «T»
   linarith [s.h]

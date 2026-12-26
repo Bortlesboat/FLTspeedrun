@@ -46,7 +46,7 @@ theorem exp_le_r (h : x ≤ -g.r 2) : exp x ≤ g.r (-10000000000) := by
 theorem r_le_exp (h : g.r 2 ≤ x) : g.r 10000000000 ≤ exp x := by
   simp [r]
   linarith [g.key]
-variable {g}
+variable {g i}
 theorem lit (h : x ≤ 10 ^ 30) : x ≤ g.r 1 := by
   simp [r]
   linarith [g.big, add_one_le_exp g.l]

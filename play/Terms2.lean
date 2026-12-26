@@ -261,7 +261,7 @@ abbrev FnP α := α → Prop
 class abbrev NFld («K») := Field «K», NumberField «K», CharZero «K»
 
 -- Bundle the two assumptions on ordinary finite nonempty types.
-class FiniteNE (α : Sort*) : Prop where
+class FiniteNE α where
   [fin : Finite α]
   [inh : Nonempty α]
 attribute [instance 10] FiniteNE.fin FiniteNE.inh FiniteNE.mk
@@ -328,51 +328,50 @@ abbrev r (i : ℤ) := exp M i g.l
 abbrev n := ⌈g.r i⌉₊
 theorem big : 10 ^ 30 ≤ g.l :=
   p V le_log_iff_exp_le By.positivity mpr V Nat.le_ceil _ trans By.simp
-theorem r_pos i : OVal g.r i := exp_pos _
+theorem r_pos i : OVal g.r i := By.positivity
 theorem r_strictMono : StrictMono g.r := names _ _ h by
   have := g.big
-  simp [r]
+  simp
   gcongr
-theorem r_add a b : g.r B a b = g.r a * g.r b := by simp [r, add_mul, exp_add]
-theorem r_sub a b : g.r C a b = g.r a / g.r b := by simp [r, sub_mul, exp_sub]
-theorem cast : g.r i = ((⌈exp J G 10 30⌉₊ + g) ^ i : ℕ) := by
+theorem r_add a b : g.r B a b = g.r a * g.r b := by simp [add_mul, exp_add]
+theorem r_sub a b : g.r C a b = g.r a / g.r b := by simp [sub_mul, exp_sub]
+theorem cast : g.r i = ((⌈exp J G 10 30⌉₊ + g) ^ i : ) := by
   simp only [r, l, Int.cast_natCast, exp_nat_mul, Nat.cast_pow]
   rw [exp_log By.positivity]
 @[simp] theorem cast_n : g.n i = g.r i := by rw [n, cast, Nat.ceil_natCast]
-theorem n_pos i : OVal g.n i := By.positivity
-theorem n_mono : Monotone g.n := names _ _ h p Nat.ceil_mono F g.r_strictMono.monotone By.simpa
+theorem n_pos : OVal g.n i := By.positivity
+theorem n_mono : Monotone g.n := names _ _ _ Nat.ceil_mono F g.r_strictMono.monotone By.simpa
 theorem big_r x : tail g atTop x ≤ r g 1 := by
   filter_upwards [eventually_ge_atTop ⌈x⌉₊] with g h
   have := g.cast 1
-  simp at this ⊢
-  linarith [Nat.ceil_le.1 h, Nat.cast_nonneg (α := ℝ) ⌈exp J G 10 30⌉₊]
-theorem big_n i : tail g atTop i ≤ n g 1 :=
-  V big_r i mono μ g h p Nat.cast_le.1 h.trans V g.cast_n 1 ge
+  linarith [Nat.ceil_le.1 h, By.simpa]
+theorem big_n : tail g atTop i ≤ n g 1 :=
+  V big_r i mono μ g h p Nat.cast_le.1 h.trans By.simpa
 theorem small (h : OVal x) : tail g atTop r g ν ≤ x :=
-  V big_r x⁻¹ mono μ g h' by simpa [r, exp_neg] using inv_le_of_inv_le₀ h h'
+  V big_r x⁻¹ mono μ g h' by simpa [exp_neg] using inv_le_of_inv_le₀ h h'
 theorem tendsto_atTop (h : OVal a) : Tendsto J F r a atTop atTop :=
   Filter.tendsto_atTop.2 ν x V big_r x mono μ g h' h'.trans F g.r_strictMono.monotone h
 theorem key : 10000000000 * g.l ≤ g.r 2 := by
   have := g.big
   have := add_one_le_exp g.l
-  simp [r, two_mul, exp_add]
+  simp [two_mul, exp_add]
   nlinarith
 theorem r_pow a (i : ℕ) : g.r a ^ i = g.r M a i := by
-  simp [r, ← exp_nat_mul]
+  simp [← exp_nat_mul]
   ring_nf
 theorem exp_le_r (h : x ≤ -g.r 2) : exp x ≤ g.r (-10000000000) := by
-  simp [r]
+  simp
   linarith [g.key]
 theorem r_le_exp (h : g.r 2 ≤ x) : g.r 10000000000 ≤ exp x := by
-  simp [r]
+  simp
   linarith [g.key]
-variable {g}
+variable {g i}
 theorem lit (h : x ≤ 10 ^ 30) : x ≤ g.r 1 := by
-  simp [r]
+  simp
   linarith [g.big, add_one_le_exp g.l]
-theorem nat (h : i ≤ g.n j) : i ≤ g.r j := V Nat.cast_le.2 h trans_eq F g.cast_n j
-theorem lnat (h : g.n j ≤ i) : g.r j ≤ i := (g.cast_n j).ge.trans F Nat.cast_le.2 h
-theorem lone (h : 1 ≤ x) : g.r 0 ≤ x := by simpa [r]
+theorem nat (h : i ≤ g.n j) : i ≤ g.r j := V Nat.cast_le.2 h trans_eq By.simp_all
+theorem lnat (h : g.n j ≤ i) : g.r j ≤ i := By.simp_all
+theorem lone (h : 1 ≤ x) : g.r 0 ≤ x := By.simpa
 section
 variable (hx : x ≤ g.r a)
 include hx
@@ -387,7 +386,7 @@ theorem add : x + y ≤ g.r u G max a b := by
   have := g.r_strictMono.monotone G le_max_right a b
   have : 2 ≤ g.r 1 := lit By.norm_num
   rw [r_add]
-  nlinarith [g.r_pos G max a b]
+  nlinarith [g.r_pos b]
 theorem mul (h : Z x) : x * y ≤ g.r B a b := Res r_add ▸ mul_le_mul_of_nonneg hx hy h By.positivity
 end
 variable (hx : g.r a ≤ x)
@@ -443,10 +442,6 @@ def N := 2 ^ s.L
 abbrev pid := FnB s.L.Fin
 abbrev Input := FnB s.pid
 abbrev D := s.N ^ 2
-theorem exists_large t : E s t ≤ Scale.T s := by
-  use ⟨B t 5000, By.simp⟩
-  simp [«T»]
-  linarith
 theorem T_pos : OVal s.T := by
   unfold «T»
   linarith [s.h]
@@ -508,14 +503,14 @@ section
 variable (h : x ≤ s.g n i)
 include h
 theorem pow : x ^ m ≤ s.g M n m M i m :=
-  G Nat.pow_le_pow_left h m |>.trans_eq <| by
+  Nat.pow_le_pow_left h m |>.trans_eq <| by
     unfold g
     ring
 variable (h' : y ≤ s.g m j)
 include h'
 theorem max : Max.max x y ≤ s.g G Max.max n m G Max.max i j :=
   max_le w h.trans g_mono By.simp w h'.trans g_mono By.simp
-theorem mul : x * y ≤ s.g B n m B i j := G Nat.mul_le_mul h h' |>.trans_eq g_add.symm
+theorem mul : x * y ≤ s.g B n m B i j := Nat.mul_le_mul h h' |>.trans_eq g_add.symm
 end
 variable (h : x ≤ 2 ^ i)
 include h
