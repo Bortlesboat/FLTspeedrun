@@ -25,11 +25,11 @@ def differs(m):
 
 
 def run(rel, out, NAMED, AT):
-    t0 = time.time(); level = collections.Counter(); st = {'mode': {}, 'nohoist': set(), 'keepsec': set(), 'frozen': set(), 'nonew': set()}
+    t0 = time.time(); level = collections.Counter(); st = {'mode': {}, 'nohoist': set(), 'keepsec': set(), 'frozen': set(), 'nonew': set(), 'full': set(), 'same': set()}
     best = None; hist = []
     for r in range(ROUNDS):
         F, d1 = p2.load(rel)
-        P = p3.Plan3(F, d1, dict(mode=dict(st['mode']), nohoist=set(st['nohoist']), keepsec=set(st['keepsec']), frozen=set(st['frozen']), nonew=set(st['nonew']), named=named.named(rel), at=AT))
+        P = p3.Plan3(F, d1, dict(mode=dict(st['mode']), nohoist=set(st['nohoist']), keepsec=set(st['keepsec']), frozen=set(st['frozen']), nonew=set(st['nonew']), full=set(st['full']), same=set(st['same']), named=named.named(rel), at=AT))
         P.run3(); t = P.text3(); a = golf.count(F.raw.decode('utf-8')); b = golf.count(t); w = comp.wrap(t)
         for again in range(4):
             msgs, sec = comp.compile(rel, w, os.path.join(out, 'work'))
@@ -64,7 +64,7 @@ def run(rel, out, NAMED, AT):
         hist.append((b, len(bad), len(vbad), round(sec)))
         print(f"{rel} round {r} tokens {a} -> {b} ({a-b}) errors {done.get('errors')} changed {done.get('changed')} bad {len(bad)} lines {len(vbad)} {sec:.0f}s {dict(P.log)}", flush=True)
         for i, m in list(vbad.items())[:3]: print('     line', i, m[:160].replace('\n', ' '), flush=True)
-        for i, m in list(bad.items())[:6]: print('    ', i, 'L' + str(level[i]), (P.bycmd[i].text[:50] + ' :: ' + m[:420]).replace('\n', ' '), flush=True)
+        for i, m in sorted(bad.items(), key=lambda z: (not z[1].startswith(('changed', 'missing')), z[0]))[:8]: print('    ', i, 'L' + str(level[i]), (P.bycmd[i].text[:50] + ' :: ' + m[:420]).replace('\n', ' '), flush=True)
         if done['op'] == 'done' and not done['errors'] and not done['changed']:
             open(os.path.join(out, 'new', rel.replace('/', '.')), 'w', encoding='utf-8', newline='\n').write(w); best = b; break
         if done['op'] != 'done': print('     DIED', done['msg'][-300:], flush=True); break
@@ -101,16 +101,20 @@ def run(rel, out, NAMED, AT):
             if i > first and level[('line', first)] < 3: continue
             ws = {c.strip('«»') for z in golf.ltoks(P.bycmd[i].text) for c in z[3].split('.')}
             why = {suspects[z] for z in ws if z in suspects} - {i, -i - 1}
-            if level[i] < 2 and not bad[i].startswith(('changed', 'missing')):
+            if level[i] < 3 and not bad[i].startswith(('changed', 'missing')):
                 if any(j >= 0 and j < i for j in why): level[i] += .5; continue      # follows from another failure
-                pm = [-j - 1 for j in why if j < 0 and level[-j - 1] < 2]
+                pm = [-j - 1 for j in why if j < 0 and level[-j - 1] < 3]
                 if pm and level[i] >= 1:                # a constant that it uses has its arguments in another order
-                    for j in pm: level[j] = 2; st['mode'][j] = 2; freeze(j)
+                    for j in pm: level[j] = 3; st['mode'][j] = 2; freeze(j)
                     level[i] += .5; hitme += 1; continue
             level[i] = int(level[i]) + 1; hitme += 1
-            if i not in P.items and level[i] == 1: level[i] = 2
-            st['mode'][i] = 2
-            if level[i] >= 2: freeze(i)
+            if i not in P.items and level[i] <= 2: level[i] = 3
+            if level[i] == 1: st['full'].add(i); continue       # first with all types written
+            st['mode'][i] = 2                                   # then as it was
+            if level[i] >= 3: freeze(i); st['same'].add(i)      # then with the old variables and no others in scope
+            if level[i] >= 4:
+                for v in P.bycmd[i].vars:
+                    while v is not None: st['frozen'].add(v.uid); v = F.vars[v.old] if v.old else None
     json.dump({'rel': rel, 'ok': best is not None, 'old': a, 'new': best, 'hist': hist, 'mode': sorted(st['mode'].items()), 'nohoist': [list(z) for z in st['nohoist']], 'keepsec': sorted(st['keepsec']), 'frozen': sorted(st['frozen'])},
               open(os.path.join(out, 'new', rel.replace('/', '.') + '.json'), 'w'), ensure_ascii=False)
     print(f"{rel} {'OK' if best is not None else 'NOT OK'} saved {a - best if best is not None else 0} of {a} after {len(hist)} rounds {time.time()-t0:.0f}s", flush=True)

@@ -14,7 +14,7 @@ INF = 10 ** 9
 
 class S:
     """a variable of the new text"""
-    __slots__ = ('id', 'kind', 'ty', 'pp', 'key', 'cmd', 'seq', 'names', 'name', 'fixed', 'users', 'alive', 'forced', 'src', 'org', 'idep')
+    __slots__ = ('id', 'kind', 'ty', 'pp', 'key', 'cmd', 'seq', 'names', 'name', 'fixed', 'users', 'alive', 'forced', 'src', 'org', 'idep', 'ty0')
 
 
 def strong(ty, y):
@@ -89,7 +89,8 @@ class Plan3(p2.Plan):
             env = {F.vars[d].name: self.slotof[d] for d in v.deps if d in self.slotof}
             s.kind = v.kind; s.ty = split_refs(v.ty, env) if v.ty else []; s.pp = None
             s.cmd = v.cmd; s.seq = seq; s.names = collections.Counter(); s.name = None; s.fixed = None; s.users = set(); s.alive = True; s.forced = u in frozen; s.idep = None
-            s.src = v.src; s.org = u; s.key = None
+            s.src = v.src; s.org = u; s.key = None; s.ty0 = s.ty
+            if s.forced and v.kind != 3 and v.name: s.fixed = v.name
             self.S.append(s); self.parent.append(s.id); self.slotof[u] = s.id
         for u in used:
             s = self.S[self.slotof[u]]
@@ -134,6 +135,7 @@ class Plan3(p2.Plan):
         for i in self.items:
             r = self.ok[i]; last = {c.split('.')[-1].strip('«»') for c in self.bycmd[i].info.get('consts', [])[:1]}
             self.rec[i] = r['kw'] != 'theorem' and any(tk[3].split('.')[-1].strip('«»') in last for tk in golf.ltoks(self.bycmd[i].text[r['endb']:]))
+        self.same0 = {i: {self.slotof[v.uid] for v in self.bycmd[i].vars if v.uid in self.slotof} for i in self.opts.get('same', ())}
         self.kinduse = {}                               # (slot, command) -> kind needed there
         for i, it in self.items.items():
             for q, sl in self.use[i].items(): self.kinduse[(sl, i)] = it[q].kind
@@ -169,6 +171,15 @@ class Plan3(p2.Plan):
                 out.append((self.find(y), z[1]))
         return tuple(out)
 
+    def isold(self, i):
+        """declaration i keeps its header as it was written (that is shorter than the planned one, and nothing has moved out of it)"""
+        return i in self.oldc and len(self.use[i]) == self.nv[i]
+
+    def need(self, i, q):
+        """does item q of declaration i need a variable whose type is known"""
+        t = self.items[i][q]
+        return t.typed or t.o == 'v' and bool(self.F.vars[t.u].ty) and self.isold(i)
+
     def typed(self, s):
         """does the slot need a type of its own"""
         if s.kind == 3: return True
@@ -178,12 +189,12 @@ class Plan3(p2.Plan):
                 if s.ty: return True
                 continue
             for q, sl in self.use[u].items():
-                if self.find(sl) == s.id and self.items[u][q].typed: need = True
+                if self.find(sl) == s.id and self.need(u, q): need = True
         if not s.ty: return False
         if need or self.holds(s): return True
         for t in self.anchored.get(s.id, ()):
             if t == s.id or not self.S[t].alive: continue
-            if not any(u >= 0 and any(self.find(sl) == s.id and not self.items[u][q].typed for q, sl in self.use[u].items()) for u in s.users & self.S[t].users): return True
+            if not any(u >= 0 and any(self.find(sl) == s.id and not self.need(u, q) for q, sl in self.use[u].items()) for u in s.users & self.S[t].users): return True
         return False
 
     def holds(self, s):
@@ -197,7 +208,7 @@ class Plan3(p2.Plan):
             for u in r.users:
                 i = u if u >= 0 else -u - 1
                 if not self.vis(s, i) or any(self.vis(a, i) for a in other): continue
-                if i in self.items: need = any(self.find(sl) == r.id and self.items[i][q].typed and (i, q) not in self.free0 for q, sl in self.use[i].items())
+                if i in self.items: need = any(self.find(sl) == r.id and self.need(i, q) and (i, q) not in self.free0 for q, sl in self.use[i].items())
                 elif i in self.keptD: need = any(self.find(self.slotof[w]) == r.id and (i, w) not in self.free0 for w in self.keptD[i][0])
                 else: need = False
                 if need: return True
@@ -246,8 +257,8 @@ class Plan3(p2.Plan):
                 if (t.kind == 3) != (s.kind == 3): return False
                 if s.ty or self.anchored.get(y):
                     if self.ikey(i, q) != self.skey(s) and t.u != s.org: return False
-                elif t.typed and not (t.u and self.find(self.slotof[t.u]) == y): return False
-                if t.typed and not s.ty and (i, q) not in self.free0 and not self.fixes(y, i): return False
+                elif self.need(i, q) and not (t.u and self.find(self.slotof[t.u]) == y): return False
+                if self.need(i, q) and not s.ty and (i, q) not in self.free0 and not self.fixes(y, i): return False
             ex = [(0, self.pos(self.S[us[q]])) if q in us else (1, (q, 0)) for q, t in enumerate(it) if t.kind == 0]
             if ex:
                 old = 0
@@ -263,13 +274,14 @@ class Plan3(p2.Plan):
                 y = self.find(self.slotof[u])
                 if not self.vis(self.S[y], i): return False
                 if not self.S[y].ty and self.S[y].kind != 3 and (i, u) not in self.free0 and not self.fixes(y, i): return False
-            if inc is None: return True
+            if inc is None: return self.quiet(i)
             sl = {self.find(self.slotof[u]) for u in inc}
             if len(sl) < len(inc): return False
             w = [u for u in inc if self.F.vars[u].kind == 0]
             ps = [self.pos(self.S[self.find(self.slotof[u])]) for u in w]
             if ps != sorted(ps): return False
             thm = self.p1[i]['kw'] == 'theorem'
+        if not self.quiet(i): return False
         ex = [s.id for s in self.inst if s.id not in sl and self.idep[s.id] <= sl and self.vis(s, i)]
         if ex:
             if thm: return False
@@ -277,6 +289,12 @@ class Plan3(p2.Plan):
                 old = {self.find(e) for e in self.ext0[i]}
                 if any(e not in old for e in ex): return False
         return True
+
+    def quiet(self, i):
+        """nothing is in scope at command i that was not there before (only where this was asked for)"""
+        if i not in self.same0: return True
+        old = {self.find(e) for e in self.same0[i]}
+        return not any(s.alive and s.id not in old and self.vis(s, i) for s in self.S)
 
     def fixes(self, y, i):
         """is there a variable in scope at command i whose type tells the type of the untyped slot y?"""
@@ -290,7 +308,7 @@ class Plan3(p2.Plan):
         for i, it in self.items.items():
             for q, sl in self.use[i].items():
                 y = self.find(sl)
-                if it[q].typed and not self.S[y].ty and not self.fixes(y, i): self.free0.add((i, q))
+                if self.need(i, q) and not self.S[y].ty and not self.fixes(y, i): self.free0.add((i, q))
         for i, (w, inc) in self.keptD.items():
             for u in w:
                 y = self.find(self.slotof[u])
@@ -320,6 +338,7 @@ class Plan3(p2.Plan):
     def tkey(self, pieces): return tuple(z if isinstance(z, str) else (self.find(z[0]), z[1]) for z in pieces)
 
     def hcost(self, i):
+        if self.isold(i): return self.oldc[i]
         it = self.items[i]; us = self.use[i]; c = 0; prev = None
         for q, t in enumerate(it):
             if q in us: prev = None; continue
@@ -327,7 +346,7 @@ class Plan3(p2.Plan):
             if t.kind == 3: c += 2 + cost(t.ty) + (2 if t.src else 0); prev = None; continue
             g = (t.kind, t.ty if t.typed else '')
             if g == prev: c += 1
-            elif t.kind == 0 and not t.typed: c += 1
+            elif t.kind == 0 and not t.typed and self.ok[i]['name']: c += 1
             else: c += 3 + (1 + cost(t.ty) if t.typed else 0)
             prev = g
         return c
@@ -337,7 +356,7 @@ class Plan3(p2.Plan):
         by = collections.defaultdict(list)
         for s in self.S:
             if s.alive: by[s.cmd].append(s)
-        ev = collections.defaultdict(list)
+        ev = []
         self.first = {}
         for s in self.S:
             if not s.alive or s.kind == 3: continue
@@ -345,15 +364,25 @@ class Plan3(p2.Plan):
             us = [(i, self.kindat(s, i)) for i in us]; us = [(i, k) for i, k in us if k is not None]
             if not us: self.first[s.id] = s.kind; continue
             k0 = us[0][1]; self.first[s.id] = k0
-            stack = [(INF, k0)]
+            stack = [(INF, k0)]; lo = us[0][0]
             for i, k in us:
                 while stack[-1][0] <= i: stack.pop()
                 if stack[-1][1] != k:
                     # the change lasts to the end of the innermost section around i
-                    e = self.endc(i); ev[i].append((s, k))
+                    e = self.endc(i); ev.append((i, s.id, k, lo, e))
                     if stack[-1][0] == e: stack[-1] = (e, k)
                     else: stack.append((e, k))
-        return by, ev
+                lo = i
+        out = collections.defaultdict(list)
+        if ev:                                          # put the changes on lines that are there anyway, or on as few new ones as possible
+            pts = collections.defaultdict(list); own = collections.defaultdict(list)
+            for p in by: pts[self.endc(p)].append(p)
+            for i, y, k, lo, e in sorted(ev):
+                c = [p for p in pts.get(e, ()) if lo < p <= i] or [p for p in own[e] if lo < p <= i]
+                if c: p = max(c)
+                else: p = i; own[e].append(i)
+                out[p].append((self.S[y], k))
+        return by, out
 
     def kindat(self, s, i):
         ks = self.kinds_of.get((s.id, i))
@@ -374,17 +403,59 @@ class Plan3(p2.Plan):
     def total(self):
         by, ev = self.lines(); c = 0
         for p in set(by) | set(ev):
-            c += 1; prev = None
-            for s in sorted(by.get(p, []), key=lambda s: s.seq):
-                if s.kind == 3: c += 2 + self.tc(s.ty) + (2 if s.src else 0); prev = None; continue
-                t = self.typed(s); g = (self.first[s.id], self.tkey(s.ty) if t else ())
-                if g == prev: c += 1
-                else: c += 3 + (1 + self.tc(s.ty) if t else 0)
-                prev = g
-            prev = None
-            for s, k in ev.get(p, []): c += 1 if prev == k else 3; prev = k
+            z = self.linecost(by.get(p, [])); c += 1 + z[0]
+            if p in ev:
+                open_ = z[2]
+                for s, k in ev[p]: c += 1 if k in open_ else 3; open_.add(k)
         c += sum(self.hc.values()) + 2 * len(self.kept_secs) + 60 * self.clashes()
         return c
+
+    def optty(self, s):
+        """a type that may be written for the slot, needed or not"""
+        if s.ty: return s.ty
+        z = s.ty0
+        if not z: return None
+        for p in z:
+            if not isinstance(p, str):
+                r = self.S[self.find(p[0])]
+                if not r.alive or self.pos(r) >= self.pos(s): return None
+        sk = self.skey(s)
+        for u in s.users:
+            if u >= 0 and any(self.find(sl) == s.id and self.ikey(u, q) != sk for q, sl in self.use[u].items()): return None
+        return z
+
+    def linecost(self, slots):
+        """tokens of the groups of a line, and which slots get a type; a type that is not needed is written where that joins two groups"""
+        c = 0; run = []; ty = {}; free = set()
+        for s in sorted(slots, key=lambda s: s.seq) + [None]:
+            if s is not None and s.kind != 3: run.append(s); continue
+            if run:
+                op = []
+                for r in run:
+                    k = self.first[r.id]
+                    op.append([(k, self.tkey(r.ty), r.ty)] if self.typed(r) else [(k, (), None)])
+                tk = {o[0][:2] for o in op if o[0][1]}
+                if tk and len(run) > 1:
+                    for r, o in zip(run, op):
+                        if not o[0][1] and any(k == o[0][0] for k, _ in tk):
+                            z = self.optty(r)
+                            if z and (o[0][0], self.tkey(z)) in tk: o.append((o[0][0], self.tkey(z), z))
+                best = None                             # for each choice at the current slot: (cost, choices)
+                for o in op:
+                    nx = []
+                    for a in o:
+                        first = 3 + (1 + self.tc(a[2]) if a[2] else 0)
+                        if best is None: nx.append((first, a, None))
+                        else: nx.append(min(((b[0] + (1 if b[1][:2] == a[:2] else first), a, b) for b in best), key=lambda z: z[0]))
+                    best = nx
+                b = min(best, key=lambda z: z[0]); c += b[0]
+                for r in reversed(run):
+                    ty[r.id] = b[1][2]
+                    if not b[1][2]: free.add(b[1][0])
+                    b = b[2]
+                run = []
+            if s is not None: c += 2 + self.tc(s.ty) + (2 if s.src else 0); ty[s.id] = s.ty
+        return c, ty, free
 
     def clashes(self):
         """pairs of variables in scope together that must have the same name"""
@@ -601,6 +672,8 @@ class Plan3(p2.Plan):
         s.kind = t.kind; s.ty = [z if isinstance(z, str) else (self.use[i][z[0]], z[1]) for z in t.refs] if (t.typed or t.kind == 3) else []
         s.key = [z if isinstance(z, str) else (self.use[i][z[0]], z[1]) for z in t.key]; s.pp = None
         s.cmd = cmd; s.seq = self.seq; s.names = collections.Counter(); s.name = None; s.fixed = None; s.users = set(); s.alive = True; s.forced = False
+        s.ty0 = [z if isinstance(z, str) else (self.use[i].get(z[0], -1), z[1]) for z in t.refs0] if t.refs0 else None
+        if s.ty0 and any(not isinstance(z, str) and z[0] < 0 for z in s.ty0): s.ty0 = None
         s.src = t.src if t.kind == 3 else ''; s.org = ('new', i, q); s.idep = [self.use[i][d] for d in t.deps]
         self.S.append(s); self.parent.append(s.id); return s
 
@@ -672,12 +745,12 @@ class Plan3(p2.Plan):
         for u in s.users:
             if u < 0: return True
             for q, sl in self.use[u].items():
-                if self.find(sl) == s.id and self.items[u][q].typed: return True
+                if self.find(sl) == s.id and self.need(u, q): return True
         return False
 
     def free_types(self):
         for s in self.S:
-            if s.alive and s.kind != 3 and s.ty and not s.forced and not self.typed(s) and not self.untypable(s): s.ty = []; self.log['types dropped'] += 1
+            if s.alive and s.kind != 3 and s.ty and not s.forced and not self.typed(s) and not self.untypable(s): s.ty0 = s.ty; s.ty = []; self.log['types dropped'] += 1
         self.anch(); self.refresh()
 
     def unused(self):
@@ -698,7 +771,7 @@ class Plan3(p2.Plan):
                             for u in sorted(r.users):
                                 if u >= 0 and not r.ty:
                                     for q, sl in self.use[u].items():
-                                        if self.find(sl) == r.id and self.items[u][q].typed:
+                                        if self.find(sl) == r.id and self.items[u][q].typed and self.items[u][q].ty:
                                             z = [z if isinstance(z, str) else (self.use[u].get(z[0]), z[1]) for z in self.items[u][q].refs]
                                             if all(isinstance(k, str) or k[0] is not None and self.pos(self.S[self.find(k[0])]) < self.pos(r) for k in z) and self.free_since(''.join(k if isinstance(k, str) else ' ' for k in z), r.cmd, u, False): r.ty = z; break
                         self.anch(); self.refresh(); t = self.total()
@@ -738,7 +811,11 @@ class Plan3(p2.Plan):
         t0 = time.time()
         for z in range(3):
             self.log = collections.Counter(); self.map = {}; self.items = {}
-            self.build(); self._end = {}
+            self.build(); self._end = {}; self.oldc = {}
+            self.nv = {i: sum(1 for t in it if t.o == 'v') for i, it in self.items.items()}
+            for i in self.items:
+                r = self.ok[i]; c = cost(self.bycmd[i].text[r['at']:r['endb']])
+                if c < self.hcost(i): self.oldc[i] = c
             self.hc = {i: self.hcost(i) for i in self.items}
             self.refresh(); self.remap_kinds(); self.extras(); self.noanchor()
             w = [i for i in self.everyone() if (i in self.items or i in self.keptD) and not self.check(i)]
@@ -751,6 +828,7 @@ class Plan3(p2.Plan):
         self.cur = self.total(); start = self.cur
         trace = [('start', self.cur)]
 
+        if not getattr(self, 'steps', True): self.secs = 0; self.trace = trace; return 0
         def step(nm, f):
             f(); self.cur = self.total(); trace.append((nm, self.cur))
         step('unused', self.unused); step('sections', self.drop_sections); step('types', self.free_types)
@@ -759,7 +837,7 @@ class Plan3(p2.Plan):
             if not self.create(): break
             self.cur = self.total(); self.promote()
         self.cur = self.total(); trace.append(('create', self.cur))
-        step('merge2', self.merge_all); step('unused2', self.unused); step('pool', self.pool); step('points', self.points)
+        step('merge2', self.merge_all); step('types2', self.free_types); step('unused2', self.unused); step('pool', self.pool); step('points', self.points)
         self.trace = trace; self.secs = time.time() - t0
         return start - self.cur
 
@@ -769,12 +847,13 @@ class Plan3(p2.Plan):
 
     # ------------------------------------------------------------ back to text (the emitter of p2 works on self.slots)
     def text3(self):
-        by, ev = self.lines()
+        by, ev = self.lines(); wty = {}
+        for p in by: wty.update(self.linecost(by[p])[1])
         self.slots = {}; self.uidslot = {u: self.find(s) for u, s in self.slotof.items() if self.S[self.find(s)].alive}
         for s in self.S:
             if not s.alive: continue
             t = p2.Slot(); t.id = s.id; t.kinds = [(s.cmd, 3 if s.kind == 3 else self.first[s.id])]
-            t.key = (); t.ty = [z if isinstance(z, str) else (self.find(z[0]), z[1]) for z in s.ty] if self.typed(s) else []
+            t.key = (); t.ty = [z if isinstance(z, str) else (self.find(z[0]), z[1]) for z in wty[s.id]] if wty.get(s.id) else []
             t.pos = (s.cmd, s.seq); t.end = None; t.fixed = s.fixed; t.names = collections.Counter(); t.uid = None; t.name = None; t.uses = len(s.users); t.deps = []; t.orig = ''
             self.slots[s.id] = t
         for i, l in ev.items():
@@ -812,6 +891,21 @@ class Plan3(p2.Plan):
             for y in mine: self.forbid[y] |= fn
             for s in self.S:
                 if s.alive and s.kind != 3 and s.id not in mine and self.vis(s, x.i): self.forbid[s.id] |= ws
+        for x in self.F.cmds:                           # a declaration cannot have the short name of a variable in scope
+            r = self.p1.get(x.i) if x.decl else None
+            if r and r.get('name'):
+                nm = root(r['name'].split('.')[-1]) or r['name'].split('.')[-1].strip('«»')
+                for s in self.S:
+                    if s.alive and s.kind != 3 and self.vis(s, x.i): self.forbid[s.id].add(nm)
+        self.avoid = collections.defaultdict(set)       # names that mean something else in a declaration that uses the variable
+        for x in self.F.cmds:
+            if x.i in self.items: ys = {y for y in self.map[x.i].values() if y != 'H'}; own = {self.items[x.i][q].name for q, y in self.map[x.i].items() if y != 'H'}
+            elif x.i in self.keptD or x.i in self.nota:
+                us = self.keptD[x.i][0] if x.i in self.keptD else self.nota[x.i]
+                ys = {self.uidslot[u] for u in us}; own = {self.F.vars[u].name for u in us}
+            else: continue
+            ws = self.words(x.text) - own
+            for y in ys: self.avoid[y] |= ws
         self.choose_names()
         return self.emit()
 

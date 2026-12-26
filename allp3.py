@@ -15,7 +15,7 @@ if __name__ == '__main__':
     L = [l.strip() for l in open('files.txt') if l.strip()] if len(sys.argv) < 2 else sys.argv[1:]
     L = [r for r in L if os.path.exists('p1/' + r[:-5].replace('/', '.') + '.p1.json')]
     A = B = 0
-    with ProcessPoolExecutor(3) as ex:
+    with ProcessPoolExecutor(int(os.environ.get("NP", "3"))) as ex:
         for rel, a, b, g, lg, s in ex.map(one, L):
             A += a; B += b
             print(f'{rel:75s} {a:6d} {b:6d} {a-b:5d} {100*(a-b)/max(a,1):5.1f}% plan {g:5d} {s:4.0f}s', {k: v for k, v in lg.items() if k in ('ERR', 'bad at start', 'name lost', 'unclear argument', 'swapped local names')} or '', flush=True)

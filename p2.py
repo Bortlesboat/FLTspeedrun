@@ -17,7 +17,7 @@ def cost(text):
 
 
 class Item:
-    __slots__ = ('j', 'kind', 'name', 'src', 'ty', 'typed', 'raw', 'o', 'u', 'key', 'deps', 'refs', 'forced', 'own', 'owner', 'canon', 'ment', 'tk', 'refd', 'n')
+    __slots__ = ('j', 'kind', 'name', 'src', 'ty', 'typed', 'raw', 'o', 'u', 'key', 'deps', 'refs', 'refs0', 'forced', 'own', 'owner', 'canon', 'ment', 'tk', 'refd', 'n')
 
 
 class Slot:
@@ -41,6 +41,58 @@ def split_refs(text, env):
         if r in env:
             out.append(text[last:a]); out.append((env[r], s[m.end():])); last = b
     out.append(text[last:])
+    return out
+
+
+ARITY = {'ν': (2, 1), 'μ': (3, 2, 1), 'names': (4, 3, 2, 1), 'k': (1,), 'Q': (2, 1), 'E': (2, 1), 'tail': (3, 2, 1), 'S': (2, 1), 'fee': (2,), 'F': (2,), 'G': (3, 2),
+         'W': (4, 3), 'V': (3,), 'X': (4, 3), 'w': (3,), 'P': (1,), 'p': (2,), 'mk': (2,), 'receipt': (3,), 'B': (2,), 'M': (2,), 'C': (2,), 'T': (2,), 'Res': (1,), 'u': (1,),
+         'eK': (1,), 'cap': (1,), 'Local': (2,), 'L': (4,), 'R': (3,), 'K': (1,), 'OVal': (1,), 'Z': (1,)}
+ARITYJ = {'Local': (3,), 'B': (1,), 'C': (2,), 'OVal': (2,), 'P': (2,), 'V': (2,), 'w': (2,), 'k': (1,), 'M': (1,), 'mk': (2,), 'receipt': (2,), 'E': (2,), 'Q': (3,), 'F': (2,),
+          'W': (2,), 'G': (2,), 'T': (1,), 'X': (1,)}
+
+
+def field_spots(text):
+    """offsets of the names that a notation uses as the name of a field: V f x name, X f x y name, J V x name, x K name y"""
+    ts = golf.ltoks(text); n = len(ts); st = []; op = {}; out = set(); memo = {}
+    for j, t in enumerate(ts):
+        if t[3] in golf.OPEN: st.append(j)
+        elif t[3] in golf.CLOSE and st: op[st.pop()] = j
+    def ident(j): return j < n and ts[j][3] not in ATOMS and bool(NAME.match(ts[j][3]))
+    def tail(j):                                        # projections written directly after a term
+        while j < n and ts[j][3].startswith('.') and len(ts[j][3]) > 1 and ts[j][0] == ts[j - 1][1]: j += 1
+        return j
+    def many(j, c):
+        for _ in range(c):
+            j = arg(j)
+            if j is None: return None
+        return j
+    def arg(j):
+        if j >= n: return None
+        if j in memo: return memo[j]
+        memo[j] = None; s = ts[j][3]; r = None
+        if s in op and False: pass
+        if s in golf.OPEN: r = tail(op[j] + 1) if j in op else None
+        elif s in ATOMS:
+            if s == 'J':
+                r = j + 1
+                if j + 1 < n and ts[j + 1][3] in ARITYJ:
+                    for c in ARITYJ[ts[j + 1][3]]:
+                        e = many(j + 2, c)
+                        if e is not None: r = e; break
+            else:
+                for c in ARITY.get(s, ()):
+                    e = many(j + 1, c)
+                    if e is not None: r = e; break
+        elif ident(j) or s[0].isdigit() or s in ('_', '·', '?_', '..') or s[0] == '"': r = tail(j + 1)
+        elif s in ('↑', '√', '⇑', '¬', '@', '-'): r = arg(j + 1)
+        elif s.startswith('.') and len(s) > 1: r = j + 1
+        memo[j] = r; return r
+    for j, t in enumerate(ts):
+        s = t[3]
+        if s in ('V', 'X') and not (j and ts[j - 1][3] == 'J' and s == 'X'):
+            c = {'V': 2, 'X': 3}[s]; e = many(j + 1, 1 if s == 'V' and j and ts[j - 1][3] == 'J' else c)
+            if e is not None and ident(e): out.add(ts[e][0])
+        elif s == 'K' and j and ts[j - 1][3] not in golf.OPEN and ident(j + 1): out.add(ts[j + 1][0])
     return out
 
 
@@ -144,12 +196,14 @@ class Plan:
                 b = vb[vi]; vi += 1
                 assert b['u'] == u
                 t.kind = b['k']; t.src = b['n']; t.name = root(b['n']) if b['n'] else ''; t.ty = b['ty']; t.typed = bool(b.get('t', 1)) and bool(b['ty'])
+            if x.i in self.opts.get('full', ()): t.typed = bool(t.ty)
             out.append(t)
         j = ni
         for b in hb:
             t = Item(); t.j = j; t.u = None; t.o = 'h'; t.raw = b['raw']; t.forced = False; t.kind = b['k']; t.src = b['n']
             t.name = root(b['n']) if b['n'] and not b['raw'] else ''; t.ty = b['ty']; t.typed = bool(b.get('t', 1)) and bool(b['ty'])
             t.n = max(1, len(b['n'].split())) if b['raw'] else 1
+            if x.i in self.opts.get('full', ()): t.typed = bool(t.ty)
             j += t.n; out.append(t)
         if j > len(args) - 1: return None
         # names of the arguments must agree with Lean's list
@@ -168,6 +222,7 @@ class Plan:
             t.deps = sorted({back[d] for z in range(t.n) for d in args[t.j + z][2] if d in back})
             envq = {n: k for n, k in env.items()}
             t.refs = split_refs(t.ty if t.typed or t.kind == 3 else '', envq)
+            t.refs0 = split_refs(t.ty, envq) if t.ty else None
             pp = a[3]
             nmenv = {}
             for k in range(q):
@@ -565,8 +620,8 @@ class Plan:
             r = rng(s)
             c = [s.fixed] if s.fixed else []
             c += [n for n, _ in s.names.most_common()]
-            fb = getattr(self, 'forbid', {}).get(s.id, ())
-            nm = next((n for n in c if n and not busy(n, r) and n not in fb), None)
+            fb = getattr(self, 'forbid', {}).get(s.id, ()); av = getattr(self, 'avoid', {}).get(s.id, ())
+            nm = next((n for n in c if n and not busy(n, r) and n not in fb and (n not in av or n == s.fixed)), None)
             if s.fixed and nm != s.fixed: self.log['name lost'] += 1
             if nm is None:
                 base = re.sub('[₁-₉]+$', '', c[0]) if c else 'x'
@@ -597,7 +652,10 @@ class Plan:
             if k == 3: gs.append([k, [nm] if nm else [], ty]); continue
             if gs and gs[-1][0] == k and gs[-1][2] == ty and k != 3: gs[-1][1].append(nm)
             else: gs.append([k, [nm], ty])
-        for s, k in changes: gs.append([k, [write_name(s.name)], ''])
+        for s, k in sorted(changes, key=lambda z: (z[1], z[0].pos)):
+            g = next((g for g in gs if g[0] == k and g[2] == '' and k != 3), None)
+            if g: g[1].append(write_name(s.name))
+            else: gs.append([k, [write_name(s.name)], ''])
         out = []
         for k, ns, ty in gs:
             o, c = BR[k]
@@ -664,6 +722,7 @@ class Plan:
 
     def rename(self, text, ren, skip=(), base=0, sub=None):
         out = []; last = 0; sub = sub or {}
+        if ren: spots = field_spots(text); skip = set(skip) | {base + a for a in spots}
         for a, b, c, s in golf.ltoks(text):
             if (base + a) in sub: out.append(text[last:a]); out.append(write_name(sub[base + a])); last = b; continue
             if s.startswith('.') or s in ATOMS or (base + a) in skip: continue
@@ -685,6 +744,8 @@ class Plan:
         for q, t in enumerate(it):
             if mp[q] == 'H': words |= self.words(t.ty) | self.words(t.raw)
         ren = self.permutation(ren, words); self.argren[x.i] = ren
+        if getattr(self, 'isold', None) and self.isold(x.i):          # the header stays as it was written
+            return x.text[:r['at']] + self.rename(x.text[r['at']:], ren, skip, r['at'], self.argsub(x.text, x.i, r['sp']))
         hdr = []
         for q, t in enumerate(it):
             if mp[q] != 'H': continue

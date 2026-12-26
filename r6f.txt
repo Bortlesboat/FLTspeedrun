@@ -1,0 +1,6 @@
+OAI/NumberTheory/Transcendence/Tensor/Diagonal/DiskRouting.lean
+OAI/M274.lean
+OAI/NumberTheory/Beal/Cyclic/Bridge.lean
+OAI/M93.lean
+OAI/M149.lean
+OAI/M151.lean
