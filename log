@@ -2,3 +2,5 @@ pkill: killing pid 1066 failed: Operation not permitted
 pkill: killing pid 1487 failed: Operation not permitted
                total        used        free      shared  buff/cache   available
 Mem:              15           1           1           0          13          14
+OAI/NumberTheory/Transcendence/Shared/SpectralBooks/Fermion.lean: loaded in 49s, 128 commands, errors 0
+OAI/M237.lean: loaded in 53s, 62 commands, errors 0
