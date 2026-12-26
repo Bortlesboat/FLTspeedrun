@@ -2,3 +2,9 @@
 675s ✔ [8991/8991] Built FLT (21s)
 BUILD OK 675 s
 OAI/M40.lean: loaded in 34s, 345 commands, errors 0
+STUCK local '    exact ν «p» s₁.neighbor_induct «p» .refl names _ _ i G .«mk» 0 s₁.n_pos rfl'
+STUCK local '    exact ν «p» s₁.neighbor_induct «p» .refl names _ i i G .«mk» 0 s₁.n_pos rfl'
+STUCK local '    exact ν «p» s₁.neighbor_induct «p» .refl names _ i _ G .«mk» 0 s₁.n_pos rfl'
+STUCK local '    exact ν «p» s₁.neighbor_induct «p» .refl names _ i ih G .«mk» 0 s₁.n_pos rfl'
+STUCK local '    exact ν names _ i ih .«tail» ih mk fee i G .«mk» 0 s₁.n_pos rfl'
+STUCK local '    exact ν _ names _ i ih .«tail» ih mk fee i G .«mk» 0 s₁.n_pos rfl'
