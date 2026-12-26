@@ -25,3 +25,4 @@ files changed  64 files changed, 16756 insertions(+), 18032 deletions(-) tokens 
 358s ⚠ [8948/8986] Built OAI.M237 (52s)
 379s ⚠ [8949/8986] Built OAI.NumberTheory.Transcendence.Tensor.Diagonal.DiskBasic (73s)
 388s ⚠ [8950/8986] Built OAI.NumberTheory.Beal.Profile.ProductBinary (42s)
+436s ⚠ [8951/8986] Built OAI.NumberTheory.Transcendence.Tensor.Diagonal.SeparatorConstruction (48s)
