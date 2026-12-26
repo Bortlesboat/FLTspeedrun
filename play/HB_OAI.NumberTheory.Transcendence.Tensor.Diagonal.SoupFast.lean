@@ -3505,7 +3505,6 @@ theorem _root_.Separator.Fast.test {e} : «S».Info G
     h.self.snd.fst.get i.succ eq V h.self.snd.snd.get i fst.fst).mono
   simp
   exact By.bound
-#count_heartbeats in
 theorem _root_.Separator.Fast.meso : Nonempty <|
     OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.MesoScheme s₁ := by
   let t := 4096 * M J G 10 905 s₁.T
@@ -3524,7 +3523,7 @@ theorem _root_.Separator.Fast.meso : Nonempty <|
       Codec.fast_port |>.prod <| this.prod this).mono
   simp
   exact By.bound
-  refine  ⟨LE.le.separatorScheme s₁.mesoNames _ _ By.bound By.bounds
+  refine  ⟨LE.le.separatorScheme s₁.mesoNames _ _ By.bound (by (apply By.bounds; on_goal 1 => (repeat' first | (trace "0"; show _ ≤ 2 ^ 5000; decide) | (trace "1"; apply OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.epow) | (trace "2"; apply OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.emul) | (trace "3"; apply OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.eadd) | (trace "4"; exact OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.B_eq _ _ |>.le) | (trace "5"; rw [Nat.succ_eq_add_one]) | (trace "6"; apply le_trans; assumption) | (trace "7"; exact Nat.lt_two_pow_self.le)); all_goals exact By.bound))
       (By.bounds : 1025 ^ t *
     u M F s₁.B J G 10 902 4 ≤ s₁.mesoSize), _, this.mono <| By.bound, J, J⟩
   exact Codec.easyId Res Nat.fastAlphabet |>.fst.apply _

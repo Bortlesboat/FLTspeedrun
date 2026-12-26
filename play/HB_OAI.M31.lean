@@ -948,7 +948,6 @@ def _root_.OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.verifier :
     OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.Host a₁ := fun «p» b i c => if i.2 then μ
         (i.1 = 0 ∧ c = a₁.emptyWire.val «p») 1 else
             OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.Host.normal fee fee «p» fee b i c
-#count_heartbeats in
 theorem _root_.OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.verifier_fast :
     OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.verifier a₁ |>.Fast := by
   let «w» := a₁.B 50

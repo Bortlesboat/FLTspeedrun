@@ -515,7 +515,6 @@ abbrev _root_.OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.Starter.Stage
   A.publicCodec.sum F V Codec.tiny E.Small sum w A.data.key.sum A.workerCodec.prod E.localCodec
 theorem _root_.OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.Starter.Stage.tile_easy : V
     Codec.tiny E.Tile Easy s.stageW E.rowCodec.src 0 E.tile := E.rowCodec.easyId.val.fst.snd
-#count_heartbeats in
 theorem _root_.OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.Starter.Stage.fast :
     E.output.FastB := by
   let b j := s.B <| 10^j
@@ -597,7 +596,7 @@ theorem _root_.OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.Starter.Stag
         have := Nat.card_eq_fintype_card.trans_le sc
         exact By.bounds
         all_goals try simp
-        all_goals exact By.bounds,
+        all_goals exact (by (apply By.bounds; on_goal 1 => (repeat' first | (trace "0"; show _ ≤ 2 ^ 5000; decide) | (trace "1"; apply OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.epow) | (trace "2"; apply OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.emul) | (trace "3"; apply OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.eadd) | (trace "4"; exact OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.B_eq _ _ |>.le) | (trace "5"; rw [Nat.succ_eq_add_one]) | (trace "6"; apply le_trans; assumption) | (trace "7"; exact Nat.lt_two_pow_self.le)); all_goals exact By.bound)),
       E.rowCodec.easyId.val.fst.fst, by
         apply Nat.Bit.mono F w Nat.Bit.sumElim w Nat.Bit.sumElim W A.data.threshold_easy.weaken wd
             Set.subset_union_left le_rfl Set.subset_union_left eK Bool.bitConst (Nat.Bit.sumElim eK
