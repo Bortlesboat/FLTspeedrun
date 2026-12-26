@@ -12,3 +12,8 @@ OAI/M205.lean SD done 34 of 34 needs 19 with a stand-in 4 {'tests': 348} 206s
 OAI/M248.lean loaded 42 s 76 commands, errors 0
 lemmas in sight 321 switchable 321 commands 20 42s []
 OAI/M248.lean SD done 20 of 20 needs 0 with a stand-in 0 {'tests': 20} 65s
+OAI/NumberTheory/Beal/Sensor/Trajectory.lean loaded 14 s 192 commands, errors 0
+lemmas in sight 196 switchable 196 commands 30 15s []
+OAI/NumberTheory/Beal/Sensor/Trajectory.lean SD done 30 of 30 needs 20 with a stand-in 3 {'tests': 287} 30s
+OAI/NumberTheory/Beal/SectorTap/Sweep.lean loaded 17 s 84 commands, errors 0
+lemmas in sight 320 switchable 320 commands 28 18s []
