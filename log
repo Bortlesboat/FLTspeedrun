@@ -3,3 +3,4 @@ pkill: killing pid 1439 failed: Operation not permitted
 OAI/M96.lean: loaded in 53s, 419 commands, errors 50
 OAI/M96.lean memory 2.3 free 12.8 hung 0 at 57s
 OAI/M96.lean memory 6.0 free 8.5 hung 0 at 177s
+OAI/M96.lean memory 6.0 free 8.4 hung 0 at 297s
