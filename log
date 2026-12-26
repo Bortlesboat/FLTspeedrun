@@ -56,7 +56,6 @@ lean says:   [apply] `Meta.DefEqArgsFirstPassResult.ok`
 lean says:   [apply] `Std.Http.Response.ok`
 lean says:   [apply] `Std.Http.Status.ok`
 lean says:   [apply] `Meta.Grind.CheckCoverageResult.ok`
-lean says: /mnt/w/cmd/Golf.lean:721:69: error: Nested action `← IO.monoMsNow` must be nested inside a `do` expression.
 Traceback (most recent call last):
   File "/mnt/w/cmd/gdrun.py", line 12, in <module>
     w = golf.Worker(rel, threads=int(os.environ.get('GOLF_THREADS', '2')), path=os.path.abspath(src))
@@ -65,4 +64,4 @@ Traceback (most recent call last):
     assert self.info and self.info["op"] == "loaded", self.info
            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 AssertionError: None
- 13:38:26 up  1:17,  0 user,  load average: 0.16, 0.17, 0.66
+ 13:39:31 up  1:18,  0 user,  load average: 0.08, 0.14, 0.62
