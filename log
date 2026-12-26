@@ -89,3 +89,16 @@ files changed  12 files changed, 1059 insertions(+), 1475 deletions(-) tokens 57
 1063s 
 1063s   Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
 1070s ✔ [8976/8983] Built OAI.NumberTheory.Beal.WindowProtocol.Main (58s)
+1113s ✖ [8977/8983] Building OAI.M31 (176s)
+1113s trace: .> LEAN_PATH=/home/runner/work/FLTspeedrun/FLTspeedrun/proof-tokens/.lake/packages/Cli/.lake/build/lib/lean:/home/runner/work/FLTspeedrun/FLTspeedrun/proof-tokens/.lake/packages/batteries/.lake/build/lib/lean:/home/runner/work/FLTspeedrun/FLTspeedrun/proof-tokens/.lake/packages/Qq/.lake/build
+1113s warning: OAI/M31.lean:223:0: Definition `LE.le.hostTestBit_hi` is a proposition; use `theorem` instead of `def`
+1113s error: OAI/M31.lean:936:30: Invalid field `L_pos`: The environment does not contain `OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.L_pos`, so it is not possible to project the field `L_pos` from an expression
+1113s   a₁
+1113s of type
+1113s   OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale
+1113s error: OAI/M31.lean:950:0: (deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has been reached
+1113s 
+1113s Note: Use `set_option maxHeartbeats <num>` to set the limit.
+1113s 
+1113s Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+1113s error: OAI/M31.lean:1423:8: (kernel) unknown constant 'OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.verifier_fast'
