@@ -4,3 +4,5 @@ OAI/NumberTheory/Beal/JetBounds/Aligned.lean theorems 124 read 116 failed [] 100
 OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Envelope/Close.lean theorems 74 read 50 failed [] 177 s
 OAI/M176.lean theorems 35 read 30 failed [] 126 s
 OAI/M226.lean theorems 136 read 110 failed [] 228 s
+OAI/M151.lean theorems 51 read 38 failed [] 35 s
+OAI/NumberTheory/Beal/PowerPrice/Zoom.lean theorems 6 read 4 failed [] 40 s
