@@ -2,3 +2,5 @@ pkill: killing pid 868 failed: Operation not permitted
 pkill: killing pid 1284 failed: Operation not permitted
 OAI/M40.lean: loaded in 33s, 345 commands, errors 0
 OAI/M40.lean memory 2.3 free 12.8 hung 0 at 37s
+OAI/M40.lean 10/237 commands 4756 -> 4699 (57) 150s {'join': 1, 'fold plain': 5, 'have small': 14, 'fold typed': 18, 'pattern let': 48, 'pattern obtain': 10}
+OAI/M40.lean memory 2.4 free 12.5 hung 0 at 157s
