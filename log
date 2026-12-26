@@ -22,3 +22,4 @@ OAI/M147.lean memory 5.5 free 9.4 hung 0 at 1865s
 OAI/M147.lean 30/82 commands 3534 -> 3433 (101) 1977s {'span': 68, 'proof': 8, 'header': 17, 'hint grind': 5, 'close norm_cast': 1, 'close simp': 1}
 OAI/M147.lean memory 5.5 free 9.4 hung 0 at 1985s
 OAI/M147.lean 40/82 commands 3889 -> 3773 (116) 2031s {'span': 68, 'proof': 9, 'header': 27, 'hint grind': 5, 'close norm_cast': 1, 'close simp': 1, 'header proof': 4}
+OAI/M147.lean 50/82 commands 4174 -> 4050 (124) 2061s {'span': 68, 'proof': 9, 'header': 33, 'hint grind': 5, 'close norm_cast': 1, 'close simp': 1, 'header proof': 6}
