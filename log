@@ -2,3 +2,4 @@ pkill: killing pid 1066 failed: Operation not permitted
 pkill: killing pid 1405 failed: Operation not permitted
 OAI/M86.lean: loaded in 80s, 473 commands, errors 0
 OAI/M86.lean memory 2.2 free 12.8 hung 0 at 84s
+HIT 153 -> 3 94ms Cone.Costs.cost_shift :: apply Exists.choose ;   tauto <= have hbound x : «F» x - x * R.drift a ≤ this.choose have := this.choose_spec.frame_shift <| x • a simp at this exact show X «L».bodyTap (x • a) id cost R.env = 
