@@ -105,3 +105,10 @@ OAI/M93.lean 100/164 commands 5895 -> 5738 (157) 1900s {'proof': 31, 'span': 9, 
 OAI/M93.lean 110/164 commands 6146 -> 5979 (167) 1942s {'proof': 31, 'span': 9, 'header': 104, 'header proof': 20, 'close norm_cast': 1, 'hint grind': 2}
 OAI/M93.lean 120/164 commands 6383 -> 6205 (178) 1972s {'proof': 31, 'span': 9, 'header': 111, 'header proof': 24, 'close norm_cast': 1, 'hint grind': 2}
 OAI/M93.lean memory 5.0 free 8.5 hung 0 at 5866s
+OAI/M93.lean 130/164 commands 6554 -> 6376 (178) 1990s {'proof': 31, 'span': 9, 'header': 111, 'header proof': 24, 'close norm_cast': 1, 'hint grind': 2}
+OAI/M93.lean 140/164 commands 6730 -> 6550 (180) 1998s {'proof': 31, 'span': 9, 'header': 113, 'header proof': 24, 'close norm_cast': 1, 'hint grind': 2}
+OAI/M93.lean 150/164 commands 6865 -> 6680 (185) 2007s {'proof': 31, 'span': 9, 'header': 118, 'header proof': 24, 'close norm_cast': 1, 'hint grind': 2}
+OAI/M93.lean 160/164 commands 6976 -> 6791 (185) 2010s {'proof': 31, 'span': 9, 'header': 118, 'header proof': 24, 'close norm_cast': 1, 'hint grind': 2}
+OAI/M93.lean searched 164 of 164 commands: 7005 -> 6820 (185) in 2010s gain {'proof': 31, 'span': 9, 'header': 118, 'header proof': 24, 'close norm_cast': 1, 'hint grind': 2} undone {'span': 4, 'close grind': 1, 'close simpa': 2, 'close simp_all': 1, 'close simp': 1, 'close infer_instance': 1}
+    {'local': 33775, 'local ms': 2695682, 'search': 337, 'search ms': 1139295, 's closers': 2434, 'span ok': 263, 'span': 62017, 's spans': 673, 's proofs': 656, 's drop': 203, 'tclose': 7392, 'tclose ms': 880619, 'item unusable': 11, 'proof hit': 25, 'full': 44493, 'full ms': 5653678, 'span full no': 192, 's header': 1715, 'undone': 10, 'time': 1, 'header unusable': 4}
+OAI/M93.lean part 0 of 3 finished
