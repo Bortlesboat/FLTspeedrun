@@ -3,7 +3,7 @@ SPECIAL = {
  'OAI.M31.lean': [('diag_bound s [s.requests_le] : Nat.clog', 'have := s.requests_le\n    exact By.bounds : Nat.clog'),
       ('have := s₁.requests_le\n    exact By.bounds\ndef', 'have := s₁.requests_le\n    exact By.bound\ndef')],
  'OAI.M38.lean': [('have := n.isLt\n      exact By.bound', 'have := n.isLt.le\n      exact By.bound'),
-      ('all_goals try simp\n        all_goals exact By.bounds,', 'all_goals try simp\n        all_goals first | exact By.bounds | exact By.bound,')],
+      ('all_goals try simp\n        all_goals exact By.bounds,', 'all_goals try simp\n        all_goals first | exact By.bound | exact By.bounds,')],
  'OAI.M40.lean': [('diag_bound s₁ [f.card_tab ▸ this.size] : G.cross', 'have := f.card_tab ▸ this.size\n    exact By.bound : G.cross'),
       ('have := s.arity_bound\n          exact By.bound', 'have := s.header_len\n          exact By.bound'),
       ('(show s.B 1 ≤ s.mesoWidth By.bound)', '(By.bound : s.B 1 ≤ s.mesoWidth)')],

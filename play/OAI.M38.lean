@@ -596,7 +596,7 @@ theorem _root_.OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.Starter.Stag
         have := Nat.card_eq_fintype_card.trans_le sc
         exact By.bounds
         all_goals try simp
-        all_goals first | exact By.bounds | exact By.bound,
+        all_goals first | exact By.bound | exact By.bounds,
       E.rowCodec.easyId.val.fst.fst, by
         apply Nat.Bit.mono F w Nat.Bit.sumElim w Nat.Bit.sumElim W A.data.threshold_easy.weaken wd
             Set.subset_union_left le_rfl Set.subset_union_left eK Bool.bitConst (Nat.Bit.sumElim eK
