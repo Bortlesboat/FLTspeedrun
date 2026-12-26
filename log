@@ -65,3 +65,5 @@ OAI/NumberTheory/Beal/WindowPrice/Existence.lean needs Cone.Env.Mux.win_scale
 OAI/NumberTheory/Beal/WindowProtocol/Main.lean needs Cone.Env.Mux.base_scale
 OAI/NumberTheory/Beal/WindowPrice/Recession.lean needs Cone.Env.Mux.top_scale
 OAI/NumberTheory/Beal/WindowPrice/Existence.lean needs Cone.Env.Mux.base_scale
+OAI/NumberTheory/Beal/WindowPrice/Recession.lean needs 5 of 17 and then OK 460s
+OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Arch.lean none apply
