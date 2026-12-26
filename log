@@ -2,3 +2,16 @@ pkill: killing pid 869 failed: Operation not permitted
 pkill: killing pid 1183 failed: Operation not permitted
 OAI/M41.lean: loaded in 50s, 163 commands, errors 0
 OAI/M41.lean memory 2.4 free 12.9 hung 0 at 54s
+OAI/M41.lean 10/124 commands 4100 -> 4061 (39) 165s {'pattern let': 18, 'pattern intro': 2, 'pattern obtain': 8, 'fold typed': 2, 'fold plain': 8}
+OAI/M41.lean 20/124 commands 4886 -> 4847 (39) 167s {'pattern let': 22, 'pattern intro': 2, 'pattern obtain': 10, 'fold typed': 2, 'fold plain': 8}
+OAI/M41.lean 30/124 commands 5426 -> 5381 (45) 167s {'pattern let': 22, 'pattern intro': 2, 'pattern obtain': 10, 'fold typed': 2, 'fold plain': 8}
+OAI/M41.lean 40/124 commands 5746 -> 5701 (45) 169s {'pattern let': 22, 'pattern intro': 2, 'pattern obtain': 10, 'fold typed': 2, 'fold plain': 8}
+OAI/M41.lean 50/124 commands 5992 -> 5947 (45) 169s {'pattern let': 22, 'pattern intro': 2, 'pattern obtain': 10, 'fold typed': 2, 'fold plain': 8}
+OAI/M41.lean 60/124 commands 6262 -> 6217 (45) 170s {'pattern let': 22, 'pattern intro': 2, 'pattern obtain': 10, 'fold typed': 2, 'fold plain': 8}
+OAI/M41.lean 70/124 commands 6460 -> 6415 (45) 170s {'pattern let': 22, 'pattern intro': 2, 'pattern obtain': 10, 'fold typed': 2, 'fold plain': 8}
+OAI/M41.lean 80/124 commands 6629 -> 6584 (45) 170s {'pattern let': 22, 'pattern intro': 2, 'pattern obtain': 10, 'fold typed': 2, 'fold plain': 8}
+OAI/M41.lean 90/124 commands 6780 -> 6735 (45) 170s {'pattern let': 22, 'pattern intro': 2, 'pattern obtain': 10, 'fold typed': 2, 'fold plain': 8}
+OAI/M41.lean 100/124 commands 6896 -> 6851 (45) 170s {'pattern let': 22, 'pattern intro': 2, 'pattern obtain': 10, 'fold typed': 2, 'fold plain': 8}
+OAI/M41.lean 110/124 commands 7004 -> 6959 (45) 170s {'pattern let': 22, 'pattern intro': 2, 'pattern obtain': 10, 'fold typed': 2, 'fold plain': 8}
+OAI/M41.lean 120/124 commands 7080 -> 7035 (45) 171s {'pattern let': 22, 'pattern intro': 2, 'pattern obtain': 10, 'fold typed': 2, 'fold plain': 8}
+OAI/M41.lean memory 2.6 free 12.4 hung 0 at 174s
