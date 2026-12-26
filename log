@@ -131,3 +131,8 @@ OAI/NumberTheory/Beal/Degree/ExposedDeterminant.lean round 0 errors 0 26s
 OAI/NumberTheory/Beal/Gauss/Sign.lean round 0 errors 0 53s
 OAI/NumberTheory/Beal/ScaledModel/ProfileClosure.lean round 0 errors 0 18s
 OAI/NumberTheory/Beal/WindowPrice/Existence.lean round 0 errors 0 55s
+OAI/NumberTheory/Beal/JetBounds/Taper.lean round 0 errors 0 36s
+/NumberTheory/Transcendence/Tensor/Diagonal/DiskRouting.lean round 0 errors 0 134s
+OAI/NumberTheory/Beal/PowerPrice/Zoom.lean round 0 errors 0 25s
+OAI/NumberTheory/Beal/Mean/Refine.lean round 0 errors 0 45s
+OAI/NumberTheory/Beal/Angle/Small.lean round 0 errors 0 22s
