@@ -46,3 +46,6 @@ STUCK local "    apply ( .pi B'.packet_fast |>.prod L .pi B'.data.row_fast.optio
 STUCK local "    apply ( L .pi B'.packet_fast |>.prod L .pi B'.data.row_fast.option).mono"
 STUCK local "    apply ( L .pi B'.data.row_fast.option).mono"
 STUCK local '    apply .mono'
+STUCK local '  use .«mk» «B» a (C₀.lab s) _ _ (μ v t «M» ..) (fun {v t} ht => by\n      simpa [«u», ht] using! base t v)\n    s |>.generic'
+STUCK local '  use .«mk» «B» a (C₀.lab s) _ _ (μ v t «M» ..) (fun {v t} ht => by\n      simpa [«u», ht] using! base t v) ν |>.generic'
+STUCK local '  use .«mk» «B» a (C₀.lab s) _ _ (μ v t «M» ..) (fun {v t} ht => by\n      simpa [«u», ht] using! base t v) good\n    s |>.generic'
