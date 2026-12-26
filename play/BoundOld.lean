@@ -21,17 +21,17 @@ theorem emul (h : x ≤ 2 ^ i) (h' : y ≤ 2 ^ j) : x * y ≤ 2 ^ (i + j) := sor
 theorem epow (h : x ≤ 2 ^ i) : x ^ y ≤ 2 ^ (i * y) := sorry
 theorem _root_.By.bound (h : x ≤ s.g n i ∧ s.g m j ≤ y := by
     constructor <;> repeat' first
+    | exact OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.eB.le
+    | exact OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.eB.ge
+    | exact OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.eT
+    | apply OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.lit; decide
+    | exact OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.eN.le
+    | exact OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.eN.ge
     | apply OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.add
     | apply OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.mul
     | apply OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.lmul
     | apply OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.pow
     | apply OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.max
-    | exact OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.eB.le
-    | exact OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.eB.ge
-    | exact OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.eT
-    | exact OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.eN.le
-    | exact OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.eN.ge
-    | apply OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.lit; omega
     | apply le_max_of_le_right
     | rw [Nat.succ_eq_add_one]
     | apply le_trans; assumption) (h' : n ≤ m ∧ i ≤ j := by decide) : x ≤ y :=
