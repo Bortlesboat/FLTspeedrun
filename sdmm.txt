@@ -1,0 +1,8 @@
+OAI/NumberTheory/Beal/Jets/WittScale.lean
+OAI/M208.lean
+OAI/M205.lean
+OAI/M248.lean
+OAI/NumberTheory/Beal/Sensor/Trajectory.lean
+OAI/NumberTheory/Beal/SectorTap/Sweep.lean
+OAI/NumberTheory/Beal/LocalModel/Construction.lean
+OAI/M74.lean

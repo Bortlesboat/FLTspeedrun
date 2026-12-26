@@ -1,0 +1,8 @@
+OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Arch.lean
+OAI/M96.lean
+OAI/NumberTheory/Transcendence/Tensor/WireGeometry/Comparison.lean
+OAI/M246.lean
+OAI/NumberTheory/Transcendence/Tensor/Diagonal/SeparatorConstruction.lean
+OAI/NumberTheory/Transcendence/Tensor/Diagonal/DiskRouting.lean
+OAI/NumberTheory/Beal/SectorTap/Tile.lean
+OAI/NumberTheory/Beal/WindowPrice/Existence.lean

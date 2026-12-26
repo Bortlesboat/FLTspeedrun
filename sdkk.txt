@@ -1,1 +1,9 @@
-OAI/M83.lean
+OAI/M93.lean
+OAI/M278.lean
+OAI/NumberTheory/Beal/Cone/PriceModel.lean
+OAI/M237.lean
+OAI/M203.lean
+OAI/NumberTheory/Transcendence/Tensor/WireGeometry/Crossing.lean
+OAI/NumberTheory/Beal/ScaledModel/ProfileClosure.lean
+OAI/NumberTheory/Beal/Degree/ExposedDeterminant.lean
+OAI/NumberTheory/Beal/Angle/Small.lean

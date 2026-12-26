@@ -1,0 +1,9 @@
+OAI/NumberTheory/Beal/Profile/RasterDensity.lean
+OAI/M178.lean
+OAI/NumberTheory/Transcendence/Schanuel/TensorHeight/Signs.lean
+OAI/NumberTheory/Beal/SpectralBound/Inequality.lean
+OAI/NumberTheory/Beal/Segre/Thermal.lean
+OAI/M149.lean
+OAI/NumberTheory/Beal/Gauss/Sign.lean
+OAI/NumberTheory/Beal/JetBounds/BoundedProbes.lean
+OAI/NumberTheory/Beal/Profile/Saturation.lean
