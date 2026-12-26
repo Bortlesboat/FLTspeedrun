@@ -46,3 +46,4 @@ OAI/M178.lean 20/33 commands 1360 -> 1333 (27) 979s {'proof': 10, 'span': 12, 'h
 OAI/M178.lean 30/33 commands 1553 -> 1526 (27) 998s {'proof': 10, 'span': 12, 'header': 5}
 OAI/M178.lean memory 5.6 free 8.6 hung 0 at 1043s
 OAI/M178.lean memory 5.6 free 8.6 hung 0 at 1163s
+OAI/M178.lean memory 5.6 free 8.7 hung 0 at 1283s
