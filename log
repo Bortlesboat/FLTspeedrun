@@ -11,3 +11,4 @@ user	0m9.490s
 sys	0m1.721s
 OAI.M38.lean 0 errors real	1m11.236s
 OAI.M40.lean 1 errors real	2m27.312s
+OAI.NumberTheory.Transcendence.Tensor.Diagonal.SoupFast.lean 8 errors real	2m44.000s
