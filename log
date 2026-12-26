@@ -49,3 +49,4 @@ OAI/NumberTheory/Beal/Jets/WittScale.lean DEAD 0 of 4 out, saved 0 in 702s
     4 out: Unknown identifier `aux`
     6 out: unsolved goals R T : Type inst✝² : CommRing «R» inst✝¹ : CommRing «T» p : ℕ inst✝ : Fact (Nat.Prime «p») n : ℕ f : «R» →+* «T» x : «R» j✝ : 
     4 out: typeclass instance problem is stuck   Semigroup (?m.324 x✝)  Note: Lean will not try to resolve this typeclass instance problem because the 
+    5 out: unsolved goals R T : Type inst✝² : CommRing «R» inst✝¹ : CommRing «T» p : ℕ inst✝ : Fact (Nat.Prime «p») n : ℕ f : «R» →+* «T» x : «R» j✝ : 
