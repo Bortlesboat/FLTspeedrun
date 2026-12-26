@@ -7,3 +7,4 @@ OAI/M151.lean memory 4.1 free 11.1 hung 0 at 258s
 OAI/M151.lean memory 4.1 free 11.1 hung 0 at 378s
 OAI/M151.lean memory 4.1 free 11.1 hung 0 at 498s
 OAI/M151.lean 10/101 commands 1047 -> 1039 (8) 595s {'header': 6, 'proof': 2}
+OAI/M151.lean memory 4.1 free 11.0 hung 0 at 618s
