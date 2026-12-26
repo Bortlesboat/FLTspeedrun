@@ -4,3 +4,4 @@ pkill: killing pid 1277 failed: Operation not permitted
 5s 
 BUILD OK 5 s
 OAI/NumberTheory/Beal/Jets/WittScale.lean: loaded in 32s, 595 commands, errors 0
+OAI/NumberTheory/Beal/Jets/WittScale.lean memory 2.5 free 12.7 hung 0 at 36s
