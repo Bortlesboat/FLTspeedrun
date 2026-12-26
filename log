@@ -61,3 +61,6 @@ files changed  57 files changed, 14591 insertions(+), 15144 deletions(-) tokens 
 303s ⚠ [8964/8991] Built OAI.NumberTheory.Beal.Profile.ProductBinary (30s)
 323s ⚠ [8965/8991] Built OAI.NumberTheory.Beal.Profile.Saturation (19s)
 325s ⚠ [8966/8991] Built OAI.NumberTheory.Beal.LocalModel.Construction (21s)
+364s ⚠ [8967/8991] Built OAI.NumberTheory.Beal.Jets.WittScale (39s)
+379s ⚠ [8968/8991] Built OAI.NumberTheory.Beal.ScaledModel.ProfileClosure (14s)
+384s ⚠ [8969/8991] Built OAI.NumberTheory.Beal.SectorTap.Tile (19s)
