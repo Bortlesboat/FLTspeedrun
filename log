@@ -28,3 +28,9 @@ OAI/M278.lean 30/66 commands 5669 -> 5564 (105) 2555s {'proof': 31, 'span': 27, 
 OAI/M278.lean 40/66 commands 5968 -> 5856 (112) 2581s {'proof': 31, 'span': 29, 'close grind': 6, 'hint simpa': 26, 'header proof': 5, 'header': 7, 'hint simp_all': 7, 'drop step': 1}
 OAI/M278.lean memory 5.3 free 9.7 hung 0 at 2584s
 OAI/M278.lean 50/66 commands 6197 -> 6085 (112) 2599s {'proof': 31, 'span': 29, 'close grind': 6, 'hint simpa': 26, 'header proof': 5, 'header': 7, 'hint simp_all': 7, 'drop step': 1}
+OAI/M278.lean 60/66 commands 6349 -> 6237 (112) 2608s {'proof': 31, 'span': 29, 'close grind': 6, 'hint simpa': 26, 'header proof': 5, 'header': 7, 'hint simp_all': 7, 'drop step': 1}
+OAI/M278.lean searched 66 of 66 commands: 6406 -> 6294 (112) in 2609s gain {'proof': 31, 'span': 29, 'close grind': 6, 'hint simpa': 26, 'header proof': 5, 'header': 7, 'hint simp_all': 7, 'drop step': 1} undone {'span': 14, 'hint simpa': 1, 'proof': 1, 'this': 1, 'close linarith': 2, 'close grind': 1, 'close simp': 1}
+    {'local': 67527, 'local ms': 7560780, 'search': 529, 'search ms': 1990651, 's closers': 4275, 'span ok': 262, 'span': 61908, 's spans': 1163, 'tclose': 6930, 'tclose ms': 1447784, 'proof hit': 27, 's proofs': 1216, 's drop': 149, 'span full no': 170, 'full': 20959, 'full ms': 2297426, 's header': 694, 'undone': 21, 'item unusable': 11, 'time': 3, 'header unusable': 2}
+OAI/M278.lean part 1 of 2 finished
+OAI/M83.lean: loaded in 22s, 253 commands, errors 0
+OAI/M83.lean memory 2.7 free 12.4 hung 0 at 26s
