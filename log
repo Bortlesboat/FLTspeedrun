@@ -9,3 +9,4 @@ OAI/M41.lean theorems 46 read 28 failed [] 248 s
 OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Envelope/Close.lean theorems 74 read 57 failed [{'i': 62, 'fail': 'hdr no place Function.OrbitCone.le'}, {'i': 67, 'fail': "header ['M', 'inst', 'p', 'q', 'h', 'z', 'I', 'inst'] ['M', 'inst', 'p', 'q', 'h', 'z'] Function.OrbitCone.shift"}] 203 s
 OAI/NumberTheory/Beal/SpectralBound/Inequality.lean theorems 10 read 6 failed [] 210 s
 OAI/NumberTheory/Transcendence/Tensor/Diagonal/SeparatorConstruction.lean theorems 11 read 6 failed [] 99 s
+OAI/NumberTheory/Transcendence/Tensor/Diagonal/DiskRouting.lean theorems 5 read 1 failed [] 216 s
