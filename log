@@ -5,3 +5,4 @@ pkill: killing pid 1138 failed: Operation not permitted
 BUILD OK 3 s
 OAI/M86.lean: loaded in 46s, 473 commands, errors 0
 OAI/M86.lean memory 2.4 free 12.8 hung 0 at 50s
+OAI/M86.lean memory 5.5 free 9.3 hung 0 at 170s
