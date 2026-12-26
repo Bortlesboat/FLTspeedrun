@@ -56,3 +56,6 @@ OAI/NumberTheory/Beal/Degree/ExposedDeterminant.lean memory 4.2 free 10.8 hung 0
 OAI/NumberTheory/Beal/Degree/ExposedDeterminant.lean memory 4.2 free 10.8 hung 0 at 1097s
 OAI/NumberTheory/Beal/Degree/ExposedDeterminant.lean memory 4.2 free 10.8 hung 0 at 1217s
 OAI/NumberTheory/Beal/Degree/ExposedDeterminant.lean memory 4.2 free 10.8 hung 0 at 1337s
+OAI/NumberTheory/Beal/Degree/ExposedDeterminant.lean searched 15 of 15 commands: 2865 -> 2823 (42) in 1396s gain {'header': 13, 'span': 20, 'proof': 9} undone {'span': 7, 'drop step': 1, 'hint simp_all': 1, 'proof': 3}
+    {'full': 6192, 'full ms': 1016846, 'local': 36012, 'local ms': 2274713, 'span ok': 651, 'span': 27238, 'search': 279, 'search ms': 432526, 's header': 637, 'tclose': 4807, 'tclose ms': 728845, 's closers': 938, 's spans': 209, 's proofs': 344, 's drop': 52, 'span full no': 595, 'proof hit': 17, 'item unusable': 6, 'undone': 12}
+OAI/NumberTheory/Beal/Degree/ExposedDeterminant.lean part 0 of 1 finished
