@@ -106,8 +106,22 @@ def values(T, u, region, off):
     return A, B, src
 
 
+def from_proof(T, u, occ):
+    """the arguments of T at this place as the finished proof has them, if there is only one possibility"""
+    norm = lambda x: ' '.join(str(x[3]).split()); args = u['args']; out = {}
+    for o in occ:
+        if all(i >= len(o) or args[i][4] or '?' in args[i][3] or norm(args[i]) == norm(o[i]) or args[i][1] == 3 for i in range(len(args))): out[tuple(norm(x) for x in o if x[1] != 3)] = o
+    return next(iter(out.values())) if len(out) == 1 else None
+
+
+def readable(v):
+    if v[2] == 1: return write_name(v[3]) if not v[4] and re.match(r"[^\W\d][\w'₀-₉]*$", v[3]) else None
+    return v[3] if not v[4] and '?' not in v[3] and '✝' not in v[3] and len(v[3]) < 200 else None
+
+
 class Site:
-    def __init__(self, w, c, base, T, u, a, b, tok):
+    def __init__(self, w, c, base, T, u, a, b, tok, occ=()):
+        self.occ = from_proof(T, u, occ) if occ else None
         self.w, self.c, self.T, self.u = w, c, T, u; self.text = c['text']; self.a, self.b, self.tok = a, b, tok
         self.steps = base['csteps']
 
@@ -121,14 +135,20 @@ class Site:
         T, seen = self.T, set()
         A, B, src = values(T, self.u, self.text[self.a:self.b], self.a); nh = T['nh']; bound = {plain(T['P'][x[0]:x[1]]).split('.')[0] for x in T['ids'] if x[3]}
         extra = [i for i in range(nh, len(T['params'])) if i < len(self.u['args']) or i in src]
-        hdr = {p[0] for p in T['params'][:nh] if p[0]}
-        for M in (A, B):
+        hdr = {p[0] for p in T['params'][:nh] if p[0]}; maps = [(A, 0), (B, 0)]
+        if self.occ:
+            C = {p[0]: readable(self.occ[i]) for i, p in enumerate(T['params']) if p[0] and i < len(self.occ)}
+            if self.lst: maps.append((C, 1))
+            maps.append(({k: B.get(k) or C.get(k) for k in hdr}, 0))
+        else: C = {}
+        maps.append(({k: B.get(k) or C.get(k) or '_' for k in hdr}, int(bool(self.lst))))
+        for M, full in maps:
             mp = {k: v for k, v in M.items() if k in hdr}
             P = T['P']; S = T['S']
             if hdr & bound & names(P): P = self.freshen(P, hdr & bound, set(mp)); 
             clash = bound & {z for v in mp.values() if v for z in names(v)}
             if clash: P = self.freshen(P, clash, names(P) | {z for v in mp.values() if v for z in names(v)})
-            miss = [p for i, p in enumerate(T['params'][:nh]) if i >= len(self.u['args']) and i not in src and p[1] == 0]
+            miss = [] if full else [p for i, p in enumerate(T['params'][:nh]) if i >= len(self.u['args']) and i not in src and p[1] == 0]
             try: P1 = subst(P, mp if not miss else {k: v for k, v in mp.items() if k not in {p[0] for p in miss}})
             except No: continue
             try: S1 = subst(S, mp) if not miss else None
@@ -181,14 +201,14 @@ class Site:
 
     def forms(self):
         """[(cost, start, end, text)]"""
-        t = self.text; a, b = self.a, self.b; T = self.T; out = []
+        t = self.text; a, b = self.a, self.b; T = self.T; out = []; self.lst = None
         inside = [s for s in self.steps if s[0] <= a and b <= s[1]]
         ncol = max([self.col(s[0]) for s in inside if 'Tactic' in s[2] and 'tacticSeq' not in s[2]], default=2) + 2
         lcol = len(t[self.line(a):]) - len(t[self.line(a):].lstrip(' ')); ncol = max(ncol, lcol + 2) if inside else lcol + 4
         toks = golf.ltoks(t); k0 = next(k for k, z in enumerate(toks) if z[0] >= a); k1 = next(k for k in range(k0, len(toks)) if toks[k][1] >= b)
         prev = toks[k0 - 1][3] if k0 else ''; nxt = toks[k1 + 1][3] if k1 + 1 < len(toks) else ''
         par = prev == '(' and nxt == ')'
-        lst = self.inlist(toks, k0)
+        lst = self.lst = self.inlist(toks, k0)
         if lst: out += self.listforms(toks, k0, k1, lst)
         for L, Pt, S1, tail in self.bodies():
             def term(col):
@@ -289,6 +309,8 @@ def main():
             if x & 0xC0 != 0x80: ch[j] = k; k += 1
         ch[len(raw)] = k; inv = {v: q for q, v in ch.items()}
         r['csteps'] = [(ch[s[0]], ch[s[1]], s[2]) for s in r['steps'] if s[0] in ch and s[1] in ch]
+        o = w.ask({'op': 'occ', 'i': c['i'], 'names': sorted({h[3] for h in hit}), 'ms': 90000}).result(150).get('occ') or []
+        OCC = {n: z for n, z in zip(sorted({h[3] for h in hit}), o) if isinstance(z, list)}; st['occ'] += len(OCC); st['occ failed'] += len(o) - len(OCC)
         u = w.ask({'op': 'uses', 'i': c['i'], 'spots': [[inv[a], [inv[b], n]] for a, b, s, n in hit]}).result(300)['uses']
         hb = 0
         for (a, b, s, n), v in zip(hit, u):
@@ -302,19 +324,19 @@ def main():
                 dotnext = True
             else: dotnext = False
             try:
-                site = Site(w, c, r, T, v, x, y, s); fs = site.forms()
+                site = Site(w, c, r, T, v, x, y, s, OCC.get(n) or ()); fs = site.forms()
                 if dotnext: fs = [z for z in fs if z[3].startswith('(')]
             except Exception: fs = []; err = traceback.format_exc()[-300:]
-            fs = [f for f in fs if f[0] < T['cost'] - 1][:14]
+            fs = [f for f in fs if f[0] < T['cost'] - 1][:18]; ferr = []
             for i in range(0, len(fs), 3):
                 part = fs[i:i + 3]; rs = list(pool.map(lambda f: tryit(c, f[1], f[2], f[3], hb), part)); tried += len(part)
                 for f, q in zip(part, rs):
                     if q.get('ok'): best = f; break
-                    err = err or str(q.get('err') or q.get('why'))[:160]
+                    err = err or str(q.get('err') or q.get('why'))[:160]; ferr.append([f[3][:300], str(q.get('err') or q.get('why'))[:200]])
                 if best: break
             st['sites'] += 1; st['done'] += bool(best)
             with lk:
-                log.write(json.dumps({'T': n, 'U': c['consts'][0], 'i': c['i'], 'a': a, 'b': b, 'edit': best, 'tried': tried, 'err': '' if best else err, 'forms': len(fs), 'first': [z[3] for z in fs[:3]] if not best else [], 'u': None if best else [x, y, [[z[0], z[1], z[3][:60]] for z in v['args']]], 'pre': None if best else c['text'][max(0, x - 40):y + 25]}, ensure_ascii=False) + '\n'); log.flush()
+                log.write(json.dumps({'T': n, 'U': c['consts'][0], 'i': c['i'], 'a': a, 'b': b, 'edit': best, 'tried': tried, 'err': '' if best else err, 'forms': len(fs), 'first': ferr if not best else [], 'occ': None if best else [[z[0], z[1], z[3][:50], z[4]] for z in (site.occ or [])] if 'site' in dir() else None, 'u': None if best else [x, y, [[z[0], z[1], z[3][:60]] for z in v['args']]], 'pre': None if best else c['text'][max(0, x - 40):y + 25]}, ensure_ascii=False) + '\n'); log.flush()
         w.send({'op': 'forget', 'i': c['i']})
     with ThreadPoolExecutor(int(os.environ.get('GOLF_CMDS', '3'))) as ex:
         for f in [ex.submit(one, z) for z in todo]:

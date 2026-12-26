@@ -20,4 +20,4 @@ unsafe def main (args : List String) : IO Unit := do
       let some v := c.value? (allowOpaque := true) | continue
       let out := go c.type v 0 #[] true
       if out.size > 0 && !c.name.isInternalDetail then
-        IO.println (Json.mkObj [("m", m.toString), ("n", c.name.toString), ("thm", c.isThm), ("un", Json.arr out)]).compress
+        IO.println (Json.mkObj [("m", m.toString), ("n", c.name.toString), ("thm", c matches .thmInfo _), ("un", Json.arr out)]).compress

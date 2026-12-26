@@ -1,7 +1,4 @@
 pkill -9 -x lean; pkill -9 -f "python3 -u"; sleep 1
-export PATH=$HOME/.elan/bin:$PATH; export GOLF_LOGS=$OUT/logs; mkdir -p $GOLF_LOGS $OUT/gd2; echo 'work/' > $OUT/gd2/.gitignore
-export GOLF_JOBS=6 GOLF_CMDS=3 GOLF_THREADS=4
-BN=$(tail -1 cmd.sh | awk '{print $3}')
-python3 -u full.py best | tail -3
-while read f; do timeout 9000 python3 -u gdrun.py $OUT/gd2 best 7000 $f; done < gd2$BN.txt
-# 1798292945 u
+export PATH=$HOME/.elan/bin:$PATH
+T=$PWD; cd $FLT_ROOT/proof-tokens && lake env lean --run $T/Unused.lean FLT > $OUT/unused.jsonl 2> $OUT/unused.err; wc -l $OUT/unused.jsonl; head -c 600 $OUT/unused.err
+# 1798293794 c
