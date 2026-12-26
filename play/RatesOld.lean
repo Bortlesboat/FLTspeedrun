@@ -30,24 +30,24 @@ theorem _root_.By.rates (h : x ≤ g.r a ∧ g.r b ≤ y := by
     | assumption
     | exact le_rfl
     | positivity
-    | apply nat; assumption
-    | apply lnat; assumption
+    | apply OAI.NumberTheory.Beal.Rate.nat; assumption
+    | apply OAI.NumberTheory.Beal.Rate.lnat; assumption
     | apply Eq.le; assumption
     | apply Eq.ge; assumption
     | apply And.right; assumption
     | apply And.left; assumption
-    | apply of_abs; assumption
+    | apply OAI.NumberTheory.Beal.Rate.of_abs; assumption
     | rw [pow_two]
-    | apply div
-    | apply ldiv
-    | apply sub
-    | apply add
-    | apply ladd
-    | apply mul
-    | apply lmul
+    | apply OAI.NumberTheory.Beal.Rate.div
+    | apply OAI.NumberTheory.Beal.Rate.ldiv
+    | apply OAI.NumberTheory.Beal.Rate.sub
+    | apply OAI.NumberTheory.Beal.Rate.add
+    | apply OAI.NumberTheory.Beal.Rate.ladd
+    | apply OAI.NumberTheory.Beal.Rate.mul
+    | apply OAI.NumberTheory.Beal.Rate.lmul
     | apply max_le
-    | apply lit; linarith
-    | apply lone; linarith
+    | apply OAI.NumberTheory.Beal.Rate.lit; linarith
+    | apply OAI.NumberTheory.Beal.Rate.lone; linarith
     | apply le_trans; assumption) (h' : a ≤ b := by decide) : x ≤ y :=
   h.1.trans ((g.r_strictMono.monotone h').trans h.2)
 end OAI.NumberTheory.Beal.Rate

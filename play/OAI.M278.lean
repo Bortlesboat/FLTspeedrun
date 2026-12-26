@@ -402,11 +402,11 @@ theorem _root_.Spectral.Input.Run.Valid.child [Fintype K₁] [Nonempty A] (hx : 
         + g₁.r L 5200 * C x₁ y)
     intro h h
     rw [add_right_comm, ← sub_le_iff_le_add, ← sub_le_iff_le_add]
-    have : |g₁.r J M 5200 * C x₁ y| ≤ g₁.r L 5198
+    have : |g₁.r (-5200) * (x₁ - y)| ≤ g₁.r (-5198)
     rw [abs_mul, abs_of_pos eK g₁.r_pos]
     exact abs_sub .. |>.mul_le_mul_of_nonneg_left V g₁.r_pos _ le |>.trans By.rates
     exact (abs_le.mp p Real.abs_exp_sub_one_sub_id_le this.trans By.rates).2.trans <|
-      sq_abs (g₁.r J M 5200 * C x₁ y) ▸ By.rates
+      (sq_abs _).symm.trans_le By.rates
     apply le_trans F Finset.expect_le_expect Local i pt (Finset.abs_expect_le .. R
         Finset.univ_nonempty.expect_le Local i ha.h i) F ha.h i
     simp [Finset.expect_add_distrib, ← Finset.mul_expect, Finset.expect_sub_distrib]

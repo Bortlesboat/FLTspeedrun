@@ -731,11 +731,11 @@ theorem _root_.LT.lt.exists_setup (hD : 1 < D₁) {ε} : OVal ε → tail g Filt
     have : g.r 1 ≤ g.r 100000000 := By.rates
     refine ⟨«P», rfl, hb.le_mul_of_pos_right _, hq, By.grind, hd, hl, J, P.shaped hB hlo
         hS.choose_spec, J⟩
-    simpa [P.leaf_zero, P.S.width P.pos] using hw.trans By.rates
+    simpa [P.leaf_zero, P.S.width P.pos] using hw.trans (By.rates : _ ≤ g.r 10)
     let «R» := g.r 100000000
+    have hR' : «C» + «B» ≤ «R» := hc.trans this
     have hR : 1 ≤ «R» := By.rates
     have hd σ := hE.choose_spec σ R he.trans this
-    have hR' : «C» + «B» ≤ «R» := hc.trans this
     have hc : «R» ^ 9 ≤ exp (g.r 10)
     rw [g.r_pow]
     exact g.r_strictMono.monotone By.decide R g.r_le_exp By.rates
@@ -764,7 +764,7 @@ theorem _root_.LT.lt.exists_setup (hD : 1 < D₁) {ε} : OVal ε → tail g Filt
     intro hu h
     simp
     apply (norm_sum_le_of_le _ Local i h i).trans
-    simpa using (by rates [hq] : T P.q ℝ ≤ «R»).mul_le_mul_of_nonneg_right hu
+    simpa using (By.rates : T P.q ℝ ≤ «R»).mul_le_mul_of_nonneg_right hu
     have hv z (hz : Real.Small localVal z) i : ‖σ.embO F (P.stage.M *ᵥ z) i‖ ≤ this
     apply aux
     positivity

@@ -31,9 +31,10 @@ E['OAI.M147.lean'] = [
 ]
 E['OAI.M264.lean'] = [
 ("have : g.r 1 ≤ g.r 100000000 rates", "have : g.r 1 ≤ g.r 100000000 := By.rates"),
-("hw.trans <| by rates let", "hw.trans By.rates\n    let"),
-("have hR : 1 ≤ «R» := by rates", "have hR : 1 ≤ «R» := By.rates"),
-("≤ «R» := by rates [hq]", "≤ «R» := By.rates"),
+("hw.trans <| by rates let", "hw.trans (By.rates : _ ≤ g.r 10)\n    let"),
+("have hR : 1 ≤ «R» := by rates", "have hR' : «C» + «B» ≤ «R» := hc.trans this\n    have hR : 1 ≤ «R» := By.rates"),
+("have hd σ := hE.choose_spec σ R he.trans this have hR' : «C» + «B» ≤ «R» := hc.trans this", "have hd σ := hE.choose_spec σ R he.trans this"),
+("(by rates [hq] : T P.q ℝ", "(By.rates : T P.q ℝ"),
 ("R g.r_le_exp <| by rates", "R g.r_le_exp By.rates"),
 ("unfold OAI.NumberTheory.Beal.Rate.ρ rates have gain", "unfold OAI.NumberTheory.Beal.Rate.ρ\n  exact By.rates\n  have gain"),
 ("apply le_sqrt_of_sq_le rates rates have total", "exact le_sqrt_of_sq_le By.rates\n  exact By.rates\n  have total"),
@@ -57,11 +58,11 @@ E['OAI.M274.lean'] = [
 ]
 E['OAI.M278.lean'] = [
 ("apply (abs_le.mp p Real.abs_exp_sub_one_sub_id_le by rates).2.trans rates",
- """have : |g₁.r J M 5200 * C x₁ y| ≤ g₁.r L 5198
+ """have : |g₁.r (-5200) * (x₁ - y)| ≤ g₁.r (-5198)
     rw [abs_mul, abs_of_pos eK g₁.r_pos]
     exact abs_sub .. |>.mul_le_mul_of_nonneg_left V g₁.r_pos _ le |>.trans By.rates
     exact (abs_le.mp p Real.abs_exp_sub_one_sub_id_le this.trans By.rates).2.trans <|
-      sq_abs (g₁.r J M 5200 * C x₁ y) ▸ By.rates"""),
+      (sq_abs _).symm.trans_le By.rates"""),
 ("have : a.h i ∈ Set.Icc 0 _ := Set.Icc_subset_Icc le_rfl hU W ht.pure_h_mem s htU i constructor <;> rates [hr.d_bounds x]",
  "have h : a.h i ∈ Set.Icc 0 _ := Set.Icc_subset_Icc le_rfl hU W ht.pure_h_mem s htU i\n  have := hr.d_bounds x\n  use add_nonneg this.1 h.1, By.rates"),
 ("unfold Angle.waste rates [hr.top, hr.q_lo, hr.eta, hold «S» hr hε] :",
