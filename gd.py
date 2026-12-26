@@ -296,7 +296,7 @@ class Command:
             else:
                 if t.split(".")[0] in inside: continue
                 h = t
-            if x[3] in ("Sort", "") and not x[4] and x[2] == "": pass
+            if x[2] in self.c["consts"]: continue       # the statement itself
             if h not in out: out.append(h)
         return out
 

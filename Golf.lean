@@ -409,15 +409,15 @@ def searchJson (t0 : Nat) (r : Except String (Array String)) : IO Json := do
   | .ok a => return Json.mkObj [("ok", decide (a.size > 0)), ("ms", ms), ("terms", toJson a)]
   | .error e => return Json.mkObj [("ok", false), ("ms", ms), ("err", (e.take 160).toString)]
 
-def searchStep (s : Step) (hb : Nat) : IO Json := do
+def searchStep (env : Environment) (s : Step) (hb : Nat) : IO Json := do
   let t0 ← IO.monoMsNow
   let some g := s.ti.goalsBefore.head? | return fail 0 "no goal"
-  searchJson t0 (← within s.ci s.ti.mctxBefore {} hb <| g.withContext do
+  searchJson t0 (← within { s.ci with env } s.ti.mctxBefore {} hb <| g.withContext do
     searchGoal (← Meta.mkFreshExprSyntheticOpaqueMVar (← instantiateMVars (← g.getType))).mvarId!)
 
-def searchTerm (t : TNode) (hb : Nat) : IO Json := do
+def searchTerm (env : Environment) (t : TNode) (hb : Nat) : IO Json := do
   let t0 ← IO.monoMsNow
-  searchJson t0 (← within t.ci t.ci.mctx t.ti.lctx hb do searchGoal (← goalOf t))
+  searchJson t0 (← within { t.ci with env } t.ci.mctx t.ti.lctx hb do searchGoal (← goalOf t))
 
 def stepsJson (steps : Array Step) : Json := Id.run do
   let mut ids : Std.HashMap Name Nat := {}
@@ -613,13 +613,14 @@ unsafe def main (args : List String) : IO Unit := do
         termClose t text (nat "hb")
     | "search" =>
       let r := (← recs.get).getD (nat "i") {}
+      let some c := f.cmds[nat "i"]? | say (Json.mkObj [("id", nat "id"), ("ok", false)]); continue
       bg (nat "id") do
         if nat "term" == 1 then
           let some t := r.terms[nat "s"]? | return fail 0 "no term"
-          searchTerm t (nat "hb")
+          searchTerm c.before.env t (nat "hb")
         else
           let some s := r.steps[nat "s"]? | return fail 0 "no step"
-          searchStep s (nat "hb")
+          searchStep c.before.env s (nat "hb")
     | "try" =>
       let i := nat "i"
       let some c := f.cmds[i]? | continue
