@@ -9,3 +9,5 @@ OAI/M178.lean SD done 38 of 38 needs 27 with a stand-in 3 {'tests': 473} 1716s
 OAI/NumberTheory/Transcendence/Schanuel/TensorHeight/Signs.lean loaded 45 s 298 commands, errors 0
 lemmas in sight 176 switchable 176 commands 64 46s []
 OAI/NumberTheory/Transcendence/Schanuel/TensorHeight/Signs.lean SD done 64 of 64 needs 18 with a stand-in 2 {'tests': 351} 212s
+OAI/NumberTheory/Beal/SpectralBound/Inequality.lean loaded 56 s 49 commands, errors 0
+lemmas in sight 392 switchable 392 commands 5 56s []
