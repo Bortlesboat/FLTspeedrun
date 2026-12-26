@@ -1,16 +1,4 @@
-!! 336 `simp` made no progress
-!! 337 `simp` made no progress
-!! 351 Type mismatch: After simplification, term
-  inv_le_of_inv_le₀ h h'
- has type
-  (g.r 1)⁻¹ ≤ x
-but is expected to have type
-  g.r (-1) ≤ x
-!! 358 linarith failed to find a contradiction || ⊢ False failed
-!! 370 `simp` made no progress
-!! 374 could not synthesize default value for parameter 'h' using tactics
-!! 374 Tactic `assumption` failed || ⊢ g.r 0 ≤ x
 
-real	0m5.893s
-user	0m6.129s
-sys	0m1.499s
+real	0m5.398s
+user	0m5.522s
+sys	0m1.469s
