@@ -19,3 +19,4 @@ OAI/NumberTheory/Beal/JetBounds/Aligned.lean memory 5.5 free 9.2 hung 0 at 1597s
 OAI/NumberTheory/Beal/JetBounds/Aligned.lean memory 5.5 free 9.3 hung 0 at 1717s
 OAI/NumberTheory/Beal/JetBounds/Aligned.lean 20/176 commands 4405 -> 4289 (116) 1788s {'span': 63, 'proof': 25, 'drop step': 9, 'header': 4, 'hint apply': 4, 'this': 2, 'hint simpa': 3, 'close ac_rfl': 3, 'hint exact': 3}
 OAI/NumberTheory/Beal/JetBounds/Aligned.lean memory 5.5 free 9.3 hung 0 at 1837s
+OAI/NumberTheory/Beal/JetBounds/Aligned.lean memory 5.5 free 9.3 hung 0 at 1957s
