@@ -20,3 +20,4 @@ OAI/NumberTheory/Beal/Profile/ProductBinary.lean memory 4.2 free 10.7 hung 0 at 
 OAI/NumberTheory/Beal/Profile/ProductBinary.lean 20/70 commands 4469 -> 4359 (110) 1784s {'drop step': 8, 'proof': 53, 'span': 80, 'close simp_all': 11, 'close simpa': 4, 'close grind': 12, 'this': 1}
 OAI/NumberTheory/Beal/Profile/ProductBinary.lean memory 4.2 free 10.7 hung 0 at 1829s
 OAI/NumberTheory/Beal/Profile/ProductBinary.lean 30/70 commands 4981 -> 4869 (112) 1865s {'drop step': 8, 'proof': 53, 'span': 80, 'close simp_all': 11, 'close simpa': 4, 'close grind': 12, 'this': 1, 'header': 2}
+OAI/NumberTheory/Beal/Profile/ProductBinary.lean 40/70 commands 5323 -> 5204 (119) 1906s {'drop step': 8, 'proof': 54, 'span': 80, 'close simp_all': 11, 'close simpa': 4, 'close grind': 12, 'this': 1, 'header': 8}
