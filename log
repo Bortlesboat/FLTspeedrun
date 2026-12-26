@@ -1,2 +1,18 @@
 pkill: killing pid 869 failed: Operation not permitted
 pkill: killing pid 1138 failed: Operation not permitted
+OAI/M86.lean: loaded in 47s, 473 commands, errors 0
+OAI/M86.lean memory 2.3 free 12.9 hung 0 at 51s
+trouble ['PowerPrice.expect_pen_le'] /mnt/w/cmd/mv.py", line 348, in block
+    try: self.step(q, i)
+         ^^^^^^^^^^^^^^^
+  File "/mnt/w/cmd/mv.py", line 372, in step
+    try: f(q, i)
+         ^^^^^^^
+  File "/mnt/w/cmd/mv.py", line 385, in join
+    (ka, la), (kb, lb) = loc(tx), loc(ty)
+                         ^^^^^^^
+  File "/mnt/w/cmd/mv.py", line 384, in loc
+    def loc(t): k = len(t) - 1 - t[::-1].index(']'); return k, [z for z in t[k + 1:]]
+                                 ^^^^^^^^^^^^^^^^^^
+ValueError: ']' is not in list
+
