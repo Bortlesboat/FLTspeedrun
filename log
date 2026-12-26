@@ -30,3 +30,28 @@ but is e
 has type
   A.Sorted j✝
 of sort `Pr
+OAI/M208.lean decls 110 ok 103 model-bad 0 tries 3 dropped-type tokens 200 load 44s work 0s
+     5 prefix
+     1 expand: #:# Type mismatch
+  g.f ?m.#
+has type
+  Profile.Shape.X ?m.# ?m.#
+but is expected 
+     1 expand: #:# Type mismatch
+  g.f
+has type
+  Profile.Shape.X ?m.# ?m.# →+ Profile.Shape.X ?m
+OAI/NumberTheory/Transcendence/Tensor/WireGeometry/Comparison.lean decls 128 ok 125 model-bad 0 tries 27 dropped-type tokens 108 load 54s work 9s
+     1 expand: #:# Application type mismatch: The argument
+  ι
+has type
+  Fintype ι✝
+of sort `Typ
+     1 expand: #:# Application type mismatch: The argument
+  b
+has type
+  Schanuel.Cube.Batch.Cel
+     1 expand: #:# Application type mismatch: The argument
+  «E»
+has type
+  PseudoMetricSpace «X»
