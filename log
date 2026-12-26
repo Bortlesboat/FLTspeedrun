@@ -1,26 +1,2 @@
 pkill: killing pid 1069 failed: Operation not permitted
 pkill: killing pid 1499 failed: Operation not permitted
-OAI/M86.lean: loaded in 55s, 473 commands, errors 0
-OAI/M86.lean memory 2.2 free 12.8 hung 0 at 59s
-OAI/M86.lean memory 2.3 free 12.7 hung 0 at 179s
-HIT 16 -> 11 340ms Cone.PriceModel.bodyTaps.congr_simp :: rw [← Finset.singleton_union] ;   grind [ Cone.PriceModel.Body.taps_union, Cone.PriceModel.Body.taps_singleton] <= rename_i h ih rw [h.sum_insert, ← Finset.singleton_union, Cone.PriceModel.Body.taps_union, Cone.PriceModel.Body.taps_singleton, ih]
-HIT 20 -> 12 284ms Cone.PriceModel.bodyTaps.congr_simp :: simp_all [Cone.PriceModel.bodyTaps, Cone.PriceModel.Body.slide_sum, add_smul, SemigroupAction.mul_smul, Plane.slide_tap] <= rw [← Cone.PriceModel.bodyTaps, hh] simp refine Cone.PriceModel.Body.slide_sum _ J simp_all [add_smul, SemigroupAction.mul_smul, Plane.slide_tap]
-OAI/M86.lean memory 2.3 free 12.7 hung 0 at 299s
-HIT 19 -> 12 226ms Finset.Nonempty.width_tail_sub :: simpa [ Cone.width_eq_integral_add, Finset.image_union, Real.proofTail, Cone.Proof.neg_smul, add_sub_add_comm] <= simp at this apply this.congr intro simp only [Cone.width_eq_integral_add, Finset.image_union, Real.proofTail, Cone.Proof.neg_smul, add_sub_add_comm]
-OAI/M86.lean memory 2.3 free 12.6 hung 0 at 419s
-HIT 7 -> 4 1380ms Cone.PriceModel.cost_taps :: simp [sub_mul] <= simp only [sub_mul,Finset.sum_sub_distrib]
-HIT 24 -> 16 623ms Finset.Nonempty.width_tail_sub :: grind [Cone.Sector.mem_iff, Real.proofHigh, lt_max_iff, mul_neg_iff, Cone.Proof.top_both, mul_pos_iff_of_pos_right, Real.xpos] <= simp only [Cone.Proof.top_both .., Cone.Sector.mem_iff, Real.proofHigh, max_lt_iff, lt_max_iff, mul_pos_iff_of_pos_right eK Real.xpos, mul_neg_iff] grind [Real.
-HIT 5 -> 4 129ms Finset.Nonempty.width_tail_sub :: simpa [Cone.Proof.top_both] <= simp [Cone.Proof.top_both ..]
-OAI/M86.lean memory 2.3 free 12.7 hung 0 at 539s
-OAI/M86.lean 10/51 commands 1512 -> 1480 (32) 565s {'deep rw': 5, 'deep simp_all': 8, 'deep simp': 3, 'deep simpa': 8, 'deep grind': 8}
-HIT 16 -> 1 3ms Function.rawLabel.congr_simp :: simp <= simp [TensorPrice.Price.width] exact congrArg names r «p» TensorPrice.Raw.obj <| by simp [Function.layoutShared]
-HIT 6 -> 2 134ms Cone.Proof.neg_smul :: ext ;   simp <= simp [Finset.image_image, Function.comp_def]
-OAI/M86.lean 20/51 commands 1980 -> 1944 (36) 588s {'deep rw': 5, 'deep simp_all': 8, 'deep simp': 3, 'deep simpa': 8, 'deep grind': 8, 'deep ext': 4}
-HIT 19 -> 18 998ms Cone.Costs.drift_mix :: simp_all [Cone.Env.drift, Cone.Rows.drift, Cone.Sector.dot_add, Cone.Sector.dot_smul, add_mul, mul_assoc, Finset.sum_add_distrib, Finset.mul_sum] <= simp only [Cone.Env.drift, Cone.Rows.drift, Cone.Sector.dot_add, Cone.Sector.dot_smul, add_mul, mul_assoc, Finset.sum_add_distrib,Finset.mul_sum]
-OAI/M86.lean 30/51 commands 2314 -> 2277 (37) 630s {'deep rw': 5, 'deep simp_all': 9, 'deep simp': 3, 'deep simpa': 8, 'deep grind': 8, 'deep ext': 4}
-HIT 6 -> 2 28ms Cone.PriceModel.Body.FrameLE.comap :: simp ;   tauto <= simpa using h _ s hs
-OAI/M86.lean 40/51 commands 2523 -> 2482 (41) 632s {'deep rw': 5, 'deep simp_all': 9, 'deep simp': 7, 'deep simpa': 8, 'deep grind': 8, 'deep ext': 4}
-HIT 6 -> 4 59ms Tensor.bits_eq :: simp [bits] <= rw [bits, Nat.card_eq_fintype_card]
-OAI/M86.lean memory 2.3 free 12.7 hung 0 at 659s
-OAI/M86.lean 50/51 commands 2711 -> 2668 (43) 662s {'deep rw': 5, 'deep simp_all': 9, 'deep simp': 9, 'deep simpa': 8, 'deep grind': 8, 'deep ext': 4}
-OAI/M86.lean memory 2.3 free 12.7 hung 0 at 779s
