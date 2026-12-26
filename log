@@ -85,3 +85,4 @@ OAI/M203.lean searched 46 of 46 commands: 5650 -> 5548 (102) in 3183s gain {'spa
 OAI/M203.lean part 0 of 1 finished
 OAI/NumberTheory/Beal/Angle/Small.lean: loaded in 17s, 3 commands, errors 0
 OAI/NumberTheory/Beal/Angle/Small.lean memory 2.2 free 12.9 hung 0 at 21s
+OAI/NumberTheory/Beal/Angle/Small.lean memory 4.1 free 11.0 hung 0 at 141s
