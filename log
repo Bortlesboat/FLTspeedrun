@@ -1,3 +1,14 @@
 real	0m5.102s
 user	0m3.789s
 sys	0m1.531s
+!! 2378 could not synthesize default value for parameter 'h' using tactics
+!! 2378 (deterministic) timeout at `whnf`, maximum number of heartbeats (1600000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+!! 2329 (deterministic) timeout at `whnf`, maximum number of heartbeats (1600000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
