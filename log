@@ -55,3 +55,10 @@ OAI/NumberTheory/Transcendence/Shared/SpectralBooks/Fermion.lean: loaded in 30s,
 OAI/NumberTheory/Transcendence/Shared/SpectralBooks/Fermion.lean memory 2.2 free 12.6 hung 0 at 34s
 OAI/NumberTheory/Transcendence/Shared/SpectralBooks/Fermion.lean 10/98 commands 2366 -> 2360 (6) 60s {'fold typed': 5, 'this': 1, 'fold plain': 4}
 OAI/NumberTheory/Transcendence/Shared/SpectralBooks/Fermion.lean 20/98 commands 3492 -> 3479 (13) 72s {'fold typed': 5, 'this': 1, 'fold plain': 7}
+OAI/NumberTheory/Transcendence/Shared/SpectralBooks/Fermion.lean 30/98 commands 4101 -> 4085 (16) 73s {'fold typed': 5, 'this': 1, 'fold plain': 7, 'join': 1, 'by exact': 2}
+OAI/NumberTheory/Transcendence/Shared/SpectralBooks/Fermion.lean 40/98 commands 4497 -> 4481 (16) 74s {'fold typed': 5, 'this': 1, 'fold plain': 7, 'join': 1, 'by exact': 2, 'pattern let': 4}
+OAI/NumberTheory/Transcendence/Shared/SpectralBooks/Fermion.lean 50/98 commands 4806 -> 4790 (16) 74s {'fold typed': 5, 'this': 1, 'fold plain': 7, 'join': 1, 'by exact': 2, 'pattern let': 4}
+OAI/NumberTheory/Transcendence/Shared/SpectralBooks/Fermion.lean 60/98 commands 4984 -> 4968 (16) 74s {'fold typed': 5, 'this': 1, 'fold plain': 7, 'join': 1, 'by exact': 2, 'pattern let': 4}
+OAI/NumberTheory/Transcendence/Shared/SpectralBooks/Fermion.lean 70/98 commands 5167 -> 5151 (16) 74s {'fold typed': 5, 'this': 1, 'fold plain': 7, 'join': 1, 'by exact': 2, 'pattern let': 4}
+OAI/NumberTheory/Transcendence/Shared/SpectralBooks/Fermion.lean 80/98 commands 5310 -> 5294 (16) 74s {'fold typed': 5, 'this': 1, 'fold plain': 7, 'join': 1, 'by exact': 2, 'pattern let': 4}
+OAI/NumberTheory/Transcendence/Shared/SpectralBooks/Fermion.lean 90/98 commands 5419 -> 5403 (16) 75s {'fold typed': 5, 'this': 1, 'fold plain': 7, 'join': 1, 'by exact': 2, 'pattern let': 4}
