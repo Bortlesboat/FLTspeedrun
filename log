@@ -8,3 +8,4 @@ HIT 20 -> 12 284ms Cone.PriceModel.bodyTaps.congr_simp :: simp_all [Cone.PriceMo
 OAI/M86.lean memory 2.3 free 12.7 hung 0 at 299s
 HIT 19 -> 12 226ms Finset.Nonempty.width_tail_sub :: simpa [ Cone.width_eq_integral_add, Finset.image_union, Real.proofTail, Cone.Proof.neg_smul, add_sub_add_comm] <= simp at this apply this.congr intro simp only [Cone.width_eq_integral_add, Finset.image_union, Real.proofTail, Cone.Proof.neg_smul, add_sub_add_comm]
 OAI/M86.lean memory 2.3 free 12.6 hung 0 at 419s
+HIT 7 -> 4 1380ms Cone.PriceModel.cost_taps :: simp [sub_mul] <= simp only [sub_mul,Finset.sum_sub_distrib]
