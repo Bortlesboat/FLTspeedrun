@@ -1,35 +1,127 @@
 pkill: killing pid 874 failed: Operation not permitted
 pkill: killing pid 1204 failed: Operation not permitted
-OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Arch.lean: loaded in 30s, 799 commands, errors 0
-OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Arch.lean memory 2.9 free 12.2 hung 0 at 34s
-OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Arch.lean memory 4.9 free 9.5 hung 0 at 154s
-OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Arch.lean 10/247 commands 947 -> 944 (3) 169s {'proof': 2, 'span': 1}
-OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Arch.lean 20/247 commands 1471 -> 1468 (3) 218s {'proof': 2, 'span': 1}
-OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Arch.lean 30/247 commands 1898 -> 1886 (12) 269s {'proof': 3, 'span': 1, 'hint simp': 8}
-OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Arch.lean memory 4.9 free 9.5 hung 0 at 274s
-OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Arch.lean 40/247 commands 2341 -> 2323 (18) 312s {'proof': 7, 'span': 1, 'hint simp': 8, 'header': 6}
-OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Arch.lean 50/247 commands 2757 -> 2721 (36) 363s {'proof': 7, 'span': 4, 'hint simp': 8, 'header': 13, 'header proof': 7, 'drop step': 2}
-OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Arch.lean memory 4.9 free 9.5 hung 0 at 394s
-OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Arch.lean 60/247 commands 3142 -> 3086 (56) 399s {'proof': 7, 'span': 4, 'hint simp': 8, 'header': 22, 'header proof': 13, 'drop step': 2}
-OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Arch.lean 70/247 commands 3442 -> 3379 (63) 413s {'proof': 7, 'span': 4, 'hint simp': 8, 'header': 29, 'header proof': 13, 'drop step': 2}
-OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Arch.lean 80/247 commands 3687 -> 3623 (64) 436s {'proof': 7, 'span': 4, 'hint simp': 8, 'header': 29, 'header proof': 13, 'drop step': 2, 'hint exact': 1}
-OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Arch.lean 90/247 commands 3970 -> 3897 (73) 460s {'proof': 8, 'span': 5, 'hint simp': 8, 'header': 34, 'header proof': 15, 'drop step': 2, 'hint exact': 1}
-OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Arch.lean 100/247 commands 4217 -> 4138 (79) 479s {'proof': 8, 'span': 5, 'hint simp': 8, 'header': 36, 'header proof': 19, 'drop step': 2, 'hint exact': 1}
-OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Arch.lean 110/247 commands 4482 -> 4389 (93) 510s {'proof': 8, 'span': 5, 'hint simp': 8, 'header': 45, 'header proof': 23, 'drop step': 2, 'hint exact': 1, 'hint grind': 1}
-OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Arch.lean memory 4.9 free 9.5 hung 0 at 514s
-OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Arch.lean 120/247 commands 4733 -> 4632 (101) 530s {'proof': 8, 'span': 5, 'hint simp': 8, 'header': 51, 'header proof': 25, 'drop step': 2, 'hint exact': 1, 'hint grind': 1}
-OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Arch.lean 130/247 commands 4927 -> 4818 (109) 537s {'proof': 8, 'span': 5, 'hint simp': 8, 'header': 54, 'header proof': 30, 'drop step': 2, 'hint exact': 1, 'hint grind': 1}
-OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Arch.lean 140/247 commands 5153 -> 5044 (109) 555s {'proof': 8, 'span': 5, 'hint simp': 8, 'header': 54, 'header proof': 30, 'drop step': 2, 'hint exact': 1, 'hint grind': 1}
-OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Arch.lean 150/247 commands 5334 -> 5216 (118) 562s {'proof': 8, 'span': 5, 'hint simp': 8, 'header': 56, 'header proof': 37, 'drop step': 2, 'hint exact': 1, 'hint grind': 1, 'hint simp_all': 4}
-OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Arch.lean 160/247 commands 5535 -> 5399 (136) 574s {'proof': 8, 'span': 5, 'hint simp': 8, 'header': 70, 'header proof': 37, 'drop step': 2, 'hint exact': 1, 'hint grind': 1, 'hint simp_all': 4}
-OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Arch.lean 170/247 commands 5708 -> 5566 (142) 583s {'proof': 8, 'span': 5, 'hint simp': 8, 'header': 76, 'header proof': 37, 'drop step': 2, 'hint exact': 1, 'hint grind': 1, 'hint simp_all': 4}
-OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Arch.lean 180/247 commands 5883 -> 5730 (153) 593s {'proof': 8, 'span': 5, 'hint simp': 8, 'header': 87, 'header proof': 37, 'drop step': 2, 'hint exact': 1, 'hint grind': 1, 'hint simp_all': 4}
-OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Arch.lean 190/247 commands 6030 -> 5869 (161) 596s {'proof': 8, 'span': 5, 'hint simp': 8, 'header': 95, 'header proof': 37, 'drop step': 2, 'hint exact': 1, 'hint grind': 1, 'hint simp_all': 4}
-OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Arch.lean 200/247 commands 6182 -> 6021 (161) 610s {'proof': 8, 'span': 5, 'hint simp': 8, 'header': 95, 'header proof': 37, 'drop step': 2, 'hint exact': 1, 'hint grind': 1, 'hint simp_all': 4}
-OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Arch.lean 210/247 commands 6320 -> 6156 (164) 615s {'proof': 8, 'span': 5, 'hint simp': 8, 'header': 98, 'header proof': 37, 'drop step': 2, 'hint exact': 1, 'hint grind': 1, 'hint simp_all': 4}
-OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Arch.lean 220/247 commands 6444 -> 6280 (164) 618s {'proof': 8, 'span': 5, 'hint simp': 8, 'header': 101, 'header proof': 37, 'drop step': 2, 'hint exact': 1, 'hint grind': 1, 'hint simp_all': 4}
-OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Arch.lean 230/247 commands 6563 -> 6393 (170) 621s {'proof': 8, 'span': 5, 'hint simp': 8, 'header': 104, 'header proof': 37, 'drop step': 2, 'hint exact': 1, 'hint grind': 1, 'hint simp_all': 4}
-OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Arch.lean 240/247 commands 6670 -> 6500 (170) 622s {'proof': 8, 'span': 5, 'hint simp': 8, 'header': 104, 'header proof': 37, 'drop step': 2, 'hint exact': 1, 'hint grind': 1, 'hint simp_all': 4}
-OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Arch.lean searched 247 of 247 commands: 6717 -> 6545 (172) in 622s gain {'proof': 8, 'span': 5, 'hint simp': 8, 'header': 106, 'header proof': 37, 'drop step': 2, 'hint exact': 1, 'hint grind': 1, 'hint simp_all': 4} undone {'hint apply': 1, 'span': 5, 'close simp_all': 9, 'close simpa': 3, 'close norm_num': 1, 'proof': 1, 'hint intro': 1, 'close simp': 5, 'hint simp_all': 1, 'close infer_instance': 2}
-    {'local': 20939, 'local ms': 449328, 'search': 241, 'search ms': 594911, 's closers': 931, 'span ok': 220, 'span': 55731, 's spans': 111, 'tclose': 4719, 'tclose ms': 146617, 's proofs': 81, 's drop': 14, 'span full no': 160, 'full': 47417, 'full ms': 1757089, 's header': 603, 'undone': 29, 'proof hit': 25, 'header unusable': 15, 'item unusable': 3, 'search hit': 2}
-OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Arch.lean part 1 of 2 finished
+
+real	0m4.002s
+user	0m2.277s
+sys	0m1.350s
+== OAI.M278.lean
+OAI.M278.lean:101:0: warning: Definition `Calibration.Tree.Frame.card_slots_le` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+OAI.M278.lean:128:0: warning: Definition `Calibration.Tree.Frame.active_const` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+OAI.M278.lean:140:0: warning: Definition `Calibration.Tree.Frame.sound_erase` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+OAI.M278.lean:327:0: warning: Definition `Spectral.Input.Run.q_pos` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+OAI.M278.lean:348:0: warning: Definition `Spectral.Input.Run.Valid.band_len` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+OAI.M278.lean:405:43: error: Invalid `⟨...⟩` notation: The expected type `ℤ` has more than one constructor
+
+Note: This notation can only be used when the expected type is an inductive type with a single constructor
+OAI.M278.lean:408:54: error(lean.unknownIdentifier): Unknown identifier `this.trans`
+OAI.M278.lean:409:6: error: invalid `▸` notation, the equality
+  sq_abs (g₁.r (-5200) * (x₁ - y))
+has type 
+  |g₁.r (-5200) * (x₁ - y)| ^ 2 = (g₁.r (-5200) * (x₁ - y)) ^ 2
+but neither side of the equality is mentioned in the type
+  ?m.912 ≤ ?m.913
+OAI.M278.lean:409:40: error: could not synthesize default value for parameter 'h'' using tactics
+OAI.M278.lean:409:40: error: Expected type must not contain metavariables
+  1 ≤ ?m.915
+OAI.M278.lean:588:0: warning: Definition `Spectral.Input.xi_ne` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+OAI.M278.lean:793:29: error: could not synthesize default value for parameter 'h' using tactics
+OAI.M278.lean:793:29: error: unsolved goals
+case left
+A₁ : Type
+inst✝⁵ : NFld A₁
+inst✝⁴ : IsGalois ℚ A₁
+inst✝³ : Profiles
+inst✝² : JetAPI A₁
+O : WindowPrice.System A₁
+s : Spectral.Input A₁
+v : FinPlace A₁
+y : Fin 2
+hv : s.taperAux v y
+g : OAI.NumberTheory.Beal.Rate
+hold :
+  ∀ {q : ℕ} {A : Type} [inst : Fintype A] [Nonempty A] («S» : s.State q A) {ε : ℝ},
+    «S».Regular g ε → ε ≤ 1 → «S».κ * Cone.Env.Test.fee «S».oldMarks / «S».denom ≤ g.r (-10000000)
+hw : g.r (-1) ≤ v.place.weight
+he : Module.finrank ℚ A₁ ≤ g.n 1
+hlen : s.band.len ≤ g.r 1
+D : ℕ
+hD : D ≠ 0
+hp : ↑v.resPrime ∣ D
+q : ℕ
+A : Type
+inst✝¹ : Fintype A
+inst✝ : Nonempty A
+S : s.State q A
+ε U t : ℝ
+hε : ε ≤ 1
+hr : «S».Regular g ε
+hδ : ∃ n, ↑D ∣ «S».P.stage.δ ^ n
+ht : 0 ≤ t
+htU : t ≤ U
+hU : U ≤ g.r 12000
+a : Nat.Act A₁ s.m := ⋯
+H : ℝ := ⋯
+N : ℕ := ⋯
+this✝ : NeZero (D ^ 2) := ⋯
+x : A
+i : s.m.calibrationLetter
+h : a.h i ∈ Set.Icc 0 (g.r 12000)
+this : «S».d x ∈ Set.Icc 0 (g.r 12000)
+⊢ «S».d x + a.h i ≤ g.r ?m.567
+OAI.M278.lean:793:29: error: could not synthesize default value for parameter 'h'' using tactics
+OAI.M278.lean:793:29: error: Expected type must not contain metavariables
+  ?m.567 ≤ 500000
+OAI.M278.lean:897:33: error(lean.unknownIdentifier): Unknown identifier `hd`
+OAI.M278.lean:947:82: error(lean.unknownIdentifier): Unknown identifier `hd`
+OAI.M278.lean:1003:10: error: could not synthesize default value for parameter 'h' using tactics
+OAI.M278.lean:1003:10: error: unsolved goals
+case left
+A₁ : Type
+inst✝⁵ : NFld A₁
+inst✝⁴ : IsGalois ℚ A₁
+inst✝³ : Profiles
+inst✝² : JetAPI A₁
+O : WindowPrice.System A₁
+s : Spectral.Input A₁
+v : FinPlace A₁
+y : Fin 2
+hv : s.taperAux v y
+g : OAI.NumberTheory.Beal.Rate
+hold :
+  ∀ {q : ℕ} {A : Type} [inst : Fintype A] [Nonempty A] («S» : s.State q A) {ε : ℝ},
+    «S».Regular g ε → ε ≤ 1 → «S».κ * Cone.Env.Test.fee «S».oldMarks / «S».denom ≤ g.r (-10000000)
+hw : g.r (-1) ≤ v.place.weight
+he : Module.finrank ℚ A₁ ≤ g.n 1
+hlen : s.band.len ≤ g.r 1
+D : ℕ
+hD : D ≠ 0
+hp : ↑v.resPrime ∣ D
+q : ℕ
+A : Type
+inst✝¹ : Fintype A
+inst✝ : Nonempty A
+S : s.State q A
+ε U t : ℝ
+hε : ε ≤ 1
+hδ : ∃ n, ↑D ∣ «S».P.stage.δ ^ n
+ht : 0 ≤ t
+htU : t ≤ U
+hU : U ≤ g.r 12000
+a : Nat.Act A₁ s.m := s.actPure U t
+H : ℝ := g.r 500000
+N : ℕ := D ^ 2
+this✝⁴ : NeZero (D ^ 2) := { out := pow_ne_zero 2 hD }
+x : A
+i : s.m.calibrationLetter
