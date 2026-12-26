@@ -68,3 +68,4 @@ OAI/M83.lean searched 186 of 186 commands: 6372 -> 6158 (214) in 1412s gain {'cl
 OAI/M83.lean part 0 of 1 finished
 OAI/NumberTheory/Beal/Mean/Refine.lean: loaded in 26s, 35 commands, errors 0
 OAI/NumberTheory/Beal/Mean/Refine.lean memory 2.4 free 12.6 hung 0 at 30s
+OAI/NumberTheory/Beal/Mean/Refine.lean memory 5.6 free 8.9 hung 0 at 150s
