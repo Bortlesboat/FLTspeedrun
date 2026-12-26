@@ -16,3 +16,7 @@ OAI/M41.lean 10/62 commands 1309 -> 1276 (33) 1349s {'span': 51, 'proof': 12, 'd
 OAI/M41.lean memory 4.3 free 10.8 hung 0 at 1405s
 OAI/M41.lean 20/62 commands 1656 -> 1599 (57) 1473s {'span': 51, 'proof': 12, 'drop step': 6, 'header': 11, 'close grind': 24}
 OAI/M41.lean 30/62 commands 1888 -> 1831 (57) 1509s {'span': 51, 'proof': 12, 'drop step': 6, 'header': 11, 'close grind': 24}
+OAI/M41.lean 40/62 commands 2042 -> 1985 (57) 1520s {'span': 51, 'proof': 12, 'drop step': 6, 'header': 11, 'close grind': 24}
+OAI/M41.lean memory 4.3 free 10.7 hung 0 at 1525s
+OAI/M41.lean 50/62 commands 2182 -> 2124 (58) 1536s {'span': 51, 'proof': 12, 'drop step': 6, 'header': 12, 'close grind': 24}
+OAI/M41.lean 60/62 commands 2276 -> 2218 (58) 1541s {'span': 51, 'proof': 12, 'drop step': 6, 'header': 12, 'close grind': 24}
