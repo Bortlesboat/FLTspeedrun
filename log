@@ -61,3 +61,6 @@ OAI/M38.lean memory 5.9 free 9.0 hung 0 at 5707s
 OAI/M38.lean memory 5.9 free 9.0 hung 0 at 5827s
 OAI/M38.lean memory 5.9 free 9.0 hung 0 at 5947s
 OAI/M38.lean memory 5.9 free 9.0 hung 0 at 6067s
+OAI/M38.lean searched 95 of 95 commands: 6768 -> 6565 (203) in 6086s gain {'close ac_rfl': 6, 'hint grind': 18, 'close tauto': 2, 'span': 91, 'proof': 43, 'close grind': 3, 'drop step': 21, 'header': 8, 'hint simp_all': 8, 'header proof': 1, 'this': 1} undone {'span': 18}
+    {'local': 90105, 'local ms': 12012876, 'search': 803, 'search ms': 3136755, 's closers': 7042, 'span ok': 244, 'span': 63392, 's spans': 1566, 's proofs': 2351, 's drop': 181, 'span full no': 121, 'tclose': 10252, 'tclose ms': 3170479, 'time': 23, 'proof hit': 23, 'item unusable': 10, 'full': 13594, 'full ms': 3564499, 's header': 535, 'undone': 18}
+OAI/M38.lean part 0 of 1 finished
