@@ -657,7 +657,7 @@ theorem _root_.Cone.Env.Mux.Schedule.Run.cost_lower [Bose] :
     have : OVal s := this
     let d i := v.resPrime.seedLoss h F R.b i <| s / «L».b i
     erw [FinPlace.ScaledModel.win_hinge this,
-      ← Ultrafilter.Series.Read.pack_read (A := Local i a.val.atom w Real.Seed R.b i) (f := names i
+      ← Ultrafilter.Series.Read.pack_read (A₁ := Local i a.val.atom w Real.Seed R.b i) (f := names i
           «k» x V «L».lab i red «k» w R.σ x.value R.F) _ By.simp,
       ← add_zero eK Ultrafilter.Series.Read.cost, ← (by
       rw [Ultrafilter.Asymptotic.pack_const]

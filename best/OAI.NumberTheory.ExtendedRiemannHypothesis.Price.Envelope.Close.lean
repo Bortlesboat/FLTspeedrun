@@ -93,7 +93,7 @@ structure _root_.Plane.Mask a b c I «p» where
   bound {«K» : Type} [Field «K»] [CharZero «K»] {«X»} [Finite «X»] [Nonempty «X»]
     {«L» } {h₁ «u» h₂ v g : «X» → I}
       : «L».At a h₁ → «L».At a «u» → «L».At b h₂ → «L».At b v → «L».At c g → Layout.ProfileBound
-          («K» :=
+          (κ :=
           «K») «L»
           (ν x if test F h₁ x F «u» x F h₂ x F v x <| g x then 1 else 0) «p»
 abbrev _root_.Plane.capOutput s a b I := Finset.sh s I K prod Layout.wire a b I
@@ -1819,7 +1819,7 @@ lemma _root_.Schanuel.Cube.Challenge.wins [Nonempty «S»] :
     rw [Schanuel.Cube.Device.place, TensorPrice.Price.pull_apply, Function.objMap_map]
     exact good x.val |>.2 «W» hW
   intro B' f «p»
-  let := r.cubeAnchor (ι := «S») 0
+  let := r.cubeAnchor (E' := «S») 0
   use p.pull G Sum.elim id k f this
   constructor
   rw [← TensorPrice.Price.pull_comp]
