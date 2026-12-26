@@ -104,3 +104,7 @@ OAI/NumberTheory/Beal/Gauss/Sign.lean 20/30 commands 1251 -> 1251 (0) 38s {}
 OAI/NumberTheory/Beal/Gauss/Sign.lean memory 2.2 free 12.9 hung 0 at 40s
 OAI/NumberTheory/Beal/Gauss/Sign.lean memory 2.2 free 12.7 hung 0 at 160s
 OAI/NumberTheory/Beal/Gauss/Sign.lean memory 2.2 free 12.8 hung 0 at 280s
+OAI/NumberTheory/Beal/Gauss/Sign.lean 30/30 commands 3423 -> 3374 (49) 399s {'pattern let': 11, 'fold plain': 2, 'have small': 4, 'this': 4, 'fold typed': 23, 'bullet': 1, 'join': 2}
+OAI/NumberTheory/Beal/Gauss/Sign.lean searched 30 of 30 commands: 3423 -> 3374 (49) in 399s gain {'pattern let': 11, 'fold plain': 2, 'have small': 4, 'this': 4, 'fold typed': 23, 'bullet': 1, 'join': 2} undone {}
+    {'local': 134, 'local ms': 557962, 'try join': 23, 'try pattern obtain': 8, 'try have small': 5, 'try pattern let': 24, 'hit pattern let': 2, 'try fold typed': 44, 'try fold plain': 2, 'hit fold plain': 1, 'hit have small': 1, 'full': 2, 'full ms': 22031, 'try this': 4, 'hit this': 4, 'try unused have': 4, 'hit fold typed': 3, 'try bullet': 1, 'hit bullet': 1, 'no paths': 2, 'hit join': 1}
+OAI/NumberTheory/Beal/Gauss/Sign.lean memory 0.0 free 99.0 hung 0 at 798s
