@@ -1,4 +1,5 @@
 import OAI.M226
+import OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale
 
 noncomputable section
 variable (V₁ : Type)
