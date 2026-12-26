@@ -38,3 +38,17 @@ OAI/NumberTheory/Transcendence/Shared/SpectralBooks/Fermion.lean round 1 tokens 
      51 L1 theorem _root_.Finset.Nonempty.two_mul_order_add { :: <onempty.two_mul_order_add : N.Nonempty → N.card = j.card → 2 *> Invalid field `Nonempty`: The environment does not contain `Nat.Nonempty`, so it is not possible to project the field `Nonempty` from an expression   N of type `ℕ`
      93 L1 theorem _root_.SpectralBooks.Fermion.creation_mul_ :: <K i.creation «k» * j.creation «k» + j.crea> Unknown identifier `i.creation`
      116 L0.5 theorem _root_.SpectralBooks.Fermion.truncatedIden :: <have := hi.two_mul_order_add hij> Invalid field notation: Function `Nonempty.two_mul_order_add` does not have a usable parameter of type `Finset.Nonempty ...` for which to substitute `hi`  Note: Such a parameter must be explicit, or i
+OAI/M74.lean round 3 tokens 2793 -> 2758 (35) errors 10 changed 1 bad 1 lines 1 12s {'ok': 6, 'merged': 4}
+     line 11 <»] [Finite R₁] {«W» v} («p» : Function.Price «W» v)> typeclass instance problem is stuck   Field ?m.11  Note: Lean will not try to resolve this typeclass insta
+     12 L0.5 set_option maxHeartbeats 800000 in theorem _root_. :: <Icc 0 1 → (J Local i «L».supp «W» {a i,z i} = t * «W» {a i,b i} ∧ «W»> Unknown identifier `«W»`  Note: It is not possible to treat `«W»` as an implicitly bound variable here because the `autoImplicit` option is set to `false`.
+OAI/NumberTheory/Beal/SectorTap/Tile.lean round 1 tokens 3987 -> 3927 (60) errors 0 changed 0 bad 0 lines 0 43s {'ok': 17, 'kept': 2, 'sections dropped': 2, 'types dropped': 1, 'merged': 11, 'from headers': 13, 'shared names': 1, 'lines joined': 3}
+OAI/NumberTheory/Beal/SectorTap/Tile.lean OK saved 60 of 3987 after 2 rounds 88s
+OAI/M203.lean round 0 tokens 6121 -> 6055 (66) errors 7 changed 0 bad 6 lines 0 52s {'kept': 7, 'ok': 39, 'sections dropped': 3, 'types dropped': 1, 'merged': 12, 'from headers': 10, 'shared names': 2, 'lines joined': 6, 'name lost': 1}
+     9 L0 lemma _root_.Filter.GermRing.eq_zero : «u».germRin :: <mRingMk x₁ = 0 ↔ tail i «u» K x i :=> Unknown identifier `x`  Note: It is not possible to treat `x` as an implicitly bound variable here because the `autoImplicit` option is set to `false`.
+     10 L0 lemma _root_.Filter.GermRing.eq {y} :     «u».germ :: <y ↔ tail i «u» x₁ i = y i := by> unsolved goals ι : Type u : Filter ι X₁ : ι → Type inst✝ : Function.Each CommRing X₁ x₁ y : (i : ι) → X₁ i ⊢ (∀ᶠ (i : ι) in «u», sorry () = 0) ↔ ∀ᶠ (i : ι) in «u», x₁ i = y i
+     11 L0 lemma _root_.Filter.GermRing.cast_zero {n : ℕ} : ( :: <X₁ = 0 := by> unsolved goals ι : Type u : Filter ι X₁ : ι → Type inst✝ : Function.Each CommRing X₁ n : ℕ ⊢ (∀ (i : ι), ↑n = 0) → ∀ᶠ (i : ι) in «u», sorry () = 0
+     13 L0 def _root_.Filter.GermRing.map : «u».GermRing «X»  :: <ermRing.eq_zero.mpr p hx.mono by simp_all> unsolved goals ι : Type u : Filter ι X₁ : ι → Type inst✝¹ : Function.Each CommRing X₁ x₁ : (i : ι) → X₁ i Y₁ : ι → Type inst✝ : Function.Each CommRing Y₁ f₁ : (i : ι) → X₁ i →+* Y₁ i κ : ?m.12 x✝ : (i
+     15 L0 def _root_.Filter.GermRing.witt {«p» : ℕ} [Fact p. :: <his.mono μ i hi Nat.wittW.ext By.simp_all⟩> could not synthesize default value for parameter 'h' using tactics
+     26 L0 theorem _root_.FinPlace.ScaledModel.buildPlace : P :: <theorem _root_.FinPlace.ScaledModel.buildPlace :> declaration uses `sorry`
+OAI/M74.lean round 4 tokens 2793 -> 2764 (29) errors 0 changed 0 bad 0 lines 0 37s {'ok': 6, 'merged': 4}
+OAI/M74.lean OK saved 29 of 2793 after 5 rounds 88s
