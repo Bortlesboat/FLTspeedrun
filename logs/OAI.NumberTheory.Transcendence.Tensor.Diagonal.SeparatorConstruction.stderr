@@ -1,0 +1,3 @@
+/mnt/w/cmd/cur/OAI.NumberTheory.Transcendence.Tensor.Diagonal.SeparatorConstruction.lean:1:0: error: object file '/home/runner/work/FLTspeedrun/FLTspeedrun/proof-tokens/.lake/build/lib/lean/OAI/M226.olean' of module OAI.M226 does not exist
+
+uncaught exception: header
