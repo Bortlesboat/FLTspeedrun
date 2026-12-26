@@ -1,5 +1,25 @@
-   46   873 10311 /mnt/w/out/goals_OAI.M31.lean.txt
-  204  1723 12169 /mnt/w/out/goals_OAI.M38.lean.txt
-  107  1197  7091 /mnt/w/out/goals_OAI.M40.lean.txt
-  175  2892 16709 /mnt/w/out/goals_OAI.NumberTheory.Transcendence.Tensor.Diagonal.SoupFast.lean.txt
-  532  6685 46280 total
+BoundOld.lean:47:81: error: could not synthesize default value for parameter 'h' using tactics
+BoundOld.lean:47:81: error: unsolved goals
+case left
+s✝ : Scale
+x y n m i j : ℕ
+s : Scale
+⊢ (3 * (1 + s.B (10 ^ 610) + 1 + s.L) + 5).succ ≤ s.N ^ ?m.60 * s.b ^ ?m.62
+BoundOld.lean:47:81: error: could not synthesize default value for parameter 'h'' using tactics
+BoundOld.lean:47:81: error: Expected type must not contain metavariables
+  ?m.60 ≤ 0 ∧ ?m.62 ≤ 1024 * 10 ^ 612
+BoundOld.lean:51:52: error: could not synthesize default value for parameter 'h' using tactics
+BoundOld.lean:51:52: error: unsolved goals
+case left
+s✝ : Scale
+x y n m i j : ℕ
+s : Scale
+⊢ (s.D + 1).succ ≤ s.N ^ ?m.41 * s.b ^ ?m.43
+BoundOld.lean:51:52: error: could not synthesize default value for parameter 'h'' using tactics
+BoundOld.lean:51:52: error: could not synthesize default value for parameter 'h'' using tactics
+BoundOld.lean:51:52: error: Expected type must not contain metavariables
+  ?m.41 ≤ 0 ∧ ?m.43 ≤ 1024 * 10 ^ 9
+
+real	0m6.587s
+user	0m5.286s
+sys	0m1.558s
