@@ -13,3 +13,5 @@ OAI/M237.lean SD done 14 of 14 needs 22 with a stand-in 3 {'tests': 322} 464s
 OAI/M203.lean loaded 24 s 80 commands, errors 0
 lemmas in sight 324 switchable 324 commands 23 25s []
 OAI/M203.lean SD done 23 of 23 needs 24 with a stand-in 2 {'tests': 366} 418s
+OAI/NumberTheory/Transcendence/Tensor/WireGeometry/Crossing.lean loaded 33 s 17 commands, errors 0
+lemmas in sight 178 switchable 178 commands 1 33s []
