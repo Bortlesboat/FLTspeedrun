@@ -5,3 +5,4 @@
 {"T": "Ne.eval_ne", "U": "Gauss.extract_eval", "i": 21, "a": 2896, "b": 2906, "edit": null, "tried": 4, "err": "['parse']", "forms": 4}
 {"T": "Gauss.intPoly_C", "U": "Layout.PowerCoeff.congr_simp", "i": 54, "a": 1494, "b": 1509, "edit": null, "tried": 2, "err": "['29:117 Application type mismatch: The argument\\n  Membership.mem.intPoly_coeff (hi x) ↑d\\nhas type\\n  IsIntegral ℤ (MvPolynomial.coeff (↑d) («P» x))\\nbut is e", "forms": 2}
 {"T": "Membership.mem.intPoly_coeff", "U": "Layout.PowerCoeff.congr_simp", "i": 54, "a": 1525, "b": 1538, "edit": null, "tried": 3, "err": "['parse rest']", "forms": 3}
+{"T": "Gauss.intPoly_X", "U": "Layout.PowerCoeff.congr_simp", "i": 54, "a": 1673, "b": 1688, "edit": null, "tried": 4, "err": "['33:14 `simp` made no progress']", "forms": 4}
