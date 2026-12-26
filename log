@@ -52,3 +52,5 @@ OAI/NumberTheory/Transcendence/Tensor/Diagonal/SoupFast.lean memory 5.6 free 9.1
 OAI/NumberTheory/Transcendence/Tensor/Diagonal/SoupFast.lean memory 5.6 free 9.1 hung 0 at 898s
 OAI/NumberTheory/Transcendence/Tensor/Diagonal/SoupFast.lean memory 5.6 free 9.1 hung 0 at 1018s
 OAI/NumberTheory/Transcendence/Tensor/Diagonal/SoupFast.lean memory 5.6 free 9.1 hung 0 at 1138s
+OAI/NumberTheory/Transcendence/Tensor/Diagonal/SoupFast.lean memory 5.6 free 9.1 hung 0 at 1258s
+OAI/NumberTheory/Transcendence/Tensor/Diagonal/SoupFast.lean 10/123 commands 2376 -> 2315 (61) 1263s {'span': 31, 'hint grind': 4, 'proof': 8, 'hint simpa': 2, 'drop step': 8, 'this': 2, 'close grind': 6}
