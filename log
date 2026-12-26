@@ -13,3 +13,16 @@ FLT/Terms.lean 70/204 commands 2505 -> 2128 (377) 141s {'header': 285, 'close gr
 FLT/Terms.lean 80/204 commands 2684 -> 2275 (409) 147s {'header': 322, 'close grind': 18, 'close ring': 6, 'span': 29, 'drop step': 11, 'proof': 5, 'header proof': 19, 'hint grind': 4}
 FLT/Terms.lean 90/204 commands 2846 -> 2409 (437) 152s {'header': 345, 'close grind': 18, 'close ring': 6, 'span': 29, 'drop step': 11, 'proof': 5, 'header proof': 19, 'hint grind': 4}
 FLT/Terms.lean 100/204 commands 3006 -> 2556 (450) 156s {'header': 358, 'close grind': 18, 'close ring': 6, 'span': 29, 'drop step': 11, 'proof': 5, 'header proof': 19, 'hint grind': 4}
+FLT/Terms.lean 110/204 commands 3159 -> 2684 (475) 160s {'header': 383, 'close grind': 18, 'close ring': 6, 'span': 29, 'drop step': 11, 'proof': 5, 'header proof': 19, 'hint grind': 4}
+FLT/Terms.lean 120/204 commands 3315 -> 2826 (489) 164s {'header': 403, 'close grind': 18, 'close ring': 6, 'span': 29, 'drop step': 11, 'proof': 5, 'header proof': 19, 'hint grind': 4}
+FLT/Terms.lean 130/204 commands 3465 -> 2956 (509) 168s {'header': 421, 'close grind': 18, 'close ring': 6, 'span': 29, 'drop step': 11, 'proof': 5, 'header proof': 19, 'hint grind': 4}
+FLT/Terms.lean 140/204 commands 3608 -> 3066 (542) 173s {'header': 450, 'close grind': 18, 'close ring': 6, 'span': 29, 'drop step': 11, 'proof': 5, 'header proof': 19, 'hint grind': 4}
+FLT/Terms.lean 150/204 commands 3740 -> 3174 (566) 176s {'header': 473, 'close grind': 18, 'close ring': 6, 'span': 29, 'drop step': 11, 'proof': 5, 'header proof': 20, 'hint grind': 4}
+FLT/Terms.lean 160/204 commands 3854 -> 3272 (582) 178s {'header': 489, 'close grind': 18, 'close ring': 6, 'span': 29, 'drop step': 11, 'proof': 5, 'header proof': 20, 'hint grind': 4}
+FLT/Terms.lean 170/204 commands 3963 -> 3359 (604) 180s {'header': 511, 'close grind': 18, 'close ring': 6, 'span': 29, 'drop step': 11, 'proof': 5, 'header proof': 20, 'hint grind': 4}
+FLT/Terms.lean 180/204 commands 4075 -> 3449 (626) 182s {'header': 533, 'close grind': 18, 'close ring': 6, 'span': 29, 'drop step': 11, 'proof': 5, 'header proof': 20, 'hint grind': 4}
+FLT/Terms.lean 190/204 commands 4169 -> 3536 (633) 183s {'header': 540, 'close grind': 18, 'close ring': 6, 'span': 29, 'drop step': 11, 'proof': 5, 'header proof': 20, 'hint grind': 4}
+FLT/Terms.lean 200/204 commands 4237 -> 3602 (635) 183s {'header': 542, 'close grind': 18, 'close ring': 6, 'span': 29, 'drop step': 11, 'proof': 5, 'header proof': 20, 'hint grind': 4}
+FLT/Terms.lean searched 204 of 204 commands: 4259 -> 3622 (637) in 183s gain {'header': 544, 'close grind': 18, 'close ring': 6, 'span': 29, 'drop step': 11, 'proof': 5, 'header proof': 20, 'hint grind': 4} undone {'close simp_all': 1}
+    {'s closers': 213, 's spans': 20, 's proofs': 15, 's drop': 3, 'local': 5663, 'local ms': 116290, 'span ok': 960, 'span': 40701, 'full': 38860, 'full ms': 441144, 'span full no': 75, 'tclose': 1738, 'tclose ms': 42455, 's header': 224, 'search': 72, 'search ms': 174525, 'undone': 1, 'proof hit': 6, 'header unusable': 1}
+FLT/Terms.lean part 0 of 1 finished
