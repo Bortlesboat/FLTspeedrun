@@ -1,0 +1,6 @@
+OAI/NumberTheory/Transcendence/Tensor/Diagonal/SoupFast.lean
+OAI/M41.lean
+OAI/M38.lean
+OAI/M274.lean
+OAI/NumberTheory/Beal/SectorTap/Tile.lean
+FLT.lean

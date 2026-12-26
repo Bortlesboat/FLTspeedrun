@@ -1,0 +1,7 @@
+OAI/M86.lean
+OAI/M178.lean
+OAI/M31.lean
+OAI/NumberTheory/Transcendence/Shared/SpectralBooks/Fermion.lean
+OAI/M149.lean
+OAI/NumberTheory/Beal/Degree/ExposedDeterminant.lean
+OAI/NumberTheory/Beal/JetBounds/BoundedProbes.lean

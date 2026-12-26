@@ -1,0 +1,7 @@
+OAI/NumberTheory/Beal/Profile/RasterDensity.lean
+OAI/M264.lean
+OAI/NumberTheory/Beal/Cone/PriceModel.lean
+OAI/NumberTheory/Beal/SpectralBound/Inequality.lean
+OAI/NumberTheory/Beal/Segre/Thermal.lean
+OAI/NumberTheory/Beal/Gauss/Sign.lean
+OAI/NumberTheory/Beal/Angle/Small.lean

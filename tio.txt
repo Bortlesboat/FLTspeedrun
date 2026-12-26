@@ -1,0 +1,7 @@
+OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Envelope/Close.lean
+OAI/M226.lean
+OAI/NumberTheory/Beal/JetBounds/Aligned.lean
+OAI/M176.lean
+OAI/NumberTheory/Transcendence/Tensor/WireGeometry/Crossing.lean
+OAI/M151.lean
+OAI/NumberTheory/Beal/PowerPrice/Zoom.lean
