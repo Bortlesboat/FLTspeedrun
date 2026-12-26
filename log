@@ -6,3 +6,11 @@ FLT/Terms.lean 10/204 commands 551 -> 370 (181) 75s {'header': 181, 'span': 10}
 FLT/Terms.lean 20/204 commands 870 -> 665 (205) 95s {'header': 183, 'span': 10, 'proof': 5, 'drop step': 4, 'header proof': 3}
 FLT/Terms.lean 30/204 commands 1122 -> 889 (233) 111s {'header': 194, 'span': 21, 'proof': 5, 'drop step': 4, 'header proof': 12}
 FLT/Terms.lean 40/204 commands 1338 -> 1102 (236) 119s {'header': 194, 'span': 21, 'proof': 5, 'drop step': 4, 'header proof': 12}
+FLT/Terms.lean 50/204 commands 1538 -> 1263 (275) 128s {'header': 233, 'span': 21, 'proof': 5, 'drop step': 4, 'header proof': 12}
+FLT/Terms.lean memory 5.4 free 9.3 hung 0 at 134s
+FLT/Terms.lean 60/204 commands 1726 -> 1421 (305) 135s {'header': 263, 'span': 21, 'proof': 5, 'drop step': 4, 'header proof': 12}
+FLT/Terms.lean 70/204 commands 1905 -> 1566 (339) 142s {'header': 306, 'span': 21, 'proof': 5, 'drop step': 4, 'header proof': 12}
+FLT/Terms.lean 80/204 commands 2071 -> 1710 (361) 145s {'header': 319, 'span': 21, 'proof': 5, 'drop step': 4, 'header proof': 12}
+FLT/Terms.lean 90/204 commands 2242 -> 1851 (391) 151s {'header': 349, 'span': 21, 'proof': 5, 'drop step': 4, 'header proof': 12}
+FLT/Terms.lean 100/204 commands 2390 -> 1985 (405) 154s {'header': 363, 'span': 21, 'proof': 5, 'drop step': 4, 'header proof': 12}
+FLT/Terms.lean 110/204 commands 2546 -> 2118 (428) 159s {'header': 386, 'span': 21, 'proof': 5, 'drop step': 4, 'header proof': 12}
