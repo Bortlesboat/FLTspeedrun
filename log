@@ -1,25 +1,3 @@
 pkill: killing pid 1065 failed: Operation not permitted
 pkill: killing pid 1410 failed: Operation not permitted
-               total        used        free      shared  buff/cache   available
-Mem:              15           0           7           0           7          14
-OAI/NumberTheory/Transcendence/Tensor/Diagonal/DiskRouting.lean: loaded in 53s, 13 commands, errors 0
-OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Envelope/Close.lean: loaded in 78s, 202 commands, errors 0
-STUCK search ''
-STUCK local '      let «mk» (d : Dart «V») : _ := fee G .«mk» _ rfl d.2'
-STUCK local '      let «mk» (d : Dart «V») : Dart _ := fee G .«mk» _ rfl d.2'
-STUCK local '      let «mk» (d : Dart «V») : Dart w «W» «p» d.1 := fee G .«mk»'
-STUCK local '      let «mk» (d : Dart «V») : Dart w «W» «p» fee G .«mk» _ rfl d.2'
-STUCK local '      let «mk» (d : Dart «V») : Dart w «W» «p» d.1 := fee G .«mk» ..'
-STUCK local '      let «mk» (d Dart «V») : Dart w «W» «p» d.1 := fee G .«mk» _ rfl d.2'
-STUCK local '      let «mk» (d : Dart «V») : w «W» «p» d.1 := fee G .«mk» _ rfl d.2'
-STUCK local '      let «mk» (d : Dart «V») : Dart w «W» «p» d.1 := G .«mk» _ rfl d.2'
-STUCK local '      let «mk» (d : Dart «V») : Dart w «W» «p» d.1 := fee G .«mk» rfl d.2'
-STUCK local '      let «mk» (d : Dart «V») : Dart w «W» «p» d.1 := fee G .«mk» _ d.2'
-STUCK local '      let «mk» (d : Dart «V») : Dart w «W» «p» d.1 := fee G .«mk» _ _'
-STUCK local '      let «mk» (d : Dart «V») : Dart w «W» «p» d.1 := fee G .«mk» _ rfl'
-STUCK local '      let «mk» (d : Dart «V») := fee G .«mk» _ rfl d.2'
-STUCK local '      let «mk» (d : Dart «V») : Dart w «W» G .«mk» _ rfl d.2'
-STUCK local '      let «mk» (d : Dart «V») : Dart fee G .«mk» _ rfl d.2'
-STUCK local '      let «mk» (d : Dart «V») : Dart w G .«mk» _ rfl d.2'
-STUCK local '      let := LinearMap.pi ν F «mk» d comp <| piece _'
-STUCK local '      calc\n        _ = Function.totalArea G Function.mapPair G piece i x G piece i y := List.map_map ▸ X P V r\n            i area_eq By.tauto By.tauto symm\n        _ = Function.totalArea P Functio
+    10 out: simp_all made no progress
