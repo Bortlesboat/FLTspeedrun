@@ -1,6 +1,5 @@
 pkill: killing pid 1055 failed: Operation not permitted
 pkill: killing pid 1560 failed: Operation not permitted
-1010s ⚠ [8990/8991] Built OAI.NumberTheory.Beal.SpectralBound.Inequality (48s)
-1039s ✔ [8991/8991] Built FLT (28s)
-BUILD OK 1039 s
-OAI/M264.lean: loaded in 82s, 253 commands, errors 0
+9s warning: OAI/NumberTheory/Beal/WindowPrice/Recession.lean:93:4: Overlapping instance parameters in `Cone.Env.Mux.Schedule.Run.protocol`:
+9s 
+BUILD OK 9 s
