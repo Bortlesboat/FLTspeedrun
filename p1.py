@@ -105,7 +105,15 @@ def prepare(F, x, tree, ctx):
     m = main_const(r['name'], c['consts'])
     if m is None: r['why'] = 'no const'; return r, None
     r['args'] = m['args']; r['const'] = m['name']
-    inc = [x.vars[j].uid for j in m['inc']]; r['inc'] = inc
+    # an own binder with the name and type of a section variable is not that variable
+    nh = sum(max(1, len(b.names)) for b in d.binders); hdn = {root(d.s(z)) for b in d.binders for z in b.names}
+    ix = list(m['inc'])
+    while ix and len(ix) + nh > len(m['args']) - 1:
+        c1 = [j for j in ix if x.vars[j].name in hdn]
+        if not c1: break
+        ix.remove(c1[-1])
+    m['inc'] = ix
+    inc = [x.vars[j].uid for j in ix]; r['inc'] = inc
     if any(p[2].endswith('variable') or p[2].endswith('omit') or p[2].endswith('include') for p in d.prefix): r['why'] = 'prefix'; return r, None
     words = {t[3] for t in x.ts}
     pins = set()
@@ -169,7 +177,7 @@ def work(w, r, d, stat):
             if b['o'] == 'v': j = pos[b['u']]
             else: j = nv + h; h += 1
             if not b['ty'] and not b['raw'] and b['k'] != 3 and j < len(r['args']) - 1:
-                b['ty'] = rename(r['args'][j][3], ren if b['o'] == 'v' else {}); b['fp'] = 1; ch = True
+                b['ty'] = re.sub(r'Type (u_\d+|\([^()]*\))', 'Type*', rename(r['args'][j][3], ren if b['o'] == 'v' else {})); b['fp'] = 1; ch = True
         if ch: m = ask(full)
     if not m['ok']: r['why'] = 'expand: ' + str(m.get('err', ['?'])[0])[:400] + (' OLD ' + str(m['old'])[:600] + ' NEW ' + str(m['new'])[:600] if 'old' in m else ''); return
     r['ok'] = True; r['perm'] = bool(m.get('perm'))
