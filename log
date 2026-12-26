@@ -74,3 +74,4 @@ OAI/NumberTheory/Beal/Cyclic/Bridge.lean merge 0 tokens 3994 -> 3927 (67) errors
      14 unsolved goals hsi : Spectral.SpectralInequality hlb : Cyclic.LocalBridge X Y : ℤ q A : ℝ g : FnR Nat.Primes hy : Y ≠ 0 hne : «X» ≠ Y hq : 1 < q htop : q ≤ 2 hg : Function.HasFiniteSupport g hA : log 
 OAI/NumberTheory/Beal/Profile/Saturation.lean: loaded in 15s, 23 commands, errors 0
 OAI/NumberTheory/Beal/Profile/Saturation.lean memory 2.2 free 13.0 hung 0 at 19s
+OAI/NumberTheory/Beal/Profile/Saturation.lean memory 2.4 free 12.8 hung 0 at 139s
