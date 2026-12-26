@@ -27,3 +27,5 @@ OAI/M93.lean 90/163 commands 5490 -> 5366 (124) 1621s {'span': 16, 'header': 43,
 OAI/M93.lean 100/163 commands 5811 -> 5673 (138) 1706s {'span': 16, 'header': 57, 'close simp_all': 12, 'proof': 17, 'header proof': 15, 'close abel': 2, 'close simpa': 1, 'hint simp_all': 10, 'hint grind': 1, 'close ac_rfl': 2, 'close grind': 5}
 OAI/M93.lean memory 5.5 free 9.3 hung 0 at 1735s
 OAI/M93.lean 110/163 commands 6037 -> 5897 (140) 1767s {'span': 16, 'header': 58, 'close simp_all': 12, 'proof': 17, 'header proof': 16, 'close abel': 2, 'close simpa': 1, 'hint simp_all': 10, 'hint grind': 1, 'close ac_rfl': 2, 'close grind': 5}
+OAI/M93.lean 120/163 commands 6273 -> 6123 (150) 1814s {'span': 16, 'header': 70, 'close simp_all': 12, 'proof': 17, 'header proof': 17, 'close abel': 2, 'close simpa': 1, 'hint simp_all': 10, 'hint grind': 1, 'close ac_rfl': 2, 'close grind': 5}
+OAI/M93.lean 130/163 commands 6466 -> 6309 (157) 1836s {'span': 16, 'header': 74, 'close simp_all': 12, 'proof': 17, 'header proof': 17, 'close abel': 2, 'close simpa': 1, 'hint simp_all': 10, 'hint grind': 1, 'close ac_rfl': 2, 'close grind': 5}
