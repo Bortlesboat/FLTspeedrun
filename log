@@ -119,3 +119,9 @@ Nat.Primes.LocalModel.BoseImpl.testPrice_scale_le 141 -> 141 edits 0 0s
 Nat.Primes.LocalModel.angular_pot 43 -> 43 edits 0 0s
 Nat.Primes.LocalModel.BoseImpl.atom_prod 28 -> 28 edits 0 0s
 LT.lt.testPrice_noise 274 -> 274 edits 0 0s
+Nat.Primes.LocalModel.eventually_sep 163 -> 163 edits 0 47s
+LT.lt.tends_lower 84 -> 84 edits 0 0s
+Cone.Sector.pot_scale 211 -> 211 edits 0 0s
+Fin.boseImplBit.congr_simp 237 -> 237 edits 0 0s
+Nat.Primes.LocalModel.BoseImpl.tends_bitFee 32 -> 32 edits 0 0s
+Nat.Primes.LocalModel.BoseImpl.inv_finOrder 32 -> 31 edits 1 0s
