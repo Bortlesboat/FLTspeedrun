@@ -55,3 +55,48 @@ has type
   «E»
 has type
   PseudoMetricSpace «X»
+OAI/NumberTheory/Beal/JetBounds/BoundedProbes.lean decls 78 ok 74 model-bad 0 tries 10 dropped-type tokens 241 load 19s work 4s
+     1 expand: #:# type expected, got
+  (ι : u✝.Series)
+     1 expand: #:# Type mismatch
+  (h «W» x (Ultrafilter.Series.World.Has.mono hx ?m.#)).mp ?m.#
+
+     1 expand: changed LE.le.ceil_finset_sup OLD [['ι', #, [], 'Type'], ['u', #, [#], 'Ultrafilte
+     1 expand: changed Ultrafilter.Series.BProbe.cool OLD [['ι', #, [], 'Type'], ['u', #, [#], 'U
+OAI/M178.lean decls 123 ok 121 model-bad 0 tries 52 dropped-type tokens 311 load 167s work 6s
+     1 expand: changed IsNonarchimedean.isoMk OLD [['K', #, [], 'Type'], ['n', #, [], 'Type'], ['
+     1 expand: changed Cone.PriceModel.Stage.val_scale OLD [['L', #, [], 'Cone.PriceModel'], ['X'
+OAI/M226.lean decls 174 ok 168 model-bad 0 tries 29 dropped-type tokens 314 load 82s work 7s
+     1 expand: #:# Application type mismatch: The argument
+  x
+has type
+  TensorPrice.Obj K✝ S✝
+b
+     1 expand: #:# Application type mismatch: The argument
+  f
+has type
+  «S» → ?m.#
+but is expec
+     1 prefix
+     1 expand: #:# Application type mismatch: The argument
+  «S»
+has type
+  Field «K»
+of sort `Ty
+     1 expand: changed Not.menuSingle OLD [['K', #, [], 'Type'], ['S', #, [], 'Type'], ['inst', #
+OAI/M151.lean decls 101 ok 101 model-bad 0 tries 32 dropped-type tokens 78 load 17s work 5s
+OAI/NumberTheory/Beal/WindowPrice/Recession.lean decls 90 ok 88 model-bad 0 tries 5 dropped-type tokens 101 load 25s work 3s
+     1 expand: #:# Application type mismatch: The argument
+  «K»
+has type
+  NumberField K✝
+of sor
+     1 expand: #:# Type mismatch
+  f
+has type
+  «X» → ?m.#
+but is expected to have type
+  «X» → «
+OAI/NumberTheory/Beal/Gauss/Sign.lean decls 30 ok 30 model-bad 0 tries 58 dropped-type tokens 27 load 36s work 22s
+               total        used        free      shared  buff/cache   available
+Mem:              15           4           4           0           7          11
