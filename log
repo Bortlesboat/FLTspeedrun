@@ -1,3 +1,193 @@
 real	0m6.126s
 user	0m4.712s
 sys	0m1.692s
+!! 2358 could not synthesize default value for parameter 'h' using tactics
+!! 2358 maximum recursion depth has been reached
+use `set_option maxRecDepth <num>` to increase limit
+use `set_option diagnostics true` to get diagnostic information
+!! 2358 could not synthesize default value for parameter 'h'' using tactics
+2365 L0 R0
+2367 L0 R1
+2369 L0 R2
+2371 L0 R3
+2373 L0 R4
+2375 L0 R5
+2377 L0 R6
+2379 L0 R7
+2381 L0 R8
+2383 L0 R9
+2385 L0 R10
+2387 L0 R11
+2389 L0 R12
+2391 L0 R13
+2393 L0 R14
+2395 L0 R15
+2398 L1 R0
+2400 L1 R1
+2402 L1 R2
+2404 L1 R3
+2406 L1 R4
+2408 L1 R5
+2410 L1 R6
+2412 L1 R7
+2414 L1 R8
+2416 L1 R9
+2418 L1 R10
+2420 L1 R11
+2422 L1 R12
+2424 L1 R13
+2426 L1 R14
+2428 L1 R15
+2431 L2 R0
+2433 L2 R1
+2435 L2 R2
+2437 L2 R3
+2439 L2 R4
+2441 L2 R5
+2443 L2 R6
+2445 L2 R7
+2447 L2 R8
+2449 L2 R9
+2451 L2 R10
+2453 L2 R11
+2455 L2 R12
+2457 L2 R13
+2459 L2 R14
+2461 L2 R15
+2464 L3 R0
+2466 L3 R1
+2468 L3 R2
+2470 L3 R3
+2472 L3 R4
+2474 L3 R5
+2476 L3 R6
+2478 L3 R7
+2480 L3 R8
+2482 L3 R9
+2484 L3 R10
+2486 L3 R11
+2488 L3 R12
+2490 L3 R13
+2492 L3 R14
+2494 L3 R15
+2497 L4 R0
+2499 L4 R1
+2501 L4 R2
+2503 L4 R3
+2505 L4 R4
+2507 L4 R5
+2509 L4 R6
+2511 L4 R7
+2513 L4 R8
+2515 L4 R9
+2517 L4 R10
+2519 L4 R11
+2521 L4 R12
+2523 L4 R13
+2525 L4 R14
+2527 L4 R15
+!! 2545 could not synthesize default value for parameter 'h' using tactics
+!! 2545 maximum recursion depth has been reached
+use `set_option maxRecDepth <num>` to increase limit
+use `set_option diagnostics true` to get diagnostic information
+!! 2545 could not synthesize default value for parameter 'h'' using tactics
+!! 2555 could not synthesize default value for parameter 'h' using tactics
+!! 2555 (deterministic) timeout at `isDefEq`, maximum number of heartbeats (400000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+!! 2329 (deterministic) timeout at `whnf`, maximum number of heartbeats (400000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+2364 case a
+inst✝³ : HasPanelCert
+inst✝² : HasOpenLift
+inst✝¹ : SparseGenus
+inst✝ : HasSeparator
+patch : Diagonal.PatchRule
+m z t : ℕ
+a✝ : 100 ≤ t
+K e : ℕ
+hK✝ : 0 < «K»
+sep : ∀ («M» : ℕ), ∃ «S», Nat.card «S».alphabet ≤ («M» + 2) ^ e
+M : ℕ
+left✝ : 0 < «M»
+exp : ∀ («L» H : ℕ), 2 * «M» < «L» → 2 * «M» < H → ∀ᶠ («w» : ℕ) in Filter.atTop, «K».CanExpand «M» «L» H «w»
+p : Grammar.Params := ⋯
+hw : ∃ a, ∀ (b : ℕ), a ≤ b → «K».CanExpand «M» «p».L «p».H b
+s : OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale
+2397 case a.h.h.a
+inst✝³ : HasPanelCert
+inst✝² : HasOpenLift
+inst✝¹ : SparseGenus
+inst✝ : HasSeparator
+patch : Diagonal.PatchRule
+m z t : ℕ
+a✝ : 100 ≤ t
+K e : ℕ
+hK✝ : 0 < «K»
+sep : ∀ («M» : ℕ), ∃ «S», Nat.card «S».alphabet ≤ («M» + 2) ^ e
+M : ℕ
+left✝ : 0 < «M»
+exp : ∀ («L» H : ℕ), 2 * «M» < «L» → 2 * «M» < H → ∀ᶠ («w» : ℕ) in Filter.atTop, «K».CanExpand «M» «L» H «w»
+p : Grammar.Params := ⋯
+hw : ∃ a, ∀ (b : ℕ), a ≤ b → «K».CanExpand «M» «p».L «p».H b
+s : OAI.NumberTheory.Transcendence.Tensor.Diagonal
+2430 case a.h'.a
+inst✝³ : HasPanelCert
+inst✝² : HasOpenLift
+inst✝¹ : SparseGenus
+inst✝ : HasSeparator
+patch : Diagonal.PatchRule
+m z t : ℕ
+a✝ : 100 ≤ t
+K e : ℕ
+hK✝ : 0 < «K»
+sep : ∀ («M» : ℕ), ∃ «S», Nat.card «S».alphabet ≤ («M» + 2) ^ e
+M : ℕ
+left✝ : 0 < «M»
+exp : ∀ («L» H : ℕ), 2 * «M» < «L» → 2 * «M» < H → ∀ᶠ («w» : ℕ) in Filter.atTop, «K».CanExpand «M» «L» H «w»
+p : Grammar.Params := ⋯
+hw : ∃ a, ∀ (b : ℕ), a ≤ b → «K».CanExpand «M» «p».L «p».H b
+s : OAI.NumberTheory.Transcendence.Tensor.Diagonal.
+2463 case a.h'.a
+inst✝³ : HasPanelCert
+inst✝² : HasOpenLift
+inst✝¹ : SparseGenus
+inst✝ : HasSeparator
+patch : Diagonal.PatchRule
+m z t : ℕ
+a✝ : 100 ≤ t
+K e : ℕ
+hK✝ : 0 < «K»
+sep : ∀ («M» : ℕ), ∃ «S», Nat.card «S».alphabet ≤ («M» + 2) ^ e
+M : ℕ
+left✝ : 0 < «M»
+exp : ∀ («L» H : ℕ), 2 * «M» < «L» → 2 * «M» < H → ∀ᶠ («w» : ℕ) in Filter.atTop, «K».CanExpand «M» «L» H «w»
+p : Grammar.Params := ⋯
+hw : ∃ a, ∀ (b : ℕ), a ≤ b → «K».CanExpand «M» «p».L «p».H b
+s : OAI.NumberTheory.Transcendence.Tensor.Diagonal.
+2496 case a.h'.a
+inst✝³ : HasPanelCert
+inst✝² : HasOpenLift
+inst✝¹ : SparseGenus
+inst✝ : HasSeparator
+patch : Diagonal.PatchRule
+m z t : ℕ
+a✝ : 100 ≤ t
+K e : ℕ
+hK✝ : 0 < «K»
+sep : ∀ («M» : ℕ), ∃ «S», Nat.card «S».alphabet ≤ («M» + 2) ^ e
+M : ℕ
+left✝ : 0 < «M»
+exp : ∀ («L» H : ℕ), 2 * «M» < «L» → 2 * «M» < H → ∀ᶠ («w» : ℕ) in Filter.atTop, «K».CanExpand «M» «L» H «w»
+p : Grammar.Params := ⋯
+hw : ∃ a, ∀ (b : ℕ), a ≤ b → «K».CanExpand «M» «p».L «p».H b
+s : OAI.NumberTheory.Transcendence.Tensor.Diagonal.
+
+real	1m11.651s
+user	1m33.128s
+sys	0m2.189s
