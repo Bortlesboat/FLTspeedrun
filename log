@@ -7,3 +7,6 @@ sys	0m1.514s
 OAI/NumberTheory/Beal/Profile/RasterDensity.lean round 0 errors 0 101s
 OAI/M93.lean round 0 errors 3 103s
    !! OAI/M93.lean Gauss.Trial.price_scale Application type mismatch: The argument b.backed ?m.329 ?m.330 has type («p».scale hg).lab.Body «X» but is expected to have type Cone.PriceAt ?m.323 in the application @Gauss.MatchBody ?m.323 ?m.324 ?m.325 (b.backed ?m.329 ?m.330)
+AI/NumberTheory/Transcendence/Tensor/Diagonal/DiskBasic.lean round 0 errors 3 163s
+   !! scendence/Tensor/Diagonal/DiskBasic.lean TensorPrice.Price.segments Type mismatch hmax.right (x.join y t✝) hw has type (x.join y t✝).height ≤ (a.join b t).height but is expected to have type ?m.884 + 1 ≤ v.height
+   !! scendence/Tensor/Diagonal/DiskBasic.lean Map.area_cons Not a definitional equality: the left-hand side (x :: a).mapArea is not definitionally equal to the right-hand side a.mapArea + x.wedge a.sum
