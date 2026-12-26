@@ -55,3 +55,33 @@ files changed  64 files changed, 16758 insertions(+), 18033 deletions(-) tokens 
 115s hL : 1 ≤ Real.log ↑D
 115s ε : ℝ
 116s ⚠ [8983/8986] Built OAI.M149 (67s)
+139s ✖ [8984/8986] Building OAI.M264 (90s)
+139s error: OAI/M264.lean:725:40: could not synthesize default value for parameter 'h' using tactics
+139s error: OAI/M264.lean:725:40: failed to prove strict positivity, but it would be possible to prove nonnegativity if desired
+139s warning: OAI/M264.lean:884:0: Definition `Ultrafilter.Series.World.Side.all` is a proposition; use `theorem` instead of `def`
+139s 
+139s Note: This linter can be disabled with `set_option linter.defProp false`
+139s warning: OAI/M264.lean:939:52: Variable name `a` is not explicitly referenced.
+139s 
+139s Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+139s   [apply] _a
+139s 
+139s Note: This linter can be disabled with `set_option linter.unusedVariables false`
+139s warning: OAI/M264.lean:939:54: Variable name `b` is not explicitly referenced.
+139s 
+139s Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+139s   [apply] _b
+139s error: OAI/M264.lean:1664:40: Application type mismatch: The argument
+139s   this
+139s has type
+139s   «P».q ≤ g.n 100000000
+139s but is expected to have type
+139s   t ≤ g.r 500000
+139s in the application
+139s   @gain t ht this
+139s Some required targets logged failures:
+139s - OAI.M274
+139s - OAI.M278
+139s - OAI.M264
+139s error: build failed
+BUILD NOT OK 139 s
