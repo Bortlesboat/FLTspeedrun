@@ -29,3 +29,8 @@ OAI/M278.lean 40/67 commands 4486 -> 4410 (76) 2614s {'span': 46, 'proof': 4, 'h
 OAI/M278.lean 50/67 commands 4711 -> 4631 (80) 2647s {'span': 46, 'proof': 4, 'header': 8, 'header proof': 18, 'hint simp_all': 4}
 OAI/M278.lean 60/67 commands 4859 -> 4779 (80) 2652s {'span': 46, 'proof': 4, 'header': 8, 'header proof': 18, 'hint simp_all': 4}
 OAI/M278.lean memory 5.7 free 8.9 hung 1 at 2690s
+OAI/M278.lean searched 67 of 67 commands: 6769 -> 6689 (80) in 2778s gain {'span': 46, 'proof': 4, 'header': 8, 'header proof': 18, 'hint simp_all': 4} undone {'proof': 4, 'hint simp_all': 1, 'close module': 1, 'span': 20, 'close gcongr': 1, 'close linarith': 1, 'close grind': 1}
+    {'local': 66683, 'local ms': 8316770, 'search': 503, 'search ms': 1474590, 's closers': 4022, 'span ok': 203, 'span': 60532, 's spans': 1792, 'tclose': 6336, 'tclose ms': 1293776, 'proof hit': 18, 's proofs': 876, 's drop': 381, 'item unusable': 25, 'full': 19651, 'full ms': 3421918, 'span full no': 91, 's header': 731, 'undone': 29, 'time': 26, 'stuck': 1, 'header unusable': 3}
+OAI/M278.lean part 0 of 2 finished
+OAI/NumberTheory/Beal/WindowPrice/Recession.lean: loaded in 15s, 171 commands, errors 0
+OAI/NumberTheory/Beal/WindowPrice/Recession.lean memory 2.7 free 12.1 hung 0 at 19s
