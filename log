@@ -49,3 +49,5 @@ OAI/M264.lean round 1 tokens 15000 -> 14812 (188) errors 0 changed 0 bad 0 lines
 OAI/M264.lean OK saved 188 of 15000 after 2 rounds 234s
 OAI/NumberTheory/Beal/JetBounds/BoundedProbes.lean round 3 tokens 2855 -> 2813 (42) errors 0 changed 0 bad 0 lines 0 14s {'ok': 52, 'kept': 26, 'sections dropped': 4, 'types dropped': 1, 'from headers': 32, 'new variables': 1, 'lines joined': 4, 'name lost': 2}
 OAI/NumberTheory/Beal/JetBounds/BoundedProbes.lean OK saved 42 of 2855 after 4 rounds 58s
+OAI/M86.lean round 2 tokens 21639 -> 21178 (461) errors 2 changed 0 bad 1 lines 0 54s {'ok': 275, 'kept': 26, 'type written': 1, 'unused': 1, 'sections dropped': 10, 'types dropped': 20, 'merged': 68, 'from headers': 205, 'new variables': 6, 'shared names': 6, 'lines joined': 15, 'name lost': 2, 'swapped local names': 17}
+     194 L2 theorem _root_.Cone.PriceModel.Body.gen_sum {«L»}  :: <(I := localVal') (h ·) rfl).change this.> Invalid argument name `I` for function  Hint: Perhaps you meant one of the following parameter names:   • `m`: I̵m̲   • `Z`: I̵Z̲   • `b`: I̵b̲   • `t`: I̵t̲   • `h`: I̵h̲   • `he`: I̵h̲e̲
