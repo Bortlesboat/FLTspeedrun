@@ -14,3 +14,4 @@ OAI/M96.lean 10/26 commands 2005 -> 2005 (0) 1097s {}
 OAI/M96.lean memory 6.0 free 8.4 hung 0 at 1137s
 OAI/M96.lean memory 6.0 free 8.4 hung 0 at 1257s
 OAI/M96.lean memory 6.0 free 8.4 hung 0 at 1377s
+OAI/M96.lean 20/26 commands 3219 -> 3211 (8) 1424s {'proof': 7, 'span': 1}
