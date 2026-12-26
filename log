@@ -8,3 +8,7 @@ OAI/M208.lean memory 0.0 free 99.0 hung 0 at 58s
 OAI/M208.lean merge 0 tokens 15025 -> 14875 (150) errors 2 changed 1 bad 2 other 0 27s
      1747 Application type mismatch: The argument   hx has type   0 < x of sort `Prop` but is expected to have type   ℝ of sort `Type` in the application   Nat.Primes.LocalModel.boseImplRatio_bound this I hx
      1748 Application type mismatch: The argument   hx has type   0 < x of sort `Prop` but is expected to have type   ℝ of sort `Type` in the application   Nat.Primes.LocalModel.boseImplRatio_bound this I hx
+OAI/M208.lean merge 1 tokens 15025 -> 14922 (103) errors 0 changed 0 bad 0 other 0 27s
+OAI/M208.lean GD OK saved 103 of 15025 in 83s
+OAI/M208.lean: loaded in 28s, 216 commands, errors 0
+OAI/M208.lean memory 2.3 free 12.8 hung 0 at 32s
