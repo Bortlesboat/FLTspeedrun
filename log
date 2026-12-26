@@ -1,0 +1,6 @@
+pkill: killing pid 860 failed: Operation not permitted
+pkill: killing pid 1226 failed: Operation not permitted
+               total        used        free      shared  buff/cache   available
+Mem:              15           0           1           0          13          14
+OAI/M83.lean: loaded in 17s, 253 commands, errors 0
+OAI/NumberTheory/Beal/Cone/PriceModel.lean: loaded in 21s, 223 commands, errors 0
