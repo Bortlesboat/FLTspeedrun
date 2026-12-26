@@ -2,3 +2,4 @@ pkill: killing pid 871 failed: Operation not permitted
 pkill: killing pid 1171 failed: Operation not permitted
 OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Arch.lean theorems 402 read 322 failed [] 63 s
 OAI/NumberTheory/Beal/Jets/WittScale.lean theorems 261 read 207 failed [] 93 s
+OAI/NumberTheory/Transcendence/Tensor/Diagonal/SoupFast.lean theorems 276 read 199 failed [] 130 s
