@@ -3,3 +3,4 @@ pkill: killing pid 1239 failed: Operation not permitted
 830s ⚠ [8990/8991] Built OAI.NumberTheory.Beal.SpectralBound.Inequality (40s)
 856s ✔ [8991/8991] Built FLT (25s)
 BUILD OK 856 s
+OAI/M93.lean: loaded in 48s, 759 commands, errors 0
