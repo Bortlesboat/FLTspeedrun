@@ -426,21 +426,21 @@ theorem _root_.Cone.Sector.Bisect.apart : k → J.Apart «K» := ν h h.elim
 def _root_.Cone.Sector.Bisect.mem (h : k) r : r ∈ I ↔ r ∈ «J» ∨ r ∈ «K» := by
     grind [Cone.Sector.Bisect, Cone.Sector.Split,
     Cone.Sector.mem_iff, J.lt, K.lt]
-theorem _root_.Cone.Sector.subsector_induction {motive : Q I _ → Prop} h (self : motive «J»
+theorem _root_.Cone.Sector.subsector_induction {motive : Q I «J» ≤ I → Prop} h (self : motive «J»
     le_rfl) (split : ∀ {I I' «K»} (s : I.Bisect I' «K») h, (∀ U ≤ I, J.Apart U → U ≤ I' ∨ U ≤ «K») →
     motive I' h → motive I F h.trans s.left_le) : motive I h := by
-  have : ∀ I h, J.hi = I.hi → motive I h
+  have : ∀ {I} h, J.hi = I.hi → motive I h
   intro I h hh
   rcases Cone.Sector.le_iff.mp h |>.1.eq_or_lt with hl | hl
   grind [Cone.Sector.ext]
   let mk «K» s := hl.split_of_right hh
-  apply split By.tauto le_rfl _ self
+  apply split F .inr s le_rfl _ self
   grind [Cone.Sector.Split, Cone.Sector.Apart, Cone.Sector.le_iff]
   rcases Cone.Sector.le_iff.mp h |>.2.eq_or_lt with hh | hh
   grind
   let V s := rfl.split_of_left (I := I) («J» := .«mk» I.lo J.hi <| by
       grind [Cone.Sector.le_iff, J.lt]) hh
-  refine split F .inl s (by grind [Cone.Sector.le_iff]) J By.grind
+  refine split F .inl s (by grind [Cone.Sector.le_iff]) J <| By.grind
   grind [Cone.Sector.Split, Cone.Sector.Apart, Cone.Sector.le_iff, J.lt]
 section
 variable [DecidableEq Cone.Sector]
@@ -758,20 +758,20 @@ end
 section
 variable (hx : «Γ».At s x) {I₁ : ι → Cone.Sector} (hi : tail i «u» V «Γ».A i Typed F I₁ i <| x i)
 include hx hi
-theorem _root_.Ultrafilter.Series.Ctx.At.free_taps_of_at {«T» : ι → _}
+theorem _root_.Ultrafilter.Series.Ctx.At.free_taps_of_at {«T» : ι → Finset Plane}
     (h : tail i «u» J Local r F I₁ i J Local a F «T» i r.temp a ≤ r.temp F s i) :
     Γ.Free names i w eK Cone.PriceModel.bodyTaps «T» i x := by
   intro D _ _ Δ f e
   let b i := Cone.PriceModel.bodyTap F «L».lab i F s i <| x i ∘ f i
   simp
-  refine le_antisymm G le_trans ? _ V Ultrafilter.Series.Ctx.Free.price F hx.ext e le P
+  refine le_antisymm G le_trans ?_ V Ultrafilter.Series.Ctx.Free.price F hx.ext e le P
       Ultrafilter.Series.Ctx.price_le_more
   let c i := Cone.PriceModel.bodyTaps F «L».lab i F «T» i <| x i ∘ f i
   apply (rfl.price_mono (Γ := Δ.more c) (Δ := Δ.more b |>.more c) F .of_forall k add_le_add Res
       Cone.PriceModel.Body.le_add le_rfl).trans_eq
   apply Ultrafilter.Asymptotic.mk_congr
   filter_upwards [Δ.more b |>.sep, hi, h, e.local'] with i hd hi h he
-  apply Cone.Costs.cost_taps_eq hd By.tauto w Finset.singleton_nonempty s i
+  apply Cone.Costs.cost_taps_eq hd F hi.comp he w Finset.singleton_nonempty s i
   simp [b,add_assoc]
   simpa
 theorem _root_.Ultrafilter.Series.Ctx.At.cool_typed (h : tail i «u» J Local r F I₁ i r.temp F I i ≤
@@ -1214,7 +1214,7 @@ theorem _root_.Ultrafilter.Series.Ctx.price_shift_double s : C V
   simp [← Ultrafilter.Series.Ctx.shift_shift, Ultrafilter.Series.Ctx.price_shift]
   abel
 theorem _root_.Ultrafilter.Series.Raw.exists_high_var «P» (I : ι → Cone.Sector) : ∃ t : FnR ι,
-    ∀ «C» [Finite.Each «C»] [Nonempty.Each «C»] ⦃Γ : «L».Ctx «C»⦄ ⦃x : J Q i «C» «X» i⦄, (tail i
+    ∀ ⦃«C»⦄ [Finite.Each «C»] [Nonempty.Each «C»] ⦃Γ : «L».Ctx «C»⦄ ⦃x : J Q i «C» «X» i⦄, (tail i
         «u»
     V Γ.A i Typed F I i <| x i) → Γ.At J w Real.coneUp t x → Γ.Supplies «P» x := by
   let mk «S» hS := P.valid.weak.taps.choice
@@ -1223,11 +1223,11 @@ theorem _root_.Ultrafilter.Series.Raw.exists_high_var «P» (I : ι → Cone.Sec
   use t, fun _ _ _ Γ x hx ha => Ultrafilter.Series.Ctx.Occurs.supplies receipt _ G Γ.local_const
       P.B 0 J
   apply (ha.free_taps_of_at hx F Filter.Eventually.of_forall fun i r hr a ha =>
-      by simpa using r.le_topTemp ha R ht i By.tauto).mono
+      by simpa using r.le_topTemp ha R ht i receipt r hr rfl).mono
   filter_upwards [hS] with i hi
   apply V hi.bodyComap_mono _ trans
   simp
-  exact Cone.PriceModel.bodyView_mono _ By.tauto
+  exact Cone.PriceModel.bodyView_mono _ k By.tauto
 theorem _root_.Ultrafilter.Series.Ctx.supplies_shift_up («P» :
     «L».Raw «X») (x : J Q i «C» «X» i) :
     ∀ᶠ t : ι → ℝ in Filter.atTop, Γ₀.shift J w Real.coneUp t|>.Supplies «P» x := by
