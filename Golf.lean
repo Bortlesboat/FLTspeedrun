@@ -482,7 +482,7 @@ def pairs (tk : IO.CancelToken) (s : Step) (openers closers : Array String) (hb1
   let cl := closers.filterMap fun c => match parseSeq env c with
     | .ok stx => some (c, stx)
     | .error _ => none
-  let r ← within tk s.ci s.ti.mctxBefore {} 100000000 do
+  let r : Except String (Array Json × Nat × Nat) ← within tk s.ci s.ti.mctxBefore {} 100000000 do
     let gs := s.ti.goalsBefore
     let some g := gs.head? | throwError "no goal"
     let ms ← openMVars gs
