@@ -65,3 +65,12 @@ OAI/NumberTheory/Beal/Cyclic/Bridge.lean memory 2.9 free 11.8 hung 0 at 1122s
 OAI/NumberTheory/Beal/Cyclic/Bridge.lean memory 2.9 free 11.7 hung 0 at 1242s
 OAI/NumberTheory/Beal/Cyclic/Bridge.lean memory 3.1 free 11.5 hung 0 at 1362s
 OAI/NumberTheory/Beal/Cyclic/Bridge.lean memory 3.0 free 11.7 hung 0 at 1482s
+OAI/NumberTheory/Beal/Cyclic/Bridge.lean searched 1 of 1 commands: 3981 -> 3914 (67) in 1545s gain {'pattern let': 8, 'this': 8, 'join': 2, 'bullet': 2, 'fold typed': 38, 'have small': 8} undone {}
+    {'local': 189, 'local ms': 488554, 'try pattern obtain': 28, 'try pattern let': 65, 'hit pattern let': 4, 'try fold typed': 129, 'try this': 12, 'hit this': 8, 'try join': 21, 'hit join': 1, 'try unused have': 23, 'try bullet': 2, 'hit bullet': 2, 'hit fold typed': 5, 'no paths': 2, 'block unusable': 2, 'full': 128, 'full ms': 2487720, 'try have small': 4, 'hit have small': 2, 'try fold plain': 2, 'try pattern rcases': 2}
+OAI/NumberTheory/Beal/Cyclic/Bridge.lean merge 0 tokens 3994 -> 3927 (67) errors 5 changed 0 bad 1 other 0 17s
+     329 unexpected identifier; expected ']'
+     328 Type mismatch: After simplification, term   Nat.finite_resPrime  has type   ∀ («K» : Type ?u.1660) [inst : NFld «K»] (x : ℕ), {v | ↑v.resPrime = x}.Finite but is expected to have type   {x | ↑x.resPri
+     327 unsolved goals hsi : Spectral.SpectralInequality hlb : Cyclic.LocalBridge X Y : ℤ q A : ℝ g : FnR Nat.Primes hy : Y ≠ 0 hne : «X» ≠ Y hq : 1 < q htop : q ≤ 2 hg : Function.HasFiniteSupport g hA : log 
+     14 unsolved goals hsi : Spectral.SpectralInequality hlb : Cyclic.LocalBridge X Y : ℤ q A : ℝ g : FnR Nat.Primes hy : Y ≠ 0 hne : «X» ≠ Y hq : 1 < q htop : q ≤ 2 hg : Function.HasFiniteSupport g hA : log 
+OAI/NumberTheory/Beal/Profile/Saturation.lean: loaded in 15s, 23 commands, errors 0
+OAI/NumberTheory/Beal/Profile/Saturation.lean memory 2.2 free 13.0 hung 0 at 19s
