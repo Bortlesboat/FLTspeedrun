@@ -38,3 +38,7 @@ OAI/M40.lean round 1 tokens 14967 -> 14840 (127) errors 10 changed 11 bad 7 line
      278 L0 theorem _root_.Jobs.Faithful.read {«p»} (hp : key. :: <y j.val = emit j.val F c j := by> unsolved goals I : Type u_1 Row : Type u_2 Job : Type u_3 State : Job → Type u_4 tag : Row → I key : Job → I emit : (j : Job) → State j → Multiset Row p : Finset Job hp : Function.Distinct key «p» c :
      279 L0 theorem _root_.Jobs.Faithful.tally [Finite Job] [F :: <l.jobsAggregate emit c.val := by> unsolved goals case pos I : Type u_1 Row : Type u_2 Job : Type u_3 State : Job → Type u_4 tag : Row → I key : Job → I emit : (j : Job) → State j → Multiset Row inst✝² : Finite Job inst✝¹ : Function.Ea
      353 L0 theorem _root_.OAI.NumberTheory.Transcendence.Tens :: <aithful Nat.Capsule.key A.key A.emit where> Application type mismatch: The argument   A.emit has type   (j : A.Job) → A.State j → Multiset A.Row but is expected to have type   (j : A.Row) → ?m.7 j → Multiset (Nat.Capsule A.Key ?m.9 ?m.10) in th
+OAI/NumberTheory/Beal/PowerPrice/Zoom.lean round 1 tokens 2505 -> 2444 (61) errors 0 changed 0 bad 0 lines 0 33s {'ok': 17, 'kept': 2, 'sections dropped': 4, 'merged': 7, 'from headers': 5, 'lines joined': 4}
+OAI/NumberTheory/Beal/PowerPrice/Zoom.lean OK saved 61 of 2505 after 2 rounds 64s
+OAI/M40.lean round 2 tokens 14967 -> 14891 (76) errors 0 changed 0 bad 0 lines 0 55s {'ok': 215, 'kept': 22, 'sections dropped': 11, 'merged': 10, 'from headers': 75, 'new variables': 1, 'lines joined': 5, 'name lost': 7}
+OAI/M40.lean OK saved 76 of 14967 after 3 rounds 194s
