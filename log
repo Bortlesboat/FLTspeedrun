@@ -4,3 +4,5 @@ OAI/NumberTheory/Beal/Profile/RasterDensity.lean theorems 225 read 164 failed []
 OAI/NumberTheory/Transcendence/Tensor/Diagonal/DiskBasic.lean theorems 258 read 182 failed [] 157 s
 OAI/M93.lean theorems 387 read 306 failed [] 160 s
 OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Envelope/Close.lean theorems 70 read 47 failed [{'i': 67, 'fail': "header ['M', 'inst', 'p', 'q', 'h', 'z', 'I', 'inst'] ['M', 'inst', 'p', 'q', 'h', 'z'] Function.OrbitCone.shift"}] 113 s
+OAI/M147.lean theorems 80 read 54 failed [] 163 s
+OAI/M96.lean theorems 215 read 201 failed [] 166 s
