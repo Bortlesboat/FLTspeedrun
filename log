@@ -3,3 +3,79 @@ real	0m4.507s
 user	0m3.107s
 sys	0m1.739s
 == OAI.M147.lean
+OAI.M147.lean:1674:4: error: Tactic `apply` failed: could not unify the conclusion of `LE.le.trans (add_le_add (add_le_add hb hlog) hlen)`
+  Real.log (z.fst.band.lo / «S».κ) + 4 + s₁.band.len ≤ ?m.2671
+with the goal
+  Real.log (z.fst.band.lo / «S».κ) + -Real.log s₁.band.lo + s₁.band.len ≤ g.r 71000
+
+Note: The full type of `LE.le.trans (add_le_add (add_le_add hb hlog) hlen)` is
+  g.r 70000 + g.r 1 + g.r 1 ≤ ?m.2671 → Real.log (z.fst.band.lo / «S».κ) + 4 + s₁.band.len ≤ ?m.2671
+
+case a
+K₂ : Type
+inst✝¹ : NFld K₂
+s₁ : Spectral.Input K₂
+inst✝ : IsGalois ℚ K₂
+hp : PrimeEstimate.Result
+C : WindowPrice.TestPrice K₂
+z✝ : s₁.Scene
+hz :
+  ∀ {q : ℕ} {A : Type} [inst : Fintype A] [Nonempty A] («S» : s₁.State q A) (m : ℕ) (H : ℝ),
+    z✝.Ready «S» m H → ∃ «W», z✝.Record «S» m H «C» «W»
+hcold : s₁.Calibrated «C»
+r : OAI.NumberTheory.Beal.Rate
+hr✝ :
+  ∀ᶠ (g : OAI.NumberTheory.Beal.Rate) in Filter.atTop,
+    ∃ q A x, ∃ (_ : Nonempty A), ∃ «S» m, 0 < m ∧ z✝.M ∣ m ∧ «S».Good «C» z✝.U z✝.t z✝.small g (r.r (-500)) m
+ε : ℝ := r.r (-500)
+g : OAI.NumberTheory.Beal.Rate
+q : ℕ
+A : Type
+w✝¹ : Fintype A
+w✝ : Nonempty A
+S : s₁.State q A
+m✝ : ℕ
+hm : 0 < m✝
+hM : z✝.M ∣ m✝
+hgood : «S».Good «C» z✝.U z✝.t z✝.small g (r.r (-500)) m✝
+hU : z✝.U ≤ g.r 1
+hlow✝ : z✝.low ≤ g.r 1
+hfar : 2 / s₁.band.lo ≤ g.r 1
+hold✝ :
+  ∀ {q : ℕ} {A : Type} [inst : Fintype A] [Nonempty A] («S» : s₁.State q A) {ε : ℝ},
+    «S».Regular g ε → ε ≤ 1 → «S».κ * Cone.Env.Test.fee «S».oldMarks / «S».denom ≤ g.r (-10000000)
+hdisc : ABC.logRootDiscriminant K₂ ≤ g.r 1
+htheta : s₁.band.spectralTheta ≤ g.r 1
+hcard : Fintype.card s₁.m.calibrationLetter ≤ g.n 1
+hrank : tail ≤ g.n 1
+hlow : g.r (-1) ≤ z✝.low ∧ z✝.low ≤ g.r 1
+hchange : ∀ i ∈ z✝.small, |z✝.change i| ≤ g.r 1
+hdis : Disjoint z✝.small (Finset.overPrimes K₂ (SpectralBound.rangeOf g))
+hc : (g.r 48000).Clear (g.r (-1000000))
+hlo : g.r (-1) ≤ s₁.band.lo ∧ s₁.band.lo ≤ g.r 1
+hhi : Real.log s₁.band.hi ≤ g.r 1
+hlog : 4 ≤ g.r 1
+hlen : s₁.band.len ≤ g.r 1
+hw : g.r (-1) ≤ s₁.band.width ∧ s₁.band.width ≤ g.r 1
+hr : «S».Regular g (r.r (-500))
+this✝³ : z✝.Ready «S» m✝ (g.r 500000)
+W : FinPlace K₂ → WindowPrice.TestPrice K₂
+hrecord : z✝.Record «S» m✝ (g.r 500000) «C» «W»
+hε : g.r (-1) ≤ ε
+this✝² : ε ≤ 1
+hold : «S».κ * Cone.Env.Test.fee «S».oldMarks / «S».denom ≤ g.r (-10000000)
+this✝¹ : «S».margin g ∈ Set.Icc 0 (g.r (-150000))
+this✝ : ∑ «p» ∈ (g.r 48000).echoPrimes (g.r 71000), Real.log ↑↑«p» / ↑↑«p» ≤ g.r 71000 - g.r 48000 + g.r (-1000000)
+m : ℝ := (s₁.band.len - g.r (-1000000)) * (2 * s₁.band.width)
+x : A
+a✝¹ : x ∈ Finset.univ
+z : («S».old x).ToType
+a✝ : z ∈ Finset.univ
+hh : z.fst.band.len = s₁.band.len
+ha : g.r 49000 ≤ Real.log (z.fst.band.lo / «S».κ)
+hb : Real.log (z.fst.band.lo / «S».κ) ≤ g.r 70000
+this : 0 < z.fst.band.lo / «S».κ
+⊢ Real.log (z.fst.band.lo / «S».κ) + -Real.log s₁.band.lo + s₁.band.len ≤ g.r 71000
+real	0m53.177s
+user	1m10.307s
+sys	0m2.110s
