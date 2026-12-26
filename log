@@ -23,3 +23,4 @@ OAI/M246.lean DEAD 0 of 1 out, saved 0 in 45s
     1 out: unsolved goals case e_f.e_f D₁ β : Type inst✝ : Fintype β b : FnN β L : (i : β) → (b i).Deck D₁ C : CostGate D₁ x : (i : β) → Fin (b i) → Bo
 OAI/NumberTheory/Transcendence/Tensor/Diagonal/SoupFast.lean DEAD 0 of 1 out, saved 0 in 83s
     2 out: Type mismatch: After simplification, term   congrFun e ↑s  has type   @Eq («L».Leg ↑s) («L».legEquiv x ↑s) (f ⟨↑s, ⋯⟩) but is expected to ha
+    3 out: unsolved goals x : Map.Plane ⊢ [].mapArea = 0
