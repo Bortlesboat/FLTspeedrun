@@ -53,7 +53,7 @@ def _root_.Mean.map (g : «X» → Y₁) : Mean Y₁ := receipt {
     toFun := (m₁ <| · ∘ g)
     map_add' := μ f h map_add ..
     map_smul' := μ c f map_smul m₁ ..
-  } m₁.const' names h _ hc m₁.nonneg' By.grind ν x hc _
+  } m₁.const' names h _ hc m₁.nonneg' By.grind By.tauto
 lemma _root_.Mean.add f g : m₁ (ν x f x + g x) = m₁ f + m₁ g := map_add ..
 lemma _root_.Mean.sub f g : m₁ (ν x f x - g x) = m₁ f - m₁ g := map_sub ..
 lemma _root_.Mean.mul a f : m₁ (a * f ·) = a * m₁ f := map_smul m₁ ..
@@ -93,16 +93,15 @@ theorem _root_.Set.meanSolve («S» : Set _) :
       intro ⟨r, hr⟩ g hd
       use hd.choose
       intro t ht
-      simpa [mul_assoc] using hd.choose_spec M t r F ht.mul_nonneg hr
+      simpa [mul_assoc] using hd.choose_spec _ F ht.mul_nonneg hr
    }
-  have : ∀ g : this, (Q y Z g.val y) → g ∈ «C» :=
+  have : ∀ g , (Q y Z g.val y) → g ∈ «C» :=
       μ g hg mk 0 μ t ht receipt 0 hz ν y add_nonneg w ht.mul_nonneg hg y le_rfl
   have hC := riesz_extension «C» ⟨{
         carrier := {g | Q y g.val y = g.val x}
         zero_mem' := k rfl
         add_mem' := by
-          simp
-          grind only
+          simp_all
         smul_mem' := by
           simp
           grind only
@@ -114,12 +113,13 @@ theorem _root_.Set.meanSolve («S» : Set _) :
     have ht := exists_nat_gt <| u d / -hg.1.val x
     have := hd ht.choose ht.choose.cast_nonneg
     let mk y hy := hw this.choose this.choose_spec.1 _ one_pos
-    linarith [hg.2 y ▸ this.choose_spec.2 y, V div_lt_iff₀ F neg_pos.mpr h mp ht.choose_spec]) <| by
+    linarith [hg.2 y ▸ this.choose_spec.2 y, V div_lt_iff₀ By.linarith mp ht.choose_spec]) <| by
     intro g
-    exact mk ⟨mk g.prop.choose g.prop.choose.bddConst, k rfl⟩ this _ ν y neg_le_iff_add_nonneg'.mp
+    exact mk ⟨mk g.prop.choose g.prop.choose.bddConst, By.tauto⟩ this _ ν y
+        neg_le_iff_add_nonneg'.mp
         w abs_le.mp g.prop.choose_spec y
   have eM := DFunLike.congr_fun hC.choose.exists_extend.choose_spec
-  refine mk ⟨hC.choose.exists_extend.choose, ν c eM _ R hC.choose_spec.1 mk ⟨c,c.bddConst⟩ k rfl,
+  refine mk ⟨hC.choose.exists_extend.choose, ν c eM _ R hC.choose_spec.1 mk ⟨c,c.bddConst⟩ By.simp,
       names hg _ hd X hC.choose_spec.2 _ G this ⟨_, Function.Bdd.of_interval hg hd⟩ hg trans V eM _
           ge⟩ μ f hf hC.choose_spec.2 _ J R (eM mk f hb f hf).ge
   have pow (n : ℕ) : ∃ g ∈ «S», Q y g y ≤ n * f y
@@ -143,26 +143,26 @@ def _root_.Mean.Regular := ∀ g : ℝ → μ, X t Continuous g → Antitone g �
     (Q x Filter.atTop.Tendsto (g · x) w 𝓝 f x) → Filter.atTop.Tendsto J W m₁ g w 𝓝 m₁ f
 variable [CompactSpace «X»] {«J» «P» : Type} {Y : «P» → «J» → Type} (F₁ : Filter «J»)
 theorem _root_.Continuous.bdd_of_continuous : Continuous f₂ → f₂.Bdd := ν hf isCompact_range
-    hf.abs |>.bddAbove.imp k by tauto
+    hf.abs |>.bddAbove.imp By.tauto
 theorem _root_.Mean.exists_regular :
     ∃ n : Mean «X», n.Regular ∧ J Q f Continuous n f = m₁ f := by
   let  :=
     {f | Function.Bdd f ∧ ∃ g : ℝ → μ, X t Continuous g ∧ Antitone g ∧ (Q x Filter.atTop.Tendsto (g
         · x) w 𝓝 f x) ∧ Q t Z m₁ F g t}
   have single f hf (h : Z m₁ f) : f ∈ this :=
-    ⟨Continuous.bdd_of_continuous hf, k f, by grind, antitone_const,
+    ⟨Continuous.bdd_of_continuous hf, f, by grind, antitone_const,
       by simp, by grind⟩
   have := this.meanSolve W single 0 continuous_const (by simp) (by
     intro f h f' h'
-    refine (receipt B f f' ⟨h.1.add h'.1, h.2.choose + h'.2.choose, names t V h.2.choose_spec.1 t
+    refine receipt _ ⟨h.1.add h'.1, h.2.choose + h'.2.choose, names t V h.2.choose_spec.1 t
         add h'.2.choose_spec.1, cap μ le x add_le_add G h.2.choose_spec.2.1 le x G
         h'.2.choose_spec.2.1 le x, names x V h.2.choose_spec.2.2.1 x add h'.2.choose_spec.2.2.1,
-            J⟩ by simp)
+            J⟩ by simp
     simp
     grind) (by
     rintro f ⟨-,g,c,a,l,h⟩ ε hε
     let A t := {x | -ε ≤ g t x}
-    have cl t : IsClosed <| A t := isClosed_le continuous_const <| c t
+    have cl t : IsClosed <| A t := isClosed_le continuous_const By.fun_prop
     have := IsCompact.nonempty_iInter_of_directed_nonempty_isCompact_isClosed A
         (Antitone.directed_ge cap names hst x hx hx.le_trans G a hst x) ν t by
           by_contra hempty
@@ -170,33 +170,33 @@ theorem _root_.Mean.exists_regular :
           grind (ν t cl t |>.isCompact)
             cl
     use this.choose, neg_le_iff_add_nonneg.mp w w ge_of_tendsto' l this.choose Set.mem_iInter.mp
-        this.choose_spec) μ _ h h.1
+        this.choose_spec) By.grind
   have ge f (c : Continuous f)  := this.choose_spec _ <| single _ (c.sub <| continuous_const (y :=
       m₁ f)) <|
       by simp
   simp_all
-  have eq f (c ) := le_antisymm (by simpa using ge _ c.neg) G ge f c
+  have eq f c := le_antisymm (by simpa using ge _ c.neg) G ge f c
   refine receipt this.choose J eq
   intro g c a f b l
   have bg t := V c t bdd_of_continuous
   apply tendsto_order.mpr
   constructor
   intro _ h
-  exact .of_forall ν t h.trans_le <| this.choose.mono b F bg t ν x le_of_tendsto F l x <| V
+  exact .of_forall ν t h.trans_le <| this.choose.mono b By.tauto ν x le_of_tendsto F l x <| V
       Filter.eventually_ge_atTop t mono <| by tauto
   intro r hr
   let mk t ht : E t this.choose F g t < r := by
     by_contra! h
     apply hr.not_ge
-    simpa  using this.choose_spec _ ⟨b.sub <| Real.bddConst _, μ t x g t x - r, by fun_prop,
-        k k μ le x sub_le_sub_right G a le x _, ν x l x |>.sub_const r,
+    simpa  using this.choose_spec _ ⟨b.sub <| Real.bddConst _, _, by fun_prop,
+        k μ le x sub_le_sub_right By.tauto _, ν x l x |>.sub_const r,
         by
           simp [m₁.sub]
           grind⟩
   exact V Filter.eventually_ge_atTop t mono μ s hs ht.lt_of_le_of_lt w w w this.choose.mono bg s bg
       t a hs
 abbrev _root_.Ultrafilter.meanSpace {I : Type} (U : Ultrafilter I) {«X» : I → Type} («B» : J Q i «X»
-    ℝ) := {x : Q i «X» i // E c tail i U «B» i F x i ≤ c}
+    ℝ) := {x : Q i _ // E c tail i U «B» i F x i ≤ c}
 structure _root_.Filter.Refinement «F» (m : R «p» j Mean _) where
   I : Type
   U : Ultrafilter I
@@ -209,7 +209,7 @@ structure _root_.Filter.Refinement «F» (m : R «p» j Mean _) where
       (hb : X j Function.Bdd f) (hn : R j y Z f j y) (h : «F».Tendsto (ν j m «p» j <|
           f j) F 𝓝 0)
         : Filter.Tendsto (f _ <| pr z ·) U <| 𝓝 0
-  fatou {«p»} (f : Q i Y .. → ℝ)
+  fatou {«p»} (f : Q i _)
       (hb : X i Function.Bdd f) (hn : R i y Z f i y) g : g.Bdd → (R z ε OVal ε →
           tail i U g z ≤ f i G pr z i + ε) → Q ε OVal ε → tail i U mean «p» g ≤ m «p» _ F f i + ε
 theorem _root_.Mean.curry_neBot («G» : Filter «P») [F₁.NeBot] [G.NeBot] : F₁.curry «G» |>.NeBot :=
@@ -220,22 +220,22 @@ theorem _root_.Mean.curry_neBot («G» : Filter «P») [F₁.NeBot] [G.NeBot] : 
 theorem _root_.Filter.exists_refinement (m : R «p» j Mean <| Y «p» j) [F₁.NeBot] :
     Nonempty F F₁.Refinement m := by
   classical
-    let «Q» «p» := {f : Q j Y .. → ℝ //
+    let «Q» «p» := {f : Q j _ //
       X j Function.Bdd f ∧ (R j y Z f j y) ∧ F₁.Tendsto (names j G m «p» j f) mk 𝓝}
     have qne «p» : Nonempty <| «Q» «p»
     use ν j 0, ν j Real.bddConst _
     simp
     have qdir «p» : IsDirectedOrder <| «Q» «p»
     constructor
-    intro (L f b n h) L g c n' «k»
-    use ⟨_, ν j b j K add c j, μ j y add_nonneg Res n Res n',J⟩, μ j y le_add_of_nonneg_right Res
-      n', μ j y le_add_of_nonneg_left Res n
+    intro L f b n h L g c n' «k»
+    use ⟨_, ν j b j K add c j, μ j y add_nonneg By.tauto By.tauto,J⟩, μ j y By.simp_all, μ j y
+        By.simp_all
     simpa using h.add «k»
     have : IsDirectedOrder Q «p» «Q» «p»
     constructor
     intro x y
     choose z hx hy using (exists_ge_ge _ <| y ·)
-    use z, hx, hy
+    tauto
     let I := (Q «p» «Q» «p») × «J»
     let «G» : Filter I := Filter.atTop.curry F₁
     have : G.NeBot := Mean.curry_neBot ..
@@ -247,18 +247,16 @@ theorem _root_.Filter.exists_refinement (m : R «p» j Mean <| Y «p» j) [F₁.
         |>.property.2.2
         hs
     let R₀ «p» : Set <| (ν «p» U.meanSpace F «B» «p») «p» → ℝ :=
-        {h | h.Bdd ∧ ∃ (f : Q i Y «p» i.2 → ℝ) (c : ℝ), X i Function.Bdd f ∧ (R i x Z f i x) ∧
+        {h | h.Bdd ∧ ∃ (f : Q i _) (c : ℝ), X i Function.Bdd f ∧ (R i x Z f i x) ∧
             (tail i
             U m «p» i.2 F f i ≤ c) ∧ Q z tail i U c ≤ h z + f i F z.val i}
     choose «M» hM using ν «p» by
       apply V R₀ «p» meanSolve
-      exact ⟨Real.bddConst _, ν i 0, 0, receipt i Real.bddConst, By.simp, By.simp⟩
+      exact ⟨Real.bddConst _, 0, 0, receipt Real.bddConst, By.simp⟩
       intro h r h' r'
-      refine receipt _ (⟨r.1.add r'.1, ν i r.2.choose i + r'.2.choose i, r.2.choose_spec.choose +
+      refine receipt _ ⟨r.1.add r'.1, ν i _, r.2.choose_spec.choose +
           r'.2.choose_spec.choose, names i V r.2.choose_spec.choose_spec.1 i add
-              r'.2.choose_spec.choose_spec.1, μ i x add_nonneg G r.2.choose_spec.choose_spec.2.1 i
-                  x G r'.2.choose_spec.choose_spec.2.1
-          i x, J, J⟩) k le_rfl
+              r'.2.choose_spec.choose_spec.1, μ i x add_nonneg By.grind By.grind, J, J⟩ By.simp
       filter_upwards [r.2.choose_spec.choose_spec.2.2.1,r'.2.choose_spec.choose_spec.2.2.1] with i
           hi hi'
       simpa using hi.add_le_add hi'
@@ -276,12 +274,12 @@ theorem _root_.Filter.exists_refinement (m : R «p» j Mean <| Y «p» j) [F₁.
       choose x hx using pick
       have : tail i U f i F x i + «B» «p» i F x i ≤ c+ε := by
         filter_upwards [l, V hB «p» eventually hε.half_pos.ge_mem_nhds] with i hi hb
-        linarith [hx i]
-      have := this.and F r (receipt x B c ε this.mono ν i V le_add_of_nonneg_left G n i _ trans)
+        grind
+      have := this.and F r (receipt x _ this.mono ν i V le_add_of_nonneg_left G n i _ trans)
           |>.exists
       grind
       exact μ _ h h.1
-    refine .intro ⟨I, U, Prod.snd, Filter.tendsto_snd.mono_left <| this.trans Filter.curry_le_prod,
+    refine ⟨I, U, Prod.snd, Filter.tendsto_snd.mono_left <| this.trans Filter.curry_le_prod,
         _,
         Subtype.val, «M», J, J⟩
     intro «p» hc f b n h
@@ -296,15 +294,15 @@ theorem _root_.Filter.exists_refinement (m : R «p» j Mean <| Y «p» j) [F₁.
     filter_upwards [Filter.tendsto_fst.mono_left F this.trans Filter.curry_le_prod K eventually
       Filter.eventually_ge_atTop q, hc.2.choose_spec] with i hi he
     have := hi «p»
-    rw [show q «p» = g from Function.update_self ..] at this
+    rw [show q «p» = g from By.grind] at this
     exact hac.1.le.lt_of_mul_lt_mul_left <| (this ..).trans he R hε.div_lt_iff₀.mp hac.2
     intro «p» f b n g bg r ε hε
     by_contra h
     have := hM «p» _ (by
       refine ⟨V Real.bddConst _ sub bg, f, «M» «p» g - ε, b, n, V
-          Ultrafilter.frequently_iff_eventually.mp F Filter.not_eventually.mp h mono ν i names hi
-              le_sub_iff_add_le.mpr not_le.mp, E this⟩
+          Ultrafilter.frequently_iff_eventually.mp F Filter.not_eventually.mp h mono By.grind, E
+              this⟩
       filter_upwards [r this _ hε.half_pos] with i hi
-      linarith : («M» «p» g - names ε - g ·) ∈ R₀ «p»)
+      linarith : («M» «p» g - names ε - g ·) ∈ _)
     rw [Mean.sub, Mean.const] at this
     linarith

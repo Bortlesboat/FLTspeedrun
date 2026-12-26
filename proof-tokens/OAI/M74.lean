@@ -24,10 +24,10 @@ open Classical
 
 variable [Field «K»] {«W» : Finset «S» → ℝ} {v : AbsoluteValue «K» ℝ} («p» : «W».Price v) [Finite
     R₁] {«X»} [Finite «X»]
-lemma _root_.Function.Price.Joint.val_flipWire («L» : Layout ..) a b («V» : «X» × R₁ × R₁ → «K») :
+lemma _root_.Function.Price.Joint.val_flipWire («L» : Layout ..) a b («V» : «X» × _ → «K») :
     p.val F «L».prod W Layout.wire a b R₁ «V».flipWire =
     p.val F «L».prod W Layout.wire b a R₁ «V» := p.val_equiv G Equiv.prodCongr eK Equiv.refl Res
-    Equiv.prodComm k by simp_all k rfl
+    Equiv.prodComm k by simp_all By.tauto
 variable [DecidableEq «S»]
 lemma _root_.Function.Price.move_wire («L» : Layout ..) («V» : «X» × R₁ × R₁ → «K») a b x z :
     p.real

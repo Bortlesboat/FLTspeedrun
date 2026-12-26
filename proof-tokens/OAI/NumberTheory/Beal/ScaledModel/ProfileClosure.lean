@@ -190,7 +190,7 @@ structure _root_.FinPlace.ScaledModel.TaperPack («L» : v.ScaledModel κ) (a : 
       t ≤ H → Z l → Z r → t ≤ C 1 a.η/2 * B l r ∧ «u» ≤ C 1 a.η/2 * Min.min l r ∨ T v.resPrime.val F
       𝓞 «K» ∣ c ∧ «u» ≤ C 1 a.η/2 * B l r → W.Has G (jet τ t «u»).focus a.all 0 μ i «w» N.modO <| c
       * (x i «w» * y i «w»)
-  joint {s} hne (t «u» : Gal(«K»/ℚ) → ℝ) {d} : (J Local τ s Z «u» τ ∧ «u» τ ≤ t τ ∧ t τ ≤ H) → Z d →
+  joint {s} hne (t «u» : _ → ℝ) {d} : (J Local τ s Z «u» τ ∧ «u» τ ≤ t τ ∧ t τ ≤ H) → Z d →
       (s.sup' hne ν τ jet τ F t τ <| «u» τ).defect d.coneUp.probeTap = «L».U.asymptoticConst (a.ω *
       D.len * ∑ τ ∈ s, (Max.max C F t τ d 0 + Max.max C F «u» τ d 0))
 abbrev _root_.FinPlace.sweepTile (v : FinPlace «K») := Nat.ModO «K» μ v.resPrime.val
@@ -221,7 +221,7 @@ structure _root_.FinPlace.ScaledModel.LeafPack («L» : v.ScaledModel κ) (hk : 
   floor : Plane.probeTap 0 ≤ probe
   «cap»: probe.cap 0 = «L».U.asymptoticConst M I.mass C M M G Module.finrank ℚ «K» s.band.len t M 2
       loss
-  supply {«W»} (x : s.Rows → W.Val _) (htyped : Q i W.Typed I <| x i) (hfloor : Q i W.At 0 <| x i)
+  supply {«W»} (x : s.Rows → _) (htyped : Q i W.Typed I <| x i) (hfloor : Q i W.At 0 <| x i)
       (hp : W.Has probe names i «w» j N.modO W x j i «w») τ :
       «L».RealizesProfile «W» I.cutFull G X s.band.scale J C κ 2 By.positivity up 0 t <| τ⁻¹ • x F
       s.slot τ
@@ -235,15 +235,15 @@ structure _root_.FinPlace.ScaledModel.FlagOverlap («L» : v.ScaledModel κ) hk 
   le_cap: «L».U.asymptoticConst M c.J.mass (Module.finrank ℚ «K» * (2 * s.band.len * U₀ + V s.flag v
       psi s.band + 2 * s.band.width * s.δ v) - 2 * s.band.width * Real.log w v.abv discr «K» - 4 *
       loss) ≤ probe.cap d.coneUp
-  by_marker {«W»} (x : s.overlapCoords → W.Val _)
+  by_marker {«W»} (x : s.overlapCoords → _)
       : (Q i W.HasTapMod c d 0 <| x i) → (Q τ «L».Feeds «W» c ⟨τ, s.band.scale κ hk⟩ B d U F x w
           .inl
           s.slot τ) → W.Has G probe.focus c.I 0 names i «w» j N.modO W x j i «w»
-  by_taps {«W» : «L».series.World} (x : s.overlapCoords → W.Val _) : (Q i W.HasTapMod c d 0 <| x i)
+  by_taps {«W» : «L».series.World} (x : s.overlapCoords → _) : (Q i W.HasTapMod c d 0 <| x i)
       →
       (Q i W.HasTapMod c B d U 0 <| x F .inl i - S j s.L i j • x F .inr j) → W.HasTapMod c B d B U₀
-      J C V s.flag v «w» 2 0 (S j V s.flag v α j • x F .inr j) → W.HasTapMod c B d C U₀ J C V s.flag
-      v «w» 2 0 (S j V s.flag v β j • x F .inr j) → W.Has G probe.focus c.I 0 names i «w» j N.modO W
+      J C V s.flag v «w» 2 0 S j V s.flag v α j • x F .inr j → W.HasTapMod c B d C U₀ J C V s.flag
+      v «w» 2 0 S j V s.flag v β j • x F .inr j → W.Has G probe.focus c.I 0 names i «w» j N.modO W
       x j i «w»
 class _root_.JetAPI «K» [NFld «K»] [IsGalois ℚ «K»] where
   taper {v : FinPlace «K»} {κ} («L» : v.ScaledModel κ) (hk : OVal κ)

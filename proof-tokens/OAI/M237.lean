@@ -47,7 +47,7 @@ def _root_.TensorPrice.Price.FiniteObstruction := ∀ {«X»} [Fintype «X»] «
   n.tpow v e obj M n C F «p» X Layout.rawOf «L» v obj δ
 variable {«K» «S» «p»}
 theorem _root_.TensorHeight.fence_of_no_discount (ng : TensorPrice.Price.PriceDefect «p» → False) :
-    p.FiniteObstruction «K» «S» := by
+    p.FiniteObstruction := by
   intro «X» tX «L» v hn hv a ha δ hd fail
   let mk m hm := (Set.finite_range ν t hv.fits.choose - a t).bddAbove
   let mk «C» hc := exists_nat_gt <| Max.max m 0
@@ -70,13 +70,13 @@ theorem _root_.TensorHeight.fence_of_no_discount (ng : TensorPrice.Price.PriceDe
   let lay := V «L».pow n map f
   have tax c («u» : TensorHeight.LocalIndex «K» → ℝ) : Function.tensorHeightTax (c * «u» ·) = c *
       «u».tensorHeightTax
-  simp only [Function.tensorHeightTax, mul_left_comm .., ← Finset.mul_sum, mul_div_assoc]
+  simp [Function.tensorHeightTax, mul_left_comm , ← Finset.mul_sum, mul_div_assoc]
   have hu : Function.tensorHeightTax (ν t n * a t + B «M» 2) ≤ -1
   rw [TensorHeight.tax_add, Real.tax_const, tax]
   linarith
-  intro _
+  intro
   use n.Fin → «X», inferInstance, lay, n.tpow v, .refl _, Fintype.card Bool, ν m
-    ⟨k IsIntegral.prod _ cap IsIntegral.prod _ k receipt hv, _, by
+    ⟨k IsIntegral.prod _ cap IsIntegral.prod _ By.tauto, _, by
       rw [tax]
       gcongr, E t⟩
   let q := «p» X Layout.rawOf F «L».pow n F n.tpow v obj
@@ -87,7 +87,7 @@ theorem _root_.TensorHeight.fence_of_no_discount (ng : TensorPrice.Price.PriceDe
   cases i <;> simp [o,«w»,j,q]
   use he.mono <| by linarith
   intro
-  apply X TensorHeight.cost_other F e t (by
+  apply X TensorHeight.cost_other _ (by
     apply V low t mono
     rw [this, p.pow]
     nlinarith) trans
@@ -95,28 +95,25 @@ theorem _root_.TensorHeight.fence_of_no_discount (ng : TensorPrice.Price.PriceDe
   refine mk (J) V low t mono J
   rw [sub_eq_add_neg]
   have := TensorHeight.LocalIndex.LocalBound.pi (Y := n.Fin) k (ν t V hv.fits.choose_spec t mono
-      (by linarith [hm mk t rfl,hc.1] : hv.fits.choose ≤ a t + «C»)) t
+      (by linarith [hm mk t rfl] : hv.fits.choose ≤ a t + «C»)) t
   have := he.neg.mono (by
-    gcongr
-    simp : _ ≤ n * B F a t «C»)
+    nlinarith : _ ≤ n * B F a t «C»)
   refine TensorHeight.LocalIndex.LocalBound.mono J (by grind : n * B F a t «C» + 1 ≤ _)
-  simpa using TensorHeight.LocalIndex.LocalBound.sum («u» := fun i : Bool => if i then n.tpow v
-      else -e
-      t) (by simp_all [Nat.tpow,mul_add,nsmul_eq_mul])
-  rw [this,p.pow,mul_left_comm _, hc.2.ne'.div_mul_cancel₀ _]
+  simpa using TensorHeight.LocalIndex.LocalBound.sum («u» := fun i : Bool => if i then _
+      else _) (by simp_all [mul_add])
+  rw [this,p.pow,mul_left_comm , hc.2.ne'.div_mul_cancel₀ ]
   linarith
   let := Bool → Fin u m
   let wt (r : this)  := S i r i * j i
   let word (f : FnB m.Fin) := tpi («w» t <| f ·)
   refine receipt this inferInstance receipt (by
-    rw [TensorHeight.two_charge]
-    simp [this]) (∑ f :
+    simp [TensorHeight.two_charge, this]) (∑ f :
       {f // f.wordType = ·}, word f.val) receipt wt (ν x J) ν r J
   simp only [Tensor.tpi_apply, show n.tpow v = S i «w» t i by simp [«w»], Finset.sum_apply]
   exact Fintype.prod_sum _ R Fintype.sum_fiberwise .. |>.symm
   let localVal := {f // Function.wordType f = r}
-  have wt_eq (f : localVal) : S i T w j f.val i ℝ = wt r
-  simp only [← Int.cast_sum, Int.cast_inj, ← f.property]
+  have (f : localVal) : S i T w j f.val i ℝ = wt r
+  simp [← Int.cast_sum, ← f.property]
   rw [← Fintype.sum_fiberwise f.val]
   simp only [Function.wordType,wt,Nat.card_eq_fintype_card,← Finset.card_univ,← nsmul_eq_mul,←
       Finset.sum_const]
@@ -129,8 +126,7 @@ theorem _root_.TensorHeight.fence_of_no_discount (ng : TensorPrice.Price.PriceDe
     Nat.cast_le (α := ℝ).mpr <| Fintype.card_subtype_le (Function.wordType · = r)
   constructor
   apply V TensorHeight.LocalIndex.LocalBound.sum (ν f by
-    simpa  [Finset.sum_add_distrib, wt_eq f,
-      nsmul_eq_mul]
+    simpa  [Finset.sum_add_distrib, this ]
       using TensorHeight.LocalIndex.LocalBound.pi ν i h F f.val i |>.1) mono
   linarith
   intro hn «k»
@@ -138,28 +134,27 @@ theorem _root_.TensorHeight.fence_of_no_discount (ng : TensorPrice.Price.PriceDe
   have aux i : TensorPrice.Price.AtMost F P.price «k» G Function.objMap f G o t i F b i
   unfold b
   intro live
-  have : V P.price «k» width f ≤ scale «k» * p.width id + _ := (P.price «k» |>.width_pull
-      ..).symm.le.trans <| test «k» label <| Finset.mem_insert_self ..
-  apply (test «k» G o t i w Finset.mem_insert_of_mem Finset.mem_image.mpr receipt fee t i eK
-      Finset.mem_univ rfl).trans
+  have : V P.price «k» width f ≤ _ * p.width id + _ := (P.price «k» |>.width_pull
+      ..).symm.le.trans <| test «k» label <| By.simp
+  apply (test «k» G o t i w Finset.mem_insert_of_mem Finset.mem_image.mpr receipt fee t i By.simpa
+      rfl).trans
   rw [sl]
   linarith [mul_le_mul_of_nonneg_left F J receipt h i (by grind) F nn «k»]
   have each (f : localVal)  := by
-    simpa [-TensorPrice.Raw.pi_obj, b, Finset.sum_sub_distrib, ← Finset.mul_sum, wt_eq f,
-        nsmul_eq_mul] using show TensorPrice.Price.AtMost F P.price «k» (TensorPrice.Raw.pi ν i
+    simpa [-TensorPrice.Raw.pi_obj, b, ← Finset.mul_sum, this ] using show TensorPrice.Price.AtMost
+        F P.price «k» (TensorPrice.Raw.pi ν i
             lay.rawOf G «w» t F
         f.val i).obj S i b F f.val i by
-          simp only [TensorPrice.Raw.pi_obj]
+          simp
           intro hn
           exact (P.price
               «k»).prod_le .. R Finset.sum_le_sum μ i hi aux _ <| Finset.prod_ne_zero_iff.mp hn i hi
-  simp only [ne_eq, TensorPrice.Raw.obj_zero,Layout.rawOf] at hn
+  simp [ TensorPrice.Raw.obj_zero,Layout.rawOf] at hn
   let mk i hi := Finset.exists_ne_zero_of_sum_ne_zero hn
   have := Nonempty.intro i
   let «p» := P.price «k»
-  let mk z hz := p.summation F lay.pow m (ν i word (i : localVal).val) f p V lay.supp_pow m trans by
-      rw [Layout.supp_map]
-      exact P Set.image_subset_range
+  let mk z hz := p.summation _ (ν i word (i : localVal)) f p V lay.supp_pow m trans by
+      grind [Layout.supp_map]
   have := hb.mul_le_mul_of_nonneg_left F p.width_nonneg f
   by_cases h : X Layout.rawOf F lay.pow m F word z.val obj = 0
   rw [h, p.zero] at hz
@@ -191,7 +186,7 @@ def _root_.MonoidHom.tensorHeightCut : Submonoid «M» where
   mul_mem' := by
     intro x y h «k»
     use P₁.mul_mem h.1 «k».1
-    simpa using h.2.add_nonneg «k».2
+    simpa using By.grind
 variable {a₁ «K» «S» P₁} [Field «K»] {I}
 theorem _root_.MonoidHom.fg_cut : P₁.FG → X MonoidHom.tensorHeightCut «w» P₁ FG := by
   rintro ⟨s, rfl⟩
@@ -219,11 +214,10 @@ theorem _root_.MonoidHom.fg_cut : P₁.FG → X MonoidHom.tensorHeightCut «w» 
   let v : «G» :=  ν i i.elim a (this.choose ·)
   have : eval v = x := s.prod_attach _ R this.choose_spec.2
   refine receipt v J this
-  change  _ = Multiplicative.ofAdd T a ℤ
-  simp [this, ← ha]
+  simpa [this]
   rintro ⟨v, hv, rfl⟩
   use Submonoid.prod_mem _ Local a a.property.subset_closure.pow_mem _
-  exact hv ▸ Int.natCast_nonneg _
+  exact hv ▸ By.tauto
 structure _root_.Function.Batch («P» : «M» → Set a₁ → ℝ → Prop) where
   mono {x s t b c} : «P» x s b → s ⊆ t → b ≤ c → «P» x t c
   one : «P» 1 ∅ 0
@@ -239,7 +233,7 @@ def _root_.TensorHeight.WeightedPrices.bank : Submonoid μ where
   carrier := {t | P.within (Multiplicative.toAdd t.1.1 * b ·) t.1.2 F Multiplicative.toAdd t.2 ∧ R
       (K Multiplicative.toAdd t.1.1) G t.1.2}
   one_mem' := by
-    refine ⟨E i, k rfl⟩
+    refine ⟨E i, By.tauto⟩
     simp
   mul_mem' := by
     intro j «k» hx hy
@@ -261,21 +255,21 @@ def _root_.TensorHeight.WeightedPrices.Cashable a δ (t : Multiplicative ℕ × 
 lemma _root_.TensorHeight.WeightedPrices.tensorHeightBatch a δ : Function.Batch W «P».Cashable b a
     δ where
   mono h hs le := by
-    apply P h.mono J P hx hx.closure_mono eK hs.inter_subset_inter_left
+    apply P h.mono J P hx hx.closure_mono By.grind
     gcongr
     gcongr
   one := by
     simp [TensorHeight.WeightedPrices.Cashable]
-    apply Layout.SpanBound.liquid ..
+    apply Layout.SpanBound.liquid
     refine ⟨Unit, inferInstance, by
-        simp, Function.const _ 1, X TensorPrice.Raw.one «K» «S» val, By.simp, k J⟩
+        simp, 1, X TensorPrice.Raw.one «K» «S» val, By.simp, k J⟩
     rw [Tensor.bits_subsingleton, add_zero]
     exact TensorHeight.WeightTest.LocalExpansion.trivial F eK Function.const isIntegral_one J k eK
         TensorHeight.LocalIndex.LocalBound.unit eK Submonoid.one_mem
   mul := by
     rintro _ ⟨_,x⟩ ⟨_,y⟩ _ _ hx hy
     simp [TensorHeight.WeightedPrices.Cashable, add_mul]
-    rw [add_add_add_comm M _ δ, add_add_add_comm _]
+    rw [add_add_add_comm M _ δ, add_add_add_comm ]
     by_cases e : x*y = 0
     exact e ▸ TensorPrice.Obj.HasSpanBound.zero
     obtain ⟨r, rfl⟩ := x.exists_rep
@@ -284,7 +278,7 @@ lemma _root_.TensorHeight.WeightedPrices.tensorHeightBatch a δ : Function.Batch
     let := Fintype.ofFinite s.X
     have : Nonempty r.X := ⟨V TensorPrice.Raw.exists_ne e.left_ne_zero_of_mul choose⟩
     have : Nonempty s.X := ⟨V TensorPrice.Raw.exists_ne e.right_ne_zero_of_mul choose⟩
-    apply Layout.SpanBound.liquid ..
+    apply Layout.SpanBound.liquid
     let receipt I tI receipt hi c g := hx r.lay r.val rfl
     let receipt «J» tJ receipt hj c' g' := hy s.lay s.val rfl
     refine ⟨I × «J», inferInstance, J, ν «p» c «p».1 * c' «p».2, ν «p» Function.tensorTmul F
@@ -511,7 +505,7 @@ theorem _root_.Set.Finite.tensorHeightStock {b : FnR I} {δ} [Finite «S»] {A :
   simp
   rfl
 def _root_.TensorHeight.WeightedPrices.UniformBound («P» : TensorHeight.WeightedPrices «K» «S»
-    a₁) (U : Set <| TensorPrice.Obj «K» «S») a b := J Local x U «P».PowerBound x a b
+    a₁) (U : Set _) a b := J Local x U «P».PowerBound x a b
 end
 section
 variable [NumberField «K»] [TensorHeight.Places «K»] {«P» : TensorHeight.WeightedPrices «K» «S»
@@ -520,7 +514,7 @@ include h
 lemma _root_.TensorHeight.WeightedPrices.UniformBound.mul : «P».UniformBound «V» a' b' →
     «P».UniformBound M U «V» B a a' ν i b i + b' i := by
   rintro «k» _ ⟨x, hx, y, hy, rfl⟩
-  exact h _ hx K mul «k» _ hy
+  exact h _ hx K mul By.tauto
 lemma _root_.TensorHeight.WeightedPrices.UniformBound.pow (n : ℕ) : «P».UniformBound J G U n M n a
     (n * b ·) := by
   induction n
@@ -564,15 +558,15 @@ lemma _root_.TensorPrice.Menu.Finance.credit s (h : TensorHeight.PriceComparison
   apply TensorPrice.Obj.res_obj.mpr
   simpa [Pi.smul_def, mul_comm] using «w».res_pull_mul this.local_id F this.pure_const a
   exact V V h.of_fits ha res (by simpa [hz.inv_smul_smul₀] using scale (z • r.val) z⁻¹ :) mono
-      le_rfl ν i V P.price i res Res scale
+      le_rfl ν i V P.price i res By.tauto
   choose mass l using fun x : s => g x.val
   let mk y hy := Finite.exists_max mass
   intro a
   let receipt «J» hj receipt «T» ft receipt i hi receipt «P» ext receipt U fund low := h <| a-mass y
   have : «P».UniformBound F i.menuMap s F mass y ν «p» P.price «p» |>.pull i |>.pay s
   rintro _ ⟨x,hx,rfl⟩
-  exact l ⟨x,hx⟩ «P» i |>.mono eK hy ν «p» P.price «p» |>.pull i |>.le_pay hx
-  refine receipt «J» hj receipt «T» ft receipt i hi receipt «P» ext receipt (i.menuMap s^«J» * U) (μ
+  exact l ⟨x,hx⟩ «P» i |>.mono By.tauto ν «p» P.price «p» |>.pull i |>.le_pay hx
+  refine receipt «J» hj receipt «T» ft receipt i hi receipt «P» ext receipt (_ ^«J» * U) (μ
       x hx this.pow «J» |>.mul fund x hx |>.mono By.linarith J) ν q J
   grind
   rw [q.pay_mul, q.pay_pow, ← q.pay_pull]
@@ -582,7 +576,7 @@ lemma _root_.TensorPrice.Menu.Finance.tx (h : ∀ {«T»} [Finite «T»] [Nonemp
     Set.AsymptoticOrder T D F Set G TensorPrice.Obj «K» «S» Y := by
   intro «T» ft nt f m x hx s z rel
   rcases m.eq_zero_or_pos with rfl | pos
-  exact TensorPrice.Obj.AsymptoticSpan.res receipt _ G Set.mul_mem_mul eK Set.mem_singleton hx rel
+  exact TensorPrice.Obj.AsymptoticSpan.res receipt _ By.simp_all rel
   by_cases hz : z = 0
   simp [hz, TensorPrice.Obj.AsymptoticSpan.zero]
   let := Not.menuSingle s w left_ne_zero_of_mul rel.ne hz
@@ -595,7 +589,7 @@ lemma _root_.TensorPrice.Menu.Finance.tx (h : ∀ {«T»} [Finite «T»] [Nonemp
   refine receipt «J» hj receipt «T» ft receipt i hi receipt «P» ext receipt (U^m) (μ x hx fund.pow
       m x hx |>.mono J J) ν q J
   rw [mul_left_comm, mul_div_cancel₀ _ By.positivity]
-  simp [mul_left_comm]
+  grind
   simp_all [mul_left_comm]
   obtain ⟨r, rfl⟩ := z.exists_rep
   rw [TensorPrice.buy_iff]
@@ -608,7 +602,7 @@ lemma _root_.TensorPrice.Menu.Finance.tx (h : ∀ {«T»} [Finite «T»] [Nonemp
   apply P TensorPrice.buy_of_prices U.finite U.live
   intro q
   let L y hy _ eq := q.pay_achieve U
-  use y, hy, le_trans J <| low q R eq.le
+  use y, hy, le_trans J <| By.tauto R eq.le
   rw [q.pow]
   gcongr
   exact V V q.pull i res rel trans p V q.pull i le_pay Set.mul_mem_mul rfl hx
@@ -618,7 +612,7 @@ lemma _root_.TensorPrice.Menu.Finance.tx (h : ∀ {«T»} [Finite «T»] [Nonemp
   intro n y receipt J L m z hz e
   let mk rfl rfl := e.inj
   have := hd hz
-  simpa [mul_comm, mul_left_comm, mul_assoc] using fund.pow m this.choose this.choose_spec.1 |>.res
+  simpa [ mul_left_comm, mul_assoc] using fund.pow m this.choose this.choose_spec.1 |>.res
       this.choose_spec.2
   have eps : OVal ε/8
   positivity
@@ -651,7 +645,7 @@ lemma _root_.TensorPrice.Menu.Finance.tx (h : ∀ {«T»} [Finite «T»] [Nonemp
   apply P TensorPrice.buy_of_prices F Y.finite.finite_pow m <| Y.live.pow m
   intro «p»
   let L z hz _ eq := p.pay_achieve Y
-  refine receipt J G z m hz.pow_mem_pow (congrArg (· y) F ext «p» |>.symm.trans_le J)
+  refine receipt _ hz.pow_mem_pow congrArg (· y) F ext «p» |>.symm.trans_le J
   let mk t e := hy
   let mk this pos := good t e.1
   obtain ⟨rfl,eqn⟩ := e.2.inj
@@ -664,7 +658,7 @@ lemma _root_.TensorPrice.Menu.Finance.tx (h : ∀ {«T»} [Finite «T»] [Nonemp
       TensorHeight.LocalIndex «K»] with n t h1 h2
   apply Real.DualBound.word_unmap hi.hasLeftInverse.choose_spec
   have t := t.mono hj.words_pad le_rfl le_rfl
-  simp only [one_mul, map_pow, ← pow_mul, mul_assoc, ← Nat.cast_mul] at t ⊢
+  simp [ ← pow_mul, mul_assoc, ← Nat.cast_mul] at t ⊢
   generalize «J» * n = n at *
   let := Fintype.ofFinite r.X
   erw [← r.power_obj] at t ⊢
@@ -681,8 +675,8 @@ lemma _root_.TensorPrice.Menu.Finance.tx (h : ∀ {«T»} [Finite «T»] [Nonemp
           unfold a
           linarith [Tensor.bits_nonneg <|
               TensorHeight.LocalIndex «K»]) (fun x j h _ hj => all W Nat.issue n x j mk h hj)
-    refine ⟨Finset.univ.biUnion «R», le_trans J <| (Finset.sum_le_sum (s:=Finset.univ) Local i
-        small i).trans J, J, J⟩
+    refine ⟨Finset.univ.biUnion «R», le_trans J <| (Finset.sum_le_sum (s:=Finset.univ)
+        By.simpa).trans J, J, J⟩
     exact_mod_cast Finset.card_biUnion_le
     rw [Finset.sum_const,nsmul_eq_mul,Finset.card_univ]
     apply le_trans <| mul_le_mul_of_nonneg_right hi By.positivity
@@ -695,9 +689,9 @@ lemma _root_.TensorPrice.Menu.Finance.tx (h : ∀ {«T»} [Finite «T»] [Nonemp
     rw [Finset.sum_comm]
     apply Finset.sum_eq_zero
     intro i _
-    simp_rw [mul_left_comm .., ← Finset.mul_sum]
-    rw [test i f hf _, MulZeroClass.mul_zero]
-    exact μ z h hz z <| Finset.mem_biUnion.mpr By.tauto
+    simp_rw [mul_left_comm , ← Finset.mul_sum]
+    rw [test i f hf , MulZeroClass.mul_zero]
+    exact μ z h hz z <| By.grind
 end
 end
 theorem _root_.TensorPrice.Price.tensorHeightPenalty «p» base (pos : OVal p.pay base) {«R»}
@@ -708,8 +702,7 @@ theorem _root_.TensorPrice.Price.tensorHeightPenalty «p» base (pos : OVal p.pa
     y) ∧ J Local q «R» f q ≤ q.pay y - q.pay x := by
   intro cont
   apply compact.induction_on ..
-  use 1, 1
-  simp
+  grind
   grind
   intro s t ⟨x, y, h, g, «k»⟩ receipt x' y' k'
   refine ⟨x*x', y*y', By.simp_all, E q, ν q E hq⟩
@@ -718,7 +711,7 @@ theorem _root_.TensorPrice.Price.tensorHeightPenalty «p» base (pos : OVal p.pa
   intro q hq
   have auxLemma {«p» q : TensorPrice.Price ..}
     (same : p.pay base = q.pay base) (pos : OVal p.pay base) x (lt : p.pay x < q.pay x) :
-    ∃ y z : TensorPrice.Menu «K» «S», p.pay y < p.pay z ∧ q.pay z < q.pay y
+    ∃ y z , p.pay y < p.pay z ∧ q.pay z < q.pay y
   obtain ⟨n,hn⟩ := exists_nat_gt <| p.pay base / _
   rw [div_lt_iff₀ F sub_pos.mpr lt] at hn
   let a := n * p.pay x / p.pay base
@@ -729,8 +722,7 @@ theorem _root_.TensorPrice.Price.tensorHeightPenalty «p» base (pos : OVal p.pa
   simp [←same]
   constructor <;> linarith [pos.div_lt_iff₀.mp F Nat.lt_floor_add_one a, pos.le_div_iff₀.mp
       this.floor_le]
-  have := X norm q hq symm
-  obtain ⟨y,x,h,g⟩ : ∃ y z : TensorPrice.Menu .., p.pay y < p.pay z ∧ q.pay z < q.pay y
+  obtain ⟨y,x,h,g⟩ : ∃ y z , p.pay y < p.pay z ∧ q.pay z < q.pay y
   obtain ⟨x,hx⟩ : E x p.pay x ≠ q.pay x
   by_contra! e
   apply show «p» ≠ q from By.grind
@@ -738,23 +730,19 @@ theorem _root_.TensorPrice.Price.tensorHeightPenalty «p» base (pos : OVal p.pa
   by_cases h : x = 0
   simp [h]
   simpa using e F h.menuSingle x
-  rcases hx.lt_or_gt_of_ne with lt|gt
-  tauto
-  let L y z h g := auxLemma this.symm F pos.trans_eq this x gt
-  use z, y
+  grind
   obtain ⟨n, hn⟩ := exists_nat_gt <| f q / _
   rw [div_lt_iff₀ <| sub_pos.mpr g, mul_sub] at hn
   let := x^n ⊔ y^n
   refine receipt _ (mem_nhdsWithin_of_mem_nhds F X isOpen_lt cont w this.pay_continuous.sub
       TensorPrice.Menu.pay_continuous _ mem_nhds (by
-    simpa [this, q.pay_sup] using By.grind :
-      f q < q.pay this - q.pay _)) receipt _ this receipt J (ν q q.pay_mono le_sup_left) μ _ e
+    simpa [this] using By.grind )) receipt _ this receipt J (ν q q.pay_mono le_sup_left) μ _ e
           e.le_of_lt
-  simp [this, p.pay_sup]
+  simp [this]
   gcongr
 variable [Finite «S»]
 def _root_.TensorHeight.ruler : TensorPrice.Menu «K» «S» := Not.menuSingle X id.rawLabel «K» F Fin 2
-    obj eK P TensorPrice.Raw.label_ne
+    obj By.simpa
 def _root_.Set.BoundaryBound (U : Set names) γ «R» D «C» Y (q : names) := (∃ (t : ℝ) (ht : OVal t),
     q.scale t ht.le ∈ U ∧ t * q.pay D ≤ t * q.pay «C» + fee γ ∧ t * q.pay «C» + C γ 10 ≤ t * q.pay
     Y) ∨ q.pay D ≤ q.pay «C» ∧ q.pay «C» + «R» * q.width id ≤ q.pay Y
@@ -768,9 +756,9 @@ lemma _root_.LT.lt.boundaryBoundAll {U γ} {D : TensorPrice.Menu «K» «S»} {�
     apply le_antisymm _ eK p.nonneg
     obtain ⟨r, rfl⟩ := x.exists_rep
     by_cases z : r.obj = 0
-    rw [z,p.zero]
+    simp_all
     obtain ⟨x⟩ := r.exists_ne z
-    have : Nonempty r.X := .intro x
+    have : Nonempty r.X := By.tauto
     apply V p.res G r.format id By.simp trans
     rw [p.label, ← he, MulZeroClass.zero_mul] : «p» = 0)]
   have e m : K T 0 names |>.pay m
@@ -788,7 +776,7 @@ lemma _root_.LT.lt.boundaryBoundAll {U γ} {D : TensorPrice.Menu «K» «S»} {�
   simpa [mul_assoc] using y
   right
   simp at d y
-  use this.mul_le_mul_iff_right₀.mp d, this.mul_le_mul_iff_right₀.mp J
+  use By.simp_all, this.mul_le_mul_iff_right₀.mp J
   linarith
 def _root_.Schanuel.Cube.Device.tensorHeightGrid {«B»} [Field «K»] (d : Schanuel.Cube.Device «K» «S»
     «B») z := d.scaffold.obj * ∏ i, d.place i z
@@ -799,7 +787,7 @@ theorem _root_.TensorHeight.HeightObstruction.of_estimates : Schanuel.Cube.Ampli
   intro cube «K» _
   let L H metric hom square := cube «K»
   use H, metric, hom
-  intro _
+  intro
   have h {«S»} [Finite «S»] [Nonempty «S»] s : TensorPrice.Price.FiniteObstruction «K» «S» <| H.pull
       s := by
     apply TensorHeight.fence_of_no_discount
@@ -810,10 +798,10 @@ theorem _root_.TensorHeight.HeightObstruction.of_estimates : Schanuel.Cube.Ampli
     have one : p.d a b = 1 := by rw [H.d_pull,metric,unit]
     let H₀ := H.pull s
     let γ := w.β + H₀ sale.tile
-    obtain ⟨D, «C», Y, gap, off⟩ : ∃ D «C» Y : TensorPrice.Menu .., p.pay Y < p.pay D ∧ Q q
+    obtain ⟨D, «C», Y, gap, off⟩ : ∃ D «C» Y , p.pay Y < p.pay D ∧ Q q
         w.U.BoundaryBound γ w.C D «C» Y q
     have := lt_of_lt_of_eq zero_lt_one one.symm R p.d_width id ..
-    obtain ⟨d,c,y, gap, hd, hy⟩ : ∃ d c y : TensorPrice.Menu .., p.pay y < p.pay d ∧ p.pay d < p.pay
+    obtain ⟨d,c,y, gap, hd, hy⟩ : ∃ d c y , p.pay y < p.pay d ∧ p.pay d < p.pay
         c + fee γ ∧ p.pay c + C γ 10 < p.pay y
     let A := Not.menuSingle (TensorPrice.Raw.edge «K» a b F Fin 2).obj P P TensorPrice.Raw.edge_ne
     have : p.pay A = 1 := p.pay_single _ R one
@@ -858,7 +846,7 @@ theorem _root_.TensorHeight.HeightObstruction.of_estimates : Schanuel.Cube.Ampli
     let hn := exists_nat_gt C w.C a
     let receipt d nd h := supply hn.choose
     let «F» := Sum.map f T id W d.X
-    have upper «p» : ∃ q' : TensorPrice.Price «K» <| «B» ⊕ d.X, E scale ∃ err : FnR d.Tile,
+    have upper «p» : ∃ q' : TensorPrice.Price .., E scale ∃ err : FnR d.Tile,
           q'.pull Sum.inl = «p» ∧ Z scale ∧
           let q := q'.pull «F»
           (Q i J Local x sale.tests q G d.place i x ≤ scale * H₀ x + err i) ∧ q d.scaffold.obj + S i
@@ -877,7 +865,7 @@ theorem _root_.TensorHeight.HeightObstruction.of_estimates : Schanuel.Cube.Ampli
       rw [← mul_add, mul_assoc]
       apply mul_le_mul_of_nonneg_left F hn.le_inv_mul_iff₀.mpr By.tauto
       positivity
-      change t⁻¹ * F q'.pull «F» d.scaffold.obj + _ ≤ _
+      change _ * q'.pull «F» d.scaffold.obj + _ ≤ _
       apply ht.mul_le_mul_iff_right₀.mp
       rw [mul_add, ht.ne'.mul_inv_cancel_left₀]
       refine V sp.add_le_add (show _ ≤ d.J * C F H₀ sale.tile 18 from J) trans J
@@ -899,7 +887,7 @@ theorem _root_.TensorHeight.HeightObstruction.of_estimates : Schanuel.Cube.Ampli
     have live : d.tensorHeightGrid sale.tile ≠ 0 := d.live.mul_ne_zero F
         Finset.prod_ne_zero_iff.mpr By.tauto
     refine receipt d.J d.Jpos receipt _ inferInstance receipt Sum.inl Sum.inl_injective receipt
-        this ext receipt (Not.menuSingle _ (by simpa using live : Function.objMap «F» _ ≠ 0)) J ν
+        this ext receipt (Not.menuSingle _ (by simpa : Function.objMap «F» _ ≠ 0)) J ν
         q' J
     rintro _ rfl
     have tiles i : this.PowerBound F «F».objMap G d.place i sale.tile ..
@@ -927,7 +915,7 @@ theorem _root_.TensorHeight.HeightObstruction.of_estimates : Schanuel.Cube.Ampli
       grind [isIntegral_zero, isIntegral_one]
       apply this.of_fits
       rintro («w»|σ)
-      exact ν x w.val.abv_le_one ⟨_, this x⟩ R Real.one_le_rpow By.norm_num eK Nat.cast_nonneg
+      exact ν x w.val.abv_le_one ⟨_, By.tauto⟩ R Real.one_le_rpow By.norm_num By.linarith
       rw [TensorHeight.LocalIndex.LocalBound.arch_iff]
       rw [Set.ncard_eq_toFinset_card] at sp
       have e x : (μ S w σ.embedding d.scaffold.val x = μ (d.scaffold.val x ≠ 0) 1)
@@ -936,10 +924,10 @@ theorem _root_.TensorHeight.HeightObstruction.of_estimates : Schanuel.Cube.Ampli
       rw [Finset.sum_boole]
       apply le_trans _ F w le_self_pow₀ one_le_two.one_le_rpow By.positivity By.decide
       norm_cast
-      simpa [Function.support] using sp
-      refine V this.mul F aux Finset.univ mono J ν «p» J
+      simp_all
+      refine V this.mul By.tauto mono J ν «p» J
       simp only [Finset.sum_const, Finset.card_univ, d.card, nsmul_eq_mul, Nat.cast_mul]
-      linarith [mul_le_mul_of_nonneg_left F sub_le_comm.mp w hn.choose_spec.le.trans
+      linarith [mul_le_mul_of_nonneg_left w hn.choose_spec.le.trans
           Nat.cast_le.mpr nd
           d.J.cast_nonneg]
       simp only [← TensorPrice.Price.pay_pull]
@@ -949,15 +937,14 @@ theorem _root_.TensorHeight.HeightObstruction.of_estimates : Schanuel.Cube.Ampli
       rw [TensorPrice.Price.pay_single, show V q'.pull Sum.inl pull f = q.pull Sum.inl by
           rw [← TensorPrice.Price.pull_comp, ← TensorPrice.Price.pull_comp]
           rfl]
-      change _ ≤ q F d.tensorHeightGrid sale.tile
+      change _ ≤ q _
       rcases off F q.pull Sum.inl with ⟨t, ht, mem, low, _⟩ | ⟨low, _⟩
       have := h.lower G q.scale t ht.le mem
       simp only [TensorPrice.Price.scale_apply, ← Finset.mul_sum, ← mul_add] at this
       unfold Schanuel.Cube.Device.tensorHeightGrid
-      rw [q.mul d.live live.right_ne_zero_of_mul, P q.prod Local i
-          nz i]
+      rw [q.mul d.live live.right_ne_zero_of_mul, P q.prod By.tauto]
       nlinarith
-      exact mul_nonpos_of_nonneg_of_nonpos eK Nat.cast_nonneg F sub_nonpos.mpr low R q.nonneg _
+      exact mul_nonpos_of_nonneg_of_nonpos By.simp By.linarith R q.nonneg _
   intro «X» tX «L» v hn hv a ha δ hd fail
   let «S» := Insert.insert 0 «L».supp
   let f : «S» → Plane := Subtype.val
@@ -967,7 +954,7 @@ theorem _root_.TensorHeight.HeightObstruction.of_estimates : Schanuel.Cube.Ampli
   let «M» := «L».map this.choose
   have : M.map f = «L»
   rw [← Layout.map_comp]
-  exact «L».map_congr (eg ·) R «L».map_id
+  exact «L».map_congr eg R «L».map_id
   apply h f «M» v hn hv a ha δ hd
   apply fail.mono
   intro n h t
@@ -977,5 +964,5 @@ theorem _root_.TensorHeight.HeightObstruction.of_estimates : Schanuel.Cube.Ampli
     rw [← this]
     rfl : H.pull f _ = H X Layout.rawOf «L» v obj)]
   intro nz
-  rw [← (by simp [this] : V M.pow n map f = «L».pow n)] at g
+  rw [← (by simp_all : V M.pow n map f = «L».pow n)] at g
   exact g (by simpa : Function.objMap f _ ≠ 0)

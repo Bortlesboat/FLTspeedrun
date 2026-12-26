@@ -22,18 +22,17 @@ lemma _root_.Nat.Labels.sep_code : tail i F Nat.Primes.LocalModel.U «B» Pairwi
   have hu : «L».av («L».lift i G (μ) i x - «L».lift i G (μ) i y - this) < 1
   apply lt_of_le_of_lt _ <| «L».threshold_lt i
   apply X «L».red_eq_iff G sub_mem eK «L».lift_mem eK «L».lift_mem w w sub_mem hi x hi y mp
-  rw [names «L».red_sub eK «L».lift_mem, «L».red_sub F hi x <| hi y,
+  rw [names «L».red_sub eK «L».lift_mem, «L».red_sub By.grind By.grind,
       Nat.Primes.LocalModel.red_lift, Nat.Primes.LocalModel.red_lift]
   rfl
   have : «L».av this = 1 := hl.sep x y hxy
-  simpa only [sub_add_cancel, hu.le.max_eq_right, this]
+  simpa [ hu.le.max_eq_right, this]
     using «L».ultra.add_eq_max_of_ne «L».av.map_neg V hu.trans_eq this.symm ne
 end
 
 variable [Bose] {I : Cone.Sector} {«k» A D a b t : ℝ} {s : Set ℝ} [Nonempty «F»]
 def _root_.Nat.Cover (q : ℕ) (s : Set ℝ) (A : ℝ) := Q r A ≤ r → E n r / q ^ n ∈ s
 local notation "ΣK" "P" => «L».raster I Profile.Shape.id
-omit [Bose] in
 def _root_.Set.IsBand.saturationRadial (hs : s.IsBand) := hs.window_rise a b |>.toRadial
 local notation "ΣK" "R" => Ultrafilter.Series.Read «L».series k Cone.Sector.atom I «F»
 local notation "T(" a ")" => (Plane.readTap F Real.coneUp a k id : ΣK R)

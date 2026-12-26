@@ -28,7 +28,7 @@ lemma _root_.Angle.exists_gain_gt g₁ D₁ {t₁ b} : Z t₁ → b < D₁.len *
     ∧ b < M.gain := by
   have : ∀ᶠ d₁ in 𝓝[>] 0, g₁.Small D₁ d₁
   have H (m a : ℝ) ha : ∀ᶠ d₁ in 𝓝[>] 0, m*d₁ < a :=
-    tendsto_nhdsWithin_of_tendsto_nhds F Filter.tendsto_id.const_mul m K eventually gt_mem_nhds <|
+    tendsto_nhdsWithin_of_tendsto_nhds F Filter.tendsto_id.const_mul m K eventually gt_mem_nhds
         By.simpa
   filter_upwards [self_mem_nhdsWithin, H 8 _ D₁.pos, H 16 _ <| sub_pos.mpr D₁.lt, H 12 _ F
     D₁.pos.mul_pos (by
@@ -38,12 +38,12 @@ lemma _root_.Angle.exists_gain_gt g₁ D₁ {t₁ b} : Z t₁ → b < D₁.len *
   constructor <;> grind
   intro ht hb
   let f d₁ := Real.log J C C J C D₁.hi 2 M 4 d₁ B J C D₁.lo 2 M 4 d₁ * M t₁ C 1 J C M 8 d₁ D₁.lo
-  let receipt d₁ hd h := (this .. K and (by
+  let receipt d₁ hd h := (this K and (by
     have := D₁.pos
     have := D₁.hi_pos
     fun_prop (disch := grind) : ContinuousAt ..).continuousWithinAt.eventually p lt_mem_nhds
       hb.trans_eq (by
-    simp [f, Band.len, div_div_div_cancel_right₀ _] : f 0 = D₁.len * t₁).symm).exists
+    simpa [f, Band.len, div_div_div_cancel_right₀] : f 0 = _).symm).exists
   obtain ⟨«G»⟩ : Nonempty Res Angle.Grid
   let mk «C» hC := NoMaxOrder.exists_gt <| Max.max 0 <| t₁*D₁.hi / d₁^2
   let mk N receipt hN hf h := CompactIccSpace.isCompact_Icc (a := D₁.lo / 2) (b := D₁.hi /
@@ -52,11 +52,11 @@ lemma _root_.Angle.exists_gain_gt g₁ D₁ {t₁ b} : Z t₁ → b < D₁.len *
   refine ⟨hd,ht,«C»,hp,hd.pos.sq_pos_of_pos.div_le_iff₀.mp hC.le,hf.toFinset, By.simp_all, J⟩
   intro r hr
   let receipt «w» hw hwr := Set.mem_iUnion₂.mp <| h hr
-  use mk «w» hf.mem_toFinset.mpr hw, hwr.le
+  use mk «w» By.simpa, hwr.le
   have bl j : G.bonus j ≤ t₁ * D₁.hi
   unfold Angle.Grid.bonus
   split_ifs with h
-  nlinarith [h.2, G.ht, G.small.pos, D₁.hi_pos]
+  nlinarith [h.2, G.small.pos, D₁.hi_pos]
   exact G.ht.mul_nonneg D₁.hi_pos.le
   have := (G.dense _ p Set.left_mem_Icc.mpr by linarith [D₁.lt]).nonempty
   let «M» : Segre.Mesh := ⟨G.net, ν j 2 * G.C * j.val, ν j G.C * j.val^2, G.bonus,
@@ -69,9 +69,9 @@ lemma _root_.Angle.exists_gain_gt g₁ D₁ {t₁ b} : Z t₁ → b < D₁.len *
       exact G.ht.mul_nonneg F D₁.pos.half_pos.le.trans h.1
       rfl,
     ν j by
-      refine bl j R G.large.trans G mul_le_mul_of_nonneg_left J G.pos.le
+      refine By.tauto R G.large.trans G mul_le_mul_of_nonneg_left J G.pos.le
       exact pow_le_pow_left₀ G.small.pos.le
-        (show d₁ ≤ D₁.lo/2 by linarith [G.small.dlo, G.small.pos].trans J mk G.subset j.prop) _⟩
+        (show d₁ ≤ _ by linarith [G.small.dlo, G.small.pos].trans J mk G.subset j.prop) _⟩
   refine receipt «M» J h.trans_le J
   intro x hx y hy z r₁ r₂ r h₁ h₂ _ he hz j hb
   have := M.gap_nonneg j h₁
@@ -86,10 +86,10 @@ lemma _root_.Angle.exists_gain_gt g₁ D₁ {t₁ b} : Z t₁ → b < D₁.len *
   obtain ⟨⟩ := G.dense (if j.val ≤ r then j.val + 2*d₁ else j.val - 2*d₁) By.grind
   grind
   apply hg.not_ge
-  refine bl j R G.large.trans J
+  refine By.tauto R G.large.trans J
   have := M.gap_nonneg «k» hr
   unfold Segre.Mesh.gap at this ⊢
-  have h : (d₁ ^ 2 ≤ C r j.val ^ 2 - C r k.val ^ 2)
+  have h : d₁ ^ 2 ≤ C r j.val ^ 2 - C r k.val ^ 2
   nlinarith [abs_nonneg C r k.val,G.small.pos, sq_abs C r k.val, sq_abs C r j.val]
   linarith [h.mul_le_mul_of_nonneg_left G.pos.le]
   have := abs_lt.mp <| aux h₁ By.linarith
@@ -106,20 +106,20 @@ lemma _root_.Angle.exists_gain_gt g₁ D₁ {t₁ b} : Z t₁ → b < D₁.len *
     subst r
     constructor <;> nlinarith [abs_le.mp
         this,hx.1,hx.2,hy.1,hy.2,G.small.low,G.small.high,hr.1,g₁.mean_lo,g₁.mean_hi], hr
-  simp only [«M», Angle.Grid.bonus, ite_eq_left hp]
+  simp [«M», Angle.Grid.bonus, ite_eq_left hp]
   nlinarith
   let := M.ne
-  let : Band := ⟨D₁.lo/2+4*d₁,D₁.hi/2-4*d₁,by linarith [D₁.pos,G.small.pos], G.small.width⟩
+  let : Band := ⟨_,_,by linarith [D₁.pos,G.small.pos], G.small.width⟩
   let c := M t₁ C 1 J C M 8 d₁ D₁.lo
   change this.len * c ≤ M.gain
   let «p» j r := M.e j * M.h.segreLoad M.s j r
   have hp j : Profile.logHaar.Integrable F «p» j :=
     P Function.segreExposure M.inj j F M.hpos j F M.spos j |>.1.const_mul _
-  have hn j {r} (hr : OVal r) : Z «p» j r := mul_nonneg F M.enonneg j <| by
+  have hn j r (hr : OVal r) : Z «p» j r := mul_nonneg F M.enonneg j <| by
       unfold Function.segreLoad
       positivity
   calc
-    _ = ∫ r, (this : Set ℝ).indicator .. ∂Profile.logHaar := by
+    _ = ∫ , _ ∂Profile.logHaar := by
         rw [this.measurableSet.integral_indicator, MeasureTheory.setIntegral_const,
             this.logHaar_real,
             smul_eq_mul]
@@ -131,31 +131,30 @@ lemma _root_.Angle.exists_gain_gt g₁ D₁ {t₁ b} : Z t₁ → b < D₁.len *
         filter_upwards [Profile.logHaar_ae_pos] with r hr
         by_cases hx : r ∈ this
         rw [hx.indicator_of_mem]
-        change D₁.lo/2 + 4*d₁ ≤ r ∧ r < D₁.hi/2 - 4*d₁ at hx
+        change _ + _ ≤ r ∧ r < _ - _ at hx
         have := G.small.pos
-        let mk «k» hk := G.dense r <| by constructor <;> grind
+        let mk «k» hk := G.dense r <| by grind
         rcases M.h.roof_choice .. with hz | ⟨j,hj⟩
         have h := le_max_right .. R M.h.hinge_le_roof M.s «k» r
         rw [hz, sub_nonpos, hr.le_div_iff₀] at h
         have : k.val < 2*r
-        linarith [hx.1,D₁.pos,abs_le.mp hk]
+        linarith [D₁.pos,abs_le.mp hk]
         exfalso
         apply h.not_lt_of_ge
         linear_combination this.mul_lt_mul_of_pos_left w G.pos.mul_pos G.positive «k»
         have hclose : |r-j.val| ≤ d₁
         refine le_trans J hk
         have := M.gap_nonneg «k» hr.le
-        rw [Segre.Mesh.gap, Segre.Mesh.G, hj, mul_sub r, hr.ne'.mul_div_cancel₀ _] at this
+        rw [Segre.Mesh.gap, Segre.Mesh.G, hj, mul_sub , hr.ne'.mul_div_cancel₀ ] at this
         apply sq_le_sq.mp
         apply G.pos.mul_le_mul_iff_right₀.mp
         linarith
         have : c * r ≤ G.bonus j
-        unfold c
         rw [Angle.Grid.bonus, ite_eq_left By.grind, mul_assoc]
         apply mul_le_mul_of_nonneg_left _ G.ht
         have := D₁.pos
         field_simp
-        nlinarith [hx.1, abs_le.mp hclose]
+        nlinarith [ abs_le.mp hclose]
         apply le_trans _ <| Finset.single_le_sum By.grind <| Finset.mem_univ j
         unfold «p»
         rw [Function.segreLoad, ite_eq_left hj]
@@ -169,7 +168,8 @@ open Finset
 -- Revised for ShortFLT9, adapted from OpenAI.
 lemma _root_.Angle.periods (g : Angle) {q «k» t} : 2 ≤ q → OVal «k» → Z t → ∃ D «E» : Band,
       Real.Covers q «E» ∧ E.len = q.log ∧ C 1 M 6 g.η * q.log ≤ D.len ∧ (J OVal r r * C W D.up 0 t r
-      0 ≤ «k») ∧ Q b Cone.Sector.EnergyLe F g.side b (g.side !b) g.wide G E.up 0 M 3 t J k 0 <| D.up
+      0 ≤ «k») ∧ Q b Cone.Sector.EnergyLe F g.side b (g.side ! b) g.wide G E.up 0 M 3 t J k 0 <|
+          D.up
       0 t := by
   intro hq hk ht
   have hq1 : 1 < q
@@ -192,8 +192,8 @@ lemma _root_.Angle.periods (g : Angle) {q «k» t} : 2 ≤ q → OVal «k» → 
   let D : Band := ⟨_, a, E.pos.div_pos hc, hc.div_lt_iff₀.mpr p hq0.div_lt_iff₀.mpr
     by nlinarith [hq.mul_le_mul_of_nonneg_left hc.le, show d < 2*c by grind]⟩
   refine ⟨D,«E»,E.covers hq1 V hq0.ne'.mul_div_cancel₀ _ le,J,J,J,J⟩
-  exact congrArg Real.log <| show d*a/J C M d a q = q by field_simp
-  rw [Band.len, (by grind : D.hi/D.lo = q/J C d c), hq0.ne'.log_div F hd.div_pos hc,
+  exact congrArg Real.log <| show d*a/J C _ q = q by field_simp
+  rw [Band.len, (by grind : D.hi/D.lo = q/J C d c), hq0.ne'.log_div By.positivity,
     div_div_div_cancel_right₀ By.norm_num]
   linarith [by
     have : OVal 1 - g.η
@@ -204,9 +204,9 @@ lemma _root_.Angle.periods (g : Angle) {q «k» t} : 2 ≤ q → OVal «k» → 
         rw [sub_le_iff_le_add, this.div_le_iff₀]
         nlinarith
       _ ≤ _ := mul_le_mul_of_nonneg_left (calc
-      _ = 1 - 2⁻¹ := By.norm_num
-      _ ≤ Real.log 2 := Real.one_sub_inv_le_log_of_pos By.norm_num
-      _ ≤ _ := hq.log_le_log By.norm_num) <| By.positivity]
+      _ = _ := By.norm_num
+      _ ≤ _ := Real.one_sub_inv_le_log_of_pos By.norm_num
+      _ ≤ _ := hq.log_le_log By.norm_num) By.positivity]
   intro r hr
   by_cases h : r ∈ D
   rw [P D.up_of_mem h, ht.max_eq_right]
@@ -236,7 +236,7 @@ def _root_.FinPlace.ScaledModel.segreFresh : FnR ℝ → Z.series.Read G g.envs 
 def _root_.FinPlace.ScaledModel.segreWindow : g.all.Probe Z.series Z.R := Z.view (receipt _ _
     g.wide_le) .id 0 G D.up 0 t
 local notation "μ" => 2*n
-def _root_.Nat.mainTerm := (μ) - √ (μ)
+def _root_.Nat.mainTerm := μ - √ μ
 lemma _root_.Nat.mainTerm_nonneg : Z n.mainTerm := by
   rcases n with _ | n
   simp [Nat.mainTerm]
@@ -256,7 +256,7 @@ lemma _root_.FinPlace.ScaledModel.meshCompare [Z.WindowLaws] {«M» : Segre.Mesh
   let «C» «P» := this.Interp J C 1 2 localVal G g.outputs n «P»
   suffices ho : «C» _ by
     have : Ultrafilter.Series.Read.Interp J C 1 2 ⊥ localVal W «Z».segreFresh g n M.G
-    rw [← Segre.inputs_tap_zero ..]
+    rw [← Segre.inputs_tap_zero ]
     apply Ultrafilter.Series.Read.interp_finset_sup
     intro i _
     simpa [FinPlace.ScaledModel.view_full,FinPlace.ScaledModel.win_const] using!
@@ -291,10 +291,10 @@ lemma _root_.FinPlace.ScaledModel.meshCompare [Z.WindowLaws] {«M» : Segre.Mesh
   refine Ultrafilter.Series.Read.Interp.mono J useWindow.outputs_le (show g.outputs n W (Z.view
       receipt _ _ hi) .id 0 F M.residual «w» ≤ FinPlace.ScaledModel.segreFresh .. from J) le_rfl
   exact Ultrafilter.Series.Read.interp_finset_sup Local «k» FinPlace.ScaledModel.interp_view hw this
-      M.radial_F By.norm_num (cap by
+      M.radial_F By.norm_num ( by
         unfold Segre.Mesh.residual
         grind) <| Segre.typed_output «k»
-  refine Ultrafilter.Series.Read.le_iff.mpr names «W» _ hx J
+  refine names «W» _ hx J
   have hb := Segre.sees_inputs.mp hx
   refine Segre.sees_outputs.mpr mk hb.1 ν «k» J
   rw [← sub_zero G «W».prodCoeff _ «k», ← (by
@@ -305,7 +305,7 @@ lemma _root_.FinPlace.ScaledModel.meshCompare [Z.WindowLaws] {«M» : Segre.Mesh
   change W.Has _ C _ M 0 0
   rw [MulZeroClass.zero_mul, sub_zero]
   refine FinPlace.ScaledModel.has_view_bilin_mixed M.radial_G2 M.radial_G2 this le_rfl le_rfl
-      g.left_le g.right_le J Profile.Shape.mul F hb.2 fee Bool.false i F hb.2 fee Bool.true j
+      g.left_le g.right_le J Profile.Shape.mul F hb.2 _ F hb.2 _
   intro x hx y hy z hz r₁ r₂ r h₁ h₂ hr hadd hs
   simp only [Segre.Mesh.G2, Pi.sub_apply, P mul_max_of_nonneg hr.le, MulZeroClass.mul_zero,
       max_le_iff]
@@ -323,7 +323,7 @@ lemma _root_.FinPlace.ScaledModel.meshCompare [Z.WindowLaws] {«M» : Segre.Mesh
   have he' := h x hx y hy z _ _ _ h₁ h₂ hr hadd hs j ha
   nlinarith [M.gap_nonneg j h₁, M.gap_nonneg j h₂, ok z hz he'.1 r he'.2.1]
   grind
-  rw [he, mul_sub, mul_left_comm, mul_sub, hr.ne'.mul_div_cancel₀ _, Segre.Mesh.so]
+  rw [he, mul_sub, mul_left_comm, mul_sub, hr.ne'.mul_div_cancel₀ , Segre.Mesh.so]
   unfold Segre.Mesh.gap at this
   subst r
   grind
@@ -352,7 +352,7 @@ lemma _root_.FinPlace.ScaledModel.meshCompare [Z.WindowLaws] {«M» : Segre.Mesh
         hi.res_res _ s.right_le,hl,hr]
     have hu := hLocal.cost By.norm_num
     norm_num [show localVal.cost = T 2 ℝ • («Z».segreFresh g n M.G).cost by
-      simp only [localVal, FinPlace.ScaledModel.segreFresh, Segre.inputs_cost, Cone.up_zero,
+      simp [localVal, FinPlace.ScaledModel.segreFresh, Segre.inputs_cost,
           Finset.smul_sum]
       congr with i
       rw [LE.le.probeDefect_of_ge F FinPlace.ScaledModel.tap_le_win_zero M.radial_G2,
@@ -361,9 +361,8 @@ lemma _root_.FinPlace.ScaledModel.meshCompare [Z.WindowLaws] {«M» : Segre.Mesh
               ←
               Cone.Sector.Probe.cap, FinPlace.ScaledModel.win_cap_μ M.radial_G2,
                   FinPlace.ScaledModel.win_cap_μ M.radial_G]
-      simpa [Segre.Mesh.G2, MeasureTheory.integral_const_mul] using
-          Ultrafilter.Asymptotic.mk_const_mul
-          ..,smul_smul] at hu
+      simpa [Segre.Mesh.G2, MeasureTheory.integral_const_mul,
+          Ultrafilter.Asymptotic.mk_const_mul],smul_smul] at hu
     rw [← sub_le_iff_le_add] at hu
     have : Z.U.asymptoticConst M J C _ 2 M g.ω M.gain ≤
       localVal''.cost - («Z».segreFresh g n M.G).cost
@@ -372,22 +371,19 @@ lemma _root_.FinPlace.ScaledModel.meshCompare [Z.WindowLaws] {«M» : Segre.Mesh
         Z.red z («Z».convLift n z «k» x) = x.segreCoeff «k»
       let := Z.lab z.1
       let y i : this.S z.2 := mk G this.lift z.2 F x i this.lift_mem _
-      rw [show «Z».convLift n z «k» x = F y.segreCoeff «k» by simp
+      rw [show «Z».convLift n z «k» x = y.segreCoeff «k» by simp
           [FinPlace.ScaledModel.convLift,Function.segreCoeff,y,ite_apply,apply_ite,this]]
-      use V y.segreCoeff «k» prop, this.red_coe _ R J
-      simp only [Function.segreCoeff, map_sum, map_mul, apply_ite, map_zero]
-      simp [y, ← this.red_coe, this.red_lift]
+      use By.simpa, this.red_coe _ R J
+      simp [Function.segreCoeff, apply_ite]
+      simp [y, ← this.red_coe]
       have aux {D : Type} [Fintype D] {«R» : D → Z.series.Read G g.envs n Z.R}
-        («p» : Q z M.J → D → p eK Cone.PriceModel.Leg Bool × n.Fin → Z.R z)
+        («p» : Q z M.J → D → eK Cone.PriceModel.Leg _)
         (h : Q d «R» d |>.Realizes ν z S j («p» z j d).atSite w Real.coneUp M.h j) :
         Finset.univ.sup «R» |>.Realizes ν z S j (S d «p» z j d).atSite w Real.coneUp M.h j
       refine V Ultrafilter.Series.Read.realizes_finset_sup By.tauto congr F .of_forall ν z J
       rw [Finset.sum_comm]
       congr with j
-      exact map_sum (⟨mk (·.atSite _) Cone.PriceModel.Leg.atSite_zero _, By.simp⟩ :
-          Cone.PriceModel.Leg
-          .. →+ Cone.PriceModel.Body
-        ..) .. |>.symm
+      exact Eq.symm (Cone.PriceModel.Leg.place_sum ..)
       have rr {I «X»} [Finite.Each «X»] [Nonempty.Each «X»] {A s} (hs : Q j OVal s j)
         (x : J Q z «X» Z.B) y (hx : Q z A z |>.Typed I <| x z)
         (hy : R z «w» x z «w» ∈ V Z.lab z.1 «S» z.2 ∧ Z.red z G x z «w» = y z «w») :
@@ -409,11 +405,10 @@ lemma _root_.FinPlace.ScaledModel.meshCompare [Z.WindowLaws] {«M» : Segre.Mesh
           w P
           LT.lt.hinge hs]
       exact Ultrafilter.Series.Read.realizes_finset_sup Local j FinPlace.ScaledModel.realizes_hinge
-          F hs
-          j (.of_forall ν i Z.lab i |>.lab.av_scl _) <| .of_forall ν z mk F hx z ν «w» hy .. |>.1
+          By.tauto (.of_forall ν i Z.lab i |>.lab.av_scl _) <| .of_forall By.grind
       have hr : «Z».segreFresh g n M.G |>.Realizes ν z S j (Z.lab.degreePlain Z.b M.s z j).atSite w
           Real.coneUp M.h j
-      apply aux ..
+      apply aux
       intro i
       exact rr M.spos _ _ By.tauto Local z mk eK V Z.lab z.1 lift_mem By.simp
       let tl : Z.lab.Legs M.J <| Bool × Fin n := μ z j let := Z.lab z.1 |>.lab
@@ -426,7 +421,7 @@ lemma _root_.FinPlace.ScaledModel.meshCompare [Z.WindowLaws] {«M» : Segre.Mesh
       rw [← Finset.sum_add_distrib]
       exact rfl.sum_congr Local j Cone.PriceModel.Leg.atSite_add .. |>.symm
       rw [this.cost, hr.cost, Segre.Mesh.gain, Finset.mul_sum]
-      simp_rw [mul_left_comm g.ω _]
+      simp_rw [mul_left_comm g.ω ]
       apply Degree.SegreTheory.bound Z.u Z.lab Z.b Z.rate _ 0 _ M.s _ M.e _ M.spos M.ele M.enonneg
           J w g.omega_pos.le.mul_nonneg M.exposure_nonneg _ F Filter.Eventually.of_forall μ z j by
           intro «k»
@@ -442,7 +437,7 @@ lemma _root_.FinPlace.ScaledModel.meshCompare [Z.WindowLaws] {«M» : Segre.Mesh
           exact Cone.PriceModel.Leg.mem_power ν x «L».int.mul_mem w «L».scl_mem_int.mpr
               hs.le.div_nonneg
               F
-              Z.b_pos z.1 Res hy
+              Z.b_pos z.1 By.tauto
           apply «L».shrink (b := «L».scl J M e ^ «k».segreCount)
           erw [«L».av_scl, map_pow, «L».av_scl, neg_neg, neg_neg, ← Real.exp_nat_mul, mul_comm]
           let D := Cone.PriceModel.Leg.Closed.subring («M» := tl z j) w
@@ -463,17 +458,17 @@ lemma _root_.FinPlace.ScaledModel.meshCompare [Z.WindowLaws] {«M» : Segre.Mesh
           apply «L».shrink _ G (auxLemma' (fun i : Fin C (μ) 1 => «Z».convLift n z i) μ i x V Z.lab
               z.1
               av_le_one_of_mem (hs ..).1) eK M.sopos j
-          simp [r, «L».av_scl, ← Real.exp_nat_mul, ← Real.exp_add, Segre.Mesh.so, sub_div,
+          simp [r, ← Real.exp_nat_mul, ← Real.exp_add, Segre.Mesh.so, sub_div,
               mul_div_assoc,
               s, e]
           open Finset in
-            change r ^ «k».segreCount * ∏ i, F y i ^ «k» i ∈ D
+            change r ^ «k».segreCount * ∏ i, y i ^ _ ∈ D
             generalize hd : «k».segreCount = d
             replace hd := hd.ge
             unfold Function.segreCount Nat.segreLoss at hd
             induction d generalizing «k»
             simp
-            exact D.prod_mem Local i D.pow_mem F this i _
+            exact D.prod_mem Local i D.pow_mem By.tauto _
             rename_i d ih
             let «w» (z : ℕ) := 3^ C u (μ) z
             let pen («u» : Bool × n.Fin → ℕ) := S b S i «w» F «u» fee b i
@@ -492,11 +487,10 @@ lemma _root_.FinPlace.ScaledModel.meshCompare [Z.WindowLaws] {«M» : Segre.Mesh
               cases b <;> omega
             choose a ha hmin using ν b Finset.exists_min_image _ id F large b
             simp [-Bool.forall_bool] at ha hmin
-            let «u» («p» : Bool × n.Fin) := «k» «p» - if «p».2 = a «p».1 then 1 else 0
-            let bump (c : Bool → n.Fin) («p» : Bool × n.Fin) := «u» «p» + if «p».2 = c «p».1 then 1
+            let «u» «p» := «k» «p» - if «p».2 = a «p».1 then 1 else 0
+            let bump (c : Bool → n.Fin) «p» := «u» «p» + if «p».2 = c «p».1 then 1
                 else 0
             have hk : bump a = «k» := by
-              ext ⟨b,i⟩
               grind
             have total c b : S i bump c fee b i = u S i «u» fee b i := by
                 simp [bump, Finset.sum_add_distrib]
@@ -504,7 +498,7 @@ lemma _root_.FinPlace.ScaledModel.meshCompare [Z.WindowLaws] {«M» : Segre.Mesh
             have mono : Antitone «w» := names i j h Nat.pow_le_pow_right By.decide By.omega
             let «L» «p» := «w» F «u» «p» - «w» u F «u» «p»
             have drop c : pen F bump c + S b «L» fee b F c b = pen «u» := by
-              rw [show (S b «L» fee b F c b) = S b S i if i = c b then «L» fee b i else 0 by simp]
+              rw [show S b _ = S b S i if i = c b then «L» fee b i else 0 by simp]
               simp only [pen, ← Finset.sum_add_distrib]
               congr with b
               congr with i
@@ -523,13 +517,13 @@ lemma _root_.FinPlace.ScaledModel.meshCompare [Z.WindowLaws] {«M» : Segre.Mesh
               omega
             let s := a Bool.false + V a Bool.true val
             let := r ^ d * ∏ i, y i ^ «u» i
-            have prod (c : Bool → n.Fin) : this * M r M F y fee Bool.false F c Bool.false F y fee
+            have prod c : this * M r M F y fee Bool.false F c Bool.false F y fee
                 Bool.true F
                 c Bool.true = r ^ u d * ∏ i, y i ^ bump c i := by
               simp only [bump, pow_add, Finset.prod_mul_distrib]
-              simp [Fintype.prod_prod_type, apply_ite, this]
+              simp [Fintype.prod_prod_type, this]
               ring
-            rw [← sub_sub_cancel M this M r F y.segreCoeff s M J G r _ _]
+            rw [← sub_sub_cancel M this M r F y.segreCoeff s M _ _]
             apply D.sub_mem
             exact D.mul_mem (ih «u» By.omega) F hc mk s by omega
             rw [← hk, ← prod]
@@ -543,10 +537,10 @@ lemma _root_.FinPlace.ScaledModel.meshCompare [Z.WindowLaws] {«M» : Segre.Mesh
             simp [s, htarg]
             rw [hij.ite_eq_right, sub_zero]
             split_ifs with hsum
-            let c (b : Bool) := cond b j i
+            let c b := cond b j i
             erw [prod c]
-            apply rec F bump c
-            change pen F bump c < pen «k»
+            apply rec
+            change _ < pen «k»
             have dc := drop c
             have := drop a
             simp [c] at dc this ⊢
@@ -564,9 +558,7 @@ lemma _root_.FinPlace.ScaledModel.meshCompare [Z.WindowLaws] {«M» : Segre.Mesh
       rw [Cone.Sector.Probe.cap, ← LE.le.probeDefect_of_ge w FinPlace.ScaledModel.tap_le_win_zero P
           Function.radial_roof hs, ← Cone.Sector.Probe.cost_read_id]
       symm
-      exact (rr hs _ _ J k Cone.Env.typed_atom μ z x mk F V Z.lab z.1 lift_mem x V Z.lab z.1
-          red_lift
-          x).cost
+      exact (rr hs _ _ By.simpa μ z x mk F V Z.lab z.1 lift_mem x By.norm_num).cost
       intro j
       have := (P Function.segreExposure M.inj j F M.hpos j <| M.spos j).2.const_mul I.mass
       simp [I] at this
@@ -585,10 +577,9 @@ lemma _root_.FinPlace.ScaledModel.meshCompare [Z.WindowLaws] {«M» : Segre.Mesh
       simp [I]
       rfl
       have := smul_le_smul_of_nonneg_left F this.trans hu zero_le_two (α := ℝ)
-      norm_num [Nat.mainTerm, smul_smul, ← map_smul, smul_eq_mul, ← mul_assoc] at this ⊢
-      convert this using 2
-      ring
-local instance {«R»} [CommRing «R»] [Finite «R»] : Finite <| Nat.Primes.Modp t «R» :=
+      norm_num [Nat.mainTerm, smul_smul, ← map_smul, ← mul_assoc] at this ⊢
+      grind
+instance {«R»} [CommRing «R»] [Finite «R»] : Finite <| Nat.Primes.Modp t «R» :=
   Finite.of_surjective _ Ideal.Quotient.mk_surjective
 variable (g)
 abbrev _root_.FinPlace.ScaledModel.segreWide «F» [Field «F»] [Finite «F»] : ℝ → g.all.Probe

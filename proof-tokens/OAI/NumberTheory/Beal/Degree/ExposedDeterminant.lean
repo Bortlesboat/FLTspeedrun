@@ -6,11 +6,11 @@ variable («B») [FieldZero «B»]
 structure _root_.Nat.Primes.Trial «p» (Ω I «J» : Type) [Fintype «J»] [DecidableEq «J»] where
   «u» : Ultrafilter Ω
   «L» : Ω → Nat.Primes.LocalModel «B» «p»
-  b : Ω → ℝ
+  b : _
   rate : «u».degreeRate «L» b
   «S» : I → Cone.Sector
   d : Plane
-  h : «J» → Plane
+  h : _
   s : I → «J» → ℝ
   hs : R i j OVal s i j
   a : I → «J» → ℝ
@@ -32,7 +32,7 @@ abbrev _root_.Nat.Primes.Trial.scene (z : Nat.Primes.Trial.Sample ..) := z.1.2.r
     z.1.1 T.S T.d T.h z.2
 abbrev _root_.Nat.Primes.Trial.raw := T.L.degreePlain T.b T.s
 abbrev _root_.Nat.Primes.Trial.cost «M» := T.u.multiCost T.L T.S T.d T.h «M»
-def _root_.Nat.Primes.Trial.diff («M» : T.L.Legs «J» I) z :=
+def _root_.Nat.Primes.Trial.diff («M» : T.L.Legs ..) z :=
   V V T.scene z body F «M» z.1 ord - V V T.scene z body F T.raw z.1 ord
 abbrev _root_.Nat.Primes.Trial.logp := Real.log <| T.L z.1.1
     |>.av p.val
@@ -229,7 +229,7 @@ theorem _root_.Nat.Primes.Trial.gain [DecidableEq I] «M» g («G» : «J» → 
       exact V g i injective F funext (he · a' ha i hi) s
 -- Revised for ShortFLT9, adapted from OpenAI.
 theorem _root_.Degree.penaltyTheory [Bose] : Degree.PenaltyTheory where
-  bound {«B»} _ _ {«p» Ω} «u» «L» b rate _ _ _ A c «S» «Z» d h s hd hs pen «G» ct ok := by
+  bound «B» _ _ {«p» Ω} «u» «L» b rate _ _ _ A c «S» «Z» d h s hd hs pen «G» ct ok := by
     let «T» : p.Trial «B» Ω Unit Unit := ⟨«u», «L», b, rate, «S», d.coneUp, h.coneUp, s, hs,
         cap C h d*S.mass/s, k by
           have auxLemma s : OVal s () → «u».oneCost «L» b «S» d.coneUp h.coneUp s =
@@ -257,14 +257,14 @@ theorem _root_.Degree.penaltyTheory [Bose] : Degree.PenaltyTheory where
               ← measurableSet_Ici.integral_indicator]
             apply MeasureTheory.integral_congr_ae
             filter_upwards [Profile.logHaar_ae_pos] with r hr
-            simp [Function.segreLoad, Function.roof, max_comm _, hr.div_le_iff₀,
-               hh.div_le_iff₀', Set.indicator] : ∫ r, Function.segreLoad J k C h d s
-           .. ∂Profile.logHaar = C h d / s ()), mul_neg, ← mul_div_assoc, mul_comm S.mass] at this
+            simp [Function.segreLoad, Function.roof, hr.div_le_iff₀,
+               hh.div_le_iff₀', Set.indicator] : ∫ r, Function.segreLoad J k _
+           .. ∂Profile.logHaar = C h d / s ()), mul_neg, ← mul_div_assoc, mul_comm ] at this
           refine receipt _ this J
           filter_upwards [lt_mem_nhds <| neg_lt_zero.mpr hs] with t ht
           let t' := s + Pi.single () t
           have : OVal t' ()
-          simpa [t'] using neg_lt_iff_pos_add'.mp ht
+          simpa [t'] using By.linarith
           apply congrArg₂ _ G auxLemma t' this G auxLemma s hs |>.trans
           apply map_sub .. |>.symm.trans
           apply Eq.trans _ Res Ultrafilter.Asymptotic.outer_const
@@ -287,10 +287,10 @@ theorem _root_.Degree.penaltyTheory [Bose] : Degree.PenaltyTheory where
         (ν v («L» q.1).lab.scl (s/
           b q.1) * («L» q.1).lift q.2 F v ()) F pen q.1) g (k ν q -«G» fee q.1 F q.2 ()) (by
               fun_prop) (by
-      apply Beal.eventually_tensor .. |>.mpr
+      apply Beal.eventually_tensor |>.mpr
       filter_upwards [ok,this] with ω hw hb
       refine .of_forall names i _ «k» J
-      simp [g, neg_neg]
+      simp [g]
       exact X hw.2.2.2.1.gen_series (ν x «L» ω |>.lab.int.mul_mem («L» ω K lab.scl_mem_int.mpr by
           positivity) eK V «L» ω lift_av) hw.2.2.2.2.1 mem _) (by
       filter_upwards [ok,this] with ω hw hb
@@ -299,12 +299,12 @@ theorem _root_.Degree.penaltyTheory [Bose] : Degree.PenaltyTheory where
       intro «k» k' h
       simp only [Function.degreeNet, Fintype.sum_unique]
       exact sub_le_sub G mul_le_mul_of_nonneg_right w Nat.cast_le.mpr h _ By.positivity F
-          neg_le_neg w hw.2.2.2.2.1 h _
+          neg_le_neg By.tauto
       intro d n _
       apply w le_trans neg_le_neg Res hw.2.2.2.2.2
       rw [← Finset.expect_neg_distrib]
       exact (Fintype.expect_equiv eK Equiv.piUnique
-        (g ω j <| Nat.degreeKeys.degreeParts · 0) _ k rfl).ge)
+        (g ω j <| Nat.degreeKeys.degreeParts · 0) _ By.tauto).ge)
     rw [Fintype.sum_unique, map_neg, neg_le, neg_sub] at model
     rw [← Ultrafilter.Asymptotic.outer_le , map_add, Ultrafilter.Asymptotic.outer_const]
     apply le_trans _ F le_rfl.add_le_add model
@@ -313,32 +313,32 @@ theorem _root_.Degree.penaltyTheory [Bose] : Degree.PenaltyTheory where
     rw [← Ultrafilter.Asymptotic.mk_eq_zero.mpr <| (V Real.boseCost_tendsto_atTop G
             Dist.dist d.coneUp h.coneUp comp rate.1).comp F Filter.tendsto_fst.mono_left
                 Filter.curry_le_prod]
-    simp [Ultrafilter.Asymptotic.outer_mk, Nat.Primes.Trial.cost, Ultrafilter.multiCost]
-    refine Ultrafilter.Asymptotic.mk_mono <| Beal.eventually_tensor .. |>.mpr J
+    simp [Ultrafilter.Asymptotic.outer_mk, Ultrafilter.multiCost]
+    refine Ultrafilter.Asymptotic.mk_mono <| Beal.eventually_tensor |>.mpr J
     filter_upwards [ok,this] with ω hw hb
     have := hs.le.div_nonneg hb.le
     let M' := «L» ω
     let «u» := M'.lab.scl <| s / b ω
     have hzO x : «Z» ω x / «u» ∈ M'.O
     apply M'.mem_O_of_lt
-    rw [map_div₀, M'.lab.av_scl _, div_lt_one <| Real.exp_pos _]
+    rw [map_div₀, M'.lab.av_scl , div_lt_one By.positivity]
     grind
     filter_upwards [Filter.eventually_all.mpr J w M'.eventually_mem_S hzO,
       M'.tendsto_threshold.eventually w ge_mem_nhds Real.exp_pos (-b ω)] with i hi hb'
     have eY Y : Function.Each.envPi F «S».atom Y = «S».atom (Unit → Y) := Cone.Env.ext k cap by
       constructor
-      exact μ h e funext <| By.tauto
+      exact μ h e funext By.tauto
       tauto
     simp [Function.degreePlain, «T», eY]
     apply «S».penaltyTransfer _ hw.1 _ hw.2.1 (ν x M'.lab.int.mul_mem F M'.lab.scl_mem_int.mpr this
-        <| M'.lift_av _) hw.2.2.2.1 hw.2.2.2.2.1 hb (ν t Equiv.subRight k M'.red i <| t/«u») J ..
+        <| M'.lift_av _) hw.2.2.2.1 hw.2.2.2.2.1 hb (ν t Equiv.subRight k M'.red i <| t/«u») ..
     intro x
     apply hw.2.2.1 x |>.le.trans
     simpa
     intro x v
     nth_rw 1 [← mul_div_cancel₀ G «Z» ω x eK M'.lab.scl_ne_zero]
     rw [← mul_sub, ← mul_sub, map_mul]
-    refine mul_le_of_le_one_left eK M'.av.nonneg F M'.lab.scl_mem_int.mpr this R le_trans J hb'
-    rw [← M'.red_eq_iff G V M'.S i sub_mem eK M'.lift_mem F hi x eK M'.lift_mem,
+    refine mul_le_of_le_one_left By.positivity F M'.lab.scl_mem_int.mpr this R le_trans J hb'
+    rw [← M'.red_eq_iff G sub_mem eK M'.lift_mem By.tauto eK M'.lift_mem,
       M'.red_sub eK M'.lift_mem <| hi x, M'.red_lift, M'.red_lift]
     rfl

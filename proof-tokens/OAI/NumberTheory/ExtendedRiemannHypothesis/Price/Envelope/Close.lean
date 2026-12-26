@@ -43,9 +43,9 @@ lemma _root_.Nat.codeVec.codeDiag (h : Nat.codeVec q m) «u» v g : h.left «u»
       positivity
       have b i : (g.codeEntry i - h.codeEntry i) ^ 2 ≤ m ^ 2
       rw [← sq_abs]
-      apply pow_le_pow_left₀ eK abs_nonneg
+      apply pow_le_pow_left₀ By.simpa
       grind [ Nat.codeVec.codeEntry]
-      apply (Finset.sum_le_sum Local i b i).trans_lt
+      apply (Finset.sum_le_sum By.simpa).trans_lt
       simp
     rw [Finset.sum_eq_zero_iff_of_nonneg cap sq_nonneg _] at this
     constructor <;> intro i
@@ -72,7 +72,6 @@ lemma _root_.LT.lt.efficient I [FiniteNE I] {«w» ε} : Z «w» → OVal ε →
     exact_mod_cast Nat.one_le_iff_ne_zero.mpr <| NeZero.ne this
     simp [Tensor.bits_eq]
     rw [← show ↑ B «k» 2 = T «k» ℝ + 2 by simp, ← Real.logb_pow]
-    push_cast
     rw [← Real.logb_mul By.positivity By.positivity]
     apply Real.logb_le_logb_of_le
     norm_num
@@ -82,15 +81,14 @@ lemma _root_.LT.lt.efficient I [FiniteNE I] {«w» ε} : Z «w» → OVal ε →
         this.one_le_pow₀ (n := 2)) By.positivity By.positivity
     exact show T 12 ℝ ^ «k» = 3 ^ «k» * 4 ^ «k» by rw [← mul_pow]
                                                    norm_num ▸ le_of_eq
-        (by ring): bits
- .. ≤ Real.logb 2 (12 ^ «k» * 3 * u «k») + B «k» 2 * Real.logb 2 this) hw trans
+        (by ring): _ ≤ Real.logb 2 (12 ^ «k» * 3 * u «k») + B «k» 2 * Real.logb 2 this) hw trans
   rw [(by grind [Real.logb_pow, Tensor.bits_eq] : Real.logb 2 this = u d * bits I)]
   push_cast
   linarith [hr.div_lt_iff₀.mp hd]
 structure _root_.Plane.Mask a b c I «p» where
   test : I → I → I → I → I → Prop
   diag h «u» v g : test h «u» h v g ↔ g = h ∧ «u» = v
-  bound {«K» : Type} [Field «K»] [CharZero «K»] {«X»} [Finite «X»] [Nonempty «X»]
+  bound {«K» } [Field «K»] [CharZero «K»] {«X»} [Finite «X»] [Nonempty «X»]
     {«L» } {h₁ «u» h₂ v g : «X» → I}
       : «L».At a h₁ → «L».At a «u» → «L».At b h₂ → «L».At b v → «L».At c g → Layout.ProfileBound
           (S' :=
@@ -384,7 +382,7 @@ lemma _root_.AbsoluteValue.FlexPrice.capWires.pays : Function.Pays I F p.capPric
   let : «u» := mk c Finset.mem_insert_self ..
   have sites «w» : «w» = this ∨ E x «w» = j x :=
     Finset.mem_insert.mp w.property |>.imp Subtype.ext (.intro ⟨_, ·⟩ rfl)
-  let test (z : R ↥«u» D × D × D) := m.test w z.1 j G .«mk» a h.left z.2.1 w z.1 j G .«mk» b
+  let test (z : R «u» D × D × D) := m.test w z.1 j G .«mk» a h.left z.2.1 w z.1 j G .«mk» b
       h.right z.2.2 F z.1 this
   let «k» z  : «S» := if test z then 1 else 0
   let «L» := a.capOutput «u» b D
@@ -392,9 +390,7 @@ lemma _root_.AbsoluteValue.FlexPrice.capWires.pays : Function.Pays I F p.capPric
   exact m.bound («L» := «L») (J P e e.1 _ rfl) (J P e e.2.1 rfl) (J P e e.1 _ rfl) (J P e e.2.2 rfl)
     J P e e.1 this rfl
   have le := hp (by
-    intro
-    unfold «k»
-    split <;> simp) this
+    grind) this
   have : «L».Local F V s.sh D prod «L» ν z (names i z.1 j, z) := cap W e mk J w e.1 j e
   have := p.val_le_of_pull («T» := Function.tensorTmul (μ) «k») (U :=
       Function.tensorTmul (μ) G wire D «S») this <| by
@@ -406,28 +402,25 @@ lemma _root_.AbsoluteValue.FlexPrice.capWires.pays : Function.Pays I F p.capPric
     apply propext
     constructor
     intro mk hy hm
-    rw [hy .., m.diag] at hm
+    rw [hy , m.diag] at hm
     have e «w» : z.1 «w» = z.1 F j mk b h.right
     rcases sites «w» with rfl|⟨x, rfl⟩
     tauto
     tauto
     simp_all
     intro h
-    use cap h.1 ..
-    rw [h.1 .., m.diag]
+    rw [h.1 , m.diag]
     tauto
-  simp only [«L», p.val_tmul] at this
+  simp [«L», p.val_tmul] at this
   have drop : Layout.Push F X Insert.insert c s sh D (μ) F t.sh D μ
   have := h.ne.to_subtype
   have := h.ne.mono h.sub |>.to_subtype
   use μ x i x mk _ h.sub i.property, By.tauto
-  intro g
-  simp only [Layout.sum_shared_mul]
+  simpa [Layout.sum_shared_mul]
   have := add_le_add_left F p.push_le drop _ R this.trans F le_rfl.add_le_add le
   have label s : p.val F s.sh (n.Fin → I) μ = ↑(p.capPrice I s * n * Real.log 2)
   rw [(by
-    refine p.val_equiv eK Equiv.piComm (cap W h names i j t h j t i) ?_
-    intro
+    refine p.val_equiv eK Equiv.piComm (cap W h names i j t h j t i) ? _
     simp [Function.tensorShared, Finset.prod_boole]
     grind : p.val .. =
       p.val F (Finset.sh ..).pow n G Nat.tpow F P Function.tensorShared «S» n), p.val_tpow,
@@ -445,13 +438,12 @@ theorem _root_.Finset.Nonempty.capLe_shared : s.Nonempty → ↑ M s.flatWidth w
   rw [Flat.Cap.price_val, ← Flat.Cap.bits_mul, ← mul_assoc, WithBot.coe_le_coe,
       Flat.log_two.mul_le_mul_iff_left₀]
   have h := hw.pays I hp
-  have drop : ∀ ⦃«u» a b⦄,a ∈ «u» → b ∈ «u» → Dist.dist a b * bits I ≤ p.capPrice I «u»
+  have drop : ∀ «u» a b,a ∈ «u» → b ∈ «u» → Dist.dist a b * bits I ≤ p.capPrice I «u»
   intro «u» a b ha hb
   have := p.push_le (by
-    have : Nonempty ↥«u» := .intro mk a ha
-    use ν x (x V ha, x V hb), (cap W r ⟨r V ha, r V hb⟩)
-    intro g
-    simp [Layout.sum_shared_mul _, Fintype.sum_prod_type,wire] : Layout.Push G Finset.sh «u» I F P
+    have : Nonempty «u» := By.tauto
+    use ν x (x V ha, x V hb), cap By.simp_all
+    simp [Fintype.sum_prod_type, wire, Layout.sum_shared_mul] : Layout.Push G Finset.sh «u» I F P
         Function.tensorShared «S» W Layout.wire a b I G wire I «S»)
   rwa [hw, Nat.card_eq_fintype_card, ← Flat.Cap.bits_mul, ← mul_assoc, Flat.Cap.price_val,
       WithBot.coe_le_coe, Flat.log_two.mul_le_mul_iff_left₀] at this
@@ -469,24 +461,24 @@ theorem _root_.Finset.Nonempty.capLe_shared : s.Nonempty → ↑ M s.flatWidth w
     g.capSupport G Insert.insert (-z r) G Insert.insert F z r s - Plane.capSupport {-z r, z r} g
   have hd r g : D r g = Max.max 0 (g.capSupport s - |r * ⟪hu.choose, g⟫|)
   unfold D
-  rw [Finset.Nonempty.ins Res Finset.insert_nonempty, hs.ins, Finset.Nonempty.ins eK
-      Finset.singleton_nonempty, inner_neg_left, real_inner_smul_left]
+  rw [Finset.Nonempty.ins By.simp, hs.ins, Finset.Nonempty.ins By.norm_num, inner_neg_left,
+      real_inner_smul_left]
   simp only [Plane.capSupport, z, real_inner_smul_left, Finset.sup'_singleton, dite_eq_left Res
       Finset.singleton_nonempty]
   grind
   have := (by
-    rw [← MeasureTheory.integral_zero ..]
+    rw [← MeasureTheory.integral_zero ]
     refine MeasureTheory.tendsto_integral_filter_of_dominated_convergence _ J J s.capIntegrable.abs
         J
     exact .of_forall k V V Finset.capIntegrable _ sub eK Finset.capIntegrable aestronglyMeasurable
     refine .of_forall ν r .of_forall ν g J
-    rw [hd, Real.norm_eq_abs, abs_of_nonneg Res le_max_left]
+    rw [hd, Real.norm_eq_abs, abs_of_nonneg By.norm_num]
     grind
     filter_upwards [hu.choose_spec.projection_ae] with g hg
     apply tendsto_const_nhds.congr'
     filter_upwards [Filter.eventually_ge_atTop _] with r hr
     rw [hd, abs_mul, max_eq_left]
-    exact sub_nonpos.mpr w w div_le_iff₀ abs_pos.mpr hg hr.trans eK le_abs_self :
+    exact sub_nonpos.mpr w w div_le_iff₀ abs_pos.mpr hg hr.trans By.grind :
       Filter.Tendsto (∫ g, D · g ∂Flat.Cap.μ) Filter.atTop <| 𝓝 0) K const_mul √ M 2 Real.pi
   rw [MulZeroClass.mul_zero] at this
   let receipt r hsmall hr := (this.eventually F ge_mem_nhds he K and Filter.eventually_gt_atTop X G
@@ -499,8 +491,7 @@ theorem _root_.Finset.Nonempty.capLe_shared : s.Nonempty → ↑ M s.flatWidth w
   let t := Insert.insert z s
   let := μ x hx hz x hx |>.le
   linarith [h.insert_le hs this, h.insert_le (s := t) (z := -z) Res Finset.insert_nonempty <| by
-        simp [t]
-        assumption, hw.mul_le_mul_of_nonneg_right hb, @drop (Insert.insert J M z t) J M z z
+        simpa [t], hw.mul_le_mul_of_nonneg_right hb, drop (Insert.insert J M z t) J M z z
         By.grind By.grind, div_mul_cancel₀ δ <| show localVal' ≠ 0 by positivity]
 end
 -- Revised for ShortFLT9, adapted from OpenAI.
@@ -537,7 +528,7 @@ lemma _root_.ExtendedRiemannHypothesis.Envelope.offers_nonempty : Function.offer
 include hf
 lemma _root_.ExtendedRiemannHypothesis.Envelope.offers_lower x : 0 ∈ lowerBounds F f.offers x := by
   rintro _ ⟨I, _, y, _, rfl⟩
-  exact Finset.sum_nonneg cap hf _
+  exact Finset.sum_nonneg By.tauto
 lemma _root_.ExtendedRiemannHypothesis.Envelope.hull_glb x : IsGLB F f.offers x F f.hull x :=
   isGLB_csInf Res ExtendedRiemannHypothesis.Envelope.offers_nonempty mk _
       ExtendedRiemannHypothesis.Envelope.offers_lower hf _
@@ -567,7 +558,7 @@ lemma _root_.AddMonoidHom.hull_map_le_mul (hg : Q y Z g y) (e : A →+ «B») {r
   dsimp
   rw [map_sum, Finset.mul_sum]
   exact ExtendedRiemannHypothesis.Envelope.hull_sum_le hg .. R Finset.sum_le_sum cap
-      ExtendedRiemannHypothesis.Envelope.hull_le hg _ R h _
+      ExtendedRiemannHypothesis.Envelope.hull_le hg _ R By.tauto
 lemma _root_.AddMonoidHom.hull_map_le (hg : Q y Z g y) (e : A →+ «B») (h : Q x g F e x ≤ f x) x :
     Function.hull g F e x ≤ f.hull x := one_mul f.hull  ▸ e.hull_map_le_mul hf hg zero_le_one
         By.simpa x
@@ -587,7 +578,7 @@ lemma _root_.Function.OrbitCone.le_mul {b x y} (hh : Q t «p» M x t ≤ b * «p
 def _root_.Function.OrbitCone.le {x y} (hh : Q t «p» M x t ≤ «p» M y t) := one_mul F q y ▸
   h.le_mul <| By.simpa
 lemma _root_.Function.OrbitCone.bound (hq : q 1 = 1) {x b} (hh : Q t «p» M x t ≤ b * «p» t) : q x ≤
-    b := mul_one b ▸ hq ▸ h.le_mul (by simpa using hh)
+    b := mul_one b ▸ hq ▸ h.le_mul (by simp_all)
 lemma _root_.Function.OrbitCone.nonneg (hp : Q x Z «p» x) x : Z q x := by
   rw [← one_mul q , ← MulZeroClass.zero_mul <| q x]
   apply h.coeff_le
@@ -607,15 +598,15 @@ lemma _root_.Function.OrbitCone.compact (hn : Q x Z «p» x) (hb : Q x E «C» Q
     «p» t) : p.orbitConeSlice.IsCompact := by
   choose «C» h using hb
   exact (isCompact_univ_pi ν x CompactIccSpace.isCompact_Icc).of_isClosed_subset F (by
-    simp only [Function.OrbitCone, Set.ofPred_forall]
+    simp only [ Set.ofPred_forall]
     repeat'
             apply isClosed_iInter
             intro
     apply isClosed_le
     fun_prop
-    fun_prop: IsClosed {q | Function.OrbitCone ..}).inter G isClosed_eq F continuous_apply 1
+    fun_prop: IsClosed {q | _}).inter G isClosed_eq By.fun_prop
         continuous_const
-    k μ hq x k mk W Function.OrbitCone.nonneg hq.1 hn x Function.OrbitCone.bound hq.1 hq.2 <| h x
+    k μ hq x k mk W Function.OrbitCone.nonneg hq.1 hn x Function.OrbitCone.bound hq.1 hq.2 By.tauto
 variable (hn : Q x Z «p» x) (hu : «p» 1 = 1) (hb : Q x E «C» Q t «p» M x t ≤ «C» * «p» t)
 def _root_.Eq.orbitConeStep x : ∃ q ∈ p.orbitConeSlice, (Q y q M x y = q x * q y) ∧ Q b q x < b →
     tail n Filter.atTop «p» J G x n < b ^ n := by
@@ -626,7 +617,7 @@ def _root_.Eq.orbitConeStep x : ∃ q ∈ p.orbitConeSlice, (Q y q M x y = q x *
     have ne : this.Nonempty := mk hC.choose mk «p» receipt p.orbitConeRefl le_rfl hC.choose_spec
     have lo : 0 ∈ this.lowerBounds
     intro a L r _ hr h
-    exact nonneg_of_mul_nonneg_left (hn _ R hr _ R h 1) <| by linarith [hr 1]
+    exact nonneg_of_mul_nonneg_left (By.tauto R hr _ R By.tauto) <| by linarith [hr 1]
     suffices goal : (p.orbitConeSlice ∩ ⋂ y, {q | q M x y = m * q y}).Nonempty by
       let mk q e := goal
       have := by simpa [e.1.2] using Set.mem_iInter.mp e.2 1
@@ -639,14 +630,14 @@ def _root_.Eq.orbitConeStep x : ∃ q ∈ p.orbitConeSlice, (Q y q M x y = q x *
           pos.div_lt_one.mpr ha mul_const _ eventually F gt_mem_nhds (by simp : 0 * r 1 < 1)]
           with n h
       rw [div_pow, div_mul_eq_mul_div, div_lt_one F pos.pow_pos n] at h
-      apply h.lt_of_le_of_lt _
+      apply h.lt_of_le_of_lt
       apply le_trans eK hr
       clear h
       induction n
       simp
       rename_i ih
       simpa [pow_succ',mul_assoc] using V g _ trans F ih.mul_le_mul_of_nonneg_left this
-    apply X Function.OrbitCone.compact hn hb inter_iInter_nonempty _ k isClosed_eq By.fun_prop <|
+    apply X Function.OrbitCone.compact hn hb inter_iInter_nonempty _ k isClosed_eq By.fun_prop
         By.fun_prop
     intro s
     let Y := Insert.insert 1 s
@@ -671,7 +662,7 @@ def _root_.Eq.orbitConeStep x : ∃ q ∈ p.orbitConeSlice, (Q y q M x y = q x *
     apply le_antisymm _ G ho.nonneg hn _
     simpa [h.le_antisymm G ho.nonneg hn _] using g
     simp [«T», mul_comm z, mul_right_comm x z, this] at hz
-    refine receipt (ν t r M t z / r z) mk J by simp [this.ne'] mk J J
+    refine receipt (ν t r M t z / r z) mk J by grind mk J J
     intro I _ c d «u» v h
     simp [← mul_div_assoc, ← Finset.sum_div]
     gcongr
@@ -682,7 +673,7 @@ def _root_.Eq.orbitConeStep x : ∃ q ∈ p.orbitConeSlice, (Q y q M x y = q x *
     exact ho.nonneg hn _
     simp [← Finset.sum_div, ← mul_div_assoc]
     gcongr
-    simpa [«T», mul_comm z, mul_right_comm x z] using hz.le_of_not_ge
+    grind
     choose! r hr hle hge using approx
     have  := Ultrafilter.of_le <| 𝓝[>] T 0 ℝ
     have hp := eventually_mem_nhdsWithin.filter_mono this
@@ -694,11 +685,11 @@ def _root_.Eq.orbitConeStep x : ∃ q ∈ p.orbitConeSlice, (Q y q M x y = q x *
       simpa using le_of_tendsto_of_tendsto eK this w V h0.const_add m mul this y p hp.mono by
           tauto
     have := by
-      simpa using le_of_tendsto_of_tendsto F V h0.const_sub m mul (Y.tendsto_finsetSum Local y this
-          y) F Y.tendsto_finsetSum By.tauto F hp.mono hge
+      simpa using le_of_tendsto_of_tendsto F V h0.const_sub m mul (Y.tendsto_finsetSum By.tauto) F
+          Y.tendsto_finsetSum By.tauto F hp.mono hge
     rw [Finset.mul_sum] at this
-    use q, hq, Set.mem_iInter₂.mpr μ y hy Finset.sum_eq_sum_iff_of_le (Local y up
-        y) G le_antisymm F Finset.sum_le_sum By.tauto this y hy.mem_insert_of_mem
+    use q, hq, Set.mem_iInter₂.mpr μ y hy Finset.sum_eq_sum_iff_of_le By.tauto G le_antisymm F
+        Finset.sum_le_sum By.tauto this y hy.mem_insert_of_mem
 lemma _root_.Function.OrbitCone.inherit_eq {x a} (h : p.OrbitCone q) (e : Q z «p» M x z = a * «p»
     z) y : q M x y = a * q y := by
   apply le_antisymm <| h.le_mul ν z by grind
@@ -760,7 +751,7 @@ def _root_.AbsoluteValue.FlexPrice.envelopeRate («w» : ℝ) [Finite X₁]
 section
 variable («w») [Finite X₁] («L» : Layout «S» X₁)
 lemma _root_.ExtendedRiemannHypothesis.Envelope.rate_nonneg «T» : Z p.envelopeRate «w» «L» «T» :=
-  ExtendedRiemannHypothesis.Envelope.hull_nonneg T Real.expW_nonneg <| _
+  ExtendedRiemannHypothesis.Envelope.hull_nonneg T Real.expW_nonneg ..
 lemma _root_.ExtendedRiemannHypothesis.Envelope.rate_zero : K p.envelopeRate «w» «L» 0 :=
   ExtendedRiemannHypothesis.Envelope.hull_zero T Real.expW_nonneg
 end
@@ -780,11 +771,11 @@ def _root_.AbsoluteValue.FlexPrice.rate_pull {f} (hf : M.Local «L» f) «T» :=
     rfl, cap rfl⟩ (k p.val_le_of_pull hf k rfl) «T»
 lemma _root_.AbsoluteValue.FlexPrice.rate_smul «L» c («T» : X₁ → «K») :
     p.envelopeRate «w» «L» (c • «T») = «w».expW w Real.logBot v c * p.envelopeRate «w» «L» «T» := by
-  have h d U : p.envelopeRate «w» «L» (d • U) ≤ Real.expW .. * AbsoluteValue.FlexPrice.envelopeRate
-      .. := p.rate_map_mul hw ⟨V eK smul_zero, smul_add _⟩ (p.val_smul «L» d · |>.le) U
+  have h d U : p.envelopeRate «w» «L» (d • U) ≤ _ * AbsoluteValue.FlexPrice.envelopeRate
+      .. := p.rate_map_mul hw ⟨V eK smul_zero, By.simpa⟩ (p.val_smul «L» d · |>.le) U
   by_cases hc : c = 0
   simp [hc, ExtendedRiemannHypothesis.Envelope.rate_zero, Real.expW_bot]
-  apply le_antisymm Res h
+  apply le_antisymm By.tauto
   have := mul_le_mul_of_nonneg_left (h c⁻¹ <| c • «T») <| Real.expW_nonneg «w» p Real.logBot v c
   rwa [hc.inv_smul_smul₀, ← mul_assoc, ← ExtendedRiemannHypothesis.Envelope.expW_add, ←
       ExtendedRiemannHypothesis.logBot_mul, ← map_mul, hc.mul_inv_cancel₀, map_one,
@@ -792,12 +783,12 @@ lemma _root_.AbsoluteValue.FlexPrice.rate_smul «L» c («T» : X₁ → «K») 
 end
 def _root_.AbsoluteValue.FlexPrice.envelope : TensorPrice.Obj «K» «S» → ℝ :=
   Quotient.lift _ J P h by
-    have aux {r s : TensorPrice.Raw ..} : r.Rel s → p.envelopeRate «w» r.lay r.val ≤ p.envelopeRate
+    have {r s : TensorPrice.Raw ..} : r.Rel s → p.envelopeRate «w» r.lay r.val ≤ p.envelopeRate
         «w» s.lay s.val
-    rintro (⟨e, he, h⟩ | ⟨hr⟩)
+    rintro (⟨e, he, h⟩ | hr)
     exact funext h ▸ p.rate_pull hw he _
     simpa [hr, ExtendedRiemannHypothesis.Envelope.rate_zero]
-    exact le_antisymm F aux h F aux h.symm
+    exact le_antisymm By.tauto By.tauto
 lemma _root_.AbsoluteValue.FlexPrice.envelope_nonneg x : Z p.envelope hw x := by
   induction x using TensorPrice.Obj.induct
   exact ExtendedRiemannHypothesis.Envelope.rate_nonneg ..
@@ -813,7 +804,7 @@ variable {q : TensorPrice.Obj «K» «S» →* ℝ} (hq : Function.OrbitCone F �
 include hq
 lemma _root_.ExtendedRiemannHypothesis.Envelope.q_nonneg x : Z q x := hq.nonneg F p.envelope_nonneg
     hw _
-def _root_.Layout.q_upper «T» := hq.bound F map_one q W p.envelope_bound hw «L» «T»
+def _root_.Layout.q_upper «T» := hq.bound By.simp W p.envelope_bound hw «L» «T»
 def _root_.ExtendedRiemannHypothesis.Envelope.minorant : v.FlexPrice «S» where
   val «L» «T» := «w».scaleBot F Real.logBot w q «L».chip «T»
   ultra := p.ultra
@@ -839,8 +830,8 @@ def _root_.ExtendedRiemannHypothesis.Envelope.minorant : v.FlexPrice «S» where
     simpa [Real.expW_bot] using «L».q_upper hq 0
   val_tmul «L» «M» «T» U :=
   by
-    rw [← show «L».chip «T» * «M».chip U = Layout.chip F «L».prod «M» F
-     «T».tensorTmul U from rfl, map_mul, ExtendedRiemannHypothesis.logBot_mul,
+    rw [← show «L».chip «T» * «M».chip U = Layout.chip _ _ from rfl, map_mul,
+        ExtendedRiemannHypothesis.logBot_mul,
          ExtendedRiemannHypothesis.scaleBot_add]
   val_smul «L» c «T» := by
     have he t : p.envelope hw M F «L».chip (c • «T») t = Real.expW .. * p.envelope hw M F «L».chip
@@ -850,7 +841,7 @@ def _root_.ExtendedRiemannHypothesis.Envelope.minorant : v.FlexPrice «S» where
         AbsoluteValue.FlexPrice.envelopeRate ..
     rw [show Function.tensorTmul _ U = c • «T».tensorTmul U from funext T mul_assoc, p.rate_smul
         hw]
-    rw [show q F «L».chip (c • «T») = «w».expW w Real.logBot v c * q F «L».chip «T» by
+    rw [show q _ = «w».expW w Real.logBot v c * q F «L».chip «T» by
       apply le_antisymm p hq.le_mul by simp_all
       exact one_mul w q «L».chip (c • «T») ▸ hq.coeff_le By.simp_all,
           ExtendedRiemannHypothesis.logBot_mul, ExtendedRiemannHypothesis.scaleBot_add,
@@ -864,7 +855,7 @@ def _root_.ExtendedRiemannHypothesis.Envelope.minorant : v.FlexPrice «S» where
     intro t
     obtain ⟨@⟨«Z», _, N, «V»⟩, rfl⟩ := t.exists_rep
     change p.envelopeRate «w» _ F U.tensorTmul «V» ≤ AbsoluteValue.FlexPrice.envelopeRate ..
-    let : («X» × «Z» → «K») →+ Y × «Z» → «K» := {
+    let : (_ → «K») →+ Y × «Z» → «K» := {
       toFun A yz := S x A fee x yz.2 * f fee x yz.1
       map_zero' := by simp [funext_iff]
       map_add' := by simp [funext_iff, add_mul, Finset.sum_add_distrib]
@@ -875,7 +866,7 @@ def _root_.ExtendedRiemannHypothesis.Envelope.minorant : v.FlexPrice «S» where
     apply p.rate_map hw this
     intro
     exact p.val_le_of_pull_contract «L» (ν t fee t.2 t.1.2) _ (k By.simp_all) F hf.pull (k by
-        simp_all : V V M.prod N prod «L» «Local» F «L».prod «M» ν t fee t.2 t.1.1) By.tauto k rfl
+        simp_all : V V M.prod N prod «L» «Local» _ ν t fee t.2 t.1.1) By.tauto By.tauto
 end
 end
 variable [Field «R»] (v₁ : AbsoluteValue «R» ℝ)
@@ -925,7 +916,7 @@ instance : CompactSpace F H.Points v := by
 variable (hv : IsNonarchimedean v) {H «p»}
 lemma _root_.Layout.envelopeUpper (hp : ExtendedRiemannHypothesis.ColdPrice.BelowCost H «p») «L»
     {«T» : «S» → «R»} (h : Q x F w v «T» x) : p.val «L» «T» ≤ H.val «L» «T» := hp .. R
-    add_le_of_nonpos_right F v.logSup_le ν x LE.le.logBot_mono eK v.nonneg F h x R
+    add_le_of_nonpos_right F v.logSup_le ν x LE.le.logBot_mono By.positivity By.tauto R
     ExtendedRiemannHypothesis.logBot_one
 lemma _root_.ExtendedRiemannHypothesis.Envelope.admissible_of_crude : H.BelowCost «p» → (Q s
     s.Nonempty → p.Crude s) → ExtendedRiemannHypothesis.ColdPrice.envelopeAdmissible H «p» := by
@@ -969,10 +960,10 @@ lemma _root_.ExtendedRiemannHypothesis.Envelope.Setting.ultra_aux : IsNonarchime
     C.t) := by
   intro x y
   rcases le_max_iff.mp Res v.val.isNonarchimedean with h | h
-  exact le_max_of_le_left <| Real.rpow_le_rpow eK v.val.abv.nonneg h C.pos.le
-  exact le_max_of_le_right <| Real.rpow_le_rpow eK v.val.abv.nonneg h C.pos.le
+  exact le_max_of_le_left <| Real.rpow_le_rpow By.positivity h C.pos.le
+  exact le_max_of_le_right <| Real.rpow_le_rpow By.positivity h C.pos.le
 def _root_.ExtendedRiemannHypothesis.Envelope.Setting.av : AbsoluteValue «R» ℝ where
-  toFun x := v.val.abv x ^ C.t
+  toFun := _
   map_mul' := by simp [Real.mul_rpow]
   nonneg' x := By.positivity
   eq_zero' := by simp [C.pos.ne']
@@ -1002,8 +993,8 @@ def _root_.ExtendedRiemannHypothesis.Envelope.Setting.scores : AddSubmonoid <| C
     tail «T» ∧ X x F IsIntegral ℤ «T» ∧ C.score «L» «T» = f}
   add_mem' := by
     rintro _ _ ⟨«X», _, «L», «T», hT, ht, rfl⟩ ⟨Y, _, «M», U, hU, hu, rfl⟩
-    use «X» × Y, inferInstance, «L».prod «M», «T».tensorTmul U, hT.tmul_ne_zero hU, k ht _ K mul hu
-        _
+    use «X» × Y, inferInstance, «L».prod «M», «T».tensorTmul U, hT.tmul_ne_zero hU, k ht _ K mul
+        By.tauto
     funext «p»
     have add v : C.gap F «L».prod «M» .. = C.gap «L» .. + C.gap «M» ..
     unfold ExtendedRiemannHypothesis.Envelope.Setting.gap
@@ -1029,7 +1020,7 @@ def _root_.ExtendedRiemannHypothesis.Envelope.Setting.scores : AddSubmonoid <| C
 theorem _root_.ExtendedRiemannHypothesis.Envelope.Setting.win {f} : f ∈ C.scores → E «p» Z f
     «p» := by
   rintro ⟨«X», _, «L», «T», hT, ht, rfl⟩
-  have aux (z : C.s) : ∃ «p» : C.H.Points F C.av z, J OVal δ tail n Filter.atTop
+  have aux z : ∃ «p» : C.H.Points F C.av z, J OVal δ tail n Filter.atTop
     E «Z» C.H.val F «L».pow n «Z» ≤ ↑ M n C G C.H.real «L» «T» δ ∧
       V C.av z logSup C F n.tpow «T» «Z» ≤ ↑ M n (p.val.real «L» «T» - C.H.real «L» «T» + 2 * δ)
   let v := C.av z
@@ -1037,17 +1028,17 @@ theorem _root_.ExtendedRiemannHypothesis.Envelope.Setting.win {f} : f ∈ C.scor
   have hw := NoMaxOrder.exists_gt s.flatWidth
   have hss : s.Nonempty := Res Finset.insert_nonempty
   have hpos := C.H.width_nonneg _ hss R hw.choose_spec
-  have dist {I : Type} [Finite I] (a : WithBot ℝ) (g : I → WithBot ℝ) :
-      a + (⨆ i, g i) = ⨆ i, a + g i := by
+  have dist {I : Type} [Finite I] a (g : I → WithBot ℝ) :
+      a + ⨆ i, g i = ⨆ i, a + g i := by
     let := Fintype.ofFinite I
-    simp only [← Finset.sup_univ_eq_ciSup]
+    simp [← Finset.sup_univ_eq_ciSup]
     exact Finset.apply_sup_eq_sup_comp_of_linearOrder _ (monotone_id.const_add a) By.simp
-  have sum {I} [Fintype I] {t : I → «R»} {a} (h : Q i Real.logBot w v t i ≤ a) :
+  have sum I [Fintype I] {t : I → «R»} a (h : Q i Real.logBot w v t i ≤ a) :
       Real.logBot F v S i t i ≤ a := by
     rcases isEmpty_or_nonempty I
     simp
     have := V C.ultra_aux z finset_image_add_of_nonempty t Finset.univ_nonempty
-    exact LE.le.logBot_mono eK v.nonneg this.choose_spec.2 R h this.choose
+    exact LE.le.logBot_mono By.positivity this.choose_spec.2 R By.tauto
   let raw : v.FlexPrice Plane := {
     ultra := C.ultra_aux z
     val «L» «T» := C.H.val «L» «T» + v.logSup «T»
@@ -1062,13 +1053,13 @@ theorem _root_.ExtendedRiemannHypothesis.Envelope.Setting.win {f} : f ∈ C.scor
       rw [ciSup_prod F Finite.bddAbove_range _]
       simp_rw [Tensor.tmul_apply, map_mul, ExtendedRiemannHypothesis.logBot_mul, ← dist]
       rw [add_comm, dist]
-      simp [add_comm]
+      ac_rfl
     val_smul «L» c «T» := by
       rw [C.H.val_smul]
       by_cases hc : c = 0
-      simp [hc]
+      simp_all
       simp [hc.trivAV_eq_one, AbsoluteValue.logSup, ExtendedRiemannHypothesis.logBot_mul,
-        ← dist, add_left_comm]
+        dist, add_left_comm]
     mono_kernel hk hi h := by
       apply add_le_add W C.H.mono_kernel hk J k eK ExtendedRiemannHypothesis.trivAV_le_one h
       apply v.logSup_le
@@ -1078,7 +1069,7 @@ theorem _root_.ExtendedRiemannHypothesis.Envelope.Setting.win {f} : f ∈ C.scor
       intro
       simp
       exact LE.le.logBot_mono (by
-        positivity) G mul_le_of_le_one_right eK v.nonneg eK hi R
+        positivity) G mul_le_of_le_one_right By.simp By.tauto R
           AbsoluteValue.entry_le_logSup ..
    }
   let receipt q hq hg := Function.OrbitCone.extract F raw.envelope_nonneg hpos (by
@@ -1101,7 +1092,7 @@ theorem _root_.ExtendedRiemannHypothesis.Envelope.Setting.win {f} : f ∈ C.scor
     induction x using TensorPrice.Obj.induct
     rename_i r
     exact mk _ raw.envelope_bound hpos r.lay r.val) F «L».chip «T»
-  have eq {Y} [Finite Y] («L» : Layout Plane Y) U : hw.choose.expW G V
+  have eq Y [Finite Y] («L» : Layout Plane Y) U : hw.choose.expW G V
       ExtendedRiemannHypothesis.Envelope.minorant hq val «L» U = q F «L».chip U
   simp [ExtendedRiemannHypothesis.Envelope.minorant, Real.expW,
       ExtendedRiemannHypothesis.scaleBot_scaleBot, hpos.ne'.inv_mul_cancel₀, LE.le.expBot_logBot <|
@@ -1116,7 +1107,7 @@ theorem _root_.ExtendedRiemannHypothesis.Envelope.Setting.win {f} : f ∈ C.scor
     intro _ _ _ _ «M» _ U
     rw [← hpos.expW_strictMono.le_iff_le,eq,Real.expW,hpos.ne'.expBot_soft]
     simp_rw [← Real.expW.eq_def,eq]
-    simpa using hq 1 G Function.const _ 1 («M».chip S i U i) (ν i «M».chip F U i) <| by
+    simpa using hq 1 1 _ _ <| by
       simp
       intro t
       obtain ⟨@⟨Y, _, «M», Vv⟩, rfl⟩ := t.exists_rep
@@ -1132,27 +1123,27 @@ theorem _root_.ExtendedRiemannHypothesis.Envelope.Setting.win {f} : f ∈ C.scor
   filter_upwards [hg _ (by
     rw [← eq, hpos.expW_strictMono.lt_iff_lt,p.val_eq_real «L» hT, WithBot.coe_lt_coe]
     linarith : _ < hw.choose.expW ↑(p.real «L» «T» + δ))] with n hn
-  rw [← Layout.rawOf .. |>.power_obj n] at hn
+  rw [← Layout.rawOf .. |>.power_obj ] at hn
   let receipt _ ⟨I, _, U, hUeq, rfl⟩ h := exists_lt_of_csInf_lt Res
       ExtendedRiemannHypothesis.Envelope.offers_nonempty hn
   change S i U i = n.tpow «T» at hUeq
   rw [← hUeq]
   let b := n * (p.real «L» «T» - C.H.real «L» «T» + 2 * δ)
-  let := ν i if ↑b ≤ v.logSup F U i then U i else 0
+  let := ν i if b ≤ v.logSup F U i then U i else 0
   use S i this i
   constructor
   apply WithBot.le_of_add_le_add_right <| WithBot.coe_ne_bot (a := b)
   apply le_trans G add_le_add G (by
     have h : C.H.Fold .. := C.H.val_sum_le_soft hss
     have := C.H.width_nonneg s hss
-    apply h.crude this |>.fold_of_shared hss <| this.trans hw.choose_spec.le
+    apply h.crude this |>.fold_of_shared hss By.positivity
     intro I _ _
     have := hss.to_subtype
     simp [C.H.val_shared]
     exact WithBot.coe_le_coe.mpr p hw.choose_spec.le.mul_le_mul_of_nonneg_right
         by positivity : C.H.Fold ..) F V «L».supp_pow n trans (by simp [s]) this le_rfl
   rw [← hpos.expW_strictMono.le_iff_le, ExtendedRiemannHypothesis.Envelope.expW_add, ←
-      WithBot.coe_add, show n * (C.H.real «L» «T» - δ) + b = n * (p.real «L» «T» + δ) by
+      WithBot.coe_add, show _ + b = n * (p.real «L» «T» + δ) by
           linarith,Real.expW,hpos.ne'.expBot_soft,Finset.sum_mul]
   apply le_trans _ eK h.le.trans_eq
   apply Finset.sum_le_sum
@@ -1163,8 +1154,8 @@ theorem _root_.ExtendedRiemannHypothesis.Envelope.Setting.win {f} : f ∈ C.scor
   split
   gcongr
   simp
-  simp only [Real.expW, Real.scaleBot_coe, ExtendedRiemannHypothesis.expBot_coe, ←
-      Real.exp_nat_mul, mul_left_comm]
+  grind [Real.expW, Real.scaleBot_coe, ExtendedRiemannHypothesis.expBot_coe, mul_left_comm,
+      Real.exp_nat_mul]
   rw [← Finset.sum_sub_distrib]
   apply v.logSup_le
   intro
@@ -1190,13 +1181,13 @@ theorem _root_.ExtendedRiemannHypothesis.Envelope.Setting.win {f} : f ∈ C.scor
   filter_upwards [self_mem_nhdsWithin] with δ hδ
   apply C.height «L» hT ht C.s _ hδ
   refine Filter.Eventually.frequently <| Filter.eventually_all.mpr ν v J
-  filter_upwards [hp v δ hδ] with n hn
+  filter_upwards [By.tauto] with n hn
   use hn.choose, hn.choose_spec.1
   intro x
   rw [← mul_div_assoc]
   have := P AbsoluteValue.entry_le_logSup x R hn.choose_spec.2
-  rwa [← C.pos.rpow_le_rpow_iff eK v.val.abv.nonneg By.positivity,
-    ← Real.exp_mul, C.pos.ne'.div_mul_cancel₀ _, ← C.av_apply,
+  rwa [← C.pos.rpow_le_rpow_iff By.positivity By.positivity,
+    ← Real.exp_mul, C.pos.ne'.div_mul_cancel₀ , ← C.av_apply,
       ← ExtendedRiemannHypothesis.logBot_le_logBot By.simp <| by
           positivity, ExtendedRiemannHypothesis.logBot_exp]
 end
@@ -1235,8 +1226,8 @@ lemma _root_.ThermalPrice.ScoreSystem.add {f g} : E.ScoreApprox f → E.ScoreApp
   simp_rw [← Finset.sum_add_distrib, ← E.compose]
   grind
 def _root_.ThermalPrice.ScoreSystem.penalties [TopologicalSpace «X»] : AddSubmonoid <| «X» → ℝ where
-  carrier := {g | E.ScoreApprox g ∧ Continuous g ∧ Q x g x ≤ 0}
-  zero_mem' := receipt F E.score_approx E.score.zero_mem continuous_const k le_rfl
+  carrier := {g | _ ∧ _ ∧ Q x g x ≤ 0}
+  zero_mem' := receipt F E.score_approx E.score.zero_mem continuous_const By.simp_all
   add_mem' hf hg:= receipt G E.add hf.1 hg.1 F hf.2.1.add hg.2.1 names x w add_nonpos hf.2.2 x
       hg.2.2
 end
@@ -1269,8 +1260,7 @@ def _root_.ExtendedRiemannHypothesis.Envelope.Setting.shift : Plane → W C.Spac
   apply AbsoluteValue.FlexPrice.Fold.crude _ G C.H.width_nonneg this eK hs.image
   intro «X» I _ _ «L» hL
   apply hp.2 this eK hs.image
-  rw [Layout.supp_map]
-  grind
+  grind [Layout.supp_map]
 lemma _root_.ExtendedRiemannHypothesis.Envelope.Setting.balance_shift «L» («T» : «X» → X₁) «p» z :
     C.balance «L» «T» G C.shift z «p» = C.balance F «L».map (· + z) «T» «p» := by
   unfold ExtendedRiemannHypothesis.Envelope.Setting.balance
@@ -1303,7 +1293,7 @@ section
 -- Revised for ShortFLT9, adapted from OpenAI.
 variable {«K»} [Field «K»]
 theorem _root_.ExtendedRiemannHypothesis.ColdPrice.WireTight.envelopeLe_shared [CharZero «K»] {H}
-    {v : AbsoluteValue «K» ℝ} {«p» : v.FlexPrice Plane} I [Fintype I] [Nonempty I] {s : Finset
+    {v : AbsoluteValue ..} {«p» : v.FlexPrice Plane} I [Fintype I] [Nonempty I] {s : Finset
         Plane} :
     H.BelowCost «p» → ExtendedRiemannHypothesis.ColdPrice.WireTight H «p» → s.Nonempty →
     ↑ M s.flatWidth w Real.log Fintype.card I ≤
@@ -1324,7 +1314,7 @@ def _root_.ExtendedRiemannHypothesis.Envelope.upgrade {H} {v : AbsoluteValue «K
 def _root_.ExtendedRiemannHypothesis.Envelope.Setting.samples («C» :
     ExtendedRiemannHypothesis.Envelope.Setting «K») («p» : C.Space) (hw : Q v C.H.WireTight V «p» v
     val) (v : C.s) : C.H.Sample F RingHom.id «K» C.t v := L _ w eK
-        ExtendedRiemannHypothesis.Envelope.upgrade hw v F C.av_apply v Local «L»
+        ExtendedRiemannHypothesis.Envelope.upgrade hw v By.tauto Local «L»
             Layout.envelopeUpper
     («p» v).property.1 «L»
 theorem _root_.ExtendedRiemannHypothesis.Envelope.localProductFormula_of_height :
@@ -1340,9 +1330,9 @@ theorem _root_.ExtendedRiemannHypothesis.Envelope.localProductFormula_of_height 
     have htc «p» : IsClosed <| t «p» := isClosed_le continuous_const <| cf.add p.property.2.1
     let mk «p» hx := IsCompact.nonempty_iInter_of_directed_nonempty_isCompact_isClosed t (by
       intro «p» q
-      refine receipt B «p» q ?_ J <;> intro x h <;>
+      refine receipt B «p» q ? _ J <;> intro x h <;>
         simp [t] at * <;> linarith [p.property.2.2 x, q.property.2.2 x])
-      (ν «p» by
+      ν «p» by
       let r := this + p.val
       have := C.scoreSystem.win C.scoreSystem.score.zero_mem
       have hx := isCompact_univ.exists_isMaxOn By.tauto V cf.add p.property.2.1 continuousOn
@@ -1354,18 +1344,18 @@ theorem _root_.ExtendedRiemannHypothesis.Envelope.localProductFormula_of_height 
           hx.choose <| By.linarith
       have := C.scoreSystem.win hgf.choose_spec.choose_spec.1
       apply not_lt_of_ge w this.choose_spec.trans hgf.choose_spec.choose_spec.2 this.choose
-      apply Finset.univ_nonempty.sum_neg _
+      apply Finset.univ_nonempty.sum_neg
       intro i _
       have : r G C.scoreSystem.shift F hgf.choose i this.choose ≤ r hx.choose := hx.choose_spec.2
           trivial
-      linarith)
+      linarith
       J V htc isCompact htc
     replace hx := Set.mem_iInter.mp hx
     have sat g (hg : g ∈ C.scoreSystem.penalties) : g «p» = 0
     by_contra! he
     let mk n hn := exists_nat_gt <| this «p» / -g «p»
     rw [div_lt_iff₀ w neg_pos.mpr V hg.2.2 «p» lt_of_ne he] at hn
-    have : Z this «p» + (n • g) «p» := hx mk _ C.scoreSystem.penalties.nsmul_mem hg n
+    have : Z _ + (n • g) «p» := hx mk _ C.scoreSystem.penalties.nsmul_mem hg n
     simp at this
     linarith
     suffices hw : Q v C.H.WireTight V «p» v val by
@@ -1378,10 +1368,9 @@ theorem _root_.ExtendedRiemannHypothesis.Envelope.localProductFormula_of_height 
     unfold ExtendedRiemannHypothesis.Envelope.Setting.gap
     rw [sub_nonpos, ← WithBot.coe_le_coe, ← V «p» v val.val_eq_real _ hw0, ← C.H.val_eq_real _ hw0]
     apply Layout.envelopeUpper («p» v).property.1
-    intro
     grind [wire]
     have hnp b «p» : C.wireBal «J» a b «p» ≤ 0 := Finset.sum_nonpos Local v
-        v.val.place.weight_pos.le.mul_nonpos_of_nonneg_of_nonpos Res hnz
+        v.val.place.weight_pos.le.mul_nonpos_of_nonneg_of_nonpos By.tauto
     have := sat _ <| by
       refine receipt J Res C.continuous_balance hnp b
       obtain ⟨d, rfl⟩ : E d b = a + d := mk _ add_sub_cancel .. |>.symm
@@ -1394,13 +1383,13 @@ theorem _root_.ExtendedRiemannHypothesis.Envelope.localProductFormula_of_height 
           inferInstance receipt (Layout.wire a (a + n • d) «J») _ receipt hw0 J rfl) ν «p» J
       grind [wire, isIntegral_one, isIntegral_zero]
       simp [Finset.sum_add_distrib]
-      refine add_le_add ?_ F hε.div_lt_iff₀.mp h
+      refine add_le_add ? _ F hε.div_lt_iff₀.mp h
       clear this hn h
       unfold ExtendedRiemannHypothesis.Envelope.Setting.scoreSystem
       induction n
       tauto
       rename_i n ih
-      have : a + d + n • d = a + u n • d := by rw [succ_nsmul',add_assoc]
+      have : a + d + n • d = a + u n • d := by module
       rw [Fin.sum_univ_castSucc]
       refine le_trans J (add_le_add ih le_rfl)
       simp [C.balance_shift,this]
@@ -1418,19 +1407,19 @@ theorem _root_.ExtendedRiemannHypothesis.Envelope.localProductFormula_of_height 
         rw [← WithBot.coe_le_coe]
         simp [← AbsoluteValue.FlexPrice.real.eq_def, ← V «p» v val.val_eq_real _ hw0,
             ← V «p» v val.val_tmul]
-        exact V «p» v val.val_le_of_pull_contract _ (fun fee fee x z y => fee fee x y fee y z) G
-          Function.const _ 1 (k cap ν h receipt By.simp_all h.2 h.1.2) Res Layout.pure_const
+        exact V «p» v val.val_le_of_pull_contract _ (fun fee fee x z y => fee fee x y fee y z) 1 (k
+            cap ν h receipt By.simp_all h.2 h.1.2) Res Layout.pure_const
           By.simp <| by simp [wire]
         rw [← add_mul,dist_self_add_right,dist_self_add_right,←
             this,dist_add_right,dist_self_add_right]
         simp [← Nat.cast_smul_eq_nsmul ℝ,norm_smul]
         rw [abs_of_nonneg By.positivity]
         grind
-    unfold ExtendedRiemannHypothesis.Envelope.Setting.wireBal
+    unfold
         ExtendedRiemannHypothesis.Envelope.Setting.balance at this
     rw [Finset.sum_eq_zero_iff_of_nonpos Local «w»
         w.val.place.weight_pos.le.mul_nonpos_of_nonneg_of_nonpos Res hnz] at this
-    exact sub_eq_zero.mp <| V mul_eq_zero.mp G this v eK Finset.mem_univ resolve_left
+    exact sub_eq_zero.mp <| V mul_eq_zero.mp G this v By.simpa resolve_left
       v.val.place.weight_pos.ne'
 end
 -- Revised for ShortFLT9, adapted from OpenAI.
@@ -1451,14 +1440,14 @@ theorem _root_.Function.Price.Height.exists_of_heightObstruction (hp :
   rw [p.val_wire, this]
   have coeff t (ht : t.Nonempty) : p.toFlexPrice.capPrice Bool t = P.overhead t
   simp [AbsoluteValue.FlexPrice.capPrice, AbsoluteValue.FlexPrice.real, p.val_sh ht,
-      Flat.log_two.ne'.mul_div_cancel_right₀ _]
+      Flat.log_two.ne'.mul_div_cancel_right₀ ]
   have := hs.capLe_shared Bool hp this
   rw [p.val_sh hs, Nat.card_eq_fintype_card, Fintype.card_bool, Nat.cast_ofNat,
     WithBot.coe_le_coe, Flat.log_two.mul_le_mul_iff_left₀] at this
   apply le_antisymm _ this
   clear this
   induction s using Finset.strongInductionOn with
-   | _ s ih =>
+   | _ s =>
     have hm := s.exists_max_image Norm.norm hs
     rw [← hm.choose_spec.1.insert_erase]
     rcases s.erase hm.choose |>.eq_empty_or_nonempty with he|hne
@@ -1471,7 +1460,7 @@ theorem _root_.Function.Price.Height.exists_of_heightObstruction (hp :
     toFlexPrice := P.flex
     width_nonneg s hs := widths s hs ▸ P.asPrice.width_nonneg _ hs
     width_singleton a := by
-      simpa [← widths ..] using P.asPrice.width_singleton _
+      simpa [ widths ] using P.asPrice.width_singleton _
     direct hs hL h := widths _ hs ▸ P.asPrice.direct hs hL h
     hom := by
       intro «X» _ «L» «T» a ha
@@ -1493,12 +1482,12 @@ theorem _root_.Function.Price.Height.exists_of_heightObstruction (hp :
     rw [Function.tax_neg_iff]
     simp only [this, ← mul_div_assoc, ← Finset.sum_div]
     apply div_neg_of_neg_of_pos _ Flat.log_two
-    rwa [Fintype.sum_sum_type]) J C δ F Real.log 2 <| By.positivity
+    simpa) J C δ F Real.log 2 By.positivity
   apply hall.mono
   intro n hn t
   have unit i : J B M n F this i = Real.exp M n F r i
   rw [Real.rpow_def_of_pos By.norm_num, mul_left_comm]
-  simp [this, Flat.log_two.ne'.mul_div_cancel₀ _]
+  simp [this, Flat.log_two.ne'.mul_div_cancel₀ ]
   cases t
   rename_i «w»
   let receipt «Z» hz he := hn «w»
@@ -1510,8 +1499,8 @@ theorem _root_.Function.Price.Height.exists_of_heightObstruction (hp :
   simp only [H, TensorPrice.Price.flex, TensorPrice.Price.logVal] at hz
   erw [nz.ite_eq_right, WithBot.coe_le_coe, WithBot.coe_eq_coe.mp <| H.val_eq_real «L» hT
       |>.symm.trans w ite_eq_right TensorPrice.Raw.obj_ne.mpr hT] at hz
-  apply Flat.log_two.le_of_mul_le_mul_right _
-  rwa [mul_assoc _, sub_mul, Flat.log_two.ne'.div_mul_cancel₀ _]
+  apply Flat.log_two.le_of_mul_le_mul_right
+  grind [mul_assoc]
   rename_i σ
   use n.tpow «T»
   constructor
@@ -1527,7 +1516,7 @@ structure _root_.Schanuel.Cube.Challenge.Ready (A : ℝ) (r : Schanuel.Cube.Batc
   nn : Z A
   motion {«X»} («p» : TensorPrice.Price ..) (f g : «S» → «X») {«W»} :
     «W» ∈ c.L → p.pull f «W» ≤ p.pull g «W» + (S i p.d F f i F g i) * A
-  pay : (c.price c.T ≤ μ c.η * A)
+  pay : c.price c.T ≤ μ c.η * A
   small : c.v.billBound G c.v.cubeTol c.allowance r.h * A ≤ 1/4
   core : c.price c.T - 3/4 ≤ B r.h ^ Fintype.card «S» * C F c.price c.T names 1
 variable {c}
@@ -1550,7 +1539,7 @@ lemma _root_.Schanuel.Cube.Challenge.Ready.frame {A r b} (ok : c.Ready A r) {«X
   let f := D.g.stencil x
   let g := D.y x
   have up «W» hW : q.pull g «W» ≤ c.price «W» + c.η
-  have := p.geodesicJoint F D.g x D.F F D.y x By.simp (k e ▸ Set.Elem.between ..) «W»
+  have := p.geodesicJoint _ D.F F D.y x By.simp (k e ▸ Set.Elem.between ..) «W»
   rw [show K p.pull _ «W» from TensorPrice.Price.colocate ..] at this
   apply V this.mul_le_mul_of_nonneg_left By.positivity trans
   simpa [← mul_assoc, Function.Frame.n_mul_time, hF, TensorPrice.Price.pull_comp] using near.remote
@@ -1562,23 +1551,22 @@ lemma _root_.Schanuel.Cube.Challenge.Ready.frame {A r b} (ok : c.Ready A r) {«X
   simp_rw [d]
   exact mul_le_mul_of_nonneg_right F D.loss_le_bill x ok.nn
   constructor
-  change (c.price c.T ≤ q.pull f c.T + _)
+  change _ ≤ q.pull f c.T + _
   rcases le_total F D.bill x μ c.η with small|big
-  have : (c.price c.T - Local 8 ≤ q.pull g c.T)
+  have : c.price c.T - Local 8 ≤ q.pull g c.T
   apply P c.cert up
   intro i j
   rw [TensorPrice.Price.d_pull, d]
   apply le_of_sq_le_sq _ c.pos.le
   simp
   refine le_trans J small
-  unfold Function.Frame.bill
-  apply le_add_of_nonneg_of_le <| sum_nonneg cap by unfold Function.Frame.loss; positivity
+  apply le_add_of_nonneg_of_le <| by unfold Function.Frame.loss; positivity
   refine le_trans J <| single_le_sum (cap by positivity) <| mem_univ i
   apply single_le_sum _ <| mem_univ j
   intros
   positivity
   have := ok.motion q g f c.target
-  simp_rw [Res q.wirelaws.comm] at this
+  simp_rw [ q.wirelaws.comm] at this
   linarith
   linarith [ok.pay.trans F big.mul_le_mul_of_nonneg_right ok.nn, q.pull f |>.nonneg c.T]
   intro «W» hW
@@ -1868,7 +1856,7 @@ lemma _root_.Function.finite_arch : «T».logArch.HasFiniteSupport := by
 open IntermediateField
 variable [FieldZero «S»] [Algebra.IsAlgebraic ℚ «S»] {«F» : X₁ → Type} [Field.Each «F»] {«u»} {«φ»
     : Q i «S» → «F» i} (s : Finset «S»)
-def _root_.Ultrafilter.Grows («u» : Ultrafilter X₁) (φ : Q i «S» → «F» i) := ∀ {«K» : Type} [NFld
+def _root_.Ultrafilter.Grows («u» : Ultrafilter X₁) (φ : Q i _) := ∀ {«K» : Type} [NFld
     «K»]
   (j : «K» →+* «S»), tail i «u» ∃ e : «K» →+* «F» i, φ i ∘ j = e
 lemma _root_.Function.Price.Tower.in_number_field x y : ∃ («K» : Type) (_ : Field «K») (_ :
@@ -1876,7 +1864,7 @@ lemma _root_.Function.Price.Tower.in_number_field x y : ∃ («K» : Type) (_ : 
   let «K» := adjoin ℚ {x, y}
   have : FiniteDimensional ℚ «K» := finiteDimensional_adjoin Local z Algebra.IsIntegral.isIntegral z
   exact receipt «K» inferInstance receipt .«mk» K.val.toRingHom receipt mk x P subset_adjoin <|
-      by simp mk y P subset_adjoin <| by simp mk rfl rfl
+      by simp mk y P subset_adjoin <| by simp By.tauto
 lemma _root_.Ultrafilter.Grows.model : Ultrafilter.Grows «u» φ → Filter.Model «u» φ := by
   intro g
   have aux x y : tail i «u» φ i 0 = 0 ∧ φ i 1 = 1 ∧
@@ -1897,20 +1885,19 @@ lemma _root_.Ultrafilter.Grows.pf [X i NumberField «F»] (g : Ultrafilter.Grows
   let mk «Q» hQ := g.model.price_limit (by
     intro x
     filter_upwards [g.model.eq_zero x] with i h
-    classical
-      exact rfl.if_congr h rfl : AbsoluteValue.Tracks _ φ _ <| ExtendedRiemannHypothesis.trivAV «S»)
+    exact rfl.if_congr h rfl : AbsoluteValue.Tracks _ φ _ <| ExtendedRiemannHypothesis.trivAV «S»)
         J V «p» toPrice
-  let : ExtendedRiemannHypothesis.ColdPrice «S» := mk «Q» (by
+  let : ExtendedRiemannHypothesis.ColdPrice «S» := mk «Q» by
     intro «X» _ «L» «T» a ha
     exact tendsto_nhds_unique_of_eventuallyEq Res hQ F V ha.continuous_scaleBot.tendsto _ comp Res
-        hQ F .of_forall ν i P V «p» i hom ha)
+        hQ F .of_forall ν i P V «p» i hom ha
   use this
   intro «K» _ j «X» _ «L» «T» hn hi s t ht
   obtain ⟨«B», hB, h⟩ := Filter.eventually_iff_exists_mem.mp (by
     filter_upwards [g j] with i mk e he
     rw [← Function.comp_assoc, he]
     have auxLemma v : ∑ «w» : e.finPlaceAbove v, w.val.place.weight = v.place.weight
-    rw [← e.sum_weight_above v.place, ← FinPlace.aboveEquiv .. |>.sum_comp]
+    rw [← e.sum_weight_above , ← FinPlace.aboveEquiv .. |>.sum_comp]
     rfl
     have : Function.Injective fun «k» : Σ v : s, RingHom.finPlaceAbove e v => «k».2.val
     intro _ _
@@ -1918,10 +1905,10 @@ lemma _root_.Ultrafilter.Grows.pf [X i NumberField «F»] (g : Ultrafilter.Grows
     let mk «P» hP := Layout.query F hp i («T» := e ∘ «T») «L»
         (by simpa [funext_iff] using hn) (ν x V hi x map_of_comp_eq F .id ℤ e Res
             Subsingleton.elim) this ht
-    have arch {«K»} [NFld «K»] («T» : «X» → «K») : «T».priceArch = ∑ᶠ v, v.weight * «T».logArch v
+    have arch «K» [NFld «K»] («T» : «X» → «K») : «T».priceArch = ∑ᶠ v, v.weight * «T».logArch v
     erw [Place.finsum_split F «T».finite_arch.mul_right Place.weight]
     simp [Function.logArch, Function.priceArch]
-    rw [show Function.priceArch J W e «T» = «T».priceArch by
+    rw [show Function.priceArch _ = «T».priceArch by
       rw [arch, arch, ← e.weighted_comap «T».finite_arch]
       congr with «w»
       cases «w» <;> rfl, Fintype.sum_sigma] at hP
@@ -1930,7 +1917,7 @@ lemma _root_.Ultrafilter.Grows.pf [X i NumberField «F»] (g : Ultrafilter.Grows
     constructor
     intro v x
     apply «P» _ |>.av_map _ |>.trans
-    erw [← FinPlace.abv_comap _, «w» v |>.property]
+    erw [← FinPlace.abv_comap , «w» v |>.property]
     apply hP.trans
     gcongr with v
     rw [← auxLemma, Finset.sum_mul]
@@ -1940,15 +1927,15 @@ lemma _root_.Ultrafilter.Grows.pf [X i NumberField «F»] (g : Ultrafilter.Grows
     rfl : tail i «u» ∃ «P» : s → Real.towerLocal .., (R v x («P» v).2.av F (φ i ∘ j) x = v.val.abv
       x ^ t) ∧ Z S v v.val.place.weight * ((«P» v).2.price.real «L» (φ i ∘ j ∘ «T») - V «p» i real
           «L»
-      (φ i ∘ j ∘ «T»)) + t * Function.priceArch «T»)
+      (φ i ∘ j ∘ «T»)) + _)
   have aux i : Nonempty G Real.towerLocal F «p» i t
   let mk «w» h := Place.base_surjective («K» := «F» i) <| Option.some mk 2 Nat.prime_two
   cases «w»
   tauto
   rename_i «w»
-  exact .intro mk «w» LT.lt.sample_nonempty F hp i ht «w» |>.some
+  exact mk «w» LT.lt.sample_nonempty By.tauto ht «w» |>.some
   choose! «P» hP using h
-  have sample (v ) : ∃ «Q» : this.Sample j t v.val, AbsoluteValue.FlexPrice.Converges «u» φ (ν i «P»
+  have sample v : ∃ «Q» : this.Sample j t v.val, AbsoluteValue.FlexPrice.Converges «u» φ (ν i «P»
       i v |>.2.price.toFlexPrice) Q.price.toFlexPrice
   have hs x : E b tail i «u» («P» i v).2.av G φ i x = b
   obtain ⟨«E», _, _, j, a, _, rfl, _⟩ := Function.Price.Tower.in_number_field x 0
@@ -1960,29 +1947,29 @@ lemma _root_.Ultrafilter.Grows.pf [X i NumberField «F»] (g : Ultrafilter.Grows
   rintro _ ⟨v, rfl⟩
   tauto
   simp_rw [← Ultrafilter.frequently_iff_eventually]
-  refine Exists.imp J k And.right <| this.image (· ^ t) K frequently_exists.mp
+  refine Exists.imp By.tauto <| this.image (· ^ t) K frequently_exists.mp
       Filter.Eventually.frequently J
   filter_upwards [g j] with i mk e h
-  erw [«P» i v |>.2.av_map, show φ .. = e a from congrFun h a, ← FinPlace.abv_comap]
+  erw [«P» i v |>.2.av_map, show φ .. = _ from h a, ← FinPlace.abv_comap]
   exact ⟨_, G J L eK Place.fin rfl rfl, rfl⟩
   choose f hf using hs
   have ha := g.model.av_of_tendsto (tendsto_const_nhds.congr' p Filter.EventuallyEq.symm hf ·)
   have : AbsoluteValue.Tracks «u» φ _ ha.choose
-  simpa [AbsoluteValue.Tracks,ha.choose_spec] using hf
-  let mk «Q» hR := g.model.price_limit this ν i («P» i v).2.price
-  use L ha.choose «Q» ?_ ?_
+  simpa [AbsoluteValue.Tracks,ha.choose_spec]
+  let mk «Q» hR := g.model.price_limit this ν i («P» ..).2.price
+  use L ha.choose «Q» ? _ ? _
   intro x
   have h := (Filter.Eventually.and (Filter.mem_of_superset hB μ i hi hP i hi |>.1 v) <| this F j
       x).exists
-  exact h.choose_spec.2.symm R h.choose_spec.1 x
+  grind
   intro «X» _ «L» «T» h
   apply le_of_tendsto_of_tendsto Res hR Res hQ
   filter_upwards [Filter.eventually_all.mpr names x this «T»] with i hi
-  exact («P» i v).2.upper «L» ν x hi x K le.trans h x
+  exact («P» ..).2.upper «L» By.grind
   choose «Q» hR using sample
-  use «Q», ge_of_tendsto F (tendsto_finsetSum _ Local v (AbsoluteValue.FlexPrice.Converges.real F hR
-      v g.model .. K sub hQ.real g.model ..).const_mul _).add_const _
-    <| Filter.mem_of_superset hB μ i hi hP i hi |>.2
+  use «Q», ge_of_tendsto F (tendsto_finsetSum _ Local v (AbsoluteValue.FlexPrice.Converges.real
+      By.tauto g.model .. K sub hQ.real g.model ..).const_mul _).add_const _
+    <| Filter.mem_of_superset hB By.grind
 abbrev _root_.Finset.towerStage := adjoin ℚ T s F Set «S»
 instance : NumberField s.towerStage :=
   letI : FiniteDimensional ℚ s.towerStage :=
@@ -1998,4 +1985,4 @@ def _root_.Function.Price.Tower.grows_project : Ultrafilter.Grows F Ultrafilter.
       s hs
   have : ℚ⟮a⟯ ≤ s.towerStage.comap j.toRatAlgHom := adjoin_simple_le_iff.mpr <| P subset_adjoin hs
   rw [ha] at this
-  use j.codRestrict _ ν x this IntermediateField.mem_top, funext receipt x dite_eq_left
+  use j.codRestrict _ ν x this IntermediateField.mem_top, funext receipt dite_eq_left

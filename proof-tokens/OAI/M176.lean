@@ -202,7 +202,7 @@ theorem _root_.Cone.Env.Mux.Schedule.Run.sees_pages [Profiles] [Fintype D] :
   subst s
   exact V Filter.Eventually.worldSees_read F R.sig_typed i mpr mk this.assigns auxLemma hh.1 ..
       |>.mp
-      Res hh.2
+      By.tauto
   exact Ultrafilter.Series.World.sees_bot.mpr this.assigns
 end
 variable (x₁ : «W».Val «R».Random)
@@ -400,7 +400,7 @@ theorem _root_.Cone.Env.Mux.read_bounded s : E «M» ∀ «L» : FinPlace.Scaled
   intro «L»
   rw [← Ultrafilter.Asymptotic.mk_const, ← LE.le.cost_tap_drift ht]
   apply LE.le.cost_mono
-  refine sup_le F hb «L» <| Finset.sup_le Local i Finset.sup_le Local j J
+  refine sup_le By.grind <| Finset.sup_le Local i Finset.sup_le Local j J
   split <;> simp [hw]
 variable [Fintype «J»]
 theorem _root_.Cone.Env.Mux.cost_eq («L» : v₁.ScaledModel κ₁) : «L».U.asymptoticConst G P.cost «L»
@@ -472,8 +472,8 @@ theorem _root_.Cone.Env.Mux.Schedule.Run.cost_full : V R.transcript R.full cost 
       simp
       simp [Cone.up_add]
       case' add ih kh =>
-        rw [map_add, WindowPrice.TapList.read_add, WindowPrice.TapList.read_add, ← sup_idem (a :=
-            Ultrafilter.Series.Read.raise ⊥ t), sup_sup_sup_comm, ih, kh]
+        rw [map_add, WindowPrice.TapList.read_add, WindowPrice.TapList.read_add, ← sup_idem (
+            Ultrafilter.Series.Read.raise ..), sup_sup_sup_comm, ih, kh]
       all_goals
         apply Ultrafilter.Series.Read.ext
         intro «W» x ha
@@ -488,10 +488,10 @@ theorem _root_.Cone.Env.Mux.Schedule.Run.cost_full : V R.transcript R.full cost 
         (Ultrafilter.Series.Read.raise ⊥ <| P.level S.h «T» «u» : Ultrafilter.Series.Read «L».series
         <| R.atom «u»).Realizes _
     simpa [LE.le.raise_bot <| R.level_nonneg «u»] using Plane.realizes_tap ..
-    apply V (((Ultrafilter.Series.Read.realizes_finset_sup Local j hp j K comap .of_forall k by
-        tauto).comap
+    apply V (((Ultrafilter.Series.Read.realizes_finset_sup Local j hp j K comap .of_forall
+        By.tauto).comap
         By.simp).sup w (Ultrafilter.Series.Read.realizes_finset_sup Local j hn j K comap
-            .of_forall k
+            .of_forall
         By.tauto).comap
         .of_forall ν «k» Cone.Env.local_snd).add_tap_zero _ congr
     refine Filter.Eventually.of_forall ν «k» J
@@ -509,10 +509,10 @@ theorem _root_.Cone.Env.Mux.Schedule.Run.cost_full : V R.transcript R.full cost 
        have auxLemma' «k» (x : 𝓞 «K») : FinPlace.ScaledModel.Codes «L» «k» w R.σ R.e x <| «L».glob
            «k» x
        rw [← RingHom.comp_apply, R.emb]
-       use «L».emb_mem .., «L».red_emb ..
+       use «L».emb_mem .., By.simpa
        refine Beal.eventually_tensor.mpr <| .of_forall ν m J
-       filter_upwards [Filter.eventually_all.mpr (ν x «L».lab m K eventually_mem_S
-           «L».lab m K mem_O_of_isIntegral Real.Seed.value_integral R.F x |>.map R.σ.toIntAlgHom),
+       filter_upwards [Filter.eventually_all.mpr ν x «L».lab m K eventually_mem_S
+           «L».lab m K mem_O_of_isIntegral Real.Seed.value_integral R.F x |>.map R.σ.toIntAlgHom,
            Filter.eventually_all.mpr ν t «L».lab m K eventually_mem_S R.phase_O i t m] with jj hs
                hp x
        simp [Cone.Env.Mux.Schedule.Run.lifted, Function.Rig.signal, Fintype.sum_prod_type]
@@ -521,18 +521,16 @@ theorem _root_.Cone.Env.Mux.Schedule.Run.cost_full : V R.transcript R.full cost 
        simp [Fin.sum_univ_castSucc,Cone.Env.Mux.rig,Cone.Env.Mux.coefficient,Cone.Env.Mux.carrier]
        refine Finset.sum_hom_rel Cone.Env.Mux.Schedule.Run.codes_zero names j _ _
            FinPlace.ScaledModel.Codes.add (FinPlace.ScaledModel.Codes.mul By.tauto J)
-       change FinPlace.ScaledModel.Codes «L» fee m jj F R.σ eK R.e _
-       rw [Cone.Env.Mux.Schedule.Run.sig]
-       split <;> simp_all [auxLemma', Cone.Env.Mux.Schedule.Run.codes_zero]
+       grind [Cone.Env.Mux.Schedule.Run.sig, Cone.Env.Mux.Schedule.Run.codes_zero]
        rw [Finset.sum_comm]
-       refine Finset.sum_hom_rel Cone.Env.Mux.Schedule.Run.codes_zero (ν a cap
+       refine Finset.sum_hom_rel Cone.Env.Mux.Schedule.Run.codes_zero ν a cap
            FinPlace.ScaledModel.Codes.add G Finset.sum_hom_rel Cone.Env.Mux.Schedule.Run.codes_zero
-               ν j cap FinPlace.ScaledModel.Codes.add J)
+               ν j cap FinPlace.ScaledModel.Codes.add J
        change FinPlace.ScaledModel.Codes «L» _ M _ F R.σ M eK R.e _ _
        rw [map_mul, ← mul_assoc]
-       exact FinPlace.ScaledModel.Codes.mul G FinPlace.ScaledModel.Codes.mul By.tauto Res auxLemma'
+       exact FinPlace.ScaledModel.Codes.mul G FinPlace.ScaledModel.Codes.mul By.tauto By.tauto
            By.tauto
-       rw [show R.send i F R.full i =
+       rw [show R.send i _ =
            («L».win V P.win i cut.I .id 0 <| R.full i <| P.core i).read F R.mix i by
              apply Ultrafilter.Series.Read.ext
              intro «W» x hx
@@ -540,7 +538,7 @@ theorem _root_.Cone.Env.Mux.Schedule.Run.cost_full : V R.transcript R.full cost 
                  Filter.Eventually.worldSees_read <| R.mix_typed i, hx]
              have hp := V P.win i cut.partition_parts
              have hf := R.radial_full i F P.core i
-             have : Nonempty F P.Piece i := ⟨P.core i⟩
+             have : Nonempty _ := ⟨P.core i⟩
              symm
              refine ⟨ν h Local j h.mono F «L».view_le_win hf, E h⟩
              let «p» j : Cone.Sector.Probe «L».series V P.win i cut.I «L».R := «L».view G
@@ -551,9 +549,9 @@ theorem _root_.Cone.Env.Mux.Schedule.Run.cost_full : V R.transcript R.full cost 
                  By.tauto
                  : W.Has G Finset.univ.sup'
                  Finset.univ_nonempty «p» _) F hp.le_partition.mpr μ «J» hJ le_trans J <|
-                     LE.le.res_mono F hp.le hJ <| Finset.le_sup' «p»
+                     LE.le.res_mono By.grind <| Finset.le_sup' «p»
                  <| Finset.mem_univ mk «J» hJ
-             rw [«L».win_res hf <| hp.le hJ]
+             rw [«L».win_res hf By.grind]
              exact «L».view_res (c := P.runFocus i mk «J» hJ).ge, Filter.Eventually.read_congr F
                  R.mix_typed i L this.mono ν hk funext ν x hk x
            |>.2.symm]
@@ -564,7 +562,7 @@ theorem _root_.Cone.Env.Mux.Schedule.Run.cost_full : V R.transcript R.full cost 
        funext
        rw [Function.Rig.signal, Finset.mul_sum]
        congr with t
-       erw [← mul_assoc, Cone.Env.Mux.Schedule.Run.phase, Cone.Env.Mux.Schedule.Run.gauge,
+       erw [← mul_assoc,
            mul_div_cancel₀ _ <| V «L».lab «k».1 lab.scl_ne_zero _]).cost,
            Cone.Env.Mux.Schedule.Run.raw, Ultrafilter.Asymptotic.outer_mk]
   congr
@@ -572,9 +570,9 @@ theorem _root_.Cone.Env.Mux.Schedule.Run.cost_full : V R.transcript R.full cost 
   rw [← add_assoc, add_comm Res Cone.PriceModel.bodyTap, Cone.PriceModel.bodyTap, ←
       Cone.PriceModel.Body.view_sup, sup_eq_left.mpr V R.hardware «k».1 tap_zero.copy_le]
   exact (P V R.hardware «k».1 cost_eq_power _ μ i x by
-    refine (V R.hardware «k».1 av_signal_lt _ R.σ _ i zero_lt_one E t <| x).le
+    refine (V R.hardware «k».1 av_signal_lt _ R.σ _ i zero_lt_one E t ..).le
     rw [R.av, Real.exp_lt_one_iff, neg_neg_iff_pos]
-    exact div_pos (hpos i R R.ok.score_gt ..) F «L».b_pos «k».1).symm
+    exact div_pos (By.tauto R R.ok.score_gt ..) F «L».b_pos «k».1).symm
 end
 section
 variable [Fintype «J»]
@@ -626,7 +624,7 @@ theorem _root_.Cone.Env.Mux.Schedule.Run.cost_lower [Bose] :
   have := ear «u» <| hf «u»
   have ht := R.level_nonneg «u»
   have he := Beal.etype (f := R.noise) (I := «u».2.2.val) (U := «L».U)
-  have aux («p» : «u».2.2.val.Probe «L».series «L».R) : (p.read R.noise : «L».series.Read F R.atom
+  have aux («p» : «u».2.2.val.Probe ..) : (p.read R.noise : «L».series.Read F R.atom
       «u»).raise W P.level S.h «T» «u» = Ultrafilter.Series.Read.raise ⊥ W P.level S.h «T» «u» ⊔ V
       p.shift (P.level S.h «T» «u»).coneUp read R.noise := by
     apply Ultrafilter.Series.Read.ext
@@ -635,10 +633,10 @@ theorem _root_.Cone.Env.Mux.Schedule.Run.cost_lower [Bose] :
     rw [← Ultrafilter.Series.World.has_shift, Ultrafilter.Series.World.shift_shift, neg_add_cancel,
         Ultrafilter.Series.World.shift_zero]
     tauto
-  dsimp only [Cone.Env.Mux.Schedule.Run.noiseRead]
+  dsimp [Cone.Env.Mux.Schedule.Run.noiseRead]
   rw [← Ultrafilter.Series.Read.tap_zero, ← he.probeRead_tap, ← P Sensor.len_win this, ←
       Cone.Sector.Probe.cap_zero, ← LE.le.defect_tap_right <| «L».tap_le_win_zero this, aux, aux,
-        ← Cone.Sector.Probe.defect_shift ..]
+        ← Cone.Sector.Probe.defect_shift ]
   exact he.probeRead_ub .. |>.sup_left _
   rw [← Cone.Env.Mux.Schedule.Run.space_sub, ← add_sub_assoc, sub_le_iff_le_add, add_assoc, ← (by
     apply le_antisymm V ub R.radial_win cost
@@ -658,7 +656,7 @@ theorem _root_.Cone.Env.Mux.Schedule.Run.cost_lower [Bose] :
     let h := c.H - c.level j
     rw [«L».win_congr hr G this.hinge 0 h μ r hr by
       have : Z c.level j + c.slope j / r := hc.line_nonneg hr j
-      change c.full.sensorListen F c.level j F c.slope j r = Max.max 0 _
+      change c.full.sensorListen F c.level j F c.slope j r = _
       grind [Function.sensorListen, Nat.Curve.full]]
     let s := c.Q + c.slope j
     have : OVal s := this
@@ -667,7 +665,7 @@ theorem _root_.Cone.Env.Mux.Schedule.Run.cost_lower [Bose] :
           «k» x V «L».lab i red «k» w R.σ x.value R.F) _ By.simp,
       ← add_zero eK Ultrafilter.Series.Read.cost, ← (by
       rw [Ultrafilter.Asymptotic.pack_const]
-      refine congrArg _ w Ultrafilter.Asymptotic.mk_eq_zero.mpr R map_zero _
+      refine congrArg _ w Ultrafilter.Asymptotic.mk_eq_zero.mpr R By.simp
       have hbg := R.scale
       have beq i : «L».b i / hbg.choose = R.b i
       grind
@@ -683,8 +681,8 @@ theorem _root_.Cone.Env.Mux.Schedule.Run.cost_lower [Bose] :
     apply Ultrafilter.Asymptotic.monotone_pack
     intro i
     simpa using «L».lab i |>.bose.ask_seed a.val h _ R.σ w this.div_pos «L».b_pos i : V R.noises
-        R.winMode cost = R.noiseBase.cost + R.space R.winMode)]
-  exact R.padded_lower.trans (V ub R.radial_extra comap L .of_forall Cone.Env.local_snd |>.sup_left
+        R.winMode cost = R.noiseBase.cost + _)]
+  exact R.padded_lower.trans (V ub R.radial_extra comap By.simp |>.sup_left
       _ |>.mono le_rfl w le_rfl.sup_le le_sup_right.le_trans le_sup_left).cost
 variable [Bose]
 theorem _root_.Cone.Env.Mux.Schedule.Run.bracket_of_cost [Cone.Costs] : R.Bracket := by
@@ -702,7 +700,7 @@ theorem _root_.Cone.Env.Mux.Schedule.Run.bracket_of_cost [Cone.Costs] : R.Bracke
       h.ite_eq_right, bot_sup_eq]
   refine le_bot_iff.mp <| Finset.sup_le Local i Finset.sup_le Local j J
   split
-  refine Ultrafilter.Series.Read.le_iff.mpr names «W» x hx V Filter.Eventually.worldSees_read F
+  refine names «W» x hx V Filter.Eventually.worldSees_read F
       R.sig_typed i mpr mk
       hx.assigns J
   simp_all [Cone.Env.Mux.Schedule.Run.sig, W.has_const]
@@ -720,7 +718,7 @@ theorem _root_.Cone.Env.Mux.Schedule.Run.bracket_of_cost [Cone.Costs] : R.Bracke
   apply Ultrafilter.Series.Read.ub_finset_sup
   intro j _
   split
-  exact Filter.Eventually.probeRead_ub F R.sig_typed i .. K weaken h i j
+  exact Filter.Eventually.probeRead_ub F R.sig_typed i .. K weaken By.tauto
   exact Ultrafilter.Series.Read.ub_refl _ K weaken P Cone.Sector.Probe.defect_nonneg R h i j
   simp [Cone.Env.Mux.Schedule.Run.pages, Ultrafilter.Series.Read.pi_cost, LE.le.cost_raise _ eK
       R.raise_nonneg,
@@ -734,10 +732,10 @@ theorem _root_.Cone.Env.Mux.Schedule.Run.bracket_of_cost [Cone.Costs] : R.Bracke
       abs_sub_le_iff]
   have ht i j : Function.Window 0 <| S.target i j := P.band .. |>.window_lid ..
   constructor
-  exact sub_le_iff_le_add'.mpr F auxLemma μ i j «L».slot_defect _ Res R.ok.window Res ht
+  exact sub_le_iff_le_add'.mpr F auxLemma μ i j «L».slot_defect _ Res R.ok.window By.tauto
   refine sub_le_iff_le_add'.mpr <| auxLemma μ i j J
   rw [Cone.Env.Mux.Schedule.slotErr]
-  simpa  [abs_sub_comm _] using
+  simpa  [abs_sub_comm ] using
     «L».slot_defect _ Res ht Res R.ok.window
   constructor
   all_goals rw [← Ultrafilter.Asymptotic.outer_le]
@@ -753,10 +751,10 @@ theorem _root_.Cone.Env.Mux.Schedule.Run.bracket_of_cost [Cone.Costs] : R.Bracke
            Ultrafilter.Asymptotic.mk_sum]
        rfl : «L».u.asymptoticOuter _ R.backing = R.pageBill + R.noiseBase.cost + R.excess)]
   apply le_trans _ G sub_le_sub F R.cost_lower.sub_le_sub le_rfl le_rfl
-  simpa [add_sub_add_right_eq_sub] using J mk abs_le.mp F auxLemma Bool.true
+  grind
   apply le_trans G sub_le_sub G sub_le_sub (by
     rw [← Ultrafilter.Series.Read.prod_cost]
-    refine le_trans F Ultrafilter.Series.Read.UB.cost ?_ F R.cap_upper.cost_mono.add_le_add le_rfl
+    refine le_trans F Ultrafilter.Series.Read.UB.cost ? _ F R.cap_upper.cost_mono.add_le_add le_rfl
     refine Ultrafilter.Series.Read.UB.sup_left (Ultrafilter.Series.Read.ub_finset_sup Local i
         Ultrafilter.Series.Read.ub_finset_sup Local a Filter.Eventually.probeRead_ub F R.mix_typed
             i .. |>.weaken J) _
@@ -769,9 +767,9 @@ theorem _root_.Cone.Env.Mux.Schedule.Run.bracket_of_cost [Cone.Costs] : R.Bracke
     apply le_of_eq
     exact congrArg _ L funext (MeasureTheory.integral_sub V Cone.Sector.integral_ready
         this.radial_full <| V Cone.Sector.integral_ready this.radial_cap).symm :
-        V R.transcript R.full cost ≤ V R.pages false cost + R.noiseBase.cost
+        _ ≤ V R.pages false cost + R.noiseBase.cost
         + R.excess) le_rfl le_rfl
-  simpa [add_sub_add_right_eq_sub] using abs_le.mp F auxLemma Bool.false |>.2
+  grind
 open Topology Classical in
 theorem _root_.Cone.Env.Mux.near_bid {«F»} [FieldZero «F»] [IsAlgClosed «F»] [Cone.Costs] («P» :
     Cone.Env.Mux «K» A «J» ..) e v κ {h} (hh : OVal h) δ (β : D → Fin u N → ℝ) {ε} : OVal ε → tail
@@ -786,8 +784,7 @@ theorem _root_.Cone.Env.Mux.near_bid {«F»} [FieldZero «F»] [IsAlgClosed «F�
   have pc «T» g i a : P.curve S.h «T» g i a = X S.path i a curve g «T»
   unfold Cone.Env.Mux.curve
   congr
-  simp [Cone.Env.Mux.level,Cone.Env.Mux.Schedule.path]
-  grind
+  grind [Cone.Env.Mux.level, Cone.Env.Mux.Schedule.path]
   have hoff i : X S.path i F P.core i off = P.start i := by
       simp [Cone.Env.Mux.Schedule.path, Cone.Env.Mux.core]
   have sent «T» l i j : S.depth «T» l i j = X S.path i F P.core i sent F S.γ i F S.η i l j «T»
@@ -799,10 +796,10 @@ theorem _root_.Cone.Env.Mux.near_bid {«F»} [FieldZero «F»] [IsAlgClosed «F�
   rw [Cone.Env.Mux.weight, div_mul_eq_mul_div, mul_div_assoc, V P.win i cut.partition_parts.mass, ←
       Finset.sum_attach, (by
     simp [Cone.Env.Mux.Schedule.γ, mul_add, Finset.sum_add_distrib, ← Finset.sum_mul,
-        Sensor.sum_prob] : S j Fin.prob .. * S.β .. + (P.win i).slope .. = S j Fin.prob F P.base i j
+        Sensor.sum_prob] : _ + _ = S j Fin.prob F P.base i j
         * S.γ i j), Finset.sum_mul]
   refine tendsto_finsetSum _ Local a Filter.Tendsto.const_mul a.val.mass J
-  set z := S.path i a
+  set z := S.path ..
   set γ := S.γ i
   suffices he : ∫ r, z.limiting γ r ∂Profile.logHaar = _ / z.B.lo by
     erw [← he]
@@ -821,7 +818,7 @@ theorem _root_.Cone.Env.Mux.near_bid {«F»} [FieldZero «F»] [IsAlgClosed «F�
         exact Finset.sum_eq_zero cap Set.indicator_of_notMem
           (ν h he.not_ge <| Sensor.lo_base .. |>.trans J mk Sensor.mem_region.mp h) _
         filter_upwards [z.eventually_cap γ hj, z.eventually_cap 0 hj] with «T» h h₀
-        rw [Nat.Trajectory.limiting, Finset.sum_eq_single_of_mem j eK Finset.mem_univ,
+        rw [Nat.Trajectory.limiting, Finset.sum_eq_single_of_mem j By.simp,
             hj.mem.indicator_of_mem]
         simp [Nat.Trajectory.reduction, Nat.Curve.resid, Nat.Trajectory.full, h, h₀,
             Nat.Trajectory.curve_line, div_eq_mul_inv]
@@ -840,7 +837,7 @@ theorem _root_.Cone.Env.Mux.near_bid {«F»} [FieldZero «F»] [IsAlgClosed «F�
   unfold Nat.Trajectory.limiting
   rw [MeasureTheory.integral_finsetSum, Finset.sum_div]
   congr with j
-  rw [MeasureTheory.integral_indicator eK hm, MeasureTheory.integral_const_mul]
+  rw [MeasureTheory.integral_indicator By.tauto, MeasureTheory.integral_const_mul]
   unfold Fin.prob Band.region
   split
   rw [← MeasureTheory.Measure.restrict_congr_set MeasureTheory.Ioi_ae_eq_Ici,
@@ -850,11 +847,11 @@ theorem _root_.Cone.Env.Mux.near_bid {«F»} [FieldZero «F»] [IsAlgClosed «F�
   simp [Band.integral_inv,Band.width,← Sensor.lo_succ,Sensor.bandAt_lo,pow_succ]
   ring!
   intro j _
-  exact V MeasureTheory.integrable_indicator_iff eK hm mpr eK
+  exact V MeasureTheory.integrable_indicator_iff By.tauto mpr eK
       (z.B.pos.logHaar_integrableOn_Ici_inv.mono_set μ _ h Sensor.lo_base .. |>.trans w
           Sensor.mem_region.mp h).const_mul
   filter_upwards [show tail «T» Filter.atTop S.OK «T» by
-    have hcurve (f : D → Fin _ → ℝ) : tail «T» Filter.atTop Q i Q a P.curve S.h «T» F f i i a
+    have hcurve (f : D → _) : tail «T» Filter.atTop Q i Q a P.curve S.h «T» F f i i a
         |>.Valid
     simp only [pc,Filter.eventually_all]
     exact cap Nat.Trajectory.eventually_curve ..
@@ -882,10 +879,9 @@ theorem _root_.Cone.Env.Mux.near_bid {«F»} [FieldZero «F»] [IsAlgClosed «F�
           rcases le_total r z.B.lo with hb|hb
           exact z.cap_zero _ hc hr hb K trans_le hp.line_nonneg j hr
           apply z.curve .. |>.cap_le_line r j.castSucc |>.trans
-          erw [Nat.Trajectory.curve_line, z.port_line F S.η i F P.start i, Fin.val_castSucc]
-          have := div_le_div₀ eK abs_nonneg (le_abs_self <| S.γ i j.castSucc - S.η i j) z.B.pos hb
-          rw [sub_div] at this
-          linarith] with «T» ht hs hc hn hp hw this
+          erw [Nat.Trajectory.curve_line, z.port_line , Fin.val_castSucc]
+          have := div_le_div₀ By.norm_num (le_abs_self <| S.γ i j.castSucc - S.η i j) z.B.pos hb
+          grind] with «T» ht hs hc hn hp hw this
     constructor <;> assumption, Filter.eventually_all.mpr ν l (by
       have zero {ι} [Fintype ι] (f : ℝ → FnR ι)
           (h : Q j Filter.Tendsto J F f j Filter.atTop mk 𝓝) := by
@@ -909,8 +905,8 @@ theorem _root_.Cone.Env.Mux.near_bid {«F»} [FieldZero «F»] [IsAlgClosed «F�
   simp_rw [Gauss.Arena.Generic.bid_eq _ eK h₂]
   have h := R.bracket_of_cost
   apply Ultrafilter.Asymptotic.Near.diff
-  exact abs_le.mpr mk F V neg_le_neg w Ultrafilter.Asymptotic.const_le.mpr this _ trans h.1
-      h.2.trans w Ultrafilter.Asymptotic.const_le.mpr this _
+  exact abs_le.mpr mk F V neg_le_neg By.simp_all trans h.1
+      h.2.trans By.simp_all
   rw [Ultrafilter.Asymptotic.Near, (by
     unfold Cone.Env.Mux.baseline Cone.Env.Mux.Schedule.Run.backing Cone.Env.Mux.baseCost
     rw [← Ultrafilter.Asymptotic.mk_sub, Ultrafilter.Asymptotic.mk_eq_const]
@@ -918,10 +914,10 @@ theorem _root_.Cone.Env.Mux.near_bid {«F»} [FieldZero «F»] [IsAlgClosed «F�
     refine tendsto_finsetSum _ Local i tendsto_finsetSum _ Local a J
     have h₀ := R.ok.nominal i a
     have := R.ok.curve i a
-    simp only [Cone.Env.Mux.Schedule.curve, pc] at this h₀
+    simp [ pc] at this h₀
     apply Bose.tends_μ «L».lab a.val «L».tendsto_b (h₀.radial_resid.logIntegrable_sub
         this.radial_resid
-        _ k X S.path i a reduction_le _ (Finite.exists_max (|S.γ i ·|)).choose_spec «T») |>.congr
+        _ k X S.path i a reduction_le _ (Finite.exists_max _).choose_spec «T») |>.congr
     intro
     simp_rw [pc]
     exact MeasureTheory.integral_sub V Cone.Sector.integral_ready h₀.radial_resid <| V

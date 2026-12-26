@@ -80,8 +80,7 @@ variable [Finite.Each «X»] [AddCommGroup.Each «X»] {«P» «Q» : Cone.Secto
 abbrev _root_.Cone.Sector.Probe.boseImplTest : I.Probe «L» «X» → «L».boseImplTest I «X» :=
     ν «P» P.read k id
 theorem _root_.LE.le.cost_test : Plane.probeTap 0 ≤ «P» → «P».boseImplTest.cost = P.len := by
-  intro hp
-  rw [Cone.Sector.Probe.cost_read_id, hp.defect_tap_right, Cone.Sector.Probe.cap_zero]
+  simp_all [Cone.Sector.Probe.cost_read_id, LE.le.defect_tap_right]
 theorem _root_.LE.le.le_of_test : Plane.probeTap 0 ≤ «Q» → «P».boseImplTest ≤
     «Q».boseImplTest → «P» ≤ «Q» := fun hq h «W» x hx =>
   Beal.etype.worldSees_read.mp F V Beal.etype.worldSees_read.mpr
@@ -94,7 +93,7 @@ theorem _root_.Nat.Primes.LocalModel.BoseImpl.read_pull f {g : J Q i «Z» Y i} 
   apply Ultrafilter.Series.Read.ext
   intro «W» x hx
   rw [hg.worldSees_read, Ultrafilter.Series.World.has_pull, Ultrafilter.Series.World.has_tap,
-    Filter.Eventually.worldSees_read (f := μ i z f i _) <| hg.mono μ i hi hi.post _]
+    Filter.Eventually.worldSees_read <| hg.mono By.tauto]
   have := hx.typed hg
   have := hx.zero.map g
   tauto
@@ -144,12 +143,12 @@ theorem _root_.LE.le.boseImplQuery_floor : Z «k» → (J Local r I r.temp a ≤
   simpa  using h r hr
   refine J Z h w le_antisymm w LE.le.le_of_test w Trans.trans Cone.Sector.Probe.tap_mono hb
       hs.boseImplTap_le_query h.le w w LE.le.le_of_test hs.tap_zero_le.trans le_sup_left Eq.ge
-      h ?_
+      h ? _
   rw [sup_comm, Cone.Sector.Probe.boseImplTest, Beal.etype.read_sup, Beal.etype.probeRead_tap]
   exact Nat.Primes.LocalModel.BoseImpl.eq_of_realizes F (Plane.realizes_tap ..).sup
       hs.realizes_test_leg w V
       hs.realizes_query_body Beal.etype congr .of_forall receipt
-          Cone.PriceModel.Body.comap_id <| .of_forall k rfl
+          Cone.PriceModel.Body.comap_id <| .of_forall By.tauto
 theorem _root_.LE.le.boseImplQuery_mono {s'} : Z s' → s' ≤ «k» → (J Local r I r.temp c₁ ≤ r.temp c)
     →
     (μ)
@@ -164,9 +163,8 @@ theorem _root_.LE.le.boseImplQuery_mono {s'} : Z s' → s' ≤ «k» → (J Loca
   rw [← Cone.Sector.Probe.shift_le_shift_iff , this.boseImplShift_query, hs'.boseImplShift_query,
       add_neg_cancel]
   refine hs'.boseImplTap_le_query.le_of_test G this.realizes_test_leg.le hs'.realizes_test_leg J
-  refine .of_forall k Cone.PriceModel.Leg.atSite_mono J _
-  simp_all [Nat.Primes.LocalModel.BoseImpl.queryLeg_eq, Nat.Primes.LocalModel.BoseImpl.av_scl,
-      Profile.Shape.weighted_mono]
+  simp_all [Cone.PriceModel.Leg.atSite_mono, Nat.Primes.LocalModel.BoseImpl.queryLeg_eq,
+      Nat.Primes.LocalModel.BoseImpl.av_scl, Profile.Shape.weighted_mono]
   apply this.trans
   rw [← hs'.boseImplQuery_floor (a := B a C c₁ c) By.simp_all]
   exact hh.sup_le hs'.boseImplTap_le_query
@@ -201,7 +199,7 @@ theorem _root_.LE.le.read_coord [Fintype S.D] (hs : Z «k») {f} (hf : tail i (n
           Nat.boseImplScore_pow Res
           Nat.Primes.LocalModel.BoseImpl.av_scl _ J (x := μ i z S.coord F
       «S».select G f i z d) J) J
-  exact hf.mono μ _ hi hi.post J F S.coord d
+  exact hf.mono By.tauto
   exact .of_forall cap by erw [← S.coord_map, Nat.Primes.LocalModel.BoseImpl.π_select]
   exact .of_forall k by
       simp [Nat.Primes.LocalModel.BoseImpl.weighted_id]
@@ -257,7 +255,7 @@ theorem _root_.Profile.Shape.Unary.realizes_unary : (Cone.Sector.Probe.boseImplT
   rw [Cone.Sector.Probe.boseImplTest, P Nat.Primes.LocalModel.BoseImpl.read_pull Beal.etype]
   apply Beal.etype.realizes_weighted By.positivity F n.boseImplScore_pow Res
       Nat.Primes.LocalModel.BoseImpl.av_scl
-  exact .of_forall μ i x by simp [g.map_f]
+  simp [g.map_f]
 theorem _root_.Profile.Shape.Unary.boseImplPull_query_unary_le :
     («L».query I «T» a c M n s).pull a J k g.f ≤ «L».query I «S» a c M m s := by
   have : Z m*s
@@ -281,14 +279,14 @@ theorem _root_.Profile.Shape.Bilin.boseImplHas_query_bilin {«W» : Ultrafilter.
   by
   intro hs ht hx hy
   rw [← Ultrafilter.Series.World.has_shift (a := -a)] at hx hy ⊢
-  simp only [hs.boseImplShift_query, ht.boseImplShift_query, LE.le.boseImplShift_query F
-      hs.add_nonneg ht, add_neg_cancel] at hx hy ⊢
+  simp [hs.boseImplShift_query, ht.boseImplShift_query, LE.le.boseImplShift_query F
+      hs.add_nonneg ht] at hx hy ⊢
   have:= Ultrafilter.Series.World.assigns_atom.mpr mk F hx.typed.pair hy.typed
       Ultrafilter.Series.World.has_tap.mp w hx.mono LE.le.boseImplTap_le_query hs |>.2.pair J
           receipt Ultrafilter.Series.World.has_tap.mp w hy.mono LE.le.boseImplTap_le_query ht
   let := c + -a
-  have := Ultrafilter.Series.Read.le_iff.mp (by
-    refine Filter.Eventually.realizes_weighted G add_nonneg hs ht (by
+  have := (by
+    refine Filter.Eventually.realizes_weighted By.positivity (by
         rw [map_mul, Nat.Primes.LocalModel.BoseImpl.av_scl, Nat.Primes.LocalModel.BoseImpl.av_scl,
             ← Real.exp_add]
         ring : «L».av M F «L».lab.scl s F «L».lab.scl t = _) Beal.etype
@@ -309,7 +307,7 @@ theorem _root_.Profile.Shape.Bilin.boseImplHas_query_bilin {«W» : Ultrafilter.
     have := «T».presents_of_le this F «L».int_scl ht Res Membership.mem.le_add_right
     apply «V».le_of_presents
     intro e
-    rw [g.map_f, hx.choose_spec e, this.choose_spec e, g.scale_l, g.scale_r, g.map_f,
+    rw [g.map_f, hx.choose_spec , this.choose_spec , g.scale_l, g.scale_r, g.map_f,
         V.scale_mul_apply] :
         ((«L».query I «V» 0 this <| s+t).read μ _ z g.f z.1 z.2 ) ≤
         («L».query I «S» 0 this s).read J k Prod.fst ⊔
@@ -321,7 +319,6 @@ variable {«X»} [Finite.Each «X»] [Nonempty.Each «X»] {A : Cone.Env.Each «
 section
 variable (hs : Z s) (hs' : Z s') (ht : t ∈ Set.Icc 0 1)
 include hs hs' ht
-omit [Cone.Costs] in
 def _root_.LE.le.mix_nonneg :=
   add_nonneg G mul_nonneg F sub_nonneg.mpr ht.2 hs F ht.1.mul_nonneg hs'
 theorem _root_.Filter.Eventually.interp_ask (hf : tail i (names) V A i Typed
@@ -346,17 +343,17 @@ theorem _root_.Filter.Eventually.interp_ask (hf : tail i (names) V A i Typed
   have int {r} (hr : Z r) x : F p «L».lab.av «L».lab.scl r * «L».lift i x := hr.int_mul F
       «L».lab.av_scl r eK «L».lift_av
   let c r (j : Fin w Nat.card «L».R i) := «L».lab.scl r ^ j.val
-  have ne r j : c r j ≠ 0 := pow_ne_zero _ <| «L».lab.scl_ne_zero r
-  have gen {r} hr : V «L».lab.legPower _ Gen ν j c r j • «L».lift i ^ j.val
+  have ne r j : c r j ≠ 0 := pow_ne_zero _ By.norm_num
+  have gen r hr : V «L».lab.legPower _ Gen ν j c r j • «L».lift i ^ j.val
   simpa [smul_pow] using Cone.PriceModel.Leg.gen_power_card («L» := «L».lab) (f := «L».lab.scl r •
       «L».lift i) F int hr
-  apply P P P Cone.PriceModel.Body.Slide.leg eK ne eK ne eK ne F gen hs F gen hs' F gen this
+  apply P P P Cone.PriceModel.Body.Slide.leg By.tauto By.tauto By.tauto By.tauto By.tauto By.tauto
   intro
   simp [c,«L».lab.av_scl]
   ring
 end
 theorem _root_.Filter.Eventually.boseImplUb_tap_read_ask [Finite «S»] (hf : tail i (names) V A i
-    Typed I <| f i) {x : Q i «S» → «L».R i} (hx : ∀ᶠ i in names, Pairwise μ y z G p «L».av «L».lift
+    Typed I <| f i) {x : Q i «S» → _} (hx : ∀ᶠ i in names, Pairwise μ y z G p «L».av «L».lift
         i G x i y - «L».lift i G x i z) (hs : Z s) :
     (c.readTap f : «L».series.Read A).UB («L».ask I a c s |>.read μ i z x i G f i z) p eK
         Ultrafilter.asymptoticConst fee F Nat.card «S» * s := by
@@ -378,12 +375,12 @@ theorem _root_.Filter.Eventually.boseImplUb_tap_read_ask [Finite «S»] (hf : ta
   let := Fintype.ofFinite «S»
   let := Nonempty.intro «w»
   exact (by simp [Fintype.card_pos] : fee T F Nat.card «S» ℝ = Fintype.card {v // v ≠ «w»}) ▸
-      hu.boseSliceSpike Res Cone.PriceModel.closed_power «w» _ J Z i w BoseSlice.factor_mem
-          Cone.PriceModel.Leg.mem_power (hs.int_mul hu <| hx ·) G hs.int_mul hu F hx i.val (hi
+      hu.boseSliceSpike By.simpa «w» _ J Z i w BoseSlice.factor_mem
+          Cone.PriceModel.Leg.mem_power (hs.int_mul hu <| hx ·) G hs.int_mul hu By.tauto (hi
               ·.property.symm) μ v hv mk G .«mk» v hv sub_self _
   have := this.comap F f i
-  rwa [Cone.PriceModel.Leg.comap_atSite, Cone.PriceModel.Leg.comap_power («L» := «L».lab) (f :=
-      «L».lab.scl s • x) (hs.int_mul hu <| hx
+  rwa [Cone.PriceModel.Leg.comap_atSite, Cone.PriceModel.Leg.comap_power (f :=
+      _ • x) (hs.int_mul hu <| hx
       ·),
     Cone.PriceModel.Body.comap_tap] at this
 variable («L»)
@@ -435,8 +432,7 @@ theorem _root_.Nat.Primes.LocalModel.queryLaws : «L».QueryLaws := by
       IsIso Res Cone.Sector.atom _ := .of_forall fun i «J» x y =>
       ⟨μ h hJ congrArg _ p funext by tauto, names h d hJ V e i injective F h hJ d⟩
   rw [← hs.boseImplTap_le_query.cost_test, ← this.cost_comap]
-  apply Eq.trans _ <| Ultrafilter.Series.Read.cost_pi (ν d Cone.Sector.Probe.boseImplTest <|
-      «L».ask I 0 (c-a) <| S.w d * s) R rfl.sum_congr cap LE.le.cost_test p
+  apply Eq.trans _ <| Ultrafilter.Series.Read.cost_pi _ R rfl.sum_congr cap LE.le.cost_test p
       LE.le.tap_le_ask by
       positivity
   congr
@@ -486,7 +482,7 @@ theorem _root_.Nat.Primes.LocalModel.boseImplLen_le h : k → («L».boseImplRad
     simp
     intro z
     rw [map_mul, Cone.PriceModel.av_scl]
-    exact mul_le_of_le_one_right V Real.exp_pos _ le <| «L».lift_av z : V
+    exact mul_le_of_le_one_right By.positivity <| «L».lift_av z : V
         Cone.Sector.Probe.boseImplTest Res Nat.Primes.LocalModel.boseImplRadial UB (Plane.readTap 0
         k id) _).cost
 theorem _root_.Nat.Primes.LocalModel.BoseImpl.len_radial h : k → («L».boseImplRadial I₁ h s).len
@@ -524,8 +520,8 @@ theorem _root_.Nat.Primes.LocalModel.testPrice_nonneg h : k → Z «L».boseImpl
   exact Ultrafilter.Series.Read.cost_nonneg _
 theorem _root_.Nat.Primes.LocalModel.BoseImpl.testPrice_id h : Z s → «L».boseImplTestPrice I₁ J k id
     h
-    s = «L».pot I₁ h s := ν hs congrArg Ultrafilter.Asymptotic.st <| hs.tap_le_ask.cost_test R V
-    Cone.Sector.Probe.cap_zero _ symm
+    s = «L».pot I₁ h s := ν hs congrArg Ultrafilter.Asymptotic.st <| hs.tap_le_ask.cost_test R
+        By.simpa
 theorem _root_.Nat.Primes.LocalModel.pot_of_nonpos : h ≤ 0 → k → K «L».pot I₁ h s :=
   μ hh hs le_antisymm w V P hs.pot_le _ trans_eq hh.boseCost_of_nonpos _ <| by
       rw [← V Nat.Primes.LocalModel.BoseImpl.testPrice_id hs.le]
@@ -534,23 +530,23 @@ theorem _root_.Nat.Primes.LocalModel.pot_anti h {t} : k → s ≤ t → «L».po
     by
   intro hs ht
   rw [← Ultrafilter.Asymptotic.const_le , ← V Nat.Primes.LocalModel.BoseImpl.len_radial hs, ← V
-      Nat.Primes.LocalModel.BoseImpl.len_radial F hs.trans_le ht]
-  exact LE.le.len_mono G hs.le.boseImplQuery_mono ht cap le_rfl
+      Nat.Primes.LocalModel.BoseImpl.len_radial By.linarith]
+  exact LE.le.len_mono G hs.le.boseImplQuery_mono ht By.simpa
 theorem _root_.Nat.Primes.LocalModel.BoseImpl.testPrice_scale_le h : k → OVal t → F t →
     «L».boseImplTestPrice I₁ f M t h M t s ≤ t * «L».boseImplTestPrice I₁ f h s := by
   intro hs ht ht1
   have := (by
     simpa [Nat.Primes.LocalModel.boseImplRequest, Nat.Primes.LocalModel.boseImplRadial, Cone.up_mul]
-        using Beal.etype.interp_ask (c := 0) F le_refl 0 hs.le mk ht.le ht1 :
+        using Beal.etype.interp_ask (c := 0) F le_refl 0 hs.le By.grind :
         Ultrafilter.Series.Read.Interp t (Nat.Primes.LocalModel.boseImplRequest «L» I₁ f 0 0)
           _ <| Nat.Primes.LocalModel.boseImplRequest «L» I₁
-        f M t h _) |>.cost mk ht.le ht1
+        f M t h _) |>.cost By.grind
   rwa [(by
     rw [Nat.Primes.LocalModel.boseImplRequest, P Nat.Primes.LocalModel.BoseImpl.radial_of_nonpos
         le_rfl le_rfl, Beal.etype.probeRead_tap, Ultrafilter.Series.Read.tap_zero] :
         Nat.Primes.LocalModel.boseImplRequest «L» I₁ f 0 0 = ⊥), Ultrafilter.Series.Read.cost_bot,
             smul_zero, zero_add,
-    P P Nat.Primes.LocalModel.BoseImpl.cost_request F ht.mul_pos hs, P P
+    P P Nat.Primes.LocalModel.BoseImpl.cost_request By.positivity, P P
         Nat.Primes.LocalModel.BoseImpl.cost_request hs,
     ← Ultrafilter.Asymptotic.const_mul, Ultrafilter.Asymptotic.const_le] at this
 theorem _root_.Nat.Primes.LocalModel.pot_convex h «k» : k → t ∈ Set.Icc 0 1 → «L».pot I₁ B M C 1 t
@@ -560,10 +556,10 @@ theorem _root_.Nat.Primes.LocalModel.pot_convex h «k» : k → t ∈ Set.Icc 0 
   intro hs ht
   have := Beal.etype.interp_ask («L» := «L») (I := I₁) (c := h.coneUp) (a := «k».coneUp) (f := k
       id) hs.le hs.le ht |>.cost ht
-  rw [← Cone.up_mul, ← Cone.up_mul, ← Cone.up_add, show C 1 t*s+t*s=s by ring] at this
+  rw [← Cone.up_mul, ← Cone.up_mul, ← Cone.up_add, show _ +t*s=s by ring] at this
   have eq x : («L».ask .. |>.read _).cost = Ultrafilter.asymptoticConst _ W «L».pot I₁ x s :=
       hs.le.tap_le_ask.cost_test R P Nat.Primes.LocalModel.BoseImpl.len_radial _ hs
-  simpa only [eq, ← Ultrafilter.Asymptotic.const_mul, ← map_add, Ultrafilter.Asymptotic.const_le]
+  simpa [eq, ← Ultrafilter.Asymptotic.const_mul, ← map_add]
 theorem _root_.Nat.Primes.LocalModel.angular_pot : k → Function.Angular («L».pot · I₁ s) := by
   intro hs I «J» «K» hI
   have := «L».boseImplRadial I I₁ s |>.len_split hI
@@ -578,7 +574,7 @@ section
 variable {I : Cone.Sector} {h s t} {«X» Y : Nat.Primes.LocalModel.ι «B» → Type} [Finite.Each «X»]
     [Nonempty.Each «X»] [Finite.Each Y] [Nonempty.Each Y] {f r} [Cone.Costs] {q : Q i «X» i × Y i →
         «L».R i}
-theorem _root_.LE.le.request_mul (f : J Q i «X» «L».R i) g : Z s → Z t → «L».boseImplRequest I (μ i
+theorem _root_.LE.le.request_mul (f : J Q i «X» _) g : Z s → Z t → «L».boseImplRequest I (μ i
     z f
     i z * g i z) h B s t ≤ «L».boseImplRequest I f h s ⊔ «L».boseImplRequest I g h t := by
   intro hs ht «W» x
@@ -593,7 +589,7 @@ def _root_.Nat.Primes.LocalModel.BoseImpl.atom_prod : receipt i I.atom = ν i V 
 end
 theorem _root_.LT.lt.testPrice_joint (hs : OVal s) (ht : OVal t) (hr : «L».boseImplRequest I (μ i z
     r i z.2) h t ≤ «L».boseImplRequest I q h s) (d : J Q i Y
-        «L».R i) (hd : tail i F Nat.Primes.LocalModel.U «B» Q z q i z * d i z.2 = f i z.1) :
+        _) (hd : tail i F Nat.Primes.LocalModel.U «B» Q z q i z * d i z.2 = f i z.1) :
     «L».boseImplTestPrice I f h s + «L».boseImplTestPrice I r h t ≤ «L».boseImplTestPrice I q h s :=
         by
   rw [← Ultrafilter.Asymptotic.const_le , map_add, ← Q <| hs, ← Q <| ht, ← Q <| hs]
@@ -608,7 +604,7 @@ theorem _root_.LT.lt.testPrice_joint (hs : OVal s) (ht : OVal t) (hr : «L».bos
   revert «R»
   unfold Ultrafilter.Series.boseImplTest
   exact Nat.Primes.LocalModel.BoseImpl.atom_prod ▸ k receipt h₁ h₁.cost_decouple
-theorem _root_.LT.lt.testPrice_noise (hs : OVal s) (ht : OVal t) (g : Q i «X» i × Y i → «L».R i)
+theorem _root_.LT.lt.testPrice_noise (hs : OVal s) (ht : OVal t) (g : Q i _ → _)
     {«u»}
     :
     «u» ∈ «L».O → «L».av «u» = Real.exp L t → (tail i F Nat.Primes.LocalModel.U «B» Q z q i z = f i
@@ -632,7 +628,7 @@ theorem _root_.LT.lt.testPrice_noise (hs : OVal s) (ht : OVal t) (g : Q i «X» 
     rw [Ultrafilter.Series.World.sees_sup]
     exact ν hx mk hx.1.1 hx.1.2.add hx.2.2 : «L».boseImplRequest I q h s ≤ «L».boseImplRequest I (μ
         i z
-        f i z.1) h s ⊔ «L».boseImplRequest I g h B s t) le_rfl cost
+        f i z.1) h s ⊔ _) le_rfl cost
   rw [sup_bot_eq, auxLemma, Q <| hs, Q <| hs, ← map_add, Ultrafilter.Asymptotic.const_le] at this
   exact this.trans p le_rfl.add_le_add «L».pot_anti I h ht hs.le.le_add_of_nonneg_left R P ht.pot_le
       _
@@ -756,10 +752,8 @@ def _root_.Nat.Primes.LocalModel.eventually_sep {x : m.Fin → «B»} (hx : Q j 
       rw [«L».av.map_neg]
       exact lt_of_le_of_lt names max_le F «L».lift_red_sub eK hi <| «L».threshold_lt i,
           hsep h]
-omit [Cone.Costs] in
 def _root_.Nat.Primes.tends_tail «p» d (hs : OVal s) := Real.boseCost_tendsto_atTop d K comp V
     tendsto_natCast_atTop_atTop.comp F Nat.Primes.tends_q «p» atTop_mul_const' hs
-omit [Cone.Costs] in
 def _root_.LT.lt.tends_lower (hh : OVal h) (hs : OVal s) : Filter.atTop.Tendsto (ν I Real.boseCost M
     F Cone.Sector.mass I h s) w 𝓝 h.boseCost s := by
   have := by
@@ -788,9 +782,9 @@ theorem _root_.Cone.Sector.pot_scale I h (hs : OVal s) {t} : OVal t → «L».po
   have aux h {s t} (hs : OVal s) (ht : OVal t) ht1 : «L».pot I M t h M t s = t * «L».pot I h s
   have le I : «L».pot I M t h M t s ≤ t * «L».pot I h s
   rw [← V Nat.Primes.LocalModel.BoseImpl.testPrice_id hs.le, ← V
-      Nat.Primes.LocalModel.BoseImpl.testPrice_id F ht.mul_pos hs]
+      Nat.Primes.LocalModel.BoseImpl.testPrice_id By.positivity]
   exact P P Nat.Primes.LocalModel.BoseImpl.testPrice_scale_le hs ht ht1
-  apply le_antisymm F le I
+  apply le_antisymm By.simp_all
   have hs' := ht.mul_pos hs
   have := V X «L».tends_pot h hs const_mul t sub G «L».tends_pot M t h hs'
   rw [ht.le.boseCost_scale, sub_self] at this
@@ -798,14 +792,13 @@ theorem _root_.Cone.Sector.pot_scale I h (hs : OVal s) {t} : OVal t → «L».po
   intro _ _ _ e
   simp [«L».angular_pot h hs e, mul_add]
   exact sub_nonpos.mp <| V ang.sub G «L».angular_pot _ hs' le_of_tendsto
-      By.simp_all J k le_rfl this I
+      By.simp_all By.simp this I
   rcases le_total t 1 with ht1|ht1
   tauto
-  have := aux M t h F ht.mul_pos hs F inv_pos.mpr ht ht1.inv_le_one_of_one_le₀
+  have := aux M t h F ht.mul_pos hs By.simpa ht1.inv_le_one_of_one_le₀
   grind
-theorem _root_.Nat.Primes.LocalModel.testPrice_gap I (f : Q i «G» i →+ «L».R i) {x : Q i m.Fin →
-    «L».R
-    i} : (tail i F Nat.Primes.LocalModel.U «B» Q j x i j ∈ Set.range F f i) → (tail i F
+theorem _root_.Nat.Primes.LocalModel.testPrice_gap I (f : Q i «G» i →+ _) {x : Q i m.Fin →
+    _} : (tail i F Nat.Primes.LocalModel.U «B» Q j x i j ∈ Set.range F f i) → (tail i F
     Nat.Primes.LocalModel.U «B» Pairwise μ j «k» «L».av («L».lift i G x i j - «L».lift i G x i «k»)
         = 1) →
     OVal m → OVal h → OVal s → «L».pot I h s - «L».boseImplTestPrice I (f ·) h s ≤ h.boseCost M m
@@ -821,7 +814,7 @@ theorem _root_.Nat.Primes.LocalModel.testPrice_gap I (f : Q i «G» i →+ «L»
       hs.le.boseImplRes_query hI.left_le, hs.le.boseImplRes_query hI.right_le] at this
     simp_rw [← LE.le.cost_test P eK Plane.tap_le_pull, P Nat.Primes.LocalModel.BoseImpl.read_pull
         Beal.etype, Nat.Primes.LocalModel.boseImplRequest.eq_def, Q <| hs] at this
-    exact Ultrafilter.Asymptotic.const_inj.mp this : OVal s → Function.Angular ..) hs le_of_tendsto
+    exact Ultrafilter.Asymptotic.const_inj.mp this : _ → _) hs le_of_tendsto
         (sub_nonneg.mpr <|
         Nat.Primes.LocalModel.boseImplTestPrice_le «L» · _ _ hs) (le_rfl.sub_le_sub <|
         Nat.Primes.LocalModel.testPrice_lower «L» · f hx hsep hm hh hs) this I
@@ -845,7 +838,7 @@ theorem _root_.Nat.Primes.LocalModel.boseImplFee_bound : 1 < m → Z h →
   intro hm hh
   have ha := Beal.etype.tap_bound («L» := «L».series) (I := I) (f := k Fin.boseImplBit (m :=
       m)) h.coneUp 0 _ F .of_forall names _ a _ (by
-      apply (a.subset_univ.sum_le_sum_of_subset_of_nonneg k cap exp_pos _ |>.le).trans
+      apply (a.subset_univ.sum_le_sum_of_subset_of_nonneg k cap By.positivity).trans
       simp [Nat.Primes.LocalModel.BoseImpl.feeB, -Real.log_inv,
           exp_log (sub_pos.mpr p inv_lt_one_of_one_lt₀ by simp_all : OVal B (m : ℝ)⁻¹), exp_log <|
               show OVal (m:ℝ)⁻¹ by positivity] : ∑ b ∈ a, exp
@@ -860,13 +853,12 @@ theorem _root_.Nat.Primes.LocalModel.boseImplFee_bound : 1 < m → Z h →
       grind : (∑' z : Fin m, Nat.Primes.LocalModel.BoseImpl.feeB m F Fin.boseImplBit z) / m =
           Nat.bitFee m)] at ha
   have hm' : (m:ℝ)⁻¹ ≤ 1
-  apply inv_le_one_of_one_le₀
-  exact_mod_cast hm.le
+  exact Nat.cast_inv_le_one m
   have : Z (m:ℝ)⁻¹
   positivity
   exact ha.weaken F Ultrafilter.Asymptotic.const_le.mpr p w mul_le_mul_of_nonneg_right
       hh.mul_le_of_le_one_left I.mass_le_one add_nonneg G negMulLog_nonneg this hm' F w
-          negMulLog_nonneg sub_nonneg.mpr hm' eK this.sub_le_self
+          negMulLog_nonneg sub_nonneg.mpr hm' By.simp
 end
 theorem _root_.Nat.Primes.LocalModel.slot_bound : OVal h → OVal s → «L».pot I h s ≤
     «L».boseImplTestPrice I G «L».slotLabel emb n h s + B F h.boseCost M F p.seedQ n s M h w
@@ -882,7 +874,7 @@ theorem _root_.Nat.Primes.LocalModel.slot_bound : OVal h → OVal s → «L».po
   split <;> simp_all
   simp_rw [eq, add_zero] at this
   have := «L».boseImplFee_bound I Res Nat.Primes.seedOne_lt_q hh.le |>.sup_left _ |>.mono
-      (this.trans <| le_rfl.sup_le_sup (d := h.coneUp.readTap k Fin.boseImplBit) <| by
+      (this.trans <| le_rfl.sup_le_sup <| by
     intro «W» z
     rw [Ultrafilter.Series.World.sees_tap, Beal.etype.worldSees_read]
     intro ha
@@ -986,9 +978,7 @@ def _root_.Nat.Primes.LocalModel.eventually_root {x} : IsOfFinOrder x → tail i
       exact isIntegral_one
 def _root_.Nat.Primes.LocalModel.BoseImpl.inv_finOrder {x : A} : IsOfFinOrder x → IsOfFinOrder
     x⁻¹ := by
-  intro hx
-  let mk n he := hx.exists_pow_eq_one
-  exact isOfFinOrder_iff_pow_eq_one.mpr receipt n he.1 by simp_all
+  simp_all [ isOfFinOrder_iff_pow_eq_one]
 abbrev _root_.Nat.Primes.LocalModel.seedLabel b i (x : Real.Seed b) := «L».red i w emb x.value A
 theorem _root_.Nat.Primes.LocalModel.boseImplAsk_seed [Cone.Costs] h b : OVal s → («L».ask I 0
     h.coneUp s).«cap» 0 ≤ («L».boseImplRequest I G «L».seedLabel emb b h s).cost +
@@ -1001,9 +991,8 @@ theorem _root_.Nat.Primes.LocalModel.boseImplAsk_seed [Cone.Costs] h b : OVal s 
   split
   next hp =>
     rcases le_or_gt h 0 with hh|hh
-    rw [P Nat.Primes.LocalModel.pot_of_nonpos hh hs, hh.boseCost_of_nonpos, hh.max_eq_right,
-        MulZeroClass.zero_mul, zero_add, add_zero]
-    exact P P Nat.Primes.LocalModel.testPrice_nonneg hs
+    simp [Nat.Primes.LocalModel.pot_of_nonpos, hh, hs, LE.le.boseCost_of_nonpos,
+        Nat.Primes.LocalModel.testPrice_nonneg]
     rw [hh.le.max_eq_left]
     exact «L».slot_bound I emb _ hh hs R add_le_add F ν hp by
       let := Fintype.ofFinite b.seedIndex
@@ -1016,7 +1005,7 @@ theorem _root_.Nat.Primes.LocalModel.boseImplAsk_seed [Cone.Costs] h b : OVal s 
           cap Fin.slot_finOrder ..
       have he z : Real.Seed.value A F this z = Fin.seedSlot .. * r z.2
       unfold Real.Seed.value
-      rw [Fintype.prod_eq_mul_prod_subtype_ne ..]
+      rw [Fintype.prod_eq_mul_prod_subtype_ne ]
       exact congrArg (ν «w» «w».1.seedSlot A * r «w».2) <| Equiv.piSplitAt .. |>.apply_symm_apply z
       rw [Nat.Primes.LocalModel.boseImplTestPrice, Nat.Primes.LocalModel.boseImplTestPrice, ←
           Filter.Eventually.cost_comap (f := k
@@ -1024,7 +1013,7 @@ theorem _root_.Nat.Primes.LocalModel.boseImplAsk_seed [Cone.Costs] h b : OVal s 
               simp,
        Ultrafilter.Series.Read.comap_read By.simp
                   Beal.etype]
-      refine le_add_of_nonneg_right («L».testPrice_nonneg I ( 0) h hs) R hs.testPrice_joint hs J (μ
+      refine le_add_of_nonneg_right («L».testPrice_nonneg I 0 h hs) R hs.testPrice_joint hs J (μ
           i y «L».red i <| emb (r y)⁻¹) J
       intro «W» x
       rw [Beal.etype.worldSees_read, Beal.etype.worldSees_read]
@@ -1051,13 +1040,12 @@ theorem _root_.Nat.Primes.LocalModel.BoseImpl.tends_seed_loss {«Z» : Type} {z}
             (by exact_mod_cast p.property.one_lt: 1 < T p.val ℝ) comp
             Real.Seed.tends_cutoff.tendsto_atTop_mono k Nat.le_succ _
         filter_upwards [Filter.eventually_ge_atTop _] with b hb
-        exact hb.div_nonneg eK Nat.cast_nonneg
+        exact hb.div_nonneg By.positivity
         filter_upwards [Filter.eventually_ge_atTop _] with b hb
         simp [Nat.Primes.seedQ]
-        apply div_le_div_of_nonneg_right F hb.sqrt_sqrt_pow.symm.le.trans W pow_le_pow_left₀ eK
-            Real.sqrt_nonneg V Nat.lt_floor_add_one _ le _
-        positivity : Filter.Tendsto (ν b b / Nat.Primes.seedQ «p» F Real.cutoff b) Filter.atTop <| 𝓝
-            0) |>.comp hb,
+        apply div_le_div_of_nonneg_right F hb.sqrt_sqrt_pow.symm.le.trans W pow_le_pow_left₀
+            By.positivity V Nat.lt_floor_add_one _ le _
+        positivity : Filter.Tendsto (ν b b / Nat.Primes.seedQ «p» F Real.cutoff b) ..) |>.comp hb,
         this.mono μ i hi hi.div_pos w Nat.cast_pos.mpr NeZero.pos _⟩) atTop_mul_const hc
     filter_upwards [this, hs] with i hi hsi
     simp
@@ -1068,7 +1056,7 @@ theorem _root_.Nat.Primes.LocalModel.BoseImpl.tends_seed_loss {«Z» : Type} {z}
   simp at this
   apply this.congr'
   filter_upwards [hcut.eventually <| Filter.eventually_gt_atTop p.val] with i hi
-  rw [Nat.Primes.seedLoss, ite_eq_left <| by assumption]
+  simp_all [Nat.Primes.seedLoss]
 end
 section
 variable {«p» A} [FieldZero A] [IsAlgClosed A] [Cone.Costs]
@@ -1090,7 +1078,7 @@ theorem _root_.RingHom.System.Zoom.cold_bounds I h : E a Filter.Tendsto a Q.U F 
       Function.const _ 1) Q.tendsto_b_real one_pos
     <| by simpa using Q.tendsto_b_real.eventually <| Filter.eventually_ge_atTop 1).add <|
         Q.loss_cold hv v
-      (ν n I.sensor A n h |>.trial) ν n Function.Var.powerPriceExtend F Real.Seed n (1 : Unit → FnR
+      (ν n I.sensor A n h |>.trial) ν n Function.Var.powerPriceExtend _ (1 : Unit → FnR
           Unit) 0
   simp at this
   refine receipt _ this ν j J
@@ -1102,30 +1090,29 @@ theorem _root_.RingHom.System.Zoom.cold_bounds I h : E a Filter.Tendsto a Q.U F 
     subst «P»
     let «u» := «S».arena.vars b.Seed (1 : Unit → FnR Unit) () ()
     let c (x : b.Seed) := «S».arena.emb F x.value A
-    have hu : «L».av «u» = Real.exp ν := ha ..
+    have hu : «L».av «u» = Real.exp ν := By.tauto
     have hc x : c x ∈ «L».O := «L».mem_O_of_isIntegral <| Real.Seed.value_integral .. |>.map
         «S».arena.emb.toIntAlgHom
     let := «L».seedLabel «S».arena.emb b
     have eq : («L».boseImplRequest I this h 1).cost =
         Ultrafilter.asymptoticConst _ W (I.sensor A b h).bid «S».arena «L».toPriceAt 1
-    rw [ha.bid_eq _, Function.Rig.cost_eq_power]
+    rw [ha.bid_eq , Function.Rig.cost_eq_power]
     simp [ (by
       ext
-      rw [Function.Rig.signal, Fintype.sum_unique]
-      rfl : (Cone.Sector.sensor A I b h).signal «S».arena.emb W Gauss.Arena.vars _ «S».arena 1 _ =
+      apply Fintype.sum_unique : (Cone.Sector.sensor A I b h).signal «S».arena.emb W 1 _ =
           («u» * c
           ·))]
     exact «L».queryLaws.realizes_read_ask w Beal.etype.and Filter.eventually_all.mpr J w
         «L».eventually_mem_S hc hu zero_le_one |>.cost
     rintro _ x
     rw [Function.Rig.signal, Fintype.sum_unique, map_mul, hu]
-    exact mul_le_of_le_one_left eK «L».av.nonneg By.simp R «L».av_le_one F hc x
+    exact mul_le_of_le_one_left By.simpa By.simp R «L».av_le_one By.tauto
     have lo := «L».boseImplAsk_seed I «S».arena.emb h b one_pos
     rw [eq, ← map_add, Cone.Sector.Probe.cap_zero, V Nat.Primes.LocalModel.BoseImpl.len_radial
         one_pos, Ultrafilter.Asymptotic.const_le] at lo
     have := «L».cost_request_le I this h one_pos
     simp_all
-  apply le_trans _ (aux G Q.colder v j rfl p S.generic_lab Q.cold v j).2
+  apply le_trans _ (aux _ rfl p S.generic_lab _).2
   erw [sub_le_iff_le_add, add_sub_cancel]
   exact aux «L» e F S.generic_lab z |>.1.trans p sub_nonneg.mp P hv.nonneg ht z
 def _root_.RingHom.System.Zoom.boseImplCompare {v'' t'} (ht' : OVal t') (z' : S.Ω v'' t') {p'} (L'
@@ -1166,7 +1153,7 @@ theorem _root_.Filter.Tendsto.deriv_limit {«Z» l} {f : «Z» → FnR ℝ} {d y
   have : tail t F 𝓝 x₁ t ≠ x₁ → Filter.Tendsto (ν i slope F f i ..) l F 𝓝 W slope F₁ x₁ t
   filter_upwards [h] with t ht ne
   simp_rw [slope_def_field]
-  exact ht.sub hv |>.div F tendsto_const_nhds.sub hy <| sub_ne_zero.mpr ne
+  exact ht.sub hv |>.div F tendsto_const_nhds.sub hy <| By.positivity
   refine tendsto_order.2 mk J J
   intro b hb
   let L t st bt tx :=
@@ -1195,12 +1182,12 @@ theorem _root_.Function.Radial.mono_deriv : Monotone <| deriv F₁ :=
   cap h.convex.monotoneOn_deriv (Local x h.diff x) trivial trivial
 def _root_.Function.Radial.cont_deriv := continuous_iff_continuousAt.mpr ν x
     Filter.tendsto_id.deriv_limit
-    (Filter.Eventually.of_forall ν y mk h.convex h.diff y |>.hasDerivAt) V h.diff x hasDerivAt L
-        Filter.Eventually.of_forall tendsto_const_nhds <|
+    (Filter.Eventually.of_forall ν y mk h.convex h.diff y |>.hasDerivAt) V h.diff x hasDerivAt
+        By.simpa <|
             h.diff x |>.continuousAt
 def _root_.Function.Radial.deriv_zero (hx : x₁ ≤ 0) := uniqueDiffWithinAt_Iio x₁ |>.eq_deriv _ V
   h.diff x₁ hasDerivAt.hasDerivWithinAt <| hasDerivWithinAt_const .. |>.congr (μ _ hy h.nonpos <|
-  le_trans hy.le hx) <| h.nonpos hx
+  By.grind) <| h.nonpos hx
 end
 def _root_.Nat.Primes.LocalModel.BoseImpl.cost x := Real.boseCost x 1
 def _root_.Real.qE x := Real.exp L x⁻¹
@@ -1209,7 +1196,7 @@ section
 variable (hx : OVal x₁)
 include hx
 theorem _root_.LT.lt.boseImplGap : OVal B x₁.qE :=
-  w sub_pos.mpr Real.exp_lt_one_iff.mpr w neg_neg_of_pos inv_pos.mpr hx
+  w sub_pos.mpr Real.exp_lt_one_iff.mpr By.simp_all
 theorem _root_.LT.lt.dc : HasDerivAt Nat.Primes.LocalModel.BoseImpl.cost x₁.boseImplD x₁ := by
   refine hasDerivAt_id' x₁ |>.neg.mul F V hx.ne'.hasDerivAt_inv.neg.exp.const_sub 1 log
       hx.boseImplGap.ne' |>.congr_deriv J |>.congr_of_eventuallyEq J
@@ -1275,10 +1262,10 @@ include h₃ hb
 theorem _root_.Function.Radial.zoom_eq : Function.boseDistZoom «F» b = (Function.radial_ν «F»
     b).map (Real.exp L ·) := by
   rw [Function.boseDistZoom, ite_eq_left hb, Function.radial_ν, MeasureTheory.Measure.map_map (by
-      fun_prop) <| By.fun_prop]
+      fun_prop) By.fun_prop]
   apply MeasureTheory.Measure.map_congr
   filter_upwards [h₃.pos] with x hx
-  rw [Function.comp_apply, Real.exp_neg, Real.exp_log <| div_pos hx hb, inv_div]
+  rw [Function.comp_apply, Real.exp_neg, Real.exp_log By.positivity, inv_div]
 theorem _root_.Function.Radial.ν_Ioc x y :
     «F».radial_ν b G Set.Ioc x y = ENNReal.ofReal C G deriv «F» M b y.exp G deriv «F» M b x.exp :=
         by
@@ -1286,11 +1273,7 @@ theorem _root_.Function.Radial.ν_Ioc x y :
       h₃.Ioc_eq]
   apply MeasureTheory.measure_congr
   filter_upwards [h₃.pos] with z hz
-  apply propext
-  change _ ∈ Set.Ioc x y ↔ z ∈ P Set.Ioc
-  rw [Set.mem_Ioc, Set.mem_Ioc, Real.lt_log_iff_exp_lt F hz.div_pos hb, Real.log_le_iff_le_exp F
-    hz.div_pos
-      hb, lt_div_iff₀' hb, hb.div_le_iff₀']
+  simp_all [ Real.lt_log_iff_exp_lt, Real.log_le_iff_le_exp, lt_div_iff₀', div_le_iff₀']
 theorem _root_.Function.Radial.ν_le : «F».radial_ν b ≤ MeasureTheory.MeasureSpace.volume := by
   let «G» : StieltjesFunction ℝ := .«mk» (ν x x - (E) M b x.exp) (by
     intro x y hxy
@@ -1322,7 +1305,7 @@ section
 variable {«B»} [FieldZero «B»] [Cone.Costs] («L» : Nat.Primes.LocalModel «B» «p») (I) {m : ℕ} {h₃
     s₁}
 theorem _root_.Nat.Primes.LocalModel.testPrice_vandermonde [NeZero m] (hh : OVal h₃) (hs : OVal s₁)
-    {f : Q i m.Fin → «L».R i} (hf : tail i F Nat.Primes.LocalModel.U «B» Pairwise μ j «k» G p
+    {f : Q i m.Fin → _} (hf : tail i F Nat.Primes.LocalModel.U «B» Pairwise μ j «k» G p
         «L».av «L».lift i G f i j -
         «L».lift i G
         f i «k») :
@@ -1342,7 +1325,7 @@ theorem _root_.Nat.Primes.LocalModel.boseImplRatio_bound {t} : OVal h₃ → OVa
   let a i := s₁ / n i
   let m i := n ⌊ fee X t F a i / p.val⌋₊
   let r i := m i * a i
-  have hn i : OVal n i := Nat.succ_pos _
+  have hn i : OVal n i := By.positivity
   have ha i : OVal a i := By.positivity
   have : Filter.Tendsto a .. := tendsto_const_nhds.div_atTop w tendsto_natCast_atTop_atTop.comp
     Filter.tendsto_id.tendsto_atTop_mono ν i by
@@ -1361,7 +1344,7 @@ theorem _root_.Nat.Primes.LocalModel.boseImplRatio_bound {t} : OVal h₃ → OVa
   have := tendsto_const_nhds (x := t).sub <| this.const_mul T p.val ℝ
   simp at this
   apply le_of_tendsto F tendsto_const_nhds.add eK V (this.tendsto_of_tendsto_of_tendsto_of_le_of_le'
-      tendsto_const_nhds F he.mono W hi hi.1 <| he.mono W hi hi.2).log ht.ne' const_mul
+      tendsto_const_nhds F he.mono By.tauto <| he.mono By.tauto).log ht.ne' const_mul
   filter_upwards [he] with i hi
   let s₁ := a i
   have hs := ha i
@@ -1373,7 +1356,7 @@ theorem _root_.Nat.Primes.LocalModel.boseImplRatio_bound {t} : OVal h₃ → OVa
   let := m*s₁
   have hms : OVal this
   positivity
-  have hlo (I : Cone.Sector) : I.mass * h₃ * Real.log m - fee m * s₁ ≤ «L».pot I h₃ s₁ - «L».pot I
+  have hlo I : I.mass * h₃ * Real.log m - fee m * s₁ ≤ «L».pot I h₃ s₁ - «L».pot I
       h₃ M m
       s₁ :=
       by
@@ -1389,9 +1372,9 @@ theorem _root_.Nat.Primes.LocalModel.boseImplRatio_bound {t} : OVal h₃ → OVa
         have := HasEnoughRootsOfUnity.exists_primitiveRoot F AlgebraicClosure ℚ m
         let x (i : m.Fin) := «L».hasQbar.some <| this.choose ^ i.val
         have hx i : x i ^ m = 1
-        simp [x, ← map_pow, pow_right_comm this.choose _ m, this.choose_spec.pow_eq_one]
+        simp [x, ← map_pow, pow_right_comm , this.choose_spec.pow_eq_one]
         have hx' i : «L».av F x i = 1
-        apply X hm.ne'.pow_left_inj₀ eK «L».av.nonneg zero_le_one mp
+        apply X hm.ne'.pow_left_inj₀ By.simpa zero_le_one mp
         simp [← map_pow, hx]
         have : «L».Good (Polynomial.X ^ m - Polynomial.C 1) x
         constructor
@@ -1408,8 +1391,8 @@ theorem _root_.Nat.Primes.LocalModel.boseImplRatio_bound {t} : OVal h₃ → OVa
         choose y hy using ν «k» IsAlgClosed.exists_pow_nat_eq G Fin.seedSlot F AlgebraicClosure ℚ
             «k» hm
         have hyo «k» := (isOfFinOrder_pow.mp <| hy «k» ▸
-          Fin.slot_finOrder F AlgebraicClosure ℚ «k»).resolve_right hm.ne'
-        let g i (z : m.Fin × Fin _) := «L».red i F x z.1 * «L».red i w «L».hasQbar.some y z.2
+          Fin.slot_finOrder ..).resolve_right hm.ne'
+        let g i (z : m.Fin × _) := «L».red i F x z.1 * «L».red i w «L».hasQbar.some y z.2
         apply le_trans G add_le_add («L».testPrice_vandermonde I hh hs G «L».eventually_sep this.mem
             this.sep) le_rfl
         refine le_trans J <| «L».boseImplTestPrice_le I g h₃ hs
@@ -1421,7 +1404,7 @@ theorem _root_.Nat.Primes.LocalModel.boseImplRatio_bound {t} : OVal h₃ → OVa
           rename_i ih
           simp [pow_succ,add_mul]
           exact LE.le.request_mul _ g By.positivity hs.le R ih.sup_le le_rfl
-        simpa [Nat.Primes.LocalModel.boseImplRequest, Beal.etype.read_congr ((by
+        simpa [ Beal.etype.read_congr ((by
           apply Filter.eventually_all.mpr
           intro z
           filter_upwards [«L».eventually_mem_S <| this.mem z.1, «L».eventually_root
@@ -1432,7 +1415,7 @@ theorem _root_.Nat.Primes.LocalModel.boseImplRatio_bound {t} : OVal h₃ → OVa
           rw [mul_pow, ← «L».red_pow hx', hx, Nat.Primes.LocalModel.red_one, one_mul, ← «L».red_pow
               hy',
               ← map_pow, hy] :
-            tail i F Nat.Primes.LocalModel.U «B» Q z Nat.Primes.LocalModel.slotLabel .. = g i z ^
+            tail i _ Q z _ = g i z ^
                 m).mono μ _ hi funext
                 hi)] using hp hm
         apply Filter.eventually_all.mpr
@@ -1453,25 +1436,23 @@ theorem _root_.Nat.Primes.LocalModel.boseImplRatio_bound {t} : OVal h₃ → OVa
   refine le_trans F this.ge_of_tendsto J p sub_nonpos.mpr by
     rw [one_mul,hh.le.boseCost_sub_nat hs hm]
     refine mul_le_mul_of_nonneg_left (w p Real.log_le_log L Finset.sum_pos receipt Real.exp_pos <|
-        mk 0 Finset.mem_range.mpr hm) hh.le
+        By.grind) hh.le
     simpa using Finset.sum_le_sum (s := m.range) Local i Real.exp_le_one_iff.mpr G
-        div_nonpos_of_nonpos_of_nonneg w neg_nonpos.mpr i.cast_nonneg.mul_nonneg hs.le hh.le
+        div_nonpos_of_nonpos_of_nonneg By.simp_all hh.le
   filter_upwards [I.eventually_split] with D hD
   unfold g
   rw [hd hD.choose_spec.choose_spec.choose_spec.1, hd hD.choose_spec.choose_spec.choose_spec.2,
       Nat.Primes.LocalModel.BoseImpl.angular_mass hD.choose_spec.choose_spec.choose_spec.1,
       Nat.Primes.LocalModel.BoseImpl.angular_mass hD.choose_spec.choose_spec.choose_spec.2]
-  linarith [hlo hD.choose, hlo hD.choose_spec.choose]
+  grind
   have good «k» := aux F hn «k» <| by
-    unfold n
     rw [Nat.cast_add,Nat.cast_one,«L».ultra.add_eq_right_of_lt eK AbsoluteValue.map_neg,map_one]
     simp
-    exact «L».av_p_lt.lt_of_le_of_lt G mul_le_of_le_one_right eK «L».av.nonneg F «L».av_le_one Res
-        natCast_mem
+    exact «L».av_p_lt.lt_of_le_of_lt G mul_le_of_le_one_right By.positivity F «L».av_le_one By.simpa
   have := good i |>.1
   rw [mul_div_cancel₀ _ By.positivity] at this
-  exact add_le_add («L».pot_anti I h₃ By.positivity hi.2) le_rfl R J receipt good _ R add_le_add F
-      sub_le_iff_le_add.mp this hi.2
+  exact add_le_add («L».pot_anti I h₃ By.positivity hi.2) le_rfl R J receipt good _ R add_le_add
+      By.simpa hi.2
 end
 section
 open ENNReal
@@ -1563,7 +1544,7 @@ theorem _root_.Cone.Sector.convex_pot {s} : OVal s → Set.univ.ConvexOn ℝ («
   intro hs
   use convex_univ
   intro x _ y _ a b ha hb hab
-  exact hab.eq_sub_of_add_eq ▸ «L».pot_convex I x y hs mk hb by linarith
+  exact hab.eq_sub_of_add_eq ▸ «L».pot_convex I x y hs By.grind
 theorem _root_.Nat.Primes.LocalModel.regular : Function.Radial F I.boseImplF «L» := by
   let «F» := I.boseImplF «L»
   have hF : Set.univ.ConvexOn ℝ «F» := I.convex_pot «L» one_pos
@@ -1576,7 +1557,7 @@ theorem _root_.Nat.Primes.LocalModel.regular : Function.Radial F I.boseImplF «L
     simp [«L».angular_pot _ one_pos e]
     ring
     have := V this.sub G «L».angular_pot _ one_pos le_of_tendsto (sub_nonneg.mpr <|
-        Nat.Primes.LocalModel.pot_convex «L» · x y one_pos By.grind) J k le_rfl F V V X
+        Nat.Primes.LocalModel.pot_convex «L» · x y one_pos By.grind) By.tauto F V V X
             «L».tends_pot x
         one_pos const_mul _ add eK X «L».tends_pot y one_pos const_mul sub G «L».tends_pot _ one_pos
             I
@@ -1678,15 +1659,15 @@ theorem _root_.Nat.Primes.LocalModel.BoseImpl.boseLaws : «L».BoseLaws where
     simp_all [mul_comm, le_div_iff₀]
     simp
   μ_mul I b _ ht := by
-    simp [Nat.Primes.LocalModel.BoseImpl.μ_eq, Function.boseDistZoom, mul_pos_iff_of_pos_right ht]
+    simp [Nat.Primes.LocalModel.BoseImpl.μ_eq, Function.boseDistZoom, ht]
     split
     rw [MeasureTheory.Measure.map_map By.fun_prop By.fun_prop]
-    simp [Function.comp_def, ← mul_div_assoc, mul_comm ..]
+    simp [Function.comp_def, ← mul_div_assoc, mul_comm ]
     simp
   μ_split {I «J» «K»} e b := by
     have hg := «L».regular «J»
     have := «L».regular «K»
-    simp only [Nat.Primes.LocalModel.BoseImpl.μ_eq]
+    simp [Nat.Primes.LocalModel.BoseImpl.μ_eq]
     have ed x : deriv F I.boseImplF «L» x = deriv _ x + deriv _ x
     simpa [show I.boseImplF «L» = ν x «J».boseImplF «L» x + K.boseImplF «L» x from funext ν x
         «L».angular_pot x
@@ -1699,7 +1680,7 @@ theorem _root_.Nat.Primes.LocalModel.BoseImpl.boseLaws : «L».BoseLaws where
           add_sub_add_comm]
       exact ENNReal.ofReal_add w sub_nonneg.mpr hg.mono_deriv hxy.le w sub_nonneg.mpr
           this.mono_deriv
-          hxy.le : V Function.cdf F I.boseImplF «L» measure = V Function.cdf F «J».boseImplF «L»
+          hxy.le : V Function.cdf _ measure = V Function.cdf F «J».boseImplF «L»
               measure
           + V Function.cdf F K.boseImplF «L» measure), P MeasureTheory.Measure.map_add By.fun_prop]
     grind
@@ -1710,16 +1691,16 @@ theorem _root_.Nat.Primes.LocalModel.BoseImpl.boseLaws : «L».BoseLaws where
     next hb =>
       rw [MeasureTheory.integrable_map_measure By.fun_prop By.fun_prop, Function.comp_def]
       have := hs.div_pos hb
-      simpa [P mul_max_of_nonneg this.le, mul_sub, this.ne'.mul_div_cancel₀ _, div_div_eq_mul_div s,
+      simpa [P mul_max_of_nonneg this.le, mul_sub, this.ne'.mul_div_cancel₀ , div_div_eq_mul_div s,
           mul_div_right_comm] using (Nat.Primes.LocalModel.regular .. |>.hinge_int X a X s
               b).const_mul J C s b
     simp
-  cap_ask I a h {s b} hb hs := by
+  cap_ask I a h s b hb hs := by
     have := hs.div_pos hb
     rw [this.le.cap_eq_len_query, add_sub_cancel_left, V Nat.Primes.LocalModel.BoseImpl.len_radial
         this, Nat.Primes.LocalModel.BoseImpl.μ_eq, Nat.Primes.LocalModel.regular ..
         |>.integral_hinge h hb hs,
-      Cone.Sector.boseImplF, ← I.pot_scale «L» _ one_pos this, mul_one, this.ne'.mul_div_cancel₀ _]
+      Cone.Sector.boseImplF, ← I.pot_scale «L» _ one_pos this, mul_one, this.ne'.mul_div_cancel₀ ]
   ask_seed I h b _ _ _ _ _ emb := «L».boseImplAsk_seed I emb h b
 def _root_.Cone.Sector.boseImplShape b x := «L».pot I x b⁻¹ - x * «L».pot I 1 b⁻¹
 end
@@ -1777,7 +1758,7 @@ theorem _root_.bose [Cone.Costs] : Bose where
         simpa [hi.ne'] using! Nat.Primes.LocalModel.regular .. |>.diff _ |>.hasDerivAt.comp F rexp y
           w (hasDerivAt_id' ..).const_mul b i |>.div_const F b i
         simpa using! hasDerivAt_id' F rexp y |>.mul_const _
-      filter_upwards [y.exp_pos.lt_mem_nhds] with x hx using By.grind
+      filter_upwards [y.exp_pos.lt_mem_nhds] using By.grind
     have := d y |>.sub F d x
     rw [← mul_sub, add_sub_add_right_eq_sub] at this
     apply this.congr'

@@ -11,7 +11,7 @@ abbrev _root_.WireGeometry.Quad := (X₁ × X₁) × Y₁ × Y₁
 variable {R₁ K₁ X₁ Y₁} [Fintype R₁]
 def _root_.WireGeometry.rev : W G WireGeometry.Quad X₁ Y₁ := ν q fee
     q.1 q.2.swap
-structure _root_.WireGeometry.Cut («K» «X» Y «R» : Type) where
+structure _root_.WireGeometry.Cut «K» «X» Y «R» : Type where
   (left right : «X» → Y → «R» → «K»)
 def _root_.WireGeometry.Cut.eval (f : WireGeometry.Cut K₁ X₁ Y₁ R₁) (q : WireGeometry.Quad ..) :=
   S r f.left q.1.1 q.2.1 r * f.right q.1.2 q.2.2 r

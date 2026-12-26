@@ -33,15 +33,15 @@ lemma _root_.Ultrafilter.Series.World.RealizesRow.of_linearCombination {ι : Typ
   rw [max_eq_right w V lt_max_iff.mp h resolve_left lt_irrefl _,
     map_mul, Real.log_mul F v.abv.pos this.1 F v.abv.pos this.2]
   field_simp
-  linarith [hle i this.2 r hD]
+  grind
   simp [V D.lid_of_notMem hD] at h
 lemma _root_.AlgEquiv.of_taps (σ : μ) (hy : X «k» W W.HasTapMod c t 0 y) (h : κ = 0 ∨ Q i F w v.abv
     χ i) : «W».RealizesRow c D t χ <| σ • y := by
   apply Ultrafilter.Series.World.RealizesRow.of_linearCombination _ χ _ (k D.window_up ..) (ν i
-      FinPlace.ScaledModel.RealizesProfile.up_of_exact w σ.tapped_conj hy i _) cap rfl
+      FinPlace.ScaledModel.RealizesProfile.up_of_exact w σ.tapped_conj hy i _) By.tauto
   intro i _ r hr
   rw [P D.up_of_mem hr]
-  refine add_le_of_nonpos_right J R mul_le_mul_of_nonneg_right Res le_max_right F D.pos.le.trans
+  refine add_le_of_nonpos_right J R mul_le_mul_of_nonneg_right By.simp F D.pos.le.trans
       hr.1
   apply h.elim _ («L».nonneg.mul_nonpos_of_nonneg_of_nonpos <| Real.log_nonpos eK v.abv.nonneg <|
       · i)

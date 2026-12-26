@@ -32,38 +32,38 @@ theorem _root_.FinPlace.ScaledModel.SweepPack.tags_valid [L₁.WindowLaws] (hs :
     simp_all
     refine Ultrafilter.Series.Read.UB.bound <| Ultrafilter.Series.Read.UB.mono («S» := X
         s.P.markers s.slots s.base read L₁) J le_rfl J
-    simp only [he, Cone.Env.Test.read_sum, Nat.SweepData.markerCost, Finset.mul_sum, map_sum, ←
+    simp [he, Nat.SweepData.markerCost, Finset.mul_sum, ←
         mul_assoc]
     refine Ultrafilter.Series.Read.ub_finset_sup Local a Ultrafilter.Series.Read.ub_finset_sup
         Local j J
     let := s.top - s.base
     rw [s.P.read_marker, s.P.read_marker, (by
-      simp [ mul_assoc] : 2 * q * s.P.angle.ω * V s.P.angle.leaf F s.band j len *
+      simp [ mul_assoc] : _ *
           this = S b ∑ _i : Fin q, V s.P.angle.side b mass * V s.P.angle.leaf F s.band j len *
           this), map_sum]
     apply Ultrafilter.Series.Read.ub_finset_sup
     intro b _
     rw [map_sum]
     exact Ultrafilter.Series.Read.ub_finset_sup Local i s.P.markerWin .. |>.read_ub_top L₁ F
-        sub_nonneg.mpr hs.base_le_top k By.grind
-    refine Ultrafilter.Series.Read.le_iff.mpr J P hx s.P.sees_markers_iff.mpr mk hx.assigns k
+        sub_nonneg.mpr hs.base_le_top By.grind
+    refine J P hx s.P.sees_markers_iff.mpr mk hx.assigns k
         cap hx.mono <| by
         rw [s.P.read_marker]
         refine Finset.sup_le Local b Finset.sup_le μ i
-        refine (s.P.markerWin ..).read_le_tap_top L₁ (μ _ _
-            by simp : Q t _ → s.base + 0 / t ≤ s.base) R Ultrafilter.Series.Read.le_iff.mpr names
+        refine (s.P.markerWin ..).read_le_tap_top L₁ (
+            by simp : Q t _ → _ ≤ s.base) R Ultrafilter.Series.Read.le_iff.mpr names
                 «W» x hx J
         unfold Nat.SweepData.basal at hx
         rw [Ultrafilter.Series.World.sees_tap] at hx ⊢
         use hx.1
-        exact hx.2.map _ : s.P.markers .. |>.read L₁ |>.Bound F s.basal L₁.series
-      <| Ultrafilter.asymptoticConst L₁.U s.markerCost)
-  supply {«W» x} hx {a j} ha _ hd i := r.supply _ (s.P.feeds_out x a G le_trans By.simp_all (hs.top ▸ By.rates : 4 * g.r 12000 ≤ s.top) (s.P.sees_markers.mp hx |>.2 a _ <| by
+        exact hx.2.map _ : s.P.markers .. |>.read L₁ |>.Bound ..)
+  supply «W» x hx {a j} ha _ hd i := r.supply _ (s.P.feeds_out x a G le_trans By.simp_all (hs.top ▸
+      By.rates : 4 * g.r 12000 ≤ s.top) (s.P.sees_markers.mp hx |>.2 a _ <| by
       rw [hs.slots, ← Finset.sum_filter]
       exact Multiset.mem_sum.mpr By.tauto) i) F hs.slot_le j F hs.base_nonneg.trans hd.1 hd.2
   joint := ν a by
     let b := V s.labels a map hs.slotEmb
-    have := r.joint v.sweepDataTile.play eK Nat.ModO.modO_rep (by
+    have := r.joint v.sweepDataTile.play By.norm_num (by
       intro i hi
       obtain ⟨j, _, rfl⟩ := Finset.mem_map.mp hi
       exact hs.slot_le j) (by
@@ -78,9 +78,7 @@ theorem _root_.FinPlace.ScaledModel.SweepPack.tags_valid [L₁.WindowLaws] (hs :
       cases hj
       cases hk
       grind : (b : Set <| Slot «K»).Pairwise _) hs.base_nonneg hs.base.2
-    simp only [b, Finset.sup_map, Finset.sum_map, Angle.cut_J, Angle.mass_mid, mul_assoc] at this
-    simp [← Finset.sum_mul, ← Finset.mul_sum, mul_assoc]
-    assumption
+    simpa [b, mul_assoc, Finset.sum_mul, Finset.mul_sum]
   ceil j _ hd := r.ceil _ F hs.slot_le j F hs.base_nonneg.trans hd.1 hd.2
   stable j _ hd a := r.stable _ a F hs.slot_le j F hs.base_nonneg.trans hd.1 hd.2
   defect j d hd := by
@@ -95,8 +93,8 @@ theorem _root_.Ultrafilter.Series.noiseBound {v} (hs : s.Valid g) (hp :
         12000 * «R» * Real.exp X J M d 4 where
   taps h i a := by
     rw [Nat.SweepData.noisy, Ultrafilter.Series.World.sees_finset_sup] at h
-    let V ha := Ultrafilter.Series.World.sees_finset_sup.mp G h.2 i eK Finset.mem_univ
-    exact Cone.Env.Typed.sees_tapMod Res s.context_typed G ha a eK Finset.mem_univ |>.2
+    let V ha := Ultrafilter.Series.World.sees_finset_sup.mp G h.2 i By.norm_num
+    exact Cone.Env.Typed.sees_tapMod Res s.context_typed G ha a By.simpa |>.2
   bound := by
     let := d * g.r 12000 * «R» * Real.exp (-d/4)
     rw [(by
@@ -121,14 +119,13 @@ theorem _root_.Ultrafilter.Series.noiseBound {v} (hs : s.Valid g) (hp :
     let  := hs.width a
     grind [Real.exp_pos]
     intro σ a x
-    refine le_trans ?_ w Real.exp_le_exp.mpr le_rfl.add_le_add hd
+    refine le_trans ? _ w Real.exp_le_exp.mpr le_rfl.add_le_add hd
     set «M» := 2 * V s.P.leaf a width + g.r 10
-    unfold Nat.SweepData.mix
     erw [map_add σ, ← add_assoc]
     refine norm_add_le .. K trans (add_le_add (hs.tame a |>.output ..)
       <| hp.small .. K trans Real.exp_le_exp.mpr (by
-      linarith [w hs.width a, g.r_pos 490000, g.r_pos 10] : g.r _ ≤ «M»)).trans J
-    rw [Real.exp_add «M» 1]
+      linarith [w hs.width a, g.r_pos 490000, g.r_pos 10] : _ ≤ «M»)).trans J
+    rw [Real.exp_add «M» ]
     nlinarith [Real.add_one_le_exp 1,Real.exp_pos «M»]
 variable {s₁ : Nat.SweepData «K» q A «J»} (n) (t : s₁.Tags «L») {«L»}
 def _root_.Nat.SweepData.Tags.initial :=

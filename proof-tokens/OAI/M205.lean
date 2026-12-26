@@ -53,8 +53,8 @@ lemma _root_.LE.le.dvd_of_untilt {y} : S y.untilt ≤ S «u».untilt → «u» �
   use mk z E i, Perfection.extMonoid hz
   apply mul_left_cancel₀ (a := this i «u») ν e by
     apply hx
-    rw [← pow i, e, zero_pow eK p.prop.ne_zero.pow_ne_zero]
-  rw [← hz, ← Perfection.coeffMonoidHom_pow_p' .., ← mul_pow, ← hz,
+    rw [← pow , e, zero_pow eK p.prop.ne_zero.pow_ne_zero]
+  rw [← hz, ← Perfection.coeffMonoidHom_pow_p' , ← mul_pow, ← hz,
       Perfection.coeffMonoidHom_pow_p']
 local notation "μ" => ℂ_[«p»]
 lemma _root_.Jets.WittBuild.surj_untilt z : ∃ x : p.wittBuildB, x.untilt = z := by
@@ -75,7 +75,7 @@ lemma _root_.Jets.WittBuild.surj_untilt z : ∃ x : p.wittBuildB, x.untilt = z :
 def _root_.Nat.Primes.wittBuild_θ «p» : Nat.Primes.wittBuildW «p» →+* ℂ_[«p»] := Algebra.algebraMap
     .. |>.comp Res WittVector.fontaineTheta
 lemma _root_.Nat.Primes.wittBuildB.θ_t x : p.wittBuild_θ G WittVector.teichmuller «p» x =
-    x.untilt := congrArg Subtype.val <| WittVector.fontaineTheta_teichmuller x
+    x.untilt := congrArg Subtype.val <| By.simp
 lemma _root_.Nat.Primes.wittBuildW.wittBuildDiff x : ‖p.wittBuild_θ x - V WittVector.constantCoeff x
     untilt‖ ≤ S T p.val μ := «Local».dvd_iff_norm_le.mp (by
     simp [← Ideal.Quotient.eq_zero_iff_dvd,
@@ -202,10 +202,9 @@ lemma _root_.RingHom.dual_surj [IsDomain «K»] (f: «K» →+* ι) «u»: Funct
     rw [h, map_zero, LinearMap.id_apply, eq_comm, Ideal.toCotangent_eq_zero] at this
     change «u» ∈ _ at this
     rw [(Ideal.ext ν x ker x R Ideal.mem_span_singleton.symm: RingHom.ker Res Algebra.algebraMap
-        = Ideal.span _),Ideal.span_singleton_pow,Ideal.mem_span_singleton] at this
+        = _),Ideal.span_singleton_pow,Ideal.mem_span_singleton] at this
     simpa [ker «u» |>.mpr dvd_rfl] using congrArg f (hu.mul_left_cancel₀ <| by
-     rw [mul_one, ←
-      mul_assoc, ← sq, ← this.choose_spec] : 1 = «u» * this.choose) : T 1 ι ⊗ₜ[«K»]
+     grind : 1 = «u» * this.choose) : T 1 ι ⊗ₜ[«K»]
           KaehlerDifferential.D ℤ «K» «u» ≠ 0)
   let d x := this.choose <| 1 ⊗ₜ[«K»] KaehlerDifferential.D ℤ «K» x
   refine receipt {
@@ -277,7 +276,7 @@ lemma _root_.Nat.Primes.Fontaine.jet_spec : TrivSqZeroExt.fst F F.jet x₁ = x�
   rw [F.fst_dual, F.bracket_spec h]
   exact receipt rfl _ receipt (F.bracket_mem x₁) _ mk F.T.one_mem by simp
   rename_i h
-  have := F.bracket_spec <| by rw [norm_inv]; exact inv_le_one_of_one_le₀ V not_le.mp h le
+  have := F.bracket_spec <| by rw [norm_inv]; exact inv_le_one_of_one_le₀ By.linarith
   rw [TrivSqZeroExt.fst_inv, F.fst_dual, this, inv_inv]
   have : F.θ _ ≠ 0
   apply this ▸ inv_ne_zero
@@ -289,9 +288,7 @@ lemma _root_.Nat.Primes.Fontaine.jet_spec : TrivSqZeroExt.fst F F.jet x₁ = x�
 def _root_.Nat.Primes.Fontaine.D x := TrivSqZeroExt.snd <| F.jet x
 lemma _root_.Nat.Primes.Fontaine.D_of {x} : F S x → TrivSqZeroExt.snd w F.dual F.bracket x = F.D
     x := by
-  intro hx
-  rw [Nat.Primes.Fontaine.D, Nat.Primes.Fontaine.jet, ite_eq_left
-  hx]
+  simp_all [Nat.Primes.Fontaine.D, Nat.Primes.Fontaine.jet]
 @[simp] lemma _root_.Nat.Primes.Fontaine.D_zero : K F.D 0 := by rw [← F.D_of By.simp]; simp
 lemma _root_.Nat.Primes.Fontaine.range_bound {x} : x ∈ F.dual.range → x.fst = 0 → F S x.snd := by
   rintro ⟨a,rfl⟩ h0
@@ -387,7 +384,7 @@ theorem _root_.Nat.Primes.Budget.Strip.On.ceil_tilt {v} : Z v → (J Local r D�
   by_cases hr : r ∈ D₁
   swap
   exact w hg.of_le g.tilt_le κ hr R hv
-  exact Nat.Primes.Budget.Strip.tilt_apply g ht F D₁.mem_pos hr ▸ by simp_all
+  exact Nat.Primes.Budget.Strip.tilt_apply g ht By.omega ▸ by simp_all
 end
 end
 def _root_.Nat.Primes.ample : Filter <| Nat.Primes.Budget «p» := .comap (ν b fee b.energy fee
@@ -413,59 +410,55 @@ theorem _root_.Nat.Primes.designEventually p₁ D₁ f {A «Z»} (hA : f.w/2 ≤
   filter_upwards [Jets.ample_energy .., Jets.ample_energy .. |>.mono k pos.rect_flat (D := D₁),
       Jets.ample_energy .. |>.mono k hlo.rect_flat (D := D₁)] with b he ht hfree
   let hot r := U + 2*«Z»/r
-  have peak {r} hr : U ≤ hot r := le_add_of_nonneg_right F hc.div_nonneg V D₁.mem_pos hr le
+  have peak r hr : U ≤ hot r := le_add_of_nonneg_right F hc.div_nonneg V D₁.mem_pos hr le
   have create φ (hm : Measurable φ) (hn : J Local r D₁ Z φ r)
       (hle : J Local r D₁ φ r ≤ hot r) : ∃ g : b.Strip, g.On D₁ ∧ J Local r D₁ g r = φ r := by
     have he : J Local r D₁ r * φ r ≤ b.energy := by
       intro r hr
       have := D₁.mem_pos hr
       refine mul_le_mul_of_nonneg_left G hle r hr this.le R le_trans J he
-      rw [mul_add, this.ne'.mul_div_cancel₀ _]
+      rw [mul_add, this.ne'.mul_div_cancel₀ ]
       exact add_le_add F hr.2.le.mul_le_mul_of_nonneg_right pos le_rfl
     let := (D₁ : Set ℝ).indicator φ
     have inD {r} hr : this r = φ r := Set.indicator_of_mem hr _
     have outD {r} hr : this r = 0 := Set.indicator_of_notMem hr _
-    use ⟨this, J, J, ν hr outD ν hd D₁.mem_pos hd |>.not_ge hr⟩, k outD, k inD
+    use ⟨this, J, J, ν hr outD ν hd D₁.mem_pos hd |>.not_ge hr⟩, By.tauto, By.omega
     refine D₁.isBand.window F hm.indicator D₁.measurableSet By.tauto (by
         simp_all) J C b.energy D₁.lo J
     intro r hr
     rw [inD hr, D₁.pos.le_div_iff₀']
-    exact hr.1.mul_le_mul_of_nonneg_right G hn r hr R he r hr
+    exact hr.1.mul_le_mul_of_nonneg_right By.tauto R By.tauto
     intro r _
     by_cases hr : r ∈ D₁
     simp_all
     simpa [outD hr] using b.pos.le
   have vg := create hot By.fun_prop
-    By.grind cap le_rfl
+    By.grind By.norm_num
   let first r := hi + «Z»/r
   have gap {r} (hr : r ∈ D₁) : first r ≤ hot r - «B»/r
   have := D₁.pos.div_le_div_of_nonneg_left hB hr.1
   grind
-  have first_le {r} hr : first r ≤ hot r := gap hr R sub_le_self _ w hB.div_nonneg D₁.mem_pos hr
+  have first_le r hr : _ ≤ hot r := gap hr R sub_le_self _ w hB.div_nonneg D₁.mem_pos hr
   have vh := create first By.fun_prop
-    μ _ hr by
-      have := D₁.mem_pos hr
-      positivity
-    k first_le
+    By.grind
+    By.omega
   let ask r := Max.max lo <| hi - f.c/r
-  have fc {r} hr : Z f.c/r := f.c_nonneg.div_nonneg V D₁.mem_pos hr le
+  have fc r hr : Z f.c/r := f.c_nonneg.div_nonneg V D₁.mem_pos hr le
   let mk «u» vu := create ask By.fun_prop By.grind By.grind
   let last r := ask r + «Z»/r + f.density r
-  have ok {r} (hr : r ∈ D₁) : Z last r ∧ last r ≤ first r ∧ last r ≤ lo + B «Z» f.c/r ∧
+  have ok r (hr : r ∈ D₁) : Z last r ∧ last r ≤ first r ∧ last r ≤ lo + B «Z» f.c/r ∧
       last r ≤ ask r + B «Z» f.d/r
   simp [last, Spectral.Flag.density, mul_div_assoc, add_div]
   have := hd.div_nonneg V D₁.mem_pos hr le
-  rw [add_div] at this
   grind
   let mk «k» vk := create last (by
     unfold last Spectral.Flag.density
-    fun_prop) (μ _ hr ok
-      hr) By.grind
+    fun_prop) By.grind By.grind
   have := hz.add_nonneg f.c_nonneg
-  refine .intro ⟨vg.choose, vh.choose, «k», «u», _, mk vg.choose_spec.1 J, J, J, J, J, hfree.ceil,
+  refine ⟨vg.choose, vh.choose, «k», «u», _, mk vg.choose_spec.1 J, J, J, J, J, hfree.ceil,
       J, J, J, J, J⟩
   intro r hr
-  exact vg.choose_spec.2 _ hr ▸ V D₁.pos.div_le_iff₀'.mp hU trans W hr.1.mul_le_mul F peak hr pos F
+  exact vg.choose_spec.2 _ hr ▸ V D₁.pos.div_le_iff₀'.mp hU trans W hr.1.mul_le_mul By.tauto pos F
       D₁.mem_pos hr
   apply ht.onBand.le
   intro r hr
@@ -479,10 +472,10 @@ theorem _root_.Nat.Primes.designEventually p₁ D₁ f {A «Z»} (hA : f.w/2 ≤
   grind
   apply hfree.onBand.le
   grind [hfree.of_mem]
-  exact vh.choose_spec.1.ceil_tilt hz hhi μ _ hr vh.choose_spec.2 _ hr
+  exact vh.choose_spec.1.ceil_tilt hz hhi By.grind
   apply vh.choose_spec.1.tilt_le this
   grind
-  exact vk.1.ceil_tilt this hlo μ _ hr vk.2 _ hr R ok hr
+  exact vk.1.ceil_tilt this hlo By.grind
   apply vk.1.tilt_le hd
   grind
   let «w» := b.stripRect D₁ lo
@@ -508,8 +501,8 @@ theorem _root_.Nat.Primes.designEventually p₁ D₁ f {A «Z»} (hA : f.w/2 ≤
       change _ = f.density r
       grind]
   erw [V ha.add hc integral_sub V h₂.add h₃ integrableOn, ha.integral_add hc,
-      MeasureTheory.setIntegral_const, D₁.logHaar_real, smul_eq_mul,
-      MeasureTheory.integral_const_mul, D₁.integral_inv, mul_comm D₁.len, sub_sub_cancel]
+      MeasureTheory.setIntegral_const, D₁.logHaar_real,
+      MeasureTheory.integral_const_mul, D₁.integral_inv, mul_comm , sub_sub_cancel]
   rfl
 end
 open NumberField
@@ -669,7 +662,7 @@ theorem _root_.Spectral.Input.eventually_active j x hx : tail t Filter.atTop tai
   filter_upwards [Jets.ample_energy .. |>.mono k ht.rect_flat] with b hf
   use hf, ν i mk hf.onBand μ r hr J
   rw [hf.of_mem hr]
-  exact D.pos.div_le_iff₀'.mp F this i R hr.1.mul_le_mul_of_nonneg_right ht
+  exact D.pos.div_le_iff₀'.mp By.tauto R hr.1.mul_le_mul_of_nonneg_right ht
 variable («T» : «L».Frame «P» b) {s}
 def _root_.Ultrafilter.Series.Frame.entry (i : s.Rows) «k» : (s.Rows → b.alphabet «K») →+ T.X «k» :=
   T.lit «k» K comp Pi.evalAddMonoidHom _ i
@@ -681,7 +674,7 @@ theorem _root_.Ultrafilter.Series.Frame.cap_mark [IsGalois ℚ «K»] {j g t x h
   intro hj₀ hj
   let : LinearOrder k := IsWellOrder.linearOrder WellOrderingRel
   have : Function.Injective F v.jetsBranch 0 := J P h v.emb_inj G congrArg Prod.snd h
-  have «cap» i := T.cap_joint I (cap Nat.zero_le _) this.injOn hj₀ hj <| a.high i
+  have «cap» i := T.cap_joint I (cap By.positivity) this.injOn hj₀ hj <| a.high i
   have : T.mark s I j g =
     Finset.univ.sup ν i T.joint I j F s.markerGroup i F v.jetsBranch 0 g |>.pull T.lit |>.pull k
     Pi.evalAddMonoidHom _ i
@@ -690,7 +683,7 @@ theorem _root_.Ultrafilter.Series.Frame.cap_mark [IsGalois ℚ «K»] {j g t x h
   simp [Ultrafilter.Series.Frame.mark, Ultrafilter.Series.BProbe.pull_pull,
       Ultrafilter.Series.Frame.joint, Ultrafilter.Series.BProbe.pull_finset_sup,
       Spectral.Input.markerGroup, -Sum.forall]
-  use Local h μ τ e e ▸ h τ, By.tauto
+  use Local h μ τ e e ▸ By.tauto, By.tauto
   rw [this, Ultrafilter.Series.BProbe.cap_tuple]
   simp_rw [T.cap_lit (by
     apply a.flat.onBand.simple
@@ -702,7 +695,7 @@ theorem _root_.Ultrafilter.Series.Frame.cap_mark [IsGalois ℚ «K»] {j g t x h
     Band.width_scale]
   rw [Finset.sum_sub_distrib, ← Finset.mul_sum, ← Finset.sum_mul, (by
     simpa [Spectral.Input.markerGroup, ← Nat.card_eq_fintype_card, IsGalois.card_aut_eq_finrank]
-        using Finset.univ.sum_fiberwise s.slot k T 1 ℝ : S i T X Spectral.Input.markerGroup s i card
+        using Finset.univ.sum_fiberwise s.slot k T 1 ℝ : S i T _
         ℝ = Module.finrank ..),
     ← Finset.mul_sum, ← Finset.mul_sum, Spectral.Input.markerLoss]
   unfold Spectral.Input.collisions
@@ -717,7 +710,7 @@ def _root_.Ultrafilter.Series.Frame.envelope g :=
   T.C.star c.a <| T.joint I 2 Finset.univ (ν σ fee 0 σ) g
 theorem _root_.Ultrafilter.Series.Frame.le_envelope g σ : T.C.star c.a (T.jet I fee 0 σ 2 g) ≤
     T.envelope c I g :=
-  T.C.star_mono _ <| Finset.le_sup (f := ν σ T.jet ..) eK Finset.mem_univ
+  T.C.star_mono _ <| Finset.le_sup (f := ν σ T.jet ..) By.simpa
 end
 variable {I}
 section
@@ -846,7 +839,7 @@ lemma _root_.Nat.Primes.Fontaine.kernel x : F.ev s₁ σ x = 0 ↔ F.eta s₁ σ
   intro
   let c := ∏ τ ∈ Finset.univ.erase σ, F.eta s₁ τ
   have hc : F.xi .. = F.eta .. * c
-  simpa  [F.xi_eq] using V P Finset.mul_prod_erase F Finset.mem_univ σ symm
+  simpa  [F.xi_eq] using V P Finset.mul_prod_erase By.simp symm
   have : F.xi K₁ s₁ ∈ nonZeroDivisors _
   rw [mem_nonZeroDivisors_iff_left, Nat.Primes.Fontaine.xi, Nat.Primes.Fontaine.incl]
   intro x hx
@@ -858,7 +851,7 @@ lemma _root_.Nat.Primes.Fontaine.kernel x : F.ev s₁ σ x = 0 ↔ F.eta s₁ σ
   simp_all
   rw [map_mul,map_prod]
   apply mul_eq_zero_of_right
-  exact Finset.prod_eq_zero (Finset.mem_erase.mpr mk h Finset.mem_univ _) Res F.ev_eta
+  exact Finset.prod_eq_zero By.simpa Res F.ev_eta
   let mk y hy := F.xi_dvd s₁ _ h
   use y, mul_cancel_right_mem_nonZeroDivisors this.2 <| by rw [hy, hc, mul_right_comm]
   rintro ⟨_,rfl⟩
@@ -1095,12 +1088,9 @@ lemma _root_.LT.lt.buildRealized : Ultrafilter.Series.Frame.Realized <|
   let := «Z».buildHigh hκ b hn
   rw [(by
     funext
-    change P P FinPlace.ScaledModel.buildListen _ P P FinPlace.ScaledModel.buildLit = _
-    rw [Jets.Build.lit_modO, Jets.Build.listen_r]
-    rfl : μ j ω FinPlace.ScaledModel.buildListen .. |>.toAddMonoidHom _ =
-      μ j ω V Nat.redMk _ toAddMonoidHom Res z), ← show W.Has (Z.view c .id 0 _) z ↔ W.Has
-          (this.heights c.J g
-      |>.raw.focus c.I 0) μ j ω V Nat.redMk _ toAddMonoidHom Res z by
+    apply Jets.Build.listen_r : μ j ω FinPlace.ScaledModel.buildListen .. |>.toAddMonoidHom _ =
+      μ j ω V Nat.redMk _ toAddMonoidHom Res z), ← show W.Has (Z.view c .id ..) z ↔ W.Has
+          _ _ by
         rw [FinPlace.ScaledModel.view, Cone.up_zero, ← this.pull,
             Ultrafilter.Series.BProbe.raw_pull, ← P
             Cone.Sector.Probe.pull_focus _ c.le, Ultrafilter.Series.World.has_pull, and_iff_right <|
@@ -1124,7 +1114,7 @@ theorem _root_.Jets.FlagOverlap.gets_sup : (tail) («P» ⊔ «Q») x ↔ (tail)
       _ c.le, Ultrafilter.Series.World.has_sup]
 theorem _root_.Jets.FlagOverlap.gets_bot : (tail) ⊥ x ↔ W.Has (Plane.probeMask c.J 0 d.coneUp :
     c.I.Probe
-    «L» «X») x := by
+    ..) x := by
   rw [Ultrafilter.Series.World.Gets, Ultrafilter.Series.BProbe.raw_bot,
       Cone.Sector.Probe.shift_tap, zero_add]; rfl
 theorem _root_.Jets.FlagOverlap.gets_all {α} {«S»: Finset α} {f} : (tail) ⊥ x → (J Local i «S»
@@ -1133,8 +1123,7 @@ theorem _root_.Jets.FlagOverlap.gets_all {α} {«S»: Finset α} {f} : (tail) �
   classical
   induction «S» using Finset.induction_on
   simpa
-  rw [Finset.sup_insert, Jets.FlagOverlap.gets_sup]
-  grind
+  grind [ Jets.FlagOverlap.gets_sup]
 theorem _root_.LE.le.gets_pull (hd : Z d) {f} (hx : (tail) ⊥ x) :
     (tail) F G.pull f x ↔ (tail) «G» μ i «w» f i <| x i «w» := by
   have : J Local r c.J r.temp 0 ≤ r.temp d.coneUp
