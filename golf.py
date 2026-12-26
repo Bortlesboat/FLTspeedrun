@@ -144,8 +144,8 @@ class Worker:
         self.send(m)
         return f
 
-    def tryit(self, i, text, hb=0):
-        return self.ask({"op": "try", "i": i, "text": text, "hb": hb})
+    def tryit(self, i, text, hb=0, ms=0):
+        return self.ask({"op": "try", "i": i, "text": text, "hb": hb, "ms": ms})
 
     def seg(self, i, j, text, hb=0):
         return self.ask({"op": "seg", "i": i, "j": j, "text": text, "hb": hb})

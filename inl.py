@@ -276,7 +276,7 @@ def main():
     pool = ThreadPoolExecutor(int(os.environ.get('GOLF_JOBS', '4')))
 
     def tryit(c, x, y, z, hb):
-        try: return w.tryit(c['i'], c['text'][:x] + z + c['text'][y:], hb).result(120)
+        try: return w.tryit(c['i'], c['text'][:x] + z + c['text'][y:], hb, 60000).result(150)
         except Exception as e: return {'ok': False, 'why': 'stuck'}
 
     def one(item):

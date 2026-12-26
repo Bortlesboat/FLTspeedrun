@@ -111,11 +111,12 @@ def withHeartbeats (st : Command.State) (hb : Nat) : Command.State :=
   | [] => st
 
 /-- Runs all of `text` from the state `st`; the first snapshot, the final state and the messages. -/
-partial def runText (st : Command.State) (text : String) (old? : Option Base) :
+partial def runText (st : Command.State) (text : String) (old? : Option Base) (onStart : BaseIO Unit → BaseIO Unit := fun _ => pure ()) :
     IO (Parser.InputContext × Language.Lean.CommandParsedSnapshot × Command.State × MessageLog) := do
   let ictx := Parser.mkInputContext text "cand"
   let t ← Language.Lean.processCommands ictx {} st (old?.map fun o => (o.ictx, o.snap))
   let first := t.get
+  onStart ((Language.toSnapshotTree first).children.forM (·.cancelRec))
   let rec last (s : Language.Lean.CommandParsedSnapshot) : Command.State :=
     match s.nextCmdSnap? with
     | some n => last n.get
@@ -162,12 +163,12 @@ def argsOf (env : Environment) (ty : Expr) : IO Json := do
 
 def checkText (st : Command.State) (text : String) (old? : Option Base) (hb : Nat)
     (expected : Array ConstantInfo) (proofs : NameSet) (single := false) (allowSorry := false)
-    (env0? : Option Environment := none) : IO Json := do
+    (env0? : Option Environment := none) (onStart : BaseIO Unit → BaseIO Unit := fun _ => pure ()) : IO Json := do
   let t0 ← IO.monoMsNow
   if single then
     if let some e := parseOne st text then
       return Json.mkObj [("ok", false), ("ms", (← IO.monoMsNow) - t0), ("parse", true), ("err", toJson #[e])]
-  let (_, _, fin, log) ← runText (withHeartbeats st hb) text old?
+  let (_, _, fin, log) ← runText (withHeartbeats st hb) text old? onStart
   let errs ← errorsOf log (allowSorry := allowSorry)
   let ms := (← IO.monoMsNow) - t0
   if errs.size > 0 then
@@ -320,13 +321,13 @@ def runSeq (gs : List MVarId) (stx : Syntax) : MetaM (List MVarId) := do
   go.run' {} {}
 
 /-- Run `x` where `ci` and `mctx` say, with a heartbeat limit (in thousands). -/
-def within {α} (ci : ContextInfo) (mctx : MetavarContext) (lctx : LocalContext) (hb : Nat) (x : MetaM α) :
+def within {α} (tk : IO.CancelToken) (ci : ContextInfo) (mctx : MetavarContext) (lctx : LocalContext) (hb : Nat) (x : MetaM α) :
     IO (Except String α) := do
   let ci := { ci with mctx }
   let act : MetaM α := do
     let h0 ← IO.getNumHeartbeats
     withTheReader Core.Context (fun c => { c with
-        maxHeartbeats := hb * 1000, initHeartbeats := h0, maxRecDepth := Lean.maxRecDepth.get ci.options }) x
+        cancelTk? := some tk, maxHeartbeats := hb * 1000, initHeartbeats := h0, maxRecDepth := Lean.maxRecDepth.get ci.options }) x
   match ← (ci.runMetaM lctx act).toBaseIO with
   | .ok a => return .ok a
   | .error e => return .error (toString e)
@@ -362,13 +363,13 @@ def otherValues (ms : Array MVarId) (mctx : MetavarContext) : MetaM Bool := do
 
 /-- Run the tactics `text` where step `s` started.  With `after` they must leave exactly these goals,
 otherwise they must close the first goal and leave the others alone. -/
-def localCheck (s : Step) (e? : Option Step) (after : Option (Array GoalKey)) (text : String) (hb : Nat) : IO Json := do
+def localCheck (tk : IO.CancelToken) (s : Step) (e? : Option Step) (after : Option (Array GoalKey)) (text : String) (hb : Nat) : IO Json := do
   let t0 ← IO.monoMsNow
   let stx ← match parseSeq s.ci.env text with
     | .ok stx => pure stx
     | .error _ => return fail 0 "parse"
   let gs := s.ti.goalsBefore
-  let r ← within s.ci s.ti.mctxBefore {} hb do
+  let r ← within tk s.ci s.ti.mctxBefore {} hb do
     let ms ← openMVars gs
     let rest ← runSeq gs stx
     if (← getThe Core.State).messages.hasErrors then throwError "logged errors"
@@ -398,12 +399,12 @@ def goalOf (t : TNode) : MetaM MVarId := do
   if ty.hasExprMVar then throwError "open type"
   return (← Meta.mkFreshExprSyntheticOpaqueMVar ty).mvarId!
 
-def termClose (t : TNode) (text : String) (hb : Nat) : IO Json := do
+def termClose (tk : IO.CancelToken) (t : TNode) (text : String) (hb : Nat) : IO Json := do
   let t0 ← IO.monoMsNow
   let stx ← match parseSeq t.ci.env text with
     | .ok stx => pure stx
     | .error _ => return fail 0 "parse"
-  let r ← within t.ci t.ci.mctx t.ti.lctx hb do
+  let r ← within tk t.ci t.ci.mctx t.ti.lctx hb do
     let g ← goalOf t
     let rest ← runSeq [g] stx
     if (← getThe Core.State).messages.hasErrors then throwError "logged errors"
@@ -440,15 +441,15 @@ def searchJson (t0 : Nat) (r : Except String (Array String)) : IO Json := do
   | .ok a => return Json.mkObj [("ok", decide (a.size > 0)), ("ms", ms), ("terms", toJson a)]
   | .error e => return Json.mkObj [("ok", false), ("ms", ms), ("err", (e.take 160).toString)]
 
-def searchStep (env : Environment) (s : Step) (hb : Nat) : IO Json := do
+def searchStep (tk : IO.CancelToken) (env : Environment) (s : Step) (hb : Nat) : IO Json := do
   let t0 ← IO.monoMsNow
   let some g := s.ti.goalsBefore.head? | return fail 0 "no goal"
-  searchJson t0 (← within { s.ci with env } s.ti.mctxBefore {} hb <| g.withContext do
+  searchJson t0 (← within tk { s.ci with env } s.ti.mctxBefore {} hb <| g.withContext do
     searchGoal (← Meta.mkFreshExprSyntheticOpaqueMVar (← instantiateMVars (← g.getType))).mvarId!)
 
-def searchTerm (env : Environment) (t : TNode) (hb : Nat) : IO Json := do
+def searchTerm (tk : IO.CancelToken) (env : Environment) (t : TNode) (hb : Nat) : IO Json := do
   let t0 ← IO.monoMsNow
-  searchJson t0 (← within { t.ci with env } t.ci.mctx t.ti.lctx hb do searchGoal (← goalOf t))
+  searchJson t0 (← within tk { t.ci with env } t.ci.mctx t.ti.lctx hb do searchGoal (← goalOf t))
 
 def stepsJson (steps : Array Step) : Json := Id.run do
   let mut ids : Std.HashMap Name Nat := {}
@@ -697,10 +698,29 @@ unsafe def main (args : List String) : IO Unit := do
   let bases ← IO.mkRef (∅ : Std.HashMap Nat Base)
   let recs ← IO.mkRef ({} : Std.HashMap Nat Recorded)
   let keys ← IO.mkRef ({} : Std.HashMap (Nat × Nat) (Array GoalKey))
-  let bg (id : Nat) (x : IO Json) : IO Unit := do
+  -- requests that are running: until when, and how to stop them
+  let running ← IO.mkRef ({} : Std.HashMap Nat (Nat × BaseIO Unit))
+  discard <| IO.asTask (prio := .dedicated) do
+    repeat
+      IO.sleep 100
+      let now ← IO.monoMsNow
+      for (id, (t, stop)) in (← running.get).toList do
+        if t < now then
+          running.modify (·.erase id)
+          stop
+  let bgStop (id limit : Nat) (x : IO.CancelToken → (BaseIO Unit → BaseIO Unit) → IO Json) : IO Unit := do
+    let tk ← IO.CancelToken.new
+    let t0 ← IO.monoMsNow
+    let limit := if limit == 0 then 3600000 else limit
+    running.modify (·.insert id (t0 + limit, tk.set))
+    let onStart (stop : BaseIO Unit) : BaseIO Unit := do
+      running.modify (·.insert id (t0 + limit, do tk.set; stop))
     discard <| IO.asTask (prio := .dedicated) do
-      let r ← try x catch e => pure <| Json.mkObj [("ok", false), ("err", toJson #[toString e])]
+      let r ← try x tk onStart catch e => pure <| Json.mkObj [("ok", false), ("err", toJson #[toString e])]
+      running.modify (·.erase id)
+      let r := if ← tk.isSet then Json.mkObj [("ok", false), ("ms", (← IO.monoMsNow) - t0), ("why", "time")] else r
       say (r.setObjVal! "id" id)
+  let bg (id : Nat) (x : IO Json) : IO Unit := bgStop id 0 fun _ _ => x
   repeat
     let line ← stdin.getLine
     if line.isEmpty then break
@@ -760,14 +780,14 @@ unsafe def main (args : List String) : IO Unit := do
       let s? := r.steps[nat "s"]?
       let e? := r.steps[nat "e"]?
       let whole := nat "close" == 1
-      bg (nat "id") do
+      bgStop (nat "id") (nat "ms") fun tk _ => do
         let some s := s? | return fail 0 "no step"
-        if whole then localCheck s e? none text (nat "hb") else
+        if whole then localCheck tk s e? none text (nat "hb") else
           let some e := e? | return fail 0 "no step"
           let k ← match (← keys.get)[(i, nat "e")]? with
             | some k => pure (Except.ok k)
             | none =>
-              let k ← within e.ci e.ti.mctxAfter {} 1000000 (do
+              let k ← within tk e.ci e.ti.mctxAfter {} 1000000 (do
                 let mut gs := []
                 for g in e.ti.goalsAfter do
                   unless ← g.isAssigned <||> g.isDelayedAssigned do gs := gs ++ [g]
@@ -775,31 +795,29 @@ unsafe def main (args : List String) : IO Unit := do
               if let .ok k := k then keys.modify (·.insert (i, nat "e") k)
               pure k
           match k with
-          | .ok k => localCheck s (some e) (some k) text (nat "hb")
+          | .ok k => localCheck tk s (some e) (some k) text (nat "hb")
           | .error e => return fail 0 e
     | "tclose" =>
       let t? := ((← recs.get).getD (nat "i") {}).terms[nat "t"]?
-      bg (nat "id") do
+      bgStop (nat "id") (nat "ms") fun tk _ => do
         let some t := t? | return fail 0 "no term"
-        termClose t text (nat "hb")
+        termClose tk t text (nat "hb")
     | "search" =>
       let r := (← recs.get).getD (nat "i") {}
       let some c := f.cmds[nat "i"]? | say (Json.mkObj [("id", nat "id"), ("ok", false)]); continue
-      bg (nat "id") do
+      bgStop (nat "id") (nat "ms") fun tk _ => do
         if nat "term" == 1 then
           let some t := r.terms[nat "s"]? | return fail 0 "no term"
-          searchTerm c.before.env t (nat "hb")
+          searchTerm tk c.before.env t (nat "hb")
         else
           let some s := r.steps[nat "s"]? | return fail 0 "no step"
-          searchStep c.before.env s (nat "hb")
+          searchStep tk c.before.env s (nat "hb")
     | "try" =>
       let i := nat "i"
       let some c := f.cmds[i]? | continue
       let b := (← bases.get)[i]?
-      discard <| IO.asTask (prio := .dedicated) do
-        let r ← try checkText c.before text b (nat "hb") c.consts c.proofs true (nat "sorry" == 1) (some c.after.env)
-          catch e => pure <| Json.mkObj [("ok", false), ("err", toJson #[toString e])]
-        say (r.setObjVal! "id" (nat "id"))
+      bgStop (nat "id") (nat "ms") fun _ onStart =>
+        checkText c.before text b (nat "hb") c.consts c.proofs true (nat "sorry" == 1) (some c.after.env) onStart
     | "seg" =>
       let i := nat "i"
       let l := nat "j"

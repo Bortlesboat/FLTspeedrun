@@ -146,13 +146,14 @@ STUCK = []
 
 
 def request(w, m, limit=20):
-    f = w.ask(m)
+    f = w.ask(dict(m, ms=int(limit * 1000)))        # Lean stops the work by itself after this time
     try:
-        r = f.result(timeout=limit)
+        r = f.result(timeout=limit + 60)
     except TimeoutError:
         STUCK.append((time.time(), m, f)); STAT["stuck"] += 1
         print("STUCK", m.get("op"), repr(m.get("text", ""))[:200], flush=True)
         return {"ok": False, "ms": limit * 1000, "why": "stuck"}
+    if r.get("why") == "time": STAT["time"] += 1
     if m["op"] in ("local", "tclose") and (m.get("close") or m["op"] == "tclose"):
         x = TIMES[m["op"][0] + " " + (m["text"].split() or ["?"])[0] + ("[" if "[" in m["text"] else "")]
         x[0] += 1; x[1] += r.get("ms", 0); x[2] += bool(r["ok"])
