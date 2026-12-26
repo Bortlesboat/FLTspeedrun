@@ -1,3 +1,26 @@
 OAI/M96.lean: loaded in 31s, 419 commands, errors 20
 OAI/M96.lean memory 2.2 free 12.6 hung 0 at 35s
 OAI/M96.lean 10/242 commands 1843 -> 1796 (47) 61s {'fold typed': 4, 'pattern let': 13, 'pattern obtain': 4, 'fold plain': 2, 'pattern intro': 23, 'this': 1}
+OAI/M96.lean 20/242 commands 2993 -> 2939 (54) 95s {'fold typed': 4, 'pattern let': 28, 'pattern obtain': 4, 'fold plain': 2, 'pattern intro': 25, 'this': 2, 'join': 2, 'pattern have': 6}
+OAI/M96.lean 30/242 commands 4032 -> 3970 (62) 101s {'fold typed': 4, 'pattern let': 32, 'pattern obtain': 4, 'fold plain': 2, 'pattern intro': 25, 'this': 2, 'join': 3, 'pattern have': 6}
+OAI/M96.lean 40/242 commands 4849 -> 4762 (87) 104s {'fold typed': 4, 'pattern let': 32, 'pattern obtain': 4, 'fold plain': 2, 'pattern intro': 33, 'this': 2, 'join': 4, 'pattern have': 6}
+OAI/M96.lean 50/242 commands 5490 -> 5403 (87) 105s {'fold typed': 4, 'pattern let': 32, 'pattern obtain': 4, 'fold plain': 2, 'pattern intro': 33, 'this': 2, 'join': 4, 'pattern have': 6}
+OAI/M96.lean 60/242 commands 6067 -> 5980 (87) 106s {'fold typed': 4, 'pattern let': 32, 'pattern obtain': 4, 'fold plain': 2, 'pattern intro': 33, 'this': 2, 'join': 4, 'pattern have': 6}
+OAI/M96.lean 70/242 commands 6630 -> 6526 (104) 107s {'fold typed': 18, 'pattern let': 35, 'pattern obtain': 4, 'fold plain': 2, 'pattern intro': 33, 'this': 2, 'join': 4, 'pattern have': 6}
+OAI/M96.lean 80/242 commands 7139 -> 7035 (104) 109s {'fold typed': 18, 'pattern let': 35, 'pattern obtain': 4, 'fold plain': 2, 'pattern intro': 33, 'this': 2, 'join': 4, 'pattern have': 6}
+OAI/M96.lean 90/242 commands 7671 -> 7567 (104) 109s {'fold typed': 18, 'pattern let': 38, 'pattern obtain': 4, 'fold plain': 2, 'pattern intro': 33, 'this': 2, 'join': 4, 'pattern have': 6}
+OAI/M96.lean 100/242 commands 8137 -> 8030 (107) 109s {'fold typed': 18, 'pattern let': 38, 'pattern obtain': 4, 'fold plain': 2, 'pattern intro': 33, 'this': 2, 'join': 4, 'pattern have': 6}
+OAI/M96.lean 110/242 commands 8617 -> 8510 (107) 110s {'fold typed': 18, 'pattern let': 38, 'pattern obtain': 4, 'fold plain': 2, 'pattern intro': 33, 'this': 2, 'join': 4, 'pattern have': 6}
+OAI/M96.lean 120/242 commands 8971 -> 8864 (107) 110s {'fold typed': 18, 'pattern let': 38, 'pattern obtain': 4, 'fold plain': 2, 'pattern intro': 33, 'this': 2, 'join': 4, 'pattern have': 6}
+OAI/M96.lean 130/242 commands 9351 -> 9244 (107) 110s {'fold typed': 18, 'pattern let': 38, 'pattern obtain': 4, 'fold plain': 2, 'pattern intro': 33, 'this': 2, 'join': 4, 'pattern have': 6}
+OAI/M96.lean 140/242 commands 9687 -> 9580 (107) 110s {'fold typed': 18, 'pattern let': 38, 'pattern obtain': 4, 'fold plain': 2, 'pattern intro': 33, 'this': 2, 'join': 4, 'pattern have': 6}
+OAI/M96.lean 150/242 commands 10065 -> 9958 (107) 111s {'fold typed': 18, 'pattern let': 38, 'pattern obtain': 4, 'fold plain': 2, 'pattern intro': 33, 'this': 2, 'join': 4, 'pattern have': 6}
+OAI/M96.lean 160/242 commands 10373 -> 10266 (107) 111s {'fold typed': 18, 'pattern let': 38, 'pattern obtain': 4, 'fold plain': 2, 'pattern intro': 33, 'this': 2, 'join': 4, 'pattern have': 6}
+OAI/M96.lean 170/242 commands 10634 -> 10527 (107) 111s {'fold typed': 18, 'pattern let': 38, 'pattern obtain': 4, 'fold plain': 2, 'pattern intro': 33, 'this': 2, 'join': 4, 'pattern have': 6}
+OAI/M96.lean 180/242 commands 10867 -> 10760 (107) 112s {'fold typed': 18, 'pattern let': 38, 'pattern obtain': 4, 'fold plain': 2, 'pattern intro': 33, 'this': 2, 'join': 4, 'pattern have': 6}
+OAI/M96.lean 190/242 commands 11093 -> 10986 (107) 112s {'fold typed': 18, 'pattern let': 38, 'pattern obtain': 4, 'fold plain': 2, 'pattern intro': 33, 'this': 2, 'join': 4, 'pattern have': 6}
+OAI/M96.lean 200/242 commands 11306 -> 11199 (107) 112s {'fold typed': 18, 'pattern let': 38, 'pattern obtain': 4, 'fold plain': 2, 'pattern intro': 33, 'this': 2, 'join': 4, 'pattern have': 6}
+OAI/M96.lean 210/242 commands 11505 -> 11398 (107) 112s {'fold typed': 18, 'pattern let': 38, 'pattern obtain': 4, 'fold plain': 2, 'pattern intro': 33, 'this': 2, 'join': 4, 'pattern have': 6}
+OAI/M96.lean 220/242 commands 11653 -> 11546 (107) 113s {'fold typed': 18, 'pattern let': 38, 'pattern obtain': 4, 'fold plain': 2, 'pattern intro': 33, 'this': 2, 'join': 4, 'pattern have': 6}
+OAI/M96.lean 230/242 commands 11790 -> 11683 (107) 113s {'fold typed': 18, 'pattern let': 38, 'pattern obtain': 4, 'fold plain': 2, 'pattern intro': 33, 'this': 2, 'join': 4, 'pattern have': 6}
+OAI/M96.lean 240/242 commands 11868 -> 11761 (107) 113s {'fold typed': 18, 'pattern let': 38, 'pattern obtain': 4, 'fold plain': 2, 'pattern intro': 33, 'this': 2, 'join': 4, 'pattern have': 6}
