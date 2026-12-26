@@ -81,3 +81,4 @@ OAI/NumberTheory/Beal/Mean/Refine.lean memory 5.6 free 8.9 hung 0 at 1111s
 OAI/NumberTheory/Beal/Mean/Refine.lean 20/29 commands 1284 -> 1248 (36) 1159s {'span': 16, 'proof': 9, 'header': 6, 'header proof': 5}
 OAI/NumberTheory/Beal/Mean/Refine.lean memory 5.6 free 8.9 hung 0 at 1231s
 OAI/NumberTheory/Beal/Mean/Refine.lean memory 5.6 free 8.9 hung 0 at 1351s
+OAI/NumberTheory/Beal/Mean/Refine.lean memory 5.4 free 8.9 hung 0 at 1471s
