@@ -5,3 +5,123 @@ real	0m4.531s
 user	0m3.158s
 sys	0m1.731s
 == OAI.M147.lean
+OAI.M147.lean:28:80: warning: Variable name `D` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _D
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+OAI.M147.lean:28:82: warning: Variable name `D'` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _D'
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+OAI.M147.lean:28:87: warning: Variable name `p` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _p
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+OAI.M147.lean:382:27: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+OAI.M147.lean:870:86: warning: Variable name `a` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _a
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+OAI.M147.lean:873:19: warning: Variable name `a` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _a
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+OAI.M147.lean:873:23: warning: Variable name `k` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _k
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+OAI.M147.lean:988:41: warning: Variable name `a` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _a
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+OAI.M147.lean:1111:68: warning: Variable name `z` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _z
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+OAI.M147.lean:1310:8: error: could not synthesize default value for parameter 'h' using tactics
+OAI.M147.lean:1310:8: error: unsolved goals
+case left
+K₂ : Type
+inst✝² : NFld K₂
+s₁ : Spectral.Input K₂
+g : OAI.NumberTheory.Beal.Rate
+hcard : Fintype.card s₁.m.calibrationLetter ≤ g.n 1
+hdisc : ABC.logRootDiscriminant K₂ ≤ g.r 1
+htheta : s₁.band.spectralTheta ≤ g.r 1
+q : ℕ
+A : Type
+inst✝¹ : Fintype A
+inst✝ : Nonempty A
+S : s₁.State q A
+ε : ℝ
+hr : «S».Regular g ε
+hε : ε ≤ 1
+this✝ : g.r 10000000000 ≤ rexp (g.r 49000)
+this : «S».h ≤ g.r 12000
+⊢ «S».h *
+      (↑(Fintype.card s₁.m.calibrationLetter) *
+        (2 * (3 / rexp (g.r 49000)) *
+          max 0 (g.r 510000 + (ABC.logRootDiscriminant K₂ / 2 + s₁.band.spectralTheta + ε)))) ≤
+    g.r ?m.682
+OAI.M147.lean:1310:8: error: could not synthesize default value for parameter 'h'' using tactics
+OAI.M147.lean:1310:8: error: Expected type must not contain metavariables
+  ?m.682 ≤ -10000000
+OAI.M147.lean:1276:59: error: unsolved goals
+case refine_2
+K₂ : Type
+inst✝² : NFld K₂
+s₁ : Spectral.Input K₂
+g : OAI.NumberTheory.Beal.Rate
+hcard : Fintype.card s₁.m.calibrationLetter ≤ g.n 1
+hdisc : ABC.logRootDiscriminant K₂ ≤ g.r 1
+htheta : s₁.band.spectralTheta ≤ g.r 1
+q : ℕ
+A : Type
+inst✝¹ : Fintype A
+inst✝ : Nonempty A
+S : s₁.State q A
+ε : ℝ
+hr : «S».Regular g ε
+hε : ε ≤ 1
+this✝ : g.r 10000000000 ≤ rexp (g.r 49000)
+this : «S».h ≤ g.r 12000
+⊢ «S».h *
+      (↑(Fintype.card s₁.m.calibrationLetter) *
+        (2 * (3 / rexp (g.r 49000)) *
+          max 0 (g.r 510000 + (ABC.logRootDiscriminant K₂ / 2 + s₁.band.spectralTheta + ε)))) ≤
+    g.r (-10000000)
+OAI.M147.lean:1357:8: warning: Variable name `a` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _a
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+OAI.M147.lean:1357:17: warning: Variable name `i` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _i
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+OAI.M147.lean:1358:8: warning: Variable name `a` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _a
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+OAI.M147.lean:1358:17: warning: Variable name `i` is not explicitly referenced.
