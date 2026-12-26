@@ -25,3 +25,7 @@ OAI/NumberTheory/Beal/SpectralBound/Inequality.lean round 1 tokens 7224 -> 7218 
 OAI/NumberTheory/Beal/SpectralBound/Inequality.lean OK saved 6 of 7224 after 2 rounds 222s
 OAI/M31.lean round 2 tokens 11318 -> 11202 (116) errors 0 changed 0 bad 0 lines 0 83s {'ok': 204, 'kept': 19, 'sections dropped': 8, 'merged': 4, 'from headers': 148, 'new variables': 5, 'lines joined': 10}
 OAI/M31.lean OK saved 116 of 11318 after 3 rounds 274s
+OAI/NumberTheory/Transcendence/Tensor/Diagonal/SoupFast.lean round 1 tokens 32574 -> 32098 (476) errors 0 changed 0 bad 0 lines 0 72s {'ok': 431, 'kept': 62, 'sections dropped': 20, 'types dropped': 3, 'merged': 67, 'from headers': 161, 'new variables': 5, 'lines joined': 28, 'name lost': 9, 'swapped local names': 1}
+OAI/NumberTheory/Transcendence/Tensor/Diagonal/SoupFast.lean OK saved 476 of 32574 after 2 rounds 296s
+               total        used        free      shared  buff/cache   available
+Mem:              15           0           7           0           7          14
