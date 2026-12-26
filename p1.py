@@ -57,7 +57,7 @@ def main_const(name, consts):
     return consts[0] if consts else None
 
 
-ATOMS = {l.strip() for l in open(os.path.join(golf.ROOT, 'judge/tokens/allowed_atoms.txt'), encoding='utf-8') if l.strip() and not l.startswith('#')}
+ATOMS = {l.split()[0] for l in open(os.path.join(golf.ROOT, 'judge/tokens/allowed_atoms.txt'), encoding='utf-8') if l.strip() and not l.startswith('#')}
 
 
 def write_name(n):
