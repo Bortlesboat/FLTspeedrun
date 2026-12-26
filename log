@@ -72,3 +72,4 @@ OAI/NumberTheory/Beal/WindowPrice/Recession.lean merge 0 tokens 5550 -> 5537 (13
 OAI/NumberTheory/Beal/WindowPrice/Recession.lean GD OK saved 13 of 5550 in 40s
 OAI/NumberTheory/Beal/Degree/ExposedDeterminant.lean: loaded in 16s, 20 commands, errors 0
 OAI/NumberTheory/Beal/Degree/ExposedDeterminant.lean 10/15 commands 227 -> 227 (0) 16s {}
+OAI/NumberTheory/Beal/Degree/ExposedDeterminant.lean memory 2.2 free 12.8 hung 0 at 20s
