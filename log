@@ -2,3 +2,4 @@ pkill: killing pid 874 failed: Operation not permitted
 pkill: killing pid 1204 failed: Operation not permitted
 OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Arch.lean: loaded in 30s, 799 commands, errors 0
 OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Arch.lean memory 2.9 free 12.2 hung 0 at 34s
+OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Arch.lean memory 4.9 free 9.5 hung 0 at 154s
