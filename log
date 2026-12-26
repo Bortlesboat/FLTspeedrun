@@ -54,3 +54,4 @@ OAI/NumberTheory/Beal/SectorTap/Sweep.lean fine without 17 20s
 OAI/NumberTheory/Beal/SectorTap/Tile.lean fine without 17 31s
 OAI/NumberTheory/Beal/Sensor/Trajectory.lean fine without 9 16s
 OAI/NumberTheory/Beal/Segre/Thermal.lean fine without 18 51s
+OAI/NumberTheory/Beal/SpectralBound/Inequality.lean fine without 22 69s
