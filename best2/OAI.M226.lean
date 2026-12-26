@@ -606,9 +606,8 @@ lemma _root_.Function.Compatible.exists_total [Tensor.Tropical.SupDistrib A] (hR
     have := (@hn.total _ _ _ · · _)
     refine ⟨_, mk J J, k le_sSup⟩
     constructor
-    all_goals
-      grind [Function.Compatible, Function.catalytic, binary_relation_sSup_iff,
-       Pi.le_def]) _ ⟨hR, ha⟩
+    all_goals grind [Function.Compatible, Function.catalytic, binary_relation_sSup_iff,
+      Pi.le_def]) _ ⟨hR, ha⟩
   have m {x y z} : s (x ⊔ y) z ↔ s x z ∧ s y z
   grind [Function.Compatible, sup_le_iff]
   let t a b x y := E c R d z s M M c d (M y a ⊔ M x b) z → s M M c d M x a z
@@ -637,11 +636,11 @@ lemma _root_.Function.Compatible.exists_total [Tensor.Tropical.SupDistrib A] (hR
   have n {a b x y} : t a b x y → s x y ∨ s a b
   by_contra! g
   let receipt c d mk f j := v g.1 g.2.1
-  have := v j g.2.2
-  let receipt x y r := hd f this.choose_spec.choose_spec.1
-  let mk a' h := r.2 _ i <| .inl this.choose_spec.choose_spec.2
-  let mk z q := r.2 _ G @i x y (.inr mk a' by simpa using h)
-  exact P hs r.1 ⟨x * z, by simpa [hS.refl] using q 1 M y M x z⟩
+  let receipt c' d' mk f' j' := v j g.2.2
+  let receipt x y mk e r := hd f f'
+  let mk a' h := r _ i <| .inl j'
+  let mk z q := r _ G @i x y (.inr mk a' by simpa using h)
+  exact P hs e ⟨x * z, by simpa [hS.refl] using q 1 M y M x z⟩
   exact ⟨s, ⟨mk hS ν h or_self_iff.1 w n j h, μ a b n ⟨a ⊔ b, by simp_all⟩⟩, hr, fun x y f g => hs x
       y f mk 1 hS.mul_right 1 g⟩
 lemma _root_.Tensor.Tropical.le_of_amortized {x y} (c : ℝ) (h : ∀ n : ℕ, OVal n → n * x ≤ n * y +

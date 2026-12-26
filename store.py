@@ -32,10 +32,10 @@ def get(kind, d, benches):
 
 def put(src, out, kinds):
     import cut, comp
-    S = {}
+    S = {}; X = set(json.load(open('excl.json'))) if os.path.exists('excl.json') else set()
     for k in kinds:
         for h, x in load(k).items():
-            if x['new']: S.setdefault(h, []).append(x)
+            if x['new'] and key(x['new']) not in X: S.setdefault(h, []).append(x)
     os.makedirs(out, exist_ok=True); tot = [0, 0]; n = 0
     for f in golf.files():
         q = src + '/' + f.replace('/', '.'); has = os.path.exists(q); t = open(q if has else golf.PROOF + '/' + f, encoding='utf-8').read(); a = golf.count(t); parts = []; e = 0; ch = False
