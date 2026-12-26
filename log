@@ -67,3 +67,5 @@ OAI/NumberTheory/Beal/Cone/PriceModel.lean 130/144 commands 7055 -> 7017 (38) 63
 OAI/NumberTheory/Beal/Cone/PriceModel.lean 140/144 commands 7167 -> 7129 (38) 63s {'fold plain': 7, 'pattern obtain': 11, 'bullet': 2, 'fold typed': 11, 'this': 1, 'pattern let': 14, 'join': 4, 'have small': 4}
 OAI/NumberTheory/Beal/Cone/PriceModel.lean searched 144 of 144 commands: 8027 -> 7972 (55) in 65s gain {'fold plain': 7, 'pattern obtain': 11, 'bullet': 2, 'fold typed': 11, 'this': 1, 'pattern let': 14, 'join': 4, 'have small': 4} undone {}
     {'local': 209, 'local ms': 108481, 'try join': 25, 'try pattern obtain': 20, 'try pattern let': 58, 'try bullet': 2, 'hit bullet': 2, 'try fold plain': 10, 'hit fold plain': 3, 'hit pattern let': 6, 'try unused have': 22, 'try fold typed': 31, 'hit fold typed': 3, 'hit pattern obtain': 3, 'full': 10, 'try this': 1, 'hit this': 1, 'hit join': 3, 'full ms': 16371, 'try have small': 3, 'hit have small': 1, 'no paths': 3}
+OAI/NumberTheory/Beal/Cone/PriceModel.lean merge 0 tokens 8700 -> 8645 (55) errors 0 changed 0 bad 0 other 0 24s
+OAI/NumberTheory/Beal/Cone/PriceModel.lean GD OK saved 55 of 8700 in 90s
