@@ -8,3 +8,4 @@ lemmas in sight 328 switchable 328 commands 46 45s []
 OAI/M208.lean SD done 46 of 46 needs 38 with a stand-in 5 {'tests': 621} 357s
 OAI/M205.lean loaded 49 s 202 commands, errors 3
 lemmas in sight 330 switchable 330 commands 34 51s []
+OAI/M205.lean SD done 34 of 34 needs 19 with a stand-in 4 {'tests': 348} 206s
