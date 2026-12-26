@@ -77,3 +77,5 @@ OAI/NumberTheory/Transcendence/Tensor/Diagonal/DiskRouting.lean fine without 12 
 OAI/NumberTheory/Transcendence/Tensor/Diagonal/SeparatorConstruction.lean fine without 12 39s
 OAI/NumberTheory/Beal/Profile/RasterDensity.lean needs Cone.Env.Mux.start_scale
 OAI/NumberTheory/Transcendence/Schanuel/TensorHeight/Signs.lean needs TensorPrice.Raw.one_obj
+OAI/NumberTheory/Transcendence/Schanuel/TensorHeight/Signs.lean needs 1 of 9 and then OK 438s
+OAI/NumberTheory/Transcendence/Tensor/WireGeometry/Comparison.lean none apply
