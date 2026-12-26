@@ -3,3 +3,4 @@ pkill: killing pid 1455 failed: Operation not permitted
 OAI/NumberTheory/Beal/SpectralBound/Inequality.lean: loaded in 57s, 49 commands, errors 0
 OAI/NumberTheory/Beal/SpectralBound/Inequality.lean memory 2.2 free 12.8 hung 0 at 61s
 OAI/NumberTheory/Beal/SpectralBound/Inequality.lean memory 5.6 free 9.3 hung 0 at 181s
+OAI/NumberTheory/Beal/SpectralBound/Inequality.lean memory 5.6 free 9.3 hung 0 at 301s
