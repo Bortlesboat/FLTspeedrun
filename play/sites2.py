@@ -2,9 +2,11 @@
 def add(f, L): E.setdefault(f, []); E[f] += L
 R = 'OAI.NumberTheory.Beal.Rate.'
 add('OAI.M147.lean', [
-("simpa using tendsto_const_nhds.add F (OAI.NumberTheory.Beal.Rate.tendsto_zero («k» := -500) By.decide).const_mul z.penalty",
- "simpa [OAI.NumberTheory.Beal.Rate.r, Real.exp_neg] using tendsto_const_nhds.add <|\n      (OAI.NumberTheory.Beal.Rate.tendsto_atTop (a := 500) By.decide).inv_tendsto_atTop.const_mul z.penalty"),
+("apply ge_of_tendsto <| by simpa using tendsto_const_nhds.add F (OAI.NumberTheory.Beal.Rate.tendsto_zero («k» := -500) By.decide).const_mul z.penalty",
+ "apply ge_of_tendsto (f := ν r _ + z.penalty * OAI.NumberTheory.Beal.Rate.r r (-500)) <| by\n    simpa [OAI.NumberTheory.Beal.Rate.r, Real.exp_neg] using tendsto_const_nhds.add <|\n      (OAI.NumberTheory.Beal.Rate.tendsto_atTop (a := 500) By.decide).inv_tendsto_atTop.const_mul z.penalty"),
 ("OAI.NumberTheory.Beal.Rate.tendsto_atTop («k» := 48000)", "OAI.NumberTheory.Beal.Rate.tendsto_atTop (a := 48000)"),
+("unfold Spectral.Input.State.margin Spectral.Input.State.capAt Spectral.Input.State.budget grind : Spectral",
+ "unfold Spectral.Input.State.margin Spectral.Input.State.capAt Spectral.Input.State.budget\n    have := hn.antisymm\n    grind : Spectral"),
 ("OAI.NumberTheory.Beal.Rate.both z.low_pos", "OAI.NumberTheory.Beal.Rate.small z.low_pos"),
 ("OAI.NumberTheory.Beal.Rate.both s₁.band.pos", "OAI.NumberTheory.Beal.Rate.small s₁.band.pos"),
 ("OAI.NumberTheory.Beal.Rate.both s₁.band.width_pos", "OAI.NumberTheory.Beal.Rate.big_r s₁.band.width"),
