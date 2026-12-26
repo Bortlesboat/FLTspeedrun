@@ -9,3 +9,4 @@ OAI/M86.lean memory 2.3 free 12.8 hung 0 at 565s
 HIT 16 -> 11 440ms Cone.PriceModel.bodyTaps.congr_simp :: rw [← Finset.singleton_union] ;   grind [ Cone.PriceModel.Body.taps_union, Cone.PriceModel.Body.taps_singleton] <= rename_i h ih rw [h.sum_insert, ← Finset.singleton_union, Cone.PriceModel.Body.taps_union, Cone.PriceModel.Body.taps_singleton, ih]
 HIT 6 -> 1 1084ms Cone.Proof.slide_ord :: grind <= linear_combination h i + h' j
 OAI/M86.lean memory 2.3 free 12.8 hung 0 at 685s
+HIT 11 -> 8 107ms LE.le.antitone_of_convex_bdd :: rw [div_le_iff₀] at * ;   linarith ;   positivity <= rwa [div_le_iff₀ By.positivity, MulZeroClass.zero_mul, sub_nonpos] at this
