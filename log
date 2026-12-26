@@ -2,3 +2,6 @@
 Mem:              15           0           1           0          13          14
 OAI/M246.lean: loaded in 27s, 52 commands, errors 0
 OAI/M38.lean: loaded in 43s, 120 commands, errors 0
+STUCK local '          simpa [OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.Starter.temperature,\n              OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.Starter.hot,\n              OAI.NumberTh
+STUCK local '          simpa [OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.Starter.temperature,\n              OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.Starter.hot,\n              OAI.NumberTh
+STUCK local '          simpa [OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.Starter.temperature,\n              OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.Starter.hot,\n              OAI.NumberTh
