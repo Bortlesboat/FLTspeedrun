@@ -9,3 +9,4 @@ OAI/M208.lean round 0 errors 2 37s
 OAI/M208.lean round 1 errors 0 28s
 CHK DONE 64s taken back 6 not good ['OAI/M41.lean']
 OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Arch.lean theorems 402 read 322 failed [] 107 s
+OAI/M278.lean theorems 69 read 41 failed [] 177 s
