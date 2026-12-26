@@ -414,7 +414,7 @@ theorem _root_.Nat.Primes.Budget.Strip.nonneg r : Z g r := by
   exact g.win.le hr
   exact g.off hr |>.ge
 def _root_.Nat.Primes.Budget.Strip.measurable := g.win.measurable
-def _root_.Nat.Primes.Budget.Strip.On := ∀ r, r ∉ D → K g r
+def _root_.Nat.Primes.Budget.Strip.On := ∀ ⦃r⦄, r ∉ D → K g r
 variable {D}
 theorem _root_.Nat.Primes.Budget.Strip.on_of_pos {g : b.Strip} (h : J OVal r r ∉ D → K g r) :
     g.On D := k ν hr lt_or_ge .. |>.elim By.tauto g.off
@@ -1368,7 +1368,7 @@ theorem _root_.Ultrafilter.Series.Frame.saturation {A} (curved : Jets.Curved A)
     (upper : Q g V A g «cap» ≤ c * g.area) (lower : ∀ g {D t}, p.Period D → g.Flat D t → g.Low «E» →
     c * g.area ≤ V A g «cap») g : V A g «cap» = c * g.area := by
   have base f hs  : V A f «cap» = c * f.area
-  apply Ultrafilter.scale_inj ..
+  apply Ultrafilter.scale_inj
   rw [← Ultrafilter.Series.BProbe.cost_read_id]
   apply curved.cost_sat c _ hE _ _ hs <;> simp only [Ultrafilter.Series.BProbe.cost_read_id,
       Ultrafilter.Series.BProbe.scale_le] <;> assumption
@@ -1394,8 +1394,8 @@ theorem _root_.Ultrafilter.Series.Frame.saturation {A} (curved : Jets.Curved A)
   have hd : Disjoint F g.cut «B» F g.cut this
   exact g.cut_on «B» |>.disjoint F g.cut_on this <|
     Set.disjoint_left.mpr names _ ha hb ha.2.not_ge hb.1
-  rw [sup, T.cap_split I hd eK sub eK sub, base _ receipt «B» rfl Nat.Primes.Budget.Strip.cut_on
-      .., P ih Res Nat.Primes.Budget.Strip.cut_on ..,
+  rw [sup, T.cap_split I hd By.tauto By.tauto, base _ receipt «B» rfl Nat.Primes.Budget.Strip.cut_on
+      .., P ih Res Nat.Primes.Budget.Strip.cut_on ,
       hd.area_sup, mul_add]
   rwa [pow_succ, mul_assoc] at hn
 theorem _root_.Ultrafilter.Series.Frame.cap_ghost {s} (hs : s.1 ≤ b.shifts) g :

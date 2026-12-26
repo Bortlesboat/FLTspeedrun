@@ -4,3 +4,6 @@ pkill: killing pid 1385 failed: Operation not permitted
 real	0m8.656s
 user	0m10.236s
 sys	0m1.514s
+OAI/NumberTheory/Beal/Profile/RasterDensity.lean round 0 errors 0 101s
+OAI/M93.lean round 0 errors 3 103s
+   !! OAI/M93.lean Gauss.Trial.price_scale Application type mismatch: The argument b.backed ?m.329 ?m.330 has type («p».scale hg).lab.Body «X» but is expected to have type Cone.PriceAt ?m.323 in the application @Gauss.MatchBody ?m.323 ?m.324 ?m.325 (b.backed ?m.329 ?m.330)
