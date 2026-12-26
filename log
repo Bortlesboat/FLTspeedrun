@@ -26,3 +26,4 @@ OAI/NumberTheory/Beal/Jets/WittScale.lean searched 117 of 117 commands: 6379 -> 
     {'local': 37804, 'local ms': 2106238, 'search': 323, 'search ms': 959335, 's closers': 2067, 'span ok': 164, 'span': 51927, 's spans': 459, 'tclose': 6490, 'tclose ms': 543771, 's proofs': 404, 's drop': 70, 'item unusable': 4, 'span full no': 130, 'proof hit': 17, 'full': 30482, 'full ms': 3630647, 's header': 1014, 'undone': 4, 'header unusable': 7}
 OAI/NumberTheory/Beal/Jets/WittScale.lean part 1 of 3 finished
 OAI/NumberTheory/Transcendence/Tensor/WireGeometry/Crossing.lean: loaded in 34s, 17 commands, errors 0
+OAI/NumberTheory/Transcendence/Tensor/WireGeometry/Crossing.lean memory 2.2 free 12.6 hung 0 at 38s
