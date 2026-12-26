@@ -79,3 +79,33 @@ Ultrafilter.Series.Read.cost_on_prod 50 -> 50 edits 0 0s
 LE.le.cost_decouple' 55 -> 55 edits 0 0s
 total [2401, 2362] 39 layout bad 0 {'pattern let': 18, 'pattern obtain': 12, 'pattern intro': 3, 'fold typed': 2, 'fold plain': 4} undone {}
 {'full': 48, 'full ms': 1433, 'local': 79, 'local ms': 11753, 'try join': 7, 'try have small': 1, 'no paths': 3, 'try pattern let': 43, 'hit pattern let': 6, 'try pattern obtain': 9, 'hit pattern obtain': 2, 'try pattern intro': 2, 'hit pattern intro': 1, 'try fold typed': 4, 'hit fold typed': 1, 'try unused have': 1, 'try fold plain': 2, 'hit fold plain': 1}
+loaded 37 s 216
+Function.Angular.sub 36 -> 36 edits 0 0s
+Cone.Sector.eventually_split 89 -> 89 edits 0 0s
+Nat.Primes.LocalModel.BoseImpl.tends_mass 148 -> 143 edits 2 1s
+LE.le.le_of_test 40 -> 40 edits 0 0s
+Nat.Primes.LocalModel.BoseImpl.read_pull 95 -> 95 edits 0 0s
+LE.le.realizes_test_leg 40 -> 40 edits 0 0s
+LE.le.boseImplTap_le_query 31 -> 31 edits 0 0s
+LE.le.boseImplQuery_floor 126 -> 126 edits 0 0s
+Nat.boseImplScore_pow 45 -> 45 edits 0 0s
+LE.le.read_coord 152 -> 152 edits 0 0s
+LE.le.cap_eq_len_query 89 -> 89 edits 0 0s
+Profile.Shape.Unary.realizes_unary 68 -> 68 edits 0 0s
+Profile.Shape.Bilin.boseImplHas_query_bilin 410 -> 389 edits 3 4s
+       @@ -18 +18,2 @@
+       -            ← Real.exp_add]; ring : «L».av M F «L».lab.scl s F «L».lab.scl t = _) Beal.etype
+       +            ← Real.exp_add]
+       +        ring : «L».av M F «L».lab.scl s F «L».lab.scl t = _) Beal.etype
+       @@ -30,4 +31,3 @@
+       -    let y (z : S.X F «L».R i × T.X F «L».R i) := «T».select z.2
+       -    have := X «S».closed_weighted F «L».lab.scl s x add G «T».closed_weighted F «L».lab.scl t y
+       -    let mk x' hx := «S».presents_of_le this F «L».int_scl hs Res Cone.PriceModel.Leg.le_add_left
+       -    let mk y' hy := «T».presents_of_le this F «L».int_scl ht Res Membership.mem.le_add_right
+       +    have := X «S».closed_weighted F «L».lab.scl s x add G «T».closed_weighted F «L».lab.scl t ν z «T».select z.2
+       +    have hx := «S».presents_of_le this F «L».int_scl hs Res Cone.PriceModel.Leg.le_add_left
+       +    have := «T».presents_of_le this F «L».int_scl ht Res Membership.mem.le_add_right
+       @@ -36 +36 @@
+       -    rw [g.map_f, hx e, hy e, g.scale_l, g.scale_r, g.map_f, V.scale_mul_apply] :
+       +    rw [g.map_f, hx.choose_spec e, this.choose_spec e, g.scale_l, g.scale_r, g.map_f, V.scale_mul_apply] :
+Filter.Eventually.interp_ask 319 -> 319 edits 0 0s
