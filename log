@@ -14,3 +14,4 @@ OAI/M248.lean memory 4.3 free 10.7 hung 0 at 1134s
 OAI/M248.lean memory 4.3 free 10.7 hung 0 at 1254s
 OAI/M248.lean 10/48 commands 1752 -> 1726 (26) 1353s {'span': 19, 'proof': 5, 'close grind': 1, 'close simp_all': 1}
 OAI/M248.lean memory 4.3 free 10.7 hung 0 at 1374s
+OAI/M248.lean memory 4.3 free 10.7 hung 0 at 1494s
