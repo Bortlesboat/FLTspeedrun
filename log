@@ -1,2 +1,4 @@
 pkill: killing pid 1061 failed: Operation not permitted
 pkill: killing pid 1385 failed: Operation not permitted
+OAI/M41.lean round 0 errors 0 97s
+OAI/NumberTheory/Beal/SpectralBound/Inequality.lean round 0 errors 0 101s
