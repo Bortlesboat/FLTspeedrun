@@ -109,3 +109,13 @@ Profile.Shape.Bilin.boseImplHas_query_bilin 410 -> 389 edits 3 4s
        -    rw [g.map_f, hx e, hy e, g.scale_l, g.scale_r, g.map_f, V.scale_mul_apply] :
        +    rw [g.map_f, hx.choose_spec e, this.choose_spec e, g.scale_l, g.scale_r, g.map_f, V.scale_mul_apply] :
 Filter.Eventually.interp_ask 319 -> 319 edits 0 0s
+Nat.Primes.LocalModel.queryLaws 529 -> 520 edits 8 41s
+Nat.Primes.LocalModel.boseImplLen_le 137 -> 137 edits 0 0s
+LT.lt.pot_le 34 -> 34 edits 0 0s
+Nat.Primes.LocalModel.BoseImpl.cost_request 38 -> 38 edits 0 0s
+Nat.Primes.LocalModel.testPrice_nonneg 30 -> 30 edits 0 0s
+Nat.Primes.LocalModel.pot_of_nonpos 41 -> 41 edits 0 0s
+Nat.Primes.LocalModel.BoseImpl.testPrice_scale_le 141 -> 141 edits 0 0s
+Nat.Primes.LocalModel.angular_pot 43 -> 43 edits 0 0s
+Nat.Primes.LocalModel.BoseImpl.atom_prod 28 -> 28 edits 0 0s
+LT.lt.testPrice_noise 274 -> 274 edits 0 0s
