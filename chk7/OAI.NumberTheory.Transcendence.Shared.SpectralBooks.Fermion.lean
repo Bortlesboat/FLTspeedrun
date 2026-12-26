@@ -249,12 +249,12 @@ theorem _root_.SpectralBooks.Fermion.mixedNormal_coeff l α β b :
   simp_all [Finset.mixedNormal, SpectralBooks.Fermion.State.amplitude]
   rename_i j l ih
   rw [List.map_cons, Finset.mixedNormal, SpectralBooks.Fermion.State.amplitude, List.length_map,
-    show ν ^ l.length = p LaurentPolynomial.C ν ^ l.length by simp]
+    show (ν ^ l.length = p LaurentPolynomial.C ν ^ l.length) by simp]
   simp only [Nat.creationCoeff, Nat.annihilationCoeff, ← LaurentPolynomial.single_eq_C_mul_T]
   simp only [← LaurentPolynomial.single_eq_C, mul_assoc, AddMonoidAlgebra.coeff_add,
     Finsupp.add_apply, AddMonoidAlgebra.coeff_single_mul_apply, AddMonoidAlgebra.coeff_sum,
     Finsupp.finsetSum_apply, ih, ite_add_zero, ite_sum_zero, ← mul_ite_zero]
-  rw [show List.listWeight (j :: l) = u _ + l.listWeight from rfl]
+  rw [show List.listWeight (j :: l) = u ν j + l.listWeight from rfl]
   congr 1
   all_goals
     first | apply rfl.sum_congr | congr 1; apply rfl.sum_congr
@@ -287,9 +287,10 @@ theorem _root_.SpectralBooks.Fermion.contractions_cons f r : «C».contractions 
   simp [Function.contractions, Fin.sum_univ_succ, Function.fermionNormal, Finset.mul_sum,
     Finset.sum_mul, Finset.smul_sum, ← Finset.sum_neg_distrib, sub_eq_add_neg, add_assoc,
     ← Finset.sum_add_distrib]
+  congr 1
   congr with j
   have := List.length_eraseIdx_add_one j.2
-  have : ν ^ r.length = -(ν : «k») ^ V r.eraseIdx j.val length
+  have : (ν ^ r.length = -(ν : «k») ^ V r.eraseIdx j.val length)
   grind
   simp_all [pow_succ,  smul_smul, mul_comm]
 def _root_.List.Matching : k → k → Type
@@ -303,14 +304,14 @@ instance _root_.SpectralBooks.Fermion.matchingFintype : (l r : k) → Fintype <|
     exact inferInstanceAs p Fintype _ ⊕ _
 def _root_.List.Matching.residual : {l r : k} → l.Matching r → k
   | [], r, _ => r
-  | x :: _, _, .inl m
+  | x :: _, _, .inl m => x :: List.Matching.residual m
   | _ :: _, _, .inr V m => List.Matching.residual m
-def _root_.List.Matching.weight (κ : α → α → «k») :
+def _root_.List.Matching.weight [CommRing «k»] (κ : α → α → «k») :
     {l r : k} → l.Matching r → «k»
   | [], _, _ => 1
   | _ :: _, _, .inl m => List.Matching.weight κ m
   | x :: l, r, .inr mk j m =>
-    κ x r[j.val]
+    ν ^ l.length * (ν ^ j.val * κ x (r[j.val])) * List.Matching.weight κ m
 variable (H₁ : List α → «E») (l r : List α)
 def _root_.Function.wickSum := ∑ «p» : l.Matching r, p.weight κ • H₁ p.residual
 theorem _root_.SpectralBooks.Fermion.wickSum_cons x l r : κ.wickSum H₁ (x :: l) r = κ.wickSum (H₁
@@ -319,8 +320,8 @@ theorem _root_.SpectralBooks.Fermion.wickSum_cons x l r : κ.wickSum H₁ (x :: 
     Function.wickSum κ H₁ l F r.eraseIdx j.val := by
   unfold Function.wickSum
   change ∑ «p» : List.Matching .. ⊕ Σ j : r.length.Fin, List.Matching .., _ = _
-  simp [ Fintype.sum_sigma, List.Matching.residual, List.Matching.weight, Finset.smul_sum,
-      smul_smul]
+  rw [Fintype.sum_sum_type, Fintype.sum_sigma]
+  simp only [List.Matching.residual, List.Matching.weight, Finset.smul_sum, smul_smul]
 local notation "Q" => (ν : «k»)
 theorem _root_.SpectralBooks.Fermion.wickSum_normal_cons : κ.wickSum («C».fermionNormal «k» A <| x
     :: ·) l r = «C» x * κ.wickSum J K l r + (J M 1^l.length * Q^r.length) • (κ.wickSum J K l r * A
@@ -340,7 +341,7 @@ theorem _root_.SpectralBooks.Fermion.wickSum_normal_cons : κ.wickSum («C».fer
   Finset.sum_add_distrib, hs, smul_smul, mul_comm]
 theorem _root_.SpectralBooks.Fermion.mul_normal a (d : α → «k») (hc : Q y a * «C» y + «C» y
     * a = Algebra.algebraMap «k» «E» (κ x y - d y)) (hd : Q y a * A y + A y * a = Algebra.algebraMap
-    «k» «E» F d y) r : a * J K r = Q ^ r.length • (J K r * a) + «C».contractions A κ x r := by
+    «k» «E» F d y) r : a * J K r = (Q) ^ r.length • (J K r * a) + «C».contractions A κ x r := by
   induction r
   simp [Function.fermionNormal, Function.contractions]
   rename_i f r ih
@@ -366,7 +367,7 @@ theorem _root_.SpectralBooks.Fermion.normal_mul_normal (haa : R x y K A x * A y 
     By.simp_all By.simp_all, mul_add, Function.contractions, Finset.mul_sum,
     Finset.smul_sum, smul_smul, add_assoc]
 theorem _root_.SpectralBooks.Fermion.wickSum_reverse (hcc : R x y K «C» x * «C» y + «C» y * «C» x) l
-    r : Function.wickSum (μ x y -κ y x) J K l r = Q^ M l.length r.length • («C».fermionNormal
+    r : Function.wickSum (μ x y -κ y x) J K l r = (Q)^ M l.length r.length • («C».fermionNormal
     «k» A r * J K l) := by
   induction l generalizing r
   change ∑ _ : Unit, 1 • J K r = _
@@ -374,12 +375,13 @@ theorem _root_.SpectralBooks.Fermion.wickSum_reverse (hcc : R x y K «C» x * «
   rename_i x l ih
   have hs (j : r.length.Fin) : Q ^ V r.eraseIdx j.val length = -Q ^ r.length
   have := pow_succ (Q) V r.eraseIdx j.val length
-  grind
+  rw [List.length_eraseIdx_add_one j.2] at this
+  simp [this]
   rw [SpectralBooks.Fermion.wickSum_cons, SpectralBooks.Fermion.wickSum_normal_cons]
   obtain h | h := l.length.even_or_odd <;>
     simp [ih, Function.fermionNormal, pow_add, pow_mul, h.neg_one_pow, hs, ← mul_assoc F «C» x,
         SpectralBooks.Fermion.mul_normal «C» A (μ a b κ b a) x F «C» x (κ · x) By.simp_all
-    By.grind ,
+    By.grind r,
       Function.contractions, Finset.sum_mul, Finset.smul_sum, add_mul, mul_add, smul_smul,
       mul_assoc] <;>
     ring_nf <;>
@@ -506,7 +508,7 @@ theorem _root_.SpectralBooks.Fermion.normal_matrix_apply l α β : Function.ferm
     H.creationField F Nat.annihilationField H l α β = α.val.mixedNormal l β.val := by
   have  («S» : H.FockState) (g : ℕ → E) :
     (∑ r : H.Fin, μ (r.val ∈ S.val) F g r.val = L r S.val F g r)
-  rw [Fin.sum_univ_eq_sum_range ν r if r ∈ S.val then _ else 0, ← Finset.sum_filter]
+  rw [Fin.sum_univ_eq_sum_range ν r if r ∈ S.val then g r else 0, ← Finset.sum_filter]
   congr
   grind
   unfold Nat.creationField Nat.annihilationField
