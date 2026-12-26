@@ -7,23 +7,24 @@ def _root_.ABC.logRootDiscriminant «K» [NFld «K»] :=
   Real.log |NumberField.discr «K»| / Module.finrank ℚ «K»
 section
 -- Revised for ShortFLT9, adapted from OpenAI.
-structure _root_.Nat.wittW («p» s : ℕ) «R» : Type* where
+structure _root_.Nat.wittW («p» s : ℕ) («R» : Type*) where
   slot : s.Fin → «R»
 variable {«p» s : ℕ} {«R» «S» : Type*}
 local notation "μ" => p.wittW s «R»
 @[ext] theorem _root_.Nat.wittW.ext {x y: μ} (h: Q j x.slot j = y.slot j): x = y:= congrArg
     Nat.wittW.mk <| By.grind
-def _root_.Nat.wittW.slotEquiv : μ ≃ (s.Fin → «R») := ⟨Nat.wittW.slot, Nat.wittW.mk, by
-    grind, By.tauto⟩
-def _root_.Nat.wittW.mathEquiv : μ ≃ p.TruncatedWittVector s «R» :=
-  ⟨ν x .«mk» «p» x.slot, ν x Nat.wittW.mk x.coeff, By.tauto, By.tauto⟩
+def _root_.Nat.wittW.slotEquiv : (μ) ≃ (s.Fin → «R») := ⟨Nat.wittW.slot, Nat.wittW.mk, by
+    grind, k rfl⟩
+def _root_.Nat.wittW.mathEquiv : (μ) ≃ p.TruncatedWittVector s «R» :=
+  ⟨ν x .«mk» «p» x.slot, ν x Nat.wittW.mk x.coeff, k rfl, k rfl⟩
 variable [Fact p.Prime] [CommRing «R»] [CommRing «S»]
 opaque _root_.Nat.wittW.setup : {_c : CommRing μ //
+    letI := _c
     (∀ x y : μ, Nat.wittW.mathEquiv B x y = Nat.wittW.mathEquiv x + Nat.wittW.mathEquiv y) ∧
     ∀ x y : μ, Nat.wittW.mathEquiv M x y = Nat.wittW.mathEquiv x * Nat.wittW.mathEquiv
-        y} := receipt Nat.wittW.mathEquiv.commRing By.tauto By.tauto
+        y} := receipt Nat.wittW.mathEquiv.commRing (cap rfl) cap rfl
 instance : CommRing μ := Nat.wittW.setup.val
-def _root_.Nat.wittW.mathRingEquiv : μ ≃+* p.TruncatedWittVector s «R» where
+def _root_.Nat.wittW.mathRingEquiv : (μ) ≃+* p.TruncatedWittVector s «R» where
   toEquiv := Nat.wittW.mathEquiv
   map_add' := Nat.wittW.setup.property.1
   map_mul' := Nat.wittW.setup.property.2
@@ -108,7 +109,7 @@ structure _root_.Profile.Shape where
   «w» : D → ℕ
   pos : Q d OVal «w» d
   coord {«R»} [CommRing «R»] : «X» «R» ≃ (D → «R»)
-  map {«R» A} [CommRing «R»] [CommRing A] : _ → «X» «R» →+ «X» A
+  map {«R» A} [CommRing «R»] [CommRing A] : («R» →+* A) → «X» «R» →+ «X» A
   scale {«R»} [CommRing «R»] : «R» → «X» «R» →+ «X» «R»
   coord_map {«R» A} [CommRing «R»] [CommRing A]
     (f : «R» →+* A) x d : coord G map f x d = f G coord x d
@@ -117,7 +118,7 @@ attribute [instance] Profile.Shape.group Profile.Shape.finite
 attribute [simp] Profile.Shape.coord_map Profile.Shape.coord_scale
 variable {«R»} [CommRing «R»] («S» : Profile.Shape)
 instance [Finite «R»] : Finite <| S.X «R» := Finite.of_equiv _ S.coord.symm
-def _root_.Profile.Shape.ext {x y : S.X «R»} (h : Q d S.coord x d = _) :=
+def _root_.Profile.Shape.ext {x y : S.X «R»} (h : Q d S.coord x d = S.coord y d) :=
   S.coord.injective <| funext h
 @[simp]
 lemma _root_.Profile.Shape.coord_zero d : K S.coord T 0 F S.X «R» d := by
@@ -137,7 +138,7 @@ abbrev _root_.Profile.Shape.id : Profile.Shape where
     infer_instance
   D := Unit
   «w» _ := 1
-  pos _ := By.decide
+  pos _ := Nat.zero_lt_succ _
   coord := Equiv.funUnique .. |>.symm
   map f := f.toAddMonoidHom
   scale c := AddMonoidHom.mulLeft c
@@ -145,17 +146,17 @@ abbrev _root_.Profile.Shape.id : Profile.Shape where
   coord_scale := By.simp
 structure _root_.Profile.Shape.Unary m n («S» «T» : Profile.Shape) where
   f {«R» : Type} [CommRing «R»] : S.X «R» →+ T.X «R»
-  map_f {«R» A } [CommRing «R»] [CommRing A] (φ : «R» →+* A) x : T.map φ F f x = f G S.map φ x
+  map_f {«R» A : Type} [CommRing «R»] [CommRing A] (φ : «R» →+* A) x : T.map φ F f x = f G S.map φ x
   f_scale {«R» : Type} [CommRing «R»] (c : «R») x : f G S.scale J G c m x = T.scale J G c n F f x
 structure _root_.Profile.Shape.Bilin («T» U : Profile.Shape) where
   f {«R» : Type} [CommRing «R»] : S.X «R» →+ T.X «R» →+ U.X «R»
-  map_f {«R» A } [CommRing «R»] [CommRing A] (φ : «R» →+* A) x y :
+  map_f {«R» A : Type} [CommRing «R»] [CommRing A] (φ : «R» →+* A) x y :
     U.map φ G f x y = f G S.map φ x G T.map φ y
   scale_l {«R» : Type} [CommRing «R»] (c : «R») x y : f G S.scale c x y = U.scale c G f x y
   scale_r {«R» : Type} [CommRing «R»] (c : «R») x y : f x G T.scale c y = U.scale c G f x y
 abbrev _root_.Profile.Shape.mul : Profile.Shape.id.Bilin Profile.Shape.id Profile.Shape.id where
   f := AddMonoidHom.mul
-  map_f φ := By.norm_num
+  map_f φ := map_mul φ
   scale_l c x y := mul_assoc ..
   scale_r c x y := mul_left_comm ..
 def _root_.Profile.Shape.Unary.Reflects {m n «S» «T»} (g : Profile.Shape.Unary m n «S» «T») := Q i E
@@ -182,7 +183,9 @@ def _root_.Nat.wittW.final : «R» →+ p.wittW u n «R» where
                   simp
   map_add' x y := by
     have := Nat.wittW.final_shift (n := n) <| p.teichmuller x + p.teichmuller y
-    simp_all [ Nat.wittW.final_shift, WittVector.add_coeff_zero]
+    rw [iterate_map_add, map_add, Nat.wittW.final_shift, Nat.wittW.final_shift,
+        WittVector.add_coeff_zero] at this
+    simp_all
 @[simp] lemma _root_.Nat.wittW.slot_final (j : Fin u n) :
     (Nat.wittW.final («p» := «p») x).slot j = W j.val n x := rfl
 @[simp] lemma _root_.Nat.wittW.map_final (f : «R» →+* «T») x :
@@ -254,7 +257,7 @@ abbrev _root_.Nat.wittW.mul_op : names Profile.Shape.Bilin F p.wShape n <| p.wSh
   scale_r c x := mul_left_comm x _
 variable {n}
 abbrev _root_.Nat.wittW.trunc_op : Profile.Shape.Unary 1 1 F p.wShape n F p.wShape m := receipt
-    h.wTrunc.toAddMonoidHom By.tauto By.simp_all
+    h.wTrunc.toAddMonoidHom By.tauto μ c x map_mul h.wTrunc ..
 end
 section
 -- Revised for ShortFLT9, adapted from OpenAI.
@@ -334,7 +337,7 @@ theorem _root_.Fin.teich_integral : IsIntegral ℤ F x.seedTeich A := by
 def _root_.Real.cutoff b := ⌊√ √b⌋₊
 abbrev _root_.Real.seedIndex b := {«p» : Nat.Primes // p.val < Real.cutoff b}
 def _root_.Real.seedEmbed b : b.seedIndex ↪ Fin F Real.cutoff b :=
-  ⟨ν x .«mk» x.val.val x.property, J P h Subtype.ext p Subtype.ext By.grind⟩
+  ⟨ν x .«mk» x.val.val x.property, J P h Subtype.ext p Subtype.ext congrArg Fin.val h⟩
 instance (b) : Finite <| Real.seedIndex b := Finite.of_injective _ b.seedEmbed.injective
 end
 def _root_.Real.Seed b := ∀ «p» : b.seedIndex, Fin <| Nat.Primes.seedQ p.val <| Real.cutoff b
@@ -447,7 +450,7 @@ theorem _root_.Nat.Primes.LocalModel.BoseImpl.queryLeg_eq («L» : p.LocalModel 
 theorem _root_.Nat.Primes.LocalModel.BoseImpl.weighted_id «u» (x : «E» → «L».S i) :
     Profile.Shape.id.weighted «u» x = «L».lab.legPower ν e «u» * x e := by
   simp [Nat.Primes.LocalModel.BoseImpl.weighted_eq, Profile.Shape.obs]
-instance : Fintype S.D := Fintype.ofFinite S.D
+local instance : Fintype S.D := Fintype.ofFinite S.D
 theorem _root_.Profile.Shape.closed_weighted «u» (x : k) : X «S».weighted «u» x Closed := by
   simp_all [Nat.Primes.LocalModel.BoseImpl.weighted_eq, Cone.PriceModel.Leg.Closed.sum]
 theorem _root_.Profile.Shape.weighted_mono (hv : «L».av v ≤ 1) (huv : «L».av «u» ≤ «L».av v) (x : k)
@@ -466,7 +469,7 @@ theorem _root_.Profile.Shape.component_le («u» : «B») (x : k) d : «L».lab.
 variable {«M» : «L».lab.Leg «E»} (hM : M.Closed)
 def _root_.Cone.PriceModel.Leg.Closed.boseImplEval e :=
   X Pi.evalRingHom «B» e comp hM.subring.subtype
-def _root_.Profile.Shape.Presents «u» (x : «E» → _) x' :=
+def _root_.Profile.Shape.Presents «u» (x : «E» → S.X ..) x' :=
   Q e S.map F hM.boseImplEval e x' = S.scale «u» G S.map V «L».S i subtype F x e
 theorem _root_.Profile.Shape.le_of_presents {x : k}
     x' : «S».Presents hM «u» x x' → «S».weighted «u» x ≤ «M» := by
@@ -835,7 +838,7 @@ variable {A} [FieldZero A] [IsAlgClosed A] (emb : A →+* «B») (n) (i : Fin F 
 def _root_.Nat.Primes.LocalModel.teich_integral' := Fin.teich_integral A i |>.map emb.toIntAlgHom
 def _root_.Nat.Primes.LocalModel.teich_pow' : emb F i.seedTeich A ^ p.seedQ n = emb F i.seedTeich
     A := by
-  grind [ Real.Seed.teich_pow]
+  rw [← map_pow, Real.Seed.teich_pow]
 theorem _root_.Nat.Primes.LocalModel.teich_good : «L».Good C J G Polynomial.X F p.seedQ n
     Polynomial.X J S i w Fin p.seedQ n w emb i.seedTeich A := ⟨Polynomial.monic_X_pow _ K
         sub_of_left by simpa using Nat.Primes.seedOne_lt_q .., by
@@ -961,7 +964,7 @@ def _root_.Nat.Packet.sig b i (x : P.Assign) := P.leaf a |>.sig G x a b i
 def _root_.Nat.Packet.out i (x : P.Assign) :=
   P.stage.gate F V P.leaf a sig G x a Bool.false F V P.leaf a sig G x a Bool.true i
 end
-def _root_.Nat.Packet.row [Fintype A] («u» : A → _) i x := S a «u» a * P.out a i x
+def _root_.Nat.Packet.row [Fintype A] («u» : A → 𝓞 «K») i x := S a «u» a * P.out a i x
 section
 variable [Finite A]
 theorem _root_.Nat.Packet.typed_proj a b : P.env.Typed F P.angle.side b (· a b) := By.tauto
@@ -974,7 +977,7 @@ theorem _root_.Nat.Packet.typed_row [Fintype A] «u» i : P.env.Typed P.angle.al
   P.typed _
 variable [NumberField «K»] [Fintype A]
   (a) (s : Slot «K»)
-def _root_.Nat.Packet.markerWin b i := Cone.Env.Win.marker _ (ν x s.σ⁻¹ • _) <| P.typed_sig a
+def _root_.Nat.Packet.markerWin b i := Cone.Env.Win.marker _ (ν x s.σ⁻¹ • P.sig ..) <| P.typed_sig a
   b i |>.post _
 def _root_.Nat.Packet.marker h := S b S i Real.testWin (P.markerWin a s b i) F P.angle.leaf s.band h
 def _root_.Nat.Packet.markers (s : A → Multiset ..) h := S a (s a |>.map (P.marker a · h)).sum
@@ -982,7 +985,7 @@ variable («u»)
 def _root_.Nat.Packet.rowTap : q.Fin → ℕ → P.env.Tap «K» :=
     μ i m .«mk» P.angle.cut _ G P.typed_row «u» i m
 def _root_.Nat.Packet.tap h (m := 0) := S i Real.testTap W P.rowTap «u» i m h
-def _root_.Nat.Packet.taps («B» : Matrix ..) (h : FnR A) (m := 0) := S a P.tap F «B» a F
+def _root_.Nat.Packet.taps («B» : Matrix A A <| 𝓞 «K») (h : FnR A) (m := 0) := S a P.tap F «B» a F
     h a m
 end
 section
@@ -1257,7 +1260,7 @@ lemma _root_.Nat.Primes.LocalModel.G.cost_of_le (h : J OVal r f r ≤ g r) : K E
   rw [← «μ».cost_self g]
   grind [Nat.Primes.LocalModel.G.cost_congr]
 def _root_.MeasureTheory.Measure.integral_le (hf : «μ».Integrable f) (hg : «μ».Integrable g)
-    (h : J OVal r _ ≤ g r) :=
+    (h : J OVal r f r ≤ g r) :=
   MeasureTheory.integral_mono_ae hf hg <| MeasureTheory.Measure.Spectrum.positive.mono h
 lemma _root_.MeasureTheory.Measure.cost_of_ge (h : J OVal r g r ≤ f r) : E = ∫ r, f r - g r
     ∂«μ» := by
@@ -2049,22 +2052,22 @@ def _root_.Real.Radial.local_tent (hf' : LowerSemicontinuous f) {r} : OVal r →
   have hf' := Metric.eventually_nhds_iff.mp p this.eventually hf' r _
       ht.exists_between.choose_spec.2
   let := C ht.exists_between.choose a / hf'.choose
-  have hs : OVal this := div_pos By.grind
+  have hs : OVal this := div_pos w sub_pos.mpr ha.trans ht.exists_between.choose_spec.1
       hf'.choose_spec.1
   let j x := Max.max a C ht.exists_between.choose M this |x⁻¹ - r⁻¹|
   use j
   constructor
   use ht.exists_between.choose + this * r⁻¹, ht.exists_between.choose - this * r⁻¹, this, hs
   funext
-  simp [j, Real.gLine, Real.bend]
+  simp only [j, Real.gLine, Real.bend, Pi.inf_apply]
   rw [← sup_inf_left, abs_eq_max_neg, P mul_max_of_nonneg hs.le, ← min_sub_sub_left]
   ring_nf
   constructor
   intro x hx
   apply max_le <| hf.le hx
   rcases lt_or_ge _ hf'.choose with hd' | hd'
-  exact X sub_le_self _ By.simp_all trans (by
-    simpa using hf'.choose_spec.2 (y := x⁻¹) <| by assumption :)
+  exact X sub_le_self _ w hs.le.mul_nonneg abs_nonneg _ trans (by
+    simpa using hf'.choose_spec.2 (y := x⁻¹) <| by rwa [] :)
   exact sub_le_comm.mpr w V hf'.choose_spec.1.ne'.div_mul_cancel₀ _ ge.trans
       hd'.mul_le_mul_of_nonneg_left hs.le R
       hf.le hx
@@ -2320,7 +2323,7 @@ def _root_.Real.muxHeight := h * μ «T»
 def _root_.Cone.Env.Mux.floorScore i := h.muxHeight «T» * V P.base i lo
 def _root_.Cone.Env.Mux.coeffScore i (j : Fin u N) :=
   V j.val.bandAt F P.base i lo / B w Band.ratio P.base i * M h «T»
-def _root_.Cone.Env.Mux.score (δ : FnR D) (β : D → _ → ℝ) i (t : P.Term i) :=
+def _root_.Cone.Env.Mux.score (δ : FnR D) (β : D → Fin .. → ℝ) i (t : P.Term i) :=
   P.floorScore h «T» i + (P.coeffScore h «T» i t.1 + β i t.1 - if t.2.isSome then 0 else δ i)
 end
 def _root_.Cone.Env.Mux.carrier : Bool → D → Fin u N → R «J» «X» → 𝓞 «K» :=
@@ -2343,10 +2346,10 @@ def _root_.Cone.Env.Mux.rig b : P.Term.Rig «F» F P.Assign b := ⟨P.rigEnv b, 
         rw [Cone.Env.Mux.rigTap, WindowPrice.TapList.view_add, WindowPrice.TapList.view_ask,
             Cone.up_zero]
         exact J P h h.1 rfl, by
-        have (x : 𝓞 «K») := x.prop.map e.toIntAlgHom
+        have he (x : 𝓞 «K») := x.prop.map e.toIntAlgHom
         rintro i ⟨j, _|a⟩ x
         tauto
-        exact V this _ mul Res Real.Seed.value_integral⟩
+        exact V he _ mul Res Real.Seed.value_integral⟩
 theorem _root_.Cone.Env.Mux.rig_typed b : P.rig e h «T» live b |>.Typed P.sector := by
   rintro i ⟨j, _|a⟩ x y hxy
   apply congrArg ν z e z
@@ -2394,7 +2397,7 @@ open NumberField Kronecker
 def _root_.Nat.Packet.slice {«K»} [Field «K»] {q A «L»} («P» : q.Packet «K» <| A × «L»)
     : «L» → Nat.Packet «K» q A := ν l .«mk» P.angle P.stage ν a P.leaf fee a l
 abbrev _root_.Width.Cost «K» [Field «K»] :=
-  ∀ «X» [Finite «X»] [Nonempty «X»] {A : Cone.Env «X»}, A.Test «K» → ℝ
+  ∀ {«X»} [Finite «X»] [Nonempty «X»] {A : Cone.Env «X»}, A.Test «K» → ℝ
 structure _root_.Width.Family «K» [Field «K»] where
   q : ℕ
   angle : Angle
