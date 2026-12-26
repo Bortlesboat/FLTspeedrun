@@ -1,2 +1,8 @@
 pkill: killing pid 882 failed: Operation not permitted
 pkill: killing pid 1182 failed: Operation not permitted
+OAI/M278.lean decls 133 ok 131 model-bad 0 tries 11 dropped-type tokens 126 load 151s work 5s
+     2 expand: #:# Application type mismatch: The argument
+  «K»
+has type
+  NFld K✝
+but is expect
