@@ -26,3 +26,4 @@ BrokenPipeError: [Errno 32] Broken pipe
  ['Spectral.Input.neutralSubstitutionAuxiliary']4s warning: OAI/NumberTheory/Beal/WindowPrice/Recession.lean:93:4: Overlapping instance parameters in `Cone.Env.Mux.Schedule.Run.protocol`:
 4s 
 BUILD OK 5 s
+OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Envelope/Close.lean: loaded in 70s, 201 commands, errors 0
