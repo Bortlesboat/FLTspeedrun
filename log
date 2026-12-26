@@ -72,3 +72,4 @@ OAI/NumberTheory/Beal/Sensor/Trajectory.lean 20/147 commands 2225 -> 2182 (43) 6
 OAI/NumberTheory/Beal/Sensor/Trajectory.lean 30/147 commands 2641 -> 2575 (66) 713s {'proof': 13, 'span': 9, 'header': 32, 'drop step': 5, 'header proof': 6, 'close simpa': 1}
 OAI/NumberTheory/Beal/Sensor/Trajectory.lean memory 4.8 free 8.6 hung 0 at 743s
 OAI/NumberTheory/Beal/Sensor/Trajectory.lean 40/147 commands 2951 -> 2875 (76) 746s {'proof': 13, 'span': 9, 'header': 35, 'drop step': 5, 'header proof': 13, 'close simpa': 1}
+OAI/NumberTheory/Beal/Sensor/Trajectory.lean 50/147 commands 3223 -> 3143 (80) 766s {'proof': 13, 'span': 9, 'header': 39, 'drop step': 5, 'header proof': 13, 'close simpa': 1}
