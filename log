@@ -50,3 +50,38 @@ of sort `Type
 has type
   «p».Branch «K»
 but is e
+OAI/NumberTheory/Transcendence/Schanuel/TensorHeight/Signs.lean decls 183 ok 172 model-bad 0 tries 58 dropped-type tokens 294 load 69s work 9s
+     2 expand: #:# Application type mismatch: The argument
+  «S»
+has type
+  Field «K»
+of sort `Ty
+     1 expand: missing Option.closureAt.match_#.congr_eq_#
+     1 expand: changed RingHom.weighted_comap OLD [['K', #, [], 'Type u_#'], ['L', #, [], 'Type u
+     1 expand: changed RingHom.sum_weight_comap OLD [['K', #, [], 'Type u_#'], ['L', #, [], 'Type
+     1 expand: #:# Application type mismatch: The argument
+  («L».rawOf («w» i)).obj
+has type
+  T
+OAI/NumberTheory/Beal/SectorTap/Sweep.lean decls 55 ok 50 model-bad 0 tries 2 dropped-type tokens 68 load 29s work 7s
+     2 prefix
+     1 expand: #:# Application type mismatch: The argument
+  x
+has type
+  Fact ¬CountableInterFil
+     1 expand: changed Eq.slope_one OLD [['K', #, [], 'Type'], ['inst', #, [#], 'Field «K»'], ['i
+     1 expand: #:# Unknown identifier `H`
+
+Note: It is not possible to treat `H` as an implicitly
+OAI/M147.lean decls 167 ok 152 model-bad 0 tries 80 dropped-type tokens 140 load 82s work 19s
+     8 prefix
+     1 expand: #:# Application type mismatch: The argument
+  «S»
+has type
+  Finset μ
+but is expec
+     1 expand: changed Spectral.Input.endpoint OLD [['K', #, [], 'Type'], ['inst', #, [#], 'NFld 
+     1 expand: changed Spectral.Input.Scene.Ready.recOn OLD [['K', #, [], 'Type'], ['inst', #, [#
+     1 expand: changed Spectral.Input.Scene.Record.exchange OLD [['K', #, [], 'Type'], ['inst', #
+               total        used        free      shared  buff/cache   available
+Mem:              15           2           5           0           7          12
