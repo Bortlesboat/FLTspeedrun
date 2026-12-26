@@ -53,3 +53,7 @@ OAI/NumberTheory/Transcendence/Tensor/Diagonal/DiskBasic.lean memory 5.5 free 8.
 OAI/NumberTheory/Transcendence/Tensor/Diagonal/DiskBasic.lean searched 108 of 108 commands: 7777 -> 7616 (161) in 1728s gain {'close grind': 16, 'proof': 45, 'span': 18, 'header': 50, 'drop step': 14, 'hint simpa': 7, 'close norm_cast': 2, 'header proof': 9} undone {'close tauto': 2, 'span': 6, 'close simpa': 2, 'close infer_instance': 1, 'close norm_num': 2, 'close simp_all': 1, 'close grind': 5, 'proof': 1, 'drop step': 1}
     {'local': 71117, 'local ms': 3866100, 'search': 613, 'search ms': 1741426, 's closers': 3117, 's spans': 472, 's proofs': 562, 's drop': 67, 'span ok': 288, 'span': 66992, 'tclose': 8041, 'tclose ms': 804569, 'proof hit': 33, 'span full no': 195, 'full': 27021, 'full ms': 1418223, 's header': 387, 'item unusable': 28, 'header unusable': 6, 'undone': 21}
 OAI/NumberTheory/Transcendence/Tensor/Diagonal/DiskBasic.lean part 0 of 4 finished
+OAI/NumberTheory/Beal/Profile/ProductBinary.lean: loaded in 25s, 133 commands, errors 1
+OAI/NumberTheory/Beal/Profile/ProductBinary.lean searched 0 of 0 commands: 0 -> 0 (0) in 25s gain {} undone {}
+    {}
+OAI/NumberTheory/Beal/Profile/ProductBinary.lean part 0 of 1 finished
