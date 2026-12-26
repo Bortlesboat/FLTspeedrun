@@ -965,3 +965,31 @@ Hint: Omit it from the simp argument list.
     AddMonoidAlgebra.coeff_sum, Finsupp.finsetSum_apply]
 
 Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [8941/8986] Built OAI.NumberTheory.Beal.PowerPrice.Zoom (27s)
+info: OAI/NumberTheory/Beal/PowerPrice/Zoom.lean:214:37: Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+warning: OAI/NumberTheory/Beal/PowerPrice/Zoom.lean:93:81: Variable name `v` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _v
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: OAI/NumberTheory/Beal/PowerPrice/Zoom.lean:107:8: This simp argument is unused:
+  add_mul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: OAI/NumberTheory/Beal/PowerPrice/Zoom.lean:228:14: This simp argument is unused:
+  real_inner_self_eq_norm_sq
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [apply_ite Norm.norm, hz, Real.powerPriceRadius, Function.Var.powerPriceExtend, sq, two_mul,
+    Real.exp_add]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
