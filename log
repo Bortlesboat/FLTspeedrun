@@ -50,3 +50,15 @@ OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Arch.lean round 0 tokens 21941 
      4 L0 lemma _root_.Nat.prime_one_lt : 1 < T «p» ℝ := by  :: << T p₁ ℝ := by exact_mod_cast h.out.one_lt> Unknown identifier `h.out.one_lt`
 OAI/M40.lean round 2 tokens 14967 -> 14890 (77) errors 0 changed 0 bad 0 lines 0 52s {'ok': 215, 'kept': 22, 'sections dropped': 11, 'merged': 10, 'from headers': 75, 'new variables': 1, 'lines joined': 5, 'name lost': 4}
 OAI/M40.lean OK saved 77 of 14967 after 3 rounds 184s
+OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Arch.lean round 1 tokens 21941 -> 21579 (362) errors 145 changed 75 bad 63 lines 4 35s {'ok': 490, 'kept': 66, 'sections dropped': 17, 'types dropped': 5, 'merged': 62, 'from headers': 165, 'new variables': 9, 'shared names': 2, 'lines joined': 37, 'name lost': 5, 'swapped local names': 2}
+     line 560 <variable (h : L₁.Pure «T»)> Function expected at   L₁.Pure but this term has type   Prop  Note: Expected a function because this term is being applied to the a
+     line 567 <variable (h : L₁.Pure «T») (s₂ : Finset S')> Function expected at   L₁.Pure but this term has type   Prop  Note: Expected a function because this term is being
+     line 599 <variable («P» : v.FlexPrice S')> Invalid field `FlexPrice`: The environment does not contain `AbsoluteValue.FlexPrice`, so it is not possible to project the fi
+     591 L0 abbrev _root_.AbsoluteValue.PlanePrice {«K»} [Fiel :: missing AbsoluteValue.PlanePrice
+     611 L0 lemma _root_.AbsoluteValue.FlexPrice.val_comap : P :: missing AbsoluteValue.FlexPrice.val_comap
+     819 L0 lemma _root_.Eq.res_zero (r : TensorPrice.Raw ..)  :: missing Eq.res_zero
+     459 L0 def _root_.Layout.Pure [CommMonoid «K»] («T» : G)  :: <def _root_.Layout.Pure [CommMonoid K₁] := ∃> declaration uses `sorry`
+     460 L0 def _root_.Layout.Res [CommSemiring «K»] («T» : G) :: <E f V L₁.prod «M» Pure f ∧ Q y U y = ∑ᶠ x, «> Function expected at   (L₁.prod «M»).Pure but this term has type   Prop  Note: Expected a function because this term is being applied to the argument   f
+     461 L0 theorem _root_.Layout.res_iff [Fintype «X»] [CommS :: <S'] [CommSemiring K₁] U : L₁.Res «T» «M» U ↔ ∃ f : S'> Invalid field `Res`: The environment does not contain `Layout.Res`, so it is not possible to project the field `Res` from an expression   L₁ of type `Layout «Z» S'`
+     465 L0 abbrev _root_.Nat.tpow («T» : G) n : R F Fin n «X» :: <abbrev _root_.Nat.tpow n : R F Fin n S' → K₁ :=> declaration uses `sorry`
+     554 L0 theorem _root_.Layout.pure_const («L» : Layout «S» :: <: Layout S' S'') (c : «K») : «L».Pure k c := by> Function expected at   «L».Pure but this term has type   Prop  Note: Expected a function because this term is being applied to the argument   k c
