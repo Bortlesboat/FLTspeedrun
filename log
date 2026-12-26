@@ -1,23 +1,42 @@
-pkill: killing pid 1061 failed: Operation not permitted
-pkill: killing pid 1385 failed: Operation not permitted
-FLT
-FLT.ilean
-FLT.ilean.hash
-FLT.olean
-FLT.olean.hash
-
-real	0m8.444s
-user	0m9.653s
-sys	0m1.678s
-OAI.M40.lean 0 errors real	1m16.385s
-OAI.NumberTheory.Transcendence.Tensor.Diagonal.SoupFast.lean 4 errors real	1m29.541s
-=== OAI.NumberTheory.Transcendence.Tensor.Diagonal.SoupFast.lean
-!! 2382 could not synthesize default value for parameter 'h' using tactics
+-rw-r--r-- 1 runner runner 3752608 Dec 26 18:56 /mnt/w/cmd/sh2938/lib/FLT/Terms.olean
+2382 2
+2382 4
+2382 3
+2382 3
+2382 3
+2382 4
+2382 3
+2382 2
+2382 0
+2382 1
+2382 0
+2382 3
+2382 0
+2382 3
+2382 4
+2382 6
+2382 3
+2382 0
+2382 7
+2382 0
+2382 2
+2382 4
+2382 3
+2382 0
+2382 3
+2382 2
+2382 4
+2382 6
+2382 3
+2382 0
+2382 7
+2382 0
+2382 1
+2382 0
+2382 3
+2382 1
 !! 2382 maximum recursion depth has been reached
-!! 2382 could not synthesize default value for parameter 'h' using tactics
-!! 2382 unsolved goals || ⊢ sorry ≤ s.g ?left.h.h.h.h.h'.n ?left.h.h.h.h.h'.i || ⊢ sorry ≤ s.g ?left.h.h.h.h.h'.m ?left.h.h.h.h.h'.j || ⊢ sorry ≤ s.g ?left.h.h.h.m ?left.h.h.h.j || ⊢ sorry ≤ s.g ?left.h.h.m ?left.h.h.j
 
-real	1m29.541s
-user	2m6.820s
-sys	0m2.257s
-SHADOW DONE
+real	0m38.498s
+user	1m0.773s
+sys	0m1.948s
