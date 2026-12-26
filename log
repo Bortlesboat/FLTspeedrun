@@ -1,2 +1,12 @@
 pkill: killing pid 1068 failed: Operation not permitted
 pkill: killing pid 1414 failed: Operation not permitted
+OAI/NumberTheory/Transcendence/Tensor/Diagonal/SeparatorConstruction.lean round 0 tokens 6037 -> 5970 (67) errors 0 changed 0 bad 0 lines 0 63s {'ok': 50, 'kept': 5, 'sections dropped': 1, 'types dropped': 2, 'merged': 5, 'from headers': 36, 'new variables': 5, 'lines joined': 8}
+OAI/NumberTheory/Transcendence/Tensor/Diagonal/SeparatorConstruction.lean OK saved 67 of 6037 after 1 rounds 64s
+OAI/NumberTheory/Transcendence/Tensor/WireGeometry/Comparison.lean round 0 tokens 11259 -> 11180 (79) errors 9 changed 7 bad 7 lines 0 72s {'ok': 117, 'kept': 11, 'sections dropped': 5, 'types dropped': 2, 'merged': 9, 'from headers': 64, 'new variables': 2, 'shared names': 1, 'lines joined': 8, 'name lost': 3}
+     131 L0 def _root_.Function.trend (v : k) r b i x :=   r.h :: <def _root_.Function.trend r b i x :=> declaration uses `sorry`
+     143 L0 def _root_.Function.lossBound (v : k) i t :=   Rea :: <def _root_.Function.lossBound i t :=> declaration uses `sorry`
+     145 L0 def _root_.Function.pairBound (v : k) i j t :=   l :: <def _root_.Function.pairBound i j t :=> declaration uses `sorry`
+     149 L0 def _root_.Function.billBound (v : k) t := S i v.l :: <def _root_.Function.billBound t := S i v₁.lo> declaration uses `sorry`
+     150 L0 lemma _root_.Function.Frame.bill_avg : 𝔼 x ∈ D.m.c :: <lemma _root_.Function.Frame.bill_avg : 𝔼 x ∈ D> declaration uses `sorry`
+     152 L0 @[fun_prop] lemma _root_.Function.Frame.continuous :: <@[fun_prop] lemma _root_.Function.Frame.continuous_billBou> declaration uses `sorry`
+     153 L0 lemma _root_.Function.Frame.billBound_zero : K v.b :: <have herr i : v.frameErr i 0 = 0> Unknown identifier `v.frameErr`
