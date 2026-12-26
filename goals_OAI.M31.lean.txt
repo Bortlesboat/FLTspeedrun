@@ -1,1 +1,840 @@
 == OAI.M31.lean
+⊢ 3 * (1 + s.hostSpan + 1 + s.L) + 5 ≤ s.B (10 ^ 612)
+s : OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale
+w : ℕ
+⊢ 7 * s.hostSpan + 37 ≤ s.B (10 ^ 612)
+s : OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale
+w : ℕ
+⊢ s.B (10 ^ 612) + s.B (10 ^ 612) + 1 ≤ s.B (10 ^ 613)
+s : OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale
+w : ℕ
+⊢ s.B (10 ^ 613) + (7 * s.accBits + 37) + 1 ≤ s.B (10 ^ 614)
+s : OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale
+w : ℕ
+this : ((Codec.word (Fin s.hostSpan)).prod
+      ((Nat.codecSigned 0).prod
+        (Function.Each.codecPi fun x => (Codec.bool.prod (Codec.word (Fin s.hostSpan))).prod s.amtCodec))).Fast
+  «w»
+  (s.hostSpan + (7 * 0 + 37 + Nat.card (Fin s.noteSlots) * (1 + s.hostSpan + 1 + s.B (10 ^ 612) + 1 + 1) + 1) + 1) :=
+  Codec.Fast.prod (OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.Host.fast_word_fin «w» s.hostSpan)
+    (Codec.Fast.prod (Codec.fast_signed 0)
+      (Codec.Fast.pi fun x =>
+        Codec.Fast.prod
+          (Codec.Fast.prod Codec.fast_bool
+            (OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.Host.fast_word_fin «w» s.hostSpan))
+          (OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.fast_amt s «w»)))
+⊢ s.hostSpan +
+      (37 +
+          s.noteSlots *
+            (1 + s.hostSpan + 1 +
+                  s.B
+                    1000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000 +
+                1 +
+              1) +
+        1) <
+    s.B
+      1000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+s : OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale
+w : ℕ
+⊢ s.B
+        1000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000 +
+      s.testBudget * (s.arityGate + 1) <
+    s.B
+      100000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+s : OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale
+w : ℕ
+⊢ 3 * s.B (10 ^ 9) + 1 + s.B (10 ^ 615) + 1 ≤ s.B (10 ^ 620)
+s : OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale
+this : Nat.card s.dataCodec.idx ≤ s.B (10 ^ 620)
+⊢ (Nat.card s.dataCodec.idx + s.testBudget) * (Nat.card s.dataCodec.idx + s.testBudget) ≤
+    s.B
+      100000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+s : OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale
+⊢ Nat.clog 2 s.hostRequests + (s.arityGate + s.arityGate) ≤ s.L
+s : OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale
+⊢ s.hostRequests ≤ 2 ^ s.B 1
+site : ℕ
+s s₁ : OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale
+p₁ : s.Payload
+u : s.Packet
+v₁ : s.Plans
+x₂ : s.Input
+h : s.Header
+u₁ : s.hostPlan
+⊢ (s₁.B
+          (OAI.NumberTheory.Transcendence.Tensor.Diagonal.peak -
+            OAI.NumberTheory.Transcendence.Tensor.Diagonal.gap / 10) +
+        1) *
+      (s₁.noteSlots + s₁.hostRequests) <
+    2 ^ s₁.ch
+s : OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale
+w : ℕ
+this : s.queueNet.depth ≤ (s.L + s.qh) ^ 2
+⊢ (s.B (OAI.NumberTheory.Transcendence.Tensor.Diagonal.peak - OAI.NumberTheory.Transcendence.Tensor.Diagonal.gap / 10) +
+            1) *
+          (s.B (10 ^ 710) + 1) +
+        ((s.queueNet.depth + 1) *
+              (s.B
+                    (OAI.NumberTheory.Transcendence.Tensor.Diagonal.peak -
+                      OAI.NumberTheory.Transcendence.Tensor.Diagonal.gap / 10) *
+                  (s.B (10 ^ 710) + 1) +
+                1) +
+            ((s.sortNet.depth + 1) *
+                  (s.B
+                        (OAI.NumberTheory.Transcendence.Tensor.Diagonal.peak -
+                          OAI.NumberTheory.Transcendence.Tensor.Diagonal.gap / 20) *
+                      (s.B (10 ^ 613) + 1) +
+                    1) +
+                (s.B
+                        (OAI.NumberTheory.Transcendence.Tensor.Diagonal.peak -
+                          OAI.NumberTheory.Transcendence.Tensor.Diagonal.gap / 20) *
+                      (7 * s.accBits + 37 + 1) +
+                    (s.shiftNet.depth + 1) *
+                      (s.B
+                            (OAI.NumberTheory.Transcendence.Tensor.Diagonal.peak -
+                              OAI.NumberTheory.Transcendence.Tensor.Diagonal.gap / 20) *
+                          (s.B (10 ^ 614) + 1) +
+                        1) +
+                  1) +
+              1) +
+          1) +
+      1 ≤
+    s.B (OAI.NumberTheory.Transcendence.Tensor.Diagonal.peak - OAI.NumberTheory.Transcendence.Tensor.Diagonal.gap / 40)
+s : OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale
+⊢ 2 * s.stateCodec.len < s.n
+case this
+a₁ : OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale
+w : ℕ := a₁.B 50
+hu : a₁.siteCodec.Easy «w» a₁.siteCodec.src 0 id
+auxLemma : a₁.invocCodec.Easy «w» a₁.siteCodec.src 0 OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.Site.encode
+h : a₁.invocCodec.Easy «w» a₁.invocCodec.src 0 id
+⊢ a₁.B 1000000000 +
+      (a₁.L + 1) *
+        (a₁.B
+            (OAI.NumberTheory.Transcendence.Tensor.Diagonal.peak -
+              OAI.NumberTheory.Transcendence.Tensor.Diagonal.gap / 40) +
+          1) <
+    a₁.B (OAI.NumberTheory.Transcendence.Tensor.Diagonal.peak - OAI.NumberTheory.Transcendence.Tensor.Diagonal.gap / 50)
+
+case digits
+a₁ : OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale
+w : ℕ := a₁.B 50
+hu : a₁.siteCodec.Easy «w» a₁.siteCodec.src 0 id
+auxLemma : a₁.invocCodec.Easy «w» a₁.siteCodec.src 0 OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.Site.encode
+h : a₁.invocCodec.Easy «w» a₁.invocCodec.src 0 id
+this :
+  a₁.siteCodec.Fast «w»
+    (a₁.B
+      (OAI.NumberTheory.Transcendence.Tensor.Diagonal.peak - OAI.NumberTheory.Transcendence.Tensor.Diagonal.gap / 50))
+⊢ Signals.Digits (a₁.B 50) a₁.invocCodec.src (a₁.B (10 ^ 1200)) a₁.verifier.run
+case refine_1
+a₁ : OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale
+w : ℕ := ⋯
+hu : a₁.siteCodec.Easy «w» a₁.siteCodec.src 0 id
+auxLemma : a₁.invocCodec.Easy «w» a₁.siteCodec.src 0 OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.Site.encode
+h : a₁.invocCodec.Easy «w» a₁.invocCodec.src 0 id
+this✝ :
+  a₁.siteCodec.Fast «w»
+    (a₁.B
+      (OAI.NumberTheory.Transcendence.Tensor.Diagonal.peak - OAI.NumberTheory.Transcendence.Tensor.Diagonal.gap / 50))
+hb : a₁.siteCodec.Easy «w» (a₁.invocCodec.ofFn OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.Site.encode) 0 id
+hn✝ : a₁.planCodec.Easy «w» a₁.siteCodec.src 0 fun x => ((id x).2 none).1
+hw : ∀ (j : a₁.Seat), Signals.Digits «w» a₁.siteCodec.src 0 fun x => ↑(((id x).2 none).1 j).1.2.1
+tf :
+  ∀ {n «k» : ℕ} {«R» : Fin n → FnP a₁.Site},
+    (∀ (i : Fin n), «w».Test a₁.siteCodec.src «k» («R» i)) →
+      «w».Test a₁.siteCodec.src (n * («k» + 1)) fun s => ∀ (i : Fin n), «R» i s
+bs :
+  ∀ {«p» : a₁.Site → a₁.pid} {h «k» : ℕ},
+    a₁.pidCodec.Easy «w» a₁.siteCodec.src «k» «p» →
+      ∀ (i : h.Pos) (j : ℕ), «w».Bit a₁.siteCodec.src «k» fun x => (↑((a₁.hostSlot h) («p» x, i))).testBit j
+sq :
+  ∀ {«p» : a₁.Site → a₁.pid} {j h «k» : ℕ} {α : Type} {c : Codec α} [inst : LinearOrder α],
+    a₁.pidCodec.Easy «w» a₁.siteCodec.src «k» «p» →
+      (∀ (x y : a₁.Site → α),
+          c.Easy «w» a₁.siteCodec.src «k» x →
+            c.Easy «w» a₁.siteCodec.src «k» y → «w».Test a₁.siteCodec.src j fun a => x a ≤ y a) →
+        ((a₁.L + h).sorter α).Quick c «w» a₁.siteCodec.src «p» «k» (4 * «k» + j + 3)
+dl :
+  ∀ {d : a₁.Site → a₁.Addr},
+    a₁.addrCodec.Easy «w» a₁.siteCodec.src 1 d → Signals.Digits «w» a₁.siteCodec.src 2 fun xc => (d xc).hostLimit
+nt :
+  ∀ {h : ℕ} {α : Type} (N : (a₁.L + h).Net α) {«p» : a₁.Site → a₁.pid} {x : a₁.Site → h.Block α} {c : Codec α}
+    {j «k» : ℕ} {v : a₁.Site → a₁.Dir → N.Trace},
+    N.Quick c «w» a₁.siteCodec.src «p» «k» j →
+      (h.blockCodec c).Easy «w» a₁.siteCodec.src «k» x →
+        (∀ (d : a₁.Dir), (N.traceCodec c).Easy «w» a₁.siteCodec.src «k» fun xc => v xc d) →
+          «w».Test a₁.siteCodec.src (N.testCost c «k» j) fun a => N.Check («p» a) (x a) (v a)
+hp : a₁.pidCodec.Easy «w» a₁.siteCodec.src 1 fun x => (id x).1.1
+hv : ∀ (d : a₁.Dir), a₁.certCodec.Easy «w» a₁.siteCodec.src 1 fun x => ((id x).2 d).2.2
+v : a₁.Site → a₁.Dir → a₁.cargoCert := ⋯
+hx : (a₁.ch.blockCodec a₁.letterCodec).Easy «w» a₁.siteCodec.src 1 fun a => a.1.hostLetters (a.2 none).1
+hx2 :
+  (Function.Each.codecPi fun j => a₁.hostPacketCodec).Easy «w» a₁.siteCodec.src 0 fun xc j =>
+    ((id xc).2 none).1 (some j)
+hv2 : ∀ (d : a₁.Dir), (a₁.queueNet.traceCodec a₁.hostPacketCodec).Easy «w» a₁.siteCodec.src 0 fun x => ((id x).2 d).2.1
+hn : a₁.certCodec.Easy «w» a₁.siteCodec.src 1 fun x => ((id x).2 none).2.2
+this :
+  (Function.Each.codecPi fun i => a₁.letterCodec.prod a₁.accCodec).Easy «w» a₁.siteCodec.src 1 fun xc i =>
+    (((id xc).2 none).2.2.1 (Fin.last a₁.sortNet.depth) i, ((id xc).2 none).2.2.2.1 i)
+owe : ∀ (i : a₁.ch.Pos) (t : ℕ), «w».Test a₁.siteCodec.src (t * 3) fun a => (↑((a₁.hostSlot a₁.ch) (a.1.1, i))).Owe t
+f g : a₁.Site → a₁.Letter
+hf : a₁.letterCodec.Easy «w» a₁.siteCodec.src 1 f
+hg : a₁.letterCodec.Easy «w» a₁.siteCodec.src 1 g
+⊢ (a₁.addrCodec.len + 3) * (1 + 1 + 3) +
+        (a₁.addrCodec.len * (1 + 1 + 2) + ((a₁.amtCodec.len + 3) * (1 + 1 + 3) + 1) + 1) +
+      1 ≤
+    a₁.B (10 ^ 615)
+
+a₁ : OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale
+w : ℕ := ⋯
+hu : a₁.siteCodec.Easy «w» a₁.siteCodec.src 0 id
+auxLemma : a₁.invocCodec.Easy «w» a₁.siteCodec.src 0 OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.Site.encode
+h : a₁.invocCodec.Easy «w» a₁.invocCodec.src 0 id
+this✝ :
+  a₁.siteCodec.Fast «w»
+    (a₁.B
+      (OAI.NumberTheory.Transcendence.Tensor.Diagonal.peak - OAI.NumberTheory.Transcendence.Tensor.Diagonal.gap / 50))
+hb : a₁.siteCodec.Easy «w» (a₁.invocCodec.ofFn OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.Site.encode) 0 id
+hn✝ : a₁.planCodec.Easy «w» a₁.siteCodec.src 0 fun x => ((id x).2 none).1
+hw : ∀ (j : a₁.Seat), Signals.Digits «w» a₁.siteCodec.src 0 fun x => ↑(((id x).2 none).1 j).1.2.1
+tf :
+  ∀ {n «k» : ℕ} {«R» : Fin n → FnP a₁.Site},
+    (∀ (i : Fin n), «w».Test a₁.siteCodec.src «k» («R» i)) →
+      «w».Test a₁.siteCodec.src (n * («k» + 1)) fun s => ∀ (i : Fin n), «R» i s
+bs :
+  ∀ {«p» : a₁.Site → a₁.pid} {h «k» : ℕ},
+    a₁.pidCodec.Easy «w» a₁.siteCodec.src «k» «p» →
+      ∀ (i : h.Pos) (j : ℕ), «w».Bit a₁.siteCodec.src «k» fun x => (↑((a₁.hostSlot h) («p» x, i))).testBit j
+sq :
+  ∀ {«p» : a₁.Site → a₁.pid} {j h «k» : ℕ} {α : Type} {c : Codec α} [inst : LinearOrder α],
+    a₁.pidCodec.Easy «w» a₁.siteCodec.src «k» «p» →
+      (∀ (x y : a₁.Site → α),
+          c.Easy «w» a₁.siteCodec.src «k» x →
+            c.Easy «w» a₁.siteCodec.src «k» y → «w».Test a₁.siteCodec.src j fun a => x a ≤ y a) →
+        ((a₁.L + h).sorter α).Quick c «w» a₁.siteCodec.src «p» «k» (4 * «k» + j + 3)
+dl :
+  ∀ {d : a₁.Site → a₁.Addr},
+    a₁.addrCodec.Easy «w» a₁.siteCodec.src 1 d → Signals.Digits «w» a₁.siteCodec.src 2 fun xc => (d xc).hostLimit
+nt :
+  ∀ {h : ℕ} {α : Type} (N : (a₁.L + h).Net α) {«p» : a₁.Site → a₁.pid} {x : a₁.Site → h.Block α} {c : Codec α}
+    {j «k» : ℕ} {v : a₁.Site → a₁.Dir → N.Trace},
+    N.Quick c «w» a₁.siteCodec.src «p» «k» j →
+      (h.blockCodec c).Easy «w» a₁.siteCodec.src «k» x →
+        (∀ (d : a₁.Dir), (N.traceCodec c).Easy «w» a₁.siteCodec.src «k» fun xc => v xc d) →
+          «w».Test a₁.siteCodec.src (N.testCost c «k» j) fun a => N.Check («p» a) (x a) (v a)
+hp : a₁.pidCodec.Easy «w» a₁.siteCodec.src 1 fun x => (id x).1.1
+hv : ∀ (d : a₁.Dir), a₁.certCodec.Easy «w» a₁.siteCodec.src 1 fun x => ((id x).2 d).2.2
+v : a₁.Site → a₁.Dir → a₁.cargoCert := ⋯
+hx : (a₁.ch.blockCodec a₁.letterCodec).Easy «w» a₁.siteCodec.src 1 fun a => a.1.hostLetters (a.2 none).1
+hx2 :
+  (Function.Each.codecPi fun j => a₁.hostPacketCodec).Easy «w» a₁.siteCodec.src 0 fun xc j =>
+    ((id xc).2 none).1 (some j)
+hv2 : ∀ (d : a₁.Dir), (a₁.queueNet.traceCodec a₁.hostPacketCodec).Easy «w» a₁.siteCodec.src 0 fun x => ((id x).2 d).2.1
+hn : a₁.certCodec.Easy «w» a₁.siteCodec.src 1 fun x => ((id x).2 none).2.2
+this :
+  (Function.Each.codecPi fun i => a₁.letterCodec.prod a₁.accCodec).Easy «w» a₁.siteCodec.src 1 fun xc i =>
+    (((id xc).2 none).2.2.1 (Fin.last a₁.sortNet.depth) i, ((id xc).2 none).2.2.2.1 i)
+owe : ∀ (i : a₁.ch.Pos) (t : ℕ), «w».Test a₁.siteCodec.src (t * 3) fun a => (↑((a₁.hostSlot a₁.ch) (a.1.1, i))).Owe t
+f g : a₁.Site → a₁.Letter
+hf : a₁.letterCodec.Easy «w» a₁.siteCodec.src 1 f
+hg : a₁.letterCodec.Easy «w» a₁.siteCodec.src 1 g
+⊢ ∀ (s : a₁.Site),
+    (a₁.letterEquiv (f s)).1 < (a₁.letterEquiv (g s)).1 ∨
+        (a₁.letterEquiv (f s)).1 = (a₁.letterEquiv (g s)).1 ∧ (a₁.letterEquiv (f s)).2 ≤ (a₁.letterEquiv (g s)).2 ↔
+      f s ≤ g s
+
+case refine_2
+a₁ : OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale
+w : ℕ := a₁.B 50
+hu : a₁.siteCodec.Easy «w» a₁.siteCodec.src 0 id
+auxLemma : a₁.invocCodec.Easy «w» a₁.siteCodec.src 0 OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.Site.encode
+h : a₁.invocCodec.Easy «w» a₁.invocCodec.src 0 id
+this✝ :
+  a₁.siteCodec.Fast «w»
+    (a₁.B
+      (OAI.NumberTheory.Transcendence.Tensor.Diagonal.peak - OAI.NumberTheory.Transcendence.Tensor.Diagonal.gap / 50))
+hb : a₁.siteCodec.Easy «w» (a₁.invocCodec.ofFn OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.Site.encode) 0 id
+hn✝ : a₁.planCodec.Easy «w» a₁.siteCodec.src 0 fun x => ((id x).2 none).1
+hw : ∀ (j : a₁.Seat), Signals.Digits «w» a₁.siteCodec.src 0 fun x => ↑(((id x).2 none).1 j).1.2.1
+tf :
+  ∀ {n «k» : ℕ} {«R» : Fin n → FnP a₁.Site},
+    (∀ (i : Fin n), «w».Test a₁.siteCodec.src «k» («R» i)) →
+      «w».Test a₁.siteCodec.src (n * («k» + 1)) fun s => ∀ (i : Fin n), «R» i s
+bs :
+  ∀ {«p» : a₁.Site → a₁.pid} {h «k» : ℕ},
+    a₁.pidCodec.Easy «w» a₁.siteCodec.src «k» «p» →
+      ∀ (i : h.Pos) (j : ℕ), «w».Bit a₁.siteCodec.src «k» fun x => (↑((a₁.hostSlot h) («p» x, i))).testBit j
+sq :
+  ∀ {«p» : a₁.Site → a₁.pid} {j h «k» : ℕ} {α : Type} {c : Codec α} [inst : LinearOrder α],
+    a₁.pidCodec.Easy «w» a₁.siteCodec.src «k» «p» →
+      (∀ (x y : a₁.Site → α),
+          c.Easy «w» a₁.siteCodec.src «k» x →
+            c.Easy «w» a₁.siteCodec.src «k» y → «w».Test a₁.siteCodec.src j fun a => x a ≤ y a) →
+        ((a₁.L + h).sorter α).Quick c «w» a₁.siteCodec.src «p» «k» (4 * «k» + j + 3)
+dl :
+  ∀ {d : a₁.Site → a₁.Addr},
+    a₁.addrCodec.Easy «w» a₁.siteCodec.src 1 d → Signals.Digits «w» a₁.siteCodec.src 2 fun xc => (d xc).hostLimit
+nt :
+  ∀ {h : ℕ} {α : Type} (N : (a₁.L + h).Net α) {«p» : a₁.Site → a₁.pid} {x : a₁.Site → h.Block α} {c : Codec α}
+    {j «k» : ℕ} {v : a₁.Site → a₁.Dir → N.Trace},
+    N.Quick c «w» a₁.siteCodec.src «p» «k» j →
+      (h.blockCodec c).Easy «w» a₁.siteCodec.src «k» x →
+        (∀ (d : a₁.Dir), (N.traceCodec c).Easy «w» a₁.siteCodec.src «k» fun xc => v xc d) →
+          «w».Test a₁.siteCodec.src (N.testCost c «k» j) fun a => N.Check («p» a) (x a) (v a)
+hp : a₁.pidCodec.Easy «w» a₁.siteCodec.src 1 fun x => (id x).1.1
+hv : ∀ (d : a₁.Dir), a₁.certCodec.Easy «w» a₁.siteCodec.src 1 fun x => ((id x).2 d).2.2
+v : a₁.Site → a₁.Dir → a₁.cargoCert := fun a d => (a.2 d).2.2
+hx : (a₁.ch.blockCodec a₁.letterCodec).Easy «w» a₁.siteCodec.src 1 fun a => a.1.hostLetters (a.2 none).1
+hx2 :
+  (Function.Each.codecPi fun j => a₁.hostPacketCodec).Easy «w» a₁.siteCodec.src 0 fun xc j =>
+    ((id xc).2 none).1 (some j)
+hv2 : ∀ (d : a₁.Dir), (a₁.queueNet.traceCodec a₁.hostPacketCodec).Easy «w» a₁.siteCodec.src 0 fun x => ((id x).2 d).2.1
+hn : a₁.certCodec.Easy «w» a₁.siteCodec.src 1 fun x => ((id x).2 none).2.2
+this :
+  (Function.Each.codecPi fun i => a₁.letterCodec.prod a₁.accCodec).Easy «w» a₁.siteCodec.src 1 fun xc i =>
+    (((id xc).2 none).2.2.1 (Fin.last a₁.sortNet.depth) i, ((id xc).2 none).2.2.2.1 i)
+owe : ∀ (i : a₁.ch.Pos) (t : ℕ), «w».Test a₁.siteCodec.src (t * 3) fun a => (↑((a₁.hostSlot a₁.ch) (a.1.1, i))).Owe t
+⊢ a₁.shiftNet.Quick a₁.bundleCodec «w» a₁.siteCodec.src (fun s => s.1.1) 1 (a₁.cargoB * 3 + 1 + 1 + 1)
+
+case refine_3
+a₁ : OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale
+w : ℕ := a₁.B 50
+hu : a₁.siteCodec.Easy «w» a₁.siteCodec.src 0 id
+auxLemma : a₁.invocCodec.Easy «w» a₁.siteCodec.src 0 OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.Site.encode
+h : a₁.invocCodec.Easy «w» a₁.invocCodec.src 0 id
+this✝ :
+  a₁.siteCodec.Fast «w»
+    (a₁.B
+      (OAI.NumberTheory.Transcendence.Tensor.Diagonal.peak - OAI.NumberTheory.Transcendence.Tensor.Diagonal.gap / 50))
+hb : a₁.siteCodec.Easy «w» (a₁.invocCodec.ofFn OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.Site.encode) 0 id
+hn✝ : a₁.planCodec.Easy «w» a₁.siteCodec.src 0 fun x => ((id x).2 none).1
+hw : ∀ (j : a₁.Seat), Signals.Digits «w» a₁.siteCodec.src 0 fun x => ↑(((id x).2 none).1 j).1.2.1
+tf :
+  ∀ {n «k» : ℕ} {«R» : Fin n → FnP a₁.Site},
+    (∀ (i : Fin n), «w».Test a₁.siteCodec.src «k» («R» i)) →
+      «w».Test a₁.siteCodec.src (n * («k» + 1)) fun s => ∀ (i : Fin n), «R» i s
+bs :
+  ∀ {«p» : a₁.Site → a₁.pid} {h «k» : ℕ},
+    a₁.pidCodec.Easy «w» a₁.siteCodec.src «k» «p» →
+      ∀ (i : h.Pos) (j : ℕ), «w».Bit a₁.siteCodec.src «k» fun x => (↑((a₁.hostSlot h) («p» x, i))).testBit j
+sq :
+  ∀ {«p» : a₁.Site → a₁.pid} {j h «k» : ℕ} {α : Type} {c : Codec α} [inst : LinearOrder α],
+    a₁.pidCodec.Easy «w» a₁.siteCodec.src «k» «p» →
+      (∀ (x y : a₁.Site → α),
+          c.Easy «w» a₁.siteCodec.src «k» x →
+            c.Easy «w» a₁.siteCodec.src «k» y → «w».Test a₁.siteCodec.src j fun a => x a ≤ y a) →
+        ((a₁.L + h).sorter α).Quick c «w» a₁.siteCodec.src «p» «k» (4 * «k» + j + 3)
+dl :
+  ∀ {d : a₁.Site → a₁.Addr},
+    a₁.addrCodec.Easy «w» a₁.siteCodec.src 1 d → Signals.Digits «w» a₁.siteCodec.src 2 fun xc => (d xc).hostLimit
+nt :
+  ∀ {h : ℕ} {α : Type} (N : (a₁.L + h).Net α) {«p» : a₁.Site → a₁.pid} {x : a₁.Site → h.Block α} {c : Codec α}
+    {j «k» : ℕ} {v : a₁.Site → a₁.Dir → N.Trace},
+    N.Quick c «w» a₁.siteCodec.src «p» «k» j →
+      (h.blockCodec c).Easy «w» a₁.siteCodec.src «k» x →
+        (∀ (d : a₁.Dir), (N.traceCodec c).Easy «w» a₁.siteCodec.src «k» fun xc => v xc d) →
+          «w».Test a₁.siteCodec.src (N.testCost c «k» j) fun a => N.Check («p» a) (x a) (v a)
+hp : a₁.pidCodec.Easy «w» a₁.siteCodec.src 1 fun x => (id x).1.1
+hv : ∀ (d : a₁.Dir), a₁.certCodec.Easy «w» a₁.siteCodec.src 1 fun x => ((id x).2 d).2.2
+v : a₁.Site → a₁.Dir → a₁.cargoCert := fun a d => (a.2 d).2.2
+hx : (a₁.ch.blockCodec a₁.letterCodec).Easy «w» a₁.siteCodec.src 1 fun a => a.1.hostLetters (a.2 none).1
+hx2 :
+  (Function.Each.codecPi fun j => a₁.hostPacketCodec).Easy «w» a₁.siteCodec.src 0 fun xc j =>
+    ((id xc).2 none).1 (some j)
+hv2 : ∀ (d : a₁.Dir), (a₁.queueNet.traceCodec a₁.hostPacketCodec).Easy «w» a₁.siteCodec.src 0 fun x => ((id x).2 d).2.1
+hn : a₁.certCodec.Easy «w» a₁.siteCodec.src 1 fun x => ((id x).2 none).2.2
+this :
+  (Function.Each.codecPi fun i => a₁.letterCodec.prod a₁.accCodec).Easy «w» a₁.siteCodec.src 1 fun xc i =>
+    (((id xc).2 none).2.2.1 (Fin.last a₁.sortNet.depth) i, ((id xc).2 none).2.2.2.1 i)
+owe : ∀ (i : a₁.ch.Pos) (t : ℕ), «w».Test a₁.siteCodec.src (t * 3) fun a => (↑((a₁.hostSlot a₁.ch) (a.1.1, i))).Owe t
+⊢ ∀ (i : Fin (2 ^ a₁.ch)),
+    «w».Test a₁.siteCodec.src (a₁.B (10 ^ 620)) fun s =>
+      ((a₁.hostSlot a₁.ch) (s.1.1, i)).cargoStep
+        (Fin.bundle ((fun x => (s.2 x).2.2) none).1 ((fun x => (s.2 x).2.2) none).2.1 i)
+        (a₁.shiftNet.last ((fun x => (s.2 x).2.2) none).2.2 i)
+
+case refine_4
+a₁ : OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale
+w : ℕ := a₁.B 50
+hu : a₁.siteCodec.Easy «w» a₁.siteCodec.src 0 id
+auxLemma : a₁.invocCodec.Easy «w» a₁.siteCodec.src 0 OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.Site.encode
+h : a₁.invocCodec.Easy «w» a₁.invocCodec.src 0 id
+this✝ :
+  a₁.siteCodec.Fast «w»
+    (a₁.B
+      (OAI.NumberTheory.Transcendence.Tensor.Diagonal.peak - OAI.NumberTheory.Transcendence.Tensor.Diagonal.gap / 50))
+hb : a₁.siteCodec.Easy «w» (a₁.invocCodec.ofFn OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.Site.encode) 0 id
+hn✝ : a₁.planCodec.Easy «w» a₁.siteCodec.src 0 fun x => ((id x).2 none).1
+hw : ∀ (j : a₁.Seat), Signals.Digits «w» a₁.siteCodec.src 0 fun x => ↑(((id x).2 none).1 j).1.2.1
+tf :
+  ∀ {n «k» : ℕ} {«R» : Fin n → FnP a₁.Site},
+    (∀ (i : Fin n), «w».Test a₁.siteCodec.src «k» («R» i)) →
+      «w».Test a₁.siteCodec.src (n * («k» + 1)) fun s => ∀ (i : Fin n), «R» i s
+bs :
+  ∀ {«p» : a₁.Site → a₁.pid} {h «k» : ℕ},
+    a₁.pidCodec.Easy «w» a₁.siteCodec.src «k» «p» →
+      ∀ (i : h.Pos) (j : ℕ), «w».Bit a₁.siteCodec.src «k» fun x => (↑((a₁.hostSlot h) («p» x, i))).testBit j
+sq :
+  ∀ {«p» : a₁.Site → a₁.pid} {j h «k» : ℕ} {α : Type} {c : Codec α} [inst : LinearOrder α],
+    a₁.pidCodec.Easy «w» a₁.siteCodec.src «k» «p» →
+      (∀ (x y : a₁.Site → α),
+          c.Easy «w» a₁.siteCodec.src «k» x →
+            c.Easy «w» a₁.siteCodec.src «k» y → «w».Test a₁.siteCodec.src j fun a => x a ≤ y a) →
+        ((a₁.L + h).sorter α).Quick c «w» a₁.siteCodec.src «p» «k» (4 * «k» + j + 3)
+dl :
+  ∀ {d : a₁.Site → a₁.Addr},
+    a₁.addrCodec.Easy «w» a₁.siteCodec.src 1 d → Signals.Digits «w» a₁.siteCodec.src 2 fun xc => (d xc).hostLimit
+nt :
+  ∀ {h : ℕ} {α : Type} (N : (a₁.L + h).Net α) {«p» : a₁.Site → a₁.pid} {x : a₁.Site → h.Block α} {c : Codec α}
+    {j «k» : ℕ} {v : a₁.Site → a₁.Dir → N.Trace},
+    N.Quick c «w» a₁.siteCodec.src «p» «k» j →
+      (h.blockCodec c).Easy «w» a₁.siteCodec.src «k» x →
+        (∀ (d : a₁.Dir), (N.traceCodec c).Easy «w» a₁.siteCodec.src «k» fun xc => v xc d) →
+          «w».Test a₁.siteCodec.src (N.testCost c «k» j) fun a => N.Check («p» a) (x a) (v a)
+hp : a₁.pidCodec.Easy «w» a₁.siteCodec.src 1 fun x => (id x).1.1
+hv : ∀ (d : a₁.Dir), a₁.certCodec.Easy «w» a₁.siteCodec.src 1 fun x => ((id x).2 d).2.2
+v : a₁.Site → a₁.Dir → a₁.cargoCert := fun a d => (a.2 d).2.2
+hx : (a₁.ch.blockCodec a₁.letterCodec).Easy «w» a₁.siteCodec.src 1 fun a => a.1.hostLetters (a.2 none).1
+hx2 :
+  (Function.Each.codecPi fun j => a₁.hostPacketCodec).Easy «w» a₁.siteCodec.src 0 fun xc j =>
+    ((id xc).2 none).1 (some j)
+hv2 : ∀ (d : a₁.Dir), (a₁.queueNet.traceCodec a₁.hostPacketCodec).Easy «w» a₁.siteCodec.src 0 fun x => ((id x).2 d).2.1
+hn : a₁.certCodec.Easy «w» a₁.siteCodec.src 1 fun x => ((id x).2 none).2.2
+this :
+  (Function.Each.codecPi fun i => a₁.letterCodec.prod a₁.accCodec).Easy «w» a₁.siteCodec.src 1 fun xc i =>
+    (((id xc).2 none).2.2.1 (Fin.last a₁.sortNet.depth) i, ((id xc).2 none).2.2.2.1 i)
+owe : ∀ (i : a₁.ch.Pos) (t : ℕ), «w».Test a₁.siteCodec.src (t * 3) fun a => (↑((a₁.hostSlot a₁.ch) (a.1.1, i))).Owe t
+⊢ ((a₁.L + a₁.qh).sorter a₁.Packet).testCost a₁.hostPacketCodec 0
+              (4 * 0 + ((a₁.hostPacketCodec.len + 3) * (0 + 0 + 3) + 1) + 3) +
+            2 ^ a₁.qh * (a₁.hostPacketCodec.len * (0 + 0 + 2) + 1) +
+          1 +
+        (a₁.sortNet.testCost a₁.letterCodec 1 (4 * 1 + a₁.B (10 ^ 615) + 3) +
+            (a₁.shiftNet.testCost a₁.bundleCodec 1 (a₁.cargoB * 3 + 1 + 1 + 1) + 2 ^ a₁.ch * (a₁.B (10 ^ 620) + 1) +
+              1) +
+          1) +
+      1 ≤
+    a₁.B (10 ^ 1030)
+case this.refine_2
+a₁ : OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale
+w : ℕ := a₁.B 50
+hu : a₁.siteCodec.Easy «w» a₁.siteCodec.src 0 id
+auxLemma : a₁.invocCodec.Easy «w» a₁.siteCodec.src 0 OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.Site.encode
+h : a₁.invocCodec.Easy «w» a₁.invocCodec.src 0 id
+this✝ :
+  a₁.siteCodec.Fast «w»
+    (a₁.B
+      (OAI.NumberTheory.Transcendence.Tensor.Diagonal.peak - OAI.NumberTheory.Transcendence.Tensor.Diagonal.gap / 50))
+hb : a₁.siteCodec.Easy «w» (a₁.invocCodec.ofFn OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.Site.encode) 0 id
+hn✝ : a₁.planCodec.Easy «w» a₁.siteCodec.src 0 fun x => ((id x).2 none).1
+hw : ∀ (j : a₁.Seat), Signals.Digits «w» a₁.siteCodec.src 0 fun x => ↑(((id x).2 none).1 j).1.2.1
+tf :
+  ∀ {n «k» : ℕ} {«R» : Fin n → FnP a₁.Site},
+    (∀ (i : Fin n), «w».Test a₁.siteCodec.src «k» («R» i)) →
+      «w».Test a₁.siteCodec.src (n * («k» + 1)) fun s => ∀ (i : Fin n), «R» i s
+bs :
+  ∀ {«p» : a₁.Site → a₁.pid} {h «k» : ℕ},
+    a₁.pidCodec.Easy «w» a₁.siteCodec.src «k» «p» →
+      ∀ (i : h.Pos) (j : ℕ), «w».Bit a₁.siteCodec.src «k» fun x => (↑((a₁.hostSlot h) («p» x, i))).testBit j
+sq :
+  ∀ {«p» : a₁.Site → a₁.pid} {j h «k» : ℕ} {α : Type} {c : Codec α} [inst : LinearOrder α],
+    a₁.pidCodec.Easy «w» a₁.siteCodec.src «k» «p» →
+      (∀ (x y : a₁.Site → α),
+          c.Easy «w» a₁.siteCodec.src «k» x →
+            c.Easy «w» a₁.siteCodec.src «k» y → «w».Test a₁.siteCodec.src j fun a => x a ≤ y a) →
+        ((a₁.L + h).sorter α).Quick c «w» a₁.siteCodec.src «p» «k» (4 * «k» + j + 3)
+dl :
+  ∀ {d : a₁.Site → a₁.Addr},
+    a₁.addrCodec.Easy «w» a₁.siteCodec.src 1 d → Signals.Digits «w» a₁.siteCodec.src 2 fun xc => (d xc).hostLimit
+nt :
+  ∀ {h : ℕ} {α : Type} (N : (a₁.L + h).Net α) {«p» : a₁.Site → a₁.pid} {x : a₁.Site → h.Block α} {c : Codec α}
+    {j «k» : ℕ} {v : a₁.Site → a₁.Dir → N.Trace},
+    N.Quick c «w» a₁.siteCodec.src «p» «k» j →
+      (h.blockCodec c).Easy «w» a₁.siteCodec.src «k» x →
+        (∀ (d : a₁.Dir), (N.traceCodec c).Easy «w» a₁.siteCodec.src «k» fun xc => v xc d) →
+          «w».Test a₁.siteCodec.src (N.testCost c «k» j) fun a => N.Check («p» a) (x a) (v a)
+hp : a₁.pidCodec.Easy «w» a₁.siteCodec.src 1 fun x => (id x).1.1
+hv : ∀ (d : a₁.Dir), a₁.certCodec.Easy «w» a₁.siteCodec.src 1 fun x => ((id x).2 d).2.2
+v : a₁.Site → a₁.Dir → a₁.cargoCert := fun a d => (a.2 d).2.2
+hx✝ : (a₁.ch.blockCodec a₁.letterCodec).Easy «w» a₁.siteCodec.src 1 fun a => a.1.hostLetters (a.2 none).1
+hx2 :
+  (Function.Each.codecPi fun j => a₁.hostPacketCodec).Easy «w» a₁.siteCodec.src 0 fun xc j =>
+    ((id xc).2 none).1 (some j)
+hv2 : ∀ (d : a₁.Dir), (a₁.queueNet.traceCodec a₁.hostPacketCodec).Easy «w» a₁.siteCodec.src 0 fun x => ((id x).2 d).2.1
+hn : a₁.certCodec.Easy «w» a₁.siteCodec.src 1 fun x => ((id x).2 none).2.2
+this :
+  (Function.Each.codecPi fun i => a₁.letterCodec.prod a₁.accCodec).Easy «w» a₁.siteCodec.src 1 fun xc i =>
+    (((id xc).2 none).2.2.1 (Fin.last a₁.sortNet.depth) i, ((id xc).2 none).2.2.2.1 i)
+owe : ∀ (i : a₁.ch.Pos) (t : ℕ), «w».Test a₁.siteCodec.src (t * 3) fun a => (↑((a₁.hostSlot a₁.ch) (a.1.1, i))).Owe t
+i : Fin (2 ^ a₁.ch)
+hx :
+  (a₁.letterCodec.prod a₁.accCodec).Easy «w» a₁.siteCodec.src 1 fun xc =>
+    (((id xc).2 none).2.2.1 (Fin.last a₁.sortNet.depth) i, ((id xc).2 none).2.2.2.1 i)
+hy : a₁.bundleCodec.Easy «w» a₁.siteCodec.src 1 fun xc => ((id xc).2 none).2.2.2.2 (Fin.last a₁.shiftNet.depth) i
+x : a₁.Site → a₁.Bundle := fun a => Fin.bundle (v a none).1 (v a none).2.1 i
+y : a₁.Site → a₁.Bundle := fun a => a₁.shiftNet.last (v a none).2.2 i
+C : a₁.Site → Prop := fun a => ((a₁.hostSlot a₁.ch) (a.1.1, i)).cargoCut (x a).1 (y a).1
+⊢ a₁.cargoB * 3 + (a₁.addrCodec.len * (1 + 1 + 2) + 1) + 1 ≤ a₁.B (10 ^ 615)
+
+case refine_3
+a₁ : OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale
+w : ℕ := a₁.B 50
+hu : a₁.siteCodec.Easy «w» a₁.siteCodec.src 0 id
+auxLemma : a₁.invocCodec.Easy «w» a₁.siteCodec.src 0 OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.Site.encode
+h : a₁.invocCodec.Easy «w» a₁.invocCodec.src 0 id
+this✝¹ :
+  a₁.siteCodec.Fast «w»
+    (a₁.B
+      (OAI.NumberTheory.Transcendence.Tensor.Diagonal.peak - OAI.NumberTheory.Transcendence.Tensor.Diagonal.gap / 50))
+hb : a₁.siteCodec.Easy «w» (a₁.invocCodec.ofFn OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.Site.encode) 0 id
+hn✝ : a₁.planCodec.Easy «w» a₁.siteCodec.src 0 fun x => ((id x).2 none).1
+hw : ∀ (j : a₁.Seat), Signals.Digits «w» a₁.siteCodec.src 0 fun x => ↑(((id x).2 none).1 j).1.2.1
+tf :
+  ∀ {n «k» : ℕ} {«R» : Fin n → FnP a₁.Site},
+    (∀ (i : Fin n), «w».Test a₁.siteCodec.src «k» («R» i)) →
+      «w».Test a₁.siteCodec.src (n * («k» + 1)) fun s => ∀ (i : Fin n), «R» i s
+bs :
+  ∀ {«p» : a₁.Site → a₁.pid} {h «k» : ℕ},
+    a₁.pidCodec.Easy «w» a₁.siteCodec.src «k» «p» →
+      ∀ (i : h.Pos) (j : ℕ), «w».Bit a₁.siteCodec.src «k» fun x => (↑((a₁.hostSlot h) («p» x, i))).testBit j
+sq :
+  ∀ {«p» : a₁.Site → a₁.pid} {j h «k» : ℕ} {α : Type} {c : Codec α} [inst : LinearOrder α],
+    a₁.pidCodec.Easy «w» a₁.siteCodec.src «k» «p» →
+      (∀ (x y : a₁.Site → α),
+          c.Easy «w» a₁.siteCodec.src «k» x →
+            c.Easy «w» a₁.siteCodec.src «k» y → «w».Test a₁.siteCodec.src j fun a => x a ≤ y a) →
+        ((a₁.L + h).sorter α).Quick c «w» a₁.siteCodec.src «p» «k» (4 * «k» + j + 3)
+dl :
+  ∀ {d : a₁.Site → a₁.Addr},
+    a₁.addrCodec.Easy «w» a₁.siteCodec.src 1 d → Signals.Digits «w» a₁.siteCodec.src 2 fun xc => (d xc).hostLimit
+nt :
+  ∀ {h : ℕ} {α : Type} (N : (a₁.L + h).Net α) {«p» : a₁.Site → a₁.pid} {x : a₁.Site → h.Block α} {c : Codec α}
+    {j «k» : ℕ} {v : a₁.Site → a₁.Dir → N.Trace},
+    N.Quick c «w» a₁.siteCodec.src «p» «k» j →
+      (h.blockCodec c).Easy «w» a₁.siteCodec.src «k» x →
+        (∀ (d : a₁.Dir), (N.traceCodec c).Easy «w» a₁.siteCodec.src «k» fun xc => v xc d) →
+          «w».Test a₁.siteCodec.src (N.testCost c «k» j) fun a => N.Check («p» a) (x a) (v a)
+hp : a₁.pidCodec.Easy «w» a₁.siteCodec.src 1 fun x => (id x).1.1
+hv : ∀ (d : a₁.Dir), a₁.certCodec.Easy «w» a₁.siteCodec.src 1 fun x => ((id x).2 d).2.2
+v : a₁.Site → a₁.Dir → a₁.cargoCert := fun a d => (a.2 d).2.2
+hx✝ : (a₁.ch.blockCodec a₁.letterCodec).Easy «w» a₁.siteCodec.src 1 fun a => a.1.hostLetters (a.2 none).1
+hx2 :
+  (Function.Each.codecPi fun j => a₁.hostPacketCodec).Easy «w» a₁.siteCodec.src 0 fun xc j =>
+    ((id xc).2 none).1 (some j)
+hv2 : ∀ (d : a₁.Dir), (a₁.queueNet.traceCodec a₁.hostPacketCodec).Easy «w» a₁.siteCodec.src 0 fun x => ((id x).2 d).2.1
+hn : a₁.certCodec.Easy «w» a₁.siteCodec.src 1 fun x => ((id x).2 none).2.2
+this✝ :
+  (Function.Each.codecPi fun i => a₁.letterCodec.prod a₁.accCodec).Easy «w» a₁.siteCodec.src 1 fun xc i =>
+    (((id xc).2 none).2.2.1 (Fin.last a₁.sortNet.depth) i, ((id xc).2 none).2.2.2.1 i)
+owe : ∀ (i : a₁.ch.Pos) (t : ℕ), «w».Test a₁.siteCodec.src (t * 3) fun a => (↑((a₁.hostSlot a₁.ch) (a.1.1, i))).Owe t
+i : Fin (2 ^ a₁.ch)
+hx :
+  (a₁.letterCodec.prod a₁.accCodec).Easy «w» a₁.siteCodec.src 1 fun xc =>
+    (((id xc).2 none).2.2.1 (Fin.last a₁.sortNet.depth) i, ((id xc).2 none).2.2.2.1 i)
+hy : a₁.bundleCodec.Easy «w» a₁.siteCodec.src 1 fun xc => ((id xc).2 none).2.2.2.2 (Fin.last a₁.shiftNet.depth) i
+x : a₁.Site → a₁.Bundle := fun a => Fin.bundle (v a none).1 (v a none).2.1 i
+y : a₁.Site → a₁.Bundle := fun a => a₁.shiftNet.last (v a none).2.2 i
+C : a₁.Site → Prop := fun a => ((a₁.hostSlot a₁.ch) (a.1.1, i)).cargoCut (x a).1 (y a).1
+this : «w».Test a₁.siteCodec.src (a₁.B (10 ^ 615)) «C»
+⊢ «w».Test a₁.siteCodec.src (a₁.B (10 ^ 620)) fun s =>
+    ((a₁.hostSlot a₁.ch) (s.1.1, i)).cargoStep
+      (Fin.bundle ((fun x => (s.2 x).2.2) none).1 ((fun x => (s.2 x).2.2) none).2.1 i)
+      (a₁.shiftNet.last ((fun x => (s.2 x).2.2) none).2.2 i)
+
+case refine_4
+a₁ : OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale
+w : ℕ := a₁.B 50
+hu : a₁.siteCodec.Easy «w» a₁.siteCodec.src 0 id
+auxLemma : a₁.invocCodec.Easy «w» a₁.siteCodec.src 0 OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.Site.encode
+h : a₁.invocCodec.Easy «w» a₁.invocCodec.src 0 id
+this✝ :
+  a₁.siteCodec.Fast «w»
+    (a₁.B
+      (OAI.NumberTheory.Transcendence.Tensor.Diagonal.peak - OAI.NumberTheory.Transcendence.Tensor.Diagonal.gap / 50))
+hb : a₁.siteCodec.Easy «w» (a₁.invocCodec.ofFn OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.Site.encode) 0 id
+hn✝ : a₁.planCodec.Easy «w» a₁.siteCodec.src 0 fun x => ((id x).2 none).1
+hw : ∀ (j : a₁.Seat), Signals.Digits «w» a₁.siteCodec.src 0 fun x => ↑(((id x).2 none).1 j).1.2.1
+tf :
+  ∀ {n «k» : ℕ} {«R» : Fin n → FnP a₁.Site},
+    (∀ (i : Fin n), «w».Test a₁.siteCodec.src «k» («R» i)) →
+      «w».Test a₁.siteCodec.src (n * («k» + 1)) fun s => ∀ (i : Fin n), «R» i s
+bs :
+  ∀ {«p» : a₁.Site → a₁.pid} {h «k» : ℕ},
+    a₁.pidCodec.Easy «w» a₁.siteCodec.src «k» «p» →
+      ∀ (i : h.Pos) (j : ℕ), «w».Bit a₁.siteCodec.src «k» fun x => (↑((a₁.hostSlot h) («p» x, i))).testBit j
+sq :
+  ∀ {«p» : a₁.Site → a₁.pid} {j h «k» : ℕ} {α : Type} {c : Codec α} [inst : LinearOrder α],
+    a₁.pidCodec.Easy «w» a₁.siteCodec.src «k» «p» →
+      (∀ (x y : a₁.Site → α),
+          c.Easy «w» a₁.siteCodec.src «k» x →
+            c.Easy «w» a₁.siteCodec.src «k» y → «w».Test a₁.siteCodec.src j fun a => x a ≤ y a) →
+        ((a₁.L + h).sorter α).Quick c «w» a₁.siteCodec.src «p» «k» (4 * «k» + j + 3)
+dl :
+  ∀ {d : a₁.Site → a₁.Addr},
+    a₁.addrCodec.Easy «w» a₁.siteCodec.src 1 d → Signals.Digits «w» a₁.siteCodec.src 2 fun xc => (d xc).hostLimit
+nt :
+  ∀ {h : ℕ} {α : Type} (N : (a₁.L + h).Net α) {«p» : a₁.Site → a₁.pid} {x : a₁.Site → h.Block α} {c : Codec α}
+    {j «k» : ℕ} {v : a₁.Site → a₁.Dir → N.Trace},
+    N.Quick c «w» a₁.siteCodec.src «p» «k» j →
+      (h.blockCodec c).Easy «w» a₁.siteCodec.src «k» x →
+        (∀ (d : a₁.Dir), (N.traceCodec c).Easy «w» a₁.siteCodec.src «k» fun xc => v xc d) →
+          «w».Test a₁.siteCodec.src (N.testCost c «k» j) fun a => N.Check («p» a) (x a) (v a)
+hp : a₁.pidCodec.Easy «w» a₁.siteCodec.src 1 fun x => (id x).1.1
+hv : ∀ (d : a₁.Dir), a₁.certCodec.Easy «w» a₁.siteCodec.src 1 fun x => ((id x).2 d).2.2
+v : a₁.Site → a₁.Dir → a₁.cargoCert := fun a d => (a.2 d).2.2
+hx : (a₁.ch.blockCodec a₁.letterCodec).Easy «w» a₁.siteCodec.src 1 fun a => a.1.hostLetters (a.2 none).1
+hx2 :
+  (Function.Each.codecPi fun j => a₁.hostPacketCodec).Easy «w» a₁.siteCodec.src 0 fun xc j =>
+    ((id xc).2 none).1 (some j)
+hv2 : ∀ (d : a₁.Dir), (a₁.queueNet.traceCodec a₁.hostPacketCodec).Easy «w» a₁.siteCodec.src 0 fun x => ((id x).2 d).2.1
+hn : a₁.certCodec.Easy «w» a₁.siteCodec.src 1 fun x => ((id x).2 none).2.2
+this :
+  (Function.Each.codecPi fun i => a₁.letterCodec.prod a₁.accCodec).Easy «w» a₁.siteCodec.src 1 fun xc i =>
+    (((id xc).2 none).2.2.1 (Fin.last a₁.sortNet.depth) i, ((id xc).2 none).2.2.2.1 i)
+owe : ∀ (i : a₁.ch.Pos) (t : ℕ), «w».Test a₁.siteCodec.src (t * 3) fun a => (↑((a₁.hostSlot a₁.ch) (a.1.1, i))).Owe t
+⊢ ((a₁.L + a₁.qh).sorter a₁.Packet).testCost a₁.hostPacketCodec 0
+              (4 * 0 + ((a₁.hostPacketCodec.len + 3) * (0 + 0 + 3) + 1) + 3) +
+            2 ^ a₁.qh * (a₁.hostPacketCodec.len * (0 + 0 + 2) + 1) +
+          1 +
+        (a₁.sortNet.testCost a₁.letterCodec 1 (4 * 1 + a₁.B (10 ^ 615) + 3) +
+            (a₁.shiftNet.testCost a₁.bundleCodec 1 (a₁.cargoB * 3 + 1 + 1 + 1) + 2 ^ a₁.ch * (a₁.B (10 ^ 620) + 1) +
+              1) +
+          1) +
+      1 ≤
+    a₁.B (10 ^ 1030)
+case refine_3
+a₁ : OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale
+w : ℕ := ⋯
+hu : a₁.siteCodec.Easy «w» a₁.siteCodec.src 0 id
+auxLemma : a₁.invocCodec.Easy «w» a₁.siteCodec.src 0 OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.Site.encode
+h : a₁.invocCodec.Easy «w» a₁.invocCodec.src 0 id
+this✝¹ :
+  a₁.siteCodec.Fast «w»
+    (a₁.B
+      (OAI.NumberTheory.Transcendence.Tensor.Diagonal.peak - OAI.NumberTheory.Transcendence.Tensor.Diagonal.gap / 50))
+hb : a₁.siteCodec.Easy «w» (a₁.invocCodec.ofFn OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.Site.encode) 0 id
+hn✝ : a₁.planCodec.Easy «w» a₁.siteCodec.src 0 fun x => ((id x).2 none).1
+hw : ∀ (j : a₁.Seat), Signals.Digits «w» a₁.siteCodec.src 0 fun x => ↑(((id x).2 none).1 j).1.2.1
+tf :
+  ∀ {n «k» : ℕ} {«R» : Fin n → FnP a₁.Site},
+    (∀ (i : Fin n), «w».Test a₁.siteCodec.src «k» («R» i)) →
+      «w».Test a₁.siteCodec.src (n * («k» + 1)) fun s => ∀ (i : Fin n), «R» i s
+bs :
+  ∀ {«p» : a₁.Site → a₁.pid} {h «k» : ℕ},
+    a₁.pidCodec.Easy «w» a₁.siteCodec.src «k» «p» →
+      ∀ (i : h.Pos) (j : ℕ), «w».Bit a₁.siteCodec.src «k» fun x => (↑((a₁.hostSlot h) («p» x, i))).testBit j
+sq :
+  ∀ {«p» : a₁.Site → a₁.pid} {j h «k» : ℕ} {α : Type} {c : Codec α} [inst : LinearOrder α],
+    a₁.pidCodec.Easy «w» a₁.siteCodec.src «k» «p» →
+      (∀ (x y : a₁.Site → α),
+          c.Easy «w» a₁.siteCodec.src «k» x →
+            c.Easy «w» a₁.siteCodec.src «k» y → «w».Test a₁.siteCodec.src j fun a => x a ≤ y a) →
+        ((a₁.L + h).sorter α).Quick c «w» a₁.siteCodec.src «p» «k» (4 * «k» + j + 3)
+dl :
+  ∀ {d : a₁.Site → a₁.Addr},
+    a₁.addrCodec.Easy «w» a₁.siteCodec.src 1 d → Signals.Digits «w» a₁.siteCodec.src 2 fun xc => (d xc).hostLimit
+nt :
+  ∀ {h : ℕ} {α : Type} (N : (a₁.L + h).Net α) {«p» : a₁.Site → a₁.pid} {x : a₁.Site → h.Block α} {c : Codec α}
+    {j «k» : ℕ} {v : a₁.Site → a₁.Dir → N.Trace},
+    N.Quick c «w» a₁.siteCodec.src «p» «k» j →
+      (h.blockCodec c).Easy «w» a₁.siteCodec.src «k» x →
+        (∀ (d : a₁.Dir), (N.traceCodec c).Easy «w» a₁.siteCodec.src «k» fun xc => v xc d) →
+          «w».Test a₁.siteCodec.src (N.testCost c «k» j) fun a => N.Check («p» a) (x a) (v a)
+hp : a₁.pidCodec.Easy «w» a₁.siteCodec.src 1 fun x => (id x).1.1
+hv : ∀ (d : a₁.Dir), a₁.certCodec.Easy «w» a₁.siteCodec.src 1 fun x => ((id x).2 d).2.2
+v : a₁.Site → a₁.Dir → a₁.cargoCert := ⋯
+hx✝ : (a₁.ch.blockCodec a₁.letterCodec).Easy «w» a₁.siteCodec.src 1 fun a => a.1.hostLetters (a.2 none).1
+hx2 :
+  (Function.Each.codecPi fun j => a₁.hostPacketCodec).Easy «w» a₁.siteCodec.src 0 fun xc j =>
+    ((id xc).2 none).1 (some j)
+hv2 : ∀ (d : a₁.Dir), (a₁.queueNet.traceCodec a₁.hostPacketCodec).Easy «w» a₁.siteCodec.src 0 fun x => ((id x).2 d).2.1
+hn : a₁.certCodec.Easy «w» a₁.siteCodec.src 1 fun x => ((id x).2 none).2.2
+this✝ :
+  (Function.Each.codecPi fun i => a₁.letterCodec.prod a₁.accCodec).Easy «w» a₁.siteCodec.src 1 fun xc i =>
+    (((id xc).2 none).2.2.1 (Fin.last a₁.sortNet.depth) i, ((id xc).2 none).2.2.2.1 i)
+owe : ∀ (i : a₁.ch.Pos) (t : ℕ), «w».Test a₁.siteCodec.src (t * 3) fun a => (↑((a₁.hostSlot a₁.ch) (a.1.1, i))).Owe t
+i : Fin (2 ^ a₁.ch)
+hx :
+  (a₁.letterCodec.prod a₁.accCodec).Easy «w» a₁.siteCodec.src 1 fun xc =>
+    (((id xc).2 none).2.2.1 (Fin.last a₁.sortNet.depth) i, ((id xc).2 none).2.2.2.1 i)
+hy : a₁.bundleCodec.Easy «w» a₁.siteCodec.src 1 fun xc => ((id xc).2 none).2.2.2.2 (Fin.last a₁.shiftNet.depth) i
+x : a₁.Site → a₁.Bundle := ⋯
+y : a₁.Site → a₁.Bundle := ⋯
+C : a₁.Site → Prop := ⋯
+this : «w».Test a₁.siteCodec.src (a₁.B (10 ^ 615)) «C»
+hbd : ∀ (a : a₁.Site), (↑(x a).1.amt + if «C» a then 0 else ↑(y a).2).natAbs ≤ 2 ^ (a₁.accBits + 1)
+⊢ (a₁.accBits + 1 + 2) * (1 + (a₁.accBits + 1 + 2) * (1 + (a₁.B (10 ^ 615) + 0 + 1 + 1) + 2) + 2) +
+        (a₁.B (10 ^ 615) + ((a₁.accBits + 3) * (2 + 1 + 3) + 1) + 1) +
+      1 ≤
+    a₁.B (10 ^ 620)
+
+case refine_4
+a₁ : OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale
+w : ℕ := a₁.B 50
+hu : a₁.siteCodec.Easy «w» a₁.siteCodec.src 0 id
+auxLemma : a₁.invocCodec.Easy «w» a₁.siteCodec.src 0 OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.Site.encode
+h : a₁.invocCodec.Easy «w» a₁.invocCodec.src 0 id
+this✝ :
+  a₁.siteCodec.Fast «w»
+    (a₁.B
+      (OAI.NumberTheory.Transcendence.Tensor.Diagonal.peak - OAI.NumberTheory.Transcendence.Tensor.Diagonal.gap / 50))
+hb : a₁.siteCodec.Easy «w» (a₁.invocCodec.ofFn OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.Site.encode) 0 id
+hn✝ : a₁.planCodec.Easy «w» a₁.siteCodec.src 0 fun x => ((id x).2 none).1
+hw : ∀ (j : a₁.Seat), Signals.Digits «w» a₁.siteCodec.src 0 fun x => ↑(((id x).2 none).1 j).1.2.1
+tf :
+  ∀ {n «k» : ℕ} {«R» : Fin n → FnP a₁.Site},
+    (∀ (i : Fin n), «w».Test a₁.siteCodec.src «k» («R» i)) →
+      «w».Test a₁.siteCodec.src (n * («k» + 1)) fun s => ∀ (i : Fin n), «R» i s
+bs :
+  ∀ {«p» : a₁.Site → a₁.pid} {h «k» : ℕ},
+    a₁.pidCodec.Easy «w» a₁.siteCodec.src «k» «p» →
+      ∀ (i : h.Pos) (j : ℕ), «w».Bit a₁.siteCodec.src «k» fun x => (↑((a₁.hostSlot h) («p» x, i))).testBit j
+sq :
+  ∀ {«p» : a₁.Site → a₁.pid} {j h «k» : ℕ} {α : Type} {c : Codec α} [inst : LinearOrder α],
+    a₁.pidCodec.Easy «w» a₁.siteCodec.src «k» «p» →
+      (∀ (x y : a₁.Site → α),
+          c.Easy «w» a₁.siteCodec.src «k» x →
+            c.Easy «w» a₁.siteCodec.src «k» y → «w».Test a₁.siteCodec.src j fun a => x a ≤ y a) →
+        ((a₁.L + h).sorter α).Quick c «w» a₁.siteCodec.src «p» «k» (4 * «k» + j + 3)
+dl :
+  ∀ {d : a₁.Site → a₁.Addr},
+    a₁.addrCodec.Easy «w» a₁.siteCodec.src 1 d → Signals.Digits «w» a₁.siteCodec.src 2 fun xc => (d xc).hostLimit
+nt :
+  ∀ {h : ℕ} {α : Type} (N : (a₁.L + h).Net α) {«p» : a₁.Site → a₁.pid} {x : a₁.Site → h.Block α} {c : Codec α}
+    {j «k» : ℕ} {v : a₁.Site → a₁.Dir → N.Trace},
+    N.Quick c «w» a₁.siteCodec.src «p» «k» j →
+      (h.blockCodec c).Easy «w» a₁.siteCodec.src «k» x →
+        (∀ (d : a₁.Dir), (N.traceCodec c).Easy «w» a₁.siteCodec.src «k» fun xc => v xc d) →
+          «w».Test a₁.siteCodec.src (N.testCost c «k» j) fun a => N.Check («p» a) (x a) (v a)
+hp : a₁.pidCodec.Easy «w» a₁.siteCodec.src 1 fun x => (id x).1.1
+hv : ∀ (d : a₁.Dir), a₁.certCodec.Easy «w» a₁.siteCodec.src 1 fun x => ((id x).2 d).2.2
+v : a₁.Site → a₁.Dir → a₁.cargoCert := fun a d => (a.2 d).2.2
+hx : (a₁.ch.blockCodec a₁.letterCodec).Easy «w» a₁.siteCodec.src 1 fun a => a.1.hostLetters (a.2 none).1
+hx2 :
+  (Function.Each.codecPi fun j => a₁.hostPacketCodec).Easy «w» a₁.siteCodec.src 0 fun xc j =>
+    ((id xc).2 none).1 (some j)
+hv2 : ∀ (d : a₁.Dir), (a₁.queueNet.traceCodec a₁.hostPacketCodec).Easy «w» a₁.siteCodec.src 0 fun x => ((id x).2 d).2.1
+hn : a₁.certCodec.Easy «w» a₁.siteCodec.src 1 fun x => ((id x).2 none).2.2
+this :
+  (Function.Each.codecPi fun i => a₁.letterCodec.prod a₁.accCodec).Easy «w» a₁.siteCodec.src 1 fun xc i =>
+    (((id xc).2 none).2.2.1 (Fin.last a₁.sortNet.depth) i, ((id xc).2 none).2.2.2.1 i)
+owe : ∀ (i : a₁.ch.Pos) (t : ℕ), «w».Test a₁.siteCodec.src (t * 3) fun a => (↑((a₁.hostSlot a₁.ch) (a.1.1, i))).Owe t
+⊢ ((a₁.L + a₁.qh).sorter a₁.Packet).testCost a₁.hostPacketCodec 0
+              (4 * 0 + ((a₁.hostPacketCodec.len + 3) * (0 + 0 + 3) + 1) + 3) +
+            2 ^ a₁.qh * (a₁.hostPacketCodec.len * (0 + 0 + 2) + 1) +
+          1 +
+        (a₁.sortNet.testCost a₁.letterCodec 1 (4 * 1 + a₁.B (10 ^ 615) + 3) +
+            (a₁.shiftNet.testCost a₁.bundleCodec 1 (a₁.cargoB * 3 + 1 + 1 + 1) + 2 ^ a₁.ch * (a₁.B (10 ^ 620) + 1) +
+              1) +
+          1) +
+      1 ≤
+    a₁.B (10 ^ 1030)
+case refine_4
+a₁ : OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale
+w : ℕ := a₁.B 50
+hu : a₁.siteCodec.Easy «w» a₁.siteCodec.src 0 id
+auxLemma : a₁.invocCodec.Easy «w» a₁.siteCodec.src 0 OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.Site.encode
+h : a₁.invocCodec.Easy «w» a₁.invocCodec.src 0 id
+this✝ :
+  a₁.siteCodec.Fast «w»
+    (a₁.B
+      (OAI.NumberTheory.Transcendence.Tensor.Diagonal.peak - OAI.NumberTheory.Transcendence.Tensor.Diagonal.gap / 50))
+hb : a₁.siteCodec.Easy «w» (a₁.invocCodec.ofFn OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.Site.encode) 0 id
+hn✝ : a₁.planCodec.Easy «w» a₁.siteCodec.src 0 fun x => ((id x).2 none).1
+hw : ∀ (j : a₁.Seat), Signals.Digits «w» a₁.siteCodec.src 0 fun x => ↑(((id x).2 none).1 j).1.2.1
+tf :
+  ∀ {n «k» : ℕ} {«R» : Fin n → FnP a₁.Site},
+    (∀ (i : Fin n), «w».Test a₁.siteCodec.src «k» («R» i)) →
+      «w».Test a₁.siteCodec.src (n * («k» + 1)) fun s => ∀ (i : Fin n), «R» i s
+bs :
+  ∀ {«p» : a₁.Site → a₁.pid} {h «k» : ℕ},
+    a₁.pidCodec.Easy «w» a₁.siteCodec.src «k» «p» →
+      ∀ (i : h.Pos) (j : ℕ), «w».Bit a₁.siteCodec.src «k» fun x => (↑((a₁.hostSlot h) («p» x, i))).testBit j
+sq :
+  ∀ {«p» : a₁.Site → a₁.pid} {j h «k» : ℕ} {α : Type} {c : Codec α} [inst : LinearOrder α],
+    a₁.pidCodec.Easy «w» a₁.siteCodec.src «k» «p» →
+      (∀ (x y : a₁.Site → α),
+          c.Easy «w» a₁.siteCodec.src «k» x →
+            c.Easy «w» a₁.siteCodec.src «k» y → «w».Test a₁.siteCodec.src j fun a => x a ≤ y a) →
+        ((a₁.L + h).sorter α).Quick c «w» a₁.siteCodec.src «p» «k» (4 * «k» + j + 3)
+dl :
+  ∀ {d : a₁.Site → a₁.Addr},
+    a₁.addrCodec.Easy «w» a₁.siteCodec.src 1 d → Signals.Digits «w» a₁.siteCodec.src 2 fun xc => (d xc).hostLimit
+nt :
+  ∀ {h : ℕ} {α : Type} (N : (a₁.L + h).Net α) {«p» : a₁.Site → a₁.pid} {x : a₁.Site → h.Block α} {c : Codec α}
+    {j «k» : ℕ} {v : a₁.Site → a₁.Dir → N.Trace},
+    N.Quick c «w» a₁.siteCodec.src «p» «k» j →
+      (h.blockCodec c).Easy «w» a₁.siteCodec.src «k» x →
+        (∀ (d : a₁.Dir), (N.traceCodec c).Easy «w» a₁.siteCodec.src «k» fun xc => v xc d) →
+          «w».Test a₁.siteCodec.src (N.testCost c «k» j) fun a => N.Check («p» a) (x a) (v a)
+hp : a₁.pidCodec.Easy «w» a₁.siteCodec.src 1 fun x => (id x).1.1
+hv : ∀ (d : a₁.Dir), a₁.certCodec.Easy «w» a₁.siteCodec.src 1 fun x => ((id x).2 d).2.2
+v : a₁.Site → a₁.Dir → a₁.cargoCert := fun a d => (a.2 d).2.2
+hx : (a₁.ch.blockCodec a₁.letterCodec).Easy «w» a₁.siteCodec.src 1 fun a => a.1.hostLetters (a.2 none).1
+hx2 :
+  (Function.Each.codecPi fun j => a₁.hostPacketCodec).Easy «w» a₁.siteCodec.src 0 fun xc j =>
+    ((id xc).2 none).1 (some j)
+hv2 : ∀ (d : a₁.Dir), (a₁.queueNet.traceCodec a₁.hostPacketCodec).Easy «w» a₁.siteCodec.src 0 fun x => ((id x).2 d).2.1
+hn : a₁.certCodec.Easy «w» a₁.siteCodec.src 1 fun x => ((id x).2 none).2.2
+this :
+  (Function.Each.codecPi fun i => a₁.letterCodec.prod a₁.accCodec).Easy «w» a₁.siteCodec.src 1 fun xc i =>
+    (((id xc).2 none).2.2.1 (Fin.last a₁.sortNet.depth) i, ((id xc).2 none).2.2.2.1 i)
+owe : ∀ (i : a₁.ch.Pos) (t : ℕ), «w».Test a₁.siteCodec.src (t * 3) fun a => (↑((a₁.hostSlot a₁.ch) (a.1.1, i))).Owe t
+⊢ ((a₁.L + a₁.qh).sorter a₁.Packet).testCost a₁.hostPacketCodec 0
+              (4 * 0 + ((a₁.hostPacketCodec.len + 3) * (0 + 0 + 3) + 1) + 3) +
+            2 ^ a₁.qh * (a₁.hostPacketCodec.len * (0 + 0 + 2) + 1) +
+          1 +
+        (a₁.sortNet.testCost a₁.letterCodec 1 (4 * 1 + a₁.B (10 ^ 615) + 3) +
+            (a₁.shiftNet.testCost a₁.bundleCodec 1 (a₁.cargoB * 3 + 1 + 1 + 1) + 2 ^ a₁.ch * (a₁.B (10 ^ 620) + 1) +
+              1) +
+          1) +
+      1 ≤
+    a₁.B (10 ^ 1030)
+case hsign
+a₁ : OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale
+w : ℕ := a₁.B 50
+hu : a₁.siteCodec.Easy «w» a₁.siteCodec.src 0 id
+auxLemma : a₁.invocCodec.Easy «w» a₁.siteCodec.src 0 OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.Site.encode
+h : a₁.invocCodec.Easy «w» a₁.invocCodec.src 0 id
+this :
+  a₁.siteCodec.Fast «w»
+    (a₁.B
+      (OAI.NumberTheory.Transcendence.Tensor.Diagonal.peak - OAI.NumberTheory.Transcendence.Tensor.Diagonal.gap / 50))
+hb : a₁.siteCodec.Easy «w» (a₁.invocCodec.ofFn OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.Site.encode) 0 id
+hn : a₁.planCodec.Easy «w» a₁.siteCodec.src 0 fun x => ((id x).2 none).1
+hw : ∀ (j : a₁.Seat), Signals.Digits «w» a₁.siteCodec.src 0 fun x => ↑(((id x).2 none).1 j).1.2.1
+⊢ a₁.B
+        10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000 +
+      (2 ^ a₁.qh + 1) * 12 <
+    a₁.B
+      100000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+
+case digits
+a₁ : OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale
+w : ℕ := a₁.B 50
+hu : a₁.siteCodec.Easy «w» a₁.siteCodec.src 0 id
+auxLemma : a₁.invocCodec.Easy «w» a₁.siteCodec.src 0 OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.Site.encode
+h : a₁.invocCodec.Easy «w» a₁.invocCodec.src 0 id
+this :
+  a₁.siteCodec.Fast «w»
+    (a₁.B
+      (OAI.NumberTheory.Transcendence.Tensor.Diagonal.peak - OAI.NumberTheory.Transcendence.Tensor.Diagonal.gap / 50))
+hb : a₁.siteCodec.Easy «w» (a₁.invocCodec.ofFn OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.Site.encode) 0 id
+hsign :
+  Signals.Digits «w» a₁.siteCodec.src (a₁.B (10 ^ 1100)) OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.Host.sign
+⊢ Signals.Digits (a₁.B 50) a₁.invocCodec.src (a₁.B (10 ^ 1200)) a₁.verifier.run
+case digits
+a₁ : OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale
+w : ℕ := a₁.B 50
+hu : a₁.siteCodec.Easy «w» a₁.siteCodec.src 0 id
+auxLemma : a₁.invocCodec.Easy «w» a₁.siteCodec.src 0 OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.Site.encode
+h : a₁.invocCodec.Easy «w» a₁.invocCodec.src 0 id
+this✝ :
+  a₁.siteCodec.Fast «w»
+    (a₁.B
+      (OAI.NumberTheory.Transcendence.Tensor.Diagonal.peak - OAI.NumberTheory.Transcendence.Tensor.Diagonal.gap / 50))
+hb : a₁.siteCodec.Easy «w» (a₁.invocCodec.ofFn OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.Site.encode) 0 id
+hsign :
+  Signals.Digits «w» a₁.siteCodec.src (a₁.B (10 ^ 1100)) OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.Host.sign
+he :
+  Signals.Digits «w» a₁.invocCodec.src
