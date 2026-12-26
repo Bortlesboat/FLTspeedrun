@@ -2,4 +2,4 @@ pkill -9 -x lean; pkill -9 -f "python3 -u"; export PATH=$HOME/.elan/bin:$PATH
 export LEAN_PATH=$(python3 -c "import golf; print(golf.lean_path())"):$PWD/play
 cd play; (time timeout 600 lean -o RatesOld.olean RatesOld.lean) 2>&1 | cut -c1-600 | head -50
 for f in $(cat files.txt); do echo "== $f"; (time timeout 1500 lean -DmaxHeartbeats=400000 $f) 2>&1 | cut -c1-1500 | head -${N:-120}; done
-# 1798301256 n
+# 1798301264 d
