@@ -117,9 +117,12 @@ def sameType (ps : Perms) (c d : ConstantInfo) : Bool × Perms := Id.run do
     let n := tele t
     if n.types.size != ot then return (false, ps)
     if t == ct && n.infos == o.infos then
-      return (true, if ls == c.levelParams then ps else ps.insert c.name ((Array.range ot), ul))
+      return (true, if ls == c.levelParams then ps else ps.insert c.name (#[], ul))
     let ((r, m), _) := (matchArgs o n oty oc 0 #[] (Array.replicate ot false)).run 3000
-    if r then return (true, ps.insert c.name (m.map freeIdx, ul))
+    if r then
+      let mut q := m.map freeIdx                -- without the end that stays in place, for partial applications
+      while q.size > 0 && q[q.size - 1]! == q.size - 1 do q := q.pop
+      return (true, ps.insert c.name (q, ul))
   return (false, ps)
 
 /-- for a failed match: the first argument of the new statement that fits nothing (greedy), or the conclusions -/

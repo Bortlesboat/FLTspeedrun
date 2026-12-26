@@ -8,4 +8,4 @@ export PATH=$HOME/.elan/bin:$PATH; pkill -9 -x lean; pkill -9 -f "python3 -u"; s
 export GOLF_LOGS=$OUT/logs; mkdir -p $GOLF_LOGS
 mkdir -p $OUT/fix; echo 'work/' > $OUT/fix/.gitignore
 printf "%s\n" OAI/M246.lean OAI/M203.lean OAI/NumberTheory/Beal/JetBounds/Taper.lean | xargs -P 3 -n 1 timeout 1500 python3 -u fix3.py $OUT/fix; free -g | head -2
-# 1798258900 h
+# 1798259107 h

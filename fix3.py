@@ -60,7 +60,7 @@ def run(rel, out, NAMED, AT):
         hist.append((b, len(bad), len(vbad), round(sec)))
         print(f"{rel} round {r} tokens {a} -> {b} ({a-b}) errors {done.get('errors')} changed {done.get('changed')} bad {len(bad)} lines {len(vbad)} {sec:.0f}s {dict(P.log)}", flush=True)
         for i, m in list(vbad.items())[:3]: print('     line', i, m[:160].replace('\n', ' '), flush=True)
-        for i, m in list(bad.items())[:6]: print('    ', i, 'L' + str(level[i]), (P.bycmd[i].text[:50] + ' :: ' + m[:1700]).replace('\n', ' '), flush=True)
+        for i, m in list(bad.items())[:6]: print('    ', i, 'L' + str(level[i]), (P.bycmd[i].text[:50] + ' :: ' + m[:420]).replace('\n', ' '), flush=True)
         if done['op'] == 'done' and not done['errors'] and not done['changed']:
             open(os.path.join(out, 'new', rel.replace('/', '.')), 'w', encoding='utf-8', newline='\n').write(w); best = b; break
         if done['op'] != 'done': print('     DIED', done['msg'][-300:], flush=True); break
