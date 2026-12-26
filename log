@@ -9,3 +9,5 @@ files changed  56 files changed, 7200 insertions(+), 7917 deletions(-) tokens 54
 67s ⚠ [8934/8991] Built OAI.NumberTheory.ExtendedRiemannHypothesis.Price.Arch (62s)
 68s ⚠ [8935/8991] Built OAI.NumberTheory.Transcendence.Shared.SpectralBooks.Fermion (63s)
 77s ⚠ [8936/8991] Built OAI.NumberTheory.Transcendence.Tensor.WireGeometry.Comparison (71s)
+85s ⚠ [8937/8991] Built OAI.NumberTheory.Beal.Cone.PriceModel (17s)
+104s ⚠ [8938/8991] Built OAI.M83 (18s)
