@@ -42,3 +42,7 @@ OAI/NumberTheory/Transcendence/Tensor/Diagonal/SeparatorConstruction.lean errors
 OAI/NumberTheory/Beal/Segre/Thermal.lean errors 0 names 183 51 s
 OAI/NumberTheory/Beal/WindowProtocol/Main.lean errors 0 names 162 31 s
 OAI/M151.lean errors 0 names 116 14 s
+OAI/NumberTheory/Beal/LocalModel/Construction.lean errors 0 names 111 23 s
+OAI/NumberTheory/Beal/SectorTap/Tile.lean errors 0 names 126 22 s
+OAI/M149.lean errors 0 names 185 56 s
+OAI/NumberTheory/Beal/JetBounds/BoundedProbes.lean errors 0 names 78 11 s
