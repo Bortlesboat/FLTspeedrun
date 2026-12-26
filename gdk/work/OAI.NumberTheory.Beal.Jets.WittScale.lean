@@ -375,32 +375,32 @@ def _root_.Jets.Curved {b : Nat.Primes.Budget «p»} {«L» : «u».Series} {I �
 variable {«K»} [Field «K»] [NumberField «K»]
 structure _root_.Ultrafilter.Series.Frame («L» : «u».Series) («P» : p.Prism «K») (b :
     Nat.Primes.Budget «p») where
-  «X» : _
-  [ring : CommRing.Each «X»] finite : Finite.Each «X»
+  «X» : ι → Type
+  [ring : CommRing.Each «X»] [finite : Finite.Each «X»]
   literal i : Nat.ModO «K» J G p.val b.n →+* «X» i
   «C» : «u».Coeff P.R «X»
   compatible a : tail i «u» C.rep F P.of a i = literal i G Nat.modO _ a
   «F» I : b.Strip → «L».BProbe I «X»
   cap_F I g : X «F» I g «cap» = b.n * M G Module.finrank ℚ «K» g.area
-  ceil_F I g t : (Q r OVal r → g r ≤ t) → X «F» I g Ceil t
-  sup_F I f g h : (Q r OVal r → h r = Max.max F f r F g r) → «F» I h = «F» I f ⊔ «F» I g
-  cool_F I f g t : Z t → (Q r OVal r → g r = Max.max 0 C F f r t) → X «F» I f cool t = «F» I g
+  ceil_F I g {t} : (Q r OVal r → g r ≤ t) → X «F» I g Ceil t
+  sup_F I {f g h} : (Q r OVal r → h r = Max.max F f r F g r) → «F» I h = «F» I f ⊔ «F» I g
+  cool_F I {f g t} : Z t → (Q r OVal r → g r = Max.max 0 C F f r t) → X «F» I f cool t = «F» I g
   interp_F I : Jets.Curved <| «F» I
-  saturate I g D t : p.Period D → g.Flat D t → X «F» I g pull (literal · |>.toAddMonoidHom) =
+  saturate I g {D t} : p.Period D → g.Flat D t → X «F» I g pull (literal · |>.toAddMonoidHom) =
     t.bProbeTap
-  stable I g (x : Q i _) : X «F» I g pull (.mulLeft <| x ·) ≤ «F» I g
-  teich I c s f g : P.isTeich c → c ≠ 0 → (Q r OVal r → g r = Max.max 0 (f r - P.w s c / r)) → X
+  stable I g (x : Q i «X» i) : X «F» I g pull (.mulLeft <| x ·) ≤ «F» I g
+  teich I {c} s {f g} : P.isTeich c → c ≠ 0 → (Q r OVal r → g r = Max.max 0 (f r - P.w s c / r)) → X
     «F» I f pull F C.act c = «F» I g
-  gate a f g h {«W» : «L».World} x y : Angle.Gate a f g h → W.Has X «F» a.left f raw x → W.Has X
+  gate a {f g h} {«W» : «L».World} {x y} : Angle.Gate a f g h → W.Has X «F» a.left f raw x → W.Has X
     «F» a.right g raw y → W.Has («F» a.mid h |>.raw.focus a.all 0) M x y
-  ghost s I g : _
+  ghost s I g : «L».BProbe I «X»
   ghost_le {s : p.jetsSlot «K»} (hs : s.1 ≤ b.shifts) I g : ghost s I g ≤ «F» I g
-  ghost_killed s (hs : s.1 ≤ b.shifts) I g : (ghost s I g).pull w C.act P.eta s = ⊥
-  sup_ghost s (hs : s.1 ≤ b.shifts) I f g h : (Q r OVal r → h r = Max.max F f r F g r) → ghost s
+  ghost_killed {s} (hs : s.1 ≤ b.shifts) I g : (ghost s I g).pull w C.act P.eta s = ⊥
+  sup_ghost {s} (hs : s.1 ≤ b.shifts) I {f g h} : (Q r OVal r → h r = Max.max F f r F g r) → ghost s
     I h = ghost s I f ⊔ ghost s I g
-  interp_ghost s (hs : s.1 ≤ b.shifts) I : Jets.Curved <| ghost s I
-  cap_ghost_le s (hs : s.1 ≤ b.shifts) I g : (ghost s I g).«cap» ≤ g.area
-  le_cap_ghost s (hs : s.1 ≤ b.shifts) I g D t :
+  interp_ghost {s} (hs : s.1 ≤ b.shifts) I : Jets.Curved <| ghost s I
+  cap_ghost_le {s} (hs : s.1 ≤ b.shifts) I g : (ghost s I g).«cap» ≤ g.area
+  le_cap_ghost {s} (hs : s.1 ≤ b.shifts) I g {D t} :
     p.Period D → g.Flat D t → g.area ≤ (ghost s I g).«cap»
 attribute [instance] Ultrafilter.Series.Frame.ring Ultrafilter.Series.Frame.finite
 theorem _root_.Nat.Primes.Period.len {D} : p.Period D → D.len = Real.log p.val := by
