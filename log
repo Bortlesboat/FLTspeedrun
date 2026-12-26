@@ -1,2 +1,5 @@
 pkill: killing pid 879 failed: Operation not permitted
 pkill: killing pid 1239 failed: Operation not permitted
+OAI/M93.lean: loaded in 50s, 759 commands, errors 4
+OAI/M93.lean memory 2.2 free 13.0 hung 0 at 54s
+OAI/M93.lean 10/495 commands 2642 -> 2593 (49) 77s {'pattern intro': 3, 'fold typed': 7, 'pattern obtain': 6, 'pattern let': 13, 'fold plain': 20}
