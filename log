@@ -73,3 +73,85 @@ files changed  64 files changed, 16756 insertions(+), 18032 deletions(-) tokens 
 723s ⚠ [8972/8986] Built OAI.M248 (84s)
 732s ⚠ [8973/8986] Built OAI.M176 (36s)
 747s ⚠ [8974/8986] Built OAI.NumberTheory.Beal.Degree.ExposedDeterminant (24s)
+763s ✖ [8975/8986] Building OAI.M147 (104s)
+763s error: OAI/M147.lean:1490:4: `grind` failed
+763s case grind.1
+763s A₁ K₂ : Type
+763s q : ℕ
+763s inst : NFld K₂
+763s s₁ : Spectral.Input K₂
+763s inst_1 : Fintype A₁
+763s z : s₁.Scene
+763s S₁ : s₁.State q A₁
+763s g : OAI.NumberTheory.Beal.Rate
+763s ε : ℝ
+763s m : ℕ
+763s C : WindowPrice.TestPrice K₂
+763s W : FinPlace K₂ → WindowPrice.TestPrice K₂
+763s error: OAI/M147.lean:1606:59: Application type mismatch: The argument
+763s   hgood
+763s has type
+763s   «S».Good «C» z.U z.t z.small g (r.r (-500)) m
+763s but is expected to have type
+763s   «S».Good «C» z.U z.t z.small g (Real.exp (500 * r.l))⁻¹ m
+763s in the application
+763s   Spectral.Input.Scene.Settled.mk this hrecord hgood
+763s error: OAI/M147.lean:1616:21: could not synthesize default value for parameter 'h' using tactics
+763s error: OAI/M147.lean:1616:21: unsolved goals
+763s case right.a.a
+763s K₂ : Type
+763s inst✝¹ : NFld K₂
+763s s₁ : Spectral.Input K₂
+763s inst✝ : IsGalois ℚ K₂
+763s hp : PrimeEstimate.Result
+763s C : WindowPrice.TestPrice K₂
+763s z : s₁.Scene
+763s hz :
+763s   ∀ {q : ℕ} {A : Type} [inst : Fintype A] [Nonempty A] («S» : s₁.State q A) (m : ℕ) (H : ℝ),
+763s     z.Ready «S» m H → ∃ «W», z.Record «S» m H «C» «W»
+763s hcold : s₁.Calibrated «C»
+763s r : OAI.NumberTheory.Beal.Rate
+763s error: OAI/M147.lean:1620:4: linarith failed to find a contradiction
+763s K₂ : Type
+763s inst✝¹ : NFld K₂
+763s s₁ : Spectral.Input K₂
+763s inst✝ : IsGalois ℚ K₂
+763s hp : PrimeEstimate.Result
+763s C : WindowPrice.TestPrice K₂
+763s z : s₁.Scene
+763s hz :
+763s   ∀ {q : ℕ} {A : Type} [inst : Fintype A] [Nonempty A] («S» : s₁.State q A) (m : ℕ) (H : ℝ),
+763s     z.Ready «S» m H → ∃ «W», z.Record «S» m H «C» «W»
+763s hcold : s₁.Calibrated «C»
+763s r : OAI.NumberTheory.Beal.Rate
+763s hr✝ :
+763s error: OAI/M147.lean:1640:4: ring failed, ring expressions not equal up to an additive constant
+763s K₂ : Type
+763s inst✝¹ : NFld K₂
+763s s₁ : Spectral.Input K₂
+763s inst✝ : IsGalois ℚ K₂
+763s hp : PrimeEstimate.Result
+763s C : WindowPrice.TestPrice K₂
+763s z : s₁.Scene
+763s hz :
+763s   ∀ {q : ℕ} {A : Type} [inst : Fintype A] [Nonempty A] («S» : s₁.State q A) (m : ℕ) (H : ℝ),
+763s     z.Ready «S» m H → ∃ «W», z.Record «S» m H «C» «W»
+763s hcold : s₁.Calibrated «C»
+763s r : OAI.NumberTheory.Beal.Rate
+763s hr✝ :
+763s error: OAI/M147.lean:1676:2: ring failed, ring expressions not equal up to an additive constant
+763s K₂ : Type
+763s inst✝¹ : NFld K₂
+763s s₁ : Spectral.Input K₂
+763s inst✝ : IsGalois ℚ K₂
+763s hp : PrimeEstimate.Result
+763s C : WindowPrice.TestPrice K₂
+763s z : s₁.Scene
+763s hz :
+763s   ∀ {q : ℕ} {A : Type} [inst : Fintype A] [Nonempty A] («S» : s₁.State q A) (m : ℕ) (H : ℝ),
+763s     z.Ready «S» m H → ∃ «W», z.Record «S» m H «C» «W»
+763s hcold : s₁.Calibrated «C»
+763s r : OAI.NumberTheory.Beal.Rate
+763s hr✝ :
+765s ⚠ [8980/8986] Built OAI.M31 (113s)
+767s ✔ [8981/8986] Built OAI.NumberTheory.Beal.WindowProtocol.Main (34s)
