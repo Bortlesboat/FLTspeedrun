@@ -1,2 +1,10 @@
 pkill: killing pid 869 failed: Operation not permitted
 pkill: killing pid 1138 failed: Operation not permitted
+OAI/M246.lean round 0 tokens 7922 -> 7785 (137) errors 0 changed 0 bad 0 lines 0 51s {'ok': 25, 'kept': 4, 'sections dropped': 6, 'merged': 16, 'from headers': 8, 'lines joined': 7}
+OAI/M246.lean OK saved 137 of 7922 after 1 rounds 52s
+OAI/NumberTheory/Transcendence/Shared/SpectralBooks/Fermion.lean round 0 tokens 6711 -> 6610 (101) errors 7 changed 2 bad 3 lines 0 61s {'ok': 93, 'kept': 5, 'sections dropped': 1, 'types dropped': 1, 'merged': 7, 'from headers': 81, 'new variables': 6, 'lines joined': 8}
+     51 L0 theorem _root_.Finset.Nonempty.two_mul_order_add { :: <onempty.two_mul_order_add : N.Nonempty → N.card = j.card → 2 *> Invalid field `Nonempty`: The environment does not contain `Nat.Nonempty`, so it is not possible to project the field `Nonempty` from an expression   N of type `ℕ`
+     93 L0 theorem _root_.SpectralBooks.Fermion.creation_mul_ :: <K i.creation «k» * j.creation «k» + j.crea> Unknown identifier `i.creation`
+     116 L0 theorem _root_.SpectralBooks.Fermion.truncatedIden :: <have := hi.two_mul_order_add hij> Invalid field notation: Function `Nonempty.two_mul_order_add` does not have a usable parameter of type `Finset.Nonempty ...` for which to substitute `hi`  Note: Such a parameter must be explicit, or i
+OAI/NumberTheory/Beal/WindowProtocol/Main.lean round 0 tokens 4376 -> 4347 (29) errors 0 changed 0 bad 0 lines 0 61s {'ok': 30, 'kept': 1, 'sections dropped': 2, 'types dropped': 1, 'merged': 5, 'from headers': 20}
+OAI/NumberTheory/Beal/WindowProtocol/Main.lean OK saved 29 of 4376 after 1 rounds 62s
