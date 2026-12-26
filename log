@@ -36,3 +36,7 @@ OAI/M96.lean fine without 9 68s
 OAI/NumberTheory/Beal/Angle/Small.lean fine without 17 18s
 OAI/NumberTheory/Beal/Degree/ExposedDeterminant.lean fine without 17 27s
 OAI/NumberTheory/Beal/Cyclic/Bridge.lean fine without 9 54s
+OAI/NumberTheory/Beal/Gauss/Sign.lean fine without 5 37s
+OAI/NumberTheory/Beal/JetBounds/BoundedProbes.lean fine without 17 17s
+OAI/M178.lean needs 2 of 17 and then OK 1631s
+OAI/NumberTheory/Beal/Cone/PriceModel.lean needs Layout.map_comap
