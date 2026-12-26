@@ -7,3 +7,4 @@ OAI/NumberTheory/Beal/Jets/WittScale.lean memory 5.5 free 8.9 hung 0 at 523s
 OAI/NumberTheory/Beal/Jets/WittScale.lean memory 5.5 free 8.9 hung 0 at 643s
 OAI/NumberTheory/Beal/Jets/WittScale.lean memory 5.5 free 8.9 hung 0 at 763s
 OAI/NumberTheory/Beal/Jets/WittScale.lean 10/117 commands 2470 -> 2442 (28) 778s {'span': 25, 'proof': 7, 'drop step': 1, 'header': 1}
+OAI/NumberTheory/Beal/Jets/WittScale.lean memory 5.5 free 8.9 hung 0 at 883s
