@@ -5,3 +5,5 @@ OAI/M40.lean theorems 87 read 57 failed [] 101 s
 OAI/NumberTheory/Beal/Jets/WittScale.lean theorems 261 read 207 failed [] 112 s
 OAI/NumberTheory/Beal/Sensor/Trajectory.lean theorems 99 read 72 failed [] 29 s
 OAI/NumberTheory/Beal/LocalModel/Construction.lean theorems 21 read 17 failed [] 43 s
+OAI/M248.lean theorems 33 read 24 failed [] 107 s
+OAI/NumberTheory/Beal/Profile/Saturation.lean theorems 4 read 1 failed [] 41 s
