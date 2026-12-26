@@ -386,3 +386,40 @@ Note: This linter can be disabled with `set_option linter.unnecessarySimpa false
 warning: OAI/NumberTheory/Beal/Cone/PriceModel.lean:825:0: Definition `Filter.Model.price_limit` is a proposition; use `theorem` instead of `def`
 
 Note: This linter can be disabled with `set_option linter.defProp false`
+⚠ [8930/8983] Built OAI.M83 (22s)
+warning: OAI/M83.lean:328:0: Definition `Cone.Fam.Init.tmul` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/M83.lean:388:0: Definition `Cone.PriceModel.Leg.Gen.unique` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/M83.lean:474:0: Definition `Cone.PriceModel.Body.Gen.unique` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/M83.lean:481:0: Definition `Cone.PriceModel.Body.Gen.reindex` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/M83.lean:523:0: Definition `LE.le.bodyComap_mono` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/M83.lean:539:0: Definition `LE.le.map_mono` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/M83.lean:578:2: Try this: intro (receipt s c mk g he) _
+⚠ [8931/8983] Built OAI.NumberTheory.Beal.Gauss.Sign (36s)
+warning: OAI/NumberTheory/Beal/Gauss/Sign.lean:57:0: Definition `Nat.int_coeff_pow` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/NumberTheory/Beal/Gauss/Sign.lean:216:12: Variable name `v` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _v
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: OAI/NumberTheory/Beal/Gauss/Sign.lean:216:14: Variable name `t` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _t
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+✔ [8932/8983] Built OAI.M74 (37s)
