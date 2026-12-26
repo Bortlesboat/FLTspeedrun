@@ -1,2 +1,4 @@
 pkill: killing pid 1066 failed: Operation not permitted
 pkill: killing pid 1405 failed: Operation not permitted
+OAI/M208.lean: loaded in 51s, 216 commands, errors 0
+OAI/M208.lean memory 2.4 free 12.7 hung 0 at 55s
