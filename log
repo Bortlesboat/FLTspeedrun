@@ -1,78 +1,127 @@
 pkill: killing pid 864 failed: Operation not permitted
 pkill: killing pid 1248 failed: Operation not permitted
-OAI/NumberTheory/Beal/Jets/WittScale.lean: loaded in 49s, 595 commands, errors 2
-OAI/NumberTheory/Beal/Jets/WittScale.lean memory 2.3 free 12.9 hung 0 at 53s
-OAI/NumberTheory/Beal/Jets/WittScale.lean 10/351 commands 5164 -> 5078 (86) 123s {'fold typed': 2, 'pattern let': 53, 'bullet': 2, 'pattern intro': 7, 'fold plain': 8, 'this': 4, 'pattern obtain': 6, 'have small': 4}
-OAI/NumberTheory/Beal/Jets/WittScale.lean 20/351 commands 7346 -> 7247 (99) 142s {'fold typed': 2, 'pattern let': 63, 'bullet': 2, 'pattern intro': 13, 'fold plain': 9, 'this': 5, 'pattern obtain': 11, 'have small': 4}
-OAI/NumberTheory/Beal/Jets/WittScale.lean 30/351 commands 8551 -> 8449 (102) 146s {'fold typed': 7, 'pattern let': 66, 'bullet': 2, 'pattern intro': 13, 'fold plain': 10, 'this': 5, 'pattern obtain': 11, 'have small': 4, 'join': 2, 'unused have': 6}
-OAI/NumberTheory/Beal/Jets/WittScale.lean 40/351 commands 9648 -> 9532 (116) 149s {'fold typed': 7, 'pattern let': 66, 'bullet': 2, 'pattern intro': 13, 'fold plain': 10, 'this': 5, 'pattern obtain': 11, 'have small': 4, 'join': 2, 'unused have': 6}
-OAI/NumberTheory/Beal/Jets/WittScale.lean 50/351 commands 10465 -> 10349 (116) 151s {'fold typed': 7, 'pattern let': 69, 'bullet': 2, 'pattern intro': 13, 'fold plain': 10, 'this': 5, 'pattern obtain': 11, 'have small': 4, 'join': 2, 'unused have': 6}
-OAI/NumberTheory/Beal/Jets/WittScale.lean 60/351 commands 11175 -> 11055 (120) 152s {'fold typed': 7, 'pattern let': 69, 'bullet': 2, 'pattern intro': 13, 'fold plain': 11, 'this': 5, 'pattern obtain': 11, 'have small': 4, 'join': 2, 'unused have': 6}
-OAI/NumberTheory/Beal/Jets/WittScale.lean 70/351 commands 11796 -> 11676 (120) 153s {'fold typed': 7, 'pattern let': 69, 'bullet': 2, 'pattern intro': 13, 'fold plain': 11, 'this': 5, 'pattern obtain': 11, 'have small': 4, 'join': 2, 'unused have': 6}
-OAI/NumberTheory/Beal/Jets/WittScale.lean 80/351 commands 12439 -> 12319 (120) 154s {'fold typed': 7, 'pattern let': 69, 'bullet': 2, 'pattern intro': 13, 'fold plain': 11, 'this': 5, 'pattern obtain': 11, 'have small': 4, 'join': 2, 'unused have': 6}
-OAI/NumberTheory/Beal/Jets/WittScale.lean 90/351 commands 12981 -> 12851 (130) 154s {'fold typed': 7, 'pattern let': 79, 'bullet': 2, 'pattern intro': 13, 'fold plain': 11, 'this': 5, 'pattern obtain': 11, 'have small': 4, 'join': 2, 'unused have': 6}
-OAI/NumberTheory/Beal/Jets/WittScale.lean 100/351 commands 13558 -> 13425 (133) 156s {'fold typed': 7, 'pattern let': 79, 'bullet': 2, 'pattern intro': 13, 'fold plain': 11, 'this': 5, 'pattern obtain': 14, 'have small': 4, 'join': 2, 'unused have': 6}
-OAI/NumberTheory/Beal/Jets/WittScale.lean 110/351 commands 14017 -> 13884 (133) 157s {'fold typed': 7, 'pattern let': 79, 'bullet': 2, 'pattern intro': 13, 'fold plain': 11, 'this': 5, 'pattern obtain': 14, 'have small': 4, 'join': 2, 'unused have': 6}
-OAI/NumberTheory/Beal/Jets/WittScale.lean 120/351 commands 14450 -> 14317 (133) 157s {'fold typed': 7, 'pattern let': 79, 'bullet': 2, 'pattern intro': 13, 'fold plain': 11, 'this': 5, 'pattern obtain': 14, 'have small': 4, 'join': 2, 'unused have': 6}
-OAI/NumberTheory/Beal/Jets/WittScale.lean 130/351 commands 14878 -> 14745 (133) 158s {'fold typed': 7, 'pattern let': 79, 'bullet': 2, 'pattern intro': 13, 'fold plain': 11, 'this': 5, 'pattern obtain': 14, 'have small': 4, 'join': 2, 'unused have': 6}
-OAI/NumberTheory/Beal/Jets/WittScale.lean 140/351 commands 15248 -> 15115 (133) 158s {'fold typed': 7, 'pattern let': 79, 'bullet': 2, 'pattern intro': 13, 'fold plain': 11, 'this': 5, 'pattern obtain': 14, 'have small': 4, 'join': 2, 'unused have': 6}
-OAI/NumberTheory/Beal/Jets/WittScale.lean 150/351 commands 15613 -> 15480 (133) 158s {'fold typed': 7, 'pattern let': 79, 'bullet': 2, 'pattern intro': 13, 'fold plain': 11, 'this': 5, 'pattern obtain': 14, 'have small': 4, 'join': 2, 'unused have': 6}
-OAI/NumberTheory/Beal/Jets/WittScale.lean 160/351 commands 16306 -> 16162 (144) 159s {'fold typed': 7, 'pattern let': 79, 'bullet': 2, 'pattern intro': 13, 'fold plain': 11, 'this': 5, 'pattern obtain': 14, 'have small': 4, 'join': 2, 'unused have': 6}
-OAI/NumberTheory/Beal/Jets/WittScale.lean 170/351 commands 16620 -> 16476 (144) 159s {'fold typed': 7, 'pattern let': 79, 'bullet': 2, 'pattern intro': 13, 'fold plain': 11, 'this': 5, 'pattern obtain': 14, 'have small': 4, 'join': 2, 'unused have': 6}
-OAI/NumberTheory/Beal/Jets/WittScale.lean 180/351 commands 16931 -> 16787 (144) 159s {'fold typed': 7, 'pattern let': 79, 'bullet': 2, 'pattern intro': 13, 'fold plain': 11, 'this': 5, 'pattern obtain': 14, 'have small': 4, 'join': 2, 'unused have': 6}
-OAI/NumberTheory/Beal/Jets/WittScale.lean 190/351 commands 17192 -> 17048 (144) 159s {'fold typed': 7, 'pattern let': 79, 'bullet': 2, 'pattern intro': 13, 'fold plain': 11, 'this': 5, 'pattern obtain': 14, 'have small': 4, 'join': 2, 'unused have': 6}
-OAI/NumberTheory/Beal/Jets/WittScale.lean 200/351 commands 17479 -> 17335 (144) 160s {'fold typed': 7, 'pattern let': 79, 'bullet': 2, 'pattern intro': 13, 'fold plain': 11, 'this': 5, 'pattern obtain': 14, 'have small': 4, 'join': 2, 'unused have': 6}
-OAI/NumberTheory/Beal/Jets/WittScale.lean 210/351 commands 17718 -> 17574 (144) 160s {'fold typed': 7, 'pattern let': 79, 'bullet': 2, 'pattern intro': 13, 'fold plain': 11, 'this': 5, 'pattern obtain': 14, 'have small': 4, 'join': 2, 'unused have': 6}
-OAI/NumberTheory/Beal/Jets/WittScale.lean 220/351 commands 17964 -> 17820 (144) 160s {'fold typed': 7, 'pattern let': 79, 'bullet': 2, 'pattern intro': 13, 'fold plain': 11, 'this': 5, 'pattern obtain': 17, 'have small': 4, 'join': 2, 'unused have': 6}
-OAI/NumberTheory/Beal/Jets/WittScale.lean 230/351 commands 18202 -> 18058 (144) 160s {'fold typed': 7, 'pattern let': 79, 'bullet': 2, 'pattern intro': 13, 'fold plain': 11, 'this': 5, 'pattern obtain': 17, 'have small': 4, 'join': 2, 'unused have': 6}
-OAI/NumberTheory/Beal/Jets/WittScale.lean 240/351 commands 18445 -> 18298 (147) 161s {'fold typed': 7, 'pattern let': 79, 'bullet': 2, 'pattern intro': 13, 'fold plain': 11, 'this': 5, 'pattern obtain': 17, 'have small': 4, 'join': 2, 'unused have': 6}
-OAI/NumberTheory/Beal/Jets/WittScale.lean 250/351 commands 18669 -> 18522 (147) 161s {'fold typed': 7, 'pattern let': 79, 'bullet': 2, 'pattern intro': 13, 'fold plain': 11, 'this': 5, 'pattern obtain': 17, 'have small': 4, 'join': 2, 'unused have': 6}
-OAI/NumberTheory/Beal/Jets/WittScale.lean 260/351 commands 18860 -> 18713 (147) 161s {'fold typed': 7, 'pattern let': 79, 'bullet': 2, 'pattern intro': 13, 'fold plain': 11, 'this': 5, 'pattern obtain': 17, 'have small': 4, 'join': 2, 'unused have': 6}
-OAI/NumberTheory/Beal/Jets/WittScale.lean 270/351 commands 19047 -> 18900 (147) 161s {'fold typed': 7, 'pattern let': 79, 'bullet': 2, 'pattern intro': 13, 'fold plain': 11, 'this': 5, 'pattern obtain': 17, 'have small': 4, 'join': 2, 'unused have': 6}
-OAI/NumberTheory/Beal/Jets/WittScale.lean 280/351 commands 19234 -> 19087 (147) 161s {'fold typed': 7, 'pattern let': 79, 'bullet': 2, 'pattern intro': 13, 'fold plain': 11, 'this': 5, 'pattern obtain': 17, 'have small': 4, 'join': 2, 'unused have': 6}
-OAI/NumberTheory/Beal/Jets/WittScale.lean 290/351 commands 19403 -> 19256 (147) 161s {'fold typed': 7, 'pattern let': 79, 'bullet': 2, 'pattern intro': 13, 'fold plain': 11, 'this': 5, 'pattern obtain': 17, 'have small': 4, 'join': 2, 'unused have': 6}
-OAI/NumberTheory/Beal/Jets/WittScale.lean 300/351 commands 19551 -> 19404 (147) 161s {'fold typed': 7, 'pattern let': 79, 'bullet': 2, 'pattern intro': 13, 'fold plain': 11, 'this': 5, 'pattern obtain': 17, 'have small': 4, 'join': 2, 'unused have': 6}
-OAI/NumberTheory/Beal/Jets/WittScale.lean 310/351 commands 19695 -> 19548 (147) 161s {'fold typed': 7, 'pattern let': 79, 'bullet': 2, 'pattern intro': 13, 'fold plain': 11, 'this': 5, 'pattern obtain': 17, 'have small': 4, 'join': 2, 'unused have': 6}
-OAI/NumberTheory/Beal/Jets/WittScale.lean 320/351 commands 19811 -> 19664 (147) 162s {'fold typed': 7, 'pattern let': 79, 'bullet': 2, 'pattern intro': 13, 'fold plain': 11, 'this': 5, 'pattern obtain': 17, 'have small': 4, 'join': 2, 'unused have': 6}
-OAI/NumberTheory/Beal/Jets/WittScale.lean 330/351 commands 19953 -> 19806 (147) 162s {'fold typed': 7, 'pattern let': 79, 'bullet': 2, 'pattern intro': 13, 'fold plain': 11, 'this': 5, 'pattern obtain': 17, 'have small': 4, 'join': 2, 'unused have': 6}
-OAI/NumberTheory/Beal/Jets/WittScale.lean 340/351 commands 20056 -> 19909 (147) 162s {'fold typed': 7, 'pattern let': 79, 'bullet': 2, 'pattern intro': 13, 'fold plain': 11, 'this': 5, 'pattern obtain': 17, 'have small': 4, 'join': 2, 'unused have': 6}
-OAI/NumberTheory/Beal/Jets/WittScale.lean 350/351 commands 20129 -> 19982 (147) 162s {'fold typed': 7, 'pattern let': 79, 'bullet': 2, 'pattern intro': 13, 'fold plain': 11, 'this': 5, 'pattern obtain': 17, 'have small': 4, 'join': 2, 'unused have': 6}
-OAI/NumberTheory/Beal/Jets/WittScale.lean searched 351 of 351 commands: 20137 -> 19990 (147) in 162s gain {'fold typed': 7, 'pattern let': 79, 'bullet': 2, 'pattern intro': 13, 'fold plain': 11, 'this': 5, 'pattern obtain': 17, 'have small': 4, 'join': 2, 'unused have': 6} undone {}
-    {'local': 426, 'local ms': 453374, 'try pattern obtain': 54, 'try unused have': 43, 'try pattern let': 106, 'try fold plain': 22, 'try bullet': 4, 'hit bullet': 2, 'try fold typed': 46, 'hit fold typed': 2, 'hit pattern let': 14, 'no paths': 7, 'hit pattern obtain': 5, 'try pattern intro': 14, 'hit pattern intro': 3, 'try join': 43, 'try this': 7, 'hit this': 5, 'hit fold plain': 6, 'try have small': 7, 'full': 28, 'full ms': 38853, 'hit have small': 1, 'try by exact': 3, 'block unusable': 4, 'hit join': 1, 'hit unused have': 1, 'try pattern rintro': 2}
-OAI/NumberTheory/Beal/Jets/WittScale.lean merge 0 tokens 22227 -> 22080 (147) errors 2 changed 12 bad 0 other 2 48s
-     1358 Application type mismatch: The argument   fun x x_1 => rfl has type   ∀ (x : ?m.63) (x_1 : ?m.67 x), ?m.69 x x_1 = ?m.69 x x_1 of sort `Prop` but is expected to have type   b.Strip of sort `Type` in t
-     1409 Application type mismatch: The argument   hs has type   s.1 ≤ b.shifts of sort `Prop` but is expected to have type   «p».jetsSlot «K» of sort `Type` in the application   «T».interp_ghost hs
-OAI/NumberTheory/Beal/Jets/WittScale.lean GD NOT OK [{'col': 6, 'line': 1358, 'msg': 'Application type mismatch: The argument\n  fun x x_1 => rfl\nhas type\n  ∀ (x : ?m.63) (x_1 : ?m.67 x), ?m.69 x x_1 = ?m.69 x x_1\nof sort `Prop` but is expected to have type\n  b.Strip\nof sort `Type` in the application\n  «T».sup_F I fun x x_1 => rfl', 'op': 'error'}, {'col': 87, 'line': 1409, 'msg': 'Application type mismatch: The argument\n  hs\nhas type\n  s.1 ≤ b.shifts\nof sort `Prop` but is expected to have type\n  «p».jetsSlot «K»\nof sort `Type` in the application\n  «T».interp_ghost hs', 'op': 'error'}, {'name': 'Ultrafilter.Series.Frame.mk', 'new': [['p', 1, 'Nat.Primes'], ['ι', 1, 'Type'], ['u', 1, 'Ultrafilter ι'], ['K', 1, 'Type'], ['inst', 3, 'Field «K»'], ['inst', 3, 'NumberField «K»'], ['L', 1, '«u».Series'], ['P', 1, '«p».Prism «K»'], ['b', 1, '«p».Budget'], ['X', 0, 'ι → Type'], ['ring', 3, 'Function.Each CommRing «X»'], ['finite', 0, 'Function.Each Finite «X»'], ['literal', 0, '(i : ι) → Nat.ModO «K» (↑«p» ^ b.n) →+* «X» i'], ['C', 0, '«u».Coeff «P».R «X»'], ['compatible', 0, '∀ (a : NumberField.RingOfIntegers «K»), ∀ᶠ (i : ι) in ↑«u», «C».rep («P».of a) i = (literal i) ((↑«p» ^ b.n).modO a)'], ['F', 0, '(I : Cone.Sector) → b.Strip → «L».BProbe I «X»'], ['cap_F', 0, '∀ (I : Cone.Sector) (g : b.Strip), («F» I g).cap = ↑b.n * (↑(Module.finrank ℚ «K») * g.area)'], ['ceil_F', 0, '∀ (I : Cone.Sector) (g : b.Strip) (t : ℝ), (∀ (r : ℝ), 0 < r → g.val r ≤ t) → («F» I g).Ceil t'], ['sup_F', 0, '∀ (I : Cone.Sector) (f g h : b.Strip),\n  (∀ (r : ℝ), 0 < r → h.val r = max (f.val r) (g.val r)) → «F» I h = «F» I f ⊔ «F» I g'], ['cool_F', 0, '∀ (I : Cone.Sector) (f g : b.Strip) (t : ℝ),\n  0 ≤ t → (∀ (r : ℝ), 0 < r → g.val r = max 0 (f.val r - t)) → («F» I f).cool t = «F» I g'], ['interp_F', 0, '∀ (I : Cone.Sector), Jets.Curved («F» I)'], ['saturate', 0, '∀ (I : Cone.Sector) (g : b.Strip) (D : Band) (t : ℝ),\n  «p».Period D → g.Flat D t → ((«F» I g).pull fun x => (literal x).toAddMonoidHom) = t.bProbeTap'], ['stable', 0, '∀ (I : Cone.Sector) (g : b.Strip) (x : (i : ι) → «X» i),\n  ((«F» I g).pull fun x_1 => AddMonoidHom.mulLeft (x x_1)) ≤ «F» I g'], ['teich', 0, '∀ (I : Cone.Sector) (c : «P».R) (s : «p».jetsSlot «K») (f g : b.Strip),\n  «P».isTeich c →\n    c ≠ 0 → (∀ (r : ℝ), 0 < r → g.val r = max 0 (f.val r - «P».w s c / r)) → («F» I f).pull («C».act c) = «F» I g'], ['gate', 0, '∀ (a : Angle) (f g h : b.Strip) {«W» : «L».World} (x y : «W».Val «X»),\n  a.Gate f g h →\n    «W».Has («F» a.left f).raw x → «W».Has («F» a.right g).raw y → «W».Has ((«F» a.mid h).raw.focus a.all 0) (x * y)'], ['ghost', 0, '«p».jetsSlot «K» → (I : Cone.Sector) → b.Strip → «L».BProbe I «X»'], ['ghost_le', 0, '∀ {s : «p».jetsSlot «K»}, s.1 ≤ b.shifts → ∀ (I : Cone.Sector) (g : b.Strip), ghost s I g ≤ «F» I g'], ['ghost_killed', 0, '∀ (s : «p».jetsSlot «K»),\n  s.1 ≤ b.shifts → ∀ (I : Cone.Sector) (g : b.Strip), (ghost s I g).pull («C».act («P».eta s)) = ⊥'], ['sup_ghost', 0, '∀ (s : «p».jetsSlot «K»),\n  s.1 ≤ b.shifts →\n    ∀ (I : Cone.Sector) (f g h : b.Strip),\n      (∀ (r : ℝ), 0 < r → h.val r = max (f.val r) (g.val r)) → ghost s I h = ghost s I f ⊔ ghost s I g'], ['interp_ghost', 0, '∀ (s : «p».jetsSlot «K»), s.1 ≤ b.shifts → ∀ (I : Cone.Sector), Jets.Curved (ghost s I)'], ['cap_ghost_le', 0, '∀ (s : «p».jetsSlot «K»), s.1 ≤ b.shifts → ∀ (I : Cone.Sector) (g : b.Strip), (ghost s I g).cap ≤ g.area'], ['le_cap_ghost', 0, '∀ (s : «p».jetsSlot «K»),\n  s.1 ≤ b.shifts →\n    ∀ (I : Cone.Sector) (g : b.Strip) (D : Band) (t : ℝ), «p».Period D → g.Flat D t → g.area ≤ (ghost s I g).cap'], ['', 9, '«L».Frame «P» b']], 'old': [['p', 1, 'Nat.Primes'], ['ι', 1, 'Type'], ['u', 1, 'Ultrafilter ι'], ['K', 1, 'Type'], ['inst', 3, 'Field «K»'], ['inst', 3, 'NumberField «K»'], ['L', 1, '«u».Series'], ['P', 1, '«p».Prism «K»'], ['b', 1, '«p».Budget'], ['X', 0, 'ι → Type'], ['ring', 3, 'Function.Each CommRing «X»'], ['finite', 3, 'Function.Each Finite «X»'], ['literal', 0, '(i : ι) → Nat.ModO «K» (↑«p» ^ b.n) →+* «X» i'], ['C', 0, '«u».Coeff «P».R «X»'], ['compatible', 0, '∀ (a : NumberField.RingOfIntegers «K»), ∀ᶠ (i : ι) in ↑«u», «C».rep («P».of a) i = (literal i) ((↑«p» ^ b.n).modO a)'], ['F', 0, '(I : Cone.Sector) → b.Strip → «L».BProbe I «X»'], ['cap_F', 0, '∀ (I : Cone.Sector) (g : b.Strip), («F» I g).cap = ↑b.n * (↑(Module.finrank ℚ «K») * g.area)'], ['ceil_F', 0, '∀ (I : Cone.Sector) (g : b.Strip) {t : ℝ}, (∀ (r : ℝ), 0 < r → g.val r ≤ t) → («F» I g).Ceil t'], ['sup_F', 0, '∀ (I : Cone.Sector) {f g h : b.Strip},\n  (∀ (r : ℝ), 0 < r → h.val r = max (f.val r) (g.val r)) → «F» I h = «F» I f ⊔ «F» I g'], ['cool_F', 0, '∀ (I : Cone.Sector) {f g : b.Strip} {t : ℝ},\n  0 ≤ t → (∀ (r : ℝ), 0 < r → g.val r = max 0 (f.val r - t)) → («F» I f).cool t = «F» I g'], ['interp_F', 0, '∀ (I : Cone.Sector), Jets.Curved («F» I)'], ['saturate', 0, '∀ (I : Cone.Sector) (g : b.Strip) {D : Band} {t : ℝ},\n  «p».Period D → g.Flat D t → ((«F» I g).pull fun x => (literal x).toAddMonoidHom) = t.bProbeTap'], ['stable', 0, '∀ (I : Cone.Sector) (g : b.Strip) (x : (i : ι) → «X» i),\n  ((«F» I g).pull fun x_1 => AddMonoidHom.mulLeft (x x_1)) ≤ «F» I g'], ['teich', 0, '∀ (I : Cone.Sector) {c : «P».R} (s : «p».jetsSlot «K») {f g : b.Strip},\n  «P».isTeich c →\n    c ≠ 0 → (∀ (r : ℝ), 0 < r → g.val r = max 0 (f.val r - «P».w s c / r)) → («F» I f).pull («C».act c) = «F» I g'], ['gate', 0, '∀ (a : Angle) {f g h : b.Strip} {«W» : «L».World} {x y : «W».Val «X»},\n  a.Gate f g h →\n    «W».Has («F» a.left f).raw x → «W».Has («F» a.right g).raw y → «W».Has ((«F» a.mid h).raw.focus a.all 0) (x * y)'], ['ghost', 0, '«p».jetsSlot «K» → (I : Cone.Sector) → b.Strip → «L».BProbe I «X»'], ['ghost_le', 0, '∀ {s : «p».jetsSlot «K»}, s.1 ≤ b.shifts → ∀ (I : Cone.Sector) (g : b.Strip), ghost s I g ≤ «F» I g'], ['ghost_killed', 0, '∀ {s : «p».jetsSlot «K»},\n  s.1 ≤ b.shifts → ∀ (I : Cone.Sector) (g : b.Strip), (ghost s I g).pull («C».act («P».eta s)) = ⊥'], ['sup_ghost', 0, '∀ {s : «p».jetsSlot «K»},\n  s.1 ≤ b.shifts →\n    ∀ (I : Cone.Sector) {f g h : b.Strip},\n      (∀ (r : ℝ), 0 < r → h.val r = max (f.val r) (g.val r)) → ghost s I h = ghost s I f ⊔ ghost s I g'], ['interp_ghost', 0, '∀ {s : «p».jetsSlot «K»}, s.1 ≤ b.shifts → ∀ (I : Cone.Sector), Jets.Curved (ghost s I)'], ['cap_ghost_le', 0, '∀ {s : «p».jetsSlot «K»}, s.1 ≤ b.shifts → ∀ (I : Cone.Sector) (g : b.Strip), (ghost s I g).cap ≤ g.area'], ['le_cap_ghost', 0, '∀ {s : «p».jetsSlot «K»},\n  s.1 ≤ b.shifts →\n    ∀ (I : Cone.Sector) (g : b.Strip) {D : Band} {t : ℝ}, «p».Period D → g.Flat D t → g.area ≤ (ghost s I g).cap'], ['', 9, '«L».Frame «P» b']], 'op': 'changed', 'why': 'arg 11 Function.Each.{0, 1, 2} arg.1 Type Finite.{1} arg.9 || LEFT [Function.Each.{0, 1, 2} arg.1 Type Finite.{1} arg.9, forall (i : arg.1), RingHom.{0, 0} (Nat.ModO.{0} arg.3 arg.4 (HPow.hPow.{0, 0, 0} Nat Nat Nat (instHPow.{0, 0} Nat Nat (NPow.toPow.{0} Nat (Monoid.toNPow.{0} Nat Nat.instMonoid))) (Subtype.val.{1} Nat (fun (p : Nat) => Nat.Prime p) arg.0) (Nat.Primes.Budget.n arg.0 arg.8))) (arg.9 i) (Semiring.toNonAssocSemiring.{0} (Nat.ModO.{0} arg.3 arg.4 (HPow.hPow.{0, 0, 0} Nat Nat Nat (instHPow.{0, 0} Nat Nat (NPow.toPow.{0} Nat (Monoid.toNPow.{0} Nat Nat.instMonoid))) (Subtype.val.{1} Nat (fun (p : Nat) => Nat.Prime p) arg.0) (Nat.Primes.Budget.n arg.0 arg.8))) (CommSemiring.toSemiring.{0} (Nat.ModO.{0} arg.3 arg.4 (HPow.hPow.{0, 0, 0} Nat Nat Nat (instHPow.{0, 0} Nat Nat (NPow.toPow.{0} Nat (Monoid.toNPow.{0} Nat Nat.instMonoid))) (Subtype.val.{1} Nat (fun (p : Nat) => Nat.Prime p) arg.0) (Nat.Primes.Budget.n arg.0 arg.8))) (CommRing.toCommSemiring.{0} (Nat.ModO.{0} arg.3 arg.4 (HPow.hPow.{0, 0, 0} Nat Nat Nat (instHPow.{0, 0} Nat Nat (NPow.toPow.{0} Nat (Monoid.toNPow.{0} Nat Nat.instMonoid))) (Subtype.val.{1} Nat (fun (p : Nat) => Nat.Prime p) arg.0) (Nat.Primes.Budget.n arg.0 arg.8))) (instCommRingModO.{0} arg.3 arg.4 (HPow.hPow.{0, 0, 0} Nat Nat Nat (instHPow.{0, 0} Nat Nat (NPow.toPow.{0} Nat (Monoid.toNPow.{0} Nat Nat.instMonoid))) (Subtype.val.{1} Nat (fun (p : Nat) => Nat.Prime p) arg.0) (Nat.Primes.Budget.n arg.0 arg.8)))))) (Semiring.toNonAssocSemiring.{0}'}]
-OAI/NumberTheory/Beal/SpectralBound/Inequality.lean: loaded in 47s, 49 commands, errors 0
-OAI/NumberTheory/Beal/SpectralBound/Inequality.lean memory 2.3 free 12.9 hung 0 at 51s
-OAI/NumberTheory/Beal/SpectralBound/Inequality.lean 10/27 commands 1439 -> 1425 (14) 110s {'fold plain': 6, 'bullet': 1, 'pattern let': 6, 'this': 1}
-OAI/NumberTheory/Beal/SpectralBound/Inequality.lean 20/27 commands 1592 -> 1578 (14) 110s {'fold plain': 6, 'bullet': 1, 'pattern let': 6, 'this': 1}
-OAI/NumberTheory/Beal/SpectralBound/Inequality.lean memory 2.6 free 12.4 hung 0 at 171s
-OAI/NumberTheory/Beal/SpectralBound/Inequality.lean memory 2.4 free 12.6 hung 0 at 291s
-OAI/NumberTheory/Beal/SpectralBound/Inequality.lean memory 2.5 free 12.5 hung 0 at 411s
-OAI/NumberTheory/Beal/SpectralBound/Inequality.lean memory 2.4 free 12.7 hung 0 at 531s
-OAI/NumberTheory/Beal/SpectralBound/Inequality.lean memory 2.5 free 12.6 hung 0 at 651s
-OAI/NumberTheory/Beal/SpectralBound/Inequality.lean searched 27 of 27 commands: 7008 -> 6870 (138) in 759s gain {'fold plain': 14, 'bullet': 6, 'pattern let': 38, 'this': 7, 'fold typed': 43, 'unused have': 8, 'join': 3, 'pattern obtain': 18} undone {}
-    {'local': 461, 'local ms': 1037031, 'block unusable': 6, 'full': 29, 'full ms': 186423, 'try fold plain': 19, 'hit fold plain': 7, 'try bullet': 12, 'hit bullet': 6, 'try fold typed': 83, 'try unused have': 62, 'try have small': 23, 'no paths': 7, 'try join': 51, 'try pattern obtain': 64, 'try this': 16, 'hit this': 7, 'try pattern let': 86, 'hit pattern let': 11, 'hit fold typed': 5, 'try pattern rintro': 6, 'hit unused have': 1, 'time': 1, 'hit join': 1, 'hit pattern obtain': 3}
-OAI/NumberTheory/Beal/SpectralBound/Inequality.lean merge 0 tokens 7218 -> 7080 (138) errors 0 changed 0 bad 0 other 0 46s
-OAI/NumberTheory/Beal/SpectralBound/Inequality.lean GD OK saved 138 of 7218 in 805s
-OAI/M149.lean: loaded in 35s, 12 commands, errors 0
-OAI/M149.lean memory 2.2 free 13.0 hung 0 at 39s
-OAI/M149.lean memory 2.5 free 12.2 hung 0 at 159s
-OAI/M149.lean memory 2.5 free 12.5 hung 0 at 279s
-OAI/M149.lean memory 2.6 free 12.4 hung 0 at 399s
-OAI/M149.lean memory 2.7 free 12.4 hung 0 at 520s
-OAI/M149.lean memory 2.7 free 12.4 hung 0 at 640s
-OAI/M149.lean memory 2.7 free 12.3 hung 0 at 760s
-OAI/M149.lean memory 2.6 free 12.4 hung 0 at 880s
-OAI/M149.lean memory 3.0 free 12.0 hung 0 at 1000s
-OAI/M149.lean memory 2.7 free 12.2 hung 0 at 1120s
-OAI/M149.lean memory 2.6 free 12.2 hung 0 at 1240s
-OAI/M149.lean memory 2.7 free 12.3 hung 0 at 1360s
-OAI/M149.lean memory 2.7 free 12.2 hung 0 at 1480s
-OAI/M149.lean memory 2.6 free 12.3 hung 0 at 1600s
-OAI/M149.lean memory 2.5 free 12.5 hung 0 at 1720s
-OAI/M149.lean searched 7 of 7 commands: 4027 -> 3976 (51) in 1735s gain {'pattern let': 27, 'fold typed': 15, 'join': 1, 'this': 1, 'have small': 4, 'pattern obtain': 3} undone {}
-    {'local': 98, 'local ms': 170421, 'try join': 20, 'try pattern let': 123, 'hit pattern let': 9, 'try have small': 7, 'full': 178, 'full ms': 3265848, 'try pattern have': 6, 'try unused have': 30, 'try fold typed': 41, 'try fold plain': 16, 'hit fold typed': 2, 'hit join': 1, 'try pattern obtain': 14, 'no paths': 6, 'try this': 5, 'hit this': 1, 'block unusable': 4, 'hit have small': 1, 'try bullet': 2, 'hit pattern obtain': 1}
-OAI/M149.lean merge 0 tokens 4089 -> 4038 (51) errors 0 changed 0 bad 0 other 0 35s
-OAI/M149.lean GD OK saved 51 of 4089 in 1772s
+
+real	0m3.747s
+user	0m2.735s
+sys	0m1.264s
+== OAI.M274.lean
+OAI.M274.lean:62:102: error: could not synthesize default value for parameter 'h' using tactics
+OAI.M274.lean:62:102: error: unsolved goals
+case left
+K : Type
+inst✝⁴ : NFld «K»
+q : ℕ
+A J : Type
+inst✝³ : Fintype A
+inst✝² : DecidableEq A
+inst✝¹ : Fintype «J»
+s : Nat.SweepData «K» q A «J»
+g : OAI.NumberTheory.Beal.Rate
+v : FinPlace «K»
+κ : ℝ
+L₁ : v.ScaledModel κ
+r : L₁.SweepPack s.P.angle.cut g.sweepDataSpan (g.r 12000)
+inst✝ : L₁.WindowLaws
+hs : s.Valid g
+W : L₁.series.World
+x : «W».Val fun x => s.P.Assign
+hx : «W».Sees r.sweepDataTags.markers x
+a : A
+j : «J»
+ha : j ∈ s.labels a
+x✝ : ℝ
+hd : x✝ ∈ Set.Icc s.base (g.r 12000)
+i : Fin q
+⊢ 4 * g.r 12000 ≤ g.r (?m.295 hx ha x✝ hd i)
+OAI.M274.lean:62:102: error: could not synthesize default value for parameter 'h'' using tactics
+OAI.M274.lean:62:102: error: Expected type must not contain metavariables
+  ?m.295 hx ha x✝ hd i ≤ 200000
+OAI.M274.lean:92:35: warning: Variable name `σ` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _σ
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+OAI.M274.lean:92:37: warning: Variable name `a` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _a
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+OAI.M274.lean:340:12: error: could not synthesize default value for parameter 'h' using tactics
+OAI.M274.lean:340:12: error: unsolved goals
+case left
+K : Type
+inst✝³ : NFld «K»
+inst✝² : IsGalois ℚ «K»
+inst✝¹ : Profiles
+inst✝ : JetAPI «K»
+S : WindowPrice.System «K»
+hN : BddAbove ((fun v => ↑v.resPrime) '' {x | ¬(Place.fin x).abv ↑(NumberField.discr «K») = 1})
+C : ℝ := ⋯
+this✝¹ : Filter.Tendsto (fun g => Real.exp (2 * g.r 70000)) Filter.atTop Filter.atTop
+g : OAI.NumberTheory.Beal.Rate
+hg : ↑(Exists.choose hN) ≤ Real.exp (2 * g.r 70000)
+hc : 4 * «C» ≤ Real.exp (2 * g.r 70000)
+hK : ↑(Module.finrank ℚ «K») ≤ g.r 1
+hent : Real.SweepEntropy «K» (g.r 11)
+hx : 1 ≤ Real.exp (2 * g.r 70000)
+p : ℕ
+p₂ : Nat.Prime «p» ∧ ⌊Real.exp (2 * g.r 70000)⌋₊ < «p» ∧ «p» ≤ 2 * ⌊Real.exp (2 * g.r 70000)⌋₊
+this✝ : Fact (Nat.Prime «p»)
+v : FinPlace «K»
+hv : ↑v.resPrime = «p»
+this : 0 ≤ Real.exp (2 * g.r 70000)
+hh : Real.exp (2 * g.r 70000) < ↑↑v.resPrime
+σ : «K» →+* ℂ
+z : Nat.ModO «K» (↑v.resPrime ^ 2)
+⊢ 3 * (2 * g.r 70000) ≤ g.r ?m.2958
+OAI.M274.lean:340:12: error: could not synthesize default value for parameter 'h'' using tactics
+OAI.M274.lean:340:12: error: Expected type must not contain metavariables
+  ?m.2958 ≤ 490000
+OAI.M274.lean:337:22: error: unsolved goals
+K : Type
+inst✝³ : NFld «K»
+inst✝² : IsGalois ℚ «K»
+inst✝¹ : Profiles
+inst✝ : JetAPI «K»
+S : WindowPrice.System «K»
+hN : BddAbove ((fun v => ↑v.resPrime) '' {x | ¬(Place.fin x).abv ↑(NumberField.discr «K») = 1})
+C : ℝ := (RingOfIntegers.basis «K»).repConstant
+this✝¹ : Filter.Tendsto (fun g => Real.exp (2 * g.r 70000)) Filter.atTop Filter.atTop
+g : OAI.NumberTheory.Beal.Rate
+hg : ↑(Exists.choose hN) ≤ Real.exp (2 * g.r 70000)
+hc : 4 * «C» ≤ Real.exp (2 * g.r 70000)
+hK : ↑(Module.finrank ℚ «K») ≤ g.r 1
+hent : Real.SweepEntropy «K» (g.r 11)
+hx : 1 ≤ Real.exp (2 * g.r 70000)
+p : ℕ
+p₂ : Nat.Prime «p» ∧ ⌊Real.exp (2 * g.r 70000)⌋₊ < «p» ∧ «p» ≤ 2 * ⌊Real.exp (2 * g.r 70000)⌋₊
+this✝ : Fact (Nat.Prime «p»)
+v : FinPlace «K»
+hv : ↑v.resPrime = «p»
+this : 0 ≤ Real.exp (2 * g.r 70000)
+hh : Real.exp (2 * g.r 70000) < ↑↑v.resPrime
+σ : «K» →+* ℂ
+z : Nat.ModO «K» (↑v.resPrime ^ 2)
+⊢ 3 * (2 * g.r 70000) ≤ g.r 490000
+OAI.M274.lean:372:56: error: could not synthesize default value for parameter 'h' using tactics
+OAI.M274.lean:372:56: error: unsolved goals
+case left
+K : Type
+inst✝⁷ : NFld «K»
+inst✝⁶ : IsGalois ℚ «K»
+inst✝⁵ : Profiles
+inst✝⁴ : JetAPI «K»
+S : WindowPrice.System «K»
+hN : BddAbove ((fun v => ↑v.resPrime) '' {x | ¬(Place.fin x).abv ↑(NumberField.discr «K») = 1})
+C : ℝ := ⋯
+this✝⁴ : Filter.Tendsto (fun g => Real.exp (2 * g.r 70000)) Filter.atTop Filter.atTop
+g : OAI.NumberTheory.Beal.Rate
+hg : ↑(Exists.choose hN) ≤ Real.exp (2 * g.r 70000)
+hc : 4 * «C» ≤ Real.exp (2 * g.r 70000)
+hK : ↑(Module.finrank ℚ «K») ≤ g.r 1
+hent : Real.SweepEntropy «K» (g.r 11)
+hx : 1 ≤ Real.exp (2 * g.r 70000)
+p : ℕ
+p₂ : Nat.Prime «p» ∧ ⌊Real.exp (2 * g.r 70000)⌋₊ < «p» ∧ «p» ≤ 2 * ⌊Real.exp (2 * g.r 70000)⌋₊
