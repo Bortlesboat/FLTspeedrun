@@ -544,6 +544,11 @@ class Command:
                 else: hi = mid
             self.wind(ed, hi - 1); STAT["undone"] += 1
             bad = ed[hi - 1]
+            if os.environ.get("GOLF_DEBUG"):
+                self.wind(ed, hi - 1); x0 = self.render(); self.wind(ed, hi); x1 = self.render(); r = self.full(x1, 0); self.wind(ed, hi - 1)
+                import difflib
+                print("UNDO", bad[4], r.get("err"), flush=True)
+                for l in difflib.unified_diff(x0.split("\n"), x1.split("\n"), lineterm="", n=2): print("    ", l[:170])
             BAD[bad[4]] += 1
             keep = ed[:hi - 1]
             # later changes of other objects can be made again
