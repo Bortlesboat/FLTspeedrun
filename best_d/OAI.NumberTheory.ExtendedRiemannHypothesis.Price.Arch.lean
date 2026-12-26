@@ -1489,6 +1489,8 @@ theorem _root_.Layout.map_prod : V «L».prod «M» map f₁ = V «L».map f₁ 
 theorem _root_.Layout.map_pi : V Layout.pi D map f₁ = Layout.pi ν i D i |>.map f₁ := by
   ext
   tauto
+@[simp]
+theorem _root_.Layout.map_comap (e : «X» ≃ X₁) : V «L».comap e map f₁ = V «L».map f₁ comap e := rfl
 variable {f₁}
 theorem _root_.Layout.map_congr {g} : «L».supp.EqOn f₁ g → «L».map f₁ = «L».map g := by
   intro
