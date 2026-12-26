@@ -1,2 +1,20 @@
 pkill: killing pid 1068 failed: Operation not permitted
 pkill: killing pid 1414 failed: Operation not permitted
+OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Arch.lean decls 556 ok 524 model-bad 0 tries 101 dropped-type tokens 391 load 115s work 16s
+     9 prefix
+     4 expand: #:# don't know how to synthesize implicit argument `X`
+  Layout ?m.# ?m.#
+context:
+     1 expand: changed Place.fin.noConfusion OLD [['K', #, [], 'Type u_#'], ['inst', #, [#], 'Fie
+     1 expand: changed FinPlace.resPrime_comap OLD [['K', #, [], 'Type u_#'], ['inst', #, [#], 'F
+     1 expand: changed Place.base_comap OLD [['K', #, [], 'Type u_#'], ['inst', #, [#], 'Field «K
+OAI/NumberTheory/Beal/Profile/RasterDensity.lean decls 348 ok 337 model-bad 0 tries 32 dropped-type tokens 461 load 147s work 5s
+     1 expand: changed RingHom.ofDesc OLD [['p', #, [], 'ℕ'], ['s', #, [], 'ℕ'], ['R', #, [], 'Ty
+     1 expand: changed Nat.wittW.map OLD [['p', #, [], 'ℕ'], ['s', #, [], 'ℕ'], ['R', #, [], 'Typ
+     1 expand: missing instFiniteX
+     1 expand: #:# Application type mismatch: The argument
+  i
+has type
+  «B»
+but is expected to 
+     1 expand: changed Slot.mk OLD [['K', #, [], 'Type'], ['inst', #, [#], 'Field «K»'], ['inst',
