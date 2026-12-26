@@ -22,3 +22,7 @@ AI/NumberTheory/Transcendence/Tensor/Diagonal/DiskBasic.lean round 1 errors 3 15
    !! scendence/Tensor/Diagonal/DiskBasic.lean Map.area_cons Not a definitional equality: the left-hand side (x :: a).mapArea is not definitionally equal to the right-hand side a.mapArea + x.wedge a.sum
     scendence/Tensor/Diagonal/DiskBasic.lean definitions taken back
 OAI/M86.lean round 0 errors 0 134s
+OAI/M147.lean round 0 errors 0 169s
+AI/NumberTheory/Transcendence/Tensor/Diagonal/DiskBasic.lean round 2 errors 0 136s
+OAI/M40.lean round 0 errors 1 155s
+   !! OAI/M40.lean Jobs.Faithful.tally Type mismatch: After simplification, term congrArg (Multiset.count r) (congrFun h (tag r)) has type Multiset.count r ({ toFun := fun s «k» => Multiset.filter (fun x => tag x = «k») s, map_zero' := ⋯ } x (tag r)) = Multiset.count r ({ toFun := fun s «k» => Mult

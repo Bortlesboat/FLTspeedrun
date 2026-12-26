@@ -1587,7 +1587,7 @@ theorem _root_.Jobs.Faithful.tally [Finite Job] [Finite.Each State] {«R»} [Add
   simp [h.grouped, not_exists.mp hk] at hs
   exact absurd hs.symm <| h.ne j s
   let «C» («p» : {«p» // outer «p»}) := {c // inner p.val c}
-  let pack (x : Σ «p», «C» «p») : {m // _} :=
+  let pack (x : Σ «p», «C» «p») : {m // valid m} :=
     mk _ test _ G distinct _ x.1.property _ |>.mpr mk x.1.property x.2.property
   apply finsum_comp_equiv G Equiv.ofBijective pack (by
     constructor
@@ -1595,9 +1595,9 @@ theorem _root_.Jobs.Faithful.tally [Finite Job] [Finite.Each State] {«R»} [Add
     have := distinct _ p.property
     have : «p» = q
     ext
-    rw [auxLemma' this , auxLemma' By.grind , Subtype.mk.inj e]
+    rw [auxLemma' this c.val, auxLemma' G distinct _ q.property d.val, Subtype.mk.inj e]
     subst q
-    apply congrArg
+    apply congrArg _
     refine Subtype.ext <| funext ν j h.inj j.val J
     rw [← h.read this, ← h.read this, Subtype.mk.inj e]
     intro mk m hm
@@ -1610,24 +1610,26 @@ theorem _root_.Jobs.Faithful.tally [Finite Job] [Finite.Each State] {«R»} [Add
     let «p» := Finset.univ.filter ν j E s emit j s = tag.jobsFiber m F key j
     have hj (j : «p») := Finset.mem_filter.mp j.property |>.2
     choose c hc using hj
-    have := names i j he Subtype.ext <| P h.separates F c i F c j <| by
+    have this:= names i j he Subtype.ext <| P h.separates F c i F c j <| by
        rw [hc,hc,show key i.val = _ from he]
     use «p», this, c, auxLemma J
     funext «k»
     by_cases hk : ∃ i : «p», key i.val = «k»
     obtain ⟨i,rfl⟩ := hk
-    exact h.read this .. R By.tauto
+    exact h.read this .. R hc i
     simp [h.grouped, not_exists.mp hk]
+    symm
     by_contra hm'
     obtain ⟨j,rfl,hj'⟩ := localize m hm «k» hm'
     apply hk
-    use mk j by grind
+    use mk j by simp [«p»,hj']
     have := test «p» this c hm
     exact .intro ⟨.«mk» «p» this.1,c,this.2⟩ rfl) |>.symm.trans
   let := Fintype.ofFinite Job
   let (j : Job) := Fintype.ofFinite <| State j
-  simp [finsum_eq_sum_of_fintype]
-  apply Fintype.sum_sigma
+  simp only [finsum_eq_sum_of_fintype]
+  rw [Fintype.sum_sigma]
+  rfl
 end
 @[ext] structure _root_.Nat.Capsule (Key Packet : Type*) bound where
   key : Key
