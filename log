@@ -10,3 +10,5 @@ names 107 usable 56 simp commands 38 332s
 studied 3094s {'tests': 615, 'ms': 5569443} removable 87 harm 65
 round 0 places 6 names 38 net 75 failing 1 [(['Cone.PriceModel.Scene.Good.gain'], ['Cone.Fam.tmul', 'Cone.PriceModel.Leg.place_sum', 'Finset.prod_pow_eq_pow_sum'])] 4124s
 round 1 places 5 names 40 net 77 failing 0 [] 4138s
+compile 0 tokens 14887 -> 14810 77 errors 0 69s []
+OAI/M178.lean SS OK saved 77 of 14887 4208s
