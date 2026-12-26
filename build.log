@@ -1333,3 +1333,4 @@ Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus fa
 warning: OAI/NumberTheory/Beal/Profile/RasterDensity.lean:2393:69: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
 
 Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+✔ [8951/8991] Built OAI.NumberTheory.Beal.Angle.Small (25s)
