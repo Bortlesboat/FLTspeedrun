@@ -84,3 +84,7 @@ OAI/NumberTheory/Beal/JetBounds/Aligned.lean round 2 errors 0 93s
 OAI/NumberTheory/Beal/Cone/PriceModel.lean round 0 errors 0 38s
 OAI/NumberTheory/Beal/Profile/ProductBinary.lean round 0 errors 0 79s
 OAI/M237.lean round 0 errors 0 99s
+OAI/NumberTheory/Beal/SpectralBound/Inequality.lean round 0 errors 0 127s
+OAI/M83.lean round 0 errors 0 29s
+OAI/M246.lean round 0 errors 0 62s
+OAI/M248.lean round 0 errors 0 98s
