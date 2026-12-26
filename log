@@ -50,3 +50,5 @@ OAI/M205.lean merge 0 tokens 13716 -> 13553 (163) errors 3 changed 0 bad 1 other
      1388 expected '*' or checkColGt
      1189 unsolved goals case right K : Type inst✝³ : NFld «K» inst✝² : Profiles inst✝¹ : IsGalois ℚ «K» hzero : ∀ {n : ℕ}, 0 ≤ n hj2 : 1 ≤ 2 lo : Jets.Lower «K» s : Spectral.Input «K» v : FinPlace «K» A : ℝ hA
      1167 unsolved goals case refine_4 K : Type inst✝² : NFld «K» inst✝¹ : Profiles inst✝ : IsGalois ℚ «K» hzero : ∀ {n : ℕ}, 0 ≤ n hj2 : 1 ≤ 2 lo : Jets.Lower «K» ⊢ ∀ {v : FinPlace «K»} {κ : ℝ} {«L» : v.Scaled
+OAI/M205.lean merge 1 tokens 13716 -> 13619 (97) errors 0 changed 0 bad 0 other 0 91s
+OAI/M205.lean GD OK saved 97 of 13716 in 728s
