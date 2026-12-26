@@ -718,7 +718,9 @@ unsafe def main (args : List String) : IO Unit := do
     discard <| IO.asTask (prio := .dedicated) do
       let r ← try x tk onStart catch e => pure <| Json.mkObj [("ok", false), ("err", toJson #[toString e])]
       running.modify (·.erase id)
-      let r := if ← tk.isSet then Json.mkObj [("ok", false), ("ms", (← IO.monoMsNow) - t0), ("why", "time")] else r
+      let t1 ← IO.monoMsNow
+      let late ← tk.isSet
+      let r := if late then Json.mkObj [("ok", false), ("ms", t1 - t0), ("why", "time")] else r
       say (r.setObjVal! "id" id)
   let bg (id : Nat) (x : IO Json) : IO Unit := bgStop id 0 fun _ _ => x
   repeat
