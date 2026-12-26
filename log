@@ -35,3 +35,18 @@ but is expecte
 has type
   NumberField K✝
 of sor
+OAI/NumberTheory/Transcendence/Tensor/WireGeometry/Crossing.lean decls 10 ok 10 model-bad 0 tries 4 dropped-type tokens 12 load 102s work 0s
+OAI/NumberTheory/Beal/JetBounds/Aligned.lean decls 177 ok 164 model-bad 0 tries 2 dropped-type tokens 263 load 103s work 11s
+     8 prefix
+     2 expand: #:# Application type mismatch: The argument
+  «K»
+has type
+  NFld K✝
+of sort `Type
+     1 expand: changed Nat.Primes.Budget.Strip.On.area_eq OLD [['p', #, [], 'Nat.Primes'], ['b', 
+     1 expand: changed Jets.Over.Ix OLD [['K', #, [], 'Type'], ['inst', #, [#], 'NFld «K»'], ['',
+     1 expand: #:# Application type mismatch: The argument
+  s
+has type
+  «p».Branch «K»
+but is e
