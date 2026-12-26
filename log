@@ -66,3 +66,7 @@ OAI/M264.lean 70/74 commands 7069 -> 7022 (47) 2980s {'span': 24, 'header': 16, 
 OAI/M264.lean searched 74 of 74 commands: 7117 -> 7070 (47) in 2982s gain {'span': 24, 'header': 16, 'hint simpa': 7} undone {'hint grind': 2, 'span': 30, 'hint simpa': 1, 'proof': 6, 'close simp': 1}
     {'local': 64007, 'local ms': 8729743, 'search': 500, 'search ms': 2452403, 's closers': 4981, 'span ok': 295, 'span': 56455, 's spans': 1366, 's proofs': 1230, 's drop': 180, 'span full no': 150, 'tclose': 6149, 'tclose ms': 2059898, 'item unusable': 37, 'proof hit': 14, 'time': 5, 'full': 18609, 'full ms': 1926424, 's header': 615, 'undone': 40, 'header unusable': 3}
 OAI/M264.lean part 0 of 2 finished
+OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Envelope/Close.lean: loaded in 58s, 201 commands, errors 23
+OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Envelope/Close.lean searched 0 of 0 commands: 0 -> 0 (0) in 58s gain {} undone {}
+    {}
+OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Envelope/Close.lean part 0 of 1 finished
