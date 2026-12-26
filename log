@@ -31,3 +31,6 @@ files changed  64 files changed, 16757 insertions(+), 18034 deletions(-) tokens 
 513s ⚠ [8954/8986] Built OAI.M41 (95s)
 528s ⚠ [8955/8986] Built OAI.NumberTheory.Transcendence.Tensor.Diagonal.SeparatorConstruction (42s)
 533s ⚠ [8956/8986] Built OAI.NumberTheory.Transcendence.Tensor.Diagonal.DiskRouting (116s)
+576s ⚠ [8957/8986] Built OAI.M246 (47s)
+579s ⚠ [8958/8986] Built OAI.M178 (190s)
+579s ⚠ [8959/8986] Built OAI.NumberTheory.Beal.Jets.WittScale (66s)
