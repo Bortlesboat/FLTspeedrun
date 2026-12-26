@@ -57,3 +57,8 @@ OAI/M147.lean memory 5.5 free 9.2 hung 0 at 5365s
 OAI/M147.lean memory 5.6 free 9.2 hung 0 at 5485s
 OAI/M147.lean memory 5.6 free 9.2 hung 0 at 5605s
 OAI/M147.lean memory 5.6 free 9.2 hung 0 at 5725s
+OAI/M147.lean searched 83 of 83 commands: 9275 -> 9175 (100) in 5772s gain {'close simp_all': 3, 'proof': 15, 'span': 25, 'this': 1, 'hint grind': 1, 'header proof': 3, 'hint exact': 6, 'header': 46} undone {'span': 7, 'drop step': 2, 'close simp': 3, 'hint simpa': 1, 'proof': 6, 'close simp_all': 1, 'hint grind': 1}
+    {'local': 86915, 'local ms': 9245197, 'search': 724, 'search ms': 3026305, 'time': 13, 's closers': 7586, 'span ok': 244, 'span': 84270, 's spans': 944, 'tclose': 9911, 'tclose ms': 2170594, 's proofs': 1124, 's drop': 211, 'span full no': 122, 'full': 32895, 'full ms': 9361281, 's header': 2384, 'proof hit': 52, 'undone': 21, 'search hit': 1, 'item unusable': 18}
+OAI/M147.lean part 0 of 2 finished
+OAI/NumberTheory/Beal/Sensor/Trajectory.lean: loaded in 19s, 192 commands, errors 0
+OAI/NumberTheory/Beal/Sensor/Trajectory.lean memory 2.7 free 12.4 hung 0 at 23s
