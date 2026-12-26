@@ -2,3 +2,4 @@ pkill: killing pid 1074 failed: Operation not permitted
 pkill: killing pid 1440 failed: Operation not permitted
 OAI/NumberTheory/Beal/Cyclic/Bridge.lean: loaded in 47s, 3 commands, errors 0
 OAI/NumberTheory/Beal/Cyclic/Bridge.lean memory 2.2 free 12.7 hung 0 at 51s
+OAI/NumberTheory/Beal/Cyclic/Bridge.lean memory 4.6 free 10.3 hung 0 at 171s
