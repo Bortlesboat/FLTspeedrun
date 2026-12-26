@@ -1,4 +1,7 @@
 pkill: killing pid 864 failed: Operation not permitted
 pkill: killing pid 1248 failed: Operation not permitted
-OAI/M203.lean loaded 28s
-OAI/M203.lean commands 12 places 27 worked 7 in 56s {'sites': 27, 'done': 7}
+               total        used        free      shared  buff/cache   available
+Mem:              15           0           7           0           7          14
+Swap:              2           0           2
+kept a copy 2 s
+files changed  56 files changed, 7200 insertions(+), 7917 deletions(-) tokens 549155 -> 543625 5530
