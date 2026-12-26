@@ -1847,3 +1847,26 @@ Hint: The binding can be removed (if unused) or named `_` (if used implicitly). 
   [apply] _ω
 
 Note: This linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [8965/8991] Built OAI.NumberTheory.Beal.ScaledModel.ProfileClosure (22s)
+warning: OAI/NumberTheory/Beal/ScaledModel/ProfileClosure.lean:30:0: Definition `FinPlace.ScaledModel.RealizesProfile.mono` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/NumberTheory/Beal/ScaledModel/ProfileClosure.lean:50:0: Definition `FinPlace.ScaledModel.RealizesProfile.smul` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+⚠ [8966/8991] Built OAI.NumberTheory.Beal.SectorTap.Tile (32s)
+warning: OAI/NumberTheory/Beal/SectorTap/Tile.lean:78:0: Definition `Module.Basis.exists_bound` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/NumberTheory/Beal/SectorTap/Tile.lean:128:53: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+⚠ [8967/8991] Built OAI.NumberTheory.Beal.Degree.ExposedDeterminant (32s)
+warning: OAI/NumberTheory/Beal/Degree/ExposedDeterminant.lean:29:0: Definition `Nat.Primes.Trial.pos` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/NumberTheory/Beal/Degree/ExposedDeterminant.lean:191:31: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+⚠ [8968/8991] Built OAI.NumberTheory.Beal.SectorTap.Sweep (22s)
+warning: OAI/NumberTheory/Beal/SectorTap/Sweep.lean:285:0: Definition `Cone.Env.Win.glob_typed` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
