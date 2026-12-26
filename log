@@ -1,4 +1,4 @@
-
-real	0m5.401s
-user	0m5.699s
-sys	0m1.437s
+pkill: killing pid 874 failed: Operation not permitted
+pkill: killing pid 1204 failed: Operation not permitted
+FLT/Terms.lean: loaded in 10s, 350 commands, errors 0
+FLT/Terms.lean memory 2.2 free 12.9 hung 0 at 14s
