@@ -57,3 +57,5 @@ OAI/M83.lean 100/186 commands 4925 -> 4788 (137) 1306s {'close norm_cast': 2, 's
 OAI/M83.lean 110/186 commands 5159 -> 5016 (143) 1335s {'close norm_cast': 2, 'span': 7, 'proof': 6, 'header': 88, 'this': 1, 'hint simp_all': 18, 'header proof': 18, 'hint grind': 1, 'hint exact': 1, 'hint simpa': 1}
 OAI/M83.lean 120/186 commands 5356 -> 5203 (153) 1345s {'close norm_cast': 2, 'span': 7, 'proof': 6, 'header': 97, 'this': 1, 'hint simp_all': 18, 'header proof': 19, 'hint grind': 1, 'hint exact': 1, 'hint simpa': 1}
 OAI/M83.lean memory 5.4 free 9.1 hung 0 at 1346s
+OAI/M83.lean 130/186 commands 5561 -> 5403 (158) 1366s {'close norm_cast': 2, 'span': 7, 'proof': 6, 'header': 102, 'this': 1, 'hint simp_all': 18, 'header proof': 19, 'hint grind': 1, 'hint exact': 1, 'hint simpa': 1}
+OAI/M83.lean 140/186 commands 5732 -> 5572 (160) 1375s {'close norm_cast': 2, 'span': 7, 'proof': 6, 'header': 104, 'this': 1, 'hint simp_all': 18, 'header proof': 19, 'hint grind': 1, 'hint exact': 1, 'hint simpa': 1}
