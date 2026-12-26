@@ -3523,8 +3523,10 @@ theorem _root_.Separator.Fast.meso : Nonempty <|
       Codec.fast_port |>.prod <| this.prod this).mono
   simp
   exact By.bound
-  refine  ⟨LE.le.separatorScheme s₁.mesoNames _ _ By.bound By.bounds
-      (By.bounds : 1025 ^ t *
+  refine  ⟨LE.le.separatorScheme s₁.mesoNames _ _ By.bound By.bound
+      (By.bounds (h' := by
+          have := s₁.T_pos
+          omega) |>.trans_eq (s₁.B_eq _).symm : 1025 ^ t *
     u M F s₁.B J G 10 902 4 ≤ s₁.mesoSize), _, this.mono <| By.bound, J, J⟩
   exact Codec.easyId Res Nat.fastAlphabet |>.fst.apply _
   let src := s₁.mesoNames.fastInput t |>.env.src

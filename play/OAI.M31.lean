@@ -1,6 +1,7 @@
 import BoundOld
 import OAI.M40
 set_option exponentiation.threshold 6000
+set_option maxHeartbeats 400000
 noncomputable section
 variable (site : ℕ)
 section
