@@ -1,8 +1,4 @@
-
-real	0m3.550s
-user	0m2.758s
-sys	0m1.111s
-== OAI.M278.lean
-real	0m28.550s
-user	0m45.467s
-sys	0m1.595s
+pkill: killing pid 874 failed: Operation not permitted
+pkill: killing pid 1204 failed: Operation not permitted
+OAI/NumberTheory/Beal/Jets/WittScale.lean: loaded in 33s, 595 commands, errors 1
+OAI/NumberTheory/Beal/Jets/WittScale.lean memory 2.9 free 12.2 hung 0 at 37s
