@@ -58,3 +58,6 @@ OAI/NumberTheory/Transcendence/Tensor/WireGeometry/Comparison.lean merge 0 token
      443 expected '*' or checkColGt
 OAI/NumberTheory/Transcendence/Tensor/WireGeometry/Comparison.lean merge 1 tokens 11195 -> 11138 (57) errors 0 changed 0 bad 0 other 0 28s
 OAI/NumberTheory/Transcendence/Tensor/WireGeometry/Comparison.lean GD OK saved 57 of 11195 in 268s
+OAI/NumberTheory/Beal/Segre/Thermal.lean: loaded in 31s, 26 commands, errors 0
+OAI/NumberTheory/Beal/Segre/Thermal.lean 10/15 commands 341 -> 341 (0) 31s {}
+OAI/NumberTheory/Beal/Segre/Thermal.lean memory 2.3 free 12.6 hung 0 at 35s
