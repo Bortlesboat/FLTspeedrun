@@ -1,2 +1,9 @@
 pkill: killing pid 1074 failed: Operation not permitted
 pkill: killing pid 1440 failed: Operation not permitted
+OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Arch.lean: loaded in 39s, 799 commands, errors 24
+OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Arch.lean memory 2.3 free 12.8 hung 0 at 43s
+OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Arch.lean 10/533 commands 1925 -> 1904 (21) 58s {'pattern let': 10, 'pattern obtain': 4, 'fold typed': 7}
+OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Arch.lean 20/533 commands 2890 -> 2854 (36) 65s {'pattern let': 32, 'pattern obtain': 4, 'fold typed': 7, 'fold plain': 4}
+OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Arch.lean 30/533 commands 3793 -> 3737 (56) 70s {'pattern let': 41, 'pattern obtain': 4, 'fold typed': 7, 'fold plain': 4}
+OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Arch.lean 40/533 commands 4557 -> 4499 (58) 73s {'pattern let': 42, 'pattern obtain': 4, 'fold typed': 8, 'fold plain': 4}
+OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Arch.lean 50/533 commands 5310 -> 5226 (84) 77s {'pattern let': 64, 'pattern obtain': 4, 'fold typed': 8, 'fold plain': 4, 'join': 1, 'pattern intro': 3}
