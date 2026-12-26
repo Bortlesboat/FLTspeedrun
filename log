@@ -64,3 +64,8 @@ OAI/NumberTheory/Transcendence/Shared/SpectralBooks/Fermion.lean round 2 tokens 
      116 L1.0 theorem _root_.SpectralBooks.Fermion.truncatedIden :: <filter_upwards [h i j α β hi hij hab s,> Function expected at   h but this term has type   SpectralBooks.Fermion.LaurentCrossingIdentity  Note: Expected a function because this term is being applied to the argument   i
      96 L3 noncomputable def _root_.Nat.contractionPolynomial :: changed Nat.contractionPolynomial OLD ()N ()f ()g NEW {}N ()f ()g WHY arg 0 Nat || LEFT [Nat, SpectralBooks.Fermion.FieldLabel, SpectralBooks.Fermion.FieldLabel]
      98 L3 def _root_.Nat.annihilationField f :=   ∑ r : N.Fi :: changed Nat.annihilationField OLD ()N ()f NEW {}N ()f WHY arg 0 Nat || LEFT [Nat, SpectralBooks.Fermion.FieldLabel]
+OAI/M74.lean round 3 tokens 2793 -> 2784 (9) errors 17 changed 1 bad 1 lines 1 12s {'ok': 4, 'kept': 2, 'lines joined': 1}
+     line 11 <] [Finite «X»] {«W» v} («p» : Function.Price> typeclass instance problem is stuck   Field ?m.11  Note: Lean will not try to resolve this typeclass instance pro
+     12 L0.5 set_option maxHeartbeats 800000 in theorem _root_. :: <ween («L» : Layout ..) («T» : «X» → «K») (a : «M» → «S») b z> Unknown identifier `«X»`  Note: It is not possible to treat `«X»` as an implicitly bound variable here because the `autoImplicit` option is set to `false`.
+OAI/M203.lean round 0 tokens 6121 -> 6062 (59) errors 0 changed 0 bad 0 lines 0 48s {'kept': 7, 'ok': 39, 'sections dropped': 3, 'types dropped': 1, 'merged': 11, 'from headers': 10, 'shared names': 2, 'lines joined': 8, 'name lost': 1, 'swapped local names': 1}
+OAI/M203.lean OK saved 59 of 6121 after 1 rounds 49s
