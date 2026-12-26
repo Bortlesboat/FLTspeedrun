@@ -40,3 +40,4 @@ OAI/NumberTheory/Beal/Jets/WittScale.lean DEAD 0 of 4 out, saved 0 in 702s
     5 out: unsolved goals p s : ℕ R : Type u_1 S : Type u_2 inst✝⁴ : Fact (Nat.Prime «p») inst✝³ : CommRing «R» inst✝² : CommRing «S» F : Type u_3 inst
     3 out: unsolved goals p s : ℕ R : Type u_1 S : Type u_2 inst✝⁴ : Fact (Nat.Prime «p») inst✝³ : CommRing «R» inst✝² : CommRing «S» F : Type u_3 inst
     4 out: `simp` made no progress
+    3 out: `simp` made no progress
