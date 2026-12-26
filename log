@@ -50,3 +50,4 @@ OAI/M226.lean memory 5.3 free 9.4 hung 0 at 919s
 OAI/M226.lean memory 5.3 free 9.5 hung 0 at 1039s
 STUCK local '    exact receipt _ ( .«mk» _ hx z) TensorPrice.Obj.Res.refl _'
 OAI/M226.lean memory 5.3 free 9.5 hung 1 at 1159s
+OAI/M226.lean memory 5.3 free 9.4 hung 1 at 1279s
