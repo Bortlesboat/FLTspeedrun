@@ -7,3 +7,4 @@ OAI/M147.lean fine without 19 87s
 OAI/M203.lean fine without 17 35s
 OAI/M208.lean fine without 18 37s
 OAI/M205.lean fine without 17 91s
+OAI/M176.lean needs WindowPrice.TapList.read_zero
