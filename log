@@ -2,3 +2,4 @@ pkill: killing pid 869 failed: Operation not permitted
 pkill: killing pid 1183 failed: Operation not permitted
 OAI/NumberTheory/Transcendence/Tensor/Diagonal/SoupFast.lean loaded 38s
 OAI/NumberTheory/Transcendence/Tensor/Diagonal/SoupFast.lean commands 31 places 63 worked 27 in 104s {'sites': 63, 'done': 27}
+OAI/M86.lean loaded 37s
