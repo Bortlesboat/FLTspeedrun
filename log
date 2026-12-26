@@ -29,3 +29,5 @@ OAI/M93.lean: loaded in 50s, 759 commands, errors 0
 OAI/M93.lean known commands 495
 OAI/M93.lean memory 2.4 free 12.8 hung 0 at 165s
 OAI/M93.lean 460/499 commands 22190 -> 21982 (208) 59s {'pattern let': 15}
+OAI/M93.lean searched 499 of 499 commands: 23322 -> 23073 (249) in 77s gain {'pattern let': 32, 'fold typed': 20, 'pattern obtain': 3} undone {}
+    {'local': 148, 'local ms': 49646, 'try join': 13, 'try pattern let': 74, 'hit pattern let': 10, 'try unused have': 9, 'try pattern obtain': 16, 'full': 8, 'full ms': 9855, 'try have small': 1, 'no paths': 1, 'try fold typed': 16, 'hit fold typed': 4, 'hit pattern obtain': 1}
