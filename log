@@ -23,3 +23,4 @@ OAI/M86.lean 60/75 commands 3659 -> 3654 (5) 475s {'deep simp': 3, 'deep convert
 OAI/M86.lean 70/75 commands 3795 -> 3790 (5) 475s {'deep simp': 3, 'deep convert': 2}
 HIT 6 -> 4 29ms Tensor.bits_eq :: simp [bits] <= rw [bits, Nat.card_eq_fintype_card]
 OAI/M86.lean memory 2.3 free 12.8 hung 0 at 529s
+OAI/M86.lean memory 2.3 free 12.8 hung 0 at 649s
