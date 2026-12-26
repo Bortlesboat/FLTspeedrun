@@ -63,13 +63,13 @@ def _root_.Function.fermionSplit (H «E» : ℕ) s : SpectralBooks.Fermion.Facto
 def _root_.SpectralBooks.Fermion.Factors.rowMap [Fintype I₁] : μ → Matrix I₁ I₁ ℤ → μ :=
     μ «F» «B» ⟨names i α «k» S l «B» i l * F.plusLeft l α «k»,
         F.plusRight, names i β «k» S l «B» i l * F.minusLeft l β «k», F.minusRight⟩
-def _root_.Finset.stateMinor :=
+noncomputable def _root_.Finset.stateMinor :=
   if h : J.card = I₂.card then
     (Matrix.of μ i j f₁ G I₂.orderEmbOfFin rfl i <| J.orderEmbOfFin h j).det
   else 0
-def _root_.Finset.pascalMinor := Finset.stateMinor μ «B» j «B».choose j
+noncomputable def _root_.Finset.pascalMinor := Finset.stateMinor μ «B» j «B».choose j
 def _root_.Finset.pairingSign := ν ^ B F I₂.card.choose 2 L i I₂ i
-def _root_.Finset.pairing := I₂.pairingSign * I₂.stateMinor (μ i j i+j |>.choose i)
+noncomputable def _root_.Finset.pairing := I₂.pairingSign * I₂.stateMinor (μ i j i+j |>.choose i)
     «J»
 @[simp] theorem _root_.SpectralBooks.Fermion.pascalMinor_self : G names Finset.pascalMinor I₂ := by
   rw [Finset.pascalMinor, Finset.stateMinor, dite_eq_left rfl, Matrix.det_of_isLowerTriangular]
@@ -77,7 +77,7 @@ def _root_.Finset.pairing := I₂.pairingSign * I₂.stateMinor (μ i j i+j |>.c
   intro i j hij
   change i < j at hij
   simp [Nat.choose_eq_zero_of_lt <| I₂.orderEmbOfFin rfl |>.strictMono hij]
-def _root_.Nat.pascalMatrix : Matrix H.fermionLabel F Nat.fermionLabel H ℤ :=
+noncomputable def _root_.Nat.pascalMatrix : Matrix H.fermionLabel F Nat.fermionLabel H ℤ :=
   Matrix.of μ i j i.val.pascalMinor j.val
 theorem _root_.Nat.pairing_left_inverse : ∃ A : Matrix H.fermionLabel H.fermionLabel ℤ, G M A p
     Matrix.of fun i j : Nat.fermionLabel H ↦ i.val.pairing j.val := by
@@ -173,13 +173,14 @@ def _root_.Finset.wedgeSign := ν ^ V S.filter (· < H) card
 def _root_.Nat.negativeChoose := ν ^ «E» * (H + «E» |>.choose «E» : ℤ)
 def _root_.SpectralBooks.Fermion.State.amplitude : List ℕ →
     SpectralBooks.Fermion.State → FnZ SpectralBooks.Fermion.State
-  | [], α, β => 1
+  | [], α, β => W α β 1
   | j :: l, α, β =>
-      ∑ r ∈ α, State.amplitude l F α.erase r β
+      ∑ r ∈ α, r.choose j * α.wedgeSign r * State.amplitude l F α.erase r β + ν ^ l.length * ∑ r ∈
+          β, r.negativeChoose j * β.wedgeSign r * State.amplitude l α F β.erase r
 variable (α β₁ : SpectralBooks.Fermion.State)
 def _root_.SpectralBooks.Fermion.State.blockMode :=
   W C C α.fermionWeight β₁.fermionWeight «S».fermionWeight M 2 b G α.amplitude «S».sort β₁
-def _root_.SpectralBooks.Fermion.State.truncatedRhs β s (N : ℕ) :=
+noncomputable def _root_.SpectralBooks.Fermion.State.truncatedRhs β s (N : ℕ) :=
   let := «S».fermionWeight.fermionOrder α.fermionWeight
   ∑ a ∈ range u this, this.multiplier a * (∑ «k» ∈ N.range.powerset, «S».blockMode B C C J M s 1
       this
@@ -228,10 +229,11 @@ def _root_.Nat.annihilationCoeff := LaurentPolynomial.C F r.negativeChoose f.2 *
     p f.1.fieldExponent fee L r - f.2
 def _root_.Finset.mixedNormal : List SpectralBooks.Fermion.FieldLabel → SpectralBooks.Fermion.State
     → SpectralBooks.Fermion.State → LaurentPolynomial ℤ
-  | [], α, β => 1
+  | [], α, β => W α β 1
   | f :: l, α, β =>
-    ∑ r ∈ α, Finset.mixedNormal l F
-        α.erase r β
+    ∑ r ∈ α, r.creationCoeff f * LaurentPolynomial.C F α.wedgeSign r * Finset.mixedNormal l F
+        α.erase r β + ν ^ l.length * ∑ r ∈ β, r.annihilationCoeff f * LaurentPolynomial.C F
+            β.wedgeSign r * Finset.mixedNormal l α F β.erase r
 def _root_.List.listWeight (l : List ℕ) := l.map (u ν ·) |>.sum
 theorem _root_.SpectralBooks.Fermion.listWeight_sort : «S».sort.listWeight =
     Finset.fermionWeight «S» := by
@@ -276,8 +278,8 @@ variable {α «k» «E» : Type*} [CommRing «k»] [Ring «E»] [Algebra «k» �
 local notation "k" => List α
 def _root_.Function.fermionNormal «k» [CommRing «k»] [Algebra «k» «E»] («C» A : α → «E») : k → «E»
   | [] => 1
-  | f :: r =>
-      Function.fermionNormal «k» «C» A r
+  | f :: r => «C» f * Function.fermionNormal «k» «C» A r + (ν : «k») ^ r.length •
+      (Function.fermionNormal «k» «C» A r * A f)
 local notation "J" "K" => «C».fermionNormal «k» A
 def _root_.Function.contractions (r : k) :=
   ∑ j : r.length.Fin, (J M 1 ^ j.val * κ x r[j.val]) • J K F r.eraseIdx j.val
@@ -295,7 +297,7 @@ theorem _root_.SpectralBooks.Fermion.contractions_cons f r : «C».contractions 
   simp_all [pow_succ,  smul_smul, mul_comm]
 def _root_.List.Matching : k → k → Type
   | [], _ => Unit
-  | _ :: l, r => Σ j : r.length.Fin, List.Matching l <| r.eraseIdx j.val
+  | _ :: l, r => List.Matching l r ⊕ Σ j : r.length.Fin, List.Matching l <| r.eraseIdx j.val
 instance _root_.SpectralBooks.Fermion.matchingFintype : (l r : k) → Fintype <| List.Matching l r
   | [], _ => inferInstanceAs F Fintype Unit
   | _ :: l, r => by
@@ -473,7 +475,7 @@ theorem _root_.Fin.annihilation_mul_creation s :
   change Fin.creation .. = _
   grind [SpectralBooks.Fermion.creation_apply, Subtype.ext_iff, Nat.FockState.insert,
       Nat.FockState.erase, Membership.mem.wedgeSign_erase]
-def _root_.Nat.contractionPolynomial f g :=
+noncomputable def _root_.Nat.contractionPolynomial f g :=
   ∑ r : H.Fin, r.val.annihilationCoeff f * r.val.creationCoeff g
 def _root_.Nat.creationField f :=
   ∑ r : H.Fin, r.val.creationCoeff f • r.creation F LaurentPolynomial ℤ
@@ -496,7 +498,7 @@ def _root_.Bool.poleEmbed («P» : Polynomial ℤ) :=
   if rev then LaurentPolynomial.C (ν ^ «k») * (LaurentPolynomial.T L «k» * LaurentPolynomial.invert
       P.toLaurent) else P.toLaurent
 local notation "E" => LaurentPolynomial ℤ
-def _root_.Bool.PoleApprox c («p» : ℕ → E) := ∃ «P» : ℕ → _, (Q N «p» N = rev.poleEmbed
+def _root_.Bool.PoleApprox c («p» : ℕ → E) := ∃ «P» : ℕ → Polynomial ℤ, (Q N «p» N = rev.poleEmbed
   «k» F «P» N) ∧ Q n tail N Filter.atTop V «P» N coeff n = c * Int.forwardKernel «k» n
 theorem _root_.Bool.constant c : Bool.PoleApprox rev 0 c k LaurentPolynomial.C c := by
   refine receipt (Polynomial.C c) J ν n Filter.Eventually.of_forall ν N J

@@ -102,3 +102,17 @@ NumberTheory/Transcendence/Shared/SpectralBooks/Fermion.lean round 0 errors 12 5
 OAI/M203.lean round 0 errors 0 60s
 OAI/M274.lean round 0 errors 0 60s
 OAI/NumberTheory/Beal/Sensor/Trajectory.lean round 0 errors 0 20s
+OAI/NumberTheory/Beal/WindowPrice/Recession.lean round 0 errors 0 35s
+NumberTheory/Transcendence/Tensor/WireGeometry/Crossing.lean round 0 errors 0 108s
+NumberTheory/Transcendence/Shared/SpectralBooks/Fermion.lean round 1 errors 12 57s
+   !! ndence/Shared/SpectralBooks/Fermion.lean SpectralBooks.Fermion.mixedNormal_coeff too many variable names provided
+   !! ndence/Shared/SpectralBooks/Fermion.lean SpectralBooks.Fermion.contractions_cons unsolved goals case e_f α : Type u_1 k : Type u_2 E : Type u_3 inst✝² : CommRing «k» inst✝¹ : Ring «E» inst✝ : Algebra «k» «E» C A : α → «E» κ : α → α → «k» x f : α r : k j : Fin r.length this✝ : (r.eraseIdx ↑j).length + 1 = r.length this : (-1) ^ r.length = -
+   !! ndence/Shared/SpectralBooks/Fermion.lean SpectralBooks.Fermion.matchingFintype failed to synthesize Fintype (?m.38 ⊕ ?m.39) Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+   !! ndence/Shared/SpectralBooks/Fermion.lean List.Matching.residual Unknown constant `Sigma.inl` Note: Inferred this name from the expected resulting type of `.inl`: (x :: ?m.13).Matching ?m.14
+   !! ndence/Shared/SpectralBooks/Fermion.lean List.Matching.weight Unknown constant `Sigma.inl` Note: Inferred this name from the expected resulting type of `.inl`: (?m.14 :: ?m.15).Matching ?m.16
+   !! ndence/Shared/SpectralBooks/Fermion.lean SpectralBooks.Fermion.wickSum_cons typeclass instance problem is stuck AddCommMonoid ?m.109 Note: Lean will not try to resolve this typeclass instance problem because the type argument to `AddCommMonoid` is a metavariable. This argument must be fully determined before Lean will try to resolve t
+   !! ndence/Shared/SpectralBooks/Fermion.lean SpectralBooks.Fermion.mul_normal unsolved goals case cons.inl α : Type u_1 k : Type u_2 E : Type u_3 inst✝² : CommRing «k» inst✝¹ : Ring «E» inst✝ : Algebra «k» «E» C A : α → «E» κ : α → α → «k» x : α a : «E» d : α → «k» hc : ∀ (y : α), a * «C» y + «C» y * a = (algebraMap «k» «E») (κ x y - d 
+   !! ndence/Shared/SpectralBooks/Fermion.lean SpectralBooks.Fermion.normal_mul_normal typeclass instance problem is stuck Algebra ?m.117 «E» Note: Lean will not try to resolve this typeclass instance problem because the first and third type arguments to `Algebra` contain metavariables. These arguments must be fully determined before Lean will t
+   !! ndence/Shared/SpectralBooks/Fermion.lean SpectralBooks.Fermion.wickSum_reverse 'change' tactic failed, pattern ∑ x, 1 • Function.fermionNormal «k» «C» A r = ?m.128 is not definitionally equal to target Function.wickSum (fun x y => -κ y x) (Function.fermionNormal «k» «C» A) [] r = (-1) ^ ([].length * r.length) • (Function.fermionNormal «k
+   !! ndence/Shared/SpectralBooks/Fermion.lean SpectralBooks.Fermion.normal_matrix_apply too many variable names provided
+    ndence/Shared/SpectralBooks/Fermion.lean definitions taken back
