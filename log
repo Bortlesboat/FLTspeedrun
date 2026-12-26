@@ -1,26 +1,12 @@
 pkill: killing pid 1061 failed: Operation not permitted
 pkill: killing pid 1385 failed: Operation not permitted
-files changed  12 files changed, 1021 insertions(+), 1425 deletions(-) tokens 572162 -> 567383 4779
-8s warning: OAI/NumberTheory/Beal/WindowPrice/Recession.lean:75:4: Overlapping instance parameters in `Cone.Env.Mux.Schedule.error`:
-8s 
-8s ⚠️ There are 2 `[Fintype «J»]` instances; one is sufficient.
-8s ⚠️ There are 2 `[Fintype D]` instances; one is sufficient.
-8s 
-8s Note: This linter can be disabled with `set_option linter.overlappingInstances false`
-8s warning: OAI/NumberTheory/Beal/WindowPrice/Recession.lean:91:4: Overlapping instance parameters in `Cone.Env.Mux.Schedule.Run.raw`:
-8s 
-8s ⚠️ There are 2 `[Fintype «J»]` instances; one is sufficient.
-8s ⚠️ There are 2 `[Fintype D]` instances; one is sufficient.
-8s 
-8s Note: This linter can be disabled with `set_option linter.overlappingInstances false`
-8s warning: OAI/NumberTheory/Beal/WindowPrice/Recession.lean:93:4: Overlapping instance parameters in `Cone.Env.Mux.Schedule.Run.protocol`:
-8s 
-91s ⚠ [8976/8983] Built OAI.M147 (83s)
-91s ⚠ [8977/8983] Built OAI.M31 (83s)
-152s ⚠ [8978/8983] Built OAI.M274 (60s)
-185s ⚠ [8979/8983] Built OAI.M149 (93s)
-189s ⚠ [8980/8983] Built OAI.M278 (97s)
-222s ⚠ [8981/8983] Built OAI.M264 (130s)
-275s ⚠ [8982/8983] Built OAI.NumberTheory.Beal.SpectralBound.Inequality (52s)
-317s ⚠ [8983/8983] Built FLT (41s)
-BUILD OK 317 s
+FLT
+FLT.ilean
+FLT.ilean.hash
+FLT.olean
+FLT.olean.hash
+
+real	0m8.436s
+user	0m9.927s
+sys	0m1.682s
+OAI.M151.lean 0 errors real	0m16.997s
