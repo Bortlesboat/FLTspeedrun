@@ -44,3 +44,4 @@ lemmas in sight 212 switchable 212 commands 3 70s []
 OAI/NumberTheory/Transcendence/Tensor/Diagonal/DiskRouting.lean SD done 3 of 3 needs 7 with a stand-in 5 {'tests': 146} 1326s
 OAI/NumberTheory/Beal/SectorTap/Tile.lean loaded 30 s 37 commands, errors 0
 lemmas in sight 310 switchable 310 commands 7 31s []
+OAI/NumberTheory/Beal/SectorTap/Tile.lean SD done 7 of 7 needs 7 with a stand-in 1 {'tests': 111} 658s
