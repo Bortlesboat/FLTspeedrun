@@ -5,3 +5,21 @@ OAI/M86.lean round 0 errors 0 46s
 CHK DONE 46s taken back 0 not good []
 OAI/NumberTheory/Beal/Jets/WittScale.lean theorems 261 read 206 failed [] 83 s
 OAI/M147.lean theorems 80 read 54 failed [] 128 s
+OAI/NumberTheory/Transcendence/Tensor/WireGeometry/Comparison.lean theorems 62 read 45 failed [{'i': 95, 'fail': 'header [\'I₁\', "E\'", \'i\', \'inst\', \'m\', \'x\', \'v\', \'r\', \'b\'] ["E\'", \'inst\', \'m\'] Schanuel.Cube.boxPointNonempty'}] 78 s
+Traceback (most recent call last):
+  File "/mnt/w/cmd/tinfo2.py", line 84, in <module>
+    w = golf.Worker(rel, threads=4, path=os.path.abspath(src)); L = [c for c in w.cmds if c['proofs'] and not c['errs']]
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/w/cmd/golf.py", line 102, in __init__
+    assert self.info and self.info["op"] == "loaded", self.info
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: None
+OAI/M178.lean theorems 56 read 43 failed [] 224 s
+Traceback (most recent call last):
+  File "/mnt/w/cmd/tinfo2.py", line 84, in <module>
+    w = golf.Worker(rel, threads=4, path=os.path.abspath(src)); L = [c for c in w.cmds if c['proofs'] and not c['errs']]
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/w/cmd/golf.py", line 102, in __init__
+    assert self.info and self.info["op"] == "loaded", self.info
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: None
