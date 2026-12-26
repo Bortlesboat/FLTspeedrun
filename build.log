@@ -2451,3 +2451,4 @@ warning: OAI/NumberTheory/Beal/Degree/ExposedDeterminant.lean:29:0: Definition `
 
 Note: This linter can be disabled with `set_option linter.defProp false`
 warning: OAI/NumberTheory/Beal/Degree/ExposedDeterminant.lean:191:31: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+✔ [8979/8991] Built OAI.NumberTheory.Beal.WindowProtocol.Main (58s)
