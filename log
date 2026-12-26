@@ -74,3 +74,4 @@ OAI/M203.lean 10/46 commands 3622 -> 3560 (62) 2472s {'span': 25, 'proof': 9, 'c
 OAI/M203.lean memory 4.9 free 8.7 hung 0 at 2563s
 OAI/M203.lean memory 4.9 free 8.7 hung 0 at 2683s
 OAI/M203.lean memory 4.9 free 8.7 hung 0 at 2803s
+OAI/M203.lean 20/46 commands 4788 -> 4699 (89) 2893s {'span': 34, 'proof': 18, 'close ac_rfl': 12, 'header': 11, 'drop step': 2, 'close simpa': 6, 'hint exact': 2, 'close simp_all': 4}
