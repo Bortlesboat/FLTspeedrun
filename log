@@ -1,16 +1,5 @@
 pkill: killing pid 879 failed: Operation not permitted
 pkill: killing pid 1239 failed: Operation not permitted
-830s ⚠ [8990/8991] Built OAI.NumberTheory.Beal.SpectralBound.Inequality (40s)
-856s ✔ [8991/8991] Built FLT (25s)
-BUILD OK 856 s
-OAI/M93.lean: loaded in 48s, 759 commands, errors 0
-STUCK local '    let := .«mk» «X» this'
-STUCK local '    let «L».Tag := .«mk» «X» this'
-STUCK local '  exact Filter.Eventually.of_forall ν i .comap _ K add Cone.PriceModel.Body.Slide.refl _'
-STUCK local '  rw [(by\n    sorry : T.tap = fun a : T.tap.supp =>\n        .copy a.val J F T.tap.encode a)]'
-STUCK local '  let := .«mk» _ G c.ctx.att this F c.eval x «p»'
-STUCK local '  let «L».Chart := .«mk» _ G c.ctx.att this F c.eval x «p»'
-STUCK local '  let _ := .«mk» _ G c.ctx.att this F c.eval x «p»'
-STUCK local '  let d := .«mk» _ G c.ctx.att this F c.eval x «p»'
-STUCK local '  have h : _ = .copy 0 id'
-STUCK local '  have h : 0 Plane = .copy 0 id'
+3s warning: OAI/NumberTheory/Beal/WindowPrice/Recession.lean:93:4: Overlapping instance parameters in `Cone.Env.Mux.Schedule.Run.protocol`:
+3s 
+BUILD OK 3 s
