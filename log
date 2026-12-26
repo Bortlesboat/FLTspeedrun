@@ -52,3 +52,6 @@ OAI/M237.lean merge 0 tokens 8708 -> 8555 (153) errors 3 changed 0 bad 1 other 0
 OAI/M237.lean merge 1 tokens 8708 -> 8567 (141) errors 0 changed 0 bad 0 other 0 31s
 OAI/M237.lean GD OK saved 141 of 8708 in 571s
 OAI/NumberTheory/Transcendence/Shared/SpectralBooks/Fermion.lean: loaded in 30s, 128 commands, errors 0
+OAI/NumberTheory/Transcendence/Shared/SpectralBooks/Fermion.lean memory 2.2 free 12.6 hung 0 at 34s
+OAI/NumberTheory/Transcendence/Shared/SpectralBooks/Fermion.lean 10/98 commands 2366 -> 2360 (6) 60s {'fold typed': 5, 'this': 1, 'fold plain': 4}
+OAI/NumberTheory/Transcendence/Shared/SpectralBooks/Fermion.lean 20/98 commands 3492 -> 3479 (13) 72s {'fold typed': 5, 'this': 1, 'fold plain': 7}
