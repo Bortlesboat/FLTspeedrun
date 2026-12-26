@@ -28,3 +28,6 @@ OAI/NumberTheory/Transcendence/Tensor/Diagonal/SoupFast.lean DEAD 0 of 1 out, sa
     6 out: Invalid rewrite argument: The pattern to be substituted is a metavariable (`?m.108`) in this equality   ?m.108 = exp (log ?m.108)
     5 out: Invalid rewrite argument: The pattern to be substituted is a metavariable (`?m.108`) in this equality   ?m.108 = exp (log ?m.108)
     3 out: unsolved goals x : Map.Plane ⊢ [].mapArea = 0
+    8 out: cannot omit referenced section variable `inst✝²`
+    5 out: unsolved goals case false V₁ : Type M₁ : ℕ G : Map V₁ root : FnB V₁ p : V₁ → M₁.parentLabel h : «G».Valid root «p» v : V₁ this :   («G».env 
+    6 out: unsolved goals case inf K : Type u_1 inst✝³ : Field «K» inst✝² : NumberField «K» L : Type u_2 inst✝¹ : Field «L» inst✝ : NumberField «L» f :
