@@ -5,3 +5,5 @@ OAI/M86.lean memory 2.3 free 12.8 hung 0 at 48s
 OAI/M86.lean memory 2.3 free 12.7 hung 0 at 169s
 HIT 190 -> 3 70ms Cone.Costs.free_low :: apply Exists.choose ;   tauto <= let := V.finite_supp.fintype let g («p» : V.supp) x := V.encode x p.val choose t ht using fun «p» : V.supp => CompactIccSpace.isCompact_Icc.bddBelow_image V Con
 OAI/M86.lean memory 2.3 free 12.7 hung 0 at 289s
+OAI/M86.lean 10/75 commands 1508 -> 1508 (0) 364s {}
+HIT 55 -> 1 10ms TensorPrice.Price.scale :: tauto <= intro h use (c * «p» ·) constructor simp exact k h.mul_nonneg eK p.nonneg intro x y hx hy rw [p.mul hx hy, mul_add] exact ν g V p.res g mul_le_mul_of_nonneg_lef
