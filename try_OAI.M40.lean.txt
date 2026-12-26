@@ -1,35 +1,6 @@
 !! 1430 unexpected token ')'; expected 'by' or 'from'
 !! 1373 could not synthesize default value for parameter 'h' using tactics
-!! 1373 unsolved goals
-case left.h.h.h.h
-inst✝¹ : SparseGenus
-inst✝ : HasMeso
-compress : Diagonal.HasCompression
-this✝ :
-  ∃ «T»,
-    ∀ (s : OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale),
-      «T» ≤ s.T →
-        ∀ {A : Type} {b : FnN A} («S» : Function.Each Nat.Slab b),
-          (∀ (a : A), 0 < b a) →
-            (∀ (a : A), («S» a).Small (s.B PhaseA.p) (s.B 100)) → Nonempty (s.Compression PhaseA.z 100 «S»)
-s : OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale
-hs : this✝.choose ≤ s.T
-F : s.Host
-hf : «F».Fast
-a : s.arity.Slab
-hs₁ : a.Small ((s.arity + s.B (10 ^ 1200) + 6) ^ 4) (2 * s.B 50 + 16)
-hv : ∀ (x : FnB (Fin s.arity)), a.value x = ∑ᶠ (a : s.Invoc), if s.ask a = x then «F».run a else 0
-x✝ : ?m.214
-this : s.arity ≤ s.B PhaseA.z
-⊢ s.headerLen ≤ s.g ?left.h.h.h.n ?left.h.h.h.i
-
-case left.h.h.h.n
-inst✝¹ : SparseGenus
-inst✝ : HasMeso
-compress : Diagonal.HasCompression
-this✝ :
-  ∃ «
-!! 1373 could not synthesize default value for parameter 'h'' using tactics
+!! 1373 unsolved goals || ⊢ s.headerLen ≤ s.g ?left.h.h.h.n ?left.h.h.h.i
 !! 1428 Function expected at
   Codec.Fast.sum (Codec.Fast.prod Codec.fast_bool (Codec.Fast.prod (Codec.fast_word ?m.1545) Codec.fast_bool)) ?m.1562
 but this term has type
@@ -39,32 +10,8 @@ but this term has type
 Note: Expected a function because this term is being applied to the argument
   _
 !! 1428 Identifier <missing> not found
-!! 1355 unsolved goals
-case right
-inst✝¹ : SparseGenus
-inst✝ : HasMeso
-compress : Diagonal.HasCompression
-this✝ :
-  ∃ «T»,
-    ∀ (s : OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale),
-      «T» ≤ s.T →
-        ∀ {A : Type} {b : FnN A} («S» : Function.Each Nat.Slab b),
-          (∀ (a : A), 0 < b a) →
-            (∀ (a : A), («S» a).Small (s.B PhaseA.p) (s.B 100)) → Nonempty (s.Compression PhaseA.z 100 «S»)
-s : OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale
-hs : this✝.choose ≤ s.T
-F : s.Host
-hf : «F».Fast
-a : s.arity.Slab
-hs₁ : a.Small ((s.arity + s.B (10 ^ 1200) + 6) ^ 4) (2 * s.B 50 + 16)
-hv : ∀ (x : FnB (Fin s.arity)), a.value x = ∑ᶠ (a : s.Invoc), if s.ask a = x then «F».run a else 0
-c : s.Compression PhaseA.z 100 fun x => a
-h : c.bus.loom.Fast c.bus.recordCodec
-hr : c.bus.loom.Regular
-this : Nonempty s.MesoScheme
-P : c.bus.loom.CutParams := ⋯
-⊢ ∀ (x : s.Input), (1 / 4).Near («F».v
+!! 1355 unsolved goals || ⊢ ∀ (x : s.Input), (1 / 4).Near («F».val x) («P».soup.val x)
 
-real	0m25.008s
-user	0m32.869s
-sys	0m0.835s
+real	0m24.830s
+user	0m32.609s
+sys	0m1.026s

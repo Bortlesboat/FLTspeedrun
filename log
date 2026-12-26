@@ -1,6 +1,21 @@
-real	0m3.784s
-user	0m3.153s
-sys	0m0.841s
-70 /mnt/w/out/try_OAI.M40.lean.txt
-=== FILES
-head: cannot open '/mnt/w/out/try_FILES.txt' for reading: No such file or directory
+real	0m3.752s
+user	0m3.125s
+sys	0m0.817s
+=== OAI.M40.lean
+!! 1430 unexpected token ')'; expected 'by' or 'from'
+!! 1373 could not synthesize default value for parameter 'h' using tactics
+!! 1373 unsolved goals || ⊢ s.headerLen ≤ s.g ?left.h.h.h.n ?left.h.h.h.i
+!! 1428 Function expected at
+  Codec.Fast.sum (Codec.Fast.prod Codec.fast_bool (Codec.Fast.prod (Codec.fast_word ?m.1545) Codec.fast_bool)) ?m.1562
+but this term has type
+  ((Codec.bool.prod ((Codec.word ?m.1545).prod Codec.bool)).sum ?m.1561).Fast ?m.1557
+    (3 * (1 + (Nat.card ?m.1545 + 1 + 1) + 1 + ?m.1559) + 5)
+
+Note: Expected a function because this term is being applied to the argument
+  _
+!! 1428 Identifier <missing> not found
+!! 1355 unsolved goals || ⊢ ∀ (x : s.Input), (1 / 4).Near («F».val x) («P».soup.val x)
+
+real	0m24.830s
+user	0m32.609s
+sys	0m1.026s
