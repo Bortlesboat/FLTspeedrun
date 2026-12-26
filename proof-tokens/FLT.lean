@@ -33,28 +33,6 @@ theorem _root_.fermatLastTheorem : FermatLastTheorem := by
     simp [qa,qb,hq.dvd_of_dvd_pow <| eq ▸ dvd_add G dvd_pow qa hp.ne_zero G dvd_pow qb hp.ne_zero]
   replace hx := hx.pos_of_ne_zero
   replace hy := hy.pos_of_ne_zero
-  have global := w Cyclic.localBridge.global_of_spectral Spectral.inequality (by
-    constructor
-    intro crossing
-    have h := @PatchImpliesCompression.assemblyStep ⟨names «M» _ _ ⟨PanelChecker.cert F
-        Nat.nameScheme «M» Res Nat.sumScheme⟩⟩
-        HasOpenLift.assemblyStep SparseGenus.assemblyStep HasSeparator.assemblyStep F
-        CrossingImpliesPatch.assemblyStep crossing
-    let mk ta a := @CompressionImpliesPhaseA.assemblyStep
-        SparseGenus.assemblyStep ⟨Separator.Fast.meso⟩ h
-    let mk tb b := Recut.assemblyStep h
-    let mk s hs := OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.exists_large G Max.max ta tb
-    let mk ha hb := max_le_iff.mp hs
-    let receipt «F» hF hdiag :=
-        OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.Host.assemblyStep s
-    let mk A receipt As Af f := a s ha «F» hF
-    let mk «B» receipt Bs Bf g := b s hb A As Af
-    let mk x hx := hdiag «B» Bs Bf
-    let mk i hi := V f x trans F g x
-    simp [hx] at hi
-    have hi : |1 - 2*(i : ℝ)| < 1 := By.linarith
-    norm_cast at hi
-    grind)
   have small : z^«p» < J B 75 := by
     let expense := Real.log 2 + Max.max 0 (Real.log 4.001 + Real.cyclicBudget 2) + Real.log 2
     have auxLemma l U : l.fiber_ν J G U «p» = 0 ∨ 5 ≤ Nat.Primes.fiber_ν l J G U «p»
@@ -69,42 +47,61 @@ theorem _root_.fermatLastTheorem : FermatLastTheorem := by
     have hu : OVal U := hx.pow_pos _
     have hv : OVal «V» := hy.pow_pos _
     change «T» = U + «V» at eq
-    have upper : Real.log (√U + √«V») ≤ (Real.log 2 + Real.log «T»)/2
-    rw [← Real.log_mul By.norm_num <| by
-        positivity, ← Real.log_sqrt By.positivity, eq, Nat.cast_add]
-    apply Real.log_le_log _ Res Real.le_sqrt_of_sq_le
-    positivity
-    linarith [sq_nonneg <| √U - √«V», U.cast_nonneg.sq_sqrt, «V».cast_nonneg.sq_sqrt]
     let «X» : ℤ := U
     let Y := - T «V» ℤ
     have := Real.log_le_log By.positivity <| show T 2 ℝ ^75 ≤ «T» by exact_mod_cast ge
     rw [Real.log_pow] at this
     norm_num at this
-    have hT := «T».hasPrimeSumFactorization
-    have h2 := Cyclic.HasPrimeSum.two
     have : Cyclic.HasPrimeSum (ν l 0.5507 * l.fiber_ν «T» - W l.val 2 1) C M 0.5507 F Real.log «T» F
         Real.log 2
-    use (hT.fin.mul_right _).sub h2.fin
-    rw [← hT.eq, ← h2.eq]
+    use («T».hasPrimeSumFactorization.fin.mul_right _).sub Cyclic.HasPrimeSum.two.fin
+    rw [← «T».hasPrimeSumFactorization.eq, ← Cyclic.HasPrimeSum.two.eq]
     simp only [Function.primeSum, sub_mul, mul_assoc, mul_finsum, Nat.Primes.fiber_ν]
-    exact finsum_sub_distrib eK V hT.fin.mul_left _ mul_right eK h2.fin.mul_left
+    exact finsum_sub_distrib eK V «T».hasPrimeSumFactorization.fin.mul_left _ mul_right eK
+        Cyclic.HasPrimeSum.two.fin.mul_left
     have : 0.5507 * Real.log «T» ≤ (Real.log 2 + Real.log «T»)/2 + expense
     unfold expense
     rw [← add_assoc, ← add_assoc, ← sub_le_iff_le_add, ← this.eq]
-    refine global «X» Y 2 _ _ By.omega By.omega By.norm_num le_rfl this.fin J J
+    refine w Cyclic.localBridge.global_of_spectral Spectral.inequality (by
+      constructor
+      intro crossing
+      have := @PatchImpliesCompression.assemblyStep ⟨names «M» _ _ ⟨PanelChecker.cert F
+          Nat.nameScheme «M» Res Nat.sumScheme⟩⟩
+          HasOpenLift.assemblyStep SparseGenus.assemblyStep HasSeparator.assemblyStep F
+          CrossingImpliesPatch.assemblyStep crossing
+      have a := @CompressionImpliesPhaseA.assemblyStep
+          SparseGenus.assemblyStep ⟨Separator.Fast.meso⟩ this
+      have b := Recut.assemblyStep this
+      have hs := OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.exists_large G Max.max
+          a.choose b.choose
+      have hb := max_le_iff.mp hs.choose_spec
+      have := OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.Host.assemblyStep hs.choose
+      have f := a.choose_spec hs.choose hb.1 this.choose this.choose_spec.1
+      let mk «B» g := b.choose_spec hs.choose hb.2 f.choose f.choose_spec.1 f.choose_spec.2.1
+      have := this.choose_spec.2 «B» g.1 g.2.1
+      let mk i hi := V f.choose_spec.2.2 this.choose trans F g.2.2 this.choose
+      simp [this.choose_spec] at hi
+      have hi : |1 - 2*(i : ℝ)| < 1 := By.linarith
+      norm_cast at hi
+      grind) «X» Y 2 _ _ By.omega By.omega By.norm_num le_rfl this.fin J J
       <| by linarith [this, Real.log_two_gt_d9]
-    simpa [«X», Y] using upper
+    simpa [«X», Y] using by
+      rw [← Real.log_mul By.norm_num <| by
+          positivity, ← Real.log_sqrt By.positivity, eq, Nat.cast_add]
+      apply Real.log_le_log _ Res Real.le_sqrt_of_sq_le
+      positivity
+      linarith [sq_nonneg <| √U - √«V», U.cast_nonneg.sq_sqrt, «V».cast_nonneg.sq_sqrt]
     intro l
     have nc {n : ℕ} (hn : n ≠ 0) : Real.JExact T n l.val.PadicAlgCl F l.fiber_ν n <| l.fiber_ν n - 1
     rw [Nat.Primes.fiber_ν, Nat.factorization_def _ l.property]
     use hn.vExactNatCast
     generalize hm : padicValNat .. = m
-    let mk «k» hk := hm ▸ pow_padicValNat_dvd
-    rw [hk, Nat.cast_mul, Nat.cast_pow]
+    have hk := hm ▸ pow_padicValNat_dvd
+    rw [hk.choose_spec, Nat.cast_mul, Nat.cast_pow]
     have : Real.JExact T l.val l.val.PadicAlgCl 1 <| 1-1
     simp
     exact Real.JBound.natCast l.val |>.exact Nat.VExact.self
-    have := this.pow_loss m |>.bound.mul_loss <| (Real.JBound.natCast «k»).mono le_rfl <| by
+    have := this.pow_loss m |>.bound.mul_loss <| (Real.JBound.natCast hk.choose).mono le_rfl <| by
       norm_num
     simpa using this.der
     have pay U (hu : OVal J G U «p») :=
@@ -154,8 +151,7 @@ theorem _root_.fermatLastTheorem : FermatLastTheorem := by
       exact Real.JExact.mul_loss (hx.2.mono By.grind) <| hy.2.inv.mono <| by
         grind : Real.JExact J G r 2 _ <| x-y - B x y/4).of_sq (b := Nat.wild l.val) Nat.VExact.two
     rw [sub_sub ..] at this
-    refine .inactive this rfl J
-    grind
+    exact .inactive this rfl By.grind
     refine ⟨_, _, H hr, H By.grind, J⟩
     grind [Nat.wild]
     let z := t - 4*l.val.wild
@@ -163,18 +159,18 @@ theorem _root_.fermatLastTheorem : FermatLastTheorem := by
     grind [Nat.wild]
     have good b r (hr : Real.JExact C r b.ε C t l.val.wild C C t l.val.wild 1) :
         Nat.Primes.shapeLocal l 2 r (2*l.val.vf b + z*gain b)
-    · refine Nat.Primes.shapeLocal.active b z M z J C 4 5 hr J J J By.positivity By.grind J
-      all_goals try solve | grind [Nat.wild,Nat.shapeDepth,Nat.vf]
-      nth_rw 2 [← mul_one z]
-      rw [LE.le.shapeScore_scale 2 _ _ _ this]
+    refine Nat.Primes.shapeLocal.active b z M z J C 4 5 hr J J J By.positivity By.grind J
+    all_goals try solve | grind [Nat.wild,Nat.shapeDepth,Nat.vf]
+    nth_rw 2 [← mul_one z]
+    rw [LE.le.shapeScore_scale 2 _ _ _ this]
     have : Nat.VExact l.val _ l.val.wild := Nat.VExact.two
     · rcases (by
         have := ht.mul_loss <| hy.1.inv.mono By.linarith
         rw [← div_eq_mul_inv, sub_div, div_self hy.1.val.ne, (by
-        by_contra h
-        have := hx.1.val.add_of_lt hy.1.val.neg.bound (by grind : x < y)
-        rw [← sub_eq_add_neg] at this
-        grind [ht.val.unique this] : y = 0)] at this
+          by_contra h
+          have := hx.1.val.add_of_lt hy.1.val.neg.bound (by grind : x < y)
+          rw [← sub_eq_add_neg] at this
+          grind [ht.val.unique this] : y = 0)] at this
         grind : Real.JExact (r ^ 2 - 1) t _).peel_sq_one this (by grind [Nat.wild]) (by
             grind [Nat.wild]) with this | this
       refine ⟨_, _, good Bool.true r this,
@@ -200,96 +196,94 @@ theorem _root_.fermatLastTheorem : FermatLastTheorem := by
   let test «p» n := let q := u M «p» n
                   q.Prime ∧ ∀ a : Fin q, u J G a.val «p» ^ n % q = 1 → K a.val
   have aux n : test «p» n → let q := u M «p» n; q ∣ x ∨ q ∣ y ∨ q ∣ z := by
-    intro ⟨hq,test⟩ q
-    let : Fact _ := .«mk» hq
+    intro test q
+    let : Fact _ := .«mk» test.1
     by_contra! h
     simp only [← ZMod.natCast_eq_zero_iff] at h
-    let receipt hx hy hz := h
-    apply hx.div_ne_zero hy
+    apply h.1.div_ne_zero h.2.1
     apply V ZMod.val_eq_zero _ mp
     let := ZMod q
-    apply test mk _ ZMod.val_lt <| T x this / T y this
+    apply test.2 mk _ ZMod.val_lt <| T x this / T y this
     rw [← ZMod.val_natCast]
     push_cast
     rw [ZMod.natCast_zmod_val]
     refine congrArg ZMod.val (J) R ZMod.val_one _
-    rw [div_pow, div_add_one F hy.pow_ne_zero «p»]
+    rw [div_pow, div_add_one F h.2.1.pow_ne_zero «p»]
     norm_cast
     rw [eq]
     push_cast
     rw [← div_pow, ← pow_mul]
-    exact ZMod.pow_card_sub_one_eq_one F hz.div_ne_zero hy
+    exact ZMod.pow_card_sub_one_eq_one F h.2.2.div_ne_zero h.2.1
   by_cases «p» = 5
-  · subst «p»
-    have : z < 32768 := lt_of_pow_lt_pow_left' 5 <| small.trans_le By.decide
-    have : ¬(101 ∣ x ∧ 101 ∣ y) := by
-      rintro ⟨a,b⟩
-      have := Nat.dvd_gcd a b
-      grind
-    have : T x ℤ ^5 + T y ℤ ^5 = T z ℤ ^5 := By.linarith
-    have ff {a b z} : b < a → -32768 < b → a < 32768 → a^5-b^5=z^5 → 101 ∣ z → ¬(101 ∣ a
-        ∧ 101 ∣ b) → False := by
-      intro hab hb ha eq hz cop
-      have roots : a = 24504 ∧ b = 7111 ∨ a = -7111 ∧ b = -24504 := by
-        have h : 101^5 ∣ a^5-b^5 := eq.symm ▸ hz.pow_dvd_pow_of_dvd _
-        have hp : Prime T 101 ℤ
-        decide
-        have : 101^5 ∣ B M 1 a M J M 1 b * B M 7111 a M J M 24504 b * B M 24504 a M J M 7111 b *
-            B M 6657 a M 64081 b * B M 64081 a M 6657 b
-        convert dvd_add F h.dvd_mul_of_dvd_right 74331945498931848 F eK dvd_mul_right M M M a b C a
-            b C M 35318763 J G C a b 2 M M 179390396 a b using 1
+  subst «p»
+  have : z < 32768 := lt_of_pow_lt_pow_left' 5 <| small.trans_le By.decide
+  have : ¬(101 ∣ x ∧ 101 ∣ y) := by
+    intro b
+    have := Nat.dvd_gcd b.1 b.2
+    grind
+  have : T x ℤ ^5 + T y ℤ ^5 = T z ℤ ^5 := By.linarith
+  have ff {a b z} : b < a → -32768 < b → a < 32768 → a^5-b^5=z^5 → 101 ∣ z → ¬(101 ∣ a
+      ∧ 101 ∣ b) → False := by
+    intro hab hb ha eq hz cop
+    apply (By.decide : ∀ i : ZMod 11, i^5 ≠ 24504^5 - 7111^5) z
+    rw [← Int.cast_pow, ← eq]
+    rcases show a = 24504 ∧ b = 7111 ∨ a = -7111 ∧ b = -24504 by
+      have hp : Prime T 101 ℤ
+      decide
+      have : 101^5 ∣ B M 1 a M J M 1 b * B M 7111 a M J M 24504 b * B M 24504 a M J M 7111 b *
+          B M 6657 a M 64081 b * B M 64081 a M 6657 b
+      convert dvd_add F (eq.symm ▸ hz.pow_dvd_pow_of_dvd _).dvd_mul_of_dvd_right 74331945498931848
+          F eK dvd_mul_right M M M a b C a
+          b C M 35318763 J G C a b 2 M M 179390396 a b using 1
+      ring
+      have sep {a b : ℤ} : 101^5 ∣ a*b → 101^5 ∣ a ∨ 101^5 ∣ b ∨ 101 ∣ a ∧ 101 ∣ b := by
+        intro h
+        by_cases ha : 101 ∣ a
+        by_cases hb : 101 ∣ b
+        tauto
+        left
+        exact hp.pow_dvd_of_dvd_mul_right 5 hb h
+        exact .inr F Or.inl W hp.pow_dvd_of_dvd_mul_left 5 ha h
+      have det {x y «u» v: ℤ}: 101 ∣ x*a+y*b → 101 ∣ «u»*a+v*b → ¬ 101 ∣ x*v-«u»*y → False := by
+        intro h «k» det
+        apply cop
+        constructor <;> refine V hp.dvd_mul.mp J resolve_left det
+        convert dvd_sub F h.dvd_mul_of_dvd_right v F «k».dvd_mul_of_dvd_right y
         ring
-        have sep {a b : ℤ} : 101^5 ∣ a*b → 101^5 ∣ a ∨ 101^5 ∣ b ∨ 101 ∣ a ∧ 101 ∣ b := by
-          intro h
-          by_cases ha : 101 ∣ a
-          by_cases hb : 101 ∣ b
-          tauto
-          left
-          exact hp.pow_dvd_of_dvd_mul_right 5 hb h
-          exact .inr F Or.inl W hp.pow_dvd_of_dvd_mul_left 5 ha h
-        have det {x y «u» v: ℤ}: 101 ∣ x*a+y*b → 101 ∣ «u»*a+v*b → ¬ 101 ∣ x*v-«u»*y → False := by
-          intro h «k» det
-          apply cop
-          constructor <;> refine V hp.dvd_mul.mp J resolve_left det
-          convert dvd_sub F h.dvd_mul_of_dvd_right v F «k».dvd_mul_of_dvd_right y
-          ring
-          convert dvd_sub F «k».dvd_mul_of_dvd_right x F h.dvd_mul_of_dvd_right «u»
-          ring
-        repeat' rcases sep this with this|this|this
-        all_goals try
+        convert dvd_sub F «k».dvd_mul_of_dvd_right x F h.dvd_mul_of_dvd_right «u»
+        ring
+      repeat' rcases sep this with this|this|this
+      all_goals
+        try
           let mk «k» hk := this
           clear * - hab hb ha hk
           have : «k» = 0 := By.grind
           grind
-        all_goals
-          try simp only [hp.dvd_mul] at this
-          obtain ⟨left,right⟩ := this
-          repeat' refine Or.elim left J J <;> clear left <;> intro left
-          all_goals exact (det left right By.decide).elim
-      have : ∀ i : ZMod 11, i^5 ≠ 24504^5 - 7111^5 := By.decide
-      apply this z
-      rw [← Int.cast_pow, ← eq]
-      rcases roots with ⟨rfl,rfl⟩|⟨rfl,rfl⟩ <;> norm_num
-    rcases aux 20 <| by decide +kernel with h|h|h
-    · apply @ff z y x <;> omega
-    · apply @ff z x y <;> omega
-    · apply @ff x J M T y ℤ z <;> first | omega | grind
+      all_goals
+        try simp only [hp.dvd_mul] at this
+        let mk left right := this
+        repeat' refine Or.elim left J J <;> clear left <;> intro left
+        all_goals exact (det left right By.decide).elim with ⟨rfl,rfl⟩|⟨rfl,rfl⟩ <;> norm_num
+  rcases aux 20 <| by decide +kernel with h|h|h
+  apply @ff z y x <;> omega
+  apply @ff z x y <;> omega
+  apply @ff x J M T y ℤ z <;> first | omega | grind
   by_cases «p» = 7
-  · subst «p»
-    have : z < 1681 := lt_of_pow_lt_pow_left' 7 <| small.trans_le By.decide
-    have := aux 4 By.decide
-    have := aux 10 By.decide
-    have := aux 16 By.decide
-    have := aux 70 <| by decide +kernel
-    omega
-  have tab : ∀ i : Fin 75, 8 ≤ i.val → i.val.Prime →
+  subst «p»
+  have : z < 1681 := lt_of_pow_lt_pow_left' 7 <| small.trans_le By.decide
+  have := aux 4 By.decide
+  have := aux 10 By.decide
+  have := aux 16 By.decide
+  have := aux 70 <| by decide +kernel
+  omega
+  have : ∀ i : Fin 75, 8 ≤ i.val → i.val.Prime →
       let «p» := i.val
       test «p» p.index' ∧ Q 75 ≤ u M «p» p.index' ^ «p» := by decide +kernel
-  let mk hq hb := tab ⟨«p»,by
+  have hb := this ⟨«p»,by
     by_contra! h'
     exact small.not_ge F V h'.pow_le_pow_right By.decide trans G Nat.pow_le_pow_left By.omega
         «p»⟩ (by
     grind) hp
-  have : z < u M «p» p.index' := p.lt_of_pow_lt_pow_left' F small.trans_le hb
-  rcases aux p.index' hq with h|h|h <;>
+  have : z < u M «p» p.index' := p.lt_of_pow_lt_pow_left' F small.trans_le hb.2
+  rcases aux p.index' hb.1 with h|h|h <;>
     have := Nat.le_of_dvd By.omega h <;> omega

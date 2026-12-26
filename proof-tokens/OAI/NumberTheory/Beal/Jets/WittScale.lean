@@ -1,6 +1,6 @@
 import OAI.NumberTheory.Beal.JetBounds.BoundedProbes
 import OAI.NumberTheory.Beal.LocalModel.Construction
-import OAI.NumberTheory.Beal.Rate.Tactic
+
 import OAI.NumberTheory.Beal.Profile.Saturation
 noncomputable section
 section
@@ -70,9 +70,9 @@ lemma _root_.Nat.Primes.Prism.common_teich {ι} s (f : ι → Nat.Primes.jetsSlo
   have nt j i (hi : i ∈ s) : P.ev j F t i ≠ 0
   apply P.teich_ne <| tt i
   grind
-  obtain ⟨b, hb⟩ : c ∣ (∏ i ∈ s, t i) ^ n - (∏ i ∈ s, C F t i c) ^ n
+  have : c ∣ (∏ i ∈ s, t i) ^ n - (∏ i ∈ s, C F t i c) ^ n
   simp [← Ideal.Quotient.eq_zero_iff_dvd]
-  refine ⟨(∏ i ∈ s, t i) ^ n, b, pow_mem F prod_mem By.tauto _, J, J, J⟩
+  refine ⟨(∏ i ∈ s, t i) ^ n, this.choose, pow_mem F prod_mem By.tauto _, J, J, J⟩
   let : p.jetsSlot «E» := fee 0 Classical.ofNonempty
   refine ne_zero_of_map (f := P.ev this) J
   rw [map_pow, map_prod]
@@ -84,7 +84,7 @@ lemma _root_.Nat.Primes.Prism.common_teich {ι} s (f : ι → Nat.Primes.jetsSlo
   rw [map_prod, norm_prod, Real.log_prod By.simp_all, ← Finset.sum_neg_distrib, Finset.sum_div]
   congr with this
   simpa [Nat.Primes.Prism.w, et] using P.teich_w F tt this j <| f this
-  rw [← hb, sub_sub_cancel]
+  rw [← this.choose_spec, sub_sub_cancel]
   refine pow_dvd_pow_of_dvd F P Finset.prod_dvd_prod_of_dvd J u this hi _
   rw [← P.ker, map_sub, et, sub_self]
 def _root_.Nat.Primes.Prism.coeta (i : p.jetsSlot «E») := ∏ τ ∈ Finset.univ.erase i.2, P.eta fee
@@ -133,13 +133,14 @@ instance [CompleteSpace «K»] : IsAdicComplete F Ideal.span {T «p» names} nam
     apply this ^ n |>.toAddSubgroup.isOpen_of_mem_nhds
     change (↑J G this n ∈ nhds T 0 names)
     rw [ball, «Local».norm_p]
-    exact Metric.closedBall_mem_nhds 0 eK F pow_pos p inv_pos.mpr by exact_mod_cast Fact.out («p» :=
-        p.Prime).pos
-    let receipt r hr hs := Metric.nhds_basis_closedBall.mem_iff.mp hs
-    let mk n hn := exists_pow_lt_of_lt_one hr F p.norm_p_lt_one «K»
+    exact Metric.closedBall_mem_nhds 0 eK F pow_pos p inv_pos.mpr by
+      exact_mod_cast Fact.out («p» :=
+       p.Prime).pos
+    have := Metric.nhds_basis_closedBall.mem_iff.mp hs
+    let mk n hn := exists_pow_lt_of_lt_one this.choose_spec.1 F p.norm_p_lt_one «K»
     use n
     rw [ball]
-    exact Metric.closedBall_subset_closedBall hn.le R hs : IsAdic
+    exact Metric.closedBall_subset_closedBall hn.le R this.choose_spec.2 : IsAdic
       this) |>.isAdicComplete_iff.mpr mk inferInstance inferInstance
 end
 section
@@ -271,7 +272,7 @@ def _root_.Function.liftAdd (h : ∀ x : «G», K n • x) : n.ModO «K» →+ �
 variable {«R»} [Ring «R»] (f : 𝓞 «K» →+* «R»)
 def _root_.RingHom.modOLift : T n «R» = 0 → n.ModO «K» →+* «R» :=
     ν h Ideal.Quotient.lift _ f μ _ hx by
-    obtain ⟨⟩ := Ideal.mem_span_singleton.mp hx
+    cases Ideal.mem_span_singleton.mp hx
     simp_all
 
 variable {ι} [Finite ι] (b : Module.Basis ι ℤ <| 𝓞 «K»)
@@ -421,10 +422,11 @@ variable {D}
 theorem _root_.Nat.Primes.Budget.Strip.on_of_pos {g : b.Strip} (h : J OVal r r ∉ D → K g r) :
     g.On D := k ν hr lt_or_ge .. |>.elim By.tauto g.off
 theorem _root_.Nat.Primes.Budget.Strip.exists_on : E D g.On D := by
-  let receipt l «u» receipt hl hlu hu := g.win.band.compactRange
-  use .«mk» l _ hl w hlu.trans lt_add_one _, Nat.Primes.Budget.Strip.on_of_pos names r hr hd J
+  use .«mk» g.win.band.compactRange.choose _ g.win.band.compactRange.choose_spec.choose_spec.1 w
+      g.win.band.compactRange.choose_spec.choose_spec.2.1.trans lt_add_one _,
+          Nat.Primes.Budget.Strip.on_of_pos names r hr hd J
   by_contra h
-  have := hu  mk hr h
+  have := g.win.band.compactRange.choose_spec.choose_spec.2.2  mk hr h
   exact hd mk this.1 this.2.trans_lt eK lt_add_one
 def _root_.Nat.Primes.Budget.Strip.Ceil t := J OVal r g r ≤ t
 variable {t} {g : b.Strip}
@@ -518,7 +520,7 @@ theorem _root_.LE.le.le_rect (ht : Z t) : g ≤ b.stripRect D t ↔ g.On D ∧ g
   by_cases hd : r ∈ D
   rw [P D.up_of_mem hd, ht.max_eq_right]
   rwa [P D.up_of_notMem hd]
-  intro mk ho hc
+  intro hc
   apply Nat.Primes.Budget.Strip.le_of_pos
   intro r hr
   simp only [Nat.Primes.Budget.stripRect, Nat.Primes.Budget.stripClip, hr]
@@ -526,7 +528,7 @@ theorem _root_.LE.le.le_rect (ht : Z t) : g ≤ b.stripRect D t ↔ g.On D ∧ g
   by_cases hd : r ∈ D
   rw [P D.up_of_mem hd, ht.max_eq_right]
   tauto
-  rw [P D.up_of_notMem hd, ho hd]
+  rw [P D.up_of_notMem hd, hc.1 hd]
 theorem _root_.LE.le.rect_flat : Z t → D.hi * t ≤ b.energy → X b.stripRect D t Flat D t := by
   intro ht he
   use ht, μ r hr J
@@ -805,10 +807,10 @@ theorem _root_.LE.le.has_mask_of_ker_le {«X» «G» H} [AddGroup.Each «X»]
     («p» : Q i «X» i →+ «G» i) (q : Q i «X» i →+ H i) (h : R i z «p» i z = 0 → K q i z)
     (hp : W.Has (a.probeMask (I := I) «J» b) μ i «w» «p» i <| x i «w») :
     W.Has (Plane.probeMask (I := I) «J» a b) μ i «w» q i <| x i «w» := by
-  let f i := «p» i |>.rangeRestrict.liftOfSurjective V «p» i rangeRestrict_surjective
-    mk _ μ z hz h i z <| congrArg Subtype.val hz
   refine (hle.has_mask_of_injective («p» · |>.range.subtype)
-      By.simp hp ).mask_map hle f K congr
+      By.simp hp ).mask_map hle (ν i «p» i |>.rangeRestrict.liftOfSurjective V «p» i
+          rangeRestrict_surjective
+    mk _ μ z hz h i z <| congrArg Subtype.val hz) K congr
             .of_forall ν i funext T AddMonoidHom.liftOfRightInverse_comp_apply
 theorem _root_.Ultrafilter.Series.World.HasTapMod.of_mul [NumberField «K»] {a : 𝓞 «K»} (hx :
     W.HasTapMod c d 0 μ i «w» a * x i «w») (ha : tail a) : W.HasTapMod c d 0 x where
@@ -838,7 +840,7 @@ theorem _root_.Ultrafilter.Series.World.hasTapMod_iff_mod : W.Typed c.I x → W.
   use Ultrafilter.Series.World.HasTapMod.send_mod, ν h .«mk» ht hf μ φ hφ c.le.has_mask_of_ker_le (k
       m.modO.toAddMonoidHom) φ J h
   intro i z hz
-  obtain ⟨⟩ := Beal.modO_eq_zero.mp hz
+  cases Beal.modO_eq_zero.mp hz
   simp_all
 end
 theorem _root_.Ultrafilter.Series.World.At.hasTapMod_of_at (ht : W.Typed c.I x) (hf : W.At 0 x) {a}
@@ -1053,7 +1055,7 @@ theorem _root_.Nat.SweepData.Valid.slot_injective : Function.Injective (s.reb ·
   have := Band.lo_mem (s.reb j).slot.band |>.2
   grind
 theorem _root_.Nat.SweepData.Valid.base_le_top : s.base ≤ s.top := by
-  simpa [hs.top] using hs.base.2.trans p g.r_strictMono.monotone by decide
+  exact hs.top ▸ hs.base.2.trans By.rates
 end
 section
 -- Revised for ShortFLT9, adapted from OpenAI.
@@ -1252,9 +1254,10 @@ theorem _root_.Ultrafilter.Series.BProbe.read_pull («P» : «L».BProbe I Y) f 
     V P.pull f read g = P.read μ i z f i <| g i z := by
   apply Ultrafilter.Series.Read.ext
   intro «W» z hz
-  let mk ht ha := Ultrafilter.Series.World.assigns_atom.mp hz
+  have := Ultrafilter.Series.World.assigns_atom.mp hz
   simp [Ultrafilter.Series.BProbe.read, Beal.etype.worldSees_read,
-      Ultrafilter.Series.BProbe.has_pull, Ultrafilter.Series.World.has_tap, ht.map , ha.map ]
+      Ultrafilter.Series.BProbe.has_pull, Ultrafilter.Series.World.has_tap, this.1.map , this.2.map
+          ]
 variable (g : J Q i «Z» «X» i)
 theorem _root_.Ultrafilter.Series.BProbe.read_bot : (⊥ : Ultrafilter.Series.BProbe «L» I «X»).read g
     = ⊥ := by
@@ -1293,54 +1296,53 @@ theorem _root_.Jets.Curved.cost_sat {«Z» : ι → Type} [Finite.Each «Z»] [N
   intro hE upper lower receipt D hd ho
   let v := Min.min «E» b.energy / D.hi
   have hv := div_pos F hE.lt_min b.pos D.hi_pos
-  obtain ⟨hvE, hvb⟩ : D.hi * v ≤ «E» ∧ D.hi * v ≤ b.energy
-  rw [← le_min_iff, D.hi_pos.ne'.mul_div_cancel₀ _]
+  have hvb : D.hi * v ≤ «E» ∧ D.hi * v ≤ b.energy
+  rw [← le_min_iff, D.hi_pos.ne'.mul_div_cancel₀ ]
   let r := b.stripRect D v
-  have hr : r.Flat .. := hv.le.rect_flat hvb
-  let mk «M» hM := g.win.bdd
-  let a := v / Max.max «M» 1
-  have : OVal Max.max «M» 1 := one_pos.lt_max_of_lt_right
+  have hr : r.Flat .. := hv.le.rect_flat hvb.2
+  let a := v / Max.max g.win.bdd.choose 1
+  have : OVal Max.max g.win.bdd.choose 1 := one_pos.lt_max_of_lt_right
   have ha := hv.div_pos this
   have ha1 := one_pos.add_pos ha
   have ag x hx : a * g x ≤ r x
   by_cases hd : x ∈ D
   rw [hr.of_mem hd]
-  apply mul_le_mul_of_nonneg_left F X hM x hx trans Res le_max_left ha.le |>.trans_eq
+  apply mul_le_mul_of_nonneg_left F X g.win.bdd.choose_spec x hx trans Res le_max_left ha.le
+      |>.trans_eq
   exact this.ne'.div_mul_cancel₀ _
   simp [ho hd, hr.onBand hd]
   let := v / B 1 a
   have hu := mul_le_mul_of_nonneg_left F hv.le.div_le_self ha.le.le_add_of_nonneg_right D.hi_pos.le
-  have hk : Nat.Primes.Budget.stripRect .. |>.Flat D this := LE.le.rect_flat F hv.div_pos ha1 F
-      hu.trans hvb
+  have hk : Nat.Primes.Budget.stripRect .. |>.Flat D this := LE.le.rect_flat By.positivity
+      By.linarith
   let t := a / B 1 a
   have ht := ha.div_pos ha1
-  let f := r.lower (ν x r x - a * g x) w r.measurable.sub measurable_const.mul g.measurable (μ x hx
+  let f := r.lower (ν x _ - a * _) w r.measurable.sub measurable_const.mul g.measurable (μ x hx
       mk By.grind sub_le_self _ w ha.le.mul_nonneg g.nonneg _) μ _ hx
       by simp [r.off hx, g.off hx]
   let «k» := b.stripRect D this
-  have hc : f.Chord t g «k» := by
+  have : f.Chord t g «k» := by
     refine (M mk ht.le ha1.div_le_one.mpr By.linarith)
     intro x _
-    change b.stripRect D this x = C _ J C a _ * (r x - a * g x) + a / _ * g x
+    change b.stripRect D this x = C _ J C a _ * (_ - _) + a / _ * _
     by_cases hd : x ∈ D
     rw [hk.of_mem hd, hr.of_mem hd]
     grind
     simp [hk.onBand hd, hr.onBand hd, ho hd]
   apply upper g |>.antisymm
   by_contra! lt
-  let := 1-t
   exact lt_irrefl _ <| calc
-    «u».bProbeScale I _ ≤ V V «P» «k» read y cost := lower _ hd hk w w
-        Nat.Primes.Budget.Strip.Low.mono hk.onBand.low hk.ceil hu.trans hvE
-    _ ≤ this • V V «P» f read y cost + t • V V «P» g read y cost := X h hc y cost hc.1
-    _ < this • «u».bProbeScale I _ + t • «u».bProbeScale I _ := add_lt_add_of_le_of_lt w w
-        smul_le_smul_of_nonneg_left upper f sub_nonneg.mpr hc.1.2 G smul_lt_smul_of_pos_left lt ht
+    _ ≤ _ := lower _ hd hk w w
+        Nat.Primes.Budget.Strip.Low.mono hk.onBand.low hk.ceil hu.trans hvb.1
+    _ ≤ _ := X h this y cost this.1
+    _ < _ := add_lt_add_of_le_of_lt w w
+        smul_le_smul_of_nonneg_left upper f sub_nonneg.mpr this.1.2 G smul_lt_smul_of_pos_left lt ht
     p _ := by
       rw [← map_smul, ← map_smul, ← map_add, show k.area = C 1 t * f.area + t * g.area by
         unfold Nat.Primes.Budget.Strip.area
         rw [← MeasureTheory.integral_const_mul, ← MeasureTheory.integral_const_mul, ←
             MeasureTheory.integral_add eK f.integral.const_mul eK g.integral.const_mul]
-        exact MeasureTheory.integral_congr_ae <| Profile.logHaar_ae_pos.mono hc.2, smul_eq_mul,
+        exact MeasureTheory.integral_congr_ae <| Profile.logHaar_ae_pos.mono this.2, smul_eq_mul,
             smul_eq_mul]
       grind
 end
@@ -1567,7 +1569,9 @@ lemma _root_.FinPlace.ScaledModel.win_res : «J» ≤ I → (Z.win I «S» a f).
       rename_i v _ _ ih
       apply ih.trans
       rcases v with v | v <;> rw [«L».bose.μ_split v]
-      all_goals intro; simp
+      all_goals
+        intro
+        simp
     have := «Z».zoomingRadial hf i
     refine Real.Completion.uniq J this.raster_completion
     use this
@@ -1581,23 +1585,23 @@ lemma _root_.FinPlace.ScaledModel.win_res : «J» ≤ I → (Z.win I «S» a f).
       MeasureTheory.integral_mono_measure hm F Filter.Eventually.of_forall By.simp G
           cg.radial.cost_int _
           this R h₂, P h.defect_res_le R h₃, P h.defect_res_le R h₄⟩
-    let receipt h₀ s receipt c₀ k₀ mk hs receipt hc₀ hk he := cg.test
-    use cg.radial, h₀, s, c₀, k₀, hs, hc₀, hk
-    filter_upwards [he]
-    intro b receipt «X» xl receipt xu xa xp
+    let receipt h₀ s mk c₀ he := cg.test
+    use cg.radial, h₀, s, c₀, he.choose, he.choose_spec.1, he.choose_spec.2.1, he.choose_spec.2.2.1
+    filter_upwards [he.choose_spec.2.2.2]
+    intro b mk «X» xp
     use X.res «J»
     constructor
-    simpa [«L».bose.res_query le_rfl h] using h.res_mono xl
+    simpa [«L».bose.res_query le_rfl h] using h.res_mono xp.1
     constructor
-    simpa [ «L».bose.res_query le_rfl h, «L».bose.res_query hs.le h, P
-        Cone.Sector.Probe.res_sup h] using h.res_mono xu
+    simpa [ «L».bose.res_query le_rfl h, «L».bose.res_query he.choose_spec.1.le h, P
+        Cone.Sector.Probe.res_sup h] using h.res_mono xp.2.1
     constructor
-    rw [← xa, P Cone.Sector.Probe.res_sup h, h.res_tap _]
+    rw [← xp.2.2.1, P Cone.Sector.Probe.res_sup h, h.res_tap ]
     rw [← V Cone.Sector.Probe.res_pull h]
-    let G he he' := xp
+    let G he he' := xp.2.2.2
     refine receipt _ J he'
-    clear * - he h «L»
-    generalize «X».pull b.coneUp G V Z.lab i sc «S» c₀ = Y at he ⊢
+    clear * - he h
+    generalize «X».pull b.coneUp G V Z.lab i sc «S» c₀ = Y at he
     induction he
     rename_i hs
     rw [«L».bose.res_query hs.le h]
@@ -1605,11 +1609,11 @@ lemma _root_.FinPlace.ScaledModel.win_res : «J» ≤ I → (Z.win I «S» a f).
     rw [P Cone.Sector.Probe.res_sup h]
     tauto
     rename_i «P» «Q» _ _ x y
-    suffices («P» ⊓ «Q»).res «J» = P.res «J» ⊓ Q.res «J» from this ▸ x.lo y
+    suffices («P» ⊓ «Q»).res «J» = P.res «J» ⊓ Q.res «J» from this ▸ By.tauto
     apply le_antisymm w w le_inf h.res_mono inf_le_left h.res_mono inf_le_right
     obtain ⟨«R»,rj,rk⟩ := h.surgery (P.res «J» ⊓ Q.res «J») _
-    exact rj ▸ h.res_mono G le_inf (h.le_of_res F rj.le.trans inf_le_left names N «k» ha rk N «k» ha
-        |>.le.trans F «k».res_mono inf_le_left) (h.le_of_res F rj.le.trans inf_le_right names N «k»
+    exact rj ▸ h.res_mono G le_inf (h.le_of_res By.simp_all names N «k» ha rk N «k» ha
+        |>.le.trans F «k».res_mono inf_le_left) (h.le_of_res By.simp_all names N «k»
         ha rk N «k» ha |>.le.trans F «k».res_mono inf_le_right)
 lemma _root_.FinPlace.ScaledModel.win_shift t :
     (Z.win I «S» a f).shift t.coneUp = Z.win I «S» B a t (f · + t) :=
@@ -1632,12 +1636,12 @@ lemma _root_.FinPlace.ScaledModel.win_cap_μ : a.Radial f → (Z.win I «S» a f
   intro hf
   rw [← LE.le.defect_tap_right <| FinPlace.ScaledModel.tap_le_win  hf,
     ← FinPlace.ScaledModel.win_const , FinPlace.ScaledModel.Zooming.win,
-        FinPlace.ScaledModel.Zooming.win, Cone.Sector.Probe.defect_pack]
-  rw [← Ultrafilter.pack_mk (f := Local i ∫ r, f r - a ∂«Z».zooming_ν i I «S»)]
+        FinPlace.ScaledModel.Zooming.win, Cone.Sector.Probe.defect_pack, ← Ultrafilter.pack_mk (f
+            := Local i ∫ r, f r - a ∂«Z».zooming_ν i I «S»)]
   congr with i
   have := «Z».zoomingRadial hf i
   erw [this.raster_defect G «Z».zoomingRadial eK Real.radialConst i, this.cost_base _, ←
-      FinPlace.ScaledModel.Zooming.map, V LT.lt.mul_me F Z.b_pos i integral_map, 
+      FinPlace.ScaledModel.Zooming.map, V LT.lt.mul_me F Z.b_pos i integral_map,
           Ultrafilter.Asymptotic.mk_const]
 lemma _root_.FinPlace.ScaledModel.win_len_sub : a.Radial f → a.Radial g →
     Profile.logHaar.Integrable (ν r f r - g r) →
@@ -1667,10 +1671,8 @@ lemma _root_.FinPlace.ScaledModel.win_pull_bilin_le (hf : a.Radial f) (g : Profi
   rw [FinPlace.ScaledModel.Zooming.pull]
   refine Cone.Sector.Probe.pack_mono F .of_forall ν i J
   let := Z.lab i
-  let f' := «Z».phys i f
-  have hf : a.Radial f' := «Z».zoomingRadial hf i
   suffices I.Law («L» := this) 1 _ by
-    simpa +unfoldPartialApp [Real.hRe] using this.le hf
+    simpa +unfoldPartialApp [Real.hRe] using this.le («Z».zoomingRadial hf i)
   constructor
   simp
   intro a b s hs
@@ -1679,9 +1681,10 @@ lemma _root_.FinPlace.ScaledModel.win_pull_bilin_le (hf : a.Radial f) (g : Profi
   refine Ultrafilter.Series.World.has_pull.mpr mk F hx.mono hs.le.tap_le_q J
   simpa using this.bose.has_query_bilin g le_rfl hs.le Res W.has_const hx
   intro «k» hk
-  let mk _ h := this.exists_score hk
+  have := this.exists_score hk
   rw [div_one]
-  exact receipt _ _ receipt h h Filter.Eventually.of_forall k k g.scale_r ..
+  exact receipt _ _ receipt this.choose_spec this.choose_spec Filter.Eventually.of_forall k k
+      g.scale_r ..
 end
 section
 variable {D : Beal.Cut} {h «T» «V»} {«X» : Z.ι → Type} [Finite.Each «X»] [Nonempty.Each «X»] {A :
@@ -1694,46 +1697,43 @@ lemma _root_.FinPlace.ScaledModel.interp_view {c m t}: Real.Radial a f → Real.
     (Z.view c «S» a f |>.read x : Ultrafilter.Series.Read Z.series A) F (Z.view c «S» b g).read x F
         (Z.view c «S» m h).read x := by
   intro hf hg hh _ht hle hx
-  simp only [FinPlace.ScaledModel.Zooming.view, ← Ultrafilter.Series.Read.pack_read _ <|
-      Beal.eventually_tensor.mp hx]
+  simp [FinPlace.ScaledModel.Zooming.view, ← Ultrafilter.Series.Read.pack_read _ hx]
   refine Ultrafilter.Series.Read.interp_pack F V Beal.eventually_tensor.mp hx mono μ i hx J
   let «L» := Z.lab i
   let f' := «Z».phys i f
   let g' := «Z».phys i g
-  let h' := «Z».phys i h
   have hf := «Z».zoomingRadial hf i
   have hg := «Z».zoomingRadial hg i
   have hh := «Z».zoomingRadial hh i
   have hle r (hr : OVal r) := hle _ F w mul_pos Z.b_pos i hr
-  let y := ν j x fee i j
+  let := ν j x fee i j
   let «p» («P» : «L».Screen c.I «S») :=
-    Ultrafilter.Series.Read.Interp t («L».layer c «S» a f' |>.read y : Ultrafilter.Series.Read
-        «L».series ν j A fee i j) F («L».layer c «S» b g').read y F P.read y
-  have psup {«P» «R»} (hp : «p» «P») (hr : «p» «R») : «p» <| «P» ⊔ «R»
+    Ultrafilter.Series.Read.Interp t («L».layer c «S» a f' |>.read this : Ultrafilter.Series.Read
+        «L».series ν j A _) F («L».layer c «S» b g').read this F P.read this
+  have psup «P» «R» (hp : «p» «P») (hr : «p» «R») : «p» <| «P» ⊔ «R»
   unfold «p»
   rw [hx.read_sup]
   simpa using hp.sup hr
-  -- Suffices that two balanced shifts fit under the endpoints.
   let := fee t
   have fit {n j} (hj : Real.Radial n j) d
       (h₀ : J OVal r j r ≤ f' r + t * d) (h₁ : J OVal r j r ≤ g' r + this * d)  := by
     have h := hx.interp_read_shift («L».layer c «S» n j) <| by
       rw [← Cone.up_mul, ← Cone.up_mul, ← Cone.up_add,
-        show C 1 t * -M t d + t * -M this d = 0 by ring, Cone.up_zero]
+        show _ * -M t d + t * -M this d = 0 by ring, Cone.up_zero]
     rw [Cone.Sector.Probe.shift_zero, Real.Radial.layer_shift hj, Real.Radial.layer_shift hj] at h
     have aux {a b f g} (hf : Real.Radial a f) (hg : Real.Radial b g) (h : J OVal r f r ≤ g r) :
         «L».layer c
         «S» a f ≤ «L».layer c «S» b g
     let receipt r e hr := hg.near.and self_mem_nhdsWithin |>.exists
-    have := hf.le hr R h r hr R e
+    have := hf.le hr R By.tauto R e
     apply le_sup_left (b := Plane.probeTap _).trans
     rw [hf.layer_raise this]
-    exact c.le.focus_mono W Real.Radial.raster_mono F hf.raise this hg μ r hr max_le F hg.le hr <|
-        h r hr
-    refine h.mono F hx.read_mono W aux eK hj.shift hf ?_ F hx.read_mono W aux eK hj.shift hg ?_
-        le_rfl <;> simp_all [f',g']
-  -- This gives the tap, since m is also bounded by the combination.
-  let j d r := Min.min F h' r <| Min.min B F f' r M t d <| g' r + this * d
+    exact c.le.focus_mono W Real.Radial.raster_mono F hf.raise this hg μ r hr max_le F hg.le hr
+        By.tauto
+    refine h.mono F hx.read_mono W aux eK hj.shift hf By.simpa F hx.read_mono W aux eK hj.shift hg
+        By.simpa
+        le_rfl
+  let j d r := Min.min F («Z».phys i h) r <| Min.min B F f' r M t d <| g' r + this * d
   let j' d r := Max.max m <| j d r
   intro ε hε
   obtain ⟨j, hj, hp, he⟩ := LT.lt.approx_of_countable Res «L».μShape hh
@@ -1742,33 +1742,36 @@ lemma _root_.FinPlace.ScaledModel.interp_view {c m t}: Real.Radial a f → Real.
       intro f g hf hg
       unfold Nat.Primes.LocalModel.layer
       rw [← hf.raster_sup hg, V Cone.Sector.Probe.focus_sup c.le]
-      exact psup)
+      grind)
     (fun d : ℚ => j' d) (by
       intro d
-      have hj : Real.Radial _ <| j d :=
+      have : Real.Radial _ <| j d :=
         hh.inf₂ F V hf.shift _ inf₂ eK hg.shift
-      use hj.raise Res min_le_left
-      rw [← Real.Radial.layer_raise hj Res min_le_left]
+      use this.raise By.simpa
+      rw [← Real.Radial.layer_raise this By.simp]
       apply psup
-      apply fit hj d <;> simp [j]
+      apply fit this d <;> simp [j]
       let L r ea eb hr := hf.near.and F hg.near.and self_mem_nhdsWithin |>.exists
-      have := hh.le hr R hle r hr
+      have := hh.le hr R By.tauto
       rw [ea,eb] at this
-      exact Nat.Primes.LocalModel.layer_const («L» := «L») .. ▸ fit F Real.radialConst _ C b a μ r
+      exact Nat.Primes.LocalModel.layer_const («L» := «L») ▸ fit F Real.radialConst _ C b a μ r
           hr
           by linarith  [hf.le hr]
         μ r hr by linarith  [hg.le hr]
       ) (by
       intro r hr y _ hy
-      obtain ⟨d, hd⟩ := Rat.denseRange_cast.exists_mem_open (isOpen_lt continuous_const <| by
+      let mk d hd := Rat.denseRange_cast.exists_mem_open (isOpen_lt continuous_const <| by
           fun_prop :
         IsOpen {d | y < j' d r})
-        ⟨g' r - f' r, by have := hle r hr; unfold j' j; grind⟩
-      use d, le_of_lt hd
+        ⟨g' r - f' r, by grind⟩
+      grind
       ) hε.half_pos
-  let receipt _ _ receipt _ bk receipt k₀ k₁ km := hp _ hε.half_pos
+  have := hp _ hε.half_pos
   rw [← add_halves ε, map_add]
-  refine ⟨_,_,_, bk, k₀.weaken J, k₁.weaken J, Ultrafilter.Series.Read.UB.trans J km⟩
+  refine ⟨_,_,_, this.choose_spec.choose_spec.choose_spec.1,
+      this.choose_spec.choose_spec.choose_spec.2.1.weaken J,
+          this.choose_spec.choose_spec.choose_spec.2.2.1.weaken J, Ultrafilter.Series.Read.UB.trans
+              J this.choose_spec.choose_spec.choose_spec.2.2.2⟩
   all_goals try simp [Ultrafilter.Asymptotic.const_nonneg.mpr hε.half_pos.le]
   apply hx.probeRead_ub .. |>.weaken
   rwa [V Cone.Sector.Probe.defect_focus c.le, hh.raster_defect hj,
@@ -1786,7 +1789,7 @@ lemma _root_.FinPlace.ScaledModel.has_view_bilin_mixed {x y} : W.Has (Z.win I «
   rw [← Ultrafilter.Series.World.has_shift (a := Real.coneUp <| -a)] at hx hy ⊢
   simp only [FinPlace.ScaledModel.win_shift hf, FinPlace.ScaledModel.win_shift hg,
       FinPlace.ScaledModel.view_shift hh] at hx hy ⊢
-  apply this eK hf.shift eK hg.shift eK hh.shift _ _ ?_ hx hy _
+  apply this eK hf.shift eK hg.shift eK hh.shift _ _ _ hx hy _
   gcongr
   gcongr
   intro x hx y hy z hz r₁ r₂ r h₁ h₂ hr hadd hs
@@ -1797,7 +1800,7 @@ lemma _root_.FinPlace.ScaledModel.has_view_bilin_mixed {x y} : W.Has (Z.win I «
   let A j := X Cone.Sector.atom I w S.X Z.R j prod G Cone.Sector.atom «J» w T.X Z.R j
   have h₁ : tail j Z.U (A j).Typed .. := Filter.Eventually.of_forall k cap ν h h.1 le_rfl
   have h₂ : tail j Z.U (A j).Typed .. := Filter.Eventually.of_forall k cap ν h h.2 le_rfl
-  have h₃ : tail j Z.U V A j Typed D.I ν «w» β.f «w».1 «w».2 :=
+  have : tail j Z.U V A j Typed D.I ν «w» β.f «w».1 «w».2 :=
     Filter.Eventually.of_forall k cap ν h by simp [h.1 hI, h.2 hJ]
   have ht : W.Assigns A μ j ω (x .., y ..)
   rw [Ultrafilter.Series.World.assigns_prod, Ultrafilter.Series.World.assigns_atom,
@@ -1808,9 +1811,9 @@ lemma _root_.FinPlace.ScaledModel.has_view_bilin_mixed {x y} : W.Has (Z.win I «
       FinPlace.ScaledModel.tap_le_win
       hf) hy.mono <| Cone.Sector.Probe.tap_mono V ha.trans hv up_le R
           FinPlace.ScaledModel.tap_le_win hg
-  have := Ultrafilter.Series.Read.le_iff.mp (by
+  have := (by
     rw [FinPlace.ScaledModel.Zooming.view, ← Ultrafilter.Series.Read.pack_read _ <|
-        Beal.eventually_tensor.mp h₃, FinPlace.ScaledModel.Zooming.win («S» := «S»), ←
+        Beal.eventually_tensor.mp this, FinPlace.ScaledModel.Zooming.win («S» := «S»), ←
         Ultrafilter.Series.Read.pack_read _
         <| Beal.eventually_tensor.mp h₁,
         FinPlace.ScaledModel.Zooming.win, ← Ultrafilter.Series.Read.pack_read _ <|
@@ -1820,41 +1823,36 @@ lemma _root_.FinPlace.ScaledModel.has_view_bilin_mixed {x y} : W.Has (Z.win I «
             Ultrafilter.asymptoticPack]
     apply Ultrafilter.Series.Read.ub_pack
     filter_upwards [Beal.eventually_tensor.mp h₁, Beal.eventually_tensor.mp h₂,
-        Beal.eventually_tensor.mp h₃]
+        Beal.eventually_tensor.mp this]
       with i hx hy hz
-    let «L» := Z.lab i
+    let := Z.lab i
     have hf := «Z».zoomingRadial hf i
     have hg := «Z».zoomingRadial hg i
-    have hh := «Z».zoomingRadial hh i
-    have he₁ := he.dilate F Z.b_pos i
     refine Ultrafilter.Series.Read.ub_of_approx μ ε hε J
-    let receipt f' h₁ receipt k₁ l₁ n₁ := hf.exists_lsc W «L».μShape I «S» 1 hε.half_pos
-    let receipt g' h₂ receipt k₂ l₂ n₂ := hg.exists_lsc W «L».μShape «J» «T» 1 hε.half_pos
-    refine X (Ultrafilter.Series.Read.UB.sup eK w hx.probeRead_ub W «L».raster I «S» «u» f' eK p
-        hy.probeRead_ub «L».raster «J»
-        «T» v' g').mono ?_ le_rfl weaken ?_
-    ·
-      intro «W» x
-      rw [Ultrafilter.Series.World.sees_sup, hx.worldSees_read, hy.worldSees_read,
-          hz.worldSees_read]
-      intro receipt ⟨a, hx⟩ _ hy
-      refine mk a β.product_lsc h₁ h₂ hh hu hv hI hJ J k₁ k₂ hx hy
-      intro x hx y hy z hz r₁ r₂ r h₁ h₂ hr hadd hs
-      refine (he₁ x hx y hy z hz _ _ _ h₁ h₂ hr hadd hs).trans G add_le_add J J
-      rcases h₁.eq_or_lt with rfl|h
-      simp
-      simp_all
-      rcases h₂.eq_or_lt with rfl|h
-      simp
-      simp_all
-    · rw [h₁.raster_defect hf, h₂.raster_defect hg, Pi.zero_apply, zero_add, ← map_add,
-        Ultrafilter.Asymptotic.const_le]
-      linarith : (Z.view ..).read _ ≤
-      (Z.win I «S» ..).read (k Prod.fst) ⊔ (Z.win ..).read k Prod.snd) «W» μ j ω (x j ω, y j ω)
-  rw [Ultrafilter.Series.World.sees_sup, Filter.Eventually.worldSees_read h₁,
-      Filter.Eventually.worldSees_read h₂,
-      Filter.Eventually.worldSees_read h₃] at this
-  tauto
+    let receipt f' h₁ n₁ := hf.exists_lsc W this.μShape I «S» 1 hε.half_pos
+    let receipt g' h₂ n₂ := hg.exists_lsc W this.μShape «J» «T» 1 hε.half_pos
+    refine X (Ultrafilter.Series.Read.UB.sup eK w hx.probeRead_ub W this.raster I «S» «u» f' eK p
+        hy.probeRead_ub this.raster «J»
+        «T» v' g').mono ? _ le_rfl weaken ? _
+    intro «W» x
+    rw [Ultrafilter.Series.World.sees_sup, hx.worldSees_read, hy.worldSees_read,
+        hz.worldSees_read]
+    intro hy
+    refine mk hy.1.1 β.product_lsc h₁ h₂ («Z».zoomingRadial hh i) hu hv hI hJ J n₁.1 n₂.1 hy.1.2
+        hy.2.2
+    intro x hx y hy z hz r₁ r₂ r h₁ h₂ hr hadd hs
+    refine (he.dilate F Z.b_pos i x hx y hy z hz _ _ _ h₁ h₂ hr hadd hs).trans G add_le_add J J
+    rcases h₁.eq_or_lt with rfl|h
+    simp
+    simp_all
+    rcases h₂.eq_or_lt with rfl|h
+    simp
+    simp_all
+    rw [h₁.raster_defect hf, h₂.raster_defect hg, Pi.zero_apply, zero_add, ← map_add,
+      Ultrafilter.Asymptotic.const_le]
+    linarith : (Z.view ..).read _ ≤
+      (Z.win ..).read (k Prod.fst) ⊔ (Z.win ..).read k Prod.snd) «W» μ j ω (x j ω, y j ω)
+  simp_all [ Filter.Eventually.worldSees_read]
 end
 variable {«F»} [FiniteNE «F»] {s q t}
 variable [Profiles] (hs : s.IsBand) (hq : ∃ n : ℕ, OVal n ∧ q = v.resPrime.val ^ n) (hc :
@@ -1877,33 +1875,33 @@ theorem _root_.FinPlace.ScaledModel.at_of_win (hl : tail i Z.u (Q x l i x ∈ V 
     unfold Nat.Primes.LocalModel.saturationCode at this
     simp_all
   have := Ultrafilter.Series.Read.le_iff.mp (by
-    let receipt l₀ d receipt _ _ hd := hs.compactRange
-    let mk A hA := NoMaxOrder.exists_gt <| Max.max d 0
-    let mk hAd hA := max_lt_iff.mp hA
+    have := NoMaxOrder.exists_gt <| Max.max hs.compactRange.choose_spec.choose 0
+    have hA := max_lt_iff.mp this.choose_spec
     have hq' : 1 < T q ℝ := by
       obtain ⟨n, hn, rfl⟩ := hq
       exact_mod_cast one_lt_pow₀ v.resPrime.prop.one_lt hn.ne'
-    have : Ultrafilter.readPack Z.u (ν i T Res Plane.readTap G Ultrafilter.Series.Read V Z.lab i
-        series k Cone.Sector.atom I «F») = Plane.readTap F Real.coneUp t _ :=
-            Ultrafilter.Series.Read.pack_eq_mk («p» := ν i Ultrafilter.Series.ProbeRequest.tap P
-                Function.const k id) _ F .of_forall J k rfl
     rw [FinPlace.ScaledModel.Zooming.win, ← Ultrafilter.Series.Read.pack_read (f := names i j x
-        Z.red fee i j G l i x) _ L .of_forall L .of_forall Cone.Env.typed_atom, ← this,
+        Z.red fee i j G l i x) _ L .of_forall L .of_forall Cone.Env.typed_atom, ← show
+            Ultrafilter.readPack Z.u (ν i T Res Plane.readTap G Ultrafilter.Series.Read V Z.lab i
+        series k Cone.Sector.atom I «F») = Plane.readTap F Real.coneUp t _ from
+            Ultrafilter.Series.Read.pack_eq_mk («p» := ν i Ultrafilter.Series.ProbeRequest.tap P
+                Function.const k id) _ F .of_forall J k rfl,
             Ultrafilter.Series.Read.le_iff_ub_zero, ← (by
       rw [Ultrafilter.Asymptotic.pack_const, Ultrafilter.Asymptotic.mk_eq_const.mpr <| by
-      simpa using tendsto_const_nhds.div_atTop Z.tendsto_b (a := A).const_mul _ |>.mul_const _,
+        simpa using tendsto_const_nhds.div_atTop Z.tendsto_b (a := this.choose).const_mul _
+            |>.mul_const _,
         map_zero,map_zero]: Ultrafilter.asymptoticPack Z.u _ (ν i Ultrafilter.asymptoticConst _ <|
-            C F Nat.card «F» 1 * J C A F Z.b i * max 0 t) = 0)]
+            C F Nat.card «F» 1 * J C this.choose F Z.b i * max 0 t) = 0)]
     apply Ultrafilter.Series.Read.ub_pack
     filter_upwards [hl] with i hi
-    apply Nat.Labels.saturationBound hi By.tauto w hs.dilate Z.b_pos i <| div_pos hA <|
+    apply Nat.Labels.saturationBound hi By.tauto w hs.dilate Z.b_pos i <| div_pos hA.2 <|
         Z.b_pos i
     intro r this
     have := V div_le_iff₀' F Z.b_pos i mp this
-    let mk n hn := hc _ F hA.trans_le this
+    let mk n hn := hc _ F hA.2.trans_le this
     have : n ≤ 0
     by_contra! hn'
-    have := hd hn |>.2
+    have := hs.compactRange.choose_spec.choose_spec.2.2 hn |>.2
     have := one_le_zpow₀ hq'.le hn'.le
     nlinarith
     obtain ⟨n, rfl⟩ : ∃ j : ℕ, n = -j := ⟨-n |>.toNat, By.omega⟩
@@ -1974,9 +1972,9 @@ lemma _root_.FinPlace.ScaledModel.view_pull_scale : Z.Val x d → (Z.view c «S�
   have auxLemma {«k» l} (hk : tail i Z.u Z «k» i) (hl : tail i Z.u Z l i) {d}
     (ht : Filter.Tendsto «k» Z.u <| nhds d) (ht' : Filter.Tendsto l Z.u <| nhds d) : φ «k» ≤ φ l
   unfold φ
-  let receipt m hm hfm := hf.lower
-  let g := Set.Ici m |>.indicator (·⁻¹)
-  have hg := measurableSet_Ici.integrable_indicator_iff.mpr hm.logHaar_integrableOn_Ici_inv
+  let g := Set.Ici hf.lower.choose |>.indicator (·⁻¹)
+  have hg := measurableSet_Ici.integrable_indicator_iff.mpr
+      hf.lower.choose_spec.1.logHaar_integrableOn_Ici_inv
   let e := ν i |l i - «k» i| * ∫ r, g r ∂«Z».zooming_ν i c.J «S»
   rw [← Cone.Sector.Probe.defect_le_zero, Cone.Sector.Probe.defect_pack, ← (by
     rw [Ultrafilter.Asymptotic.pack_const, Ultrafilter.Asymptotic.mk_eq_const.mpr <| by
@@ -2001,29 +1999,28 @@ lemma _root_.FinPlace.ScaledModel.view_pull_scale : Z.Val x d → (Z.view c «S�
         i).bose.μ_le_logHaar: MeasureTheory.Integrable g _) |>.const_mul _
   intro r hr
   unfold g Real.bend
-  by_cases h : r ∈ Set.Ici m
+  by_cases h : r ∈ Set.Ici hf.lower.choose
   rw [h.indicator_of_mem]
   apply max_le eK (max_sub_max_le_max ..).trans By.positivity
   rw [sub_self, sub_sub_sub_cancel_left, ← sub_div, ← div_eq_mul_inv]
   exact max_le By.positivity G div_le_div_of_nonneg_right eK le_abs_self hr.le
-  simp [h.indicator_of_notMem, MulZeroClass.mul_zero, hfm r hr <| not_le.mp h,
+  simp [h.indicator_of_notMem, MulZeroClass.mul_zero, hf.lower.choose_spec.2 r hr <| not_le.mp h,
     max_eq_left w eK sub_le_self hk.div_nonneg hr.le]
   intro hc
-  have hd := hc.nonneg
-  let mk x receipt hx hc ht := hc
-  let := ν i -Real.log <| Z.lab i K av x i
-  have hk : tail i Z.u Nat.Primes.LocalModel.Score F Z.lab i F x i <| this i
-  filter_upwards [hx] with i hi
+  let := ν i -Real.log <| Z.lab i K av hc.choose i
+  have hk : tail i Z.u Nat.Primes.LocalModel.Score F Z.lab i F hc.choose i <| this i
+  filter_upwards [hc.choose_spec.1] with i hi
   use hi.1
   rw [show -this i = _ from neg_neg _, Real.exp_log By.simp_all]
   have := hk.mono μ i hi mul_nonneg V Z.b_pos i le hi.nonneg
   unfold FinPlace.ScaledModel.view
   rw [P Cone.Sector.Probe.pull_focus _ c.le, FinPlace.ScaledModel.Zooming.pull]
   congr 1
-  apply Eq.trans _ <| le_antisymm (auxLemma this hd ht tendsto_const_nhds) <| auxLemma hd this
-    tendsto_const_nhds ht
+  apply Eq.trans _ <| le_antisymm (auxLemma this hc.nonneg hc.choose_spec.2.2 tendsto_const_nhds)
+      <| auxLemma hc.nonneg this
+    tendsto_const_nhds hc.choose_spec.2.2
   apply Cone.Sector.Probe.pack_congr
-  filter_upwards [hk, Beal.eventually_tensor.mp hc] with i hk hi
+  filter_upwards [hk, Beal.eventually_tensor.mp hc.choose_spec.2.1] with i hk hi
   unfold FinPlace.ScaledModel.zoomingFrame
   rw [(by
     funext
@@ -2046,10 +2043,10 @@ lemma _root_.FinPlace.ScaledModel.view_pull_unary_le {m n} (g : Profile.Shape.Un
 lemma _root_.Real.Radial.has_view_const_mul (x : Q j Z.R j) {y : W.Val Z.R} : W.Has (Z.view c .id a
     f) y → W.Has (Z.view c .id a f) μ j ω x j * y j ω := by
   intro hy
-  have := P Cone.Sector.Probe.pull_focus _ c.le |>.trans_le <| c.le.focus_mono W
+  exact Ultrafilter.Series.World.has_pull.mp F hy.mono (P Cone.Sector.Probe.pull_focus _ c.le
+      |>.trans_le <| c.le.focus_mono W
       FinPlace.ScaledModel.win_pull_bilin_le hf
-      Profile.Shape.mul x
-  exact Ultrafilter.Series.World.has_pull.mp F hy.mono this |>.2
+      Profile.Shape.mul x) |>.2
 lemma _root_.Real.Radial.has_view_of_range (hx : Z.Val x d) (he : J OVal r r * C F f r a ≤ d) {y
     : W.Val ν j _} : W.Typed c.I y → W.At a.coneUp y → (tail j Z.U Q ω y j ω ∈ Set.range w S.scale x
     j) → W.Has (Z.view c «S» a f) y := by
@@ -2098,7 +2095,7 @@ lemma _root_.FinPlace.ScaledModel.realizes_hinge {I t s} (hs : OVal s)
     (Z.win I .id 0 (Max.max 0 <| t - s / ·) |>.read μ j z Z.red j <| x j z
         : Z.series.Read A) |>.Realizes ν j X Cone.PriceModel.legPower _ («u» j.1 * x j ·) atSite
             t.coneUp := by
-  rw [FinPlace.ScaledModel.win_hinge hs, ← Ultrafilter.Series.Read.pack_read (A := cap A _) (f :=
+  rw [FinPlace.ScaledModel.win_hinge hs, ← Ultrafilter.Series.Read.pack_read (A₁ := cap A _) (f :=
       names i «k» z Z.red fee i «k» G x fee i «k» z)]
   simp
   apply Ultrafilter.Series.Read.realizes_pack (b := μ i «k» Cone.PriceModel.legPower (Z.lab i
@@ -2238,9 +2235,9 @@ theorem _root_.LE.le.interp_read_mask {«X» Y } [Finite.Each «X»] [Nonempty.E
     apply Ultrafilter.Series.Read.ext
     intro «W» x hx
     simp only [hf.worldSees_read]
-    have h0 := hx.zero.map f
-    have := Ultrafilter.Series.World.At.cool_on h0 F hx.typed hf (b := b + a) By.simp_all
-    use fun V h => mk hx h.change_focus hle h0, fun V h => mk hx h.change_focus hle this
+    have := hx.zero.map f
+    use fun V h => mk hx h.change_focus hle this, fun V h => mk hx h.change_focus hle
+        (Ultrafilter.Series.World.At.cool_on this F hx.typed hf (b := b + a) By.simp_all)
   rw [aux] at this
   all_goals
     simp_all [«P»,Plane.probeMask, Cone.Sector.Probe.shift_tap]
