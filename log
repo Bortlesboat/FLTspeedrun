@@ -32,3 +32,5 @@ OAI/NumberTheory/Transcendence/Tensor/Diagonal/SoupFast.lean DEAD 0 of 1 out, sa
     5 out: unsolved goals case false V₁ : Type M₁ : ℕ G : Map V₁ root : FnB V₁ p : V₁ → M₁.parentLabel h : «G».Valid root «p» v : V₁ this :   («G».env 
     6 out: unsolved goals case inf K : Type u_1 inst✝³ : Field «K» inst✝² : NumberField «K» L : Type u_2 inst✝¹ : Field «L» inst✝ : NumberField «L» f :
     7 out: cannot omit referenced section variable `inst✝²`
+    6 out: cannot omit referenced section variable `inst✝²`
+    5 out: unsolved goals case false V₁ : Type M₁ : ℕ G : Map V₁ root : FnB V₁ p : V₁ → M₁.parentLabel h : «G».Valid root «p» v : V₁ this :   («G».env 
