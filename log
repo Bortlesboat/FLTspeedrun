@@ -16,3 +16,10 @@ OAI/M208.lean 10/110 commands 5620 -> 5526 (94) 98s {'fold typed': 33, 'have sma
 OAI/M208.lean 20/110 commands 8159 -> 8053 (106) 107s {'fold typed': 33, 'have small': 3, 'this': 3, 'pattern let': 18, 'pattern obtain': 11, 'join': 3, 'bullet': 1, 'pattern intro': 2, 'fold plain': 30}
 OAI/M208.lean 30/110 commands 9605 -> 9462 (143) 113s {'fold typed': 35, 'have small': 3, 'this': 3, 'pattern let': 44, 'pattern obtain': 17, 'join': 4, 'bullet': 1, 'pattern intro': 2, 'fold plain': 31}
 OAI/M208.lean 40/110 commands 10513 -> 10370 (143) 116s {'fold typed': 35, 'have small': 3, 'this': 3, 'pattern let': 44, 'pattern obtain': 17, 'join': 4, 'bullet': 1, 'pattern intro': 2, 'fold plain': 31}
+OAI/M208.lean 50/110 commands 11026 -> 10877 (149) 117s {'fold typed': 35, 'have small': 3, 'this': 3, 'pattern let': 44, 'pattern obtain': 23, 'join': 4, 'bullet': 1, 'pattern intro': 2, 'fold plain': 31}
+OAI/M208.lean 60/110 commands 11459 -> 11292 (167) 119s {'fold typed': 35, 'have small': 3, 'this': 3, 'pattern let': 61, 'pattern obtain': 23, 'join': 4, 'bullet': 1, 'pattern intro': 2, 'fold plain': 31}
+OAI/M208.lean 70/110 commands 11841 -> 11673 (168) 120s {'fold typed': 35, 'have small': 3, 'this': 3, 'pattern let': 62, 'pattern obtain': 23, 'join': 4, 'bullet': 1, 'pattern intro': 2, 'fold plain': 31}
+OAI/M208.lean 80/110 commands 12171 -> 12003 (168) 121s {'fold typed': 35, 'have small': 3, 'this': 3, 'pattern let': 62, 'pattern obtain': 23, 'join': 4, 'bullet': 1, 'pattern intro': 2, 'fold plain': 31}
+OAI/M208.lean 90/110 commands 12409 -> 12241 (168) 121s {'fold typed': 35, 'have small': 3, 'this': 3, 'pattern let': 62, 'pattern obtain': 23, 'join': 4, 'bullet': 1, 'pattern intro': 2, 'fold plain': 31}
+OAI/M208.lean 100/110 commands 12579 -> 12411 (168) 121s {'fold typed': 35, 'have small': 3, 'this': 3, 'pattern let': 62, 'pattern obtain': 23, 'join': 4, 'bullet': 1, 'pattern intro': 2, 'fold plain': 31}
+OAI/M208.lean memory 2.5 free 12.5 hung 0 at 152s
