@@ -506,6 +506,7 @@ def usesJson (r : Recorded) (spots : Array (Nat × Nat × Name)) : IO Json := do
   let mut out := #[]
   for (a, b, n) in spots do
     let mut best : Option (Nat × Nat × TNode × Expr) := none
+    let mut full : Option (TNode × Expr) := none        -- the constant with the most arguments, also inside a larger term
     for t in r.terms ++ r.idents do
       let (x, y) := rng t.ti.stx
       if x ≤ a && b ≤ y then
@@ -518,6 +519,16 @@ def usesJson (r : Recorded) (spots : Array (Nat × Nat × Name)) : IO Json := do
               | none => true
               | some (x', y', _, e') => y - x > y' - x' || (y - x == y' - x' && e.getAppNumArgs > e'.getAppNumArgs)
             if better then best := some (x, y, t, e)
+          if let some e1 := e.find? (fun z => z.isApp && z.getAppFn.isConstOf n && !z.hasLooseBVars) then
+            let more := match full with
+              | none => true
+              | some (_, e') => e1.getAppNumArgs > e'.getAppNumArgs
+            if more then full := some (t, e1)
+    if best.isNone then
+      if let some (t, e) := full then best := some (a, b, t, e)
+    if let some (x, y, _, e) := best then
+      if let some (t, e') := full then
+        if e'.getAppNumArgs > e.getAppNumArgs then best := some (x, y, t, e')
     match best with
     | none => out := out.push Json.null
     | some (x, y, t, e) =>
