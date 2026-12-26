@@ -114,7 +114,7 @@ class Plan:
     def whole(self, x, r):
         """section variables that a declaration needs if its text stays as it is"""
         F = self.F
-        if r and 'inc' in r and r['why'] != 'prefix': s = set(r['inc'])
+        if r and r['ok']: s = set(r['inc'])
         else:
             rs = {root(t[3]) for t in x.ts if not t[3].startswith('.')}
             s = {v.uid for v in x.vars if v.name and v.name in rs} | set(x.inc)

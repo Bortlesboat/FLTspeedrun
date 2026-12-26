@@ -157,8 +157,11 @@ class Plan3(p2.Plan):
                 continue
             for q, sl in self.use[u].items():
                 if self.find(sl) == s.id and self.items[u][q].typed: need = True
-        if not need: return False
-        if s.ty: return True
+        if not s.ty: return False
+        if need: return True
+        for t in self.anchored.get(s.id, ()):
+            if t == s.id or not self.S[t].alive: continue
+            if not any(u >= 0 and any(self.find(sl) == s.id and not self.items[u][q].typed for q, sl in self.use[u].items()) for u in s.users & self.S[t].users): return True
         return False
 
     def pos(self, s): return (s.cmd, s.seq)
@@ -205,6 +208,14 @@ class Plan3(p2.Plan):
                 if s.ty or self.anchored.get(y):
                     if self.ikey(i, q) != self.skey(s) and t.u != s.org: return False
                 elif t.typed and not (t.u and self.find(self.slotof[t.u]) == y): return False
+            ex = [(0, self.pos(self.S[us[q]])) if q in us else (1, (q, 0)) for q, t in enumerate(it) if t.kind == 0]
+            if ex:
+                old = 0
+                for q, t in enumerate(it):
+                    if t.kind == 0: old += 1; continue
+                    if t.kind == 3: continue
+                    p = (0, self.pos(self.S[us[q]])) if q in us else (1, (q, 0))
+                    if sum(1 for e in ex if e < p) != old: return False
             thm = self.ok[i]['kw'] == 'theorem'
         else:
             w, inc = self.keptD[i]
@@ -288,11 +299,17 @@ class Plan3(p2.Plan):
         ks = self.kinds_of.get((s.id, i))
         return ks
 
-    def remap_kinds(self):
-        self.kinds_of = {}
-        for (sl, i), k in self.kinduse.items(): self.kinds_of[(self.find(sl), i)] = k
-        for i, it in self.items.items():
-            for q, sl in self.use[i].items(): self.kinds_of[(self.find(sl), i)] = it[q].kind
+    def remap_kinds(self, who=None):
+        """which bracket each command needs for each slot; only for the commands `who` if given"""
+        if who is None:
+            self.kinds_of = {}; self.kuse = collections.defaultdict(list)
+            for sl, i in self.kinduse: self.kuse[i].append(sl)
+            who = set(self.items) | set(self.kuse)
+        for i in who:
+            for sl in self.kuse.get(i, ()): self.kinds_of[(self.find(sl), i)] = self.kinduse[(sl, i)]
+            if i in self.items:
+                it = self.items[i]
+                for q, sl in self.use[i].items(): self.kinds_of[(self.find(sl), i)] = it[q].kind
 
     def total(self):
         by, ev = self.lines(); c = 0
@@ -306,19 +323,29 @@ class Plan3(p2.Plan):
                 prev = g
             prev = None
             for s, k in ev.get(p, []): c += 1 if prev == k else 3; prev = k
-        c += sum(self.hc.values()) + 2 * len(self.kept_secs)
+        c += sum(self.hc.values()) + 2 * len(self.kept_secs) + 60 * self.clashes()
         return c
+
+    def clashes(self):
+        """pairs of variables in scope together that must have the same name"""
+        by = collections.defaultdict(list); n = 0
+        for s in self.S:
+            if s.alive and s.fixed and s.kind != 3: by[s.fixed].append((s.cmd, self.endc(s.cmd)))
+        for l in by.values():
+            for x in range(len(l)):
+                for y in range(x): n += l[x][0] < l[y][1] and l[y][0] < l[x][1]
+        return n
 
     # ------------------------------------------------------------ steps
     def snapshot(self):
         return (list(self.parent), {i: dict(u) for i, u in self.use.items()}, [(s.alive, s.cmd, s.seq, set(s.users), s.fixed, collections.Counter(s.names), list(s.ty)) for s in self.S],
-                list(self.kept_secs), dict(self.hc), len(self.S))
+                list(self.kept_secs), dict(self.hc), len(self.S), dict(self.kinds_of))
 
     def restore(self, z):
         self.parent, self.use, ss, self.kept_secs, self.hc, n = z[0][:], {i: dict(u) for i, u in z[1].items()}, z[2], list(z[3]), dict(z[4]), z[5]
         del self.S[n:]
         for s, (a, c, q, u, f, nm, ty) in zip(self.S, ss): s.alive, s.cmd, s.seq, s.users, s.fixed, s.names, s.ty = a, c, q, set(u), f, collections.Counter(nm), list(ty)
-        self.anch(); self.refresh(); self.remap_kinds()
+        self.anch(); self.refresh(); self.kinds_of = dict(z[6])
 
     def bad(self, who):
         for i in who:
@@ -331,7 +358,9 @@ class Plan3(p2.Plan):
 
     def drop_sections(self):
         for s in sorted([s for s in self.sec if s['can'] and s in self.kept_secs], key=lambda s: -s['a']):
+            cl = self.clashes()
             self.kept_secs.remove(s); self.refresh()
+            if self.clashes() > cl: self.kept_secs.append(s); self.refresh(); continue
             rng = [i for i in self.everyone() if s['b'] is not None and i > s['a']]
             if self.bad(rng): self.kept_secs.append(s); self.refresh()
             else: self.log['sections dropped'] += 1
@@ -357,8 +386,8 @@ class Plan3(p2.Plan):
             A.cmd, A.seq, A.fixed = old; return False
         self.parent[b] = a; B.alive = False; A.users = ua | ub
         A.fixed = A.fixed or B.fixed
-        self.anch(); self.refresh(); self.remap_kinds()
         who = {(i if i >= 0 else -i - 1) for i in A.users}
+        self.anch(); self.refresh(); self.remap_kinds(who)
         if A.kind == 3:
             pass
         ok = not self.bad(who)
@@ -369,7 +398,7 @@ class Plan3(p2.Plan):
             c = self.total()
             if c < self.cur: self.cur = c; A.names += B.names; return True
         self.parent[b] = b; B.alive = True; A.users = ua; A.cmd, A.seq, A.fixed = old
-        self.anch(); self.refresh(); self.remap_kinds()
+        self.anch(); self.refresh(); self.remap_kinds(who)
         return False
 
     def take_type(self, X, Y):
@@ -440,8 +469,8 @@ class Plan3(p2.Plan):
             X, Y = self.S[x], self.S[y]
             if not self.take_type(X, Y): self.restore(z); self.cur = cur; return False
             self.parent[y] = x; Y.alive = False; X.users = X.users | Y.users; X.fixed = X.fixed or Y.fixed; X.names += Y.names
-        self.anch(); self.refresh(); self.remap_kinds()
         who = {(i if i >= 0 else -i - 1) for i in A.users}
+        self.anch(); self.refresh(); self.remap_kinds(who)
         if not self.bad(who):
             c = self.total()
             if c < cur: self.cur = c; return True
@@ -496,7 +525,7 @@ class Plan3(p2.Plan):
                 if self.vis(t, i) and self.skey(t) == k: self.use[i][o] = t.id; add.append(t); break
         for t in add: t.users = t.users | {i}
         if q in self.prots[i]: s.fixed = it[q].name
-        self.remap_kinds()
+        self.remap_kinds([i])
         if self.check(i):
             h = self.hc[i]; self.hc[i] = self.hcost(i); c = self.total()
             if c < self.cur:
@@ -504,7 +533,7 @@ class Plan3(p2.Plan):
             self.hc[i] = h
         self.use[i] = old; s.users = ou; s.fixed = of
         for t in add[1:]: t.users = t.users - {i}
-        self.remap_kinds()
+        self.remap_kinds([i])
         return False
 
     def new_slot(self, i, q, cmd):
@@ -522,6 +551,7 @@ class Plan3(p2.Plan):
             if self.mode.get(i, 0) >= 1: continue
             for q, t in enumerate(it):
                 if q in self.use[i] or t.raw or not t.ment or t.kind == 3 or t.name in ('', '_') or (self.rec[i] and t.o == 'h'): continue
+                if ' '.join(z[3] for z in golf.ltoks(t.ty)) in self.opts.get('nonew', ()): continue
                 groups[(t.canon,)].append((i, q))
         ch = False
         for g in sorted(groups.values(), key=lambda g: -len(g) * (3 + cost(self.items[g[0][0]][g[0][1]].ty))):

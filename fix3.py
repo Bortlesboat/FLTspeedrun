@@ -3,7 +3,8 @@ wherever Lean disagrees, until the file compiles and every constant has its old 
 import collections, json, os, re, sys, time, traceback
 import golf, p2, p3, comp, named
 
-ROUNDS = 9
+ROUNDS = 14
+COMMON = {'mk', 'inj', 'ext', 'val', 'symm', 'trans', 'mp', 'mpr', 'le', 'lt', 'of', 'map', 'comp', 'add', 'mul', 'sum', 'left', 'right', 'refl', 'mono', 'cast', 'bound', 'pos', 'nonneg', 'zero', 'one', 'casesOn', 'rec', 'recOn', 'noConfusion', 'fst', 'snd', 'id', 'smul', 'sub', 'neg'}
 
 
 def nonspace(text):
@@ -24,11 +25,11 @@ def differs(m):
 
 
 def run(rel, out, NAMED, AT):
-    t0 = time.time(); level = collections.Counter(); st = {'mode': {}, 'nohoist': set(), 'keepsec': set(), 'frozen': set()}
+    t0 = time.time(); level = collections.Counter(); st = {'mode': {}, 'nohoist': set(), 'keepsec': set(), 'frozen': set(), 'nonew': set()}
     best = None; hist = []
     for r in range(ROUNDS):
         F, d1 = p2.load(rel)
-        P = p3.Plan3(F, d1, dict(mode=dict(st['mode']), nohoist=set(st['nohoist']), keepsec=set(st['keepsec']), frozen=set(st['frozen']), named=NAMED, at=AT))
+        P = p3.Plan3(F, d1, dict(mode=dict(st['mode']), nohoist=set(st['nohoist']), keepsec=set(st['keepsec']), frozen=set(st['frozen']), nonew=set(st['nonew']), named=NAMED, at=AT))
         P.run3(); t = P.text3(); a = golf.count(F.raw.decode('utf-8')); b = golf.count(t); w = comp.wrap(t)
         msgs, sec = comp.compile(rel, w, os.path.join(out, 'work'))
         done = msgs[-1]
@@ -64,30 +65,46 @@ def run(rel, out, NAMED, AT):
         if done['op'] == 'done' and not done['errors'] and not done['changed']:
             open(os.path.join(out, 'new', rel.replace('/', '.')), 'w', encoding='utf-8', newline='\n').write(w); best = b; break
         if done['op'] != 'done': print('     DIED', done['msg'][-300:], flush=True); break
-        if vbad:                                        # errors in a variable line explain the ones after it
-            for c in vbad:
-                level[('line', c)] += 1
-                for s in P.S:
-                    if s.alive and s.cmd == c:
-                        st['nohoist'].add(('slot', s.org))
-                        if level[('line', c)] > 1:
-                            if isinstance(s.org, tuple): st['mode'][s.org[1]] = max(1, st['mode'].get(s.org[1], 0))
-                            else: st['frozen'].add(s.org)
+        def freeze(i):
+            w0 = P.whole(P.bycmd[i], P.p1.get(i))
+            for u in w0:
+                v = F.vars[u]
+                while v.old: v = F.vars[v.old]
+                st['frozen'].add(v.uid); st['frozen'].add(u)
+            for s in P.sec:
+                if s['a'] < i and (s['b'] is None or i < s['b']): st['keepsec'].add(s['a'])
         first = min(vbad) if vbad else 10 ** 9
+        for c in vbad:                                  # errors in a variable line explain the ones after it
+            level[('line', c)] += 1
+            for s in P.S:
+                if s.alive and s.cmd == c:
+                    st['nohoist'].add(('slot', s.org))
+                    if isinstance(s.org, tuple): st['nonew'].add(' '.join(z[3] for z in golf.ltoks(P.items[s.org[1]][s.org[2]].ty))) if s.ty or s.kind == 3 else st['mode'].__setitem__(s.org[1], max(1, st['mode'].get(s.org[1], 0)))
+                    else: st['frozen'].add(s.org)
+        suspects = {}                                   # last component of a constant that failed or changed -> its command
         for i in bad:
+            for c in P.bycmd[i].info.get('consts', []):
+                z = c.split('.')[-1].strip('«»')
+                if z not in COMMON: suspects.setdefault(z, i)
+        for m in msgs:
+            if m['op'] == 'perm' and m['name'] in owner:
+                z = m['name'].split('.')[-1].strip('«»')
+                if z not in COMMON: suspects.setdefault(z, -owner[m['name']] - 1)
+        hitme = 0
+        for i in sorted(bad):
             if i > first and level[('line', first)] < 3: continue
-            level[i] += 1
+            ws = {c.strip('«»') for z in golf.ltoks(P.bycmd[i].text) for c in z[3].split('.')}
+            why = {suspects[z] for z in ws if z in suspects} - {i, -i - 1}
+            if level[i] < 2 and not bad[i].startswith(('changed', 'missing')):
+                if any(j >= 0 and j < i for j in why): level[i] += .5; continue      # follows from another failure
+                pm = [-j - 1 for j in why if j < 0 and level[-j - 1] < 2]
+                if pm and level[i] >= 1:                # a constant that it uses has its arguments in another order
+                    for j in pm: level[j] = 2; st['mode'][j] = 2; freeze(j)
+                    level[i] += .5; hitme += 1; continue
+            level[i] = int(level[i]) + 1; hitme += 1
             if i not in P.items and level[i] == 1: level[i] = 2
-            if level[i] == 1: st['mode'][i] = 2
-            else:
-                st['mode'][i] = 2
-                w0 = P.whole(P.bycmd[i], P.p1.get(i))
-                for u in w0:
-                    v = F.vars[u]
-                    while v.old: v = F.vars[v.old]
-                    st['frozen'].add(v.uid); st['frozen'].add(u)
-                for s in P.sec:
-                    if s['a'] < i and (s['b'] is None or i < s['b']): st['keepsec'].add(s['a'])
+            st['mode'][i] = 2
+            if level[i] >= 2: freeze(i)
     json.dump({'rel': rel, 'ok': best is not None, 'old': a, 'new': best, 'hist': hist, 'mode': sorted(st['mode'].items()), 'nohoist': [list(z) for z in st['nohoist']], 'keepsec': sorted(st['keepsec']), 'frozen': sorted(st['frozen'])},
               open(os.path.join(out, 'new', rel.replace('/', '.') + '.json'), 'w'), ensure_ascii=False)
     print(f"{rel} {'OK' if best is not None else 'NOT OK'} saved {a - best if best is not None else 0} of {a} after {len(hist)} rounds {time.time()-t0:.0f}s", flush=True)

@@ -207,6 +207,9 @@ partial def run (path : String) (mod : Name) (old : System.FilePath) (out : Stri
         say <| Json.mkObj [("op", "missing"), ("name", c.name.toString)]
     | some d =>
       let (same, pm') := sameType pm c d
+      if same && !noise then
+        if let some (q, _) := pm'[c.name]? then
+          if q.size > 0 then say <| Json.mkObj [("op", "perm"), ("name", c.name.toString)]
       pm := pm'
       unless same || noise do
         nch := nch + 1
