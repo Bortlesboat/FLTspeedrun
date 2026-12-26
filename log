@@ -63,3 +63,5 @@ OAI/M226.lean 170/174 commands 15129 -> 14871 (258) 582s {'pattern obtain': 58, 
 OAI/M226.lean memory 2.4 free 12.6 hung 0 at 687s
 OAI/M226.lean memory 2.4 free 12.5 hung 0 at 807s
 OAI/M226.lean memory 2.4 free 12.5 hung 0 at 927s
+OAI/M226.lean searched 174 of 174 commands: 15789 -> 15523 (266) in 997s gain {'pattern obtain': 58, 'pattern let': 136, 'pattern intro': 32, 'pattern rintro': 14, 'fold plain': 3, 'this': 1, 'have small': 2, 'join': 4, 'fold typed': 14} undone {}
+    {'local': 845, 'local ms': 2639437, 'block unusable': 7, 'full': 169, 'full ms': 755364, 'try join': 54, 'try have small': 10, 'try pattern let': 334, 'try pattern rintro': 46, 'try pattern obtain': 173, 'hit pattern obtain': 10, 'hit pattern let': 43, 'try unused have': 67, 'no paths': 11, 'try fold typed': 113, 'try fold plain': 36, 'try pattern intro': 19, 'hit pattern intro': 10, 'try this': 9, 'hit fold plain': 1, 'hit this': 1, 'hit pattern rintro': 2, 'try bullet': 2, 'hit have small': 1, 'time': 16, 'hit join': 3, 'stuck': 1, 'hit fold typed': 1}
