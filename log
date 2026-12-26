@@ -28,3 +28,4 @@ OAI/M208.lean 20/55 commands 5293 -> 5207 (86) 2681s {'span': 36, 'hint simp': 1
 OAI/M208.lean memory 5.8 free 8.2 hung 0 at 2696s
 OAI/M208.lean memory 5.8 free 8.2 hung 0 at 2816s
 OAI/M208.lean 30/55 commands 5837 -> 5743 (94) 2819s {'span': 36, 'hint simp': 10, 'header': 9, 'hint simp_all': 5, 'proof': 31, 'hint exact': 1, 'header proof': 2}
+OAI/M208.lean 40/55 commands 6151 -> 6039 (112) 2876s {'span': 36, 'hint simp': 10, 'header': 14, 'hint simp_all': 16, 'proof': 31, 'hint exact': 1, 'header proof': 4}
