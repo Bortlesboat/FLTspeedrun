@@ -269,23 +269,23 @@ structure _root_.Function.Frame (v : k) r b t («X» : Type) [MetricSpace «X»]
   span : R i j r.h * Dist.dist F «F» i F «F» j ≤ Dist.dist F v i F v j + t
 section
 variable {v : ι₁ → Schanuel.Cube.Vec} {r b t «X»} [MetricSpace «X»] (D : v.Frame r b t «X») (i :
-    ι₁) (j)
+    ι₁) (x₁)
 lemma _root_.Function.Frame.m_pos : OVal D.m := by grind [D.twice, Schanuel.Cube.Batch.N_pos]
 variable (v)
-def _root_.Function.frameReach := ‖v i‖ + j * v.extent + j*j
-def _root_.Function.frameErr := j * C G v.frameReach i j + j * μ v.extent
+def _root_.Function.frameReach := ‖v i‖ + x₁ * v.extent + x₁*x₁
+def _root_.Function.frameErr := x₁ * C G v.frameReach i x₁ + x₁ * μ v.extent
 variable {v}
-def _root_.Function.Frame.pot := r.h * μ w w Dist.dist D.g j D.F i
+def _root_.Function.Frame.pot := r.h * μ w w Dist.dist D.g x₁ D.F i
 def _root_.Function.trend (v : k) r b i x :=
   r.h * μ ‖T r.n ℝ • v i‖ - ν ⟪v.cubePos G Schanuel.Cube.Batch.cubeN r b x, v i⟫
 local notation "Q" => r.cubeN b
-def _root_.Function.Frame.progress x := Q * C G D.pot j x G D.pot j B x G Nat.cubeStep i 1
+def _root_.Function.Frame.progress x := Q * C G D.pot x₁ x G D.pot x₁ B x G Nat.cubeStep i 1
 def _root_.Schanuel.Cube.Batch.time (r b : Schanuel.Cube.Batch) : I := by
   use r.h / r.cubeN b
   use r.hpos.le.div_nonneg By.positivity, div_le_one_of_le₀ (r.h_le.trans <| by
     exact_mod_cast Schanuel.Cube.Batch.N_pos ..) <| By.positivity
-lemma _root_.Function.Frame.n_mul_time b : j.cubeN b * T G Schanuel.Cube.Batch.time j b ℝ =
-  j.h := by
+lemma _root_.Function.Frame.n_mul_time b : x₁.cubeN b * T G Schanuel.Cube.Batch.time x₁ b ℝ =
+  x₁.h := by
   apply mul_div_cancel₀
   exact_mod_cast Schanuel.Cube.Batch.N_pos .. |>.ne'
 variable [CAT.Space «X»] (x)
@@ -295,14 +295,14 @@ def _root_.Function.Frame.pair i j := Q * Dist.dist G D.y x i G D.y x j
 def _root_.Function.lossBound (v : k) i t :=
   Real.sqrt <| μ B ‖v i‖ t + v.frameReach i t ^ 2 - ν μ ‖v i‖ + 4 * v.frameErr i t
 def _root_.Function.Frame.skew :=
-  D.progress i i x + D.progress j j x - D.progress i j x - D.progress j i x
+  D.progress i i x + D.progress x₁ x₁ x - D.progress i x₁ x - D.progress x₁ i x
 def _root_.Function.pairBound (v : k) i j t :=
   let := Dist.dist F v i <| v j
   μ B this t - μ this + ν t * B this t + ν B this t * B G v.lossBound i t G v.lossBound j t + 8 * B
       G v.frameErr i t G v.frameErr j t
-def _root_.Function.Frame.bill x := S i D.loss x i + S i S j μ C W D.pair x i j w w Dist.dist v i v
+def _root_.Function.Frame.bill := S i D.loss x₁ i + S i S j μ C W D.pair x₁ i j w w Dist.dist v i v
     j
-lemma _root_.Function.Frame.loss_le_bill x: S i D.loss x i ≤ D.bill x:= le_add_of_nonneg_right
+lemma _root_.Function.Frame.loss_le_bill: S i D.loss x₁ i ≤ D.bill x₁:= le_add_of_nonneg_right
     By.positivity
 def _root_.Function.Frame.bill_nonneg x :=
   sum_nonneg (cap by unfold Function.Frame.loss
