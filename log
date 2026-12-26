@@ -1,3 +1,4 @@
 OAI/NumberTheory/Beal/SpectralBound/Inequality.lean round 0 errors 1 2s
    !! heory/Beal/SpectralBound/Inequality.lean None import OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale failed, environment already contains 'OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.mk._flat_ctor' from FLT.Terms
 OAI/M74.lean round 0 errors 0 26s
+OAI/NumberTheory/Beal/Segre/Thermal.lean round 0 errors 0 36s
