@@ -33,3 +33,8 @@ OAI/M38.lean memory 5.5 free 9.0 hung 0 at 3307s
 OAI/M38.lean memory 5.6 free 9.0 hung 0 at 3427s
 OAI/M38.lean 20/95 commands 3514 -> 3445 (69) 3468s {'close ac_rfl': 6, 'hint grind': 6, 'close tauto': 2, 'span': 24, 'proof': 22, 'close grind': 3, 'drop step': 5, 'header': 1, 'hint simp_all': 8}
 OAI/M38.lean 30/95 commands 3719 -> 3642 (77) 3497s {'close ac_rfl': 6, 'hint grind': 6, 'close tauto': 2, 'span': 24, 'proof': 22, 'close grind': 3, 'drop step': 5, 'header': 1, 'hint simp_all': 8}
+OAI/M38.lean 40/95 commands 3897 -> 3819 (78) 3521s {'close ac_rfl': 6, 'hint grind': 6, 'close tauto': 2, 'span': 24, 'proof': 22, 'close grind': 3, 'drop step': 5, 'header': 2, 'hint simp_all': 8}
+OAI/M38.lean 50/95 commands 4045 -> 3961 (84) 3539s {'close ac_rfl': 6, 'hint grind': 6, 'close tauto': 2, 'span': 24, 'proof': 22, 'close grind': 3, 'drop step': 5, 'header': 8, 'hint simp_all': 8}
+OAI/M38.lean 60/95 commands 4170 -> 4086 (84) 3544s {'close ac_rfl': 6, 'hint grind': 6, 'close tauto': 2, 'span': 24, 'proof': 22, 'close grind': 3, 'drop step': 5, 'header': 8, 'hint simp_all': 8}
+OAI/M38.lean memory 5.6 free 9.0 hung 0 at 3547s
+OAI/M38.lean 70/95 commands 4272 -> 4187 (85) 3558s {'close ac_rfl': 6, 'hint grind': 6, 'close tauto': 2, 'span': 24, 'proof': 22, 'close grind': 3, 'drop step': 5, 'header': 8, 'hint simp_all': 8, 'header proof': 1}
