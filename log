@@ -38,3 +38,4 @@ OAI/M147.lean GD NOT OK [{'name': 'Spectral.Input.State.harvest', 'new': [['K₁
 OAI/M237.lean: loaded in 32s, 62 commands, errors 0
 OAI/M237.lean memory 2.3 free 12.6 hung 0 at 36s
 OAI/M237.lean memory 2.5 free 12.3 hung 0 at 156s
+OAI/M237.lean memory 2.5 free 12.0 hung 0 at 276s
