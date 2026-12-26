@@ -2763,3 +2763,36 @@ Hint: The binding can be removed (if unused) or named `_` (if used implicitly). 
 
 Note: This linter can be disabled with `set_option linter.unusedVariables false`
 warning: OAI/M31.lean:583:6: `if_pos` has been deprecated: Use `ite_eq_left` instead
+⚠ [8978/8983] Built OAI.M274 (60s)
+warning: OAI/M274.lean:91:35: Variable name `σ` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _σ
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: OAI/M274.lean:91:37: Variable name `a` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _a
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+info: OAI/M274.lean:499:6: Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+warning: OAI/M274.lean:225:27: This simp argument is unused:
+  hg'
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [y, hg]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: OAI/M274.lean:522:49: This simp argument is unused:
+  Finset.sum_div
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Finset.mul_sum, Nat.Leaf.width]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
