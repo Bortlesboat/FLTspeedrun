@@ -70,3 +70,7 @@ OAI/NumberTheory/Beal/LocalModel/Construction.lean memory 5.6 free 9.0 hung 0 at
 OAI/NumberTheory/Beal/LocalModel/Construction.lean 20/39 commands 1536 -> 1502 (34) 1333s {'proof': 16, 'header': 12, 'span': 22, 'hint simp_all': 1, 'header proof': 3}
 OAI/NumberTheory/Beal/LocalModel/Construction.lean memory 5.6 free 9.0 hung 0 at 1349s
 OAI/NumberTheory/Beal/LocalModel/Construction.lean 30/39 commands 1739 -> 1699 (40) 1422s {'proof': 16, 'header': 18, 'span': 22, 'hint simp_all': 1, 'header proof': 3}
+OAI/NumberTheory/Beal/LocalModel/Construction.lean memory 5.6 free 9.0 hung 0 at 1469s
+OAI/NumberTheory/Beal/LocalModel/Construction.lean searched 39 of 39 commands: 3269 -> 3209 (60) in 1504s gain {'proof': 16, 'header': 18, 'span': 22, 'hint simp_all': 1, 'header proof': 3} undone {'span': 13, 'close simp': 2, 'proof': 4}
+    {'local': 29178, 'local ms': 2714465, 'search': 249, 'search ms': 1081881, 's closers': 2410, 'span ok': 79, 'span': 29900, 's spans': 575, 'tclose': 4125, 'tclose ms': 926452, 'proof hit': 28, 's proofs': 569, 's drop': 75, 'full': 13513, 'full ms': 2804807, 's header': 584, 'span full no': 24, 'undone': 19, 'item unusable': 5, 'header unusable': 1}
+OAI/NumberTheory/Beal/LocalModel/Construction.lean part 0 of 1 finished
