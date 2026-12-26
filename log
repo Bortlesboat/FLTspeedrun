@@ -32,3 +32,5 @@ OAI/NumberTheory/Transcendence/Tensor/WireGeometry/Comparison.lean DEAD 0 of 1 o
     1 out: Unknown constant `OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.Host.look_none`
 OAI/M31.lean DEAD 0 of 1 out, saved 0 in 136s
     1 out: `grind` failed case grind.2.1 p : Nat.Primes b : «p».Budget f g : b.Strip h : Disjoint f g this_1 : ∀ (r : ℝ), f.val r = 0 ∨ g.val r = 0 thi
+    1 out: Type mismatch: After simplification, term   congrArg (⇑(MvPolynomial.eval₂Hom φ x)) this  has type   @Eq I (∏ x_1, (∑ x_2, φ (A x_1 x_2) * x
+OAI/M178.lean DEAD 0 of 1 out, saved 0 in 157s
