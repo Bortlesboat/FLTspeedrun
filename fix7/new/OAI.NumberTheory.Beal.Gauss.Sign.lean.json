@@ -1,0 +1,1 @@
+{"rel": "OAI/NumberTheory/Beal/Gauss/Sign.lean", "ok": true, "old": 3724, "new": 3656, "hist": [[3626, 0, 1, 49], [3656, 0, 0, 37]], "soft": [], "mode": [], "nohoist": [["slot", 47], ["slot", 37], ["slot", 40], ["slot", 46], ["slot", 43], ["slot", 39], ["slot", 42], ["slot", 45], ["slot", 44]], "keepsec": [], "frozen": [37, 39, 40, 42, 43, 44, 45, 46, 47]}
