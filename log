@@ -48,3 +48,4 @@ OAI/M237.lean memory 5.6 free 9.1 hung 0 at 4976s
 OAI/M237.lean 10/31 commands 7252 -> 7057 (195) 5056s {'span': 99, 'close nlinarith': 1, 'hint simp': 2, 'hint grind': 3, 'proof': 29, 'this': 1, 'header': 4, 'close simpa': 2, 'close simp_all': 13, 'close grind': 31, 'drop step': 14, 'hint simpa': 3}
 OAI/M237.lean memory 5.6 free 9.1 hung 0 at 5096s
 OAI/M237.lean memory 5.6 free 9.1 hung 0 at 5216s
+OAI/M237.lean 20/31 commands 8066 -> 7860 (206) 5254s {'span': 99, 'close nlinarith': 1, 'hint simp': 2, 'hint grind': 3, 'proof': 31, 'this': 1, 'header': 6, 'close simpa': 2, 'close simp_all': 13, 'close grind': 31, 'drop step': 14, 'hint simpa': 3}
