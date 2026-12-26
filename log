@@ -8,3 +8,5 @@ OAI/M205.lean memory 4.9 free 8.5 hung 0 at 666s
 OAI/M205.lean memory 4.9 free 8.5 hung 0 at 786s
 OAI/M205.lean memory 4.9 free 8.6 hung 0 at 906s
 OAI/M205.lean memory 4.9 free 8.5 hung 0 at 1026s
+OAI/M205.lean memory 4.9 free 8.5 hung 0 at 1147s
+OAI/M205.lean 10/59 commands 2548 -> 2499 (49) 1149s {'close grind': 22, 'span': 32, 'proof': 36, 'hint apply': 15}
