@@ -21,3 +21,4 @@ OAI/NumberTheory/Transcendence/Tensor/Diagonal/DiskBasic.lean memory 5.5 free 9.
 OAI/NumberTheory/Transcendence/Tensor/Diagonal/DiskBasic.lean 30/107 commands 4478 -> 4395 (83) 1796s {'proof': 28, 'span': 24, 'this': 1, 'hint apply': 6, 'header': 12, 'hint grind': 10, 'header proof': 2}
 OAI/NumberTheory/Transcendence/Tensor/Diagonal/DiskBasic.lean memory 5.6 free 9.2 hung 0 at 1875s
 OAI/NumberTheory/Transcendence/Tensor/Diagonal/DiskBasic.lean 40/107 commands 4895 -> 4801 (94) 1900s {'proof': 28, 'span': 29, 'this': 1, 'hint apply': 6, 'header': 17, 'hint grind': 10, 'header proof': 3}
+OAI/NumberTheory/Transcendence/Tensor/Diagonal/DiskBasic.lean 50/107 commands 5228 -> 5130 (98) 1937s {'proof': 28, 'span': 29, 'this': 1, 'hint apply': 6, 'header': 18, 'hint grind': 10, 'header proof': 6}
