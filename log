@@ -23,3 +23,5 @@ OAI/NumberTheory/Beal/JetBounds/Aligned.lean SD done 42 of 42 needs 20 with a st
 OAI/M176.lean loaded 28 s 158 commands, errors 0
 lemmas in sight 323 switchable 323 commands 17 29s []
 OAI/M176.lean SD done 17 of 17 needs 29 with a stand-in 2 {'tests': 443} 731s
+OAI/NumberTheory/Beal/WindowPrice/Recession.lean loaded 16 s 171 commands, errors 0
+lemmas in sight 323 switchable 323 commands 30 17s []
