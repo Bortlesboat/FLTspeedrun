@@ -74,3 +74,4 @@ FLT.lean: loaded in 34s, 3 commands, errors 0
 FLT.lean memory 2.4 free 12.7 hung 0 at 38s
 FLT.lean memory 2.9 free 11.5 hung 0 at 158s
 FLT.lean memory 3.1 free 12.1 hung 0 at 278s
+FLT.lean memory 2.7 free 12.4 hung 0 at 398s
