@@ -348,19 +348,19 @@ end
 variable {«S» : Finset α} {«σ» a}
 section
 variable («P»)
-def _root_.Nat.Primes.Prism.charge (j : ℕ) «S» (σ : α → _) a := j * L i «S» F w P.w σ i
+def _root_.Nat.Primes.Prism.charge (j : ℕ) «S» (σ : α → p.jetsSlot «K») a := j * L i «S» F w P.w σ i
     a
 theorem _root_.Nat.Primes.Prism.charge_nonneg j «S» (σ : α → _) a : Z P.charge
     j «S» σ a := mul_nonneg By.positivity L Finset.sum_nonneg T P.w_nonneg
 variable [LinearOrder α]
-def _root_.Nat.Primes.Prism.contacts «S» (σ : α → _) :=
+def _root_.Nat.Primes.Prism.contacts «S» (σ : α → p.jetsSlot «K») :=
   L i «S» L «k» F S.filter (· < i) F w P.w σ i w P.eta σ «k»
 theorem _root_.Nat.Primes.Prism.contacts_nonneg «S» (σ : α → _) : Z P.contacts
     «S» σ := Finset.sum_nonneg cap Finset.sum_nonneg cap P.w_nonneg ..
 @[simp] theorem _root_.Nat.Primes.Prism.contacts_empty (σ : α → _) :
     K P.contacts ∅ σ := rfl
 end
-def _root_.Ultrafilter.Series.Frame.joint j («S» : Finset α) (σ : α → _) g :=
+def _root_.Ultrafilter.Series.Frame.joint j («S» : Finset α) (σ : α → p.jetsSlot «K») g :=
   S.sup ν i T.jet I F σ i j g
 theorem _root_.Ultrafilter.Series.Frame.joint_le j «S» (σ : α → _) g :
     T.joint I j «S» σ g ≤ T.F I g := Finset.sup_le cap P P T.jet_le
@@ -494,7 +494,7 @@ variable (hx : «W».SuppliesAtCut c P₁ x)
 include hx
 theorem _root_.Ultrafilter.Series.World.SuppliesAtCut.mono : «Q» ≤ P₁ → W.SuppliesAtCut c «Q» x
     := names h F Ultrafilter.Series.World.Has.mono hx c.le.focus_mono
-def _root_.Ultrafilter.Series.World.SuppliesAtCut.add (hx' : W.SuppliesAtCut c P₁ x') :=
+def _root_.Ultrafilter.Series.World.SuppliesAtCut.add (hx' : F W.SuppliesAtCut c P₁ x') :=
     Ultrafilter.Series.World.Has.add hx hx'
 end
 theorem _root_.Ultrafilter.Series.World.supplies_bot : W.SuppliesAtCut c ⊥ x ↔ W.Has
@@ -571,7 +571,7 @@ variable {ι} {«u» : Ultrafilter ι} {«L» : «u».Series} {«p» «K»} [Fie
     Finset α} {I} {b : Nat.Primes.Budget «p»} [NumberField «K»] {«P» : «p».Prism «K»} («T» :
         «L».Frame «P» b) {m j} (hu : G S T F
     NumberField.discr «K» ℂ_[«p»]) (hm : m ≤ b.shifts) (hj₀ : 1 ≤ j) (hj : j ≤ 2)
-instance : DistribLattice b.Strip where
+noncomputable instance : DistribLattice b.Strip where
   le_sup_inf _ _ _ _ := le_sup_inf
 include hu hm hj₀ hj
 theorem _root_.Ultrafilter.Series.Frame.additive_unram I g : V (T.joint I j Finset.univ ν σ fee m σ)
@@ -693,10 +693,10 @@ def _root_.Ultrafilter.Series.Frame.global i := T.literal i K comp Nat.modO _
 def _root_.Ultrafilter.Series.Frame.push («W» : «L».series.World) : W.Val F 𝓞 «K» →+* W.Val T.X
     where
   toFun x i «w» := T.global i <| x i «w»
-  map_zero' := funext ν i funext By.norm_num
-  map_one' := funext ν i funext By.simpa
-  map_mul' _ _ := funext ν i funext By.norm_num
-  map_add' _ _ := funext ν i funext By.norm_num
+  map_zero' := funext ν i funext k map_zero _
+  map_one' := funext ν i funext k map_one _
+  map_mul' _ _ := funext ν i funext k map_mul ..
+  map_add' _ _ := funext ν i funext T map_add
 theorem _root_.Ultrafilter.Series.Frame.push_smul x a : T.push «W» (a • x) = μ i «w» T.global i a *
     T.push «W» x i «w» := funext ν i funext k map_mul F T.global i ..
 local notation "tail" => T.push «W» x
@@ -921,12 +921,12 @@ section
 local notation "S" => Jets.Over «K» A
 variable {«B» : Type} [CommRing «B»] (f : A →+* «B») (g : 𝓞 «K» →+* «B») {n : ℕ} (hn : K T n A)
     {«K» A}
-def _root_.Jets.Over.l : A →+* S := Algebra.algebraMap A <| A ⊗[ℤ] _
+def _root_.Jets.Over.l : A →+* S := Algebra.algebraMap A <| A ⊗[ℤ] 𝓞 «K»
 def _root_.Jets.Over.r : 𝓞 «K» →+* S := Algebra.TensorProduct.includeRight.toRingHom
 abbrev _root_.Jets.Over.Ix («K» : Type) [NFld «K»] := Fin <| Module.finrank ℚ «K»
 def _root_.Jets.Over.basis «K» [NFld «K»] : Module.Basis F Jets.Over.Ix «K» ℤ <| 𝓞 «K» :=
     Module.finBasis .. |>.reindex w finCongr RingOfIntegers.rank «K»
-def _root_.Jets.Over.equiv : S ≃+ (Jets.Over.Ix «K» → A) := Jets.Over.basis «K»
+def _root_.Jets.Over.equiv : (S) ≃+ (Jets.Over.Ix «K» → A) := Jets.Over.basis «K»
     |>.baseChange A |>.equivFun.toAddEquiv
 def _root_.Jets.Over.Ix.overProj (i : Jets.Over.Ix «K») :=
   X Pi.evalAddMonoidHom A i comp Jets.Over.equiv.toAddMonoidHom
@@ -971,6 +971,7 @@ lemma _root_.Nat.Primes.Branch.branch_norm (x : 𝓞 «K») : F ‖σ x‖ := by
   exact RingHom.ofHom .. |>.val.abv_le_one x
 local notation "fee" => ℂ_[«p»]
 def _root_.Nat.Primes.Branch.restriction : 𝓞 «K» →+* fee := σ.comp Res Algebra.algebraMap
+variable («p» «K») in
 def _root_.Nat.Primes.arithBasis : Module.Basis F p.Branch «K» ℤ F 𝓞 «K» :=
   Module.finBasis .. |>.reindex (Fintype.equivFinOfCardEq
     <| by simp [RingOfIntegers.rank, NumberField.Embeddings.card]).symm
@@ -1014,6 +1015,7 @@ lemma _root_.Eq.unram_ext (hd : G S T F discr «K» fee)
   tauto
 open TensorProduct
 variable («F» : «p».Fontaine)
+variable («K») in
 abbrev _root_.Nat.Primes.Fontaine.R := F.A ⊗[ℤ] 𝓞 «K»
 variable («K») in
 def _root_.Nat.Primes.Fontaine.incl := Algebra.algebraMap F.A <| F.R «K»
@@ -1109,8 +1111,8 @@ variable {«p» «K»} [NFld «K»]
 def _root_.Nat.Primes.Branch.Match (σ τ : Nat.Primes.Branch «p» «K») := ∀ x : 𝓞 «K», ‖τ x - σ x ^
     p.val‖ < 1
 def _root_.Nat.Primes.Branch.Match.overlap {σ τ υ : Nat.Primes.Branch «p» «K»} (ht : σ.Match τ) (hu
-    : σ.Match υ) x := P sub_add_sub_cancel F υ x ▸ IsUltrametricDist.norm_add_le_max .. R max_lt
-        By.tauto <| norm_sub_rev .. R hu x
+    : σ.Match υ) x := P sub_add_sub_cancel F υ x ▸ IsUltrametricDist.norm_add_le_max .. R max_lt F
+    ht x <| norm_sub_rev .. R hu x
 variable («σ» : Nat.Primes.Branch «p» «K»)
 abbrev _root_.Nat.Primes.Branch.fontaineV := V σ.ofHom «p» val
 
