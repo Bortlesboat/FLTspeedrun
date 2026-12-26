@@ -73,3 +73,7 @@ OAI/NumberTheory/Beal/Gauss/Sign.lean searched 0 of 0 commands: 0 -> 0 (0) in 36
     {}
 OAI/NumberTheory/Beal/Gauss/Sign.lean part 0 of 1 finished
 OAI/M151.lean: loaded in 21s, 135 commands, errors 3
+OAI/M151.lean memory 2.2 free 13.0 hung 0 at 25s
+OAI/M151.lean searched 1 of 1 commands: 16 -> 16 (0) in 26s gain {} undone {}
+    {'full': 135, 'full ms': 21419, 'span ok': 0, 'span': 134, 'tclose': 44, 'tclose ms': 2277, 's header': 5}
+OAI/M151.lean part 0 of 1 finished
