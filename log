@@ -20,3 +20,18 @@ but is expe
      1 expand: changed AddMonoidHom.hull_map_le_mul OLD [['A', #, [], 'Type u_#'], ['B', #, [], '
      1 expand: changed AddMonoidHom.hull_map_le OLD [['A', #, [], 'Type u_#'], ['B', #, [], 'Type
      1 expand: missing instNumberFieldSubtypeMemIntermediateFieldRatTowerStage
+OAI/M41.lean decls 124 ok 124 model-bad 0 tries 47 dropped-type tokens 112 load 167s work 42s
+OAI/M264.lean decls 149 ok 141 model-bad 0 tries 20 dropped-type tokens 59 load 193s work 19s
+     2 prefix
+     1 expand: #:# Application type mismatch: The argument
+  i
+has type
+  K✝ →+* ℂ
+but is expecte
+     1 expand: missing instFieldWidthRes
+     1 expand: missing instFintypeWidthRes
+     1 expand: #:# Application type mismatch: The argument
+  «K»
+has type
+  NumberField K✝
+of sor
