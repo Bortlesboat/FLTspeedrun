@@ -1,36 +1,8 @@
 
-real	0m3.497s
-user	0m2.412s
-sys	0m1.285s
+real	0m3.550s
+user	0m2.758s
+sys	0m1.111s
 == OAI.M278.lean
-OAI.M278.lean:1287:4: error: linarith failed to find a contradiction
-m : ℕ
-g₁ : OAI.NumberTheory.Beal.Rate
-K₂ K₁ : Type
-l : ℕ
-inst✝⁵ : NFld K₂
-s : Spectral.Input K₂
-C : WindowPrice.TestPrice K₂
-ε : ℝ
-inst✝⁴ : Fintype K₁
-J : Type
-r : s.Run «C» m g₁ ε
-x : Calibration.Tree.Node K₂ K₁ «J»
-inst✝³ : DecidableEq K₁
-inst✝² : Fintype «J»
-inst✝¹ : IsGalois ℚ K₂
-inst✝ : Nonempty K₁
-hx : r.Valid l x
-j : «J»
-tag : «J» → ℕ
-hh :
-  (∀ (j : «J»), tag j < l ∧ (x.f.reb j).slot.band = s.treeBand g₁ (tag j)) ∧
-    Function.Injective fun j => (tag j, (x.f.reb j).slot.σ)
-h : tag j < l ∧ (x.f.reb j).slot.band = s.treeBand g₁ (tag j)
-this : tag j ≤ g₁.n 10000
-a✝ : (g₁.r 10000 - ↑(tag j)) * g₁.r 50000 + Real.log s.band.lo < -g₁.r 70000
-⊢ False
-failed
-real	0m27.475s
-user	0m43.577s
-sys	0m1.532s
+real	0m28.550s
+user	0m45.467s
+sys	0m1.595s
