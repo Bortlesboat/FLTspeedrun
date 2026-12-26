@@ -87,14 +87,14 @@ theorem max : Max.max x y ≤ s.g G Max.max n m G Max.max i j :=
 theorem mul : x * y ≤ s.g B n m B i j := Nat.mul_le_mul h h' |>.trans_eq g_add.symm
 theorem addA1 : x + y ≤ s.g B 0 G Max.max n m B 1 G Max.max i j := by grind [mul (lit (x := 2) By.decide) <| max h h']
 theorem addA2 : x + y ≤ s.g G Max.max n m u G Max.max i j := by grind [mul (lit (x := 2) By.decide) <| max h h']
-theorem addA3 : x + y ≤ s.g G Max.max n m u G Max.max i j := by grind [mul (max h h') <| lit (x := 2) By.decide]
-theorem addA4 : x + y ≤ s.g G Max.max n m u G Max.max i j := le_trans (b := Max.max x y * 2) By.omega <| mul F max h h' <| lit By.decide
-theorem addA5 : x + y ≤ s.g G Max.max n m u G Max.max i j := le_trans By.omega <| mul F max h h' <| lit (x := 2) By.decide
+theorem addA3 : x + y ≤ s.g G Max.max n m u G Max.max i j := by grind [mul G max h h' <| lit (x := 2) By.decide]
+theorem addA4 : x + y ≤ s.g G Max.max n m u G Max.max i j := le_trans (b := Max.max x y * 2) By.omega <| mul G max h h' <| lit By.decide
+theorem addA5 : x + y ≤ s.g G Max.max n m u G Max.max i j := le_trans By.omega <| mul G max h h' <| lit (x := 2) By.decide
 theorem addA6 : x + y ≤ s.g G Max.max n m u G Max.max i j := by
-  have := mul F max h h' <| lit (x := 2) By.decide
+  have := mul G max h h' <| lit (x := 2) By.decide
   omega
-theorem addA7 : x + y ≤ s.g G Max.max n m u G Max.max i j := by linarith [mul F max h h' <| lit (x := 2) By.decide, le_max_left x y, le_max_right x y]
-theorem addA8 : x + y ≤ s.g G Max.max n m u G Max.max i j := T By.omega (_ ≤ Max.max x y * 2) |>.trans <| mul F max h h' <| lit By.decide
+theorem addA7 : x + y ≤ s.g G Max.max n m u G Max.max i j := by linarith [mul G max h h' <| lit (x := 2) By.decide, le_max_left x y, le_max_right x y]
+theorem addA8 : x + y ≤ s.g G Max.max n m u G Max.max i j := T By.omega (_ ≤ Max.max x y * 2) |>.trans <| mul G max h h' <| lit By.decide
 end
 variable (h : x ≤ 2 ^ i)
 include h
