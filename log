@@ -4,3 +4,9 @@ OAI/NumberTheory/Beal/WindowPrice/Recession.lean round 0 tokens 5590 -> 5550 (40
 OAI/NumberTheory/Beal/WindowPrice/Recession.lean OK saved 40 of 5590 after 1 rounds 23s
 OAI/M246.lean round 0 tokens 7922 -> 7819 (103) errors 0 changed 0 bad 0 lines 0 55s {'ok': 25, 'kept': 4, 'sections dropped': 4, 'merged': 14, 'from headers': 8, 'lines joined': 6}
 OAI/M246.lean OK saved 103 of 7922 after 1 rounds 55s
+OAI/NumberTheory/Beal/Cyclic/Bridge.lean round 0 tokens 3994 -> 3994 (0) errors 0 changed 0 bad 0 lines 0 57s {'ok': 1}
+OAI/NumberTheory/Beal/Cyclic/Bridge.lean OK saved 0 of 3994 after 1 rounds 57s
+OAI/NumberTheory/Beal/WindowPrice/Existence.lean round 0 tokens 2937 -> 2934 (3) errors 0 changed 0 bad 0 lines 0 35s {'ok': 10, 'kept': 2, 'lines joined': 1}
+OAI/NumberTheory/Beal/WindowPrice/Existence.lean OK saved 3 of 2937 after 1 rounds 36s
+OAI/M205.lean round 0 tokens 13851 -> 13716 (135) errors 0 changed 0 bad 0 lines 0 110s {'ok': 104, 'kept': 15, 'sections dropped': 8, 'merged': 17, 'from headers': 86, 'new variables': 3, 'lines joined': 10}
+OAI/M205.lean OK saved 135 of 13851 after 1 rounds 111s
