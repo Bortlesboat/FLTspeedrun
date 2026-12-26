@@ -692,7 +692,512 @@ Hint: The binding can be removed (if unused) or named `_` (if used implicitly). 
   [apply] _i
 
 Note: This linter can be disabled with `set_option linter.unusedVariables false`
-⚠ [8945/8991] Replayed OAI.NumberTheory.Beal.Cyclic.Bridge
+⚠ [8945/8991] Replayed OAI.NumberTheory.Transcendence.Tensor.Diagonal.DiskBasic
+warning: OAI/NumberTheory/Transcendence/Tensor/Diagonal/DiskBasic.lean:44:78: Variable name `b` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _b
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: OAI/NumberTheory/Transcendence/Tensor/Diagonal/DiskBasic.lean:50:6: Variable name `p` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _p
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: OAI/NumberTheory/Transcendence/Tensor/Diagonal/DiskBasic.lean:69:0: Definition `LE.le.finBit_hi` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/NumberTheory/Transcendence/Tensor/Diagonal/DiskBasic.lean:107:0: Definition `Codec.finite_dom` of class type is semireducible. Most type class instances should be instance-reducible, so consider marking this
+definition with `@[instance_reducible]`. If it is intentionally semireducible, this warning can be disabled with `set_option warn.classDefReducibility false`.
+warning: OAI/NumberTheory/Transcendence/Tensor/Diagonal/DiskBasic.lean:107:0: Definition `Codec.finite_dom` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/NumberTheory/Transcendence/Tensor/Diagonal/DiskBasic.lean:121:0: Definition `Nat.Makes.weaken` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/NumberTheory/Transcendence/Tensor/Diagonal/DiskBasic.lean:134:0: Definition `Nat.Makes.mono` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/NumberTheory/Transcendence/Tensor/Diagonal/DiskBasic.lean:137:0: Definition `Nat.Makes.more` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/NumberTheory/Transcendence/Tensor/Diagonal/DiskBasic.lean:140:0: Definition `Nat.Makes.sub` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/NumberTheory/Transcendence/Tensor/Diagonal/DiskBasic.lean:183:0: Definition `Nat.Test.congr` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/NumberTheory/Transcendence/Tensor/Diagonal/DiskBasic.lean:185:0: Definition `Nat.Test.bit` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/NumberTheory/Transcendence/Tensor/Diagonal/DiskBasic.lean:198:0: Definition `Signals.Digits.congr` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/NumberTheory/Transcendence/Tensor/Diagonal/DiskBasic.lean:205:0: Definition `Codec.Easy.congr` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/NumberTheory/Transcendence/Tensor/Diagonal/DiskBasic.lean:257:0: Definition `Nat.Test.map₂` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/NumberTheory/Transcendence/Tensor/Diagonal/DiskBasic.lean:264:0: Definition `Nat.Test.and` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/NumberTheory/Transcendence/Tensor/Diagonal/DiskBasic.lean:265:0: Definition `Nat.Test.or` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/NumberTheory/Transcendence/Tensor/Diagonal/DiskBasic.lean:266:0: Definition `Nat.Test.imp` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/NumberTheory/Transcendence/Tensor/Diagonal/DiskBasic.lean:316:0: Definition `Nat.Bit.pull` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/NumberTheory/Transcendence/Tensor/Diagonal/DiskBasic.lean:417:62: Variable name `a` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _a
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: OAI/NumberTheory/Transcendence/Tensor/Diagonal/DiskBasic.lean:437:0: Definition `Codec.Fast.check_input` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/NumberTheory/Transcendence/Tensor/Diagonal/DiskBasic.lean:503:40: Variable name `j` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _j
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: OAI/NumberTheory/Transcendence/Tensor/Diagonal/DiskBasic.lean:504:0: Definition `Codec.Easy.apply` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/NumberTheory/Transcendence/Tensor/Diagonal/DiskBasic.lean:738:0: automatically included section variable(s) unused in theorem `TensorPrice.Price.geodesicStretch`:
+  [FiniteNE S₁]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [FiniteNE S₁] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: OAI/NumberTheory/Transcendence/Tensor/Diagonal/DiskBasic.lean:935:0: Definition `TensorPrice.Price.Base.homog` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+info: OAI/NumberTheory/Transcendence/Tensor/Diagonal/DiskBasic.lean:1065:4: Try this:
+  [apply] rwa [Schanuel.Cube.Device.place, Function.objMap_map] at tile
+warning: OAI/NumberTheory/Transcendence/Tensor/Diagonal/DiskBasic.lean:1082:7: Overlapping instance parameters in `Schanuel.Cube.Batch.cubeScaffold`:
+
+⚠️ There are 2 `[Field K₁]` instances; one is sufficient.
+⚠️ There are 2 `[Fintype ι₁]` instances; one is sufficient.
+
+Note: This linter can be disabled with `set_option linter.overlappingInstances false`
+warning: OAI/NumberTheory/Transcendence/Tensor/Diagonal/DiskBasic.lean:1095:7: Overlapping instance parameters in `Schanuel.Cube.Batch.device`:
+
+⚠️ There are 2 `[Field K₁]` instances; one is sufficient.
+⚠️ There are 2 `[Fintype ι₁]` instances; one is sufficient.
+
+Note: This linter can be disabled with `set_option linter.overlappingInstances false`
+warning: OAI/NumberTheory/Transcendence/Tensor/Diagonal/DiskBasic.lean:1103:4: Overlapping instance parameters in `TensorPrice.Price.cubeBaseline`:
+
+⚠️ There are 2 `[Field K₁]` instances; one is sufficient.
+⚠️ There are 2 `[Fintype ι₁]` instances; one is sufficient.
+
+Note: This linter can be disabled with `set_option linter.overlappingInstances false`
+warning: OAI/NumberTheory/Transcendence/Tensor/Diagonal/DiskBasic.lean:1105:4: Overlapping instance parameters in `Schanuel.Cube.Challenge.price`:
+
+⚠️ There are 2 `[Field K₁]` instances; one is sufficient.
+⚠️ There are 2 `[Fintype ι₁]` instances; one is sufficient.
+
+Note: This linter can be disabled with `set_option linter.overlappingInstances false`
+warning: OAI/NumberTheory/Transcendence/Tensor/Diagonal/DiskBasic.lean:1106:4: Overlapping instance parameters in `Schanuel.Cube.Challenge.ref`:
+
+⚠️ There are 2 `[Field K₁]` instances; one is sufficient.
+⚠️ There are 2 `[Fintype ι₁]` instances; one is sufficient.
+
+Note: This linter can be disabled with `set_option linter.overlappingInstances false`
+warning: OAI/NumberTheory/Transcendence/Tensor/Diagonal/DiskBasic.lean:1111:7: Overlapping instance parameters in `Schanuel.Cube.Challenge.outline`:
+
+⚠️ There are 2 `[Field K₁]` instances; one is sufficient.
+⚠️ There are 2 `[Fintype ι₁]` instances; one is sufficient.
+
+Note: This linter can be disabled with `set_option linter.overlappingInstances false`
+warning: OAI/NumberTheory/Transcendence/Tensor/Diagonal/DiskBasic.lean:1148:4: Overlapping instance parameters in `Schanuel.Cube.Challenge.allowance`:
+
+⚠️ There are 2 `[Field K₁]` instances; one is sufficient.
+⚠️ There are 2 `[Fintype ι₁]` instances; one is sufficient.
+
+Note: This linter can be disabled with `set_option linter.overlappingInstances false`
+warning: OAI/NumberTheory/Transcendence/Tensor/Diagonal/DiskBasic.lean:1155:4: Overlapping instance parameters in `Function.stencil`:
+
+⚠️ There are 2 `[Field K₁]` instances; one is sufficient.
+⚠️ There are 2 `[Fintype ι₁]` instances; one is sufficient.
+
+Note: This linter can be disabled with `set_option linter.overlappingInstances false`
+warning: OAI/NumberTheory/Transcendence/Tensor/Diagonal/DiskBasic.lean:1157:4: Overlapping instance parameters in `Function.fill`:
+
+⚠️ There are 2 `[Field K₁]` instances; one is sufficient.
+⚠️ There are 2 `[Fintype ι₁]` instances; one is sufficient.
+
+Note: This linter can be disabled with `set_option linter.overlappingInstances false`
+warning: OAI/NumberTheory/Transcendence/Tensor/Diagonal/DiskBasic.lean:1508:0: Definition `Map.reach_flip` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/NumberTheory/Transcendence/Tensor/Diagonal/DiskBasic.lean:1524:0: Definition `Map.Reach.symm` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/NumberTheory/Transcendence/Tensor/Diagonal/DiskBasic.lean:1607:0: Definition `Map.Panel.eq_root` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/NumberTheory/Transcendence/Tensor/Diagonal/DiskBasic.lean:1616:0: Definition `Map.Panel.disk` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/NumberTheory/Transcendence/Tensor/Diagonal/DiskBasic.lean:1733:12: try 'simp' instead of 'simpa'
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+warning: OAI/NumberTheory/Transcendence/Tensor/Diagonal/DiskBasic.lean:1777:0: Definition `Map.joinFlip_stub` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/NumberTheory/Transcendence/Tensor/Diagonal/DiskBasic.lean:2186:0: Definition `Nat.Runs.root_root` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/NumberTheory/Transcendence/Tensor/Diagonal/DiskBasic.lean:2491:4: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: OAI/NumberTheory/Transcendence/Tensor/Diagonal/DiskBasic.lean:2642:0: Definition `Codec.Easy.nbr` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/NumberTheory/Transcendence/Tensor/Diagonal/DiskBasic.lean:2779:0: Definition `Nat.separatorLayer` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/NumberTheory/Transcendence/Tensor/Diagonal/DiskBasic.lean:2841:0: Definition `Map.Valid.reached` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+⚠ [8946/8991] Replayed OAI.NumberTheory.Transcendence.Tensor.Diagonal.SeparatorConstruction
+warning: OAI/NumberTheory/Transcendence/Tensor/Diagonal/SeparatorConstruction.lean:635:4: exponent 3074 exceeds the threshold 256, exponentiation operation was not evaluated, use `set_option exponentiation.threshold <num>` to set a new threshold
+⚠ [8947/8991] Replayed OAI.NumberTheory.Transcendence.Tensor.Diagonal.SoupFast
+warning: OAI/NumberTheory/Transcendence/Tensor/Diagonal/SoupFast.lean:158:71: `if_true` has been deprecated: Use `ite_true` instead
+warning: OAI/NumberTheory/Transcendence/Tensor/Diagonal/SoupFast.lean:158:80: `if_false` has been deprecated: Use `ite_false` instead
+warning: OAI/NumberTheory/Transcendence/Tensor/Diagonal/SoupFast.lean:158:71: `if_true` has been deprecated: Use `ite_true` instead
+warning: OAI/NumberTheory/Transcendence/Tensor/Diagonal/SoupFast.lean:158:80: `if_false` has been deprecated: Use `ite_false` instead
+warning: OAI/NumberTheory/Transcendence/Tensor/Diagonal/SoupFast.lean:110:2: Unused tactic linter: `push_cast` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: OAI/NumberTheory/Transcendence/Tensor/Diagonal/SoupFast.lean:459:31: Variable name `i` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _i
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: OAI/NumberTheory/Transcendence/Tensor/Diagonal/SoupFast.lean:505:94: Variable name `a` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _a
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: OAI/NumberTheory/Transcendence/Tensor/Diagonal/SoupFast.lean:513:6: Variable name `a` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _a
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: OAI/NumberTheory/Transcendence/Tensor/Diagonal/SoupFast.lean:519:45: Variable name `i` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _i
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: OAI/NumberTheory/Transcendence/Tensor/Diagonal/SoupFast.lean:612:6: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+warning: OAI/NumberTheory/Transcendence/Tensor/Diagonal/SoupFast.lean:704:55: Variable name `i` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _i
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: OAI/NumberTheory/Transcendence/Tensor/Diagonal/SoupFast.lean:899:60: Variable name `i` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _i
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: OAI/NumberTheory/Transcendence/Tensor/Diagonal/SoupFast.lean:1065:0: Definition `Nat.CutDeck.Desc.small` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/NumberTheory/Transcendence/Tensor/Diagonal/SoupFast.lean:1066:0: Definition `Nat.CutDeck.Desc.size_pos` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/NumberTheory/Transcendence/Tensor/Diagonal/SoupFast.lean:1088:0: Definition `Function.cutDeckCross` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/NumberTheory/Transcendence/Tensor/Diagonal/SoupFast.lean:1186:0: Definition `Nat.CutDeck.Exhibit.valid` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/NumberTheory/Transcendence/Tensor/Diagonal/SoupFast.lean:1187:0: Definition `Nat.CutDeck.Exhibit.inj` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/NumberTheory/Transcendence/Tensor/Diagonal/SoupFast.lean:1188:0: Definition `Nat.CutDeck.Exhibit.tab` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/NumberTheory/Transcendence/Tensor/Diagonal/SoupFast.lean:1224:0: Definition `Nat.CutDeck.Exhibit.realized` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/NumberTheory/Transcendence/Tensor/Diagonal/SoupFast.lean:1225:0: Definition `Nat.CutDeck.Exhibit.panel` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/NumberTheory/Transcendence/Tensor/Diagonal/SoupFast.lean:1486:0: Definition `Nat.Kit.Reset.realize` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/NumberTheory/Transcendence/Tensor/Diagonal/SoupFast.lean:1487:0: Definition `Nat.Kit.Reset.pass` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/NumberTheory/Transcendence/Tensor/Diagonal/SoupFast.lean:1546:10: This simp argument is unused:
+  ← Nat.card_eq_fintype_card
+
+Hint: Omit it from the simp argument list.
+  [apply] simp at this
+
+Note: Simp arguments with `←` have the additional effect of removing the other direction from the simp set, even if the simp argument itself is unused. If the hint above does not work, try replacing `←` with `-` to only get that effect and silence this warning.
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: OAI/NumberTheory/Transcendence/Tensor/Diagonal/SoupFast.lean:1683:19: Variable name `i` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _i
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: OAI/NumberTheory/Transcendence/Tensor/Diagonal/SoupFast.lean:1754:82: Variable name `i` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _i
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: OAI/NumberTheory/Transcendence/Tensor/Diagonal/SoupFast.lean:1785:0: Definition `Grammar.Params.lpos` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/NumberTheory/Transcendence/Tensor/Diagonal/SoupFast.lean:1960:0: Definition `Function.full_records` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/NumberTheory/Transcendence/Tensor/Diagonal/SoupFast.lean:2180:26: This simp argument is unused:
+  ← neg_mul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Grammar.Params.B, Grammar.Params.allowance, Grammar.Params.low, Grammar.Params.high,
+    Finset.sum_add_distrib, ← Finset.mul_sum,
+    (by rw [Fintype.sum_sigma]
+        exact rfl.sum_congr Local i «P» i |>.terms : S s X Grammar.Step.Parts.desc «P» s terms = S i b₁ i),
+    Grammar.Step.sum_mass «P»] at this
+
+Note: Simp arguments with `←` have the additional effect of removing the other direction from the simp set, even if the simp argument itself is unused. If the hint above does not work, try replacing `←` with `-` to only get that effect and silence this warning.
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: OAI/NumberTheory/Transcendence/Tensor/Diagonal/SoupFast.lean:2312:8: Variable name `x` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _x
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: OAI/NumberTheory/Transcendence/Tensor/Diagonal/SoupFast.lean:2316:59: Variable name `i` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _i
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: OAI/NumberTheory/Transcendence/Tensor/Diagonal/SoupFast.lean:2505:0: Definition `Nat.Low.congr` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/NumberTheory/Transcendence/Tensor/Diagonal/SoupFast.lean:2516:0: Definition `Nat.Low.bit` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/NumberTheory/Transcendence/Tensor/Diagonal/SoupFast.lean:2617:0: Definition `Signals.Digits.of_low` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/NumberTheory/Transcendence/Tensor/Diagonal/SoupFast.lean:2619:0: Definition `Signals.Digits.add` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/NumberTheory/Transcendence/Tensor/Diagonal/SoupFast.lean:2623:0: Definition `Signals.Digits.sub` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/NumberTheory/Transcendence/Tensor/Diagonal/SoupFast.lean:2636:0: Definition `Signals.Digits.mul` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/NumberTheory/Transcendence/Tensor/Diagonal/SoupFast.lean:2643:0: Definition `Signals.Digits.lt` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/NumberTheory/Transcendence/Tensor/Diagonal/SoupFast.lean:2776:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: OAI/NumberTheory/Transcendence/Tensor/Diagonal/SoupFast.lean:2808:0: Definition `Nat.finite_of_cardBound` of class type is semireducible. Most type class instances should be instance-reducible, so consider marking this
+definition with `@[instance_reducible]`. If it is intentionally semireducible, this warning can be disabled with `set_option warn.classDefReducibility false`.
+warning: OAI/NumberTheory/Transcendence/Tensor/Diagonal/SoupFast.lean:2808:0: Definition `Nat.finite_of_cardBound` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/NumberTheory/Transcendence/Tensor/Diagonal/SoupFast.lean:2955:75: Variable name `i` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _i
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: OAI/NumberTheory/Transcendence/Tensor/Diagonal/SoupFast.lean:2955:77: Variable name `x` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _x
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: OAI/NumberTheory/Transcendence/Tensor/Diagonal/SoupFast.lean:2988:0: Definition `Codec.Emits.pad` of class type is semireducible. Most type class instances should be instance-reducible, so consider marking this
+definition with `@[instance_reducible]`. If it is intentionally semireducible, this warning can be disabled with `set_option warn.classDefReducibility false`.
+warning: OAI/NumberTheory/Transcendence/Tensor/Diagonal/SoupFast.lean:2988:0: Definition `Codec.Emits.pad` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/NumberTheory/Transcendence/Tensor/Diagonal/SoupFast.lean:3015:0: Definition `Codec.Emits.embed` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/NumberTheory/Transcendence/Tensor/Diagonal/SoupFast.lean:3026:0: Definition `Codec.Emits.inl` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/NumberTheory/Transcendence/Tensor/Diagonal/SoupFast.lean:3040:0: Definition `Codec.Emits.bound` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/NumberTheory/Transcendence/Tensor/Diagonal/SoupFast.lean:3115:0: Definition `Codec.Emits.bound_two` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/NumberTheory/Transcendence/Tensor/Diagonal/SoupFast.lean:3119:0: Definition `Codec.Emits.eval` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/NumberTheory/Transcendence/Tensor/Diagonal/SoupFast.lean:3277:0: Definition `Diagonal.Graded.Source.Access.eq` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/NumberTheory/Transcendence/Tensor/Diagonal/SoupFast.lean:3308:0: Definition `Diagonal.Graded.Source.Amount.lt` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+⚠ [8948/8991] Replayed OAI.M40
+warning: OAI/M40.lean:241:31: Variable name `v` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _v
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: OAI/M40.lean:272:28: This simp argument is unused:
+  Nat.card_fun
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Nat.card_prod, pow_add] at this ⊢
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: OAI/M40.lean:595:2: exponent 950 exceeds the threshold 256, exponentiation operation was not evaluated, use `set_option exponentiation.threshold <num>` to set a new threshold
+warning: OAI/M40.lean:924:51: Variable name `d` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _d
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: OAI/M40.lean:983:43: Variable name `p` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _p
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: OAI/M40.lean:983:47: Variable name `i` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _i
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: OAI/M40.lean:983:49: Variable name `j` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _j
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: OAI/M40.lean:1006:6: Variable name `p` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _p
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: OAI/M40.lean:1013:0: Definition `OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.Bus.Deal.Run.panel` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/M40.lean:1017:0: Definition `OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.Bus.Deal.Run.bit` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/M40.lean:1024:0: Definition `OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.Bus.Deal.Run.bit_stub` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/M40.lean:1048:4: Try this: intro (mk«p» v) (mk q «w») h
+warning: OAI/M40.lean:1222:0: Definition `OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.Pin.pin_bound` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/M40.lean:1501:47: `if_true` has been deprecated: Use `ite_true` instead
+warning: OAI/M40.lean:1441:88: This simp argument is unused:
+  sub_nonpos
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.Bus.Accepted, CostGate.Accept,
+    Multiset.sum_map_add, «B».sum_bonus, «B».sum_cost, OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.Bus.offset,
+    ← add_sub_assoc]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: OAI/M40.lean:1461:42: This simp argument is unused:
+  Function.comp_def
+
+Hint: Omit it from the simp argument list.
+  [apply] simp +contextual [Multiset.filter_map, OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.header]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: OAI/M40.lean:1661:0: Definition `Monotone.contents_inj` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+⚠ [8949/8991] Replayed OAI.M31
+warning: OAI/M31.lean:222:0: Definition `LE.le.hostTestBit_hi` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/M31.lean:337:59: Variable name `x` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _x
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: OAI/M31.lean:337:61: Variable name `t` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _t
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: OAI/M31.lean:582:6: `if_pos` has been deprecated: Use `ite_eq_left` instead
+⚠ [8950/8991] Replayed OAI.M38
+warning: OAI/M38.lean:353:71: Variable name `r` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _r
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: OAI/M38.lean:381:6: This simp argument is unused:
+  ← Finset.sum_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Jobs.total_apply, OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.Starter.Stage.emit]
+
+Note: Simp arguments with `←` have the additional effect of removing the other direction from the simp set, even if the simp argument itself is unused. If the hint above does not work, try replacing `←` with `-` to only get that effect and silence this warning.
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: OAI/M38.lean:399:38: This simp argument is unused:
+  ← Finset.sum_filter
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Finset.jobsAggregate, hh, Finset.card_le_one_iff, Function.Distinct, Function.Injective]
+
+Note: Simp arguments with `←` have the additional effect of removing the other direction from the simp set, even if the simp argument itself is unused. If the hint above does not work, try replacing `←` with `-` to only get that effect and silence this warning.
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: OAI/M38.lean:901:18: try 'simp' instead of 'simpa'
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+⚠ [8951/8991] Replayed OAI.NumberTheory.Beal.Cyclic.Bridge
 warning: OAI/NumberTheory/Beal/Cyclic/Bridge.lean:166:36: This simp argument is unused:
   norm_mul
 
@@ -719,7 +1224,7 @@ Hint: Omit it from the simp argument list.
 Note: Simp arguments with `←` have the additional effect of removing the other direction from the simp set, even if the simp argument itself is unused. If the hint above does not work, try replacing `←` with `-` to only get that effect and silence this warning.
 
 Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
-⚠ [8946/8991] Replayed OAI.M93
+⚠ [8952/8991] Replayed OAI.M93
 warning: OAI/M93.lean:28:0: Definition `Cone.Rows.stage_antitone` is a proposition; use `theorem` instead of `def`
 
 Note: This linter can be disabled with `set_option linter.defProp false`
@@ -1020,7 +1525,7 @@ Note: This linter can be disabled with `set_option linter.unusedVariables false`
 warning: OAI/M93.lean:2778:0: Definition `Function.Tracks.eq` is a proposition; use `theorem` instead of `def`
 
 Note: This linter can be disabled with `set_option linter.defProp false`
-⚠ [8947/8991] Replayed OAI.M96
+⚠ [8953/8991] Replayed OAI.M96
 warning: OAI/M96.lean:22:2: The namespaces `Cone`, `Sector`, and `Probe` are duplicated in the declaration `Cone.Sector.Probe.Cone.Sector.Probe.ofPred`.
 
 Note: This linter can be disabled with `set_option linter.dupNamespace false`
@@ -1166,7 +1671,7 @@ Hint: The binding can be removed (if unused) or named `_` (if used implicitly). 
   [apply] _i
 
 Note: This linter can be disabled with `set_option linter.unusedVariables false`
-⚠ [8948/8991] Replayed OAI.NumberTheory.Beal.Sensor.Trajectory
+⚠ [8954/8991] Replayed OAI.NumberTheory.Beal.Sensor.Trajectory
 warning: OAI/NumberTheory/Beal/Sensor/Trajectory.lean:184:0: Definition `Nat.Curve.measurable_cap` is a proposition; use `theorem` instead of `def`
 
 Note: This linter can be disabled with `set_option linter.defProp false`
@@ -1187,7 +1692,7 @@ warning: OAI/NumberTheory/Beal/Sensor/Trajectory.lean:537:24: `if_pos` has been 
 warning: OAI/NumberTheory/Beal/Sensor/Trajectory.lean:564:0: Definition `Cone.Env.Mux.weight_pos` is a proposition; use `theorem` instead of `def`
 
 Note: This linter can be disabled with `set_option linter.defProp false`
-⚠ [8949/8991] Replayed OAI.NumberTheory.Beal.Profile.RasterDensity
+⚠ [8955/8991] Replayed OAI.NumberTheory.Beal.Profile.RasterDensity
 warning: OAI/NumberTheory/Beal/Profile/RasterDensity.lean:120:0: Definition `Profile.Shape.ext` is a proposition; use `theorem` instead of `def`
 
 Note: This linter can be disabled with `set_option linter.defProp false`
@@ -1305,7 +1810,7 @@ Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus fa
 warning: OAI/NumberTheory/Beal/Profile/RasterDensity.lean:2393:69: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
 
 Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
-⚠ [8950/8991] Replayed OAI.NumberTheory.Beal.Profile.ProductBinary
+⚠ [8956/8991] Replayed OAI.NumberTheory.Beal.Profile.ProductBinary
 warning: OAI/NumberTheory/Beal/Profile/ProductBinary.lean:18:0: Definition `Real.Completion.of_cert` is a proposition; use `theorem` instead of `def`
 
 Note: This linter can be disabled with `set_option linter.defProp false`
@@ -1331,7 +1836,7 @@ Note: This linter can be disabled with `set_option linter.unnecessarySimpa false
 warning: OAI/NumberTheory/Beal/Profile/ProductBinary.lean:874:0: Definition `Segre.roof_nonneg` is a proposition; use `theorem` instead of `def`
 
 Note: This linter can be disabled with `set_option linter.defProp false`
-⚠ [8951/8991] Replayed OAI.M178
+⚠ [8957/8991] Replayed OAI.M178
 warning: OAI/M178.lean:284:2: try 'simp' instead of 'simpa'
 
 Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
@@ -1365,12 +1870,12 @@ Hint: The binding can be removed (if unused) or named `_` (if used implicitly). 
   [apply] _ω
 
 Note: This linter can be disabled with `set_option linter.unusedVariables false`
-⚠ [8952/8991] Replayed OAI.NumberTheory.Beal.Degree.ExposedDeterminant
+⚠ [8958/8991] Replayed OAI.NumberTheory.Beal.Degree.ExposedDeterminant
 warning: OAI/NumberTheory/Beal/Degree/ExposedDeterminant.lean:29:0: Definition `Nat.Primes.Trial.pos` is a proposition; use `theorem` instead of `def`
 
 Note: This linter can be disabled with `set_option linter.defProp false`
 warning: OAI/NumberTheory/Beal/Degree/ExposedDeterminant.lean:191:31: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
-⚠ [8953/8991] Replayed OAI.NumberTheory.Beal.JetBounds.BoundedProbes
+⚠ [8959/8991] Replayed OAI.NumberTheory.Beal.JetBounds.BoundedProbes
 warning: OAI/NumberTheory/Beal/JetBounds/BoundedProbes.lean:198:24: Variable name `j` is not explicitly referenced.
 
 Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
@@ -1389,7 +1894,7 @@ Note: This linter can be disabled with `set_option linter.unusedVariables false`
 warning: OAI/NumberTheory/Beal/JetBounds/BoundedProbes.lean:319:37: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
 
 Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
-⚠ [8954/8991] Replayed OAI.NumberTheory.Beal.LocalModel.Construction
+⚠ [8960/8991] Replayed OAI.NumberTheory.Beal.LocalModel.Construction
 warning: OAI/NumberTheory/Beal/LocalModel/Construction.lean:52:0: Definition `FinPlace.ScaledModel.nonneg` is a proposition; use `theorem` instead of `def`
 
 Note: This linter can be disabled with `set_option linter.defProp false`
@@ -1399,7 +1904,11 @@ Hint: The binding can be removed (if unused) or named `_` (if used implicitly). 
   [apply] _x
 
 Note: This linter can be disabled with `set_option linter.unusedVariables false`
-⚠ [8955/8991] Replayed OAI.NumberTheory.Beal.PowerPrice.Zoom
+⚠ [8961/8991] Replayed OAI.NumberTheory.Beal.Profile.Saturation
+warning: OAI/NumberTheory/Beal/Profile/Saturation.lean:36:0: Definition `Set.IsBand.saturationRadial` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+⚠ [8962/8991] Replayed OAI.NumberTheory.Beal.PowerPrice.Zoom
 info: OAI/NumberTheory/Beal/PowerPrice/Zoom.lean:210:49: Try this:
   [apply] ring_nf
   
@@ -1427,7 +1936,7 @@ Hint: Omit it from the simp argument list.
     Real.exp_add]
 
 Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
-⚠ [8957/8991] Replayed OAI.M237
+⚠ [8964/8991] Replayed OAI.M237
 warning: OAI/M237.lean:13:0: Definition `TensorPrice.Price.AtMost.mono` is a proposition; use `theorem` instead of `def`
 
 Note: This linter can be disabled with `set_option linter.defProp false`
@@ -1441,335 +1950,114 @@ warning: OAI/M237.lean:787:4: Overlapping instance parameters in `Schanuel.Cube.
 Note: This linter can be disabled with `set_option linter.overlappingInstances false`
 info: OAI/M237.lean:822:8: Try this:
   [apply] rwa [TensorHeight.ruler, TensorPrice.Price.pay_single]
-⚠ [8958/8991] Built OAI.NumberTheory.Beal.Profile.Saturation (12s)
-warning: OAI/NumberTheory/Beal/Profile/Saturation.lean:36:0: Definition `Set.IsBand.saturationRadial` is a proposition; use `theorem` instead of `def`
-
-Note: This linter can be disabled with `set_option linter.defProp false`
-✖ [8959/8991] Building OAI.NumberTheory.Beal.Jets.WittScale (25s)
-trace: .> LEAN_PATH=/home/runner/work/FLTspeedrun/FLTspeedrun/proof-tokens/.lake/packages/Cli/.lake/build/lib/lean:/home/runner/work/FLTspeedrun/FLTspeedrun/proof-tokens/.lake/packages/batteries/.lake/build/lib/lean:/home/runner/work/FLTspeedrun/FLTspeedrun/proof-tokens/.lake/packages/Qq/.lake/build/lib/lean:/home/runner/work/FLTspeedrun/FLTspeedrun/proof-tokens/.lake/packages/aesop/.lake/build/lib/lean:/home/runner/work/FLTspeedrun/FLTspeedrun/proof-tokens/.lake/packages/proofwidgets/.lake/build/lib/lean:/home/runner/work/FLTspeedrun/FLTspeedrun/proof-tokens/.lake/packages/importGraph/.lake/build/lib/lean:/home/runner/work/FLTspeedrun/FLTspeedrun/proof-tokens/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/home/runner/work/FLTspeedrun/FLTspeedrun/proof-tokens/.lake/packages/plausible/.lake/build/lib/lean:/home/runner/work/FLTspeedrun/FLTspeedrun/proof-tokens/.lake/packages/mathlib/.lake/build/lib/lean:/home/runner/work/FLTspeedrun/FLTspeedrun/proof-tokens/.lake/build/lib/lean /home/runner/.elan/toolchains/leanprover--lean4---v4.34.1/bin/lean /home/runner/work/FLTspeedrun/FLTspeedrun/proof-tokens/OAI/NumberTheory/Beal/Jets/WittScale.lean -o /home/runner/work/FLTspeedrun/FLTspeedrun/proof-tokens/.lake/build/lib/lean/OAI/NumberTheory/Beal/Jets/WittScale.olean -i /home/runner/work/FLTspeedrun/FLTspeedrun/proof-tokens/.lake/build/lib/lean/OAI/NumberTheory/Beal/Jets/WittScale.ilean -c /home/runner/work/FLTspeedrun/FLTspeedrun/proof-tokens/.lake/build/ir/OAI/NumberTheory/Beal/Jets/WittScale.c --setup /home/runner/work/FLTspeedrun/FLTspeedrun/proof-tokens/.lake/build/ir/OAI/NumberTheory/Beal/Jets/WittScale.setup.json --json
-warning: OAI/NumberTheory/Beal/Jets/WittScale.lean:111:0: Definition `«Local».norm_p` is a proposition; use `theorem` instead of `def`
-
-Note: This linter can be disabled with `set_option linter.defProp false`
-warning: OAI/NumberTheory/Beal/Jets/WittScale.lean:113:0: Definition `Nat.norm_p_lt_one` is a proposition; use `theorem` instead of `def`
-
-Note: This linter can be disabled with `set_option linter.defProp false`
-warning: OAI/NumberTheory/Beal/Jets/WittScale.lean:170:7: Variable name `s` is not explicitly referenced.
-
-Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
-  [apply] _s
-
-Note: This linter can be disabled with `set_option linter.unusedVariables false`
-warning: OAI/NumberTheory/Beal/Jets/WittScale.lean:179:0: Definition `Nat.Primes.Fontaine.T_zero_of` is a proposition; use `theorem` instead of `def`
-
-Note: This linter can be disabled with `set_option linter.defProp false`
-warning: OAI/NumberTheory/Beal/Jets/WittScale.lean:396:8: Variable name `s` is not explicitly referenced.
-
-Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
-  [apply] _s
-
-Note: This linter can be disabled with `set_option linter.unusedVariables false`
-warning: OAI/NumberTheory/Beal/Jets/WittScale.lean:396:12: Variable name `g` is not explicitly referenced.
-
-Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
-  [apply] _g
-
-Note: This linter can be disabled with `set_option linter.unusedVariables false`
-warning: OAI/NumberTheory/Beal/Jets/WittScale.lean:418:0: Definition `Nat.Primes.Budget.Strip.measurable` is a proposition; use `theorem` instead of `def`
-
-Note: This linter can be disabled with `set_option linter.defProp false`
-warning: OAI/NumberTheory/Beal/Jets/WittScale.lean:431:0: Definition `Nat.Primes.Budget.Strip.Ceil.nonneg` is a proposition; use `theorem` instead of `def`
-
-Note: This linter can be disabled with `set_option linter.defProp false`
-warning: OAI/NumberTheory/Beal/Jets/WittScale.lean:440:0: Definition `Nat.Primes.Budget.Strip.Flat.onBand` is a proposition; use `theorem` instead of `def`
-
-Note: This linter can be disabled with `set_option linter.defProp false`
-warning: OAI/NumberTheory/Beal/Jets/WittScale.lean:703:0: Definition `Nat.SweepData.Valid.base_nonneg` is a proposition; use `theorem` instead of `def`
-
-Note: This linter can be disabled with `set_option linter.defProp false`
-warning: OAI/NumberTheory/Beal/Jets/WittScale.lean:704:0: Definition `Nat.SweepData.Valid.depth_le` is a proposition; use `theorem` instead of `def`
-
-Note: This linter can be disabled with `set_option linter.defProp false`
-warning: OAI/NumberTheory/Beal/Jets/WittScale.lean:789:0: Definition `Ultrafilter.Series.World.HasTapMod.sub` is a proposition; use `theorem` instead of `def`
-
-Note: This linter can be disabled with `set_option linter.defProp false`
-warning: OAI/NumberTheory/Beal/Jets/WittScale.lean:791:0: Definition `Ultrafilter.Series.World.HasTapMod.mul_left` is a proposition; use `theorem` instead of `def`
-
-Note: This linter can be disabled with `set_option linter.defProp false`
-warning: OAI/NumberTheory/Beal/Jets/WittScale.lean:915:0: Definition `Ultrafilter.Series.World.HasResidue.smul` is a proposition; use `theorem` instead of `def`
-
-Note: This linter can be disabled with `set_option linter.defProp false`
-warning: OAI/NumberTheory/Beal/Jets/WittScale.lean:1067:0: Definition `Ultrafilter.Series.BProbe.Stable.sup` is a proposition; use `theorem` instead of `def`
-
-Note: This linter can be disabled with `set_option linter.defProp false`
-warning: OAI/NumberTheory/Beal/Jets/WittScale.lean:1079:0: Definition `Ultrafilter.Coeff.act_apply` is a proposition; use `theorem` instead of `def`
-
-Note: This linter can be disabled with `set_option linter.defProp false`
-warning: OAI/NumberTheory/Beal/Jets/WittScale.lean:1117:0: Definition `Ultrafilter.Coeff.kill_down` is a proposition; use `theorem` instead of `def`
-
-Note: This linter can be disabled with `set_option linter.defProp false`
-warning: OAI/NumberTheory/Beal/Jets/WittScale.lean:1161:0: Definition `Ultrafilter.Coeff.ker_interval` is a proposition; use `theorem` instead of `def`
-
-Note: This linter can be disabled with `set_option linter.defProp false`
-warning: OAI/NumberTheory/Beal/Jets/WittScale.lean:1349:0: Definition `Ultrafilter.Series.Frame.stable_F` is a proposition; use `theorem` instead of `def`
-
-Note: This linter can be disabled with `set_option linter.defProp false`
-warning: OAI/NumberTheory/Beal/Jets/WittScale.lean:1493:0: Definition `FinPlace.ScaledModel.zoomingRadial` is a proposition; use `theorem` instead of `def`
-
-Note: This linter can be disabled with `set_option linter.defProp false`
-warning: OAI/NumberTheory/Beal/Jets/WittScale.lean:1666:11: Variable name `j` is not explicitly referenced.
-
-Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
-  [apply] _j
-
-Note: This linter can be disabled with `set_option linter.unusedVariables false`
-warning: OAI/NumberTheory/Beal/Jets/WittScale.lean:1927:0: Definition `FinPlace.ScaledModel.view_full` is a proposition; use `theorem` instead of `def`
-
-Note: This linter can be disabled with `set_option linter.defProp false`
-warning: OAI/NumberTheory/Beal/Jets/WittScale.lean:1949:0: Definition `FinPlace.ScaledModel.view_res` is a proposition; use `theorem` instead of `def`
-
-Note: This linter can be disabled with `set_option linter.defProp false`
-warning: OAI/NumberTheory/Beal/Jets/WittScale.lean:2054:14: Variable name `j` is not explicitly referenced.
-
-Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
-  [apply] _j
-
-Note: This linter can be disabled with `set_option linter.unusedVariables false`
-error: OAI/NumberTheory/Beal/Jets/WittScale.lean:2101:77: Invalid argument name `A` for function `Ultrafilter.Series.Read.pack_read`
-
-Hint: Perhaps you meant one of the following parameter names:
-  • `κ`: A̵κ̲
-  • `v`: A̵v̲
-  • `ι`: A̵ι̲
-  • `u`: A̵u̲
-  • `I`: A̵I̲
-  • `L₃`: A̵L̲₃̲
-  • `X₂`: A̵X̲₂̲
-  • `Y₂`: A̵Y̲₂̲
-  • `A₁`: A₁̲
-  • `P`: A̵P̲
-  • `hf`: A̵h̲f̲
-error: OAI/NumberTheory/Beal/Jets/WittScale.lean:2100:24: unsolved goals
-K : Type
-inst✝⁴ : NFld «K»
-v : FinPlace «K»
-κ : ℝ
-Z : v.ScaledModel κ
-inst✝³ : «Z».WindowLaws
-inst✝² : Bose
-I : Cone.Sector
-t s : ℝ
-hs : 0 < s
-u : «Z».I → «Z».B
-hu : ∀ᶠ (i : «Z».I) in ↑«Z».u, («Z».lab i).av («u» i) = Real.exp (-(s / «Z».b i))
-X : «Z».ι → Type
-inst✝¹ : Function.Each Finite «X»
-inst✝ : Function.Each Nonempty «X»
-A : Function.Each Cone.Env «X»
-x : (j : «Z».ι) → «X» j → «Z».B
-hx : ∀ᶠ (j : «Z».ι) in ↑«Z».U, (A j).Typed I (x j) ∧ ∀ (z : «X» j), x j z ∈ («Z».lab j.1).S j.2
-⊢ ((«Z».u.probePack fun i => («Z».lab i).query I Profile.Shape.id (Real.coneUp 0) t.coneUp (s / «Z».b i)).read
-        fun j z => «Z».red j (x j z)).Realizes
-    fun j => ((«Z».series.lab j).legPower fun x_1 => «u» j.1 * x j x_1).atSite t.coneUp
-warning: OAI/NumberTheory/Beal/Jets/WittScale.lean:2314:0: Definition `Sensor.μ_ae_pos` is a proposition; use `theorem` instead of `def`
-
-Note: This linter can be disabled with `set_option linter.defProp false`
-⚠ [8980/8991] Built OAI.NumberTheory.Transcendence.Tensor.Diagonal.DiskBasic (38s)
-warning: OAI/NumberTheory/Transcendence/Tensor/Diagonal/DiskBasic.lean:44:78: Variable name `b` is not explicitly referenced.
-
-Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
-  [apply] _b
-
-Note: This linter can be disabled with `set_option linter.unusedVariables false`
-warning: OAI/NumberTheory/Transcendence/Tensor/Diagonal/DiskBasic.lean:50:6: Variable name `p` is not explicitly referenced.
-
-Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
-  [apply] _p
-
-Note: This linter can be disabled with `set_option linter.unusedVariables false`
-warning: OAI/NumberTheory/Transcendence/Tensor/Diagonal/DiskBasic.lean:69:0: Definition `LE.le.finBit_hi` is a proposition; use `theorem` instead of `def`
-
-Note: This linter can be disabled with `set_option linter.defProp false`
-warning: OAI/NumberTheory/Transcendence/Tensor/Diagonal/DiskBasic.lean:107:0: Definition `Codec.finite_dom` of class type is semireducible. Most type class instances should be instance-reducible, so consider marking this
-definition with `@[instance_reducible]`. If it is intentionally semireducible, this warning can be disabled with `set_option warn.classDefReducibility false`.
-warning: OAI/NumberTheory/Transcendence/Tensor/Diagonal/DiskBasic.lean:107:0: Definition `Codec.finite_dom` is a proposition; use `theorem` instead of `def`
-
-Note: This linter can be disabled with `set_option linter.defProp false`
-warning: OAI/NumberTheory/Transcendence/Tensor/Diagonal/DiskBasic.lean:121:0: Definition `Nat.Makes.weaken` is a proposition; use `theorem` instead of `def`
-
-Note: This linter can be disabled with `set_option linter.defProp false`
-warning: OAI/NumberTheory/Transcendence/Tensor/Diagonal/DiskBasic.lean:134:0: Definition `Nat.Makes.mono` is a proposition; use `theorem` instead of `def`
-
-Note: This linter can be disabled with `set_option linter.defProp false`
-warning: OAI/NumberTheory/Transcendence/Tensor/Diagonal/DiskBasic.lean:137:0: Definition `Nat.Makes.more` is a proposition; use `theorem` instead of `def`
-
-Note: This linter can be disabled with `set_option linter.defProp false`
-warning: OAI/NumberTheory/Transcendence/Tensor/Diagonal/DiskBasic.lean:140:0: Definition `Nat.Makes.sub` is a proposition; use `theorem` instead of `def`
-
-Note: This linter can be disabled with `set_option linter.defProp false`
-warning: OAI/NumberTheory/Transcendence/Tensor/Diagonal/DiskBasic.lean:183:0: Definition `Nat.Test.congr` is a proposition; use `theorem` instead of `def`
-
-Note: This linter can be disabled with `set_option linter.defProp false`
-warning: OAI/NumberTheory/Transcendence/Tensor/Diagonal/DiskBasic.lean:185:0: Definition `Nat.Test.bit` is a proposition; use `theorem` instead of `def`
-
-Note: This linter can be disabled with `set_option linter.defProp false`
-warning: OAI/NumberTheory/Transcendence/Tensor/Diagonal/DiskBasic.lean:198:0: Definition `Signals.Digits.congr` is a proposition; use `theorem` instead of `def`
-
-Note: This linter can be disabled with `set_option linter.defProp false`
-warning: OAI/NumberTheory/Transcendence/Tensor/Diagonal/DiskBasic.lean:205:0: Definition `Codec.Easy.congr` is a proposition; use `theorem` instead of `def`
-
-Note: This linter can be disabled with `set_option linter.defProp false`
-warning: OAI/NumberTheory/Transcendence/Tensor/Diagonal/DiskBasic.lean:257:0: Definition `Nat.Test.map₂` is a proposition; use `theorem` instead of `def`
-
-Note: This linter can be disabled with `set_option linter.defProp false`
-warning: OAI/NumberTheory/Transcendence/Tensor/Diagonal/DiskBasic.lean:264:0: Definition `Nat.Test.and` is a proposition; use `theorem` instead of `def`
-
-Note: This linter can be disabled with `set_option linter.defProp false`
-warning: OAI/NumberTheory/Transcendence/Tensor/Diagonal/DiskBasic.lean:265:0: Definition `Nat.Test.or` is a proposition; use `theorem` instead of `def`
-
-Note: This linter can be disabled with `set_option linter.defProp false`
-warning: OAI/NumberTheory/Transcendence/Tensor/Diagonal/DiskBasic.lean:266:0: Definition `Nat.Test.imp` is a proposition; use `theorem` instead of `def`
-
-Note: This linter can be disabled with `set_option linter.defProp false`
-warning: OAI/NumberTheory/Transcendence/Tensor/Diagonal/DiskBasic.lean:316:0: Definition `Nat.Bit.pull` is a proposition; use `theorem` instead of `def`
-
-Note: This linter can be disabled with `set_option linter.defProp false`
-warning: OAI/NumberTheory/Transcendence/Tensor/Diagonal/DiskBasic.lean:417:62: Variable name `a` is not explicitly referenced.
-
-Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
-  [apply] _a
-
-Note: This linter can be disabled with `set_option linter.unusedVariables false`
-warning: OAI/NumberTheory/Transcendence/Tensor/Diagonal/DiskBasic.lean:437:0: Definition `Codec.Fast.check_input` is a proposition; use `theorem` instead of `def`
-
-Note: This linter can be disabled with `set_option linter.defProp false`
-warning: OAI/NumberTheory/Transcendence/Tensor/Diagonal/DiskBasic.lean:503:40: Variable name `j` is not explicitly referenced.
-
-Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
-  [apply] _j
-
-Note: This linter can be disabled with `set_option linter.unusedVariables false`
-warning: OAI/NumberTheory/Transcendence/Tensor/Diagonal/DiskBasic.lean:504:0: Definition `Codec.Easy.apply` is a proposition; use `theorem` instead of `def`
-
-Note: This linter can be disabled with `set_option linter.defProp false`
-warning: OAI/NumberTheory/Transcendence/Tensor/Diagonal/DiskBasic.lean:738:0: automatically included section variable(s) unused in theorem `TensorPrice.Price.geodesicStretch`:
-  [FiniteNE S₁]
-consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
-  omit [FiniteNE S₁] in theorem ...
-
-Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
-warning: OAI/NumberTheory/Transcendence/Tensor/Diagonal/DiskBasic.lean:935:0: Definition `TensorPrice.Price.Base.homog` is a proposition; use `theorem` instead of `def`
-
-Note: This linter can be disabled with `set_option linter.defProp false`
-info: OAI/NumberTheory/Transcendence/Tensor/Diagonal/DiskBasic.lean:1065:4: Try this:
-  [apply] rwa [Schanuel.Cube.Device.place, Function.objMap_map] at tile
-warning: OAI/NumberTheory/Transcendence/Tensor/Diagonal/DiskBasic.lean:1082:7: Overlapping instance parameters in `Schanuel.Cube.Batch.cubeScaffold`:
-
-⚠️ There are 2 `[Field K₁]` instances; one is sufficient.
-⚠️ There are 2 `[Fintype ι₁]` instances; one is sufficient.
-
-Note: This linter can be disabled with `set_option linter.overlappingInstances false`
-warning: OAI/NumberTheory/Transcendence/Tensor/Diagonal/DiskBasic.lean:1095:7: Overlapping instance parameters in `Schanuel.Cube.Batch.device`:
-
-⚠️ There are 2 `[Field K₁]` instances; one is sufficient.
-⚠️ There are 2 `[Fintype ι₁]` instances; one is sufficient.
-
-Note: This linter can be disabled with `set_option linter.overlappingInstances false`
-warning: OAI/NumberTheory/Transcendence/Tensor/Diagonal/DiskBasic.lean:1103:4: Overlapping instance parameters in `TensorPrice.Price.cubeBaseline`:
-
-⚠️ There are 2 `[Field K₁]` instances; one is sufficient.
-⚠️ There are 2 `[Fintype ι₁]` instances; one is sufficient.
-
-Note: This linter can be disabled with `set_option linter.overlappingInstances false`
-warning: OAI/NumberTheory/Transcendence/Tensor/Diagonal/DiskBasic.lean:1105:4: Overlapping instance parameters in `Schanuel.Cube.Challenge.price`:
-
-⚠️ There are 2 `[Field K₁]` instances; one is sufficient.
-⚠️ There are 2 `[Fintype ι₁]` instances; one is sufficient.
-
-Note: This linter can be disabled with `set_option linter.overlappingInstances false`
-warning: OAI/NumberTheory/Transcendence/Tensor/Diagonal/DiskBasic.lean:1106:4: Overlapping instance parameters in `Schanuel.Cube.Challenge.ref`:
-
-⚠️ There are 2 `[Field K₁]` instances; one is sufficient.
-⚠️ There are 2 `[Fintype ι₁]` instances; one is sufficient.
-
-Note: This linter can be disabled with `set_option linter.overlappingInstances false`
-warning: OAI/NumberTheory/Transcendence/Tensor/Diagonal/DiskBasic.lean:1111:7: Overlapping instance parameters in `Schanuel.Cube.Challenge.outline`:
-
-⚠️ There are 2 `[Field K₁]` instances; one is sufficient.
-⚠️ There are 2 `[Fintype ι₁]` instances; one is sufficient.
-
-Note: This linter can be disabled with `set_option linter.overlappingInstances false`
-warning: OAI/NumberTheory/Transcendence/Tensor/Diagonal/DiskBasic.lean:1148:4: Overlapping instance parameters in `Schanuel.Cube.Challenge.allowance`:
-
-⚠️ There are 2 `[Field K₁]` instances; one is sufficient.
-⚠️ There are 2 `[Fintype ι₁]` instances; one is sufficient.
-
-Note: This linter can be disabled with `set_option linter.overlappingInstances false`
-warning: OAI/NumberTheory/Transcendence/Tensor/Diagonal/DiskBasic.lean:1155:4: Overlapping instance parameters in `Function.stencil`:
-
-⚠️ There are 2 `[Field K₁]` instances; one is sufficient.
-⚠️ There are 2 `[Fintype ι₁]` instances; one is sufficient.
-
-Note: This linter can be disabled with `set_option linter.overlappingInstances false`
-warning: OAI/NumberTheory/Transcendence/Tensor/Diagonal/DiskBasic.lean:1157:4: Overlapping instance parameters in `Function.fill`:
-
-⚠️ There are 2 `[Field K₁]` instances; one is sufficient.
-⚠️ There are 2 `[Fintype ι₁]` instances; one is sufficient.
-
-Note: This linter can be disabled with `set_option linter.overlappingInstances false`
-warning: OAI/NumberTheory/Transcendence/Tensor/Diagonal/DiskBasic.lean:1508:0: Definition `Map.reach_flip` is a proposition; use `theorem` instead of `def`
-
-Note: This linter can be disabled with `set_option linter.defProp false`
-warning: OAI/NumberTheory/Transcendence/Tensor/Diagonal/DiskBasic.lean:1524:0: Definition `Map.Reach.symm` is a proposition; use `theorem` instead of `def`
-
-Note: This linter can be disabled with `set_option linter.defProp false`
-warning: OAI/NumberTheory/Transcendence/Tensor/Diagonal/DiskBasic.lean:1607:0: Definition `Map.Panel.eq_root` is a proposition; use `theorem` instead of `def`
-
-Note: This linter can be disabled with `set_option linter.defProp false`
-warning: OAI/NumberTheory/Transcendence/Tensor/Diagonal/DiskBasic.lean:1616:0: Definition `Map.Panel.disk` is a proposition; use `theorem` instead of `def`
-
-Note: This linter can be disabled with `set_option linter.defProp false`
-warning: OAI/NumberTheory/Transcendence/Tensor/Diagonal/DiskBasic.lean:1733:12: try 'simp' instead of 'simpa'
+⚠ [8965/8991] Replayed OAI.NumberTheory.Transcendence.Tensor.Diagonal.DiskRouting
+warning: OAI/NumberTheory/Transcendence/Tensor/Diagonal/DiskRouting.lean:92:28: This simp argument is unused:
+  Fin.val_one'
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [← Equiv.Perm.mul_apply, ← pow_succ', this.pow_apply_eq_pow_apply F Finset.mem_univ a, Nat.ModEq,
+    Fin.add_def]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [8966/8991] Replayed OAI.M41
+warning: OAI/M41.lean:557:2: try 'simp' instead of 'simpa'
 
 Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
-warning: OAI/NumberTheory/Transcendence/Tensor/Diagonal/DiskBasic.lean:1777:0: Definition `Map.joinFlip_stub` is a proposition; use `theorem` instead of `def`
+warning: OAI/M41.lean:777:75: Variable name `n` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _n
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: OAI/M41.lean:777:0: Definition `Nat.tendsto_div_const` is a proposition; use `theorem` instead of `def`
 
 Note: This linter can be disabled with `set_option linter.defProp false`
-warning: OAI/NumberTheory/Transcendence/Tensor/Diagonal/DiskBasic.lean:2186:0: Definition `Nat.Runs.root_root` is a proposition; use `theorem` instead of `def`
+warning: OAI/M41.lean:956:10: This simp argument is unused:
+  nsmul_eq_mul
 
-Note: This linter can be disabled with `set_option linter.defProp false`
-warning: OAI/NumberTheory/Transcendence/Tensor/Diagonal/DiskBasic.lean:2491:4: Try this: 
-  letI̵
+Hint: Omit it from the simp argument list.
+  [apply] simp [m]
 
-The goal is a proposition, so `let` is preferred over `letI`.
-The difference between `let` and `letI` is that `letI` inlines the value.
-But this is not relevant for proofs because of proof irrelevance.
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: OAI/M41.lean:1163:65: This simp argument is unused:
+  and_assoc
 
-Note: This linter can be disabled with `set_option linter.style.haveILetI false`
-warning: OAI/NumberTheory/Transcendence/Tensor/Diagonal/DiskBasic.lean:2642:0: Definition `Codec.Easy.nbr` is a proposition; use `theorem` instead of `def`
+Hint: Omit it from the simp argument list.
+  [apply] simp [q, ok, Patch.Space.Strand.Ok, Patch.send_inj.eq_iff, and_comm, and_left_comm, eq_comm]
 
-Note: This linter can be disabled with `set_option linter.defProp false`
-warning: OAI/NumberTheory/Transcendence/Tensor/Diagonal/DiskBasic.lean:2779:0: Definition `Nat.separatorLayer` is a proposition; use `theorem` instead of `def`
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: OAI/M41.lean:1165:67: This simp argument is unused:
+  this
 
-Note: This linter can be disabled with `set_option linter.defProp false`
-warning: OAI/NumberTheory/Transcendence/Tensor/Diagonal/DiskBasic.lean:2841:0: Definition `Map.Valid.reached` is a proposition; use `theorem` instead of `def`
+Hint: Omit it from the simp argument list.
+  [apply] simp [c, cost, Finset.sum_insert hi, Nat.Edge.inc, Nat.patchHit]
 
-Note: This linter can be disabled with `set_option linter.defProp false`
-⚠ [8981/8991] Built OAI.NumberTheory.Transcendence.Tensor.Diagonal.SeparatorConstruction (38s)
-warning: OAI/NumberTheory/Transcendence/Tensor/Diagonal/SeparatorConstruction.lean:635:4: exponent 3074 exceeds the threshold 256, exponentiation operation was not evaluated, use `set_option exponentiation.threshold <num>` to set a new threshold
-✖ [8982/8991] Building OAI.NumberTheory.ExtendedRiemannHypothesis.Price.Envelope.Close (44s)
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: OAI/M41.lean:1353:15: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+✖ [8967/8991] Building OAI.NumberTheory.ExtendedRiemannHypothesis.Price.Envelope.Close (29s)
 trace: .> LEAN_PATH=/home/runner/work/FLTspeedrun/FLTspeedrun/proof-tokens/.lake/packages/Cli/.lake/build/lib/lean:/home/runner/work/FLTspeedrun/FLTspeedrun/proof-tokens/.lake/packages/batteries/.lake/build/lib/lean:/home/runner/work/FLTspeedrun/FLTspeedrun/proof-tokens/.lake/packages/Qq/.lake/build/lib/lean:/home/runner/work/FLTspeedrun/FLTspeedrun/proof-tokens/.lake/packages/aesop/.lake/build/lib/lean:/home/runner/work/FLTspeedrun/FLTspeedrun/proof-tokens/.lake/packages/proofwidgets/.lake/build/lib/lean:/home/runner/work/FLTspeedrun/FLTspeedrun/proof-tokens/.lake/packages/importGraph/.lake/build/lib/lean:/home/runner/work/FLTspeedrun/FLTspeedrun/proof-tokens/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/home/runner/work/FLTspeedrun/FLTspeedrun/proof-tokens/.lake/packages/plausible/.lake/build/lib/lean:/home/runner/work/FLTspeedrun/FLTspeedrun/proof-tokens/.lake/packages/mathlib/.lake/build/lib/lean:/home/runner/work/FLTspeedrun/FLTspeedrun/proof-tokens/.lake/build/lib/lean /home/runner/.elan/toolchains/leanprover--lean4---v4.34.1/bin/lean /home/runner/work/FLTspeedrun/FLTspeedrun/proof-tokens/OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Envelope/Close.lean -o /home/runner/work/FLTspeedrun/FLTspeedrun/proof-tokens/.lake/build/lib/lean/OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Envelope/Close.olean -i /home/runner/work/FLTspeedrun/FLTspeedrun/proof-tokens/.lake/build/lib/lean/OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Envelope/Close.ilean -c /home/runner/work/FLTspeedrun/FLTspeedrun/proof-tokens/.lake/build/ir/OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Envelope/Close.c --setup /home/runner/work/FLTspeedrun/FLTspeedrun/proof-tokens/.lake/build/ir/OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Envelope/Close.setup.json --json
 info: OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Envelope/Close.lean:57:0: Error in Linarith.normalizeDenominatorsLHS: Expr.rewrite may not produce subgoals.
 warning: OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Envelope/Close.lean:75:4: Unused tactic linter: `push_cast` does nothing
 
 Note: This linter can be disabled with `set_option linter.unusedTactic false`
-error: OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Envelope/Close.lean:96:10: Invalid argument name `K` for function `Layout.ProfileBound`
+error: OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Envelope/Close.lean:98:28: Application type mismatch: The argument
+  x
+has type
+  «K»
+but is expected to have type
+  «X»
+in the application
+  h₁ x
+error: OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Envelope/Close.lean:98:36: Application type mismatch: The argument
+  x
+has type
+  «K»
+but is expected to have type
+  «X»
+in the application
+  «u» x
+error: OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Envelope/Close.lean:98:43: Application type mismatch: The argument
+  x
+has type
+  «K»
+but is expected to have type
+  «X»
+in the application
+  h₂ x
+error: OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Envelope/Close.lean:98:49: Application type mismatch: The argument
+  x
+has type
+  «K»
+but is expected to have type
+  «X»
+in the application
+  v x
+error: OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Envelope/Close.lean:98:56: Application type mismatch: The argument
+  x
+has type
+  «K»
+but is expected to have type
+  «X»
+in the application
+  g x
+error: OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Envelope/Close.lean:95:77: failed to synthesize instance of type class
+  Finite «K»
 
-Hint: Perhaps you meant one of the following parameter names:
-  • `κ`: «̵K̵»̵κ̲
-  • `S'`: «̵K̵»̵S̲'̲
-  • `L`: «̵K̵»̵L̲
-  • `T`: «̵K̵»̵T̲
-  • `p`: «̵K̵»̵p̲
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+error: OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Envelope/Close.lean:95:77: failed to synthesize instance of type class
+  Field ℕ
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+error: OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Envelope/Close.lean:95:73: Application type mismatch: The argument
+  g
+has type
+  «X» → I
+but is expected to have type
+  «K» → ?m.64
+in the application
+  «L».At c g
 error: OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Envelope/Close.lean:101:2: Unknown constant `Plane.Mask`
 error: OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Envelope/Close.lean:117:12: Unknown constant `Plane.Mask`
 error: OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Envelope/Close.lean:124:8: Tactic `introN` failed: There are no additional binders or `let` bindings in the goal to introduce
@@ -1873,38 +2161,6 @@ Note: This linter can be disabled with `set_option linter.unusedVariables false`
 warning: OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Envelope/Close.lean:885:0: Definition `AbsoluteValue.logSup_le` is a proposition; use `theorem` instead of `def`
 
 Note: This linter can be disabled with `set_option linter.defProp false`
-error: OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Envelope/Close.lean:1822:22: Invalid argument name `ι` for function `Schanuel.Cube.Batch.cubeAnchor`
-
-Hint: Perhaps you meant one of the following parameter names:
-  • `E'`: ι̵E̲'̲
-  • `r`: ι̵r̲
-error: OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Envelope/Close.lean:1585:13: unsolved goals
-case h.refine_4
-S K : Type
-inst✝² : Field «K»
-inst✝¹ : Fintype «S»
-c : Schanuel.Cube.Challenge «K» «S»
-inst✝ : Nonempty «S»
-w✝ : ℝ
-r : Schanuel.Cube.Batch
-ok : c.Ready w✝ r
-t : ℕ
-b : Schanuel.Cube.Batch := t.batchOf
-ex :
-  ∀ (q : TensorPrice.Price «K» (Schanuel.Cube.Batch.Sites «S» r b)),
-    ↑q (Schanuel.Cube.Batch.cubeScaffold «K» «S» r b).obj =
-      ↑(Schanuel.Cube.Batch.cubeJ «S» r b) * (↑r.side * ∑ c, q.width (Schanuel.Cube.Batch.Cell.cubeSpan b c))
-tr : ↑(#(Nat.cubeGrid «S» (r.cubeN b))) = ↑(r.cubeN b) * ↑(Schanuel.Cube.Batch.cubeJ «S» r b)
-B' : Type
-f : (c.outline r).B → B'
-p : TensorPrice.Price «K» B'
-⊢ ∃ q',
-    q'.pull Sum.inl = «p» ∧
-      let q := q'.pull (Sum.map f id);
-      ↑q (Schanuel.Cube.Batch.device «K» «S» r b).scaffold.obj ≤
-          ↑(c.outline r).C * ↑(Schanuel.Cube.Batch.device «K» «S» r b).J * «p».width f ∧
-        ∀ (i : (Schanuel.Cube.Batch.device «K» «S» r b).Tile) («W» : TensorPrice.Obj «K» «S»),
-          ↑q (((Schanuel.Cube.Batch.device «K» «S» r b).place i) «W») = 0
 warning: OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Envelope/Close.lean:1642:8: This simp argument is unused:
   Fintype.card_fun
 
@@ -1915,375 +2171,94 @@ Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
 warning: OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Envelope/Close.lean:1987:0: Definition `Function.Price.Tower.grows_project` is a proposition; use `theorem` instead of `def`
 
 Note: This linter can be disabled with `set_option linter.defProp false`
-⚠ [8985/8991] Built OAI.NumberTheory.Transcendence.Tensor.Diagonal.DiskRouting (56s)
-warning: OAI/NumberTheory/Transcendence/Tensor/Diagonal/DiskRouting.lean:92:28: This simp argument is unused:
-  Fin.val_one'
+⚠ [8969/8991] Built OAI.NumberTheory.Beal.Jets.WittScale (31s)
+warning: OAI/NumberTheory/Beal/Jets/WittScale.lean:111:0: Definition `«Local».norm_p` is a proposition; use `theorem` instead of `def`
 
-Hint: Omit it from the simp argument list.
-  [apply] simp [← Equiv.Perm.mul_apply, ← pow_succ', this.pow_apply_eq_pow_apply F Finset.mem_univ a, Nat.ModEq,
-    Fin.add_def]
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/NumberTheory/Beal/Jets/WittScale.lean:113:0: Definition `Nat.norm_p_lt_one` is a proposition; use `theorem` instead of `def`
 
-Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
-⚠ [8986/8991] Built OAI.M41 (62s)
-warning: OAI/M41.lean:557:2: try 'simp' instead of 'simpa'
-
-Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
-warning: OAI/M41.lean:777:75: Variable name `n` is not explicitly referenced.
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/NumberTheory/Beal/Jets/WittScale.lean:170:7: Variable name `s` is not explicitly referenced.
 
 Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
-  [apply] _n
+  [apply] _s
 
 Note: This linter can be disabled with `set_option linter.unusedVariables false`
-warning: OAI/M41.lean:777:0: Definition `Nat.tendsto_div_const` is a proposition; use `theorem` instead of `def`
+warning: OAI/NumberTheory/Beal/Jets/WittScale.lean:179:0: Definition `Nat.Primes.Fontaine.T_zero_of` is a proposition; use `theorem` instead of `def`
 
 Note: This linter can be disabled with `set_option linter.defProp false`
-warning: OAI/M41.lean:956:10: This simp argument is unused:
-  nsmul_eq_mul
-
-Hint: Omit it from the simp argument list.
-  [apply] simp [m]
-
-Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
-warning: OAI/M41.lean:1163:65: This simp argument is unused:
-  and_assoc
-
-Hint: Omit it from the simp argument list.
-  [apply] simp [q, ok, Patch.Space.Strand.Ok, Patch.send_inj.eq_iff, and_comm, and_left_comm, eq_comm]
-
-Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
-warning: OAI/M41.lean:1165:67: This simp argument is unused:
-  this
-
-Hint: Omit it from the simp argument list.
-  [apply] simp [c, cost, Finset.sum_insert hi, Nat.Edge.inc, Nat.patchHit]
-
-Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
-warning: OAI/M41.lean:1353:15: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
-
-Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
-⚠ [8987/8991] Built OAI.NumberTheory.Transcendence.Tensor.Diagonal.SoupFast (39s)
-warning: OAI/NumberTheory/Transcendence/Tensor/Diagonal/SoupFast.lean:158:71: `if_true` has been deprecated: Use `ite_true` instead
-warning: OAI/NumberTheory/Transcendence/Tensor/Diagonal/SoupFast.lean:158:80: `if_false` has been deprecated: Use `ite_false` instead
-warning: OAI/NumberTheory/Transcendence/Tensor/Diagonal/SoupFast.lean:158:71: `if_true` has been deprecated: Use `ite_true` instead
-warning: OAI/NumberTheory/Transcendence/Tensor/Diagonal/SoupFast.lean:158:80: `if_false` has been deprecated: Use `ite_false` instead
-warning: OAI/NumberTheory/Transcendence/Tensor/Diagonal/SoupFast.lean:110:2: Unused tactic linter: `push_cast` does nothing
-
-Note: This linter can be disabled with `set_option linter.unusedTactic false`
-warning: OAI/NumberTheory/Transcendence/Tensor/Diagonal/SoupFast.lean:459:31: Variable name `i` is not explicitly referenced.
+warning: OAI/NumberTheory/Beal/Jets/WittScale.lean:396:8: Variable name `s` is not explicitly referenced.
 
 Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
-  [apply] _i
+  [apply] _s
 
 Note: This linter can be disabled with `set_option linter.unusedVariables false`
-warning: OAI/NumberTheory/Transcendence/Tensor/Diagonal/SoupFast.lean:505:94: Variable name `a` is not explicitly referenced.
+warning: OAI/NumberTheory/Beal/Jets/WittScale.lean:396:12: Variable name `g` is not explicitly referenced.
 
 Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
-  [apply] _a
+  [apply] _g
 
 Note: This linter can be disabled with `set_option linter.unusedVariables false`
-warning: OAI/NumberTheory/Transcendence/Tensor/Diagonal/SoupFast.lean:513:6: Variable name `a` is not explicitly referenced.
-
-Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
-  [apply] _a
-
-Note: This linter can be disabled with `set_option linter.unusedVariables false`
-warning: OAI/NumberTheory/Transcendence/Tensor/Diagonal/SoupFast.lean:519:45: Variable name `i` is not explicitly referenced.
-
-Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
-  [apply] _i
-
-Note: This linter can be disabled with `set_option linter.unusedVariables false`
-warning: OAI/NumberTheory/Transcendence/Tensor/Diagonal/SoupFast.lean:612:6: `dif_pos` has been deprecated: Use `dite_eq_left` instead
-warning: OAI/NumberTheory/Transcendence/Tensor/Diagonal/SoupFast.lean:704:55: Variable name `i` is not explicitly referenced.
-
-Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
-  [apply] _i
-
-Note: This linter can be disabled with `set_option linter.unusedVariables false`
-warning: OAI/NumberTheory/Transcendence/Tensor/Diagonal/SoupFast.lean:899:60: Variable name `i` is not explicitly referenced.
-
-Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
-  [apply] _i
-
-Note: This linter can be disabled with `set_option linter.unusedVariables false`
-warning: OAI/NumberTheory/Transcendence/Tensor/Diagonal/SoupFast.lean:1065:0: Definition `Nat.CutDeck.Desc.small` is a proposition; use `theorem` instead of `def`
+warning: OAI/NumberTheory/Beal/Jets/WittScale.lean:418:0: Definition `Nat.Primes.Budget.Strip.measurable` is a proposition; use `theorem` instead of `def`
 
 Note: This linter can be disabled with `set_option linter.defProp false`
-warning: OAI/NumberTheory/Transcendence/Tensor/Diagonal/SoupFast.lean:1066:0: Definition `Nat.CutDeck.Desc.size_pos` is a proposition; use `theorem` instead of `def`
+warning: OAI/NumberTheory/Beal/Jets/WittScale.lean:431:0: Definition `Nat.Primes.Budget.Strip.Ceil.nonneg` is a proposition; use `theorem` instead of `def`
 
 Note: This linter can be disabled with `set_option linter.defProp false`
-warning: OAI/NumberTheory/Transcendence/Tensor/Diagonal/SoupFast.lean:1088:0: Definition `Function.cutDeckCross` is a proposition; use `theorem` instead of `def`
+warning: OAI/NumberTheory/Beal/Jets/WittScale.lean:440:0: Definition `Nat.Primes.Budget.Strip.Flat.onBand` is a proposition; use `theorem` instead of `def`
 
 Note: This linter can be disabled with `set_option linter.defProp false`
-warning: OAI/NumberTheory/Transcendence/Tensor/Diagonal/SoupFast.lean:1186:0: Definition `Nat.CutDeck.Exhibit.valid` is a proposition; use `theorem` instead of `def`
+warning: OAI/NumberTheory/Beal/Jets/WittScale.lean:703:0: Definition `Nat.SweepData.Valid.base_nonneg` is a proposition; use `theorem` instead of `def`
 
 Note: This linter can be disabled with `set_option linter.defProp false`
-warning: OAI/NumberTheory/Transcendence/Tensor/Diagonal/SoupFast.lean:1187:0: Definition `Nat.CutDeck.Exhibit.inj` is a proposition; use `theorem` instead of `def`
+warning: OAI/NumberTheory/Beal/Jets/WittScale.lean:704:0: Definition `Nat.SweepData.Valid.depth_le` is a proposition; use `theorem` instead of `def`
 
 Note: This linter can be disabled with `set_option linter.defProp false`
-warning: OAI/NumberTheory/Transcendence/Tensor/Diagonal/SoupFast.lean:1188:0: Definition `Nat.CutDeck.Exhibit.tab` is a proposition; use `theorem` instead of `def`
+warning: OAI/NumberTheory/Beal/Jets/WittScale.lean:789:0: Definition `Ultrafilter.Series.World.HasTapMod.sub` is a proposition; use `theorem` instead of `def`
 
 Note: This linter can be disabled with `set_option linter.defProp false`
-warning: OAI/NumberTheory/Transcendence/Tensor/Diagonal/SoupFast.lean:1224:0: Definition `Nat.CutDeck.Exhibit.realized` is a proposition; use `theorem` instead of `def`
+warning: OAI/NumberTheory/Beal/Jets/WittScale.lean:791:0: Definition `Ultrafilter.Series.World.HasTapMod.mul_left` is a proposition; use `theorem` instead of `def`
 
 Note: This linter can be disabled with `set_option linter.defProp false`
-warning: OAI/NumberTheory/Transcendence/Tensor/Diagonal/SoupFast.lean:1225:0: Definition `Nat.CutDeck.Exhibit.panel` is a proposition; use `theorem` instead of `def`
+warning: OAI/NumberTheory/Beal/Jets/WittScale.lean:915:0: Definition `Ultrafilter.Series.World.HasResidue.smul` is a proposition; use `theorem` instead of `def`
 
 Note: This linter can be disabled with `set_option linter.defProp false`
-warning: OAI/NumberTheory/Transcendence/Tensor/Diagonal/SoupFast.lean:1486:0: Definition `Nat.Kit.Reset.realize` is a proposition; use `theorem` instead of `def`
+warning: OAI/NumberTheory/Beal/Jets/WittScale.lean:1067:0: Definition `Ultrafilter.Series.BProbe.Stable.sup` is a proposition; use `theorem` instead of `def`
 
 Note: This linter can be disabled with `set_option linter.defProp false`
-warning: OAI/NumberTheory/Transcendence/Tensor/Diagonal/SoupFast.lean:1487:0: Definition `Nat.Kit.Reset.pass` is a proposition; use `theorem` instead of `def`
+warning: OAI/NumberTheory/Beal/Jets/WittScale.lean:1079:0: Definition `Ultrafilter.Coeff.act_apply` is a proposition; use `theorem` instead of `def`
 
 Note: This linter can be disabled with `set_option linter.defProp false`
-warning: OAI/NumberTheory/Transcendence/Tensor/Diagonal/SoupFast.lean:1546:10: This simp argument is unused:
-  ← Nat.card_eq_fintype_card
-
-Hint: Omit it from the simp argument list.
-  [apply] simp at this
-
-Note: Simp arguments with `←` have the additional effect of removing the other direction from the simp set, even if the simp argument itself is unused. If the hint above does not work, try replacing `←` with `-` to only get that effect and silence this warning.
-
-Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
-warning: OAI/NumberTheory/Transcendence/Tensor/Diagonal/SoupFast.lean:1683:19: Variable name `i` is not explicitly referenced.
-
-Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
-  [apply] _i
-
-Note: This linter can be disabled with `set_option linter.unusedVariables false`
-warning: OAI/NumberTheory/Transcendence/Tensor/Diagonal/SoupFast.lean:1754:82: Variable name `i` is not explicitly referenced.
-
-Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
-  [apply] _i
-
-Note: This linter can be disabled with `set_option linter.unusedVariables false`
-warning: OAI/NumberTheory/Transcendence/Tensor/Diagonal/SoupFast.lean:1785:0: Definition `Grammar.Params.lpos` is a proposition; use `theorem` instead of `def`
+warning: OAI/NumberTheory/Beal/Jets/WittScale.lean:1117:0: Definition `Ultrafilter.Coeff.kill_down` is a proposition; use `theorem` instead of `def`
 
 Note: This linter can be disabled with `set_option linter.defProp false`
-warning: OAI/NumberTheory/Transcendence/Tensor/Diagonal/SoupFast.lean:1960:0: Definition `Function.full_records` is a proposition; use `theorem` instead of `def`
+warning: OAI/NumberTheory/Beal/Jets/WittScale.lean:1161:0: Definition `Ultrafilter.Coeff.ker_interval` is a proposition; use `theorem` instead of `def`
 
 Note: This linter can be disabled with `set_option linter.defProp false`
-warning: OAI/NumberTheory/Transcendence/Tensor/Diagonal/SoupFast.lean:2180:26: This simp argument is unused:
-  ← neg_mul
-
-Hint: Omit it from the simp argument list.
-  [apply] simp [Grammar.Params.B, Grammar.Params.allowance, Grammar.Params.low, Grammar.Params.high,
-    Finset.sum_add_distrib, ← Finset.mul_sum,
-    (by rw [Fintype.sum_sigma]
-        exact rfl.sum_congr Local i «P» i |>.terms : S s X Grammar.Step.Parts.desc «P» s terms = S i b₁ i),
-    Grammar.Step.sum_mass «P»] at this
-
-Note: Simp arguments with `←` have the additional effect of removing the other direction from the simp set, even if the simp argument itself is unused. If the hint above does not work, try replacing `←` with `-` to only get that effect and silence this warning.
-
-Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
-warning: OAI/NumberTheory/Transcendence/Tensor/Diagonal/SoupFast.lean:2312:8: Variable name `x` is not explicitly referenced.
-
-Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
-  [apply] _x
-
-Note: This linter can be disabled with `set_option linter.unusedVariables false`
-warning: OAI/NumberTheory/Transcendence/Tensor/Diagonal/SoupFast.lean:2316:59: Variable name `i` is not explicitly referenced.
-
-Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
-  [apply] _i
-
-Note: This linter can be disabled with `set_option linter.unusedVariables false`
-warning: OAI/NumberTheory/Transcendence/Tensor/Diagonal/SoupFast.lean:2505:0: Definition `Nat.Low.congr` is a proposition; use `theorem` instead of `def`
+warning: OAI/NumberTheory/Beal/Jets/WittScale.lean:1349:0: Definition `Ultrafilter.Series.Frame.stable_F` is a proposition; use `theorem` instead of `def`
 
 Note: This linter can be disabled with `set_option linter.defProp false`
-warning: OAI/NumberTheory/Transcendence/Tensor/Diagonal/SoupFast.lean:2516:0: Definition `Nat.Low.bit` is a proposition; use `theorem` instead of `def`
+warning: OAI/NumberTheory/Beal/Jets/WittScale.lean:1493:0: Definition `FinPlace.ScaledModel.zoomingRadial` is a proposition; use `theorem` instead of `def`
 
 Note: This linter can be disabled with `set_option linter.defProp false`
-warning: OAI/NumberTheory/Transcendence/Tensor/Diagonal/SoupFast.lean:2617:0: Definition `Signals.Digits.of_low` is a proposition; use `theorem` instead of `def`
-
-Note: This linter can be disabled with `set_option linter.defProp false`
-warning: OAI/NumberTheory/Transcendence/Tensor/Diagonal/SoupFast.lean:2619:0: Definition `Signals.Digits.add` is a proposition; use `theorem` instead of `def`
-
-Note: This linter can be disabled with `set_option linter.defProp false`
-warning: OAI/NumberTheory/Transcendence/Tensor/Diagonal/SoupFast.lean:2623:0: Definition `Signals.Digits.sub` is a proposition; use `theorem` instead of `def`
-
-Note: This linter can be disabled with `set_option linter.defProp false`
-warning: OAI/NumberTheory/Transcendence/Tensor/Diagonal/SoupFast.lean:2636:0: Definition `Signals.Digits.mul` is a proposition; use `theorem` instead of `def`
-
-Note: This linter can be disabled with `set_option linter.defProp false`
-warning: OAI/NumberTheory/Transcendence/Tensor/Diagonal/SoupFast.lean:2643:0: Definition `Signals.Digits.lt` is a proposition; use `theorem` instead of `def`
-
-Note: This linter can be disabled with `set_option linter.defProp false`
-warning: OAI/NumberTheory/Transcendence/Tensor/Diagonal/SoupFast.lean:2776:2: Try this: 
-  letI̵
-
-The goal is a proposition, so `let` is preferred over `letI`.
-The difference between `let` and `letI` is that `letI` inlines the value.
-But this is not relevant for proofs because of proof irrelevance.
-
-Note: This linter can be disabled with `set_option linter.style.haveILetI false`
-warning: OAI/NumberTheory/Transcendence/Tensor/Diagonal/SoupFast.lean:2808:0: Definition `Nat.finite_of_cardBound` of class type is semireducible. Most type class instances should be instance-reducible, so consider marking this
-definition with `@[instance_reducible]`. If it is intentionally semireducible, this warning can be disabled with `set_option warn.classDefReducibility false`.
-warning: OAI/NumberTheory/Transcendence/Tensor/Diagonal/SoupFast.lean:2808:0: Definition `Nat.finite_of_cardBound` is a proposition; use `theorem` instead of `def`
-
-Note: This linter can be disabled with `set_option linter.defProp false`
-warning: OAI/NumberTheory/Transcendence/Tensor/Diagonal/SoupFast.lean:2955:75: Variable name `i` is not explicitly referenced.
-
-Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
-  [apply] _i
-
-Note: This linter can be disabled with `set_option linter.unusedVariables false`
-warning: OAI/NumberTheory/Transcendence/Tensor/Diagonal/SoupFast.lean:2955:77: Variable name `x` is not explicitly referenced.
-
-Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
-  [apply] _x
-
-Note: This linter can be disabled with `set_option linter.unusedVariables false`
-warning: OAI/NumberTheory/Transcendence/Tensor/Diagonal/SoupFast.lean:2988:0: Definition `Codec.Emits.pad` of class type is semireducible. Most type class instances should be instance-reducible, so consider marking this
-definition with `@[instance_reducible]`. If it is intentionally semireducible, this warning can be disabled with `set_option warn.classDefReducibility false`.
-warning: OAI/NumberTheory/Transcendence/Tensor/Diagonal/SoupFast.lean:2988:0: Definition `Codec.Emits.pad` is a proposition; use `theorem` instead of `def`
-
-Note: This linter can be disabled with `set_option linter.defProp false`
-warning: OAI/NumberTheory/Transcendence/Tensor/Diagonal/SoupFast.lean:3015:0: Definition `Codec.Emits.embed` is a proposition; use `theorem` instead of `def`
-
-Note: This linter can be disabled with `set_option linter.defProp false`
-warning: OAI/NumberTheory/Transcendence/Tensor/Diagonal/SoupFast.lean:3026:0: Definition `Codec.Emits.inl` is a proposition; use `theorem` instead of `def`
-
-Note: This linter can be disabled with `set_option linter.defProp false`
-warning: OAI/NumberTheory/Transcendence/Tensor/Diagonal/SoupFast.lean:3040:0: Definition `Codec.Emits.bound` is a proposition; use `theorem` instead of `def`
-
-Note: This linter can be disabled with `set_option linter.defProp false`
-warning: OAI/NumberTheory/Transcendence/Tensor/Diagonal/SoupFast.lean:3115:0: Definition `Codec.Emits.bound_two` is a proposition; use `theorem` instead of `def`
-
-Note: This linter can be disabled with `set_option linter.defProp false`
-warning: OAI/NumberTheory/Transcendence/Tensor/Diagonal/SoupFast.lean:3119:0: Definition `Codec.Emits.eval` is a proposition; use `theorem` instead of `def`
-
-Note: This linter can be disabled with `set_option linter.defProp false`
-warning: OAI/NumberTheory/Transcendence/Tensor/Diagonal/SoupFast.lean:3277:0: Definition `Diagonal.Graded.Source.Access.eq` is a proposition; use `theorem` instead of `def`
-
-Note: This linter can be disabled with `set_option linter.defProp false`
-warning: OAI/NumberTheory/Transcendence/Tensor/Diagonal/SoupFast.lean:3308:0: Definition `Diagonal.Graded.Source.Amount.lt` is a proposition; use `theorem` instead of `def`
-
-Note: This linter can be disabled with `set_option linter.defProp false`
-⚠ [8988/8991] Built OAI.M40 (23s)
-warning: OAI/M40.lean:241:31: Variable name `v` is not explicitly referenced.
-
-Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
-  [apply] _v
-
-Note: This linter can be disabled with `set_option linter.unusedVariables false`
-warning: OAI/M40.lean:272:28: This simp argument is unused:
-  Nat.card_fun
-
-Hint: Omit it from the simp argument list.
-  [apply] simp [Nat.card_prod, pow_add] at this ⊢
-
-Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
-warning: OAI/M40.lean:595:2: exponent 950 exceeds the threshold 256, exponentiation operation was not evaluated, use `set_option exponentiation.threshold <num>` to set a new threshold
-warning: OAI/M40.lean:924:51: Variable name `d` is not explicitly referenced.
-
-Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
-  [apply] _d
-
-Note: This linter can be disabled with `set_option linter.unusedVariables false`
-warning: OAI/M40.lean:983:43: Variable name `p` is not explicitly referenced.
-
-Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
-  [apply] _p
-
-Note: This linter can be disabled with `set_option linter.unusedVariables false`
-warning: OAI/M40.lean:983:47: Variable name `i` is not explicitly referenced.
-
-Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
-  [apply] _i
-
-Note: This linter can be disabled with `set_option linter.unusedVariables false`
-warning: OAI/M40.lean:983:49: Variable name `j` is not explicitly referenced.
+warning: OAI/NumberTheory/Beal/Jets/WittScale.lean:1666:11: Variable name `j` is not explicitly referenced.
 
 Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
   [apply] _j
 
 Note: This linter can be disabled with `set_option linter.unusedVariables false`
-warning: OAI/M40.lean:1006:6: Variable name `p` is not explicitly referenced.
+warning: OAI/NumberTheory/Beal/Jets/WittScale.lean:1927:0: Definition `FinPlace.ScaledModel.view_full` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/NumberTheory/Beal/Jets/WittScale.lean:1949:0: Definition `FinPlace.ScaledModel.view_res` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/NumberTheory/Beal/Jets/WittScale.lean:2054:14: Variable name `j` is not explicitly referenced.
 
 Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
-  [apply] _p
+  [apply] _j
 
 Note: This linter can be disabled with `set_option linter.unusedVariables false`
-warning: OAI/M40.lean:1013:0: Definition `OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.Bus.Deal.Run.panel` is a proposition; use `theorem` instead of `def`
+warning: OAI/NumberTheory/Beal/Jets/WittScale.lean:2314:0: Definition `Sensor.μ_ae_pos` is a proposition; use `theorem` instead of `def`
 
 Note: This linter can be disabled with `set_option linter.defProp false`
-warning: OAI/M40.lean:1017:0: Definition `OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.Bus.Deal.Run.bit` is a proposition; use `theorem` instead of `def`
-
-Note: This linter can be disabled with `set_option linter.defProp false`
-warning: OAI/M40.lean:1024:0: Definition `OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.Bus.Deal.Run.bit_stub` is a proposition; use `theorem` instead of `def`
-
-Note: This linter can be disabled with `set_option linter.defProp false`
-warning: OAI/M40.lean:1048:4: Try this: intro (mk«p» v) (mk q «w») h
-warning: OAI/M40.lean:1222:0: Definition `OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.Pin.pin_bound` is a proposition; use `theorem` instead of `def`
-
-Note: This linter can be disabled with `set_option linter.defProp false`
-warning: OAI/M40.lean:1501:47: `if_true` has been deprecated: Use `ite_true` instead
-warning: OAI/M40.lean:1441:88: This simp argument is unused:
-  sub_nonpos
-
-Hint: Omit it from the simp argument list.
-  [apply] simp [OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.Bus.Accepted, CostGate.Accept,
-    Multiset.sum_map_add, «B».sum_bonus, «B».sum_cost, OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.Bus.offset,
-    ← add_sub_assoc]
-
-Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
-warning: OAI/M40.lean:1461:42: This simp argument is unused:
-  Function.comp_def
-
-Hint: Omit it from the simp argument list.
-  [apply] simp +contextual [Multiset.filter_map, OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.header]
-
-Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
-warning: OAI/M40.lean:1661:0: Definition `Monotone.contents_inj` is a proposition; use `theorem` instead of `def`
-
-Note: This linter can be disabled with `set_option linter.defProp false`
-⚠ [8989/8991] Built OAI.M38 (20s)
-warning: OAI/M38.lean:353:71: Variable name `r` is not explicitly referenced.
-
-Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
-  [apply] _r
-
-Note: This linter can be disabled with `set_option linter.unusedVariables false`
-warning: OAI/M38.lean:381:6: This simp argument is unused:
-  ← Finset.sum_apply
-
-Hint: Omit it from the simp argument list.
-  [apply] simp [Jobs.total_apply, OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.Starter.Stage.emit]
-
-Note: Simp arguments with `←` have the additional effect of removing the other direction from the simp set, even if the simp argument itself is unused. If the hint above does not work, try replacing `←` with `-` to only get that effect and silence this warning.
-
-Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
-warning: OAI/M38.lean:399:38: This simp argument is unused:
-  ← Finset.sum_filter
-
-Hint: Omit it from the simp argument list.
-  [apply] simp [Finset.jobsAggregate, hh, Finset.card_le_one_iff, Function.Distinct, Function.Injective]
-
-Note: Simp arguments with `←` have the additional effect of removing the other direction from the simp set, even if the simp argument itself is unused. If the hint above does not work, try replacing `←` with `-` to only get that effect and silence this warning.
-
-Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
-warning: OAI/M38.lean:901:18: try 'simp' instead of 'simpa'
-
-Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
-⚠ [8990/8991] Built OAI.M31 (43s)
-warning: OAI/M31.lean:222:0: Definition `LE.le.hostTestBit_hi` is a proposition; use `theorem` instead of `def`
-
-Note: This linter can be disabled with `set_option linter.defProp false`
-warning: OAI/M31.lean:337:59: Variable name `x` is not explicitly referenced.
-
-Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
-  [apply] _x
-
-Note: This linter can be disabled with `set_option linter.unusedVariables false`
-warning: OAI/M31.lean:337:61: Variable name `t` is not explicitly referenced.
-
-Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
-  [apply] _t
-
-Note: This linter can be disabled with `set_option linter.unusedVariables false`
-warning: OAI/M31.lean:582:6: `if_pos` has been deprecated: Use `ite_eq_left` instead
-Some required targets logged failures:
-- OAI.NumberTheory.Beal.Jets.WittScale
-- OAI.NumberTheory.ExtendedRiemannHypothesis.Price.Envelope.Close
-error: build failed

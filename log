@@ -3,135 +3,125 @@ pkill: killing pid 1183 failed: Operation not permitted
                total        used        free      shared  buff/cache   available
 Mem:              15           0           5           0           9          14
 Swap:             14           0          14
-files changed  55 files changed, 7198 insertions(+), 7914 deletions(-) tokens 526770 -> 521237 5533
-15s ⚠ [8958/8991] Built OAI.NumberTheory.Beal.Profile.Saturation (12s)
-40s ✖ [8959/8991] Building OAI.NumberTheory.Beal.Jets.WittScale (25s)
-40s error: OAI/NumberTheory/Beal/Jets/WittScale.lean:2101:77: Invalid argument name `A` for function `Ultrafilter.Series.Read.pack_read`
-40s 
-40s Hint: Perhaps you meant one of the following parameter names:
-40s   • `κ`: A̵κ̲
-40s   • `v`: A̵v̲
-40s   • `ι`: A̵ι̲
-40s   • `u`: A̵u̲
-40s   • `I`: A̵I̲
-40s   • `L₃`: A̵L̲₃̲
-40s   • `X₂`: A̵X̲₂̲
-40s   • `Y₂`: A̵Y̲₂̲
-40s   • `A₁`: A₁̲
-40s   • `P`: A̵P̲
-40s   • `hf`: A̵h̲f̲
-40s error: OAI/NumberTheory/Beal/Jets/WittScale.lean:2100:24: unsolved goals
-40s K : Type
-40s inst✝⁴ : NFld «K»
-40s v : FinPlace «K»
-40s κ : ℝ
-40s Z : v.ScaledModel κ
-40s inst✝³ : «Z».WindowLaws
-40s inst✝² : Bose
-40s I : Cone.Sector
-40s t s : ℝ
-40s hs : 0 < s
-40s u : «Z».I → «Z».B
-40s hu : ∀ᶠ (i : «Z».I) in ↑«Z».u, («Z».lab i).av («u» i) = Real.exp (-(s / «Z».b i))
-40s X : «Z».ι → Type
-42s ⚠ [8980/8991] Built OAI.NumberTheory.Transcendence.Tensor.Diagonal.DiskBasic (38s)
-81s ⚠ [8981/8991] Built OAI.NumberTheory.Transcendence.Tensor.Diagonal.SeparatorConstruction (38s)
-86s ✖ [8982/8991] Building OAI.NumberTheory.ExtendedRiemannHypothesis.Price.Envelope.Close (44s)
-86s error: OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Envelope/Close.lean:96:10: Invalid argument name `K` for function `Layout.ProfileBound`
-86s 
-86s Hint: Perhaps you meant one of the following parameter names:
-86s   • `κ`: «̵K̵»̵κ̲
-86s   • `S'`: «̵K̵»̵S̲'̲
-86s   • `L`: «̵K̵»̵L̲
-86s   • `T`: «̵K̵»̵T̲
-86s   • `p`: «̵K̵»̵p̲
-86s error: OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Envelope/Close.lean:101:2: Unknown constant `Plane.Mask`
-86s error: OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Envelope/Close.lean:117:12: Unknown constant `Plane.Mask`
-86s error: OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Envelope/Close.lean:124:8: Tactic `introN` failed: There are no additional binders or `let` bindings in the goal to introduce
-86s 
-86s case dec
-86s S : Type
-86s q : Finset Plane → ℝ
-86s s : Finset Plane
-86s inst✝ : FiniteNE «S»
-86s h : Function.Pays «S» q
-86s z : Plane
-86s hs : s.Nonempty
-86s hm✝ : ∀ v ∈ s, ‖v‖ ≤ ‖z‖
-86s cost : Finset Plane → ℝ := fun s => q s - s.flatWidth * bits «S»
-86s s✝ t✝ : Finset Plane
-86s a b c : Plane
-86s error: OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Envelope/Close.lean:381:13: Invalid field `Fin`: The environment does not contain `Real.Fin`, so it is not possible to project the field `Fin` from an expression
-86s   n
-86s of type `ℝ`
-86s error: OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Envelope/Close.lean:387:2: stuck at solving universe constraint
-86s   ?u.63 + 1 =?= max 1 ?u.24
-86s while trying to unify
-86s   Type ?u.63 : Type (?u.63 + 1)
-86s with
-86s   Sort (max 1 ?u.24) : Type (max 1 ?u.24)
-86s error: OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Envelope/Close.lean:387:2: stuck at solving universe constraint
-86s   ?u.62 + 1 =?= max 1 ?u.24
-86s while trying to unify
-86s   Type ?u.62 : Type (?u.62 + 1)
-86s with
-86s   Sort (max 1 ?u.24) : Type (max 1 ?u.24)
-86s error: OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Envelope/Close.lean:387:2: stuck at solving universe constraint
-86s   max 1 ?u.24 =?= ?u.58 + 1
-86s while trying to unify
-86s   Sort (max 1 ?u.24) : Type (max 1 ?u.24)
-86s with
-86s   Type ?u.58 : Type (?u.58 + 1)
-86s error: OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Envelope/Close.lean:379:84: stuck at solving universe constraint
-86s   ?u.63 + 1 =?= max 1 ?u.24
-86s while trying to unify
-86s   Type ?u.63 : Type (?u.63 + 1)
-86s with
-86s   Sort (max 1 ?u.24) : Type (max 1 ?u.24)
-86s error: OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Envelope/Close.lean:379:84: stuck at solving universe constraint
-86s   ?u.62 + 1 =?= max 1 ?u.24
-86s while trying to unify
-86s   Type ?u.62 : Type (?u.62 + 1)
-86s with
-86s   Sort (max 1 ?u.24) : Type (max 1 ?u.24)
-86s error: OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Envelope/Close.lean:379:84: stuck at solving universe constraint
-86s   max 1 ?u.24 =?= ?u.58 + 1
-86s while trying to unify
-86s   Sort (max 1 ?u.24) : Type (max 1 ?u.24)
-86s with
-86s   Type ?u.58 : Type (?u.58 + 1)
-86s warning: OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Envelope/Close.lean:585:0: Definition `Function.OrbitCone.le` is a proposition; use `theorem` instead of `def`
-86s 
-86s Note: This linter can be disabled with `set_option linter.defProp false`
-86s warning: OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Envelope/Close.lean:618:0: Definition `Eq.orbitConeStep` is a proposition; use `theorem` instead of `def`
-86s 
-86s Note: This linter can be disabled with `set_option linter.defProp false`
-86s warning: OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Envelope/Close.lean:705:0: Definition `Function.OrbitCone.extract` is a proposition; use `theorem` instead of `def`
-86s 
-86s error: OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Envelope/Close.lean:1822:22: Invalid argument name `ι` for function `Schanuel.Cube.Batch.cubeAnchor`
-86s 
-86s Hint: Perhaps you meant one of the following parameter names:
-86s   • `E'`: ι̵E̲'̲
-86s   • `r`: ι̵r̲
-86s error: OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Envelope/Close.lean:1585:13: unsolved goals
-86s case h.refine_4
-86s S K : Type
-86s inst✝² : Field «K»
-86s inst✝¹ : Fintype «S»
-86s c : Schanuel.Cube.Challenge «K» «S»
-86s inst✝ : Nonempty «S»
-86s w✝ : ℝ
-86s r : Schanuel.Cube.Batch
-86s ok : c.Ready w✝ r
-86s t : ℕ
-86s b : Schanuel.Cube.Batch := t.batchOf
-86s ex :
-86s   ∀ (q : TensorPrice.Price «K» (Schanuel.Cube.Batch.Sites «S» r b)),
-98s ⚠ [8985/8991] Built OAI.NumberTheory.Transcendence.Tensor.Diagonal.DiskRouting (56s)
-105s ⚠ [8986/8991] Built OAI.M41 (62s)
-120s ⚠ [8987/8991] Built OAI.NumberTheory.Transcendence.Tensor.Diagonal.SoupFast (39s)
-144s ⚠ [8988/8991] Built OAI.M40 (23s)
-164s ⚠ [8989/8991] Built OAI.M38 (20s)
-187s ⚠ [8990/8991] Built OAI.M31 (43s)
-188s error: build failed
-BUILD NOT OK 188 s
+files changed  56 files changed, 7201 insertions(+), 7917 deletions(-) tokens 549155 -> 543622 5533
+33s ✖ [8967/8991] Building OAI.NumberTheory.ExtendedRiemannHypothesis.Price.Envelope.Close (29s)
+33s error: OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Envelope/Close.lean:98:28: Application type mismatch: The argument
+33s   x
+33s has type
+33s   «K»
+33s but is expected to have type
+33s   «X»
+33s in the application
+33s   h₁ x
+33s error: OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Envelope/Close.lean:98:36: Application type mismatch: The argument
+33s   x
+33s has type
+33s   «K»
+33s but is expected to have type
+33s   «X»
+33s in the application
+33s   «u» x
+33s error: OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Envelope/Close.lean:98:43: Application type mismatch: The argument
+33s   x
+33s has type
+33s   «K»
+33s but is expected to have type
+33s   «X»
+33s in the application
+33s   h₂ x
+33s error: OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Envelope/Close.lean:98:49: Application type mismatch: The argument
+33s   x
+33s has type
+33s   «K»
+33s but is expected to have type
+33s   «X»
+33s in the application
+33s   v x
+33s error: OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Envelope/Close.lean:98:56: Application type mismatch: The argument
+33s   x
+33s has type
+33s   «K»
+33s but is expected to have type
+33s   «X»
+33s in the application
+33s   g x
+33s error: OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Envelope/Close.lean:95:77: failed to synthesize instance of type class
+33s   Finite «K»
+33s 
+33s Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+33s error: OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Envelope/Close.lean:95:77: failed to synthesize instance of type class
+33s   Field ℕ
+33s 
+33s Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+33s error: OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Envelope/Close.lean:95:73: Application type mismatch: The argument
+33s   g
+33s has type
+33s   «X» → I
+33s but is expected to have type
+33s   «K» → ?m.64
+33s in the application
+33s   «L».At c g
+33s error: OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Envelope/Close.lean:101:2: Unknown constant `Plane.Mask`
+33s error: OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Envelope/Close.lean:117:12: Unknown constant `Plane.Mask`
+33s error: OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Envelope/Close.lean:124:8: Tactic `introN` failed: There are no additional binders or `let` bindings in the goal to introduce
+33s 
+33s case dec
+33s S : Type
+33s q : Finset Plane → ℝ
+33s s : Finset Plane
+33s inst✝ : FiniteNE «S»
+33s h : Function.Pays «S» q
+33s z : Plane
+33s hs : s.Nonempty
+33s hm✝ : ∀ v ∈ s, ‖v‖ ≤ ‖z‖
+33s cost : Finset Plane → ℝ := fun s => q s - s.flatWidth * bits «S»
+33s s✝ t✝ : Finset Plane
+33s a b c : Plane
+33s error: OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Envelope/Close.lean:381:13: Invalid field `Fin`: The environment does not contain `Real.Fin`, so it is not possible to project the field `Fin` from an expression
+33s   n
+33s of type `ℝ`
+33s error: OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Envelope/Close.lean:387:2: stuck at solving universe constraint
+33s   ?u.63 + 1 =?= max 1 ?u.24
+33s while trying to unify
+33s   Type ?u.63 : Type (?u.63 + 1)
+33s with
+33s   Sort (max 1 ?u.24) : Type (max 1 ?u.24)
+33s error: OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Envelope/Close.lean:387:2: stuck at solving universe constraint
+33s   ?u.62 + 1 =?= max 1 ?u.24
+33s while trying to unify
+33s   Type ?u.62 : Type (?u.62 + 1)
+33s with
+33s   Sort (max 1 ?u.24) : Type (max 1 ?u.24)
+33s error: OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Envelope/Close.lean:387:2: stuck at solving universe constraint
+33s   max 1 ?u.24 =?= ?u.58 + 1
+33s while trying to unify
+33s   Sort (max 1 ?u.24) : Type (max 1 ?u.24)
+33s with
+33s   Type ?u.58 : Type (?u.58 + 1)
+33s error: OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Envelope/Close.lean:379:84: stuck at solving universe constraint
+33s   ?u.63 + 1 =?= max 1 ?u.24
+33s while trying to unify
+33s   Type ?u.63 : Type (?u.63 + 1)
+33s with
+33s   Sort (max 1 ?u.24) : Type (max 1 ?u.24)
+33s error: OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Envelope/Close.lean:379:84: stuck at solving universe constraint
+33s   ?u.62 + 1 =?= max 1 ?u.24
+33s while trying to unify
+33s   Type ?u.62 : Type (?u.62 + 1)
+33s with
+33s   Sort (max 1 ?u.24) : Type (max 1 ?u.24)
+33s error: OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Envelope/Close.lean:379:84: stuck at solving universe constraint
+33s   max 1 ?u.24 =?= ?u.58 + 1
+33s while trying to unify
+33s   Sort (max 1 ?u.24) : Type (max 1 ?u.24)
+33s with
+33s   Type ?u.58 : Type (?u.58 + 1)
+33s warning: OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Envelope/Close.lean:585:0: Definition `Function.OrbitCone.le` is a proposition; use `theorem` instead of `def`
+33s 
+33s Note: This linter can be disabled with `set_option linter.defProp false`
+33s warning: OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Envelope/Close.lean:618:0: Definition `Eq.orbitConeStep` is a proposition; use `theorem` instead of `def`
+33s 
+33s Note: This linter can be disabled with `set_option linter.defProp false`
+33s warning: OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Envelope/Close.lean:705:0: Definition `Function.OrbitCone.extract` is a proposition; use `theorem` instead of `def`
+33s 
+34s ⚠ [8969/8991] Built OAI.NumberTheory.Beal.Jets.WittScale (31s)
