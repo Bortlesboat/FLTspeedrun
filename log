@@ -43,3 +43,4 @@ OAI/NumberTheory/Beal/SectorTap/Sweep.lean memory 5.6 free 9.1 hung 0 at 631s
 OAI/NumberTheory/Beal/SectorTap/Sweep.lean memory 5.6 free 9.1 hung 0 at 751s
 OAI/NumberTheory/Beal/SectorTap/Sweep.lean memory 5.6 free 9.1 hung 0 at 871s
 OAI/NumberTheory/Beal/SectorTap/Sweep.lean 10/55 commands 1940 -> 1899 (41) 909s {'proof': 20, 'span': 19, 'drop step': 30, 'hint simp_all': 21, 'close tauto': 6}
+OAI/NumberTheory/Beal/SectorTap/Sweep.lean memory 5.6 free 9.1 hung 0 at 991s
