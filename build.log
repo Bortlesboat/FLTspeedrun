@@ -2651,3 +2651,361 @@ Hint: Omit it from the simp argument list.
   [apply] simp only [Finset.mul_sum, Nat.Leaf.width]
 
 Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+✖ [8980/8986] Building OAI.M278 (81s)
+trace: .> LEAN_PATH=/home/runner/work/FLTspeedrun/FLTspeedrun/proof-tokens/.lake/packages/Cli/.lake/build/lib/lean:/home/runner/work/FLTspeedrun/FLTspeedrun/proof-tokens/.lake/packages/batteries/.lake/build/lib/lean:/home/runner/work/FLTspeedrun/FLTspeedrun/proof-tokens/.lake/packages/Qq/.lake/build/lib/lean:/home/runner/work/FLTspeedrun/FLTspeedrun/proof-tokens/.lake/packages/aesop/.lake/build/lib/lean:/home/runner/work/FLTspeedrun/FLTspeedrun/proof-tokens/.lake/packages/proofwidgets/.lake/build/lib/lean:/home/runner/work/FLTspeedrun/FLTspeedrun/proof-tokens/.lake/packages/importGraph/.lake/build/lib/lean:/home/runner/work/FLTspeedrun/FLTspeedrun/proof-tokens/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/home/runner/work/FLTspeedrun/FLTspeedrun/proof-tokens/.lake/packages/plausible/.lake/build/lib/lean:/home/runner/work/FLTspeedrun/FLTspeedrun/proof-tokens/.lake/packages/mathlib/.lake/build/lib/lean:/home/runner/work/FLTspeedrun/FLTspeedrun/proof-tokens/.lake/build/lib/lean /home/runner/.elan/toolchains/leanprover--lean4---v4.34.1/bin/lean /home/runner/work/FLTspeedrun/FLTspeedrun/proof-tokens/OAI/M278.lean -o /home/runner/work/FLTspeedrun/FLTspeedrun/proof-tokens/.lake/build/lib/lean/OAI/M278.olean -i /home/runner/work/FLTspeedrun/FLTspeedrun/proof-tokens/.lake/build/lib/lean/OAI/M278.ilean -c /home/runner/work/FLTspeedrun/FLTspeedrun/proof-tokens/.lake/build/ir/OAI/M278.c --setup /home/runner/work/FLTspeedrun/FLTspeedrun/proof-tokens/.lake/build/ir/OAI/M278.setup.json --json
+warning: OAI/M278.lean:100:0: Definition `Calibration.Tree.Frame.card_slots_le` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/M278.lean:127:0: Definition `Calibration.Tree.Frame.active_const` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/M278.lean:139:0: Definition `Calibration.Tree.Frame.sound_erase` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/M278.lean:326:0: Definition `Spectral.Input.Run.q_pos` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/M278.lean:347:0: Definition `Spectral.Input.Run.Valid.band_len` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/M278.lean:587:0: Definition `Spectral.Input.xi_ne` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/M278.lean:966:14: Try this: intro _ _
+warning: OAI/M278.lean:966:14: Try this: intro _ _
+warning: OAI/M278.lean:1112:24: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: OAI/M278.lean:1227:0: Definition `LE.le.level_r` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/M278.lean:1328:0: Definition `Spectral.Input.Run.Chosen.regular` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/M278.lean:1488:63: This simp argument is unused:
+  Fintype.sum_empty
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [← this.f.active_const, Calibration.Tree.Frame.row, -Fintype.sum_sum_type]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+error: OAI/M278.lean:1530:33: could not synthesize default value for parameter 'h' using tactics
+error: OAI/M278.lean:1530:33: failed to prove positivity/nonnegativity/nonzeroness
+info: OAI/M278.lean:1534:8: Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+error: OAI/M278.lean:1525:66: unsolved goals
+K₂ : Type
+inst✝¹ : NFld K₂
+C : WindowPrice.TestPrice K₂
+inst✝ : IsGalois ℚ K₂
+s : Spectral.Input K₂
+width : Function.API fun {«X»} [Finite «X»] [Nonempty «X»] {A} => «C».cost
+sweep :
+  ∀ᶠ (g : OAI.NumberTheory.Beal.Rate) in Filter.atTop,
+    OAI.NumberTheory.Beal.Rate.SweepUpper K₂ g fun {«X»} [Finite «X»] [Nonempty «X»] {e} => «C».cost
+D : ℕ
+hD : 1 < D
+hL : 1 ≤ Real.log ↑D
+ε : ℝ
+hε : 0 < ε
+g : OAI.NumberTheory.Beal.Rate
+b : s.Bounds D g
+sw : OAI.NumberTheory.Beal.Rate.SweepUpper K₂ g fun {«X»} [Finite «X»] [Nonempty «X»] {e} => «C».cost
+f : ∃ «F», «F».Good (fun {«X»} [Finite «X»] [Nonempty «X»] {A} => «C».cost) g D ε
+this : s.Run «C» D g ε :=
+  { fam := f.choose, good := ⋯, one := hD, log_one := hL, bounds := b, width := width, sweep := ⋯ }
+auxLemma :
+  ∀ (s : ℕ → Set ℝ) (b τ : ℝ) (n : ℕ),
+    (∃ x ∈ s 0, b ≤ x) → (∀ x ∈ s n, x < b + ↑n * τ) → ∃ l < n, ∃ x ∈ s l, ∀ y ∈ s (l + 1), y ≤ x + τ
+⊢ -(g.r (-10000) * this.fam.angle.ω * ↑this.fam.q) +
+      g.r 11000 * ↑S * (this.fam.leaf (g.n 500000)).width * this.fam.angle.ω * ↑this.fam.q * 2 =
+    -(g.r (-10000) * this.fam.angle.ω * ↑this.fam.q) +
+      ↑S * (this.fam.leaf (g.n 500000)).width * this.fam.angle.ω * ↑this.fam.q * (Complex.exp (↑g.l * 11000)).1 * 2
+⚠ [8981/8986] Built OAI.M264 (135s)
+warning: OAI/M264.lean:29:8: Variable name `a` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _a
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: OAI/M264.lean:29:10: Variable name `i` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _i
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: OAI/M264.lean:177:32: This simp argument is unused:
+  add_mul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Width.Rmat, Width.pack, Module.Basis.equivFun_symm_apply, Width.fold, Finset.sum_add_distrib, mul_comm,
+    Complex.mul_re, Complex.mul_im, mul_add]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: OAI/M264.lean:192:28: This simp argument is unused:
+  ← mul_assoc
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Real.widthRadius, mul_pow, sq_sqrt By.positivity, mul_assoc]
+
+Note: Simp arguments with `←` have the additional effect of removing the other direction from the simp set, even if the simp argument itself is unused. If the hint above does not work, try replacing `←` with `-` to only get that effect and silence this warning.
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: OAI/M264.lean:192:50: This simp argument is unused:
+  sq_sqrt By.positivity
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Real.widthRadius, ← mul_assoc, mul_pow, mul_assoc]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: OAI/M264.lean:136:6: Unused tactic linter: `change
+  «L» < MeasureTheory.MeasureSpace.volume.real (toLin' «M» ⁻¹' WithLp.toLp 2 ⁻¹' r.closedBall 0)` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: OAI/M264.lean:476:0: Definition `Nat.Setup.D_two` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/M264.lean:477:0: Definition `Nat.Setup.D_pos` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/M264.lean:884:0: Definition `Ultrafilter.Series.World.Side.all` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/M264.lean:939:52: Variable name `a` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _a
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: OAI/M264.lean:939:54: Variable name `b` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _b
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: OAI/M264.lean:984:38: Variable name `i` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _i
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: OAI/M264.lean:995:0: Definition `Nat.Setup.Run.Loaded.nonneg` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/M264.lean:1045:38: This simp argument is unused:
+  Fin.ext_iff
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Nat.Setup.deg, Nat.Setup.term, Nat.Setup.slot, Nat.Setup.N, Nat.widthLow.len,
+    P Nat.add_mul_div_left «P».pos, Nat.mod_eq_of_lt eK Fin.isLt, ← Fin.ext_iff, j.isLt.div_eq_of_lt]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: OAI/M264.lean:1046:38: This simp argument is unused:
+  ← Fin.ext_iff
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Nat.Setup.deg, Nat.Setup.term, Nat.Setup.slot, Nat.Setup.N, Nat.widthLow.len,
+    P Nat.add_mul_div_left «P».pos, Fin.ext_iff, Nat.mod_eq_of_lt eK Fin.isLt, j.isLt.div_eq_of_lt]
+
+Note: Simp arguments with `←` have the additional effect of removing the other direction from the simp set, even if the simp argument itself is unused. If the hint above does not work, try replacing `←` with `-` to only get that effect and silence this warning.
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: OAI/M264.lean:1152:0: Definition `Nat.Setup.Run.D_ne` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+info: OAI/M264.lean:1229:2: Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+warning: OAI/M264.lean:1273:0: Definition `Nat.Setup.Run.assigns_digits` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/M264.lean:1279:0: Definition `Nat.Setup.Run.sees_independent` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/M264.lean:1324:0: Definition `Nat.Packet.slicesIso` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/M264.lean:1326:0: Definition `Nat.Packet.slicesProj` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/M264.lean:1328:0: Definition `Nat.Packet.slicesTaps` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/M264.lean:1373:5: Try this: intro _ _
+warning: OAI/M264.lean:1373:5: Try this: intro _ _
+warning: OAI/M264.lean:1373:5: Try this: intro _ _
+warning: OAI/M264.lean:1373:5: Try this: intro _ _
+warning: OAI/M264.lean:1373:5: Try this: intro _ _
+warning: OAI/M264.lean:1373:5: Try this: intro _ _
+⚠ [8982/8986] Built OAI.NumberTheory.Beal.WindowPrice.Existence (49s)
+warning: OAI/NumberTheory/Beal/WindowPrice/Existence.lean:10:0: Definition `Cone.Env.Test.cost_bdd` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/NumberTheory/Beal/WindowPrice/Existence.lean:16:0: Definition `Mean.mean_transfer` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/NumberTheory/Beal/WindowPrice/Existence.lean:28:0: Definition `WindowPrice.TestPrice.mean_at` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+info: OAI/NumberTheory/Beal/WindowPrice/Existence.lean:355:8: Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+warning: OAI/NumberTheory/Beal/WindowPrice/Existence.lean:223:12: This simp argument is unused:
+  Cone.Env.Mux.base_scale
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Cone.Env.Mux.windows, Cone.Env.Test.read_sum, Cone.Env.Test.read_win, one_mul, Band.scale_one,
+    Cone.Env.Mux.scale]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: OAI/NumberTheory/Beal/WindowPrice/Existence.lean:224:12: This simp argument is unused:
+  Band.scale_one
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Cone.Env.Mux.windows, Cone.Env.Test.read_sum, Cone.Env.Test.read_win, one_mul,
+    Cone.Env.Mux.base_scale, Cone.Env.Mux.scale]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: OAI/NumberTheory/Beal/WindowPrice/Existence.lean:224:28: This simp argument is unused:
+  Cone.Env.Mux.scale
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Cone.Env.Mux.windows, Cone.Env.Test.read_sum, Cone.Env.Test.read_win, one_mul,
+    Cone.Env.Mux.base_scale, Band.scale_one]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: OAI/NumberTheory/Beal/WindowPrice/Existence.lean:323:14: This simp argument is unused:
+  Cone.Env.Cmd.discount
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [WindowPrice.discount_pull, ← hp]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [8983/8986] Built OAI.M208 (45s)
+warning: OAI/M208.lean:86:45: Variable name `W` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _W
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: OAI/M208.lean:86:49: Variable name `x` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _x
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: OAI/M208.lean:90:0: Definition `Nat.Primes.LocalModel.BoseImpl.eq_of_shift` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/M208.lean:101:0: Definition `Nat.Primes.LocalModel.BoseImpl.eq_of_realizes` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+info: OAI/M208.lean:241:10: Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+info: OAI/M208.lean:294:8: Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+warning: OAI/M208.lean:324:0: Definition `LE.le.mix_nonneg` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/M208.lean:455:2: try 'simp' instead of 'simpa'
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+warning: OAI/M208.lean:589:62: Variable name `i` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _i
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: OAI/M208.lean:589:0: Definition `Nat.Primes.LocalModel.BoseImpl.atom_prod` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/M208.lean:744:0: Definition `Nat.Primes.LocalModel.eventually_sep` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/M208.lean:759:0: Definition `Nat.Primes.tends_tail` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/M208.lean:762:0: Definition `LT.lt.tends_lower` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/M208.lean:972:0: Definition `Nat.Primes.LocalModel.BoseImpl.tends_bitFee` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/M208.lean:979:0: Definition `Nat.Primes.LocalModel.eventually_root` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/M208.lean:987:0: Definition `Nat.Primes.LocalModel.BoseImpl.inv_finOrder` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/M208.lean:1078:25: Variable name `x` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _x
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: OAI/M208.lean:1131:0: Definition `RingHom.System.Zoom.boseImplCompare` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/M208.lean:1196:0: Definition `Function.Radial.cont_deriv` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/M208.lean:1201:0: Definition `Function.Radial.deriv_zero` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/M208.lean:1223:0: Definition `Function.Radial.cdf_eq` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/M208.lean:1226:0: Definition `Function.Radial.Ioc_eq` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/M208.lean:1229:0: Definition `Function.Radial.Iic_eq` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/M208.lean:1235:0: Definition `Function.Radial.pos` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/M208.lean:1239:0: Definition `Function.Radial.hinge_int` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/M208.lean:1245:0: Definition `Function.Radial.integral_hinge` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+info: OAI/M208.lean:1485:0: Error in Linarith.normalizeDenominatorsLHS: Expr.rewrite may not produce subgoals.
+warning: OAI/M208.lean:1658:0: Definition `Nat.Primes.LocalModel.BoseImpl.μ_eq` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+⚠ [8984/8986] Built OAI.NumberTheory.Beal.Segre.Thermal (29s)
+warning: OAI/NumberTheory/Beal/Segre/Thermal.lean:24:0: Definition `Angle.Grid.positive` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/NumberTheory/Beal/Segre/Thermal.lean:280:2: try 'simp' instead of 'simpa'
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+warning: OAI/NumberTheory/Beal/Segre/Thermal.lean:355:79: This simp argument is unused:
+  Cone.up_zero
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [localVal, FinPlace.ScaledModel.segreFresh, Segre.inputs_cost, Finset.smul_sum]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Some required targets logged failures:
+- OAI.M278
+error: build failed

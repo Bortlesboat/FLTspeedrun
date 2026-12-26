@@ -68,3 +68,32 @@ files changed  64 files changed, 16757 insertions(+), 18034 deletions(-) tokens 
 846s ⚠ [8977/8986] Built OAI.M205 (129s)
 882s ⚠ [8978/8986] Built OAI.M149 (70s)
 889s ⚠ [8979/8986] Built OAI.M274 (43s)
+926s ✖ [8980/8986] Building OAI.M278 (81s)
+926s error: OAI/M278.lean:1530:33: could not synthesize default value for parameter 'h' using tactics
+926s error: OAI/M278.lean:1530:33: failed to prove positivity/nonnegativity/nonzeroness
+926s info: OAI/M278.lean:1534:8: Try this:
+926s   [apply] ring_nf
+926s 
+926s   The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+926s 
+926s   Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+926s error: OAI/M278.lean:1525:66: unsolved goals
+926s K₂ : Type
+926s inst✝¹ : NFld K₂
+926s C : WindowPrice.TestPrice K₂
+926s inst✝ : IsGalois ℚ K₂
+926s s : Spectral.Input K₂
+926s width : Function.API fun {«X»} [Finite «X»] [Nonempty «X»] {A} => «C».cost
+926s sweep :
+926s   ∀ᶠ (g : OAI.NumberTheory.Beal.Rate) in Filter.atTop,
+926s     OAI.NumberTheory.Beal.Rate.SweepUpper K₂ g fun {«X»} [Finite «X»] [Nonempty «X»] {e} => «C».cost
+926s D : ℕ
+926s hD : 1 < D
+926s hL : 1 ≤ Real.log ↑D
+926s ε : ℝ
+928s ⚠ [8981/8986] Built OAI.M264 (135s)
+932s ⚠ [8982/8986] Built OAI.NumberTheory.Beal.WindowPrice.Existence (49s)
+935s ⚠ [8983/8986] Built OAI.M208 (45s)
+956s ⚠ [8984/8986] Built OAI.NumberTheory.Beal.Segre.Thermal (29s)
+956s error: build failed
+BUILD NOT OK 956 s
