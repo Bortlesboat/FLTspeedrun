@@ -1,3 +1,5 @@
 pkill: killing pid 869 failed: Operation not permitted
 pkill: killing pid 1183 failed: Operation not permitted
 58 /tmp/all.txt
+OAI/M151.lean fine without 17 42s
+OAI/M149.lean fine without 19 64s
