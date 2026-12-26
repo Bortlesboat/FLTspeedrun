@@ -22,3 +22,4 @@ OAI/M41.lean 50/62 commands 2182 -> 2124 (58) 1536s {'span': 51, 'proof': 12, 'd
 OAI/M41.lean 60/62 commands 2276 -> 2218 (58) 1541s {'span': 51, 'proof': 12, 'drop step': 6, 'header': 12, 'close grind': 24}
 OAI/M41.lean memory 4.3 free 10.7 hung 0 at 1645s
 OAI/M41.lean memory 4.3 free 10.7 hung 0 at 1765s
+OAI/M41.lean memory 4.3 free 10.7 hung 0 at 1886s
