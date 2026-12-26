@@ -809,26 +809,24 @@ lemma _root_.TensorPrice.Price.segments «p» : ∃ («X» : Type) (_ : MetricSp
     let mk v hmax := s.exists_max_image Schanuel.Cube.Geodesic.Term.height hne
     let receipt A _ receipt _ q mk this receipt hq he req := ih _ hmax.1.erase_ssubset
     cases v
-    use A, inferInstance, inferInstance, q, this, hq, he
     grind [Schanuel.Cube.Geodesic.Term.geodesicRequest]
     rename_i a b t
     let v := a.join b t
     let L q' e h' bet := q.geodesicStretch Option.some (·.getD F this a) (·.getD F this
-        b) J k rfl J k rfl t.2
+        b) By.tauto By.tauto t.2
     let g «u» := if «u» = v then Option.none else Option.some <| this «u»
     refine receipt _ inferInstance receipt inferInstance q' receipt g (μ x y le_trans eK h' J) mk J
         J
     let d h := q.pull h |>.d x y
-    change C 1 t * d _ + t*d _ ≤ hM.choose
+    change _ * d _ + t*d _ ≤ hM.choose
     simp [d]
-    exact convex_Iic hM.choose Res hq Res hq F sub_nonneg.mpr t.2.2 t.2.1 Res sub_add_cancel
+    exact convex_Iic hM.choose By.tauto By.tauto By.grind t.2.1 By.simpa
     rw [show g ∘ Schanuel.Cube.Geodesic.Term.leaf = Option.some ∘ this ∘
         Schanuel.Cube.Geodesic.Term.leaf by
-          ext
-          simp [g], TensorPrice.Price.pull_comp, e, he]
+          grind, TensorPrice.Price.pull_comp, e, he]
     rintro (_|⟨x,y⟩) hw
     trivial
-    have : u Res Max.max ≤ v.height := hmax.2 _ hw
+    have : u _ ≤ v.height := hmax.2 _ hw
     simp [Schanuel.Cube.Geodesic.Term.geodesicRequest, Function.wireGeometryBetween, g, show x ≠
         v by grind, show y ≠ v by grind]
     split
@@ -838,7 +836,7 @@ lemma _root_.TensorPrice.Price.segments «p» : ∃ («X» : Type) (_ : MetricSp
     simpa [Schanuel.Cube.Geodesic.Term.geodesicRequest,←
         e,Function.wireGeometryBetween] using req _ <| Finset.mem_erase.mpr mk hh hw
     rw [TensorPrice.Price.pull_comp] at he
-    exact receipt _ ⟨μ x y q.d_pull .. |>.le.trans Res hq, he⟩ Set.mem_iInter₂.mpr req
+    exact receipt _ ⟨μ x y q.d_pull .. |>.le.trans By.tauto, he⟩ By.simpa
   let := q.wirelaws.space
   let := @SeparationQuotient.mk (fee) _
   choose g hg using show this.Surjective from SeparationQuotient.surjective_mk
@@ -1622,7 +1620,7 @@ def _root_.Map.arcs (s : Finset «W») :=
 @[simp] theorem _root_.Map.mem_arcs s z : z ∈ G.arcs «L» s ↔ z.1 ∈ s ∧ z.2 ∈ s ∧ z.1 ≠ z.2 ∧ E d «L»
     d.1 = z.1 ∧ «L» w G.flip d = z.2 := by simp [Map.arcs, and_assoc]
 def _root_.Map.Sparse :=
-  ∀ I [Finite I] («p» : β → I), G.Part «p» → Q s X G.arcs «p» s card ≤ 200 * B s.card d₁
+  ∀ {I} [Finite I] («p» : β → I), G.Part «p» → Q s X G.arcs «p» s card ≤ 200 * B s.card d₁
 def _root_.Map.cross := Nat.card {d // «L» d.1 ≠ «L» w G.flip d}
 structure _root_.Map.Cut {I} («G» : Map β) (name key : β → I) a «K» where
   part : G.Part key
@@ -2604,7 +2602,7 @@ end
 section
 -- Revised for ShortFLT9, adapted from OpenAI.
 def _root_.Codec.port : Codec Port := Nat.codecFin 4
-def _root_.Codec.env (c : Codec α) :=
+def _root_.Codec.env {α} (c : Codec α) :=
   V c.prod w Function.Each.codecPi c.prod Codec.port equiv Env.equiv
 @[simp] theorem _root_.Codec.len_port : Codec.port.len = 2 := by
   change Nat.card eK Fin = _
@@ -2711,9 +2709,9 @@ structure _root_.Nat.Piece.Bounds (t : Nat.Piece M₁) («K» «M» «L» H «w�
   upper : t.e ≤ B H «M»*«w»
   wide v : V t.rule v Small M M 1000 u «K» «w»
   narrow : B J M «L» «M» *«w» < t.e → t.e < H*«w» → Q v V t.rule v Small M 1000 «w»
-def _root_.Nat.CanExpand «L» H «w» := ∀ «V» [Finite «V»] , Nat.card «V» ≤ r₁ → ∀ («G» :
+def _root_.Nat.CanExpand «L» H «w» := ∀ {«V»} [Finite «V»] , Nat.card «V» ≤ r₁ → ∀ («G» :
     Map
-  «V») r, (Q v r v |>.Small «w») → ∀ s, OVal s → Q «M» «M».Injective → (Q i G.flip F «M» i = «M»
+  «V») r, (Q v r v |>.Small «w») → ∀ {s}, OVal s → Q «M» «M».Injective → (Q i G.flip F «M» i = «M»
   i) → ∃ (c : ℕ) (t : c.Fin → Nat.Piece s), c ≤ J B M 2 «w» ∧ Q i t i |>.Bounds r₁ leg «L» H «w» ∧
       Q
   x G.partition r «M» x = S i T 2 ℝ ^ V t i e * V t i eval x

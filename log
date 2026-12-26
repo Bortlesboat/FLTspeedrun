@@ -1,46 +1,6 @@
 pkill: killing pid 1061 failed: Operation not permitted
 pkill: killing pid 1385 failed: Operation not permitted
 
-real	0m8.629s
-user	0m9.829s
-sys	0m1.694s
-OAI/NumberTheory/Beal/Profile/RasterDensity.lean round 0 errors 8 97s
-   !! erTheory/Beal/Profile/RasterDensity.lean Width.Family.Good Application type mismatch: The argument «P».taps 1 fun x => t has type Cone.Env.Test «K» «P».env of sort `Type` but is expected to have type Type of sort `Type 1` in the application @c («P».taps 1 fun x => t)
-   !! erTheory/Beal/Profile/RasterDensity.lean Function.API Type mismatch («P».markers (fun x => ?m.21) top + «P».taps (Matrix.kroneckerMap (fun x1 x2 => x1 * x2) «B» 1) fun x => ?m.48) + «P».taps (Matrix.kroneckerMap (fun x1 x2 => x1 * x2) «B» 1) (fun x => H) m has type Cone.Env.Test «K» «P».env of sort `Type` but is 
-OAI/M93.lean round 0 errors 37 108s
-   !! OAI/M93.lean Gauss.Trial.price_scale Application type mismatch: The argument b.backed ?m.329 ?m.330 has type («p».scale hg).lab.Body «X» but is expected to have type Cone.PriceAt ?m.323 in the application @Gauss.MatchBody ?m.323 ?m.324 ?m.325 (b.backed ?m.329 ?m.330)
-   !! OAI/M93.lean Ultrafilter.Series.Ctx.Free.ext Application type mismatch: The argument Ultrafilter.Series.Ctx.Ext.trans «k» k' has type Γ.Ext Θ fun i c => f i (g i c) of sort `Prop` but is expected to have type ι → Type of sort `Type 1` in the application @h (Ultrafilter.Series.Ctx.Ext.trans «k» k')
-   !! OAI/M93.lean Ultrafilter.Series.Ctx.Free.price Application type mismatch: The argument Ultrafilter.Series.Ctx.ext_refl Γ has type Γ.Ext Γ fun x => id of sort `Prop` but is expected to have type ι → Type of sort `Type 1` in the application @h (Ultrafilter.Series.Ctx.ext_refl Γ)
-   !! OAI/M93.lean Ultrafilter.Series.Ctx.Free.mono Application type mismatch: The argument e has type Γ.Ext Δ f of sort `Prop` but is expected to have type ι → Type of sort `Type 1` in the application @h e
-   !! OAI/M93.lean Ultrafilter.Series.Ctx.free_add Application type mismatch: The argument Ultrafilter.Series.Ctx.Ext.trans e (Ultrafilter.Series.Ctx.more_ext Δ ?m.167) has type Γ.Ext (Δ.more ?m.167) fun i c => f i (id c) of sort `Prop` but is expected to have type ι → Type of sort `Type 1` in the application 
-   !! OAI/M93.lean Ultrafilter.Series.Ctx.free_shift_imp Application type mismatch: The argument Ultrafilter.Series.Ctx.Ext.shift e s has type (Γ.shift s).Ext (Δ.shift s) f of sort `Prop` but is expected to have type ι → Type of sort `Type 1` in the application @h (Ultrafilter.Series.Ctx.Ext.shift e s)
-   !! OAI/M93.lean Ultrafilter.Series.Ctx.Supplies.inc Application type mismatch: The argument Ultrafilter.Series.Ctx.ext_refl Γ has type Γ.Ext Γ fun x => id of sort `Prop` but is expected to have type ι → Type of sort `Type 1` in the application @h (Ultrafilter.Series.Ctx.ext_refl Γ)
-   !! OAI/M93.lean Ultrafilter.Series.Ctx.Supplies.ext Application type mismatch: The argument Ultrafilter.Series.Ctx.Ext.trans «k» e has type Γ.Ext x✝¹ fun i c => f i (x✝ i c) of sort `Prop` but is expected to have type ι → Type of sort `Type 1` in the application @h (Ultrafilter.Series.Ctx.Ext.trans «k» e)
-   !! OAI/M93.lean Ultrafilter.Series.Ctx.supplies_shift Application type mismatch: The argument Ultrafilter.Series.Ctx.Ext.shift he s has type (Γ.shift s).Ext (Δ.shift s) f of sort `Prop` but is expected to have type ι → Type of sort `Type 1` in the application @h (Ultrafilter.Series.Ctx.Ext.shift he s)
-   !! OAI/M93.lean LE.le.transition Application type mismatch: The argument ?m.439 has type f.target.ctx.Ext (Δ.att f.tag.probe fun i d₁ => f.x i (f' i d₁)) fun i «p» => (f' i (?m.438 i «p»), «p».2) of sort `Prop` but is expected to have type ι → Type of sort `Type 1` in the application @«k» ?m.
-   !! OAI/M93.lean Ultrafilter.Series.World.Supplies.congr Application type mismatch: The argument e has type («W».ctx x✝²).Ext Δ f of sort `Prop` but is expected to have type ι → Type of sort `Type 1` in the application @hc e
-   !! OAI/M93.lean Ultrafilter.Series.World.supplies_prod Application type mismatch: The argument e has type («W».ctx c).Ext Δ f of sort `Prop` but is expected to have type ι → Type of sort `Type 1` in the application @h e
-AI/NumberTheory/Transcendence/Tensor/Diagonal/DiskBasic.lean round 0 errors 3 162s
-   !! scendence/Tensor/Diagonal/DiskBasic.lean TensorPrice.Price.segments Type mismatch hmax.right (x.join y t✝) hw has type (x.join y t✝).height ≤ (a.join b t).height but is expected to have type ?m.884 + 1 ≤ v.height
-   !! scendence/Tensor/Diagonal/DiskBasic.lean Map.area_cons Not a definitional equality: the left-hand side (x :: a).mapArea is not definitionally equal to the right-hand side a.mapArea + x.wedge a.sum
-OAI/NumberTheory/Beal/Profile/RasterDensity.lean round 1 errors 8 100s
-   !! erTheory/Beal/Profile/RasterDensity.lean Width.Family.Good Application type mismatch: The argument «P».taps 1 fun x => t has type Cone.Env.Test «K» «P».env of sort `Type` but is expected to have type Type of sort `Type 1` in the application @c («P».taps 1 fun x => t)
-   !! erTheory/Beal/Profile/RasterDensity.lean Function.API Type mismatch («P».markers (fun x => ?m.21) top + «P».taps (Matrix.kroneckerMap (fun x1 x2 => x1 * x2) «B» 1) fun x => ?m.48) + «P».taps (Matrix.kroneckerMap (fun x1 x2 => x1 * x2) «B» 1) (fun x => H) m has type Cone.Env.Test «K» «P».env of sort `Type` but is 
-    erTheory/Beal/Profile/RasterDensity.lean definitions taken back
-OAI/M93.lean round 1 errors 37 108s
-   !! OAI/M93.lean Gauss.Trial.price_scale Application type mismatch: The argument b.backed ?m.329 ?m.330 has type («p».scale hg).lab.Body «X» but is expected to have type Cone.PriceAt ?m.323 in the application @Gauss.MatchBody ?m.323 ?m.324 ?m.325 (b.backed ?m.329 ?m.330)
-   !! OAI/M93.lean Ultrafilter.Series.Ctx.Free.ext Application type mismatch: The argument Ultrafilter.Series.Ctx.Ext.trans «k» k' has type Γ.Ext Θ fun i c => f i (g i c) of sort `Prop` but is expected to have type ι → Type of sort `Type 1` in the application @h (Ultrafilter.Series.Ctx.Ext.trans «k» k')
-   !! OAI/M93.lean Ultrafilter.Series.Ctx.Free.price Application type mismatch: The argument Ultrafilter.Series.Ctx.ext_refl Γ has type Γ.Ext Γ fun x => id of sort `Prop` but is expected to have type ι → Type of sort `Type 1` in the application @h (Ultrafilter.Series.Ctx.ext_refl Γ)
-   !! OAI/M93.lean Ultrafilter.Series.Ctx.Free.mono Application type mismatch: The argument e has type Γ.Ext Δ f of sort `Prop` but is expected to have type ι → Type of sort `Type 1` in the application @h e
-   !! OAI/M93.lean Ultrafilter.Series.Ctx.free_add Application type mismatch: The argument Ultrafilter.Series.Ctx.Ext.trans e (Ultrafilter.Series.Ctx.more_ext Δ ?m.166) has type Γ.Ext (Δ.more ?m.166) fun i c => f i (id c) of sort `Prop` but is expected to have type ι → Type of sort `Type 1` in the application 
-   !! OAI/M93.lean Ultrafilter.Series.Ctx.free_shift_imp Application type mismatch: The argument Ultrafilter.Series.Ctx.Ext.shift e s has type (Γ.shift s).Ext (Δ.shift s) f of sort `Prop` but is expected to have type ι → Type of sort `Type 1` in the application @h (Ultrafilter.Series.Ctx.Ext.shift e s)
-   !! OAI/M93.lean Ultrafilter.Series.Ctx.Supplies.inc Application type mismatch: The argument Ultrafilter.Series.Ctx.ext_refl Γ has type Γ.Ext Γ fun x => id of sort `Prop` but is expected to have type ι → Type of sort `Type 1` in the application @h (Ultrafilter.Series.Ctx.ext_refl Γ)
-   !! OAI/M93.lean Ultrafilter.Series.Ctx.Supplies.ext Application type mismatch: The argument Ultrafilter.Series.Ctx.Ext.trans «k» e has type Γ.Ext x✝¹ fun i c => f i (x✝ i c) of sort `Prop` but is expected to have type ι → Type of sort `Type 1` in the application @h (Ultrafilter.Series.Ctx.Ext.trans «k» e)
-   !! OAI/M93.lean Ultrafilter.Series.Ctx.supplies_shift Application type mismatch: The argument Ultrafilter.Series.Ctx.Ext.shift he s has type (Γ.shift s).Ext (Δ.shift s) f of sort `Prop` but is expected to have type ι → Type of sort `Type 1` in the application @h (Ultrafilter.Series.Ctx.Ext.shift he s)
-   !! OAI/M93.lean LE.le.transition Application type mismatch: The argument ?m.439 has type f.target.ctx.Ext (Δ.att f.tag.probe fun i d₁ => f.x i (f' i d₁)) fun i «p» => (f' i (?m.438 i «p»), «p».2) of sort `Prop` but is expected to have type ι → Type of sort `Type 1` in the application @«k» ?m.
-   !! OAI/M93.lean Ultrafilter.Series.World.Supplies.congr Application type mismatch: The argument e has type («W».ctx x✝²).Ext Δ f of sort `Prop` but is expected to have type ι → Type of sort `Type 1` in the application @hc e
-   !! OAI/M93.lean Ultrafilter.Series.World.supplies_prod Application type mismatch: The argument e has type («W».ctx c).Ext Δ f of sort `Prop` but is expected to have type ι → Type of sort `Type 1` in the application @h e
-    OAI/M93.lean definitions taken back
-OAI/NumberTheory/Transcendence/Tensor/Diagonal/SoupFast.lean round 0 errors 2 219s
-   !! nscendence/Tensor/Diagonal/SoupFast.lean Nat.Kit.Reset.proj Invalid field `mpr`: The environment does not contain `Function.mpr`, so it is not possible to project the field `mpr` from an expression «p».same of type ∀ (x : U.R) (i : Port) (y : U.R) (j : Port), U.sock x i = Prod.swap (U.sock y j) ↔ «p».send x i = Prod.sw
-   !! nscendence/Tensor/Diagonal/SoupFast.lean Nat.Kit.Reset.refines Application type mismatch: The argument hm d has type Function.onPorts U.sock f («G».flip d) = Prod.swap (Function.onPorts U.sock f d) of sort `Prop` but is expected to have type U.R of sort `Type` in the application «p».same (hm d)
+real	0m8.807s
+user	0m10.103s
+sys	0m1.736s

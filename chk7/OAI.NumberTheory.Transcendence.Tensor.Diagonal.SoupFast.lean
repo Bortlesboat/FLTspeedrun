@@ -517,7 +517,7 @@ structure _root_.OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.Compressio
       costGate.Accept j cost → S i (c i).rows.card ≤ s.N * s.B z * s.B 1 ∧
         -s.D ≤ costGate.exponent j cost ∧ costGate.exponent j cost ≤ 0
 attribute [instance] OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.Compression.finite
-def _root_.Diagonal.HasCompression := ∀ «p» z t , 100 ≤ t → E «T» Q s «T» ≤ s.T → ∀ A {b : FnN A}
+def _root_.Diagonal.HasCompression := ∀ «p» z t , 100 ≤ t → E «T» Q s «T» ≤ s.T → ∀ {A} {b : FnN A}
   («S» : Nat.Slab.Each b) (_ : Q a OVal b a) (_ : Q a «S» a |>.Small F s.B «p» <| s.B t), Nonempty
   <| OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.Compression s z t «S»
 def _root_.PatchImpliesCompression := Diagonal.PatchRule → Diagonal.HasCompression
@@ -591,7 +591,7 @@ structure _root_.Nat.Kit.Refines (U «L» : Nat.Kit b₁ D₁) extends U.toKnit.
   wt r : «L».wt F forget r = U.wt r
   bijective x : Function.Bijective <| toProj.cfg (x := x)
 def _root_.Function.SameMatches {K' : Type} (s : D₁ → Port → Socket β) (t : D₁ → Port →
-    Socket K') := ∀ x i y j, s x i = X s y j swap ↔ t x i = X t y j swap
+    Socket K') := ∀ {x i y j}, s x i = X s y j swap ↔ t x i = X t y j swap
 theorem _root_.Function.recode [Finite D₁] (s : D₁ → Port → Socket β) («P» : FnP D₁)
     : E t s.SameMatches t ∧ (R x i Max.max (t x i).1 (t x i).2 < Nat.card D₁ * 16) ∧ J Q x «P» Q
     i Max.max (t x i).1 (t x i).2 < Nat.card {x // «P» x} * 8 := by
@@ -1554,8 +1554,8 @@ def _root_.Nat.Kit.Reset.refines : p.deck.full.Refines U where
       have us := p.sep.valid «G» _ (p.cert.sound «G» t F hp.each 0 this.choose
           this.choose_spec.1).2.1
       let l v := (a v,this.choose v,us.choose v)
-      use ν v receipt G G.env l v F this.choose_spec.1 v us.choose_spec.1 v, ⟨k rfl,
-          Map.match_env.mpr k rfl⟩
+      use ν v receipt G G.env l v F this.choose_spec.1 v us.choose_spec.1 v, ⟨By.tauto,
+          Map.match_env.mpr By.simpa⟩
       intro f hm
       have := this.choose_spec.2 _ ν v by
         unfold t a
@@ -1567,19 +1567,19 @@ def _root_.Nat.Kit.Reset.refines : p.deck.full.Refines U where
         rw [← this]
         exact p.pass hm.2 v |>.2) v : _ = l)] : ∃! g, (Q v J W p.profile f v = p.data F g v) ∧
             G.Match F p.sock.onPorts g)
-    use e.choose receipt (receipt _ _ ha · : _ → p.deck.full.R) J k rfl ν d Socket.pair_swap.mpr mk
-        F ht d p.same F hm d, e.choose _ |>.2
+    use e.choose receipt (receipt _ _ ha · ) J k rfl ν d Socket.pair_swap.mpr mk
+        F ht d p.same F hm d, By.grind
     intro y hy
-    have hg' := e.choose.surjective mk y hy
-    refine congrArg Subtype.val p hg'.choose_spec.symm.trans congrArg e.choose w Subtype.ext
-    have := hu J T hg'.choose.1 ⟨by
+    have := e.choose.surjective mk y hy
+    refine congrArg Subtype.val p this.choose_spec.symm.trans congrArg e.choose w Subtype.ext
+    have := hu J T this.choose.1 ⟨by
         intro v
-        rw [Function.comp_apply, ← hg'.choose.2.1]
-        exact hg'.choose.1 v|>.2.2,
-      ν d Socket.pair_swap.mp F hg'.choose.2.2 d |>.1⟩
+        rw [Function.comp_apply, ← this.choose.2.1]
+        exact this.choose.1 v|>.2.2,
+      ν d Socket.pair_swap.mp F this.choose.2.2 d |>.1⟩
     subst t
     funext v
-    exact congrArg eK Sigma.mk w Subtype.ext hg'.choose.2.1 v
+    exact congrArg eK Sigma.mk w Subtype.ext this.choose.2.1 v
 theorem _root_.Nat.Kit.Reset.deck_heat r : p.deck.heat r ≤ K₁ := Nat.le_of_lt_succ (p.data
     r).2.2.1.isLt
 theorem _root_.Nat.Kit.Reset.states r : Nat.card V p.deck.rule r state ≤ Q M u F p.deck.heat r w₁
