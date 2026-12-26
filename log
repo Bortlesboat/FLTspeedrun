@@ -9,3 +9,5 @@ OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Arch.lean 50/54 commands 4461 -
 OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Arch.lean searched 54 of 54 commands: 4591 -> 4574 (17) in 242s gain {'header': 12} undone {'span': 2}
     {'local': 2435, 'local ms': 166078, 's closers': 262, 'span ok': 17, 'span': 5799, 's spans': 78, 's proofs': 24, 's drop': 3, 'search': 25, 'search ms': 172222, 'time': 1, 'tclose': 594, 'tclose ms': 50720, 'full': 4683, 'full ms': 622984, 'header unusable': 1, 's header': 216, 'undone': 2, 'span full no': 11, 'item unusable': 1}
 OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Arch.lean part 0 of 1 finished
+OAI/NumberTheory/Beal/Segre/Thermal.lean: loaded in 39s, 26 commands, errors 0
+OAI/NumberTheory/Beal/Segre/Thermal.lean memory 2.3 free 12.9 hung 0 at 43s
