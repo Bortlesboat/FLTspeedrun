@@ -24,3 +24,7 @@ OAI/M38.lean errors 0 names 233 46 s
 OAI/M176.lean errors 0 names 163 28 s
 OAI/NumberTheory/Transcendence/Tensor/WireGeometry/Comparison.lean errors 0 names 213 54 s
 OAI/M178.lean errors 0 names 418 177 s
+OAI/NumberTheory/Beal/Cone/PriceModel.lean errors 0 names 273 25 s
+OAI/NumberTheory/Beal/Profile/ProductBinary.lean errors 0 names 148 40 s
+OAI/NumberTheory/Beal/SpectralBound/Inequality.lean errors 0 names 245 66 s
+OAI/M237.lean errors 0 names 265 46 s
