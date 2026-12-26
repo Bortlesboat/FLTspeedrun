@@ -1,16 +1,3 @@
 pkill: killing pid 882 failed: Operation not permitted
 pkill: killing pid 1182 failed: Operation not permitted
-OAI/NumberTheory/Transcendence/Tensor/Diagonal/SoupFast.lean: loaded in 59s, 744 commands, errors 0
-OAI/NumberTheory/Transcendence/Tensor/Diagonal/SoupFast.lean known commands 2
-OAI/NumberTheory/Transcendence/Tensor/Diagonal/SoupFast.lean searched 2 of 493 commands: 2862 -> 2800 (62) in 59s gain {} undone {}
-    {}
-OAI/NumberTheory/Transcendence/Tensor/Diagonal/SoupFast.lean memory 0.0 free 99.0 hung 0 at 180s
-OAI/NumberTheory/Transcendence/Tensor/Diagonal/SoupFast.lean merge 0 tokens 32098 -> 32036 (62) errors 0 changed 0 bad 0 other 0 55s
-OAI/NumberTheory/Transcendence/Tensor/Diagonal/SoupFast.lean GD OK saved 62 of 32098 in 115s
-OAI/NumberTheory/Transcendence/Tensor/Diagonal/SoupFast.lean: loaded in 56s, 744 commands, errors 0
-OAI/NumberTheory/Transcendence/Tensor/Diagonal/SoupFast.lean known commands 493
-OAI/NumberTheory/Transcendence/Tensor/Diagonal/SoupFast.lean searched 493 of 493 commands: 30301 -> 29942 (359) in 56s gain {} undone {}
-    {}
-OAI/NumberTheory/Transcendence/Tensor/Diagonal/SoupFast.lean memory 0.0 free 99.0 hung 0 at 309s
-OAI/NumberTheory/Transcendence/Tensor/Diagonal/SoupFast.lean merge 0 tokens 32036 -> 31677 (359) errors 0 changed 0 bad 0 other 0 55s
-OAI/NumberTheory/Transcendence/Tensor/Diagonal/SoupFast.lean GD OK saved 359 of 32036 in 112s
+OAI/NumberTheory/Transcendence/Tensor/WireGeometry/Comparison.lean: loaded in 35s, 199 commands, errors 0
