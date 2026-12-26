@@ -7,3 +7,5 @@ CHK DONE 38s taken back 0 not good []
 OAI/M208.lean theorems 89 read 59 failed [] 105 s
 OAI/M93.lean theorems 387 read 305 failed [] 135 s
 OAI/M226.lean theorems 136 read 110 failed [] 178 s
+OAI/NumberTheory/Transcendence/Schanuel/TensorHeight/Signs.lean theorems 123 read 87 failed [] 131 s
+OAI/M237.lean theorems 15 read 8 failed [] 124 s
