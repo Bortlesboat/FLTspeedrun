@@ -17,7 +17,21 @@ def find(t, kinds, out=None):
 C = 'Lean.Parser.Command.'
 
 
-def one(w, c):
+def nbinders(sg):
+    """number of variables that the header itself declares"""
+    n = 0
+    for x in sg[3:]:
+        if not isinstance(x, list) or not x: continue
+        if x[0] == 'Lean.Parser.Term.typeSpec': continue
+        for y in (x[3:] if x[0] == 'null' else [x]):
+            if y[0] in ('ident', 'Lean.Parser.Term.hole', 'Lean.Parser.Term.instBinder'): n += 1
+            elif y[0] in ('Lean.Parser.Term.explicitBinder', 'Lean.Parser.Term.implicitBinder', 'Lean.Parser.Term.strictImplicitBinder'):
+                kids = [z for z in y[3:] if isinstance(z, list) and z and z[0] == 'null']; n += len([z for z in kids[0][3:] if z[0] in ('ident', 'Lean.Parser.Term.hole')])
+            else: return None
+    return n
+
+
+def one(w, c, ctx):
     r = w.ask({'op': 'base', 'i': c['i'], 'text': c['text']}).result(900)
     w.send({'op': 'forget', 'i': c['i']})
     if not r.get('ok'): return None
@@ -36,9 +50,10 @@ def one(w, c):
     ids = []
     for x in r['idents']:
         if pa <= x[0] and x[1] <= pb: ids.append([len(cut(pa, x[0])), len(cut(pa, x[1])), x[2], x[5]])
-    head = cut(0, idn[0][1])
+    head = cut(0, idn[0][1]); nb = nbinders(sg[0]); inc = [len(z['inc']) for z in ctx.get(c['i'], []) if z['name'] == sig[0]['name']]
+    if nb is None or not inc: return None
     return {'i': c['i'], 'name': sig[0]['name'], 'cost': golf.count(c['text']), 'head': head, 'params': [[a[0], a[1], a[3]] for a in sig[0]['args'][:-1]] if sig[0]['args'] else None,
-            'S': S, 'P': cut(pa, pb), 'by': tm[0][0] == 'Lean.Parser.Term.byTactic', 'pcol': len(cut(0, pa)) - (cut(0, pa).rfind('\n') + 1), 'ids': ids, 'ms': r['ms']}
+            'nh': inc[0] + nb, 'S': S, 'P': cut(pa, pb), 'by': tm[0][0] == 'Lean.Parser.Term.byTactic', 'pcol': len(cut(0, pa)) - (cut(0, pa).rfind('\n') + 1), 'ids': ids, 'ms': r['ms']}
 
 
 if __name__ == '__main__':
@@ -46,8 +61,13 @@ if __name__ == '__main__':
     for rel in sys.argv[3:]:
         t0 = time.time(); q = os.path.join(d, rel.replace('/', '.')); src = q if os.path.exists(q) else os.path.join(golf.PROOF, rel)
         w = golf.Worker(rel, threads=4, path=os.path.abspath(src)); L = [c for c in w.cmds if c['proofs'] and not c['errs']]
+        w.send({'op': 'ctx'}); ctx = {}
+        while True:
+            m = w.q.get(timeout=900)
+            if m.get('op') == 'end': break
+            if m.get('vars') is not None: ctx[m['i']] = m['consts']
         def go(c):
-            try: return one(w, c)
+            try: return one(w, c, ctx)
             except Exception as e: return {'i': c['i'], 'fail': repr(e)[:200]}
         with ThreadPoolExecutor(4) as ex: R = [x for x in ex.map(go, L) if x]
         w.close(); ok = [x for x in R if 'fail' not in x]
