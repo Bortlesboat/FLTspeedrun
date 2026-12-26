@@ -5,3 +5,4 @@ OAI/NumberTheory/Transcendence/Tensor/Diagonal/SoupFast.lean theorems 276 read 1
 OAI/M41.lean theorems 46 read 26 failed [] 226 s
 OAI/NumberTheory/Beal/SectorTap/Tile.lean theorems 15 read 9 failed [] 75 s
 OAI/M274.lean theorems 3 read 0 failed [] 94 s
+FLT.lean theorems 1 read 0 failed [] 61 s
