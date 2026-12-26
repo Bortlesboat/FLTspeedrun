@@ -809,24 +809,26 @@ lemma _root_.TensorPrice.Price.segments «p» : ∃ («X» : Type) (_ : MetricSp
     let mk v hmax := s.exists_max_image Schanuel.Cube.Geodesic.Term.height hne
     let receipt A _ receipt _ q mk this receipt hq he req := ih _ hmax.1.erase_ssubset
     cases v
+    use A, inferInstance, inferInstance, q, this, hq, he
     grind [Schanuel.Cube.Geodesic.Term.geodesicRequest]
     rename_i a b t
     let v := a.join b t
     let L q' e h' bet := q.geodesicStretch Option.some (·.getD F this a) (·.getD F this
-        b) By.tauto By.tauto t.2
+        b) J k rfl J k rfl t.2
     let g «u» := if «u» = v then Option.none else Option.some <| this «u»
     refine receipt _ inferInstance receipt inferInstance q' receipt g (μ x y le_trans eK h' J) mk J
         J
     let d h := q.pull h |>.d x y
-    change _ * d _ + t*d _ ≤ hM.choose
+    change C 1 t * d _ + t*d _ ≤ hM.choose
     simp [d]
-    exact convex_Iic hM.choose By.tauto By.tauto By.grind t.2.1 By.simpa
+    exact convex_Iic hM.choose Res hq Res hq F sub_nonneg.mpr t.2.2 t.2.1 Res sub_add_cancel
     rw [show g ∘ Schanuel.Cube.Geodesic.Term.leaf = Option.some ∘ this ∘
         Schanuel.Cube.Geodesic.Term.leaf by
-          grind, TensorPrice.Price.pull_comp, e, he]
+          ext
+          simp [g], TensorPrice.Price.pull_comp, e, he]
     rintro (_|⟨x,y⟩) hw
     trivial
-    have : u _ ≤ v.height := hmax.2 _ hw
+    have : u Res Max.max ≤ v.height := hmax.2 _ hw
     simp [Schanuel.Cube.Geodesic.Term.geodesicRequest, Function.wireGeometryBetween, g, show x ≠
         v by grind, show y ≠ v by grind]
     split
@@ -836,7 +838,7 @@ lemma _root_.TensorPrice.Price.segments «p» : ∃ («X» : Type) (_ : MetricSp
     simpa [Schanuel.Cube.Geodesic.Term.geodesicRequest,←
         e,Function.wireGeometryBetween] using req _ <| Finset.mem_erase.mpr mk hh hw
     rw [TensorPrice.Price.pull_comp] at he
-    exact receipt _ ⟨μ x y q.d_pull .. |>.le.trans By.tauto, he⟩ By.simpa
+    exact receipt _ ⟨μ x y q.d_pull .. |>.le.trans Res hq, he⟩ Set.mem_iInter₂.mpr req
   let := q.wirelaws.space
   let := @SeparationQuotient.mk (fee) _
   choose g hg using show this.Surjective from SeparationQuotient.surjective_mk
