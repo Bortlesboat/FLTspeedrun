@@ -13,3 +13,8 @@ OAI/M147.lean: loaded in 62s, 284 commands, errors 0
 OAI/M147.lean memory 2.3 free 12.8 hung 0 at 66s
 OAI/M147.lean memory 2.6 free 12.1 hung 0 at 186s
 OAI/M147.lean 10/167 commands 4308 -> 4253 (55) 200s {'pattern let': 36, 'join': 4, 'by exact': 2, 'fold plain': 12, 'bullet': 4, 'fold typed': 1}
+OAI/M147.lean 20/167 commands 6150 -> 6070 (80) 235s {'pattern let': 53, 'join': 4, 'by exact': 2, 'fold plain': 12, 'bullet': 5, 'fold typed': 1, 'pattern obtain': 3}
+OAI/M147.lean 30/167 commands 7011 -> 6926 (85) 242s {'pattern let': 58, 'join': 4, 'by exact': 2, 'fold plain': 12, 'bullet': 5, 'fold typed': 1, 'pattern obtain': 3}
+OAI/M147.lean 40/167 commands 7600 -> 7515 (85) 246s {'pattern let': 58, 'join': 4, 'by exact': 2, 'fold plain': 12, 'bullet': 5, 'fold typed': 1, 'pattern obtain': 3}
+OAI/M147.lean 50/167 commands 8203 -> 8115 (88) 251s {'pattern let': 61, 'join': 4, 'by exact': 2, 'fold plain': 12, 'bullet': 5, 'fold typed': 1, 'pattern obtain': 3}
+OAI/M147.lean 60/167 commands 8660 -> 8572 (88) 252s {'pattern let': 65, 'join': 4, 'by exact': 2, 'fold plain': 12, 'bullet': 5, 'fold typed': 1, 'pattern obtain': 3}
