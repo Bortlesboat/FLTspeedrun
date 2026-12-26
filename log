@@ -17,3 +17,4 @@ OAI/NumberTheory/Beal/Segre/Thermal.lean memory 4.3 free 10.7 hung 0 at 403s
 OAI/NumberTheory/Beal/Segre/Thermal.lean memory 4.3 free 10.7 hung 0 at 523s
 OAI/NumberTheory/Beal/Segre/Thermal.lean memory 4.3 free 10.7 hung 0 at 643s
 OAI/NumberTheory/Beal/Segre/Thermal.lean 10/15 commands 837 -> 826 (11) 695s {'span': 7, 'proof': 2, 'header': 2}
+OAI/NumberTheory/Beal/Segre/Thermal.lean memory 4.3 free 10.8 hung 0 at 763s
