@@ -397,3 +397,19 @@ warning: OAI/M83.lean:541:0: Definition `LE.le.map_mono` is a proposition; use `
 Note: This linter can be disabled with `set_option linter.defProp false`
 warning: OAI/M83.lean:580:2: Try this: intro (receipt s c receipt g hg he) _
 ✔ [8939/8991] Built OAI.M74 (30s)
+⚠ [8940/8991] Built OAI.NumberTheory.Beal.Gauss.Sign (32s)
+warning: OAI/NumberTheory/Beal/Gauss/Sign.lean:57:0: Definition `Nat.int_coeff_pow` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/NumberTheory/Beal/Gauss/Sign.lean:216:12: Variable name `v` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _v
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: OAI/NumberTheory/Beal/Gauss/Sign.lean:216:14: Variable name `t` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _t
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
