@@ -32,3 +32,4 @@ HIT 8 -> 2 109ms Patch.card_bdy :: simp ;   ring <= simp [two_mul, pow_mul, pow_
 HIT 5 -> 4 175ms CrossingImpliesPatch.assemblyStep :: grind [Fintype.card_eq_nat_card] <= rw [Fintype.card_eq_nat_card] omega
 OAI/M41.lean memory 2.4 free 12.2 hung 0 at 176s
 HIT 8 -> 1 656ms CrossingImpliesPatch.assemblyStep :: nlinarith <= simpa [mul_comm «K»] using hK.mul_le_mul_left _
+OAI/M41.lean memory 2.4 free 12.2 hung 0 at 296s
