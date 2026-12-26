@@ -1,5 +1,8 @@
-cd $FLT_ROOT/proof-tokens/.lake/packages/mathlib 2>/dev/null || cd $(find / -type d -path "*packages/mathlib" -maxdepth 8 2>/dev/null | head -1); pwd
-grep -rlE "[Pp]rime ?[Nn]umber ?[Tt]heorem|PNT" Mathlib | head -20
-echo ---; grep -rnE "theorem|lemma" Mathlib/NumberTheory/Chebyshev.lean | cut -c1-200 | head -80
-echo ---; ls Mathlib/NumberTheory/LSeries Mathlib/NumberTheory/Harmonic | head -80
-# 1798308617 n
+pkill -9 -x lean; pkill -9 -x lake; pkill -9 -f "python3 -u"; sleep 1
+export PATH=$HOME/.elan/bin:$PATH; export GOLF_LOGS=$OUT/logs; mkdir -p $GOLF_LOGS $OUT/gd4; echo 'work/' > $OUT/gd4/.gitignore
+export GOLF_JOBS=6 GOLF_CMDS=3 GOLF_THREADS=4
+BN=$(tail -1 cmd.sh | awk '{print $3}')
+while read f k n; do
+  for j in $(seq 60); do timeout 14000 python3 -u gdrun.py $OUT/gd4 best5 13000 $f $k $n; [ $? = 75 ] || break; done
+done < gd4$BN.txt
+# 1798308721 v
