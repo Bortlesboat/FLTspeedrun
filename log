@@ -1,2 +1,11 @@
 pkill: killing pid 1050 failed: Operation not permitted
 pkill: killing pid 1406 failed: Operation not permitted
+OAI/NumberTheory/Beal/Segre/Thermal.lean round 0 tokens 5278 -> 5262 (16) errors 0 changed 0 bad 0 lines 0 86s {'kept': 3, 'ok': 12, 'sections dropped': 2, 'from headers': 1, 'lines joined': 2}
+OAI/NumberTheory/Beal/Segre/Thermal.lean OK saved 16 of 5278 after 1 rounds 86s
+OAI/M31.lean round 0 tokens 11318 -> 11198 (120) errors 3 changed 2 bad 3 lines 1 96s {'ok': 205, 'kept': 18, 'sections dropped': 8, 'merged': 4, 'from headers': 149, 'new variables': 5, 'lines joined': 11}
+     line 266 <«σ» → A.Public → ℤ} (r : «S».publicCodec.Emissions> Invalid field `publicCodec`: The environment does not contain `OAI.NumberTheory.Transcendence.Tensor.Diagon
+     72 L0 def _root_.OAI.NumberTheory.Transcendence.Tensor.D :: changed OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.pid.CheckSorted OLD {}s {}α {}h []inst ()p ()x ()v NEW {}s {}α₁ {}n ()p []inst ()x ()v WHY concl Prop || Prop
+     74 L0 def _root_.Fin.prev {n} : n.Fin → Fin n := by   in :: changed Fin.prev OLD {}n ()a NEW {}n {}k ()a WHY arg 1 LT.lt.{0} Nat instLTNat (HSub.hSub.{0, 0, 0} Nat Nat Nat (instHSub.{0} Nat instSubNat) arg.0 (OfNat.ofNat.{0} Nat 1 (instOfNatNat 1))) arg.0 || LEFT [Fin arg.0]
+     139 L0 theorem _root_.OAI.NumberTheory.Transcendence.Tens :: <rw [Nat.Net.last_trace, sh, msg,> Unknown identifier `sh`
+OAI/NumberTheory/Beal/SpectralBound/Inequality.lean round 0 tokens 7224 -> 7217 (7) errors 1 changed 0 bad 0 lines 1 113s {'kept': 3, 'ok': 24, 'merged': 2, 'lines joined': 1}
+     line 14 <Cone.Env «X»} (r : s.Row A)> Invalid field `Row`: The environment does not contain `Spectral.Input.Row`, so it is not possible to project the field `Row` from 
