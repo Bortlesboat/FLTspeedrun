@@ -47,3 +47,7 @@ OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Envelope/Close.lean merge 0 tok
      106 unsolved goals case msk.refine_2 S : Type q : Finset Plane → ℝ s : Finset Plane inst✝⁴ : FiniteNE «S» h✝ : Function.Pays «S» q z : Plane hs : s.Nonempty hm✝ : ∀ v ∈ s, ‖v‖ ≤ ‖z‖ cost : Finset Plane → 
      727 unexpected identifier; expected ']'
      727 typeclass instance problem is stuck   CommMonoid ?m.271  Note: Lean will not try to resolve this typeclass instance problem because the type argument to `CommMonoid` is a metavariable. This argument m
+OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Envelope/Close.lean merge 1 tokens 16987 -> 16863 (124) errors 0 changed 0 bad 0 other 0 69s
+OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Envelope/Close.lean GD OK saved 124 of 16987 in 847s
+OAI/NumberTheory/Beal/Cone/PriceModel.lean: loaded in 27s, 232 commands, errors 0
+OAI/NumberTheory/Beal/Cone/PriceModel.lean memory 2.2 free 12.9 hung 0 at 31s
