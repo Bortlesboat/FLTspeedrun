@@ -55,3 +55,21 @@ has type
   ι × κ → Type
 but is exp
      1 expand: changed LE.le.probePull_mono OLD [['ι', #, [], 'Type'], ['u', #, [#], 'Ultrafilter
+OAI/NumberTheory/Transcendence/Shared/SpectralBooks/Fermion.lean decls 98 ok 96 model-bad 0 tries 13 dropped-type tokens 62 load 123s work 2s
+     1 expand: changed Finset.pascalMinor OLD [['I', #, [], 'Finset ℕ'], ['J', #, [], 'Finset ℕ']
+     1 expand: #:# Application type mismatch: The argument
+  m
+has type
+  tail✝.Matching x✝
+of so
+OAI/NumberTheory/Beal/Cone/PriceModel.lean decls 144 ok 138 model-bad 0 tries 48 dropped-type tokens 265 load 52s work 32s
+     2 expand: #:# Application type mismatch: The argument
+  «L»
+has type
+  ?m.#
+but is expected 
+     1 expand: changed LE.le.le_soft OLD [['I', #, [], 'Type u_#'], ['inst', #, [#], 'Fintype I']
+     1 expand: changed Gauss.Arena.noConfusion OLD [['P', #, [], 'Sort «u»'], ['A', #, [], 'Type'
+     1 expand: #:# Application type mismatch: The argument
+  Nat.cast_ne_zero.mpr (Nat.Prime.ne_z
+     1 prefix
