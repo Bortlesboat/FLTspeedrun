@@ -2,3 +2,5 @@ pkill: killing pid 1064 failed: Operation not permitted
 pkill: killing pid 1406 failed: Operation not permitted
 OAI/NumberTheory/Transcendence/Schanuel/TensorHeight/Signs.lean theorems 123 read 100 failed [] 112 s
 OAI/M86.lean theorems 205 read 175 failed [] 207 s
+OAI/M176.lean theorems 35 read 31 failed [] 134 s
+OAI/M147.lean theorems 80 read 55 failed [] 250 s
