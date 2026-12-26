@@ -61,3 +61,6 @@ OAI/NumberTheory/Beal/WindowPrice/Recession.lean needs Cone.Env.Mux.win_scale
 OAI/NumberTheory/Beal/WindowPrice/Existence.lean needs WindowPrice.TapList.scale_ask
 OAI/NumberTheory/Beal/WindowPrice/Recession.lean needs Cone.Env.Mux.base_scale
 OAI/NumberTheory/Beal/Profile/RasterDensity.lean needs WindowPrice.TapList.scale_ask
+OAI/NumberTheory/Beal/WindowPrice/Existence.lean needs Cone.Env.Mux.win_scale
+OAI/NumberTheory/Beal/WindowProtocol/Main.lean needs Cone.Env.Mux.base_scale
+OAI/NumberTheory/Beal/WindowPrice/Recession.lean needs Cone.Env.Mux.top_scale
