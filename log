@@ -11,3 +11,23 @@ files changed  56 files changed, 7193 insertions(+), 7945 deletions(-) tokens 54
 91s ⚠ [8940/8991] Built OAI.NumberTheory.Beal.Gauss.Sign (40s)
 140s ⚠ [8941/8991] Built OAI.M86 (49s)
 160s ⚠ [8942/8991] Built OAI.NumberTheory.Beal.Sensor.Trajectory (19s)
+204s ✖ [8943/8991] Building OAI.NumberTheory.Transcendence.Schanuel.TensorHeight.Signs (63s)
+204s error: OAI/NumberTheory/Transcendence/Schanuel/TensorHeight/Signs.lean:706:2: `simp` made no progress
+204s 
+204s Note: The target expression is not type-correct under the `implicit` transparency level, which may have triggered the failure. This is usually caused by unfolding of semireducible definitions in prior tactic steps. Use `set_option linter.tacticCheckInstances true` to investigate the source of the is
+204s Full error:
+204s   Application type mismatch: The argument
+204s     «P».price i
+204s   has type
+204s     TensorPrice.Price «K» «S»
+204s   but is expected to have type
+204s     { «p» // Function.tensorPriceIsPrice «p» }
+204s   in the application
+204s     ↑(«P».price i)
+204s warning: OAI/NumberTheory/Transcendence/Schanuel/TensorHeight/Signs.lean:802:0: Definition `Cyclic.Shape.Root.conj` is a proposition; use `theorem` instead of `def`
+204s 
+204s Note: This linter can be disabled with `set_option linter.defProp false`
+204s warning: OAI/NumberTheory/Transcendence/Schanuel/TensorHeight/Signs.lean:877:0: Definition `Real.Total.finite'` is a proposition; use `theorem` instead of `def`
+204s 
+214s ⚠ [8945/8991] Built OAI.M93 (73s)
+232s ⚠ [8946/8991] Built OAI.NumberTheory.Transcendence.Tensor.WireGeometry.Crossing (91s)
