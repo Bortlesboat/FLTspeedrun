@@ -59,3 +59,5 @@ OAI/M93.lean memory 5.0 free 8.7 hung 0 at 3360s
 OAI/M93.lean 60/163 commands 4620 -> 4510 (110) 1586s {'span': 9, 'hint simpa': 7, 'proof': 23, 'close grind': 4, 'close abel': 2, 'header': 58, 'hint grind': 1, 'close ac_rfl': 2, 'header proof': 4}
 OAI/M93.lean memory 5.0 free 8.7 hung 0 at 3480s
 OAI/M93.lean 70/163 commands 5002 -> 4884 (118) 1684s {'span': 9, 'hint simpa': 7, 'proof': 23, 'close grind': 4, 'close abel': 2, 'header': 65, 'hint grind': 1, 'close ac_rfl': 2, 'header proof': 5}
+OAI/M93.lean memory 5.0 free 8.7 hung 0 at 3600s
+OAI/M93.lean 80/163 commands 5315 -> 5163 (152) 1756s {'span': 9, 'hint simpa': 7, 'proof': 23, 'close grind': 4, 'close abel': 2, 'header': 90, 'hint grind': 1, 'close ac_rfl': 2, 'header proof': 7, 'hint simp_all': 6, 'close simpa': 1}
