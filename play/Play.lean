@@ -64,14 +64,14 @@ theorem le (h : x ≤ g.r a ∧ g.r b ≤ y := by
     | apply of_abs; assumption
     | apply lit; linarith
     | apply lone; linarith
-    | apply add
-    | apply mul
-    | apply div
-    | apply sub
-    | apply lmul
-    | apply ladd
-    | apply ldiv
     | rw [pow_two]
+    | apply div
+    | apply ldiv
+    | apply sub
+    | apply add
+    | apply ladd
+    | apply mul
+    | apply lmul
     | apply max_le) (h' : a ≤ b := by decide) : x ≤ y :=
   h.1.trans ((g.r_strictMono.monotone h').trans h.2)
 example : g.r (-10000000000) ≤ g.r (-1000000) := le
