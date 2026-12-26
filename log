@@ -94,3 +94,4 @@ OAI/M93.lean memory 5.0 free 8.5 hung 0 at 5266s
 OAI/M93.lean 40/164 commands 3704 -> 3622 (82) 1432s {'proof': 27, 'span': 9, 'header': 43, 'header proof': 3}
 OAI/M93.lean memory 5.0 free 8.5 hung 0 at 5386s
 OAI/M93.lean 50/164 commands 4179 -> 4066 (113) 1547s {'proof': 31, 'span': 9, 'header': 63, 'header proof': 9, 'close norm_cast': 1}
+OAI/M93.lean memory 5.0 free 8.5 hung 0 at 5506s
