@@ -1,0 +1,11 @@
+!! 1430 unexpected token ')'; expected 'by' or 'from'
+!! 1373 could not synthesize default value for parameter 'h' using tactics
+!! 1373 (deterministic) timeout at `whnf`, maximum number of heartbeats (400000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+
+real	3m17.499s
+user	2m24.985s
+sys	0m6.463s
