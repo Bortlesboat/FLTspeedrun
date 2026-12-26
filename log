@@ -1,11 +1,3 @@
-real	0m5.681s
-user	0m4.201s
-sys	0m1.735s
-=== OAI.NumberTheory.Transcendence.Tensor.Diagonal.SoupFast.lean
-!! 3526 could not synthesize default value for parameter 'h' using tactics
-!! 3526 (deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has been reached
-!! 3508 (deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has been reached
-
-real	1m9.780s
-user	1m58.058s
-sys	0m2.147s
+real	0m5.656s
+user	0m4.185s
+sys	0m1.734s

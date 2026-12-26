@@ -1,7 +1,0 @@
-!! 3526 could not synthesize default value for parameter 'h' using tactics
-!! 3526 (deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has been reached
-!! 3508 (deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has been reached
-
-real	1m9.780s
-user	1m58.058s
-sys	0m2.147s
