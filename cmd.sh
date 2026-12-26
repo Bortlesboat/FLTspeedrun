@@ -6,4 +6,4 @@ python3 -u full.py best | tail -3
 while read f; do
   for k in $(seq 60); do timeout 9000 python3 -u gdrun.py $OUT/gd2 best 7000 $f; [ $? = 75 ] || break; done
 done < gd2$BN.txt
-# 1798294521 m
+# 1798294521 n
