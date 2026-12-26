@@ -94,3 +94,6 @@ OAI/NumberTheory/Beal/Mean/Refine.lean memory 2.2 free 13.0 hung 0 at 28s
 OAI/NumberTheory/Beal/Mean/Refine.lean 20/29 commands 853 -> 841 (12) 41s {'pattern intro': 32, 'join': 2, 'pattern let': 6, 'fold typed': 6}
 OAI/NumberTheory/Beal/Mean/Refine.lean memory 2.6 free 12.4 hung 0 at 149s
 OAI/NumberTheory/Beal/Mean/Refine.lean memory 2.7 free 12.3 hung 0 at 269s
+OAI/NumberTheory/Beal/Mean/Refine.lean memory 2.3 free 12.6 hung 0 at 389s
+OAI/NumberTheory/Beal/Mean/Refine.lean searched 29 of 29 commands: 3025 -> 2872 (153) in 398s gain {'pattern intro': 63, 'join': 8, 'pattern let': 53, 'fold typed': 10, 'pattern rintro': 12, 'this': 1, 'fold plain': 4} undone {}
+    {'local': 167, 'local ms': 326618, 'no paths': 6, 'block unusable': 4, 'full': 55, 'try pattern let': 84, 'full ms': 739819, 'try join': 17, 'hit join': 5, 'try fold plain': 8, 'hit pattern let': 15, 'try unused have': 14, 'try fold typed': 28, 'hit fold typed': 2, 'try pattern intro': 30, 'hit pattern intro': 11, 'try pattern rintro': 9, 'hit pattern rintro': 3, 'try this': 1, 'hit this': 1, 'hit fold plain': 2, 'try have small': 2}
