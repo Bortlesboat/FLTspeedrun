@@ -45,3 +45,4 @@ OAI/NumberTheory/Beal/WindowProtocol/Main.lean part 0 of 1 finished
 OAI/NumberTheory/Beal/Degree/ExposedDeterminant.lean: loaded in 13s, 20 commands, errors 0
 OAI/NumberTheory/Beal/Degree/ExposedDeterminant.lean memory 2.2 free 12.8 hung 0 at 17s
 OAI/NumberTheory/Beal/Degree/ExposedDeterminant.lean 10/15 commands 227 -> 216 (11) 54s {'header': 11}
+OAI/NumberTheory/Beal/Degree/ExposedDeterminant.lean memory 4.1 free 10.9 hung 0 at 137s
