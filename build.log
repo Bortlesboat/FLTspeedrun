@@ -2845,3 +2845,122 @@ Hint: Omit it from the simp argument list.
   [apply] simp [← this.f.active_const, Calibration.Tree.Frame.row, -Fintype.sum_sum_type]
 
 Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [8981/8983] Built OAI.M264 (130s)
+warning: OAI/M264.lean:29:8: Variable name `a` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _a
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: OAI/M264.lean:29:10: Variable name `i` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _i
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: OAI/M264.lean:177:32: This simp argument is unused:
+  add_mul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Width.Rmat, Width.pack, Module.Basis.equivFun_symm_apply, Width.fold, Finset.sum_add_distrib, mul_comm,
+    Complex.mul_re, Complex.mul_im, mul_add]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: OAI/M264.lean:192:28: This simp argument is unused:
+  ← mul_assoc
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Real.widthRadius, mul_pow, sq_sqrt By.positivity, mul_assoc]
+
+Note: Simp arguments with `←` have the additional effect of removing the other direction from the simp set, even if the simp argument itself is unused. If the hint above does not work, try replacing `←` with `-` to only get that effect and silence this warning.
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: OAI/M264.lean:192:50: This simp argument is unused:
+  sq_sqrt By.positivity
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Real.widthRadius, ← mul_assoc, mul_pow, mul_assoc]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: OAI/M264.lean:136:6: Unused tactic linter: `change
+  «L» < MeasureTheory.MeasureSpace.volume.real (toLin' «M» ⁻¹' WithLp.toLp 2 ⁻¹' r.closedBall 0)` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: OAI/M264.lean:476:0: Definition `Nat.Setup.D_two` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/M264.lean:477:0: Definition `Nat.Setup.D_pos` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/M264.lean:884:0: Definition `Ultrafilter.Series.World.Side.all` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/M264.lean:939:52: Variable name `a` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _a
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: OAI/M264.lean:939:54: Variable name `b` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _b
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: OAI/M264.lean:984:38: Variable name `i` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _i
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: OAI/M264.lean:995:0: Definition `Nat.Setup.Run.Loaded.nonneg` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/M264.lean:1045:38: This simp argument is unused:
+  Fin.ext_iff
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Nat.Setup.deg, Nat.Setup.term, Nat.Setup.slot, Nat.Setup.N, Nat.widthLow.len,
+    P Nat.add_mul_div_left «P».pos, Nat.mod_eq_of_lt eK Fin.isLt, ← Fin.ext_iff, j.isLt.div_eq_of_lt]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: OAI/M264.lean:1046:38: This simp argument is unused:
+  ← Fin.ext_iff
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Nat.Setup.deg, Nat.Setup.term, Nat.Setup.slot, Nat.Setup.N, Nat.widthLow.len,
+    P Nat.add_mul_div_left «P».pos, Fin.ext_iff, Nat.mod_eq_of_lt eK Fin.isLt, j.isLt.div_eq_of_lt]
+
+Note: Simp arguments with `←` have the additional effect of removing the other direction from the simp set, even if the simp argument itself is unused. If the hint above does not work, try replacing `←` with `-` to only get that effect and silence this warning.
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: OAI/M264.lean:1152:0: Definition `Nat.Setup.Run.D_ne` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+info: OAI/M264.lean:1229:2: Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+warning: OAI/M264.lean:1273:0: Definition `Nat.Setup.Run.assigns_digits` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/M264.lean:1279:0: Definition `Nat.Setup.Run.sees_independent` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/M264.lean:1324:0: Definition `Nat.Packet.slicesIso` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/M264.lean:1326:0: Definition `Nat.Packet.slicesProj` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/M264.lean:1328:0: Definition `Nat.Packet.slicesTaps` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/M264.lean:1373:5: Try this: intro _ _
+warning: OAI/M264.lean:1373:5: Try this: intro _ _
+warning: OAI/M264.lean:1373:5: Try this: intro _ _
+warning: OAI/M264.lean:1373:5: Try this: intro _ _
+warning: OAI/M264.lean:1373:5: Try this: intro _ _
+warning: OAI/M264.lean:1373:5: Try this: intro _ _
