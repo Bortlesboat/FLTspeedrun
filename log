@@ -136,3 +136,7 @@ OAI/M96.lean round 3 tokens 16310 -> 16011 (299) errors 8 changed 2 bad 7 lines 
      460 L1.5 theorem _root_.Cone.Sector.Probe.cost_read_id («P» :: <simpa using! X I.defect_mk_tap P.rep 0 s> Type mismatch: After simplification, term   Eq.symm (Cone.Sector.defect_mk_tap I «P».rep 0)  has type   ((«L».tapPort I Y 0).inc «P».rep fun x => id) = «P».defect (Cone.Sector.Probe.tapSeq 0) but is e
 OAI/M226.lean round 3 tokens 16610 -> 16523 (87) errors 0 changed 0 bad 0 lines 0 43s {'ok': 152, 'kept': 22, 'sections dropped': 6, 'types dropped': 8, 'merged': 11, 'from headers': 65, 'new variables': 1, 'shared names': 2, 'lines joined': 6}
 OAI/M226.lean OK saved 87 of 16610 after 4 rounds 218s
+OAI/M96.lean round 4 tokens 16310 -> 16027 (283) errors 0 changed 0 bad 0 lines 0 33s {'kept': 28, 'ok': 233, 'sections dropped': 24, 'types dropped': 10, 'merged': 19, 'from headers': 125, 'new variables': 2, 'shared names': 8, 'lines joined': 18, 'name lost': 1}
+OAI/M96.lean OK saved 283 of 16310 after 5 rounds 245s
+               total        used        free      shared  buff/cache   available
+Mem:              15           0           6           0           8          14
