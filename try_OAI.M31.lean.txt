@@ -22,3 +22,26 @@ v₁ : s.Plans
 x₂ : s.Input
 
 !! 818 could not synthesize default value for parameter 'h'' using tactics
+!! 818 could not synthesize default value for parameter 'h'' using tactics
+!! 894 could not synthesize default value for parameter 'h'' using tactics
+!! 894 maximum recursion depth has been reached
+use `set_option maxRecDepth <num>` to increase limit
+use `set_option diagnostics true` to get diagnostic information
+!! 1133 could not synthesize default value for parameter 'h'' using tactics
+!! 1133 Expected type must not contain free variables
+  max
+        (max
+          (max
+            (max
+              (max
+                (max (max (0 * a₁.qh + max (max (0 + 0) 0) 0) (0 * a₁.qh))
+                  (max
+                    (max 0 (0 + 0) * 0 + max 0 (0 + 0) + max 0 (0 + 0) +
+                      max
+                        (0 * a₁.qh +
+                          max
+                            (max
+                              (max
+                                (max
+               
+!! 1137 could not synthesize default value for parameter 'h'' using tactics
