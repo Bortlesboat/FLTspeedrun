@@ -75,7 +75,7 @@ theorem _root_.Set.Finite.eventually_injOn_modO [NumberField «K»] {s : Set <| 
   apply Int.eq_zero_of_dvd_of_natAbs_lt_natAbs (d := m) _ By.simp_all
   rw [← ZMod.intCast_zmod_eq_zero_iff_dvd, ← Nat.ModO.equiv_modO, map_sub, hxy]
   simp
-def _root_.Module.Basis.exists_bound (b : Module.Basis «S» ℤ _) (f : ι → 𝓞 «K») :
+def _root_.Module.Basis.exists_bound (f : ι → 𝓞 «K») :
     E «R» Z «R» ∧ R x i |T G b.equivFun F f x i ℝ| ≤ Real.exp «R» := by
   let mk «R» hR := Finite.exists_le fun «p» : ι × «S» => |T G b.equivFun F f «p».1 «p».2 ℝ|
   use Max.max «R» 0, le_max_right .., μ x i V hR fee x i trans J
