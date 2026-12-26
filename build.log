@@ -1574,3 +1574,18 @@ Note: This linter can be disabled with `set_option linter.unnecessarySimpa false
 warning: OAI/NumberTheory/Beal/Profile/ProductBinary.lean:874:0: Definition `Segre.roof_nonneg` is a proposition; use `theorem` instead of `def`
 
 Note: This linter can be disabled with `set_option linter.defProp false`
+⚠ [8956/8991] Built OAI.NumberTheory.Transcendence.Tensor.Diagonal.SeparatorConstruction (40s)
+warning: OAI/NumberTheory/Transcendence/Tensor/Diagonal/SeparatorConstruction.lean:635:4: exponent 3074 exceeds the threshold 256, exponentiation operation was not evaluated, use `set_option exponentiation.threshold <num>` to set a new threshold
+⚠ [8957/8991] Built OAI.NumberTheory.Transcendence.Tensor.Diagonal.DiskRouting (60s)
+warning: OAI/NumberTheory/Transcendence/Tensor/Diagonal/DiskRouting.lean:92:28: This simp argument is unused:
+  Fin.val_one'
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [← Equiv.Perm.mul_apply, ← pow_succ', this.pow_apply_eq_pow_apply F Finset.mem_univ a, Nat.ModEq,
+    Fin.add_def]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [8958/8991] Built OAI.NumberTheory.Beal.Profile.Saturation (22s)
+warning: OAI/NumberTheory/Beal/Profile/Saturation.lean:36:0: Definition `Set.IsBand.saturationRadial` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
