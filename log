@@ -139,3 +139,4 @@ OAI/M40.lean searched 118 of 118 commands: 6671 -> 6508 (163) in 2107s gain {'pr
 OAI/M40.lean part 1 of 2 finished
 OAI/M208.lean: loaded in 38s, 216 commands, errors 0
 OAI/M208.lean memory 2.5 free 12.7 hung 0 at 42s
+OAI/M208.lean memory 4.9 free 8.6 hung 0 at 162s
