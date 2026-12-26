@@ -4,3 +4,7 @@ OAI/NumberTheory/Beal/WindowPrice/Recession.lean round 0 tokens 5590 -> 5550 (40
 OAI/NumberTheory/Beal/WindowPrice/Recession.lean OK saved 40 of 5590 after 1 rounds 23s
 OAI/M246.lean round 0 tokens 7922 -> 7819 (103) errors 0 changed 1 bad 1 lines 0 52s {'ok': 25, 'kept': 4, 'sections dropped': 4, 'merged': 14, 'from headers': 8, 'lines joined': 6}
      42 L0 def _root_.ExtendedRiemannHypothesis.ColdPrice.gau :: changed ExtendedRiemannHypothesis.ColdPrice.gaussExact OLD {}A {}B []inst []inst ()H ()a ()p NEW {}B₁ {}A₁ []inst ()H₁ []inst ()a₁ ()p WHY arg 3 ExtendedRiemannHypothesis.ColdPrice arg.1 arg.3 || LEFT [Field.{0} arg.0, ExtendedRiemannHypothesis.ColdPrice arg.0 arg.2, Gauss.Arena arg.0 arg.1 arg.2 arg.3, Cone.PriceAt arg.1 arg.3]
+OAI/NumberTheory/Beal/Cyclic/Bridge.lean round 0 tokens 3994 -> 3994 (0) errors 0 changed 0 bad 0 lines 0 56s {'ok': 1}
+OAI/NumberTheory/Beal/Cyclic/Bridge.lean OK saved 0 of 3994 after 1 rounds 56s
+OAI/M246.lean round 1 tokens 7922 -> 7819 (103) errors 0 changed 1 bad 1 lines 0 47s {'ok': 25, 'kept': 4, 'sections dropped': 4, 'merged': 14, 'from headers': 8, 'lines joined': 6}
+     42 L1 def _root_.ExtendedRiemannHypothesis.ColdPrice.gau :: changed ExtendedRiemannHypothesis.ColdPrice.gaussExact OLD {}A {}B []inst []inst ()H ()a ()p NEW {}B₁ {}A₁ []inst ()H₁ []inst ()a₁ ()p WHY arg 3 ExtendedRiemannHypothesis.ColdPrice arg.1 arg.3 || LEFT [Field.{0} arg.0, ExtendedRiemannHypothesis.ColdPrice arg.0 arg.2, Gauss.Arena arg.0 arg.1 arg.2 arg.3, Cone.PriceAt arg.1 arg.3]
