@@ -17,3 +17,4 @@ lemmas in sight 196 switchable 196 commands 30 15s []
 OAI/NumberTheory/Beal/Sensor/Trajectory.lean SD done 30 of 30 needs 20 with a stand-in 3 {'tests': 287} 30s
 OAI/NumberTheory/Beal/SectorTap/Sweep.lean loaded 17 s 84 commands, errors 0
 lemmas in sight 320 switchable 320 commands 28 18s []
+OAI/NumberTheory/Beal/SectorTap/Sweep.lean SD done 28 of 28 needs 20 with a stand-in 6 {'tests': 343} 419s
