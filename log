@@ -46,3 +46,10 @@ OAI/NumberTheory/Beal/LocalModel/Construction.lean errors 0 names 111 23 s
 OAI/NumberTheory/Beal/SectorTap/Tile.lean errors 0 names 126 22 s
 OAI/M149.lean errors 0 names 185 56 s
 OAI/NumberTheory/Beal/JetBounds/BoundedProbes.lean errors 0 names 78 11 s
+OAI/NumberTheory/Beal/Cyclic/Bridge.lean errors 0 names 168 77 s
+OAI/NumberTheory/Beal/Gauss/Sign.lean errors 0 names 151 35 s
+OAI/NumberTheory/Beal/Degree/ExposedDeterminant.lean errors 0 names 96 22 s
+OAI/NumberTheory/Beal/ScaledModel/ProfileClosure.lean errors 0 names 71 13 s
+FLT/Terms.lean errors 0 names 0 9 s
+OAI/NumberTheory/Beal/JetBounds/Taper.lean errors 0 names 48 20 s
+OAI/NumberTheory/Beal/Rate/Tactic.lean errors 0 names 0 4 s
