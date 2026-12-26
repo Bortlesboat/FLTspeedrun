@@ -874,3 +874,106 @@ Note: This linter can be disabled with `set_option linter.unusedVariables false`
 warning: OAI/M93.lean:2778:0: Definition `Function.Tracks.eq` is a proposition; use `theorem` instead of `def`
 
 Note: This linter can be disabled with `set_option linter.defProp false`
+⚠ [8945/8991] Built OAI.NumberTheory.Transcendence.Tensor.WireGeometry.Crossing (93s)
+warning: OAI/NumberTheory/Transcendence/Tensor/WireGeometry/Crossing.lean:157:24: `Fin.coe_castSucc` has been deprecated: Use `Fin.val_castSucc` instead
+info: OAI/NumberTheory/Transcendence/Tensor/WireGeometry/Crossing.lean:346:18: Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+info: OAI/NumberTheory/Transcendence/Tensor/WireGeometry/Crossing.lean:451:6: Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+info: OAI/NumberTheory/Transcendence/Tensor/WireGeometry/Crossing.lean:457:6: Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+warning: OAI/NumberTheory/Transcendence/Tensor/WireGeometry/Crossing.lean:38:51: This simp argument is unused:
+  ← Flat.bits_log
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [AbsoluteValue.FlexPrice.real, «P».val_wire, Tensor.bits_bool] at this
+
+Note: Simp arguments with `←` have the additional effect of removing the other direction from the simp set, even if the simp argument itself is unused. If the hint above does not work, try replacing `←` with `-` to only get that effect and silence this warning.
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: OAI/NumberTheory/Transcendence/Tensor/WireGeometry/Crossing.lean:38:68: This simp argument is unused:
+  Tensor.bits_bool
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [AbsoluteValue.FlexPrice.real, «P».val_wire, ← Flat.bits_log] at this
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: OAI/NumberTheory/Transcendence/Tensor/WireGeometry/Crossing.lean:341:29: This simp argument is unused:
+  Nat.cast_add
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [neg_add, LaurentPolynomial.T_add, this, pow_add,
+    ← (by
+        rw [sub_mul, mul_left_comm (μ) _, ← LaurentPolynomial.T_add]
+        simp [sub_eq_add_neg, add_comm] :
+        (1 - (μ) : LaurentPolynomial ℤ) * (-1 * LaurentPolynomial.T (-1)) = 1 - LaurentPolynomial.T (-1)),
+    mul_pow]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: OAI/NumberTheory/Transcendence/Tensor/WireGeometry/Crossing.lean:341:43: This simp argument is unused:
+  neg_add
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Nat.cast_add, LaurentPolynomial.T_add, this, pow_add,
+    ← (by
+        rw [sub_mul, mul_left_comm (μ) _, ← LaurentPolynomial.T_add]
+        simp [sub_eq_add_neg, add_comm] :
+        (1 - (μ) : LaurentPolynomial ℤ) * (-1 * LaurentPolynomial.T (-1)) = 1 - LaurentPolynomial.T (-1)),
+    mul_pow]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: OAI/NumberTheory/Transcendence/Tensor/WireGeometry/Crossing.lean:350:48: This simp argument is unused:
+  Int.ofNat_eq_natCast
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Int.forwardKernel]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: OAI/NumberTheory/Transcendence/Tensor/WireGeometry/Crossing.lean:415:20: This simp argument is unused:
+  sub_mul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [ha, hb, Function.fullContractions, Finset.sum_mul, Finset.mul_sum, mul_sub,
+    AddMonoidAlgebra.coeff_sum, Finsupp.finsetSum_apply]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [8946/8991] Built OAI.NumberTheory.Beal.PowerPrice.Zoom (29s)
+info: OAI/NumberTheory/Beal/PowerPrice/Zoom.lean:210:49: Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+warning: OAI/NumberTheory/Beal/PowerPrice/Zoom.lean:93:81: Variable name `v` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _v
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: OAI/NumberTheory/Beal/PowerPrice/Zoom.lean:107:8: This simp argument is unused:
+  add_mul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: OAI/NumberTheory/Beal/PowerPrice/Zoom.lean:223:12: This simp argument is unused:
+  real_inner_self_eq_norm_sq
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [apply_ite Norm.norm, hz, Real.powerPriceRadius, Function.Var.powerPriceExtend, sq, two_mul,
+    Real.exp_add]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
