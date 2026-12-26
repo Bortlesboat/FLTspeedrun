@@ -1,0 +1,7 @@
+pkill: killing pid 868 failed: Operation not permitted
+pkill: killing pid 1284 failed: Operation not permitted
+               total        used        free      shared  buff/cache   available
+Mem:              15           1           1           0          13          14
+Swap:             14           0          14
+kept a copy 0 s
+files changed  56 files changed, 7200 insertions(+), 7917 deletions(-) tokens 549155 -> 543625 5530
