@@ -18,3 +18,6 @@ OAI/NumberTheory/Beal/Jets/WittScale.lean 30/117 commands 4447 -> 4380 (67) 1277
 OAI/NumberTheory/Beal/Jets/WittScale.lean 40/117 commands 4942 -> 4869 (73) 1356s {'proof': 15, 'span': 30, 'header': 16, 'hint simp_all': 7, 'header proof': 5}
 OAI/NumberTheory/Beal/Jets/WittScale.lean memory 4.7 free 8.7 hung 0 at 1358s
 OAI/NumberTheory/Beal/Jets/WittScale.lean 50/117 commands 5305 -> 5228 (77) 1409s {'proof': 17, 'span': 30, 'header': 16, 'hint simp_all': 7, 'header proof': 7}
+OAI/NumberTheory/Beal/Jets/WittScale.lean 60/117 commands 5609 -> 5532 (77) 1448s {'proof': 17, 'span': 30, 'header': 16, 'hint simp_all': 7, 'header proof': 7}
+OAI/NumberTheory/Beal/Jets/WittScale.lean 70/117 commands 5881 -> 5802 (79) 1472s {'proof': 17, 'span': 32, 'header': 16, 'hint simp_all': 7, 'header proof': 7}
+OAI/NumberTheory/Beal/Jets/WittScale.lean memory 4.7 free 8.7 hung 0 at 1478s
