@@ -29,3 +29,6 @@ OAI/M40.lean round 0 errors 1 155s
 OAI/M96.lean round 0 errors 0 121s
 OAI/M208.lean round 0 errors 0 65s
 erTheory/ExtendedRiemannHypothesis/Price/Envelope/Close.lean round 0 errors 0 145s
+OAI/M40.lean round 1 errors 1 152s
+   !! OAI/M40.lean Jobs.Faithful.tally Type mismatch: After simplification, term congrArg (Multiset.count r) (congrFun h (tag r)) has type Multiset.count r ({ toFun := fun s «k» => Multiset.filter (fun x => tag x = «k») s, map_zero' := ⋯ } x (tag r)) = Multiset.count r ({ toFun := fun s «k» => Mult
+    OAI/M40.lean definitions taken back

@@ -110,24 +110,24 @@ abbrev _root_.JointPairs.queryCodec «k» q :=
 variable {c₁}
 def _root_.LE.le.jointPairsRequest (hn : c₁.jointPairsWidth «k» q ≤ «w») x y i :=
     JointPairs.queryCodec .. |>.patch w (JointPairs.queryCodec ..).intoFin (by
-    simp [Codec.jointPairsWidth] : (JointPairs.queryCodec c₁ «k» q).len = _).le.trans hn (i,
-        c₁.jointPairsView x y (c₁.jointPairsPair «k» i).1, c₁.jointPairsView x y
+    simp [Codec.jointPairsWidth] : (JointPairs.queryCodec c₁ «k» q).len = Codec.jointPairsWidth
+        ..).le.trans hn (i, c₁.jointPairsView x y (c₁.jointPairsPair «k» i).1, c₁.jointPairsView x y
         (c₁.jointPairsPair «k» i).2)
 end
 section
 -- Revised for ShortFLT9, adapted from OpenAI.
 open Classical
-structure _root_.Function.RealizationLoom {α : Type} {b} (lab : α → _ → Bool) (wt : α → ℤ) n m
+structure _root_.Function.RealizationLoom {α : Type} {b} (lab : α → Fin b → Bool) (wt : α → ℤ) n m
     where
   le : b ≤ u m
   Word : Type
   [finite : Finite Word]
-  ok : _ → _ → Word → Word → Prop
+  ok : Fin _ → Fin _ → Word → Word → Prop
   bit : Word → Bool
   score : Word → ℤ
   small : Q v V score v natAbs ≤ 1
   row : α → Fin u n → Word
-  col : α → _ → Word
+  col : α → Fin _ → Word
   inj : row.Injective
   valid : ∀ a i j, ok i j G row a i <| col a j
   onto : R «u» v (R i j ok i j F «u» i <| v j) → E a row a = «u» ∧ col a = v
@@ -419,7 +419,7 @@ variable («L» : OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.Loom s₁
 def _root_.OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.Loom.Woven («G» : Map «V») f := X v
     «L».test F G.env f
 def _root_.OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.Loom.Weavable m := ∃ («V» : Type) (_
-  : Finite «V») (f : _) («G» : Map «V»), f.multisetTab = m ∧ «L».Woven «G» f
+  : Finite «V») (f : «V» → «L».R) («G» : Map «V»), f.multisetTab = m ∧ «L».Woven «G» f
 def _root_.OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.Loom.Inputs (x : s₁.Input) (m :
     Multiset «L».R) :=
   (m.filter ν r «L».mark r).map «L».label = Function.multisetTab ν «p» fee «p» F x «p»
@@ -447,7 +447,7 @@ structure _root_.OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.Loom.Neat 
   preconn : G.Preconn
   sparse : G.Sparse M s₁.N s₁.L
 def _root_.OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.Loom.Regular := R x m «L».Valid x m
-  → ∃ («V» : Type) (_ : Finite «V») (f : _) («G» : Map «V»), f.multisetTab = m ∧ «L».Neat
+  → ∃ («V» : Type) (_ : Finite «V») (f : «V» → «L».R) («G» : Map «V»), f.multisetTab = m ∧ «L».Neat
       «G»
   f
 structure _root_.OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.Loom.CutParams where
@@ -877,7 +877,7 @@ theorem _root_.OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.Bus.sum_cost
   simp [Multiset.sum_sum]
   rfl
 structure _root_.OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.Bus.Correct where
-  neat x (t : B₁.Deal x) : ∃ («V» : Type) (_ : Finite «V») (f : «V» → B₁.Record) («G» : _),
+  neat x (t : B₁.Deal x) : ∃ («V» : Type) (_ : Finite «V») (f : «V» → B₁.Record) («G» : Map «V»),
     f.multisetTab = B₁.records t ∧ B₁.loom.Neat «G» f
   extract x (m : Multiset B₁.Record) : B₁.loom.Valid x m → ∃ t : B₁.Deal x, B₁.records t = m
 theorem _root_.OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.Bus.regular : B₁.Correct →
@@ -890,7 +890,7 @@ structure _root_.OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.Bus.Snapsh
     where
   «V» : Type
   [finite : Finite «V»]
-  «G» : _
+  «G» : Map «V»
   f : «V» → B₁.Record
   woven : B₁.loom.Woven «G» f
   inputs : B₁.loom.Inputs x <| Function.multisetTab f
@@ -1530,7 +1530,8 @@ open Classical
 variable {Key Row Job : Type*}
 def _root_.Function.jobsFiber (tag : Row → Key) : Multiset Row →+ Key → Multiset Row where
   toFun s «k» := s.filter (tag · = «k»)
-  map_zero' := by ac_rfl
+  map_zero' := by ext
+                  simp
   map_add' := by intros
                  ext
                  simp
@@ -1547,7 +1548,7 @@ def _root_.Function.Distinct (key : Job → Key) («p» : Finset Job) :=
 variable (State : Job → Type*)
 abbrev _root_.Function.jobsChoices («p» : Finset Job) := (j : «p») → State j.val
 variable {State}
-def _root_.Finset.jobsAggregate (emit : (j : Job) → _ → Multiset Row)
+def _root_.Finset.jobsAggregate (emit : (j : Job) → State j → Multiset Row)
     «p» (c : Function.jobsChoices State «p») := S j emit j.val F c j
 variable (key : Job → Key) (tag : Row → Key) (emit : Q j State j → Multiset Row)
 structure _root_.Jobs.Faithful where
@@ -1731,7 +1732,7 @@ def _root_.Function.Sorted.index q (hq : f.sparseSummary = q) : n.Fin ≃o {a //
   apply a.property
   rw [← hq.congrFun]
   simp only [Function.sparseSummary, Finset.sum_apply]
-  exact Finset.sum_eq_zero Local i ite_eq_right By.grind
+  exact Finset.sum_eq_zero Local i ite_eq_right ν e hn mk i Subtype.ext e.symm
 end
 variable (s : OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale)
 abbrev _root_.OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.recutWidth := s.B 1000
