@@ -3,6 +3,8 @@ accepted commands together, compile the whole file against the old one, take bac
 import collections, json, os, re, sys, threading, time, traceback
 from concurrent.futures import ThreadPoolExecutor
 import golf, gd, comp
+if os.environ.get('GOLF_CLASS') == 'mv': import mv; CLASS = mv.Mv; ROUNDS = 3; BUDGET = (300, 5)
+else: CLASS = gd.Command; ROUNDS = 2; BUDGET = (90, 2.5)
 
 out, d, secs, rel = sys.argv[1], sys.argv[2], float(sys.argv[3]), sys.argv[4]
 dot = rel.replace('/', '.'); new = os.path.join(out, 'new'); work = os.path.join(out, 'work')
@@ -56,10 +58,10 @@ def one(c):
             if b < a: got[c['i']] = list(DONE[text])
         return
     if time.time() - t0 > secs or w.p.poll() is not None or META['busy'].get(text, 0) >= 2: return
-    lim = min(t + max(90, 2.5 * a), t0 + secs + 60); BUSY[c['i']] = text
-    for rnd in range(2):
+    lim = min(t + max(BUDGET[0], BUDGET[1] * a), t0 + secs + 60); BUSY[c['i']] = text
+    for rnd in range(ROUNDS):
         try:
-            cmd = gd.Command(w, c, text, lim); r = cmd.run() if cmd.ok else None
+            cmd = CLASS(w, c, text, lim); r = cmd.run() if cmd.ok else None
         except Exception:
             print('problem', c['i'], c['consts'][:1], traceback.format_exc()[-500:], flush=True); r = None
         if not r: break

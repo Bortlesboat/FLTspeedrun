@@ -30,6 +30,7 @@ def subst(text, mp, zero=()):
         if not m or root(s) not in mp: continue
         if k + 1 < len(ts) and ts[k + 1][3] == ':=' and k and ts[k - 1][3] in ('(', '{', ',', 'with'): continue      # a named argument or a field
         v = mp[root(s)]
+        if v is None and not s[m.end():] and len(s) == m.end(): v = '_'
         if v is None or v == '_' and s[m.end():]: raise No('value of ' + s)
         out.append(text[last:a]); out.append(put(v, s[m.end():], zero)); last = b
     out.append(text[last:]); return ''.join(out)
@@ -250,7 +251,7 @@ class Site:
         bound = {plain(P0[x[0]:x[1]]).split('.')[0] for x in T['ids'] if x[3]}
         for first in (0, 1, 2):
             M = self.values(first)
-            miss = [p for i, p in enumerate(pr[:nh]) if p[1] == 0 and M[p[0]] is None and i not in self.src]        # not given: a function is wanted here
+            miss = [p for i, p in enumerate(pr[:nh]) if p[1] == 0 and M[p[0]] is None and i not in self.src and self.read != 'open' and i >= len(self.u['args'])]        # not given: a function is wanted here
             for hv in (0, 1):
                 try: got = self.version(M, miss, ex, k, hv, bound)
                 except No: got = []
