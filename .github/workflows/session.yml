@@ -2,7 +2,7 @@
 name: Shorter proofs workbench
 on:
   push:
-    branches: ['lab-session']
+    branches: ['lab-session*']
 permissions:
   contents: write
   actions: read
@@ -14,6 +14,10 @@ jobs:
     if: github.repository == 'Bortlesboat/FLTspeedrun'
     runs-on: ubuntu-24.04
     timeout-minutes: 355
+    strategy:
+      fail-fast: false
+      matrix:
+        bench: ['-b', '-c', '-d']
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
       - name: Toolchain
@@ -32,4 +36,4 @@ jobs:
           mkdir -p proof-tokens/.lake && tar -C proof-tokens/.lake -I zstd -xf /mnt/w/oleans/oleans.tar.zst && rm /mnt/w/oleans/oleans.tar.zst
           tail -3 /mnt/w/oleans/build.log
       - name: Workbench
-        run: python3 lab/session.py 5.7
+        run: python3 lab/session.py 5.7 "${{ matrix.bench }}"

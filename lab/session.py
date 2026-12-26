@@ -5,6 +5,8 @@ import os, subprocess, sys, time, signal
 REPO = os.environ["GITHUB_WORKSPACE"]
 END = time.time() + float(sys.argv[1]) * 3600
 WORK, OUT = "/mnt/w/cmd", "/mnt/w/out"
+B = sys.argv[2] if len(sys.argv) > 2 else ""      # name of this workbench
+CMD, RES = "lab-cmd" + B, "lab-out" + B
 
 
 def sh(*a, cwd=REPO, check=False):
@@ -18,7 +20,7 @@ def push_out(msg):
     sh("git", "add", "-A", cwd=OUT)
     sh("git", "commit", "-q", "-m", msg, cwd=OUT)
     for _ in range(4):
-        if subprocess.run(["git", "push", "-q", "-f", "origin", "HEAD:lab-out"], cwd=OUT).returncode == 0:
+        if subprocess.run(["git", "push", "-q", "-f", "origin", "HEAD:" + RES], cwd=OUT).returncode == 0:
             return
         time.sleep(3)
 
@@ -30,8 +32,8 @@ sh("git", "checkout", "--orphan", "outtmp", cwd=OUT); sh("git", "rm", "-rfq", ".
 last = ""
 open(OUT + "/ready", "w").write(time.ctime()); push_out("ready")
 while time.time() < END:
-    sh("git", "fetch", "-q", "origin", "+refs/heads/lab-cmd:refs/remotes/origin/lab-cmd")
-    c = sh("git", "rev-parse", "-q", "--verify", "refs/remotes/origin/lab-cmd")
+    sh("git", "fetch", "-q", "origin", f"+refs/heads/{CMD}:refs/remotes/origin/{CMD}")
+    c = sh("git", "rev-parse", "-q", "--verify", f"refs/remotes/origin/{CMD}")
     if not c or c == last:
         time.sleep(5); continue
     last = c
@@ -45,8 +47,8 @@ while time.time() < END:
         if int(time.time() - t) // 40 > shown:         # something to read while it runs, and stop on request
             shown = int(time.time() - t) // 40
             open(OUT + "/state", "w").write(f"{c} running {time.time()-t:.0f}s"); push_out("running " + c)
-            sh("git", "fetch", "-q", "origin", "+refs/heads/lab-cmd:refs/remotes/origin/lab-cmd")
-            if sh("git", "rev-parse", "refs/remotes/origin/lab-cmd") != c:
+            sh("git", "fetch", "-q", "origin", f"+refs/heads/{CMD}:refs/remotes/origin/{CMD}")
+            if sh("git", "rev-parse", f"refs/remotes/origin/{CMD}") != c:
                 os.killpg(p.pid, signal.SIGKILL)
     try:
         os.killpg(p.pid, signal.SIGKILL)
