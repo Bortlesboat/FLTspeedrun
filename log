@@ -80,3 +80,6 @@ OAI/M203.lean searched 46 of 46 commands: 5709 -> 5650 (59) in 171s gain {'patte
     {'local': 149, 'local ms': 163453, 'block unusable': 10, 'full': 116, 'try unused have': 22, 'no paths': 6, 'full ms': 507768, 'try fold typed': 36, 'try pattern obtain': 41, 'hit pattern obtain': 2, 'try join': 24, 'try pattern let': 78, 'hit pattern let': 12, 'hit join': 3, 'hit fold typed': 2, 'time': 2, 'try fold plain': 6, 'try this': 4}
 OAI/M203.lean merge 0 tokens 6065 -> 6006 (59) errors 0 changed 0 bad 0 other 0 35s
 OAI/M203.lean GD OK saved 59 of 6065 in 207s
+OAI/NumberTheory/Beal/SectorTap/Tile.lean: loaded in 30s, 37 commands, errors 0
+OAI/NumberTheory/Beal/SectorTap/Tile.lean memory 2.2 free 12.9 hung 0 at 34s
+OAI/NumberTheory/Beal/SectorTap/Tile.lean 10/19 commands 881 -> 878 (3) 41s {'pattern let': 14, 'join': 1}
