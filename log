@@ -9,3 +9,5 @@ OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Envelope/Close.lean commands 34
 OAI/M40.lean loaded 37s
 OAI/M40.lean commands 18 places 53 worked 14 in 294s {'occ': 38, 'occ failed': 0, 'sites': 53, 'done': 14}
 OAI/M278.lean loaded 46s
+OAI/M278.lean commands 14 places 41 worked 17 in 264s {'occ': 36, 'occ failed': 0, 'sites': 41, 'done': 17}
+OAI/M176.lean loaded 29s
