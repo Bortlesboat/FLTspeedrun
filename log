@@ -12,3 +12,10 @@ OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Arch.lean merge 0 tokens 21723 
      1342 Application type mismatch: The argument   x has type   Plane but is expected to have type   Finset Plane in the application   Finset.Nonempty.ins x
 OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Arch.lean merge 1 tokens 21723 -> 21511 (212) errors 0 changed 0 bad 0 other 0 35s
 OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Arch.lean GD OK saved 212 of 21723 in 108s
+OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Arch.lean: loaded in 38s, 799 commands, errors 0
+OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Arch.lean known commands 533
+OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Arch.lean 30/556 commands 4225 -> 4169 (56) 39s {'fold plain': 1}
+OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Arch.lean memory 2.2 free 12.9 hung 0 at 141s
+OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Arch.lean 90/556 commands 8529 -> 8408 (121) 42s {'fold plain': 1, 'pattern let': 1, 'join': 2, 'fold typed': 1}
+OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Arch.lean searched 556 of 556 commands: 19901 -> 19730 (171) in 43s gain {'fold plain': 1, 'pattern let': 8, 'join': 3, 'fold typed': 1} undone {}
+    {'local': 104, 'local ms': 13941, 'try fold plain': 2, 'hit fold plain': 1, 'full': 12, 'full ms': 1825, 'try join': 11, 'try unused have': 8, 'hit join': 3, 'try fold typed': 5, 'block unusable': 1, 'try pattern let': 52, 'hit pattern let': 4, 'try have small': 4, 'hit fold typed': 1, 'try pattern obtain': 5, 'no paths': 1}
