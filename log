@@ -29,3 +29,4 @@ OAI/M147.lean 140/167 commands 10872 -> 10780 (92) 258s {'pattern let': 65, 'joi
 OAI/M147.lean 150/167 commands 11022 -> 10930 (92) 258s {'pattern let': 65, 'join': 4, 'by exact': 2, 'fold plain': 12, 'bullet': 5, 'fold typed': 1, 'pattern obtain': 3}
 OAI/M147.lean 160/167 commands 11137 -> 11045 (92) 258s {'pattern let': 65, 'join': 4, 'by exact': 2, 'fold plain': 12, 'bullet': 5, 'fold typed': 1, 'pattern obtain': 3}
 OAI/M147.lean memory 2.7 free 12.2 hung 0 at 306s
+OAI/M147.lean memory 2.9 free 12.0 hung 0 at 426s
