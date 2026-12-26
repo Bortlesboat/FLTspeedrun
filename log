@@ -24,3 +24,9 @@ OAI/NumberTheory/Beal/Jets/WittScale.lean memory 4.7 free 8.7 hung 0 at 1478s
 OAI/NumberTheory/Beal/Jets/WittScale.lean 80/117 commands 6107 -> 6019 (88) 1488s {'proof': 17, 'span': 32, 'header': 23, 'hint simp_all': 7, 'header proof': 9}
 OAI/NumberTheory/Beal/Jets/WittScale.lean 90/117 commands 6305 -> 6214 (91) 1506s {'proof': 17, 'span': 32, 'header': 28, 'hint simp_all': 7, 'header proof': 10}
 OAI/NumberTheory/Beal/Jets/WittScale.lean 100/117 commands 6478 -> 6373 (105) 1516s {'proof': 17, 'span': 32, 'header': 39, 'hint simp_all': 7, 'header proof': 10}
+OAI/NumberTheory/Beal/Jets/WittScale.lean 110/117 commands 6598 -> 6493 (105) 1521s {'proof': 17, 'span': 32, 'header': 42, 'hint simp_all': 7, 'header proof': 10}
+OAI/NumberTheory/Beal/Jets/WittScale.lean searched 117 of 117 commands: 6677 -> 6568 (109) in 1522s gain {'proof': 17, 'span': 32, 'header': 43, 'hint simp_all': 7, 'header proof': 10} undone {'hint simp_all': 1, 'span': 7, 'proof': 1, 'close infer_instance': 1, 'drop step': 1, 'close simp': 2, 'close norm_num': 1}
+    {'local': 36763, 'local ms': 2144988, 'search': 319, 'search ms': 859018, 's closers': 2158, 'span ok': 192, 'span': 50526, 's spans': 545, 'tclose': 6677, 'tclose ms': 646183, 's proofs': 467, 's drop': 105, 'item unusable': 6, 'proof hit': 17, 'span full no': 140, 'full': 30082, 'full ms': 4337377, 's header': 1125, 'undone': 14, 'header unusable': 8}
+OAI/NumberTheory/Beal/Jets/WittScale.lean part 0 of 3 finished
+OAI/M149.lean: loaded in 30s, 12 commands, errors 0
+OAI/M149.lean memory 2.9 free 12.2 hung 0 at 34s
