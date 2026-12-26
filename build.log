@@ -1754,3 +1754,210 @@ Note: This linter can be disabled with `set_option linter.defProp false`
 warning: OAI/NumberTheory/Transcendence/Tensor/Diagonal/DiskBasic.lean:2841:0: Definition `Map.Valid.reached` is a proposition; use `theorem` instead of `def`
 
 Note: This linter can be disabled with `set_option linter.defProp false`
+⚠ [8981/8991] Built OAI.NumberTheory.Transcendence.Tensor.Diagonal.SeparatorConstruction (38s)
+warning: OAI/NumberTheory/Transcendence/Tensor/Diagonal/SeparatorConstruction.lean:635:4: exponent 3074 exceeds the threshold 256, exponentiation operation was not evaluated, use `set_option exponentiation.threshold <num>` to set a new threshold
+✖ [8982/8991] Building OAI.NumberTheory.ExtendedRiemannHypothesis.Price.Envelope.Close (44s)
+trace: .> LEAN_PATH=/home/runner/work/FLTspeedrun/FLTspeedrun/proof-tokens/.lake/packages/Cli/.lake/build/lib/lean:/home/runner/work/FLTspeedrun/FLTspeedrun/proof-tokens/.lake/packages/batteries/.lake/build/lib/lean:/home/runner/work/FLTspeedrun/FLTspeedrun/proof-tokens/.lake/packages/Qq/.lake/build/lib/lean:/home/runner/work/FLTspeedrun/FLTspeedrun/proof-tokens/.lake/packages/aesop/.lake/build/lib/lean:/home/runner/work/FLTspeedrun/FLTspeedrun/proof-tokens/.lake/packages/proofwidgets/.lake/build/lib/lean:/home/runner/work/FLTspeedrun/FLTspeedrun/proof-tokens/.lake/packages/importGraph/.lake/build/lib/lean:/home/runner/work/FLTspeedrun/FLTspeedrun/proof-tokens/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/home/runner/work/FLTspeedrun/FLTspeedrun/proof-tokens/.lake/packages/plausible/.lake/build/lib/lean:/home/runner/work/FLTspeedrun/FLTspeedrun/proof-tokens/.lake/packages/mathlib/.lake/build/lib/lean:/home/runner/work/FLTspeedrun/FLTspeedrun/proof-tokens/.lake/build/lib/lean /home/runner/.elan/toolchains/leanprover--lean4---v4.34.1/bin/lean /home/runner/work/FLTspeedrun/FLTspeedrun/proof-tokens/OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Envelope/Close.lean -o /home/runner/work/FLTspeedrun/FLTspeedrun/proof-tokens/.lake/build/lib/lean/OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Envelope/Close.olean -i /home/runner/work/FLTspeedrun/FLTspeedrun/proof-tokens/.lake/build/lib/lean/OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Envelope/Close.ilean -c /home/runner/work/FLTspeedrun/FLTspeedrun/proof-tokens/.lake/build/ir/OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Envelope/Close.c --setup /home/runner/work/FLTspeedrun/FLTspeedrun/proof-tokens/.lake/build/ir/OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Envelope/Close.setup.json --json
+info: OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Envelope/Close.lean:57:0: Error in Linarith.normalizeDenominatorsLHS: Expr.rewrite may not produce subgoals.
+warning: OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Envelope/Close.lean:75:4: Unused tactic linter: `push_cast` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+error: OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Envelope/Close.lean:96:10: Invalid argument name `K` for function `Layout.ProfileBound`
+
+Hint: Perhaps you meant one of the following parameter names:
+  • `κ`: «̵K̵»̵κ̲
+  • `S'`: «̵K̵»̵S̲'̲
+  • `L`: «̵K̵»̵L̲
+  • `T`: «̵K̵»̵T̲
+  • `p`: «̵K̵»̵p̲
+error: OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Envelope/Close.lean:101:2: Unknown constant `Plane.Mask`
+error: OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Envelope/Close.lean:117:12: Unknown constant `Plane.Mask`
+error: OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Envelope/Close.lean:124:8: Tactic `introN` failed: There are no additional binders or `let` bindings in the goal to introduce
+
+case dec
+S : Type
+q : Finset Plane → ℝ
+s : Finset Plane
+inst✝ : FiniteNE «S»
+h : Function.Pays «S» q
+z : Plane
+hs : s.Nonempty
+hm✝ : ∀ v ∈ s, ‖v‖ ≤ ‖z‖
+cost : Finset Plane → ℝ := fun s => q s - s.flatWidth * bits «S»
+s✝ t✝ : Finset Plane
+a b c : Plane
+step : s✝.Step t✝ a b c
+pos : 0 ≤ perim3 a b c
+ε : ℝ
+he : 0 < ε
+n k m : ℕ
+hn : 0 < n
+hm : 0 < m
+hp : perim3 a b c * bits («k».Terms m) ≤ (perim3 a b c * bits «S» + ε) * ↑n
+e : (Fin n → «S») ≃ «k».codeVec m
+this : NeZero m := { out := LT.lt.ne' hm }
+msk : sorry := sorry
+⊢ cost t✝ ≤ cost s✝ + ε
+warning: OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Envelope/Close.lean:374:0: Definition `Flat.Cap.bits_mul` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+error: OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Envelope/Close.lean:381:13: Invalid field `Fin`: The environment does not contain `Real.Fin`, so it is not possible to project the field `Fin` from an expression
+  n
+of type `ℝ`
+error: OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Envelope/Close.lean:387:2: stuck at solving universe constraint
+  ?u.63 + 1 =?= max 1 ?u.24
+while trying to unify
+  Type ?u.63 : Type (?u.63 + 1)
+with
+  Sort (max 1 ?u.24) : Type (max 1 ?u.24)
+error: OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Envelope/Close.lean:387:2: stuck at solving universe constraint
+  ?u.62 + 1 =?= max 1 ?u.24
+while trying to unify
+  Type ?u.62 : Type (?u.62 + 1)
+with
+  Sort (max 1 ?u.24) : Type (max 1 ?u.24)
+error: OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Envelope/Close.lean:387:2: stuck at solving universe constraint
+  max 1 ?u.24 =?= ?u.58 + 1
+while trying to unify
+  Sort (max 1 ?u.24) : Type (max 1 ?u.24)
+with
+  Type ?u.58 : Type (?u.58 + 1)
+error: OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Envelope/Close.lean:379:84: stuck at solving universe constraint
+  ?u.63 + 1 =?= max 1 ?u.24
+while trying to unify
+  Type ?u.63 : Type (?u.63 + 1)
+with
+  Sort (max 1 ?u.24) : Type (max 1 ?u.24)
+error: OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Envelope/Close.lean:379:84: stuck at solving universe constraint
+  ?u.62 + 1 =?= max 1 ?u.24
+while trying to unify
+  Type ?u.62 : Type (?u.62 + 1)
+with
+  Sort (max 1 ?u.24) : Type (max 1 ?u.24)
+error: OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Envelope/Close.lean:379:84: stuck at solving universe constraint
+  max 1 ?u.24 =?= ?u.58 + 1
+while trying to unify
+  Sort (max 1 ?u.24) : Type (max 1 ?u.24)
+with
+  Type ?u.58 : Type (?u.58 + 1)
+warning: OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Envelope/Close.lean:585:0: Definition `Function.OrbitCone.le` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Envelope/Close.lean:618:0: Definition `Eq.orbitConeStep` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Envelope/Close.lean:705:0: Definition `Function.OrbitCone.extract` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Envelope/Close.lean:771:0: Definition `AbsoluteValue.FlexPrice.rate_map` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Envelope/Close.lean:774:0: Definition `AbsoluteValue.FlexPrice.rate_map_mul` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Envelope/Close.lean:778:0: Definition `AbsoluteValue.FlexPrice.rate_pull` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Envelope/Close.lean:798:4: try 'simp' instead of 'simpa'
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+warning: OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Envelope/Close.lean:815:0: Definition `Layout.q_upper` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Envelope/Close.lean:884:22: Variable name `x` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _x
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Envelope/Close.lean:885:0: Definition `AbsoluteValue.logSup_le` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+error: OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Envelope/Close.lean:1822:22: Invalid argument name `ι` for function `Schanuel.Cube.Batch.cubeAnchor`
+
+Hint: Perhaps you meant one of the following parameter names:
+  • `E'`: ι̵E̲'̲
+  • `r`: ι̵r̲
+error: OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Envelope/Close.lean:1585:13: unsolved goals
+case h.refine_4
+S K : Type
+inst✝² : Field «K»
+inst✝¹ : Fintype «S»
+c : Schanuel.Cube.Challenge «K» «S»
+inst✝ : Nonempty «S»
+w✝ : ℝ
+r : Schanuel.Cube.Batch
+ok : c.Ready w✝ r
+t : ℕ
+b : Schanuel.Cube.Batch := t.batchOf
+ex :
+  ∀ (q : TensorPrice.Price «K» (Schanuel.Cube.Batch.Sites «S» r b)),
+    ↑q (Schanuel.Cube.Batch.cubeScaffold «K» «S» r b).obj =
+      ↑(Schanuel.Cube.Batch.cubeJ «S» r b) * (↑r.side * ∑ c, q.width (Schanuel.Cube.Batch.Cell.cubeSpan b c))
+tr : ↑(#(Nat.cubeGrid «S» (r.cubeN b))) = ↑(r.cubeN b) * ↑(Schanuel.Cube.Batch.cubeJ «S» r b)
+B' : Type
+f : (c.outline r).B → B'
+p : TensorPrice.Price «K» B'
+⊢ ∃ q',
+    q'.pull Sum.inl = «p» ∧
+      let q := q'.pull (Sum.map f id);
+      ↑q (Schanuel.Cube.Batch.device «K» «S» r b).scaffold.obj ≤
+          ↑(c.outline r).C * ↑(Schanuel.Cube.Batch.device «K» «S» r b).J * «p».width f ∧
+        ∀ (i : (Schanuel.Cube.Batch.device «K» «S» r b).Tile) («W» : TensorPrice.Obj «K» «S»),
+          ↑q (((Schanuel.Cube.Batch.device «K» «S» r b).place i) «W») = 0
+warning: OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Envelope/Close.lean:1642:8: This simp argument is unused:
+  Fintype.card_fun
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Schanuel.Cube.Batch.cubeBudget, mul_assoc]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Envelope/Close.lean:1987:0: Definition `Function.Price.Tower.grows_project` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+⚠ [8985/8991] Built OAI.NumberTheory.Transcendence.Tensor.Diagonal.DiskRouting (56s)
+warning: OAI/NumberTheory/Transcendence/Tensor/Diagonal/DiskRouting.lean:92:28: This simp argument is unused:
+  Fin.val_one'
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [← Equiv.Perm.mul_apply, ← pow_succ', this.pow_apply_eq_pow_apply F Finset.mem_univ a, Nat.ModEq,
+    Fin.add_def]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [8986/8991] Built OAI.M41 (62s)
+warning: OAI/M41.lean:557:2: try 'simp' instead of 'simpa'
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+warning: OAI/M41.lean:777:75: Variable name `n` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _n
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: OAI/M41.lean:777:0: Definition `Nat.tendsto_div_const` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/M41.lean:956:10: This simp argument is unused:
+  nsmul_eq_mul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [m]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: OAI/M41.lean:1163:65: This simp argument is unused:
+  and_assoc
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [q, ok, Patch.Space.Strand.Ok, Patch.send_inj.eq_iff, and_comm, and_left_comm, eq_comm]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: OAI/M41.lean:1165:67: This simp argument is unused:
+  this
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [c, cost, Finset.sum_insert hi, Nat.Edge.inc, Nat.patchHit]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: OAI/M41.lean:1353:15: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`

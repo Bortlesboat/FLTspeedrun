@@ -35,3 +35,97 @@ files changed  55 files changed, 7198 insertions(+), 7914 deletions(-) tokens 52
 40s hu : ∀ᶠ (i : «Z».I) in ↑«Z».u, («Z».lab i).av («u» i) = Real.exp (-(s / «Z».b i))
 40s X : «Z».ι → Type
 42s ⚠ [8980/8991] Built OAI.NumberTheory.Transcendence.Tensor.Diagonal.DiskBasic (38s)
+81s ⚠ [8981/8991] Built OAI.NumberTheory.Transcendence.Tensor.Diagonal.SeparatorConstruction (38s)
+86s ✖ [8982/8991] Building OAI.NumberTheory.ExtendedRiemannHypothesis.Price.Envelope.Close (44s)
+86s error: OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Envelope/Close.lean:96:10: Invalid argument name `K` for function `Layout.ProfileBound`
+86s 
+86s Hint: Perhaps you meant one of the following parameter names:
+86s   • `κ`: «̵K̵»̵κ̲
+86s   • `S'`: «̵K̵»̵S̲'̲
+86s   • `L`: «̵K̵»̵L̲
+86s   • `T`: «̵K̵»̵T̲
+86s   • `p`: «̵K̵»̵p̲
+86s error: OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Envelope/Close.lean:101:2: Unknown constant `Plane.Mask`
+86s error: OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Envelope/Close.lean:117:12: Unknown constant `Plane.Mask`
+86s error: OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Envelope/Close.lean:124:8: Tactic `introN` failed: There are no additional binders or `let` bindings in the goal to introduce
+86s 
+86s case dec
+86s S : Type
+86s q : Finset Plane → ℝ
+86s s : Finset Plane
+86s inst✝ : FiniteNE «S»
+86s h : Function.Pays «S» q
+86s z : Plane
+86s hs : s.Nonempty
+86s hm✝ : ∀ v ∈ s, ‖v‖ ≤ ‖z‖
+86s cost : Finset Plane → ℝ := fun s => q s - s.flatWidth * bits «S»
+86s s✝ t✝ : Finset Plane
+86s a b c : Plane
+86s error: OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Envelope/Close.lean:381:13: Invalid field `Fin`: The environment does not contain `Real.Fin`, so it is not possible to project the field `Fin` from an expression
+86s   n
+86s of type `ℝ`
+86s error: OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Envelope/Close.lean:387:2: stuck at solving universe constraint
+86s   ?u.63 + 1 =?= max 1 ?u.24
+86s while trying to unify
+86s   Type ?u.63 : Type (?u.63 + 1)
+86s with
+86s   Sort (max 1 ?u.24) : Type (max 1 ?u.24)
+86s error: OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Envelope/Close.lean:387:2: stuck at solving universe constraint
+86s   ?u.62 + 1 =?= max 1 ?u.24
+86s while trying to unify
+86s   Type ?u.62 : Type (?u.62 + 1)
+86s with
+86s   Sort (max 1 ?u.24) : Type (max 1 ?u.24)
+86s error: OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Envelope/Close.lean:387:2: stuck at solving universe constraint
+86s   max 1 ?u.24 =?= ?u.58 + 1
+86s while trying to unify
+86s   Sort (max 1 ?u.24) : Type (max 1 ?u.24)
+86s with
+86s   Type ?u.58 : Type (?u.58 + 1)
+86s error: OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Envelope/Close.lean:379:84: stuck at solving universe constraint
+86s   ?u.63 + 1 =?= max 1 ?u.24
+86s while trying to unify
+86s   Type ?u.63 : Type (?u.63 + 1)
+86s with
+86s   Sort (max 1 ?u.24) : Type (max 1 ?u.24)
+86s error: OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Envelope/Close.lean:379:84: stuck at solving universe constraint
+86s   ?u.62 + 1 =?= max 1 ?u.24
+86s while trying to unify
+86s   Type ?u.62 : Type (?u.62 + 1)
+86s with
+86s   Sort (max 1 ?u.24) : Type (max 1 ?u.24)
+86s error: OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Envelope/Close.lean:379:84: stuck at solving universe constraint
+86s   max 1 ?u.24 =?= ?u.58 + 1
+86s while trying to unify
+86s   Sort (max 1 ?u.24) : Type (max 1 ?u.24)
+86s with
+86s   Type ?u.58 : Type (?u.58 + 1)
+86s warning: OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Envelope/Close.lean:585:0: Definition `Function.OrbitCone.le` is a proposition; use `theorem` instead of `def`
+86s 
+86s Note: This linter can be disabled with `set_option linter.defProp false`
+86s warning: OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Envelope/Close.lean:618:0: Definition `Eq.orbitConeStep` is a proposition; use `theorem` instead of `def`
+86s 
+86s Note: This linter can be disabled with `set_option linter.defProp false`
+86s warning: OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Envelope/Close.lean:705:0: Definition `Function.OrbitCone.extract` is a proposition; use `theorem` instead of `def`
+86s 
+86s error: OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Envelope/Close.lean:1822:22: Invalid argument name `ι` for function `Schanuel.Cube.Batch.cubeAnchor`
+86s 
+86s Hint: Perhaps you meant one of the following parameter names:
+86s   • `E'`: ι̵E̲'̲
+86s   • `r`: ι̵r̲
+86s error: OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Envelope/Close.lean:1585:13: unsolved goals
+86s case h.refine_4
+86s S K : Type
+86s inst✝² : Field «K»
+86s inst✝¹ : Fintype «S»
+86s c : Schanuel.Cube.Challenge «K» «S»
+86s inst✝ : Nonempty «S»
+86s w✝ : ℝ
+86s r : Schanuel.Cube.Batch
+86s ok : c.Ready w✝ r
+86s t : ℕ
+86s b : Schanuel.Cube.Batch := t.batchOf
+86s ex :
+86s   ∀ (q : TensorPrice.Price «K» (Schanuel.Cube.Batch.Sites «S» r b)),
+98s ⚠ [8985/8991] Built OAI.NumberTheory.Transcendence.Tensor.Diagonal.DiskRouting (56s)
+105s ⚠ [8986/8991] Built OAI.M41 (62s)
