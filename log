@@ -53,3 +53,6 @@ OAI/NumberTheory/Beal/SpectralBound/Inequality.lean memory 5.7 free 9.1 hung 0 a
 OAI/NumberTheory/Beal/SpectralBound/Inequality.lean memory 5.8 free 9.1 hung 0 at 5462s
 OAI/NumberTheory/Beal/SpectralBound/Inequality.lean memory 5.8 free 9.1 hung 0 at 5582s
 OAI/NumberTheory/Beal/SpectralBound/Inequality.lean memory 5.8 free 9.1 hung 0 at 5702s
+OAI/NumberTheory/Beal/SpectralBound/Inequality.lean searched 27 of 27 commands: 6870 -> 6654 (216) in 5819s gain {'hint simpa': 1, 'span': 165, 'proof': 15, 'close simp_all': 3, 'drop step': 9, 'hint grind': 3, 'hint exact': 1, 'header': 8, 'close norm_cast': 1, 'close grind': 10} undone {'span': 5}
+    {'local': 122329, 'local ms': 18538313, 'search': 941, 'search ms': 3895910, 's closers': 8508, 'span ok': 491, 'span': 81319, 's spans': 2882, 'tclose': 14399, 'tclose ms': 3986186, 's proofs': 2342, 's drop': 625, 'item unusable': 12, 'span full no': 349, 'proof hit': 11, 'time': 48, 'stuck': 2, 'full': 6787, 'full ms': 1786230, 's header': 361, 'search hit': 1, 'undone': 5}
+OAI/NumberTheory/Beal/SpectralBound/Inequality.lean part 0 of 1 finished
