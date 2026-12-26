@@ -1,1 +1,319 @@
-Uses.lean:16:108: error: unexpected identifier; expected '}'
+RATES OAI.M147 PrimeEstimate.Result.spectralBoundBound ≤
+   GOAL -c * √x  ≤  -g.r 2
+   HINT g.r (-1) ≤ c
+   HINT g.r 24000 ≤ √x
+RATES OAI.M147 PrimeEstimate.Result.spectralBoundBound ≤
+   GOAL g.r (-10000000000)  ≤  g.r (-1000000)
+RATES OAI.M147 PrimeEstimate.Result.spectralBoundBound <
+   GOAL g.r 1  <  g.r 48000
+RATES OAI.M147 PrimeEstimate.Result.spectralBoundBound <
+   GOAL OAI.NumberTheory.Beal.Rate.Ladder.Fits.cast 0  <  OAI.NumberTheory.Beal.Rate.Ladder.Fits.cast q
+   HINT ↑(g.n 10000000) ≤ ↑q
+RATES OAI.M147 PrimeEstimate.Result.spectralBoundBound ≤
+   GOAL 4 * («S».d x + z.U)  ≤  «S».top
+   HINT 0 ≤ «S».d x
+   HINT «S».d x ≤ g.r 12000
+   HINT z.U ≤ g.r 1
+   HINT «S».top ≤ g.r 200000
+   HINT g.r 200000 ≤ «S».top
+RATES OAI.M147 PrimeEstimate.Result.spectralBoundBound ≤
+   GOAL «S».d x + z.U  ≤  g.r 500000
+   HINT 0 ≤ «S».d x
+   HINT «S».d x ≤ g.r 12000
+   HINT z.U ≤ g.r 1
+RATES OAI.M147 PrimeEstimate.Result.spectralBoundBound ≤
+   GOAL z.low  ≤  «S».top
+   HINT z.low ≤ g.r 1
+   HINT g.r (-1) ≤ z.low
+   HINT «S».top ≤ g.r 200000
+   HINT g.r 200000 ≤ «S».top
+RATES OAI.M147 PrimeEstimate.Result.spectralBoundBound ≤
+   GOAL 2 / s₁.band.lo  ≤  «S».top
+   HINT 2 / s₁.band.lo ≤ g.r 1
+   HINT «S».top ≤ g.r 200000
+   HINT g.r 200000 ≤ «S».top
+RATES OAI.M147 PrimeEstimate.Result.spectralBoundBound ≤
+   GOAL r.r (-500)  ≤  1
+RATES OAI.M147 PrimeEstimate.Result.spectralBoundBound ≤
+   GOAL g.r (-10000000)  ≤  r.r (-500)
+   HINT g.r (-1) ≤ ε
+   HINT ε ≤ 1
+RATES OAI.M147 PrimeEstimate.Result.spectralBoundBound ≤
+   GOAL g.r (-10000000) + ↑(Module.finrank ℚ K₂) * 2 * ((«S».P.angle.leaf s₁.band).width - 2 * s₁.band.width) * («S».width + this)  ≤  r.r (-500)
+   HINT ↑(Module.finrank ℚ K₂) ≤ ↑(g.n 1)
+   HINT 0 ≤ («S».P.angle.leaf s₁.band).width - 2 * s₁.band.width
+   HINT («S».P.angle.leaf s₁.band).width - 2 * s₁.band.width ≤ 6 * «S».P.angle.η / s₁.band.lo
+   HINT «S».P.angle.η ≤ g.r (-1000000000)
+   HINT g.r (-1000000000) ≤ «S».P.angle.η
+   HINT g.r (-1) ≤ s₁.band.lo
+   HINT s₁.band.lo ≤ g.r 1
+   HINT «S».width ≤ g.r 510000
+   HINT ABC.logRootDiscriminant K₂ ≤ g.r 1
+   HINT s₁.band.spectralTheta ≤ g.r 1
+   HINT g.r (-1) ≤ ε
+   HINT ε ≤ 1
+RATES OAI.M147 PrimeEstimate.Result.spectralBoundBound ≤
+   GOAL «S».margin g * z.low - z.low / «S».top * (z.change v + r.r (-500))  ≤  r.r (-500)
+   HINT 0 ≤ «S».margin g
+   HINT «S».P.angle.η ≤ g.r (-1000000000)
+   HINT g.r (-1000000000) ≤ «S».P.angle.η
+   HINT ↑(Fintype.card s₁.m.calibrationLetter) ≤ ↑(g.n 1)
+   HINT 0 ≤ «S».h
+   HINT «S».h ≤ g.r 12000
+   HINT ↑(Module.finrank ℚ K₂) ≤ ↑(g.n 1)
+   HINT «S».top ≤ g.r 200000
+   HINT g.r 200000 ≤ «S».top
+   HINT «S».margin g ≤ g.r (-150000)
+   HINT z.low ≤ g.r 1
+   HINT g.r (-1) ≤ z.low
+   HINT |z.change v| ≤ g.r 1
+   HINT g.r (-1) ≤ ε
+   HINT ε ≤ 1
+RATES OAI.M147 PrimeEstimate.Result.spectralBoundBound ≤
+   GOAL g.r 48000  ≤  g.r 71000
+RATES OAI.M147 PrimeEstimate.Result.spectralBoundBound ≤
+   GOAL 4 * s₁.band.width * g.r (-1000000) * «S».h + «S».margin g * (2 / s₁.band.lo * ∑ «p» ∈ (g.r 48000).echoPrimes (g.r 71000), Real.log ↑↑«p» / ↑↑«p»)  ≤  r.r (-500)
+   HINT g.r (-1) ≤ s₁.band.width
+   HINT s₁.band.width ≤ g.r 1
+   HINT «S».h ≤ g.r 12000
+   HINT 0 ≤ «S».margin g
+   HINT «S».P.angle.η ≤ g.r (-1000000000)
+   HINT g.r (-1000000000) ≤ «S».P.angle.η
+   HINT ↑(Fintype.card s₁.m.calibrationLetter) ≤ ↑(g.n 1)
+   HINT 0 ≤ «S».h
+   HINT ↑(Module.finrank ℚ K₂) ≤ ↑(g.n 1)
+   HINT «S».top ≤ g.r 200000
+   HINT g.r 200000 ≤ «S».top
+   HINT «S».margin g ≤ g.r (-150000)
+   HINT 2 / s₁.band.lo ≤ g.r 1
+   HINT g.r (-1) ≤ s₁.band.lo
+   HINT s₁.band.lo ≤ g.r 1
+   HINT ∑ «p» ∈ (g.r 48000).echoPrimes (g.r 71000), Real.log ↑↑«p» / ↑↑«p» ≤ g.r 71000 - g.r 48000 + g.r (-1000000)
+   HINT g.r (-1) ≤ ε
+   HINT ε ≤ 1
+RATES OAI.M147 PrimeEstimate.Result.spectralBoundBound ≤
+   GOAL g.r 48000  ≤  g.r 49000 - Real.log s₁.band.hi
+   HINT Real.log s₁.band.hi ≤ g.r 1
+RATES OAI.M147 PrimeEstimate.Result.spectralBoundBound ≤
+   GOAL g.r 70000 + g.r 1 + g.r 1  ≤  g.r 71000
+RATES OAI.M147 Spectral.Input.eventually_old_fee ≤
+   GOAL g.r 2  ≤  g.r 49000
+RATES OAI.M147 Spectral.Input.eventually_old_fee ≤
+   GOAL «S».h * (↑(Fintype.card s₁.m.calibrationLetter) * (2 * (3 / Real.exp (g.r 49000)) * max 0 (g.r 510000 + (ABC.logRootDiscriminant K₂ / 2 + s₁.band.spectralTheta + ε))))  ≤  g.r (-10000000)
+   HINT «S».h ≤ g.r 12000
+   HINT ↑(Fintype.card s₁.m.calibrationLetter) ≤ ↑(g.n 1)
+   HINT g.r 10000000000 ≤ Real.exp (g.r 49000)
+   HINT ABC.logRootDiscriminant K₂ ≤ g.r 1
+   HINT s₁.band.spectralTheta ≤ g.r 1
+   HINT ε ≤ 1
+RATES OAI.M264 WindowPrice.System.of_saturated ≤
+   GOAL g.r (-1000000000)  ≤  1 / 10
+RATES OAI.M264 WindowPrice.System.widthGood ≤
+   GOAL 2 * ↑(Module.finrank ℚ ι) * «w» * g.r (-2000000)  ≤  g.r (-10000)
+   HINT 2 * ↑(Module.finrank ℚ ι) * «w» ≤ g.r 600000
+RATES OAI.M264 WindowPrice.System.widthGood ≤
+   GOAL 2 * ↑(Module.finrank ℚ ι) * ((«P».leaf 0).width + ↑n * Real.log ↑D₁)  ≤  g.r 600000
+   HINT ↑(Module.finrank ℚ ι) ≤ g.r 1
+   HINT («P».leaf 0).width ≤ g.r 10
+   HINT ↑n ≤ ↑(g.n 510000)
+   HINT Real.log ↑D₁ ≤ g.r 1
+RATES OAI.M264 WindowPrice.System.widthGood ≤
+   GOAL t  ≤  g.r 500000
+   HINT 0 ≤ t
+   HINT t ≤ g.r 12000
+RATES OAI.M264 WindowPrice.System.widthGood ≤
+   GOAL H * (22 * «P».angle.η + 4 * «P».angle.η * (2 * ↑n) + 2 / √(2 * ↑n))  ≤  g.r (-2000000)
+   HINT H ≤ g.r 500000
+   HINT «P».angle.η ≤ g.r (-1000000000)
+   HINT g.r (-1000000000) ≤ «P».angle.η
+   HINT g.r 9000000 ≤ 2 * ↑n
+   HINT 2 * ↑n ≤ g.r 200000000
+   HINT g.r 4500000 ≤ √(2 * ↑n)
+RATES OAI.M264 WindowPrice.System.widthGood ≤
+   GOAL g.r 9000000  ≤  2 * ↑«P».S.d
+   HINT ↑«P».q ≤ 2 * ↑«P».S.d
+   HINT ↑(g.n 10000000) ≤ ↑«P».q
+RATES OAI.M264 WindowPrice.System.widthGood ≤
+   GOAL 2 * ↑«P».S.d  ≤  g.r 200000000
+   HINT 2 * ↑«P».S.d ≤ ↑«P».q
+   HINT ↑«P».q ≤ ↑(g.n 100000000)
+RATES OAI.M264 WindowPrice.System.widthGood ≤
+   GOAL g.r 9000000  ≤  2 * (↑(«P».L.m i) * ↑«P».q)
+   HINT ↑1 ≤ ↑(«P».L.m i)
+   HINT ↑(g.n 10000000) ≤ ↑«P».q
+RATES OAI.M264 WindowPrice.System.widthGood ≤
+   GOAL 2 * (↑(«P».L.m i) * ↑«P».q)  ≤  g.r 200000000
+   HINT ↑(«P».L.m i) ≤ ↑(g.n 1)
+   HINT ↑«P».q ≤ ↑(g.n 100000000)
+RATES OAI.M264 WindowPrice.System.widthGood ≤
+   GOAL 2 * ↑(Module.finrank ℚ ι) * Real.log ↑D₁  ≤  g.r 600000
+   HINT ↑(Module.finrank ℚ ι) ≤ g.r 1
+   HINT Real.log ↑D₁ ≤ g.r 1
+RATES OAI.M264 LT.lt.exists_setup ≤
+   GOAL g.r 1  ≤  g.r 10
+RATES OAI.M264 LT.lt.exists_setup ≤
+   GOAL 1  ≤  g.r 100000000
+RATES OAI.M264 LT.lt.exists_setup ≤
+   GOAL OAI.NumberTheory.Beal.Rate.Ladder.Fits.cast «P».q  ≤  g.r 100000000
+   HINT ↑«P».q ≤ ↑(g.n 100000000)
+RATES OAI.M264 LT.lt.exists_setup ≤
+   GOAL g.r 1  ≤  g.r 100000000
+RATES OAI.M264 LT.lt.exists_setup ≤
+   GOAL g.r 2  ≤  g.r 10
+RATES OAI.M274 Calibration.sweepUpper ≤
+   GOAL 3 * (2 * g.r 70000)  ≤  g.r 490000
+RATES OAI.M274 Calibration.sweepUpper ≤
+   GOAL g.r 10 + 1  ≤  g.r 11
+RATES OAI.M274 Calibration.sweepUpper ≤
+   GOAL g.r 11  ≤  g.r 510001
+RATES OAI.M274 Calibration.sweepUpper ≤
+   GOAL 2 * g.r 510000  ≤  g.r 510001
+RATES OAI.M274 Calibration.sweepUpper ≤
+   GOAL -g.r 11 / 4  ≤  -g.r 2
+RATES OAI.M274 Calibration.sweepUpper ≤
+   GOAL g.r (-9000000) * (↑(Module.finrank ℚ «K») * g.r 600000) + (g.r 6000 + g.r (-9000000)) * g.r 11 ^ 2 + ↑(Fintype.card «J») * (6 * s.P.angle.η * (s.top - s.base)) + g.r 11 * g.r 12000 * g.r 510001 * Real.exp localVal / (s.P.angle.η ^ 2 / 100)  ≤  g.r 7500
+   HINT ↑(Module.finrank ℚ «K») ≤ g.r 1
+   HINT ↑(Fintype.card «J») ≤ ↑(g.n 12000)
+   HINT s.P.angle.η ≤ g.r (-1000000000)
+   HINT g.r (-1000000000) ≤ s.P.angle.η
+   HINT s.top ≤ g.r 200000
+   HINT g.r 200000 ≤ s.top
+   HINT 0 ≤ s.base
+   HINT s.base ≤ g.r 12000
+   HINT Real.exp localVal ≤ g.r (-10000000000)
+   HINT 0 ≤ Real.exp localVal
+RATES OAI.M274 FinPlace.ScaledModel.SweepPack.tags_valid ≤
+   GOAL 4 * g.r 12000  ≤  s.top
+   HINT s.top ≤ g.r 200000
+   HINT g.r 200000 ≤ s.top
+RATES OAI.M278 Spectral.Input.Run.Valid.data_valid ≤
+   GOAL -g₁.r 70000  ≤  (g₁.r 10000 - ↑(tag j)) * g₁.r 50000 + Real.log s.band.lo
+   HINT ↑(tag j) ≤ ↑(g₁.n 10000)
+   HINT |Real.log s.band.lo| ≤ g₁.r 1
+RATES OAI.M278 Spectral.Input.Run.Valid.data_valid ≤
+   GOAL s.band.len  ≤  g₁.r 50000
+   HINT s.band.len ≤ g₁.r 1
+RATES OAI.M278 Spectral.Input.Run.Valid.data_valid ≤
+   GOAL 0  ≤  x.f.len σ i - 2 * (r.fam.leaf (g₁.n 500000)).width + 2 * (r.fam.leaf (g₁.n 500000)).width
+   HINT |x.f.len σ i - 2 * (r.fam.leaf (g₁.n 500000)).width| ≤ ↑l * g₁.r 1
+   HINT ↑l ≤ ↑(g₁.n 10000)
+   HINT g₁.r 490000 ≤ (r.fam.leaf (g₁.n 500000)).width
+   HINT (r.fam.leaf (g₁.n 500000)).width ≤ g₁.r 510000
+RATES OAI.M278 Spectral.Input.Run.Valid.data_valid ≤
+   GOAL x.f.len σ i - 2 * (r.fam.leaf (g₁.n 500000)).width + 2 * (r.fam.leaf (g₁.n 500000)).width  ≤  g₁.r 600000
+   HINT |x.f.len σ i - 2 * (r.fam.leaf (g₁.n 500000)).width| ≤ ↑l * g₁.r 1
+   HINT ↑l ≤ ↑(g₁.n 10000)
+   HINT g₁.r 490000 ≤ (r.fam.leaf (g₁.n 500000)).width
+   HINT (r.fam.leaf (g₁.n 500000)).width ≤ g₁.r 510000
+RATES OAI.M278 Spectral.Input.Run.Valid.data_valid ≤
+   GOAL -g₁.r 800 + ↑l * g₁.r (-10100)  ≤  -g₁.r 2
+   HINT ↑l ≤ g₁.r ↑10000
+RATES OAI.M278 Spectral.Input.Run.Valid.data_valid ≤
+   GOAL g₁.r (-10000000000)  ≤  g₁.r (-5200) * g₁.r (-9000000)
+RATES OAI.M278 LE.le.runDepth ≤
+   GOAL g₁.r 6000  ≤  ε - g₁.r 11000 + g₁.r 11000
+   HINT |ε - g₁.r 11000| ≤ ↑l * g₁.r 1
+   HINT ↑l ≤ ↑(g₁.n 10000)
+RATES OAI.M278 LE.le.runDepth ≤
+   GOAL ε - g₁.r 11000 + g₁.r 11000  ≤  g₁.r 12000
+   HINT |ε - g₁.r 11000| ≤ ↑l * g₁.r 1
+   HINT ↑l ≤ ↑(g₁.n 10000)
+RATES OAI.M278 Calibration.Tree.calibration_of_selection ≤
+   GOAL r.r (-500)  ≤  1
+RATES OAI.M278 Calibration.Tree.calibration_of_selection ≤
+   GOAL U  ≤  g.r 12000
+   HINT U ≤ g.r 1
+RATES OAI.M278 Calibration.Tree.calibration_of_selection ≤
+   GOAL g.r 12000 + U  ≤  g.r 500000
+   HINT U ≤ g.r 1
+RATES OAI.M278 Calibration.Tree.calibration_of_selection ≤
+   GOAL g.r (-1500)  ≤  ε / 7
+   HINT g.r (-1) ≤ ε / 7
+RATES OAI.M278 Calibration.Tree.calibration_of_selection ≤
+   GOAL g.r (-10000)  ≤  g.r (-1500)
+RATES OAI.M278 Calibration.Tree.calibration_of_selection ≤
+   GOAL g.r 30000 + 5 * (ε / 7)  ≤  g.r 40000
+   HINT 5 * (ε / 7) ≤ g.r 1
+   HINT g.r (-1) ≤ ε / 7
+RATES OAI.M278 Calibration.Tree.calibration_of_selection ≤
+   GOAL g.r 30000 + (s.treeGap t ↑this + localVal')  ≤  g.r 40000
+   HINT s.treeGap t ↑this + localVal' ≤ g.r 1
+RATES OAI.M278 Spectral.Input.Run.Chosen.regular ≤
+   GOAL g₁.r 49000 + g₁.r 1  ≤  g₁.r 50000
+RATES OAI.M278 Spectral.Input.Run.width_bounds ≤
+   GOAL g₁.r 490000  ≤  (r.fam.leaf 0).width + ↑n * Real.log ↑m
+   HINT 0 ≤ (r.fam.leaf 0).width
+   HINT (r.fam.leaf 0).width ≤ g₁.r 10
+   HINT ↑(g₁.n 500000) ≤ ↑n
+   HINT ↑n ≤ g₁.r 500000 + 2 * ↑l
+   HINT ↑l ≤ ↑(g₁.n 10000)
+   HINT Real.log ↑m ≤ g₁.r 1
+   HINT 1 ≤ Real.log ↑m
+RATES OAI.M278 Spectral.Input.Run.width_bounds ≤
+   GOAL (r.fam.leaf 0).width + ↑n * Real.log ↑m  ≤  g₁.r 510000
+   HINT 0 ≤ (r.fam.leaf 0).width
+   HINT (r.fam.leaf 0).width ≤ g₁.r 10
+   HINT ↑(g₁.n 500000) ≤ ↑n
+   HINT ↑n ≤ g₁.r 500000 + 2 * ↑l
+   HINT ↑l ≤ ↑(g₁.n 10000)
+   HINT Real.log ↑m ≤ g₁.r 1
+   HINT 1 ≤ Real.log ↑m
+RATES OAI.M278 Spectral.Input.Run.Chosen.sharp ≤
+   GOAL ↑(Fintype.card s.m.calibrationLetter) * (2 * g₁.r (-10000))  ≤  g₁.r (-1500)
+   HINT ↑(Fintype.card s.m.calibrationLetter) ≤ g₁.r 1
+RATES OAI.M278 Spectral.Input.Run.Chosen.sharp ≤
+   GOAL x.f.h i  ≤  g₁.r 500000
+   HINT g₁.r 6000 ≤ x.f.h i
+   HINT x.f.h i ≤ g₁.r 12000
+RATES OAI.M278 Spectral.Input.Run.Chosen.sharp ≤
+   GOAL ↑(Fintype.card s.m.calibrationLetter) * g₁.r (-2000)  ≤  g₁.r (-1500)
+   HINT ↑(Fintype.card s.m.calibrationLetter) ≤ g₁.r 1
+RATES OAI.M278 Spectral.Input.Run.Chosen.sharp ≤
+   GOAL ↑(Fintype.card s.m.calibrationLetter) * g₁.r (-2000) + 2 * s.band.len * g₁.r 12000 * (↑(Fintype.card s.m.calibrationLetter) * (r.snap l x).h + ↑(Module.finrank ℚ K₂))  ≤  g₁.r 30000
+   HINT ↑(Fintype.card s.m.calibrationLetter) ≤ g₁.r 1
+   HINT s.band.len ≤ g₁.r 1
+   HINT 0 ≤ s.band.len
+   HINT (r.snap l x).h ≤ g₁.r ↑12000
+   HINT ↑(Module.finrank ℚ K₂) ≤ g₁.r 1
+RATES OAI.M278 Spectral.Input.Run.Valid.child ≤
+   GOAL |g₁.r (-5200) * (x₁ - y)|  ≤  1
+   HINT |x₁| ≤ g₁.r 1
+   HINT |y| ≤ g₁.r 1
+RATES OAI.M278 Spectral.Input.Run.Valid.child ≤
+   GOAL (g₁.r (-5200) * (x₁ - y)) ^ 2  ≤  g₁.r (-10100)
+   HINT |x₁| ≤ g₁.r 1
+   HINT |y| ≤ g₁.r 1
+RATES OAI.M278 Calibration.taper ≤
+   GOAL 0  ≤  «S».d x + a.h i
+   HINT 0 ≤ «S».d x
+   HINT «S».d x ≤ g.r 12000
+   HINT 0 ≤ a.h i
+   HINT a.h i ≤ g.r 12000
+RATES OAI.M278 Calibration.taper ≤
+   GOAL «S».d x + a.h i  ≤  g.r 500000
+   HINT 0 ≤ «S».d x
+   HINT «S».d x ≤ g.r 12000
+   HINT 0 ≤ a.h i
+   HINT a.h i ≤ g.r 12000
+RATES OAI.M278 Calibration.taper ≤
+   GOAL ↑(Module.finrank ℚ A₁) * (s.band.len * (H / ↑q / 2 + «S».top ^ 2 / H + 2 * «S».P.angle.η * H) + 6 * «S».P.angle.η * H) + H / v.place.weight * («S».κ * Cone.Env.Test.fee «S».oldMarks / «S».denom)  ≤  g.r (-10000)
+   HINT ↑(Module.finrank ℚ A₁) ≤ ↑(g.n 1)
+   HINT s.band.len ≤ g.r 1
+   HINT ↑(g.n 10000000) ≤ ↑q
+   HINT «S».top ≤ g.r 200000
+   HINT g.r 200000 ≤ «S».top
+   HINT «S».P.angle.η ≤ g.r (-1000000000)
+   HINT g.r (-1000000000) ≤ «S».P.angle.η
+   HINT g.r (-1) ≤ v.place.weight
+   HINT «S».κ * Cone.Env.Test.fee «S».oldMarks / «S».denom ≤ g.r (-10000000)
+RATES OAI.M278 Spectral.Input.Run.band_hi ≤
+   GOAL (g₁.r 10000 - ↑l) * g₁.r 50000 + Real.log s.band.hi  ≤  g₁.r 70000
+   HINT |Real.log s.band.hi| ≤ g₁.r 1
+RATES OAI.M278 Spectral.Input.treeSelection <
+   GOAL g.r 7500  <  -g.r (-10000) + ↑(g.n 10000) * g.r (-2000)
+RATES OAI.M278 Spectral.Input.Run.Valid.count ≤
+   GOAL g₁.r ↑10000 * g₁.r 1  ≤  OAI.NumberTheory.Beal.Rate.Ladder.Fits.cast (g₁.n 12000)
+RATES OAI.NumberTheory.Beal.Rate.Tactic OAI.NumberTheory.Beal.Rate.r_le_exp ≤
+   GOAL 10000000000 * Real.log (g.r 1)  ≤  x
+   HINT Real.log (g.r 1) ≤ g.r 1 - 1
+   HINT g.r 2 ≤ x
