@@ -12,3 +12,40 @@ Hint: Additional diagnostic information may be available using the `set_option d
 Note: Use `set_option maxHeartbeats <num>` to set the limit.
 
 Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+!! 3424 could not synthesize default value for parameter 'h' using tactics
+!! 3424 (deterministic) timeout at `whnf`, maximum number of heartbeats (1600000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+!! 3369 (deterministic) timeout at `whnf`, maximum number of heartbeats (1600000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+!! 3525 could not synthesize default value for parameter 'h' using tactics
+!! 3525 unsolved goals
+case right
+s₁ : OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale
+t : ℕ := ⋯
+this : ℕ := ⋯
+⊢ OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.g ?m.59 ?m.63 ?m.65 ≤ this
+!! 3525 could not synthesize default value for parameter 'h'' using tactics
+!! 3525 Expected type must not contain metavariables
+  max (0 + 0 * s₁.B (10 ^ 20)) 0 ≤ ?m.63 ∧ max (1 + 1 * s₁.B (10 ^ 20)) 1 + 1 ≤ ?m.65
+!! 3521 unsolved goals
+case room
+s₁ : OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale
+t : ℕ := 4096 * (10 ^ 905 * s₁.T)
+this : ℕ := 2 ^ s₁.fastCost 0
+⊢ 4 * s₁.mesoNames + 1 ≤ this
+
+s₁ : OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale
+t : ℕ := 4096 * (10 ^ 905 * s₁.T)
+this : ℕ := 2 ^ s₁.fastCost 0
+room : 4 * s₁.mesoNames + 1 ≤ this
+⊢ Nonempty s₁.MesoScheme
+
+real	3m37.325s
+user	4m0.175s
+sys	0m2.136s
