@@ -1,23 +1,26 @@
 pkill: killing pid 1066 failed: Operation not permitted
 pkill: killing pid 1405 failed: Operation not permitted
-OAI/M86.lean: loaded in 80s, 473 commands, errors 0
-OAI/M86.lean memory 2.2 free 12.8 hung 0 at 84s
-HIT 153 -> 3 94ms Cone.Costs.cost_shift :: apply Exists.choose ;   tauto <= have hbound x : «F» x - x * R.drift a ≤ this.choose have := this.choose_spec.frame_shift <| x • a simp at this exact show X «L».bodyTap (x • a) id cost R.env = 
-OAI/M86.lean memory 2.3 free 12.7 hung 0 at 204s
-OAI/M86.lean memory 2.3 free 12.7 hung 0 at 324s
-OAI/M86.lean memory 2.3 free 12.7 hung 0 at 444s
-OAI/M86.lean memory 2.3 free 12.7 hung 0 at 564s
-OAI/M86.lean memory 2.3 free 12.7 hung 0 at 684s
-OAI/M86.lean 10/75 commands 1537 -> 1537 (0) 713s {}
-HIT 9 -> 2 436ms Fin.expect_step :: simp ;     grind <= simp [not_ne_iff.mp J w hk P auxLemma]
-OAI/M86.lean memory 2.3 free 12.7 hung 0 at 804s
-HIT 7 -> 5 215ms Cone.Proof.taps_split :: ext; constructor ;   simp_all ;   simp_all <= ext simpa [h] using forall_comm
-OAI/M86.lean 20/75 commands 2515 -> 2506 (9) 870s {'deep simp': 7, 'deep ext;': 2}
-HIT 12 -> 1 1ms TensorPrice.Price.d_pull :: simp <= simp [TensorPrice.Price.d] exact congrArg names x «p» TensorPrice.Raw.obj <| By.simp
-OAI/M86.lean 30/75 commands 2908 -> 2899 (9) 889s {'deep simp': 7, 'deep ext;': 2}
-HIT 6 -> 2 146ms Cone.Proof.neg_smul :: ext ;   simp <= simp [Finset.image_image, Function.comp_def]
-HIT 11 -> 9 67ms Tensor.rpow_bits :: rw [Tensor.bits_eq, Real.rpow_logb] ;   simp ;   simp ;   positivity <= rw [Tensor.bits_eq, Real.rpow_logb By.norm_num By.norm_num <| Nat.cast_pos.mpr Fintype.card_pos]
-OAI/M86.lean 40/75 commands 3271 -> 3256 (15) 907s {'deep simp': 7, 'deep ext;': 2, 'deep ext': 4, 'deep rw': 2}
-OAI/M86.lean 50/75 commands 3504 -> 3489 (15) 907s {'deep simp': 7, 'deep ext;': 2, 'deep ext': 4, 'deep rw': 2}
-OAI/M86.lean 60/75 commands 3705 -> 3690 (15) 907s {'deep simp': 7, 'deep ext;': 2, 'deep ext': 4, 'deep rw': 2}
-OAI/M86.lean 70/75 commands 3860 -> 3845 (15) 907s {'deep simp': 7, 'deep ext;': 2, 'deep ext': 4, 'deep rw': 2}
+M: r = request(self.w, m)
+                  ^^^^^^^^^^^^^^^^^^
+  File "/mnt/w/cmd/gd.py", line 149, in request
+    f = w.ask(dict(m, ms=int(limit * 1000)))        # Lean stops the work by itself after this time
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/w/cmd/golf.py", line 144, in ask
+    self.send(m)
+  File "/mnt/w/cmd/golf.py", line 136, in send
+    self.p.stdin.flush()
+BrokenPipeError: [Errno 32] Broken pipe
+['PowerPrice.expect_pen_le'] ^^^^^^^^^^^
+  File "/mnt/w/cmd/gd.py", line 256, in local
+    with SEM: r = request(self.w, m)
+                  ^^^^^^^^^^^^^^^^^^
+  File "/mnt/w/cmd/gd.py", line 149, in request
+    f = w.ask(dict(m, ms=int(limit * 1000)))        # Lean stops the work by itself after this time
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/w/cmd/golf.py", line 144, in ask
+    self.send(m)
+  File "/mnt/w/cmd/golf.py", line 136, in send
+    self.p.stdin.flush()
+BrokenPipeError: [Errno 32] Broken pipe
+
+
