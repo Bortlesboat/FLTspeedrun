@@ -1285,7 +1285,7 @@ theorem _root_.Spectral.Input.Run.Valid.data_valid (hx : r.Valid l x) : r.data x
     rw [← Real.le_log_iff_exp_le (Spectral.Input.treeBand ..).pos]
     simp [Spectral.Input.treeBand, Band.scale, s.band.pos.log_freq]
     linarith [neg_le_of_abs_le r.bounds.band_lo, (By.rates : g₁.r 1 ≤ g₁.r 70000),
-      mul_nonneg F sub_nonneg.mpr (this.level_r : _ ≤ g₁.r 10000) V g₁.r_pos 50000 le], by
+      mul_nonneg (sub_nonneg (a := g₁.r 10000) |>.mpr this.level_r) V g₁.r_pos 50000 le], by
     intro j
     simpa [Spectral.Input.Run.data, hx.tags.choose_spec.1 j] using r.band_hi, by
     intro j «k» hjk

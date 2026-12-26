@@ -30,6 +30,7 @@ E['OAI.M147.lean'] = [
 ("apply X add_le_add F hb.add_le_add hlog hlen trans rates", "apply X add_le_add F hb.add_le_add hlog hlen trans\n    exact By.rates"),
 ("linear_combination (by rates [hr.h_le] : 4 *", "linear_combination (by\n    have := hr.h_le\n    have := S.h_nonneg\n    have := s₁.band.width_pos\n    have := s₁.band.pos\n    exact By.rates : 4 *"),
 ]
+E['OAI.M147.lean'] += [("OAI.NumberTheory.Beal.Rate.big_r s₁.band.hi.log, OAI.NumberTheory.Beal.Rate.big_r _,", "OAI.NumberTheory.Beal.Rate.big_r s₁.band.hi.log, OAI.NumberTheory.Beal.Rate.big_r (-s₁.band.lo.log),")]
 E['OAI.M264.lean'] = [
 ("have : g.r 1 ≤ g.r 100000000 rates", "have : g.r 1 ≤ g.r 100000000 := By.rates"),
 ("hw.trans <| by rates let", "hw.trans (By.rates : _ ≤ g.r 10)\n    let"),
@@ -38,7 +39,7 @@ E['OAI.M264.lean'] = [
 ("(by rates [hq] : T P.q ℝ", "(By.rates : T P.q ℝ"),
 ("R g.r_le_exp <| by rates", "R g.r_le_exp By.rates"),
 ("unfold OAI.NumberTheory.Beal.Rate.ρ rates have gain", "unfold OAI.NumberTheory.Beal.Rate.ρ\n  rw [mul_comm]\n  exact By.rates\n  have gain"),
-("apply le_sqrt_of_sq_le rates rates have total", "apply le_sqrt_of_sq_le\n  exact By.rates\n  exact By.rates\n  have total"),
+("apply le_sqrt_of_sq_le rates rates have total", "apply le_sqrt_of_sq_le\n  rw [g.r_pow]\n  exact By.rates\n  exact By.rates\n  have total"),
 ("have aux t «w» (hw : G * «w» ≤ g.r 600000) :", "have := hs\n  cases this\n  have aux t «w» (hw : G * «w» ≤ g.r 600000) :"),
 ("rates [hs.q_lo, show 1 ≤ P.L.m i from P.L.pos i] simp rates [hs.q_hi, hs.m_le i]",
  "have := Nat.one_le_cast (α := ℝ) |>.mpr <| P.L.pos i\n  exact By.rates\n  simp\n  have := hs.m_le i\n  exact By.rates"),
@@ -82,7 +83,7 @@ E['OAI.M278.lean'] = [
 ("rates [r.bounds.band_hi] variable", "have := r.bounds.band_hi\n  rw [sub_mul]\n  exact By.rates\nvariable"),
 ("r.bounds.degree By.positivity By.positivity).trans rates", "r.bounds.degree By.positivity By.positivity).trans By.rates"),
 ("rates [r.bounds.band_lo], by",
- "linarith [neg_le_of_abs_le r.bounds.band_lo, (By.rates : g₁.r 1 ≤ g₁.r 70000),\n      mul_nonneg F sub_nonneg.mpr (this.level_r : _ ≤ g₁.r 10000) V g₁.r_pos 50000 le], by"),
+ "linarith [neg_le_of_abs_le r.bounds.band_lo, (By.rates : g₁.r 1 ≤ g₁.r 70000),\n      mul_nonneg (sub_nonneg (a := g₁.r 10000) |>.mpr this.level_r) V g₁.r_pos 50000 le], by"),
 ("have : s.band.len ≤ g₁.r 50000 rates [r.bounds.band_len]", "have : s.band.len ≤ g₁.r 50000 := r.bounds.band_len.trans By.rates"),
 ("rw [show x.f.len σ i = x.f.len σ i - 2 * V r.fam.leaf F g₁.n 500000 width + 2 * V r.fam.leaf F g₁.n 500000 width by ring] constructor <;> rates, by",
  "have : l * g₁.r 1 ≤ g₁.r 490000 := By.rates\n    have : g₁.r 490000 + 2 * g₁.r 510000 ≤ g₁.r 600000 := By.rates\n    grind [abs_le], by"),

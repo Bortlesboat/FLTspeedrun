@@ -1591,7 +1591,7 @@ theorem _root_.PrimeEstimate.Result.spectralBoundBound [IsGalois ℚ K₂] (hp :
           have := this.trans hx.sqrt_le_sqrt
           linarith [(By.rates : g.r 2 ≤ c * √x)]).trans By.rates : ∀ᶠ g : OAI.NumberTheory.Beal.Rate in Filter.atTop, Real.Clear F g.r 48000
                 tail g.r 1000000), OAI.NumberTheory.Beal.Rate.both s₁.band.pos,
-        OAI.NumberTheory.Beal.Rate.big_r s₁.band.hi.log, OAI.NumberTheory.Beal.Rate.big_r _,
+        OAI.NumberTheory.Beal.Rate.big_r s₁.band.hi.log, OAI.NumberTheory.Beal.Rate.big_r (-s₁.band.lo.log),
         OAI.NumberTheory.Beal.Rate.big_r s₁.band.len, OAI.NumberTheory.Beal.Rate.both
             s₁.band.width_pos] with g ⟨q, A, _, _, «S», m, hm, hM, hgood⟩ hε hU
             hlow hfar hold hdisc

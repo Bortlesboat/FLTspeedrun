@@ -1580,6 +1580,7 @@ theorem _root_.WindowPrice.System.widthGood : P.family.Good C.C.cost g D₁ ε :
   rw [OAI.NumberTheory.Beal.Rate.ρ]
   have : g.r 4500000 ≤ √«u»
   apply le_sqrt_of_sq_le
+  rw [g.r_pow]
   exact By.rates
   exact By.rates
   have total {H} : Z H → H ≤ g.r 500000 → P.angle.ω * P.q * M M (G) F log D₁ C H g.ρ ≤ P.totalGain H
