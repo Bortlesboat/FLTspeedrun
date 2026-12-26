@@ -314,8 +314,7 @@ theorem _root_.Profile.Shape.Bilin.boseImplHas_query_bilin {«W» : Ultrafilter.
     (W.shift <| -a) μ i z (x i z, y i z)
   simp only [Ultrafilter.Series.World.sees_sup, Filter.Eventually.worldSees_read Beal.etype] at this
   tauto
-variable {«X» : Nat.Primes.LocalModel.ι «B» → Type} [Finite.Each «X»] [Nonempty.Each «X»] {A :
-    Cone.Env.Each «X»} {f}
+variable {«X»} [Finite.Each «X»] [Nonempty.Each «X»] {A : Cone.Env.Each «X»} {f}
 section
 variable (hs : Z s) (hs' : Z s') (ht : t ∈ Set.Icc 0 1)
 include hs hs' ht
@@ -385,7 +384,8 @@ theorem _root_.Filter.Eventually.boseImplUb_tap_read_ask [Finite «S»] (hf : ta
       «L».lab.scl s • x) (hs.int_mul hu <| hx
       ·),
     Cone.PriceModel.Body.comap_tap] at this
-theorem _root_.Nat.Primes.LocalModel.queryLaws («L» : p.LocalModel «B») : «L».QueryLaws := by
+variable («L»)
+theorem _root_.Nat.Primes.LocalModel.queryLaws : «L».QueryLaws := by
   refine .«mk» LE.le.boseImplShift_query LE.le.boseImplRes_query LE.le.boseImplTap_le_query
     LE.le.boseImplQuery_le_taps LE.le.boseImplQuery_floor LE.le.boseImplQuery_mono J
         LE.le.boseImplPull_query_scale Profile.Shape.Unary.boseImplPull_query_unary_le
@@ -573,12 +573,12 @@ theorem _root_.Nat.Primes.LocalModel.angular_pot : k → Function.Angular («L»
       Nat.Primes.LocalModel.BoseImpl.len_radial hs]
 end
 section
-variable {«B»} [FieldZero «B»] {«p»}
+variable {«B»} [FieldZero «B»] {«p»} {«L» : Nat.Primes.LocalModel «B» «p»}
 local notation "Q" => P P Nat.Primes.LocalModel.BoseImpl.cost_request
 section
-variable {«L» : Nat.Primes.LocalModel «B» «p»} {I : Cone.Sector} {h s t} {«X» Y :
-    Nat.Primes.LocalModel.ι «B» → Type} [Finite.Each «X»] [Nonempty.Each «X»] [Finite.Each Y]
-        [Nonempty.Each Y] {f r} [Cone.Costs] {q : Q i «X» i × Y i → «L».R i}
+variable {I : Cone.Sector} {h s t} {«X» Y : Nat.Primes.LocalModel.ι «B» → Type} [Finite.Each «X»]
+    [Nonempty.Each «X»] [Finite.Each Y] [Nonempty.Each Y] {f r} [Cone.Costs] {q : Q i «X» i × Y i →
+        «L».R i}
 theorem _root_.LE.le.request_mul (f : J Q i «X» «L».R i) g : Z s → Z t → «L».boseImplRequest I (μ i
     z f
     i z * g i z) h B s t ≤ «L».boseImplRequest I f h s ⊔ «L».boseImplRequest I g h t := by
@@ -638,11 +638,12 @@ theorem _root_.LT.lt.testPrice_noise (hs: OVal s) (ht: OVal t) (g : Q i «X» i 
   exact this.trans p le_rfl.add_le_add «L».pot_anti I h ht hs.le.le_add_of_nonneg_left R P ht.pot_le
       _
 end
+variable {m : ℕ}
 section
-variable [Cone.Costs] («L» : Nat.Primes.LocalModel «B» «p») {h s : ℝ} {«G» : Nat.Primes.LocalModel.ι
-  «B» → Type} [Finite.Each «G»] [AddCommGroup.Each «G»] {m : ℕ}
+variable [Cone.Costs] {h s : ℝ} {«G» : Nat.Primes.LocalModel.ι
+  «B» → Type} [Finite.Each «G»] [AddCommGroup.Each «G»]
 section
-variable (I) (f : Q i «G» i →+ «L».R i) {x : Q i m.Fin → «L».R i} (hx : tail i F
+variable (I «L») (f : Q i «G» i →+ «L».R i) {x : Q i m.Fin → «L».R i} (hx : tail i F
     Nat.Primes.LocalModel.U
   «B» Q j x i j ∈ Set.range F f i) (hsep : tail i F Nat.Primes.LocalModel.U «B» Pairwise μ j «k» G p
       «L».av «L».lift i G x i j - «L».lift i G x i «k»)
@@ -740,6 +741,7 @@ theorem _root_.Nat.Primes.LocalModel.testPrice_lower : OVal m → OVal h → OVa
       grind
     p _ := by simp [t,d]
 end
+variable («L»)
 omit [Cone.Costs] in
 def _root_.Nat.Primes.LocalModel.eventually_sep {x : m.Fin → «B»} (hx : Q j x j ∈ «L».O) (hsep :
     Pairwise μ j «k» G p «L».av x j - x «k») := Filter.eventually_all.mpr J w «L».eventually_mem_S
@@ -826,14 +828,13 @@ theorem _root_.Nat.Primes.LocalModel.testPrice_gap I (f : Q i «G» i →+ «L»
         Nat.Primes.LocalModel.testPrice_lower «L» · f hx hsep hm hh hs) this I
 end
 open Real
-variable («L» : Nat.Primes.LocalModel «B» «p») (I : Cone.Sector) {h s : ℝ} {A : Type} [FieldZero A]
-    [IsAlgClosed A] (emb : A →+* «B»)
+variable (I : Cone.Sector) {h s : ℝ} {A : Type} [FieldZero A] [IsAlgClosed A] (emb : A →+* «B»)
 section
-variable [Cone.Costs] (n i) (z : Fin F «p».seedQ n)
+variable [Cone.Costs] (n i «L») (z : Fin F «p».seedQ n)
 abbrev _root_.Nat.Primes.LocalModel.teichLabel := «L».red i w emb z.seedTeich A
 abbrev _root_.Nat.Primes.LocalModel.slotLabel := «L».red i w emb z.seedSlot A
 section
-variable {m : ℕ} [NeZero m]
+variable [NeZero m]
 def _root_.Fin.boseImplBit (z : m.Fin) := Decidable.decide <| K z
 def _root_.Nat.Primes.LocalModel.BoseImpl.feeB (b : Bool) := -p Real.log if b then n⁻¹ else
     B (n : ℝ)⁻¹
@@ -976,6 +977,7 @@ def _root_.Nat.Primes.LocalModel.BoseImpl.tends_bitFee : Filter.atTop.Tendsto Na
     tendsto_natCast_atTop_atTop add w V Real.continuous_negMulLog.tendsto _ comp V
     tendsto_inv_atTop_zero.comp tendsto_natCast_atTop_atTop const_sub 1
 end
+variable («L»)
 def _root_.Nat.Primes.LocalModel.eventually_root {x} : IsOfFinOrder x → tail i F
     Nat.Primes.LocalModel.U «B» emb x ∈ «L».S i := by
   intro hx
