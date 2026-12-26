@@ -1,2 +1,4 @@
 pkill: killing pid 882 failed: Operation not permitted
 pkill: killing pid 1182 failed: Operation not permitted
+OAI/NumberTheory/Transcendence/Tensor/Diagonal/SoupFast.lean: loaded in 55s, 744 commands, errors 0
+OAI/NumberTheory/Transcendence/Tensor/Diagonal/SoupFast.lean memory 2.4 free 12.7 hung 0 at 59s
