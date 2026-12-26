@@ -1,6 +1,7 @@
 import BoundOld
 import OAI.NumberTheory.Transcendence.Tensor.Diagonal.Bound
 import OAI.NumberTheory.Transcendence.Tensor.Diagonal.SeparatorConstruction
+set_option exponentiation.threshold 6000
 noncomputable section
 variable {D₁ : Type}
 section
@@ -2375,7 +2376,8 @@ theorem _root_.PatchImpliesCompression.assemblyStep
   have := show u t ≤ s.T by omega
   have := show p.a ≤ s.T by omega
   have := show z ≤ s.T by omega
-  exact By.bound
+  have := Nat.sub_le s.T r
+  exact Nat.mul_le_mul_left _ By.bounds |>.trans_eq (pow_two _).symm
   intro r d hr hd
   apply le_trans _ <| Nat.pow_le_pow_right By.decide <| hlo r
   rw [Grammar.Params.cap, Nat.paramsArea, s.B_eq m, s.B_eq _]
@@ -3205,7 +3207,6 @@ abbrev _root_.OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.cablesCodec :
     Function.Each.codecPi receipt Codec.word
 abbrev _root_.OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.invocCodec : Codec s₁.Invoc :=
     s₁.headerCodec.prod s₁.cablesCodec
-set_option exponentiation.threshold 6000
 theorem _root_.OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.pid_len : s₁.pidCodec.len = s₁.L
     := By.simp
 theorem _root_.OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.pin_len : s₁.pinCodec.len ≤ ν
@@ -3347,7 +3348,6 @@ structure _root_.Diagonal.Graded.Source.Info «S» n {α} c (e : D₁ → Env α
   self : Diagonal.Graded.Source.Access «S» n c (e · |>.self)
   nbr i : «S».Access n c ν s e s |>.nbr i |>.1
   side i : «S».Access n Separator.Fast.port ν s e s |>.nbr i |>.2
-set_option exponentiation.threshold 6000
 abbrev _root_.OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.fastCost := s₁.B <| 10^ B 24 «M»
 local notation "mk" => OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.fastCost S.scale
 abbrev _root_.Nat.fastLabel := Nat.codecFin «M» |>.prod Separator.Fast.port
@@ -3522,7 +3522,7 @@ theorem _root_.Separator.Fast.meso : Nonempty <|
   let t := 4096 * M J G 10 905 s₁.T
   let := 2 ^ s₁.fastCost 0
   have room : u M 4 s₁.mesoNames ≤ this
-  exact By.bound
+  exact By.bounds
   have fin m (hk : m ≤ this) : m.codecFin.Fast s₁.mesoWidth F s₁.fastCost 1
   apply Codec.fast_fin m |>.mono
   have := V Nat.clog_le_iff_le_pow By.decide mpr hk

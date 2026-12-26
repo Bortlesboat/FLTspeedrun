@@ -1,5 +1,6 @@
 import BoundOld
 import OAI.NumberTheory.Transcendence.Tensor.Diagonal.SoupFast
+set_option exponentiation.threshold 6000
 noncomputable section
 section
 -- Revised for ShortFLT9, adapted from OpenAI.
@@ -606,7 +607,6 @@ theorem _root_.OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.Loom.CutPara
   grind
 end
 section
-set_option exponentiation.threshold 6000
 local notation "k" => 1 + Nat.card «L».D
 theorem _root_.OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.Loom.CutParams.smallA (hL :
     «L».Regular) (hd : Nat.card «L».D ≤ s₁.B 1) : P₁.soup.SmallA := by
@@ -691,7 +691,8 @@ theorem _root_.OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.Loom.CutPara
   have := (by
     apply V Nat.mul_le_mul_left_iff eK s₁.B_pos mp
     apply hu.2.2.2.1.bound _ h.2.sparse |>.trans
-    diag_bound s₁ [f.card_tab ▸ this.size] : G.cross _ ≤ s₁.N * s₁.B C
+    have := f.card_tab ▸ this.size
+    exact By.bound : G.cross _ ≤ s₁.N * s₁.B C
         OAI.NumberTheory.Transcendence.Tensor.Diagonal.peak J C M 3
         OAI.NumberTheory.Transcendence.Tensor.Diagonal.gap 2)
   have := hd
@@ -1187,7 +1188,6 @@ theorem _root_.OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.Bus.correct 
       apply congrArg
       funext
       rw [← S.head_call]
-set_option exponentiation.threshold 6000
 abbrev _root_.OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.loomBudget := s₂.B <| 10^20
 section
 variable {s}
@@ -1811,7 +1811,6 @@ theorem _root_.OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.Soup.publicS
         OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.Soup.publicRow,
       OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.Soup.charges, Int.recutExtra,
           OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.Soup.exponent]
-set_option exponentiation.threshold 6000
 variable (A : OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.Starter s)
 def _root_.OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.Starter.offsets := Int.recutExtra
     J M A.cap 0 L s.D

@@ -46,6 +46,8 @@ if __name__ == '__main__':
             k = re.compile(r'\s+'.join(re.escape(x) for x in old.split())); m = len(k.findall(t2))
             if m != 1: print('!!', f, m, 'matches for', old[:100]); continue
             t2 = k.sub(lambda _: new, t2)
-        print(f, 'calls', n, 'left', len(re.findall(r'\bdiag_bound\b', t2)), 'tokens', c, '->', golf.count(t2), rep)
+        o = 'set_option exponentiation.threshold 6000\n'; k = t2.count(o); t2 = t2.replace(o, '')
+        t2 = re.sub(r'((?:^import .*\n)+)', lambda m: m.group(1) + o, t2, count=1, flags=re.M)
+        print(f, 'options', k, 'calls', n, 'left', len(re.findall(r'\bdiag_bound\b', t2)), 'tokens', c, '->', golf.count(t2), rep)
         if len(sys.argv) > 1: t2 = re.sub(r'^import', 'import BoundOld\nimport', t2, count=1, flags=re.M)
         open(f, 'w', encoding='utf8', newline='\n').write(t2)

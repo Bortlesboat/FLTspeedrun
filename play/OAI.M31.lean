@@ -1,5 +1,6 @@
 import BoundOld
 import OAI.M40
+set_option exponentiation.threshold 6000
 noncomputable section
 variable (site : ℕ)
 section
@@ -399,7 +400,6 @@ variable {p₁} (hp : s.pidCodec.Easy «w» «S» «k» p₁)
 include hp
 end
 section
-set_option exponentiation.threshold 6000
 def _root_.OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.hostSpan := s.B <| 10^610
 def _root_.OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.ch := C
     OAI.NumberTheory.Transcendence.Tensor.Diagonal.peak X
@@ -662,7 +662,6 @@ theorem _root_.OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.sort_depth :
     s.cargoB := OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.Host.sorter_depth ..
 end
 section
-set_option exponentiation.threshold 6000
 abbrev _root_.OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.Host.Weight := Nat.Signed 0
 abbrev _root_.OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.hostArity := s.B <| 10^600
 abbrev _root_.OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.noteSlots := s.B <| 10^605
@@ -730,7 +729,8 @@ theorem _root_.OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.hostWidth_le
   change Nat.clog 2 s.hostRequests + _ ≤ _
   have := (by
     rw [Nat.clog_le_iff_le_pow By.decide]
-    diag_bound s [s.requests_le] : Nat.clog 2 F
+    have := s.requests_le
+    exact By.bounds : Nat.clog 2 F
         OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.hostRequests s ≤ s.B 1)
   exact By.bound
 def _root_.OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.qh := C
@@ -834,7 +834,6 @@ def _root_.OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.Input.req (r : s
 def _root_.OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.Input.hostHits q :=
     Finset.univ.filter (q = OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.Input.req x i v ·)
 end
-set_option exponentiation.threshold 6000
 local notation "names" => B s.L s.qh
 abbrev _root_.OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.queueNet := Nat.sorter names <|
     s.Packet

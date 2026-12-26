@@ -22,14 +22,14 @@ theorem emul (h : x ≤ 2 ^ i) (h' : y ≤ 2 ^ j) : x * y ≤ 2 ^ (i + j) := sor
 theorem epow (h : x ≤ 2 ^ i) : x ^ y ≤ 2 ^ (i * y) := sorry
 theorem _root_.By.bound (h : x ≤ s.g n i ∧ s.g m j ≤ y := by
     constructor <;> repeat' first
-    | exact OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.eB.le
-    | exact OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.eT
     | apply OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.lit; decide
+    | exact OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.eB.le
     | exact OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.eN.le
+    | exact OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.eT
     | exact OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.tw.le
-    | apply OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.add
-    | apply OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.mul
     | apply OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.pow
+    | apply OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.mul
+    | apply OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.add
     | apply OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.max
     | exact OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.eB.ge
     | exact OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.eN.ge
@@ -41,9 +41,9 @@ theorem _root_.By.bound (h : x ≤ s.g n i ∧ s.g m j ≤ y := by
   h.1.trans <| (OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.g_mono h').trans h.2
 theorem _root_.By.bounds (h : x ≤ 2 ^ i := by
     repeat' first
-    | apply OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.eadd
-    | apply OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.emul
     | apply OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.epow
+    | apply OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.emul
+    | apply OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.eadd
     | exact OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.B_eq _ _ |>.le
     | rw [Nat.succ_eq_add_one]
     | apply le_trans; assumption

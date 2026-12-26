@@ -1,5 +1,6 @@
 import BoundOld
 import OAI.M40
+set_option exponentiation.threshold 6000
 -- From OAI/NumberTheory/Transcendence/Tensor/Diagonal/PhaseBRows.lean:
 -- Revised for ShortFLT9, adapted from OpenAI.
 -- From OAI/NumberTheory/Transcendence/Tensor/Diagonal/PhaseBOutput.lean:
@@ -8,7 +9,6 @@ noncomputable section
 open Classical
 variable {s}
 section
-set_option exponentiation.threshold 6000
 section
 variable (A : OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.Starter s)
 abbrev _root_.OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.Starter.Field (n : s.Index') :=
@@ -309,7 +309,6 @@ theorem _root_.OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.Starter.Stag
     E.Good <| E.emit j g :=
   V E.good_iff _ mpr mk (E.structural ..).1 X E.tokens_iff j g.valid mpr rfl
 end
-set_option exponentiation.threshold 6000
 section
 variable {A : OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.Starter s} («E» : A.Stage) (r)
 def _root_.OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.Starter.Stage.post :=
