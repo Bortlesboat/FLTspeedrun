@@ -3,3 +3,4 @@ pkill: killing pid 1183 failed: Operation not permitted
 OAI/NumberTheory/Beal/Jets/WittScale.lean loaded 29s
 OAI/NumberTheory/Beal/Jets/WittScale.lean commands 74 places 100 worked 48 in 136s {'sites': 100, 'done': 48}
 OAI/M40.lean loaded 27s
+OAI/M40.lean commands 18 places 53 worked 13 in 170s {'sites': 53, 'done': 13}
