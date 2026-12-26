@@ -86,3 +86,4 @@ OAI/M226.lean memory 5.4 free 9.1 hung 0 at 196s
 OAI/M226.lean memory 5.4 free 9.1 hung 0 at 316s
 OAI/M226.lean memory 5.4 free 9.1 hung 0 at 436s
 OAI/M226.lean memory 5.4 free 9.1 hung 0 at 556s
+OAI/M226.lean 10/70 commands 964 -> 942 (22) 610s {'hint grind': 1, 'span': 2, 'drop step': 6, 'proof': 9, 'hint simpa': 2, 'hint simp_all': 2}
