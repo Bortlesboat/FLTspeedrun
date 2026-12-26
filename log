@@ -58,3 +58,4 @@ OAI/M226.lean memory 5.2 free 9.5 hung 2 at 1639s
 OAI/M226.lean memory 5.2 free 9.5 hung 2 at 1759s
 OAI/M226.lean memory 5.1 free 9.6 hung 2 at 1879s
 OAI/M226.lean memory 5.0 free 9.7 hung 2 at 1999s
+OAI/M226.lean 10/87 commands 3710 -> 3625 (85) 2055s {'span': 24, 'proof': 37, 'close nlinarith': 13, 'hint grind': 11}
