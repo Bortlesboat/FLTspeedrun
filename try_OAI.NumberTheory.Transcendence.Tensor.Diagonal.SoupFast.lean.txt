@@ -1,0 +1,13 @@
+!! 2380 could not synthesize default value for parameter 'h' using tactics
+!! 2380 unsolved goals || ⊢ t ≤ s.g ?left.h.h'.h'.h'.h'.h.n ?left.h.h'.h'.h'.h'.h.i
+!! 2390 could not synthesize default value for parameter 'h' using tactics
+!! 2390 unsolved goals || ⊢ «M» ≤ s.g ?left.h.h.h.h.h.h.h.m ?left.h.h.h.h.h.h.h.j || ⊢ «M» ≤ s.g ?left.h.h.h.h.h.h'.h'.h.h.m ?left.h.h.h.h.h.h'.h'.h.h.j || ⊢ t ≤ s.g ?left.h.h.h.h.h.h'.h'.h'.h.h.h.h'.h'.h'.h.n ?left.h.h.h.h.h.h'.h'.h'.h.h.h.h'.h'.h'.h.i || ⊢ «M» ≤ s.g ?left.h.h.h.h.h.h'.h'.h'.h.h.m ?left.h.h.h.h.h.h'.h'.h'.h.h.j || ⊢ «M» ≤ s.g ?left.h.h.h.h'.h.h.h.h.h.m ?left.h.h.h.h'.h.h.h.h.h.j || ⊢ «M» ≤ s.g ?left.h.h.h.h'.h.h.h.h'.h'.h.h.m ?left.h.h.h.h'.h.h.h.h'.h'.h.h.j
+!! 2399 could not synthesize default value for parameter 'h' using tactics
+!! 2399 unsolved goals || ⊢ t ≤ s.g ?left.h'.h'.h.n ?left.h'.h'.h.i
+!! 3538 could not synthesize default value for parameter 'h' using tactics
+!! 3538 (deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has been reached
+!! 3520 (deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has been reached
+
+real	1m9.321s
+user	1m57.003s
+sys	0m2.498s
