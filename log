@@ -83,3 +83,5 @@ OAI/M176.lean searched 88 of 88 commands: 7176 -> 7119 (57) in 234s gain {'join'
     {'local': 213, 'local ms': 486811, 'try join': 30, 'hit join': 3, 'try pattern let': 21, 'hit pattern let': 6, 'try fold plain': 7, 'hit fold plain': 4, 'try unused have': 13, 'try fold typed': 70, 'full': 20, 'hit fold typed': 5, 'full ms': 94830, 'try pattern obtain': 29, 'block unusable': 2, 'try this': 4, 'hit this': 4, 'time': 9, 'try have small': 9, 'no paths': 2, 'try pattern intro': 2, 'hit pattern intro': 1, 'try pattern rintro': 2, 'hit pattern rintro': 1, 'hit have small': 1}
 OAI/M176.lean merge 0 tokens 7663 -> 7606 (57) errors 0 changed 0 bad 0 other 0 32s
 OAI/M176.lean GD OK saved 57 of 7663 in 267s
+OAI/NumberTheory/Transcendence/Tensor/Diagonal/DiskRouting.lean: loaded in 46s, 13 commands, errors 0
+OAI/NumberTheory/Transcendence/Tensor/Diagonal/DiskRouting.lean memory 2.2 free 12.9 hung 0 at 50s
