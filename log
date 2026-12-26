@@ -27,3 +27,4 @@ OAI/NumberTheory/Beal/LocalModel/Construction.lean memory 5.5 free 8.8 hung 0 at
 OAI/NumberTheory/Beal/LocalModel/Construction.lean memory 5.5 free 8.8 hung 0 at 621s
 OAI/NumberTheory/Beal/LocalModel/Construction.lean memory 5.5 free 8.8 hung 0 at 741s
 OAI/NumberTheory/Beal/LocalModel/Construction.lean 10/39 commands 1193 -> 1165 (28) 786s {'proof': 16, 'header': 8, 'span': 20, 'hint simp_all': 1, 'header proof': 3}
+OAI/NumberTheory/Beal/LocalModel/Construction.lean memory 5.5 free 8.8 hung 0 at 861s
