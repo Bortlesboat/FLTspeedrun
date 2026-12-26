@@ -62,3 +62,6 @@ STUCK local '        apply (by\n          rw [← (by\n          simpa  [z.low_p
 STUCK local '        linarith [exp_le_exp.mpr <| By.grind]'
 STUCK local '        apply (by\n          rw [← (by\n          simpa  [z.low_pos.le.max_eq_right, this] using this.integral_up 0 z.low : ), ←\n            IsGalois.card_aut_eq_finrank, Nat.card_eq_fintype_card, ←
 STUCK local '        apply (by\n          rw [← (by\n          simpa  [z.low_pos.le.max_eq_right, this] using this.integral_up 0 z.low : ), ←\n            IsGalois.card_aut_eq_finrank, Nat.card_eq_fintype_card, ←
+STUCK local '        have :=\n          this.integral_mono_on intervalIntegrable_const Res hi μ t ht sub_le_iff_le_add.mpr <|\n            By.grind R le_rfl.add_le_add <| mul_le_mul By.grind F exp_le_exp.mpr ht.2
+STUCK local '      use .inl <| .inr 0, Ultrafilter.Series.Read.UB.mono (P «L».win_full _ z.low_pos.le _ _ hlen)\n          le_rfl bot_le'
+STUCK local '        have :=\n          this.integral_mono_on intervalIntegrable_const Res hi μ t ht sub_le_iff_le_add.mpr <|\n            By.simp_all R le_rfl.add_le_add <| mul_le_mul By.grind F exp_le_exp.mpr h
