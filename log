@@ -57,3 +57,6 @@ OAI/NumberTheory/Beal/Segre/Thermal.lean fine without 18 51s
 OAI/NumberTheory/Beal/SpectralBound/Inequality.lean fine without 22 69s
 OAI/NumberTheory/Beal/WindowPrice/Recession.lean needs WindowPrice.TapList.scale_ask
 OAI/NumberTheory/Beal/WindowPrice/Recession.lean needs Cone.Env.Mux.tap_scale
+OAI/NumberTheory/Beal/WindowPrice/Recession.lean needs Cone.Env.Mux.win_scale
+OAI/NumberTheory/Beal/WindowPrice/Existence.lean needs WindowPrice.TapList.scale_ask
+OAI/NumberTheory/Beal/WindowPrice/Recession.lean needs Cone.Env.Mux.base_scale
