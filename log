@@ -49,3 +49,7 @@ OAI/M86.lean 290/301 commands 19992 -> 19863 (129) 197s {'fold typed': 35, 'this
 OAI/M86.lean 300/301 commands 20085 -> 19956 (129) 197s {'fold typed': 35, 'this': 4, 'pattern let': 59, 'fold plain': 6, 'join': 7, 'pattern obtain': 4, 'have small': 4, 'bullet': 1, 'pattern intro': 6}
 OAI/M86.lean searched 301 of 301 commands: 20102 -> 19973 (129) in 197s gain {'fold typed': 35, 'this': 4, 'pattern let': 59, 'fold plain': 6, 'join': 7, 'pattern obtain': 4, 'have small': 4, 'bullet': 1, 'pattern intro': 6} undone {'fold typed': 1}
     {'local': 572, 'local ms': 392282, 'try fold typed': 164, 'trouble': 1, 'try this': 10, 'try unused have': 60, 'try join': 47, 'try have small': 11, 'hit fold typed': 8, 'hit this': 4, 'full': 101, 'full ms': 225212, 'try fold plain': 20, 'try pattern let': 161, 'hit fold plain': 4, 'hit pattern let': 15, 'hit join': 3, 'block unusable': 4, 'no paths': 8, 'try pattern obtain': 63, 'hit pattern obtain': 1, 'time': 1, 'hit have small': 1, 'try bullet': 1, 'hit bullet': 1, 'try by exact': 2, 'try pattern rintro': 3, 'try pattern intro': 6, 'hit pattern intro': 2, 'undone': 1}
+OAI/M86.lean merge 0 tokens 21187 -> 21058 (129) errors 0 changed 0 bad 0 other 0 48s
+OAI/M86.lean GD OK saved 129 of 21187 in 247s
+OAI/M246.lean: loaded in 28s, 60 commands, errors 0
+OAI/M246.lean memory 2.3 free 12.9 hung 0 at 32s
