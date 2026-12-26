@@ -33,3 +33,5 @@ OAI/M96.lean SD done 97 of 97 needs 77 with a stand-in 16 {'tests': 1296} 757s
 OAI/NumberTheory/Transcendence/Tensor/WireGeometry/Comparison.lean loaded 50 s 199 commands, errors 0
 lemmas in sight 4 switchable 4 commands 19 50s []
 OAI/NumberTheory/Transcendence/Tensor/WireGeometry/Comparison.lean SD done 19 of 19 needs 3 with a stand-in 1 {'tests': 35} 176s
+OAI/M246.lean loaded 44 s 60 commands, errors 0
+lemmas in sight 238 switchable 238 commands 7 47s []
