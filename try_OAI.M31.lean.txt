@@ -1,0 +1,3 @@
+!! 736 unexpected identifier; expected ')'
+822 BAD
+!! 1085 unexpected identifier; expected ')'
