@@ -27,3 +27,5 @@ OAI/NumberTheory/Transcendence/Tensor/WireGeometry/Comparison.lean memory 5.5 fr
 OAI/NumberTheory/Transcendence/Tensor/WireGeometry/Comparison.lean 20/128 commands 7713 -> 7626 (87) 2654s {'span': 41, 'proof': 29, 'close nlinarith': 6, 'drop step': 2, 'header': 7, 'hint grind': 2}
 OAI/NumberTheory/Transcendence/Tensor/WireGeometry/Comparison.lean memory 5.5 free 9.0 hung 0 at 2680s
 OAI/NumberTheory/Transcendence/Tensor/WireGeometry/Comparison.lean 30/128 commands 8167 -> 8073 (94) 2742s {'span': 41, 'proof': 30, 'close nlinarith': 6, 'drop step': 2, 'header': 14, 'hint grind': 2, 'close grind': 4}
+OAI/NumberTheory/Transcendence/Tensor/WireGeometry/Comparison.lean memory 5.5 free 9.0 hung 0 at 2800s
+OAI/NumberTheory/Transcendence/Tensor/WireGeometry/Comparison.lean 40/128 commands 8486 -> 8387 (99) 2824s {'span': 41, 'proof': 30, 'close nlinarith': 6, 'drop step': 2, 'header': 14, 'hint grind': 2, 'close grind': 4}
