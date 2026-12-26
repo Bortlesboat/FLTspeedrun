@@ -33,5 +33,5 @@ run_cmd
       unless m.getRoot == `OAI || m.getRoot == `FLT do continue
       if let some v := c.value? (allowOpaque := true) then goExpr tgt cnt tot v
     IO.println s!"== {tgt} {← tot.get}"
-    for (k, v) in (← cnt.get).toList do
-      if (k.toString.splitOn "Rate.").length > 1 || (k.toString.splitOn "Scale.").length > 1 || (`And).isPrefixOf k || k.toString.startsWith "le_" || k.toString.startsWith "Eq" || k.toString.startsWith "max" || k.toString.startsWith "pow" || k.toString.startsWith "Nat.succ" || k.toString.startsWith "LE" || k.toString.startsWith "Mathlib.Meta" || k.toString.startsWith "Nat.lt" then IO.println s!"{v} {k}"
+    for (ky, nu) in (← cnt.get).toList do
+      if (ky.toString.splitOn "Rate.").length > 1 || (ky.toString.splitOn "Scale.").length > 1 || (`And).isPrefixOf ky || ky.toString.startsWith "le_" || ky.toString.startsWith "Eq" || ky.toString.startsWith "max" || ky.toString.startsWith "pow" || ky.toString.startsWith "Nat.succ" || ky.toString.startsWith "LE" || ky.toString.startsWith "Mathlib.Meta" || ky.toString.startsWith "Nat.lt" then IO.println s!"{nu} {ky}"
