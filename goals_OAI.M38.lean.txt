@@ -1,0 +1,6 @@
+== OAI.M38.lean
+OAI.M38.lean:1:0: error: object file '/home/runner/work/FLTspeedrun/FLTspeedrun/proof-tokens/.lake/build/lib/lean/OAI/M226.olean' of module OAI.M226 does not exist
+
+real	0m0.631s
+user	0m0.144s
+sys	0m0.321s
