@@ -1,9 +1,4 @@
 pkill: killing pid 864 failed: Operation not permitted
 pkill: killing pid 1248 failed: Operation not permitted
-OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Arch.lean theorems 402 read 322 failed [] 80 s
-OAI/M208.lean theorems 90 read 59 failed [] 89 s
-OAI/NumberTheory/Transcendence/Tensor/WireGeometry/Comparison.lean theorems 62 read 46 failed [] 94 s
-OAI/M203.lean theorems 36 read 23 failed [] 60 s
-OAI/NumberTheory/Beal/Mean/Refine.lean theorems 25 read 18 failed [] 62 s
-FLT/Terms.lean theorems 15 read 11 failed [] 19 s
-OAI/NumberTheory/Beal/WindowProtocol/Main.lean theorems 14 read 9 failed [] 74 s
+OAI/M203.lean loaded 29s
+OAI/M203.lean commands 12 places 27 worked 0 in 37s {'sites': 27, 'done': 0}
