@@ -6,24 +6,6 @@ FLT.ilean.hash
 FLT.olean
 FLT.olean.hash
 
-real	0m8.291s
-user	0m9.720s
-sys	0m1.652s
-FLT.lean 1 errors real	0m42.231s
-OAI.M31.lean 4 errors real	1m37.959s
-=== FLT.lean
-!! 87 `grind` failed || ⊢ False [grind] Goal diagnostics [facts] Asserted facts [prop] Nat.Prime «p» [prop] Odd «p» [prop] 5 ≤ «p» [prop] ¬z = 0 [prop] {x, y, z}.gcd id = 1 [prop] x.gcd y = 1 [prop] 1 ≤ x [prop] 1 ≤ y [prop] ∀ (l : Nat.Primes) (U : ℕ), l.fiber_ν (U ^ «p») = 0 ∨ 5 ≤ l.fiber_ν (U ^ «p») [prop] 37778931862957161709568 ≤ z ^ «p» [prop] 1 ≤ x ^ «p» [prop] 1 ≤ y ^ «p» [prop] z ^ «p» = x ^ «p» + y ^ «p» [prop] 
-
-real	0m42.231s
-user	0m39.328s
-sys	0m1.770s
-=== OAI.M31.lean
-!! 1127 could not synthesize default value for parameter 'h' using tactics
-!! 1127 (deterministic) timeout at `whnf`, maximum number of heartbeats (400000) has been reached
-!! 948 (deterministic) timeout at `whnf`, maximum number of heartbeats (400000) has been reached
-!! 1421 (kernel) unknown constant 'OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.verifier_fast'
-
-real	1m37.959s
-user	2m37.042s
-sys	0m2.140s
-SHADOW DONE
+real	0m8.068s
+user	0m9.478s
+sys	0m1.627s
