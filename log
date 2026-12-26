@@ -55,11 +55,12 @@ OAI/NumberTheory/Beal/ScaledModel/ProfileClosure.lean FAILED Traceback (most rec
     raise ValueError('unclosed')
 ValueError: unclosed
 
-OAI/NumberTheory/Transcendence/Tensor/WireGeometry/Comparison.lean round 0 tokens 11259 -> 11180 (79) errors 9 changed 7 bad 7 lines 0 37s {'ok': 117, 'kept': 11, 'sections dropped': 5, 'types dropped': 2, 'merged': 9, 'from headers': 64, 'new variables': 2, 'shared names': 1, 'lines joined': 8, 'name lost': 1}
+OAI/NumberTheory/Transcendence/Tensor/WireGeometry/Comparison.lean round 0 tokens 11259 -> 11180 (79) errors 9 changed 10 bad 10 lines 0 28s {'ok': 117, 'kept': 11, 'sections dropped': 5, 'types dropped': 2, 'merged': 9, 'from headers': 64, 'new variables': 2, 'shared names': 1, 'lines joined': 8, 'name lost': 1}
+     146 L0 def _root_.Function.Frame.bill x := S i D.loss x i :: changed Function.Frame.bill OLD {}ι []inst {}v {}r {}b {}t {}X []inst ()D []inst ()x NEW {}ι₁ []inst {}v {}r {}b {}t {}X []inst ()D ()x₁ []inst WHY concl Real || Real
+     147 L0 lemma _root_.Function.Frame.loss_le_bill x: S i D. :: changed Function.Frame.loss_le_bill OLD {}ι []inst {}v {}r {}b {}t {}X []inst ()D []inst ()x NEW {}ι₁ []inst {}v {}r {}b {}t {}X []inst ()D ()x₁ []inst WHY concl LE.le.{0} Real Real.instLE (Finset.sum.{0, 0} arg.0 Real Real.instAddCommMonoid (Finset.univ.{0} arg.0 arg.1) (fun (i : arg.0) => Function.Frame.loss arg.0 arg.1 arg.2 arg.3 arg.4 arg.5 arg.6 arg.7 arg.8 arg.9 arg.10 i)) (Function.Frame.bill arg.0 arg.1 arg.
+     148 L0 def _root_.Function.Frame.bill_nonneg x :=   sum_n :: changed Function.Frame.bill_nonneg OLD {}ι []inst {}v {}r {}b {}t {}X []inst ()D []inst ()x NEW {}ι₁ []inst {}v {}r {}b {}t {}X []inst ()D []inst ()x WHY concl LE.le.{0} Real (Preorder.toLE.{0} Real Real.instPreorder) (OfNat.ofNat.{0} Real 0 (Zero.toOfNat0.{0} Real (AddZero.toZero.{0} Real (AddZeroClass.toAddZero.{0} Real (AddMonoid.toAddZeroClass.{0} Real (AddCommMonoid.toAddMonoid.{0} Real Real.instAddCommMonoid)))
      131 L0 def _root_.Function.trend (v : k) r b i x :=   r.h :: <def _root_.Function.trend r b i x :=> declaration uses `sorry`
      143 L0 def _root_.Function.lossBound (v : k) i t :=   Rea :: <def _root_.Function.lossBound i t :=> declaration uses `sorry`
      145 L0 def _root_.Function.pairBound (v : k) i j t :=   l :: <def _root_.Function.pairBound i j t :=> declaration uses `sorry`
      149 L0 def _root_.Function.billBound (v : k) t := S i v.l :: <def _root_.Function.billBound t := S i v₁.lo> declaration uses `sorry`
      150 L0 lemma _root_.Function.Frame.bill_avg : 𝔼 x ∈ D.m.c :: <lemma _root_.Function.Frame.bill_avg : 𝔼 x ∈ D> declaration uses `sorry`
-     152 L0 @[fun_prop] lemma _root_.Function.Frame.continuous :: <@[fun_prop] lemma _root_.Function.Frame.continuous_billBou> declaration uses `sorry`
-     153 L0 lemma _root_.Function.Frame.billBound_zero : K v.b :: <have herr i : v.frameErr i 0 = 0> Unknown identifier `v.frameErr`
