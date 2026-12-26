@@ -6,3 +6,17 @@ OAI/M278.lean decls 133 ok 131 model-bad 0 tries 11 dropped-type tokens 126 load
 has type
   NFld K✝
 but is expect
+OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Envelope/Close.lean decls 119 ok 110 model-bad 0 tries 20 dropped-type tokens 83 load 160s work 3s
+     3 expand: #:# Application type mismatch: The argument
+  x
+has type
+  A
+but is expected to ha
+     3 expand: #:# Application type mismatch: The argument
+  «T»
+has type
+  «X» → «K»
+but is expe
+     1 expand: changed AddMonoidHom.hull_map_le_mul OLD [['A', #, [], 'Type u_#'], ['B', #, [], '
+     1 expand: changed AddMonoidHom.hull_map_le OLD [['A', #, [], 'Type u_#'], ['B', #, [], 'Type
+     1 expand: missing instNumberFieldSubtypeMemIntermediateFieldRatTowerStage
