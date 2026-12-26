@@ -1,5 +1,0 @@
-951 Used 229267 heartbeats, which is less than the current maximum of 1600000.
-
-real	0m56.574s
-user	1m5.984s
-sys	0m1.936s
