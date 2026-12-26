@@ -5,9 +5,10 @@ import golf, cut
 from store import key
 pre, d, size, bs = sys.argv[1], sys.argv[2], float(sys.argv[3]), sys.argv[4].split()
 S = set(json.load(open('searched.json')).get('gd2', [])) if os.path.exists('searched.json') else set()
-P = []; tot = 0
+P = []; tot = 0; READY = set(open(sys.argv[5]).read().split()) if len(sys.argv) > 5 else None
 for f in golf.files():
     if f in golf.frozen() or not f.startswith('OAI/') and f != 'FLT.lean': continue
+    if READY and f not in READY: continue
     q = d + '/' + f.replace('/', '.'); t = open(q if os.path.exists(q) else golf.PROOF + '/' + f, encoding='utf-8').read()
     n = sum(golf.count(t[a:b]) for a, b, c in cut.commands(t) if key(t[a:b]) not in S)
     if n < 20: continue

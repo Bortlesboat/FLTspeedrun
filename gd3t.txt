@@ -1,0 +1,10 @@
+OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Envelope/Close.lean 1 2
+OAI/M226.lean 1 2
+OAI/NumberTheory/Transcendence/Tensor/Diagonal/SoupFast.lean 0 4
+OAI/M264.lean 1 2
+OAI/M248.lean 0 1
+OAI/NumberTheory/Transcendence/Tensor/Diagonal/DiskBasic.lean 0 4
+OAI/M41.lean 1 2
+OAI/NumberTheory/Beal/Segre/Thermal.lean 0 1
+OAI/M274.lean 0 1
+OAI/NumberTheory/Beal/Degree/ExposedDeterminant.lean 0 1
