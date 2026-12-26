@@ -10,3 +10,7 @@ STUCK local '  let v := .«mk» I inferInstance <| by\n    intro e\n    rw [e] a
 STUCK local '  let FinPlace «K» := .«mk» I inferInstance <| by\n    intro e\n    rw [e] at this\n    exact Nat.cast_ne_zero.mpr h.ne_zero this'
 STUCK local '  let _ «K» := .«mk» I inferInstance <| by\n    intro e\n    rw [e] at this\n    exact Nat.cast_ne_zero.mpr h.ne_zero this'
 STUCK local '  let v «K» := .«mk» I inferInstance <| by\n    intro e\n    rw [e] at this\n    exact Nat.cast_ne_zero.mpr h.ne_zero this'
+STUCK local '  let _ FinPlace «K» := .«mk» I inferInstance <| by\n    intro e\n    rw [e] at this\n    exact Nat.cast_ne_zero.mpr h.ne_zero this'
+STUCK local '  let v FinPlace «K» := .«mk» I inferInstance <| by\n    intro e\n    rw [e] at this\n    exact Nat.cast_ne_zero.mpr h.ne_zero this'
+STUCK local '  let v : _ := .«mk» I inferInstance <| by\n    intro e\n    rw [e] at this\n    exact Nat.cast_ne_zero.mpr h.ne_zero this'
+STUCK local '  let := .«mk» I inferInstance <| by\n    intro e\n    rw [e] at this\n    exact Nat.cast_ne_zero.mpr h.ne_zero this'
