@@ -4,3 +4,10 @@ pkill: killing pid 1183 failed: Operation not permitted
 Mem:              15           0           6           0           8          14
 Swap:             14           0          14
 files changed  55 files changed, 7831 insertions(+), 8554 deletions(-) tokens 526770 -> 520931 5839
+39s ⚠ [8934/8991] Built OAI.NumberTheory.Transcendence.Shared.SpectralBooks.Fermion (32s)
+39s ⚠ [8935/8991] Built OAI.NumberTheory.ExtendedRiemannHypothesis.Price.Arch (32s)
+42s ⚠ [8936/8991] Built OAI.NumberTheory.Transcendence.Tensor.WireGeometry.Comparison (35s)
+50s ⚠ [8937/8991] Built OAI.NumberTheory.Beal.Cone.PriceModel (10s)
+61s ⚠ [8938/8991] Built OAI.M83 (11s)
+69s ✔ [8939/8991] Built OAI.M74 (19s)
+71s ⚠ [8940/8991] Built OAI.NumberTheory.Beal.Gauss.Sign (20s)
