@@ -47,3 +47,4 @@ OAI/NumberTheory/Beal/WindowPrice/Recession.lean memory 5.5 free 8.9 hung 0 at 1
 OAI/NumberTheory/Beal/WindowPrice/Recession.lean 20/90 commands 2478 -> 2440 (38) 1157s {'proof': 21, 'span': 33, 'header': 14, 'close norm_num': 3, 'this': 1}
 OAI/NumberTheory/Beal/WindowPrice/Recession.lean memory 5.5 free 8.9 hung 0 at 1219s
 OAI/NumberTheory/Beal/WindowPrice/Recession.lean 30/90 commands 3400 -> 3320 (80) 1283s {'proof': 24, 'span': 33, 'header': 18, 'close norm_num': 3, 'this': 2}
+OAI/NumberTheory/Beal/WindowPrice/Recession.lean memory 5.5 free 8.9 hung 0 at 1339s
