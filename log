@@ -17,3 +17,7 @@ OAI/M93.lean build 1 tokens 24720 -> 24698 (22) errors 298 changed 121 bad 52 47
      87 None Application type mismatch: The argument   s has type   «S».Ω v t but is expected to have type   FinPlace «K» in the application   «S».loss T₁ «w» s
      89 None Type mismatch   «S».loss T₁ «w» has type   (v : FinPlace «K») → (t : ℝ) → «S».Ω v t → ℝ but is expected to have type   «S».Ω v t → ℝ
      91 None Application type mismatch: The argument   «S».loss T₁ «w» has type   (v : FinPlace «K») → (t : ℝ) → «S».Ω v t → ℝ but is expected to have type   «S».Ω v t → ℝ in the application   («S».mean v t) («S».
+OAI/M93.lean build 2 tokens 24720 -> 24701 (19) errors 298 changed 121 bad 52 46s
+     87 None Application type mismatch: The argument   s has type   «S».Ω v t but is expected to have type   FinPlace «K» in the application   «S».loss T₁ «w» s
+     89 None Type mismatch   «S».loss T₁ «w» has type   (v : FinPlace «K») → (t : ℝ) → «S».Ω v t → ℝ but is expected to have type   «S».Ω v t → ℝ
+     91 None Application type mismatch: The argument   «S».loss T₁ «w» has type   (v : FinPlace «K») → (t : ℝ) → «S».Ω v t → ℝ but is expected to have type   «S».Ω v t → ℝ in the application   («S».mean v t) («S».
