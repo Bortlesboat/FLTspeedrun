@@ -38,3 +38,4 @@ lemmas in sight 238 switchable 238 commands 7 47s []
 OAI/M246.lean SD done 7 of 7 needs 2 with a stand-in 2 {'tests': 55} 285s
 OAI/NumberTheory/Transcendence/Tensor/Diagonal/SeparatorConstruction.lean loaded 35 s 86 commands, errors 0
 lemmas in sight 212 switchable 212 commands 9 36s []
+OAI/NumberTheory/Transcendence/Tensor/Diagonal/SeparatorConstruction.lean SD done 9 of 9 needs 3 with a stand-in 0 {'tests': 48} 425s
