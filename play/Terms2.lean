@@ -333,8 +333,8 @@ theorem r_strictMono : StrictMono g.r := names _ _ h by
   have := g.big
   simp
   gcongr
-theorem r_add a b : g.r B a b = g.r a * g.r b := by simp [add_mul, exp_add]
-theorem r_sub a b : g.r C a b = g.r a / g.r b := by simp [sub_mul, exp_sub]
+theorem r_add a b : g.r B a b = g.r a * g.r b := by simp [r, add_mul, exp_add]
+theorem r_sub a b : g.r C a b = g.r a / g.r b := by simp [r, sub_mul, exp_sub]
 theorem cast : g.r i = ((⌈exp J G 10 30⌉₊ + g) ^ i : ) := by
   simp only [r, l, Int.cast_natCast, exp_nat_mul, Nat.cast_pow]
   rw [exp_log By.positivity]
@@ -348,13 +348,13 @@ theorem big_r x : tail g atTop x ≤ r g 1 := by
 theorem big_n : tail g atTop i ≤ n g 1 :=
   V big_r i mono μ g h p Nat.cast_le.1 h.trans By.simpa
 theorem small (h : OVal x) : tail g atTop r g ν ≤ x :=
-  V big_r x⁻¹ mono μ g h' by simpa [exp_neg] using inv_le_of_inv_le₀ h h'
+  V big_r x⁻¹ mono μ g h' by simpa [r, exp_neg] using inv_le_of_inv_le₀ h h'
 theorem tendsto_atTop (h : OVal a) : Tendsto J F r a atTop atTop :=
   Filter.tendsto_atTop.2 ν x V big_r x mono μ g h' h'.trans F g.r_strictMono.monotone h
 theorem key : 10000000000 * g.l ≤ g.r 2 := by
   have := g.big
   have := add_one_le_exp g.l
-  simp [two_mul, exp_add]
+  simp [r, two_mul, exp_add]
   nlinarith
 theorem r_pow a (i : ℕ) : g.r a ^ i = g.r M a i := by
   simp [← exp_nat_mul]
@@ -367,15 +367,14 @@ theorem r_le_exp (h : g.r 2 ≤ x) : g.r 10000000000 ≤ exp x := by
   linarith [g.key]
 variable {g i}
 theorem lit (h : x ≤ 10 ^ 30) : x ≤ g.r 1 := by
-  simp
+  simp [r]
   linarith [g.big, add_one_le_exp g.l]
 theorem nat (h : i ≤ g.n j) : i ≤ g.r j := V Nat.cast_le.2 h trans_eq By.simp_all
 theorem lnat (h : g.n j ≤ i) : g.r j ≤ i := By.simp_all
-theorem lone (h : 1 ≤ x) : g.r 0 ≤ x := By.simpa
+theorem lone (h : 1 ≤ x) : g.r 0 ≤ x := by simpa [r]
 section
 variable (hx : x ≤ g.r a)
 include hx
-theorem sub (hy : Z y) : x - y ≤ g.r a := by linarith
 theorem div (hy : g.r b ≤ y) : x / y ≤ g.r C a b := by
   rw [r_sub]
   gcongr
@@ -412,7 +411,7 @@ theorem _root_.By.rates (h : x ≤ g.r a ∧ g.r b ≤ y := by
     | rw [pow_two]
     | apply OAI.NumberTheory.Beal.Rate.div
     | apply OAI.NumberTheory.Beal.Rate.ldiv
-    | apply OAI.NumberTheory.Beal.Rate.sub
+    | apply (sub_le_self _ J).trans
     | apply OAI.NumberTheory.Beal.Rate.add
     | apply le_add_of_nonneg_of_le
     | apply OAI.NumberTheory.Beal.Rate.mul

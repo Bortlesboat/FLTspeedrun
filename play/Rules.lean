@@ -1,0 +1,37 @@
+import FLT
+open Lean
+def goExpr (tgt : Name) (cnt : IO.Ref (NameMap Nat)) (tot : IO.Ref Nat) (e : Expr) : IO Unit := do
+  let seen ← IO.mkRef ({} : Std.HashSet UInt64)
+  let rec visit (e : Expr) (fuel : Nat) : IO Unit := do
+    match fuel with
+    | 0 => pure ()
+    | fuel+1 =>
+      if (← seen.get).contains e.hash then return
+      seen.modify (·.insert e.hash)
+      if e.isApp && e.getAppFn.isConstOf tgt then
+        tot.modify (·+1)
+        let mut s : NameSet := {}
+        for a in e.getAppArgs do
+          for c in a.getUsedConstants do s := s.insert c
+        for c in s do cnt.modify fun m => m.insert c ((m.find? c).getD 0 + 1)
+      match e with
+      | .app f a => visit f fuel; visit a fuel
+      | .lam _ t b _ => visit t fuel; visit b fuel
+      | .forallE _ t b _ => visit t fuel; visit b fuel
+      | .letE _ t v b _ => visit t fuel; visit v fuel; visit b fuel
+      | .mdata _ b => visit b fuel
+      | .proj _ _ b => visit b fuel
+      | _ => pure ()
+  visit e 100000
+run_cmd
+  let env ← getEnv
+  for tgt in [`By.rates, `By.bound, `By.bounds] do
+    let cnt ← IO.mkRef ({} : NameMap Nat); let tot ← IO.mkRef 0
+    for (n, c) in env.constants.map₁.toList do
+      let some i := env.getModuleIdxFor? n | continue
+      let m := env.header.moduleNames[i]!
+      unless m.getRoot == `OAI || m.getRoot == `FLT do continue
+      if let some v := c.value? (allowOpaque := true) then goExpr tgt cnt tot v
+    IO.println s!"== {tgt} {← tot.get}"
+    for (k, v) in (← cnt.get).toList do
+      if (k.toString.splitOn "Rate.").length > 1 || (k.toString.splitOn "Scale.").length > 1 || (`And).isPrefixOf k || k.toString.startsWith "le_" || k.toString.startsWith "Eq" || k.toString.startsWith "max" || k.toString.startsWith "pow" || k.toString.startsWith "Nat.succ" || k.toString.startsWith "LE" || k.toString.startsWith "Mathlib.Meta" || k.toString.startsWith "Nat.lt" then IO.println s!"{v} {k}"
