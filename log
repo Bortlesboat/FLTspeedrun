@@ -22,3 +22,5 @@ BrokenPipeError: [Errno 32] Broken pipe
   File "/mnt/w/cmd/golf.py", line 136, in send
     self.p.stdin.flush()
 BrokenPipeError: [Errno 32] Broken pipe
+OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Envelope/Close.lean: loaded in 73s, 201 commands, errors 0
+OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Envelope/Close.lean memory 2.3 free 12.9 hung 0 at 77s
