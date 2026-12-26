@@ -18,3 +18,13 @@ OAI/M147.lean 30/167 commands 7011 -> 6926 (85) 242s {'pattern let': 58, 'join':
 OAI/M147.lean 40/167 commands 7600 -> 7515 (85) 246s {'pattern let': 58, 'join': 4, 'by exact': 2, 'fold plain': 12, 'bullet': 5, 'fold typed': 1, 'pattern obtain': 3}
 OAI/M147.lean 50/167 commands 8203 -> 8115 (88) 251s {'pattern let': 61, 'join': 4, 'by exact': 2, 'fold plain': 12, 'bullet': 5, 'fold typed': 1, 'pattern obtain': 3}
 OAI/M147.lean 60/167 commands 8660 -> 8572 (88) 252s {'pattern let': 65, 'join': 4, 'by exact': 2, 'fold plain': 12, 'bullet': 5, 'fold typed': 1, 'pattern obtain': 3}
+OAI/M147.lean 70/167 commands 9041 -> 8949 (92) 254s {'pattern let': 65, 'join': 4, 'by exact': 2, 'fold plain': 12, 'bullet': 5, 'fold typed': 1, 'pattern obtain': 3}
+OAI/M147.lean 80/167 commands 9387 -> 9295 (92) 255s {'pattern let': 65, 'join': 4, 'by exact': 2, 'fold plain': 12, 'bullet': 5, 'fold typed': 1, 'pattern obtain': 3}
+OAI/M147.lean 90/167 commands 9694 -> 9602 (92) 256s {'pattern let': 65, 'join': 4, 'by exact': 2, 'fold plain': 12, 'bullet': 5, 'fold typed': 1, 'pattern obtain': 3}
+OAI/M147.lean 100/167 commands 9949 -> 9857 (92) 257s {'pattern let': 65, 'join': 4, 'by exact': 2, 'fold plain': 12, 'bullet': 5, 'fold typed': 1, 'pattern obtain': 3}
+OAI/M147.lean 110/167 commands 10206 -> 10114 (92) 257s {'pattern let': 65, 'join': 4, 'by exact': 2, 'fold plain': 12, 'bullet': 5, 'fold typed': 1, 'pattern obtain': 3}
+OAI/M147.lean 120/167 commands 10463 -> 10371 (92) 257s {'pattern let': 65, 'join': 4, 'by exact': 2, 'fold plain': 12, 'bullet': 5, 'fold typed': 1, 'pattern obtain': 3}
+OAI/M147.lean 130/167 commands 10674 -> 10582 (92) 258s {'pattern let': 65, 'join': 4, 'by exact': 2, 'fold plain': 12, 'bullet': 5, 'fold typed': 1, 'pattern obtain': 3}
+OAI/M147.lean 140/167 commands 10872 -> 10780 (92) 258s {'pattern let': 65, 'join': 4, 'by exact': 2, 'fold plain': 12, 'bullet': 5, 'fold typed': 1, 'pattern obtain': 3}
+OAI/M147.lean 150/167 commands 11022 -> 10930 (92) 258s {'pattern let': 65, 'join': 4, 'by exact': 2, 'fold plain': 12, 'bullet': 5, 'fold typed': 1, 'pattern obtain': 3}
+OAI/M147.lean 160/167 commands 11137 -> 11045 (92) 258s {'pattern let': 65, 'join': 4, 'by exact': 2, 'fold plain': 12, 'bullet': 5, 'fold typed': 1, 'pattern obtain': 3}
