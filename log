@@ -18,3 +18,5 @@ OAI/M38.lean theorems 22 read 17 failed [{'i': 99, 'fail': "header ['s', 'A', 'E
 OAI/NumberTheory/Beal/SpectralBound/Inequality.lean theorems 10 read 5 failed [] 134 s
 OAI/NumberTheory/Beal/Sensor/Trajectory.lean theorems 99 read 72 failed [] 22 s
 OAI/M203.lean theorems 36 read 23 failed [] 52 s
+OAI/NumberTheory/Beal/SectorTap/Sweep.lean theorems 43 read 36 failed [] 35 s
+OAI/NumberTheory/Beal/Segre/Thermal.lean theorems 8 read 2 failed [] 85 s
