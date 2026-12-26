@@ -51,3 +51,19 @@ OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Envelope/Close.lean merge 1 tok
 OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Envelope/Close.lean GD OK saved 124 of 16987 in 847s
 OAI/NumberTheory/Beal/Cone/PriceModel.lean: loaded in 27s, 232 commands, errors 0
 OAI/NumberTheory/Beal/Cone/PriceModel.lean memory 2.2 free 12.9 hung 0 at 31s
+OAI/NumberTheory/Beal/Cone/PriceModel.lean 10/144 commands 2859 -> 2840 (19) 52s {'fold plain': 6, 'pattern obtain': 3, 'bullet': 2, 'fold typed': 1, 'this': 1, 'pattern let': 4, 'join': 1}
+OAI/NumberTheory/Beal/Cone/PriceModel.lean 20/144 commands 3887 -> 3856 (31) 57s {'fold plain': 7, 'pattern obtain': 11, 'bullet': 2, 'fold typed': 6, 'this': 1, 'pattern let': 7, 'join': 4, 'have small': 4}
+OAI/NumberTheory/Beal/Cone/PriceModel.lean 30/144 commands 4452 -> 4420 (32) 58s {'fold plain': 7, 'pattern obtain': 11, 'bullet': 2, 'fold typed': 11, 'this': 1, 'pattern let': 8, 'join': 4, 'have small': 4}
+OAI/NumberTheory/Beal/Cone/PriceModel.lean 40/144 commands 4959 -> 4924 (35) 59s {'fold plain': 7, 'pattern obtain': 11, 'bullet': 2, 'fold typed': 11, 'this': 1, 'pattern let': 11, 'join': 4, 'have small': 4}
+OAI/NumberTheory/Beal/Cone/PriceModel.lean 50/144 commands 5355 -> 5320 (35) 60s {'fold plain': 7, 'pattern obtain': 11, 'bullet': 2, 'fold typed': 11, 'this': 1, 'pattern let': 14, 'join': 4, 'have small': 4}
+OAI/NumberTheory/Beal/Cone/PriceModel.lean 60/144 commands 5731 -> 5693 (38) 61s {'fold plain': 7, 'pattern obtain': 11, 'bullet': 2, 'fold typed': 11, 'this': 1, 'pattern let': 14, 'join': 4, 'have small': 4}
+OAI/NumberTheory/Beal/Cone/PriceModel.lean 70/144 commands 5998 -> 5960 (38) 62s {'fold plain': 7, 'pattern obtain': 11, 'bullet': 2, 'fold typed': 11, 'this': 1, 'pattern let': 14, 'join': 4, 'have small': 4}
+OAI/NumberTheory/Beal/Cone/PriceModel.lean 80/144 commands 6265 -> 6227 (38) 62s {'fold plain': 7, 'pattern obtain': 11, 'bullet': 2, 'fold typed': 11, 'this': 1, 'pattern let': 14, 'join': 4, 'have small': 4}
+OAI/NumberTheory/Beal/Cone/PriceModel.lean 90/144 commands 6438 -> 6400 (38) 62s {'fold plain': 7, 'pattern obtain': 11, 'bullet': 2, 'fold typed': 11, 'this': 1, 'pattern let': 14, 'join': 4, 'have small': 4}
+OAI/NumberTheory/Beal/Cone/PriceModel.lean 100/144 commands 6608 -> 6570 (38) 63s {'fold plain': 7, 'pattern obtain': 11, 'bullet': 2, 'fold typed': 11, 'this': 1, 'pattern let': 14, 'join': 4, 'have small': 4}
+OAI/NumberTheory/Beal/Cone/PriceModel.lean 110/144 commands 6768 -> 6730 (38) 63s {'fold plain': 7, 'pattern obtain': 11, 'bullet': 2, 'fold typed': 11, 'this': 1, 'pattern let': 14, 'join': 4, 'have small': 4}
+OAI/NumberTheory/Beal/Cone/PriceModel.lean 120/144 commands 6905 -> 6867 (38) 63s {'fold plain': 7, 'pattern obtain': 11, 'bullet': 2, 'fold typed': 11, 'this': 1, 'pattern let': 14, 'join': 4, 'have small': 4}
+OAI/NumberTheory/Beal/Cone/PriceModel.lean 130/144 commands 7055 -> 7017 (38) 63s {'fold plain': 7, 'pattern obtain': 11, 'bullet': 2, 'fold typed': 11, 'this': 1, 'pattern let': 14, 'join': 4, 'have small': 4}
+OAI/NumberTheory/Beal/Cone/PriceModel.lean 140/144 commands 7167 -> 7129 (38) 63s {'fold plain': 7, 'pattern obtain': 11, 'bullet': 2, 'fold typed': 11, 'this': 1, 'pattern let': 14, 'join': 4, 'have small': 4}
+OAI/NumberTheory/Beal/Cone/PriceModel.lean searched 144 of 144 commands: 8027 -> 7972 (55) in 65s gain {'fold plain': 7, 'pattern obtain': 11, 'bullet': 2, 'fold typed': 11, 'this': 1, 'pattern let': 14, 'join': 4, 'have small': 4} undone {}
+    {'local': 209, 'local ms': 108481, 'try join': 25, 'try pattern obtain': 20, 'try pattern let': 58, 'try bullet': 2, 'hit bullet': 2, 'try fold plain': 10, 'hit fold plain': 3, 'hit pattern let': 6, 'try unused have': 22, 'try fold typed': 31, 'hit fold typed': 3, 'hit pattern obtain': 3, 'full': 10, 'try this': 1, 'hit this': 1, 'hit join': 3, 'full ms': 16371, 'try have small': 3, 'hit have small': 1, 'no paths': 3}
