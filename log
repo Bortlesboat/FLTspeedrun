@@ -55,3 +55,9 @@ STUCK local '  grind'
 STUCK local '  grind [intervalIntegral.norm_integral_le_of_norm_le_const]'
 STUCK local '        apply (by\n          rw [← (by\n          simpa  [z.low_pos.le.max_eq_right, this] using this.integral_up 0 z.low : ), ←\n            IsGalois.card_aut_eq_finrank, Nat.card_eq_fintype_card, ←
 STUCK local '        apply (by\n          rw [← (by\n          simpa  [z.low_pos.le.max_eq_right, this] using this.integral_up 0 z.low : ), ←\n            IsGalois.card_aut_eq_finrank, Nat.card_eq_fintype_card, ←
+STUCK local '        apply (by\n          rw [← (by\n          simpa  [z.low_pos.le.max_eq_right, this] using this.integral_up 0 z.low : ), ←\n            IsGalois.card_aut_eq_finrank, Nat.card_eq_fintype_card, ←
+STUCK local '        apply (by\n          rw [← (by\n          simpa  [z.low_pos.le.max_eq_right, this] using this.integral_up 0 z.low : ), ←\n            IsGalois.card_aut_eq_finrank, Nat.card_eq_fintype_card, ←
+STUCK local '        apply (by\n          rw [← (by\n          simpa  [z.low_pos.le.max_eq_right, this] using this.integral_up 0 z.low : ), ←\n            IsGalois.card_aut_eq_finrank, Nat.card_eq_fintype_card, ←
+STUCK local '        apply (by\n          rw [← (by\n          simpa  [z.low_pos.le.max_eq_right, this] using this.integral_up 0 z.low : ), ←\n            IsGalois.card_aut_eq_finrank, Nat.card_eq_fintype_card, ←
+STUCK local '        linarith [exp_le_exp.mpr <| By.grind]'
+STUCK local '        apply (by\n          rw [← (by\n          simpa  [z.low_pos.le.max_eq_right, this] using this.integral_up 0 z.low : ), ←\n            IsGalois.card_aut_eq_finrank, Nat.card_eq_fintype_card, ←
