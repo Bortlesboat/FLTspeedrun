@@ -11,3 +11,8 @@ OAI/M38.lean round 0 tokens 7026 -> 6963 (63) errors 4 changed 0 bad 0 lines 3 1
      line 6 <cale.Starter s) (n₁) (g₁ : A₁.Guess> Invalid field `Guess`: The environment does not contain `OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.Starter.Gues
      line 42 <variable (t : «E».Tile) (r : «E».Row) {n A₁} {x : Fin.Term> Invalid field `Tile`: The environment does not contain `OAI.NumberTheory.Transcendence.Tensor.Diago
      line 99 <: «E».Tile) («p» v) (d : «E».Small)> Invalid field `Small`: The environment does not contain `OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.Starter.Stag
+OAI/NumberTheory/Beal/JetBounds/Taper.lean round 0 tokens 2960 -> 2877 (83) errors 2 changed 0 bad 0 lines 2 39s {'ok': 30, 'kept': 2, 'sections dropped': 5, 'types dropped': 4, 'merged': 6, 'from headers': 10, 'lines joined': 8}
+     line 24 <t.Primes.Budget «p»} («C» : b.Chart κ₁ B₁ H₁) (hd : D ≤ B₁)> Invalid field `Chart`: The environment does not contain `Nat.Primes.Budget.Chart`, so it is not po
+     line 53 <{x y a₁ D₁ H₁ N₁} («S» : «T».Taper a₁ D₁ H₁ N₁) (τ) {t «u»}> Invalid field `Taper`: The environment does not contain `Ultrafilter.Series.Frame.Taper`, so it is
+OAI/NumberTheory/Beal/Mean/Refine.lean round 0 tokens 3126 -> 3105 (21) errors 0 changed 0 bad 0 lines 0 51s {'kept': 5, 'ok': 24, 'types dropped': 2, 'from headers': 15, 'lines joined': 4, 'name lost': 1}
+OAI/NumberTheory/Beal/Mean/Refine.lean OK saved 21 of 3126 after 1 rounds 51s
