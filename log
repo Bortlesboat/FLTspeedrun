@@ -80,3 +80,5 @@ OAI/M178.lean memory 5.7 free 9.0 hung 0 at 3359s
 OAI/M178.lean searched 33 of 33 commands: 3707 -> 3589 (118) in 3363s gain {'header': 23, 'span': 56, 'proof': 30, 'header proof': 1, 'close simp_all': 3, 'close grind': 5} undone {'close simp': 2}
     {'full': 15820, 'full ms': 5988653, 'local': 43916, 'local ms': 4282896, 'search': 324, 'search ms': 1021665, 'span ok': 129, 'span': 43011, 's closers': 3404, 's header': 1180, 's spans': 622, 'tclose': 4576, 'tclose ms': 1109620, 's proofs': 494, 's drop': 86, 'proof hit': 20, 'span full no': 72, 'undone': 2, 'item unusable': 4}
 OAI/M178.lean part 1 of 2 finished
+OAI/NumberTheory/Beal/PowerPrice/Zoom.lean: loaded in 21s, 35 commands, errors 0
+OAI/NumberTheory/Beal/PowerPrice/Zoom.lean memory 2.7 free 12.4 hung 0 at 25s
