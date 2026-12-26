@@ -1,0 +1,5 @@
+OAI/NumberTheory/Beal/Cone/PriceModel.lean
+OAI/M83.lean
+OAI/NumberTheory/Beal/SectorTap/Sweep.lean
+OAI/M151.lean
+OAI/NumberTheory/Beal/PowerPrice/Zoom.lean
