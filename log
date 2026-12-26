@@ -32,3 +32,12 @@ OAI/M205.lean memory 2.3 free 12.8 hung 0 at 92s
 OAI/M205.lean memory 2.5 free 12.5 hung 0 at 212s
 OAI/M205.lean 10/119 commands 4805 -> 4747 (58) 267s {'fold plain': 7, 'pattern obtain': 4, 'fold typed': 21, 'pattern let': 31, 'pattern intro': 2, 'unused have': 8}
 OAI/M205.lean 20/119 commands 6185 -> 6098 (87) 284s {'fold plain': 7, 'pattern obtain': 7, 'fold typed': 23, 'pattern let': 37, 'pattern intro': 2, 'unused have': 8, 'join': 3}
+OAI/M205.lean 30/119 commands 6980 -> 6890 (90) 290s {'fold plain': 7, 'pattern obtain': 7, 'fold typed': 23, 'pattern let': 41, 'pattern intro': 2, 'unused have': 8, 'join': 3}
+OAI/M205.lean 40/119 commands 7495 -> 7401 (94) 293s {'fold plain': 7, 'pattern obtain': 7, 'fold typed': 23, 'pattern let': 41, 'pattern intro': 2, 'unused have': 8, 'join': 3}
+OAI/M205.lean 50/119 commands 7899 -> 7805 (94) 295s {'fold plain': 7, 'pattern obtain': 7, 'fold typed': 23, 'pattern let': 41, 'pattern intro': 2, 'unused have': 8, 'join': 3}
+OAI/M205.lean 60/119 commands 8218 -> 8124 (94) 296s {'fold plain': 7, 'pattern obtain': 7, 'fold typed': 23, 'pattern let': 41, 'pattern intro': 2, 'unused have': 8, 'join': 3}
+OAI/M205.lean 70/119 commands 8490 -> 8396 (94) 297s {'fold plain': 7, 'pattern obtain': 7, 'fold typed': 23, 'pattern let': 41, 'pattern intro': 2, 'unused have': 8, 'join': 3}
+OAI/M205.lean 80/119 commands 8669 -> 8575 (94) 297s {'fold plain': 7, 'pattern obtain': 7, 'fold typed': 23, 'pattern let': 41, 'pattern intro': 2, 'unused have': 8, 'join': 3}
+OAI/M205.lean 90/119 commands 8907 -> 8813 (94) 304s {'fold plain': 7, 'pattern obtain': 7, 'fold typed': 23, 'pattern let': 41, 'pattern intro': 2, 'unused have': 8, 'join': 3}
+OAI/M205.lean 100/119 commands 9080 -> 8986 (94) 305s {'fold plain': 7, 'pattern obtain': 7, 'fold typed': 23, 'pattern let': 41, 'pattern intro': 2, 'unused have': 8, 'join': 3}
+OAI/M205.lean 110/119 commands 9211 -> 9117 (94) 307s {'fold plain': 7, 'pattern obtain': 7, 'fold typed': 23, 'pattern let': 41, 'pattern intro': 2, 'unused have': 8, 'join': 3}
