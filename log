@@ -7,3 +7,4 @@ OAI/M93.lean: loaded in 48s, 759 commands, errors 0
 STUCK local '    let := .«mk» «X» this'
 STUCK local '    let «L».Tag := .«mk» «X» this'
 STUCK local '  exact Filter.Eventually.of_forall ν i .comap _ K add Cone.PriceModel.Body.Slide.refl _'
+STUCK local '  rw [(by\n    sorry : T.tap = fun a : T.tap.supp =>\n        .copy a.val J F T.tap.encode a)]'
