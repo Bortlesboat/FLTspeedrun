@@ -27,3 +27,4 @@ OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Envelope/Close.lean memory 4.2 
 OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Envelope/Close.lean memory 4.2 free 10.8 hung 0 at 2828s
 OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Envelope/Close.lean memory 4.2 free 10.8 hung 0 at 2948s
 OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Envelope/Close.lean 10/59 commands 5431 -> 5350 (81) 2954s {'close grind': 20, 'span': 23, 'proof': 37, 'hint grind': 2, 'close module': 5, 'hint simp': 3, 'hint simpa': 4, 'drop step': 3, 'header': 5}
+OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Envelope/Close.lean memory 4.2 free 10.8 hung 0 at 3068s
