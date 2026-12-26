@@ -27,3 +27,4 @@ OAI/NumberTheory/Beal/Jets/WittScale.lean searched 117 of 117 commands: 6379 -> 
 OAI/NumberTheory/Beal/Jets/WittScale.lean part 1 of 3 finished
 OAI/NumberTheory/Transcendence/Tensor/WireGeometry/Crossing.lean: loaded in 34s, 17 commands, errors 0
 OAI/NumberTheory/Transcendence/Tensor/WireGeometry/Crossing.lean memory 2.2 free 12.6 hung 0 at 38s
+OAI/NumberTheory/Transcendence/Tensor/WireGeometry/Crossing.lean memory 4.2 free 10.6 hung 0 at 158s
