@@ -1,2 +1,5 @@
 pkill: killing pid 864 failed: Operation not permitted
 pkill: killing pid 1248 failed: Operation not permitted
+823s ⚠ [8990/8991] Built OAI.NumberTheory.Beal.SpectralBound.Inequality (39s)
+848s ✔ [8991/8991] Built FLT (25s)
+BUILD OK 848 s
