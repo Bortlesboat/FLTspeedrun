@@ -1,8 +1,4 @@
-!! 599 could not synthesize default value for parameter 'h' using tactics
-!! 599 (deterministic) timeout at `«tactic execution»`, maximum number of heartbeats (200000) has been reached
-!! 518 (deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has been reached
-!! 681 (kernel) unknown constant 'OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.Starter.Stage.fast'
 
-real	0m22.154s
-user	0m56.627s
-sys	0m1.017s
+real	0m18.753s
+user	0m51.655s
+sys	0m1.039s
