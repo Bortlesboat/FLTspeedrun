@@ -55,3 +55,4 @@ OAI/NumberTheory/Beal/SectorTap/Sweep.lean searched 55 of 55 commands: 4051 -> 3
     {'local': 25546, 'local ms': 2850939, 'search': 238, 'search ms': 1114600, 's closers': 1959, 'span ok': 114, 'span': 27132, 's spans': 707, 'tclose': 4114, 'tclose ms': 744389, 's proofs': 535, 's drop': 123, 'proof hit': 14, 'full': 13758, 'full ms': 2293836, 'span full no': 78, 's header': 603, 'item unusable': 4, 'header unusable': 5, 'undone': 15}
 OAI/NumberTheory/Beal/SectorTap/Sweep.lean part 0 of 1 finished
 OAI/NumberTheory/Beal/LocalModel/Construction.lean: loaded in 25s, 64 commands, errors 0
+OAI/NumberTheory/Beal/LocalModel/Construction.lean memory 2.5 free 12.5 hung 0 at 29s
