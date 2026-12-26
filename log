@@ -85,3 +85,4 @@ OAI/NumberTheory/Beal/SectorTap/Tile.lean memory 2.2 free 12.9 hung 0 at 34s
 OAI/NumberTheory/Beal/SectorTap/Tile.lean 10/19 commands 881 -> 878 (3) 41s {'pattern let': 14, 'join': 1}
 OAI/NumberTheory/Beal/SectorTap/Tile.lean memory 2.3 free 12.8 hung 0 at 154s
 OAI/NumberTheory/Beal/SectorTap/Tile.lean memory 2.3 free 12.8 hung 0 at 274s
+OAI/NumberTheory/Beal/SectorTap/Tile.lean memory 2.3 free 12.8 hung 0 at 394s
