@@ -71,3 +71,10 @@ OAI/NumberTheory/Beal/Cone/PriceModel.lean merge 0 tokens 8700 -> 8645 (55) erro
 OAI/NumberTheory/Beal/Cone/PriceModel.lean GD OK saved 55 of 8700 in 90s
 OAI/M203.lean: loaded in 36s, 80 commands, errors 0
 OAI/M203.lean memory 2.3 free 12.9 hung 0 at 40s
+OAI/M203.lean 10/46 commands 3485 -> 3454 (31) 155s {'pattern let': 18, 'fold typed': 6, 'join': 6}
+OAI/M203.lean memory 2.3 free 12.6 hung 0 at 160s
+OAI/M203.lean 20/46 commands 4559 -> 4523 (36) 163s {'pattern let': 30, 'fold typed': 6, 'join': 6, 'pattern obtain': 10}
+OAI/M203.lean 30/46 commands 4985 -> 4946 (39) 167s {'pattern let': 33, 'fold typed': 6, 'join': 6, 'pattern obtain': 10}
+OAI/M203.lean 40/46 commands 5213 -> 5174 (39) 168s {'pattern let': 33, 'fold typed': 6, 'join': 6, 'pattern obtain': 10}
+OAI/M203.lean searched 46 of 46 commands: 5709 -> 5650 (59) in 171s gain {'pattern let': 36, 'fold typed': 6, 'join': 6, 'pattern obtain': 10} undone {}
+    {'local': 149, 'local ms': 163453, 'block unusable': 10, 'full': 116, 'try unused have': 22, 'no paths': 6, 'full ms': 507768, 'try fold typed': 36, 'try pattern obtain': 41, 'hit pattern obtain': 2, 'try join': 24, 'try pattern let': 78, 'hit pattern let': 12, 'hit join': 3, 'hit fold typed': 2, 'time': 2, 'try fold plain': 6, 'try this': 4}
