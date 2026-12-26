@@ -10,3 +10,10 @@ OAI/NumberTheory/Transcendence/Tensor/WireGeometry/Comparison.lean round 0 token
      150 L0 lemma _root_.Function.Frame.bill_avg : 𝔼 x ∈ D.m.c :: <lemma _root_.Function.Frame.bill_avg : 𝔼 x ∈ D> declaration uses `sorry`
      152 L0 @[fun_prop] lemma _root_.Function.Frame.continuous :: <@[fun_prop] lemma _root_.Function.Frame.continuous_billBou> declaration uses `sorry`
      153 L0 lemma _root_.Function.Frame.billBound_zero : K v.b :: <have herr i : v.frameErr i 0 = 0> Unknown identifier `v.frameErr`
+OAI/NumberTheory/Beal/JetBounds/BoundedProbes.lean round 0 tokens 2855 -> 2793 (62) errors 3 changed 1 bad 1 lines 1 27s {'ok': 53, 'kept': 25, 'sections dropped': 5, 'merged': 1, 'from headers': 32, 'new variables': 1, 'lines joined': 7}
+     line 1 <«X» i →+ Y i) {«P» «Q» : «L».BProbe I «X»}> Invalid field `BProbe`: The environment does not contain `Ultrafilter.Series.BProbe`, so it is not possible to proj
+     2 L0 theorem _root_.LE.le.pull_push_of_kernel : X i Fun :: <robe «L» I «X» x → (R i «w» K f i G x i «w») →> Unknown identifier `f`  Note: It is not possible to treat `f` as an implicitly bound variable here because the `autoImplicit` option is set to `false`.
+OAI/M31.lean round 0 tokens 11318 -> 11198 (120) errors 3 changed 1 bad 2 lines 1 105s {'ok': 205, 'kept': 18, 'sections dropped': 8, 'merged': 4, 'from headers': 149, 'new variables': 5, 'lines joined': 11}
+     line 266 <«σ» → A.Public → ℤ} (r : «S».publicCodec.Emissions> Invalid field `publicCodec`: The environment does not contain `OAI.NumberTheory.Transcendence.Tensor.Diagon
+     74 L0 def _root_.Fin.prev {n} : n.Fin → Fin n := by   in :: changed Fin.prev OLD {}n ()a NEW {}n {}k ()a WHY arg 1 LT.lt.{0} Nat instLTNat (HSub.hSub.{0, 0, 0} Nat Nat Nat (instHSub.{0} Nat instSubNat) arg.0 (OfNat.ofNat.{0} Nat 1 (instOfNatNat 1))) arg.0 || LEFT [Fin arg.0]
+     139 L0 theorem _root_.OAI.NumberTheory.Transcendence.Tens :: <rw [Nat.Net.last_trace, sh, msg,> Unknown identifier `sh`
