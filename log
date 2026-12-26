@@ -1,5 +1,4 @@
-!! 509 unsolved goals || ⊢ True ∨ s.N = 0 ∧ ¬n = 0 ∧ ¬m = 0
 
-real	0m5.584s
-user	0m5.968s
-sys	0m1.436s
+real	0m5.401s
+user	0m5.699s
+sys	0m1.437s
