@@ -82,3 +82,4 @@ OAI/NumberTheory/Transcendence/Tensor/WireGeometry/Comparison.lean none apply
 OAI/NumberTheory/Transcendence/Tensor/WireGeometry/Crossing.lean fine without 9 53s
 OAI/NumberTheory/Transcendence/Tensor/Diagonal/DiskBasic.lean needs TensorPrice.Raw.one_obj
 OAI/NumberTheory/Beal/Profile/RasterDensity.lean needs Cone.Env.Mux.top_scale
+OAI/NumberTheory/Transcendence/Tensor/Diagonal/DiskBasic.lean needs 1 of 9 and then OK 608s
