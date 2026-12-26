@@ -1,6 +1,8 @@
 pkill: killing pid 869 failed: Operation not permitted
 pkill: killing pid 1138 failed: Operation not permitted
+OAI/NumberTheory/Beal/JetBounds/Aligned.lean results for 0 commands 0 -> 0 0
 OAI/NumberTheory/Beal/JetBounds/Aligned.lean: loaded in 36s, 314 commands, errors 0
+OAI/NumberTheory/Beal/JetBounds/Aligned.lean results from elsewhere 0 known now 0
 OAI/NumberTheory/Beal/JetBounds/Aligned.lean searched 0 of 177 commands: 0 -> 0 (0) in 36s gain {} undone {}
     {}
-cp: cannot stat '/mnt/w/out/gd2/new/OAI.NumberTheory.Beal.JetBounds.Aligned.lean': No such file or directory
+cp: cannot stat '/mnt/w/out/gdk/new/OAI.NumberTheory.Beal.JetBounds.Aligned.lean': No such file or directory
