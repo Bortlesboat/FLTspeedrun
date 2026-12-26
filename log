@@ -10,3 +10,5 @@ OAI/NumberTheory/Beal/Jets/WittScale.lean memory 2.3 free 12.7 hung 0 at 533s
 OAI/NumberTheory/Beal/Jets/WittScale.lean memory 2.3 free 12.7 hung 0 at 653s
 HIT 11 -> 6 882ms Nat.Primes.Prism.common_teich :: rw [← Nat.Primes.Prism.ker] ;   simp_all <= rw [← P.ker, map_sub, et, sub_self]
 OAI/NumberTheory/Beal/Jets/WittScale.lean memory 2.3 free 12.7 hung 0 at 773s
+OAI/NumberTheory/Beal/Jets/WittScale.lean 10/118 commands 2346 -> 2341 (5) 887s {'deep rw': 5}
+OAI/NumberTheory/Beal/Jets/WittScale.lean memory 2.3 free 12.6 hung 0 at 894s
