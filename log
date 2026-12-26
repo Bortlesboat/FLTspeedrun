@@ -24,3 +24,8 @@ OAI/NumberTheory/Beal/Jets/WittScale.lean 70/117 commands 5522 -> 5479 (43) 1555
 OAI/NumberTheory/Beal/Jets/WittScale.lean 80/117 commands 5768 -> 5709 (59) 1606s {'span': 8, 'proof': 17, 'header': 21, 'header proof': 4, 'hint simp_all': 9}
 OAI/NumberTheory/Beal/Jets/WittScale.lean memory 5.5 free 9.2 hung 0 at 1621s
 OAI/NumberTheory/Beal/Jets/WittScale.lean 90/117 commands 5989 -> 5927 (62) 1627s {'span': 8, 'proof': 17, 'header': 24, 'header proof': 4, 'hint simp_all': 9}
+OAI/NumberTheory/Beal/Jets/WittScale.lean 100/117 commands 6150 -> 6085 (65) 1642s {'span': 8, 'proof': 17, 'header': 27, 'header proof': 4, 'hint simp_all': 9}
+OAI/NumberTheory/Beal/Jets/WittScale.lean 110/117 commands 6288 -> 6218 (70) 1652s {'span': 8, 'proof': 17, 'header': 32, 'header proof': 4, 'hint simp_all': 9}
+OAI/NumberTheory/Beal/Jets/WittScale.lean searched 117 of 117 commands: 6345 -> 6272 (73) in 1654s gain {'span': 8, 'proof': 17, 'header': 35, 'header proof': 4, 'hint simp_all': 9} undone {'span': 5, 'proof': 1, 'hint apply': 1, 'close simpa': 1}
+    {'full': 27918, 'full ms': 3298396, 'header unusable': 7, 's header': 1003, 'local': 27200, 'local ms': 3229157, 'search': 270, 'search ms': 1287109, 's closers': 2610, 'span ok': 141, 'span': 41760, 'time': 11, 's spans': 559, 'tclose': 4994, 'tclose ms': 606646, 's proofs': 383, 's drop': 151, 'span full no': 103, 'undone': 8, 'proof hit': 13, 'item unusable': 3}
+OAI/NumberTheory/Beal/Jets/WittScale.lean part 2 of 3 finished
