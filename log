@@ -1,3 +1,6 @@
 pkill: killing pid 869 failed: Operation not permitted
 pkill: killing pid 1138 failed: Operation not permitted
     2 out: Unknown identifier `WindowPrice.fuel_run`
+    1 out: Unknown identifier `WindowPrice.fuel_run`
+    10 out: cannot omit referenced section variable `inst✝²`
+    2 out: too many variable names provided
