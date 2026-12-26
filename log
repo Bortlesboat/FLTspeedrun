@@ -27,3 +27,8 @@ OAI/NumberTheory/Beal/Profile/ProductBinary.lean 60/70 commands 5743 -> 5618 (12
 OAI/NumberTheory/Beal/Profile/ProductBinary.lean memory 4.2 free 10.7 hung 0 at 2069s
 OAI/NumberTheory/Beal/Profile/ProductBinary.lean memory 4.2 free 10.7 hung 0 at 2189s
 OAI/NumberTheory/Beal/Profile/ProductBinary.lean memory 4.2 free 10.7 hung 0 at 2309s
+OAI/NumberTheory/Beal/Profile/ProductBinary.lean memory 4.3 free 10.7 hung 0 at 2429s
+OAI/NumberTheory/Beal/Profile/ProductBinary.lean 70/70 commands 8142 -> 7956 (186) 2430s {'drop step': 8, 'proof': 54, 'span': 81, 'close simp_all': 11, 'close simpa': 4, 'close grind': 12, 'this': 1, 'header': 14, 'header proof': 1}
+OAI/NumberTheory/Beal/Profile/ProductBinary.lean searched 70 of 70 commands: 8142 -> 7956 (186) in 2430s gain {'drop step': 8, 'proof': 54, 'span': 81, 'close simp_all': 11, 'close simpa': 4, 'close grind': 12, 'this': 1, 'header': 14, 'header proof': 1} undone {'span': 10, 'proof': 1}
+    {'local': 118493, 'local ms': 5735817, 'search': 938, 'search ms': 1877276, 's closers': 3502, 'span ok': 194, 'span': 89711, 's spans': 846, 'tclose': 15873, 'tclose ms': 1610520, 's proofs': 1062, 's drop': 178, 'span full no': 113, 'proof hit': 29, 'item unusable': 29, 'full': 19132, 'full ms': 1745014, 's header': 357, 'header unusable': 7, 'undone': 11}
+OAI/NumberTheory/Beal/Profile/ProductBinary.lean part 0 of 1 finished
