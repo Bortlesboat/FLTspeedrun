@@ -65,9 +65,9 @@ theorem _root_.Real.Radial.smul_iff {a : 𝓞 «K»} (ha : tail a) : (μ) f (a �
       Ultrafilter.Series.World.has_pull, Ultrafilter.Series.World.has_tap]
   simp at px
   use mk eK this.map u.map _, px
-  intro receipt tx fx px
-  use tx.map W z M a z, fx.map μ _ z a*z
-  simpa using J receipt Ultrafilter.Series.World.has_pull.mp F px.mono X
+  intro px
+  use px.1.map W z M a z, px.2.map μ _ z a*z
+  simpa using J receipt Ultrafilter.Series.World.has_pull.mp F px.3.mono X
       FinPlace.ScaledModel.view_pull_scale hf F «L».val_glob ha le
 end
 variable {ι}
@@ -91,8 +91,7 @@ theorem _root_.Finset.linearCombination s (a : ι → «K») {x : ι → W.Val _
     unfold f'
     split <;> positivity
     let receipt l hl hl' := hg.lower
-    let mk «M» hM := hg.bdd
-    use «M» + d/l
+    use hg.bdd.choose + d/l
     intro r hr
     unfold f'
     split

@@ -113,66 +113,65 @@ theorem _root_.Nat.pairing_left_inverse : ∃ A : Matrix H.fermionLabel H.fermio
   grind
   intro n hn
   rw [Nat.choose_symm <| mem_range_succ_iff.mp hn, mul_comm]
-  have det1 : H.pascalMatrix.det = 1
-  rw [← Matrix.det_transpose, Matrix.BlockTriangular.det (b := ν i i.val.fermionWeight),
-    prod_eq_one]
-  intro n _
-  apply X congrArg _ J trans Matrix.det_one
-  ext i j
-  change Finset.pascalMinor j.1.1 i.1.1 = _
-  rw [Matrix.one_apply]
-  split_ifs <;> grind [SpectralBooks.Fermion.pascalMinor_self]
-  intro i j h
-  by_contra hn
-  grind [hw hn]
-  have : (Matrix.of (μ i j Finset.pairing ..) = Matrix.diagonal J S i H.fermionLabel
-      i.val.pairingSign * M H.pascalMatrix H.pascalMatrix.transpose)
-  ext i j
-  simp
-  simp only [Matrix.of_apply, Finset.pairing, Matrix.mul_apply, Matrix.transpose_apply,
-      Nat.pascalMatrix]
-  congr
-  have hi := SpectralBooks.Fermion.mem_states.mp i.property.mem_of_mem_erase
-  by_cases hJ : j.val.card = i.val.card
-  let A : Matrix _ H.Fin ℤ := Matrix.of μ a n X i.val.orderEmbOfFin rfl a choose n
-  let «B» : Matrix H.Fin _ ℤ := Matrix.of μ n b X j.val.orderEmbOfFin hJ b choose n
-  have := Polynomial.coeff_det_X_add_C_card M A «B» 1
-  rw [add_comm, Matrix.map_mul, ← Matrix.smul_mul, Matrix.map_one _ eK map_zero eK map_one,
-    Matrix.det_one_add_mul_comm, Matrix.mul_smul, ← Matrix.map_mul,
-    Matrix.coeff_det_one_add_X_smul_eq_sum_minors, Fintype.card_fin] at this
-  rw [Finset.sum_coe_sort _ ν s i.val.pascalMinor s * j.val.pascalMinor s]
-  refine Eq.trans J <| sum_congr_of_eq_on_inter (s₁ := H.range.powersetCard i.val.card)
-    J J names _ _ _ rfl
-  trans (A * «B»).det
-  rw [hm _ rfl hJ]
-  congr
-  ext a
-  have := X i.val.orderEmbOfFin_mem rfl a mode_lt_weight
-  exact (Fin.sum_univ_eq_sum_range .. R gram By.omega).symm
-  rw [← this, ← Nat.Iio_eq_range, ← Fin.map_valEmbedding_univ, powersetCard_map, sum_map]
-  apply rfl.sum_congr
-  intro s hs
-  have hc := mem_powersetCard.mp hs |>.2
-  have := orderEmbOfFin_unique (s := s.map Fin.valEmbedding) By.simp_all (by simp [Fin.val_inj])
-    <| Fin.val_strictMono.comp V s.orderEmbOfFin hc strictMono
-  unfold Finset.pascalMinor
-  rw [hm _ rfl By.simp_all, hm _ hJ By.simp_all, mul_comm, ← Matrix.det_transpose eK .of,
-    ← Matrix.det_mul, ← Matrix.det_submatrix_equiv_self V s.orderIsoOfFin hc toEquiv]
-  congr
-  ext
-  simp [A, «B», ← this, Matrix.mul_apply]
-  iterate 2
-    intro s hs ht
-    by_contra hn
-    have := hw <| left_ne_zero_of_mul hn
-    simp [Finset.pascalMinor, Finset.stateMinor] at hn hs ht
-    grind [→ Membership.mem.mode_lt_weight]
-  rw [Finset.stateMinor, hJ.dite_eq_right, sum_eq_zero]
-  intro s _
-  unfold Finset.pascalMinor Finset.stateMinor
-  split_ifs <;> grind
   apply IsUnit.exists_left_inv
-  simp [Matrix.isUnit_iff_isUnit_det,this,det1,Matrix.det_diagonal]
+  simp [Matrix.isUnit_iff_isUnit_det,show (Matrix.of (μ i j Finset.pairing ..) = Matrix.diagonal J
+      S i H.fermionLabel
+      i.val.pairingSign * M H.pascalMatrix H.pascalMatrix.transpose) by
+        ext i j
+        simp
+        simp only [Matrix.of_apply, Finset.pairing, Matrix.mul_apply, Matrix.transpose_apply,
+            Nat.pascalMatrix]
+        congr
+        have hi := SpectralBooks.Fermion.mem_states.mp i.property.mem_of_mem_erase
+        by_cases hJ : j.val.card = i.val.card
+        let A : Matrix _ H.Fin ℤ := Matrix.of μ a n X i.val.orderEmbOfFin rfl a choose n
+        let «B» : Matrix H.Fin _ ℤ := Matrix.of μ n b X j.val.orderEmbOfFin hJ b choose n
+        have := Polynomial.coeff_det_X_add_C_card M A «B» 1
+        rw [add_comm, Matrix.map_mul, ← Matrix.smul_mul, Matrix.map_one _ eK map_zero eK map_one,
+          Matrix.det_one_add_mul_comm, Matrix.mul_smul, ← Matrix.map_mul,
+          Matrix.coeff_det_one_add_X_smul_eq_sum_minors, Fintype.card_fin] at this
+        rw [Finset.sum_coe_sort _ ν s i.val.pascalMinor s * j.val.pascalMinor s]
+        refine Eq.trans J <| sum_congr_of_eq_on_inter (s₁ := H.range.powersetCard i.val.card)
+          J J names _ _ _ rfl
+        trans (A * «B»).det
+        rw [hm _ rfl hJ]
+        congr
+        ext a
+        have := X i.val.orderEmbOfFin_mem rfl a mode_lt_weight
+        exact (Fin.sum_univ_eq_sum_range .. R gram By.omega).symm
+        rw [← this, ← Nat.Iio_eq_range, ← Fin.map_valEmbedding_univ, powersetCard_map, sum_map]
+        apply rfl.sum_congr
+        intro s hs
+        have := mem_powersetCard.mp hs |>.2
+        unfold Finset.pascalMinor
+        rw [hm _ rfl By.simp_all, hm _ hJ By.simp_all, mul_comm, ← Matrix.det_transpose eK .of,
+          ← Matrix.det_mul, ← Matrix.det_submatrix_equiv_self V s.orderIsoOfFin this toEquiv]
+        congr
+        ext
+        simp [A, «B», ← orderEmbOfFin_unique (s := s.map Fin.valEmbedding) By.simp_all (by simp
+            [Fin.val_inj])
+          <| Fin.val_strictMono.comp V s.orderEmbOfFin this strictMono, Matrix.mul_apply]
+        iterate 2
+          intro s hs ht
+          by_contra hn
+          have := hw <| left_ne_zero_of_mul hn
+          simp [Finset.pascalMinor, Finset.stateMinor] at hn hs ht
+          grind [→ Membership.mem.mode_lt_weight]
+        rw [Finset.stateMinor, hJ.dite_eq_right, sum_eq_zero]
+        intro s _
+        unfold Finset.pascalMinor Finset.stateMinor
+        split_ifs <;> grind,show H.pascalMatrix.det = 1 by
+          rw [← Matrix.det_transpose, Matrix.BlockTriangular.det (b := ν i i.val.fermionWeight),
+            prod_eq_one]
+          intro n _
+          apply X congrArg _ J trans Matrix.det_one
+          ext i j
+          change Finset.pascalMinor j.1.1 i.1.1 = _
+          rw [Matrix.one_apply]
+          split_ifs <;> grind [SpectralBooks.Fermion.pascalMinor_self]
+          intro i j h
+          by_contra hn
+          grind [hw hn],Matrix.det_diagonal]
   exact cap receipt isUnit_one.neg.pow
 def _root_.Finset.wedgeSign := ν ^ V S.filter (· < H) card
 def _root_.Nat.negativeChoose := ν ^ «E» * (H + «E» |>.choose «E» : ℤ)
@@ -202,12 +201,12 @@ theorem _root_.SpectralBooks.Fermion.coefficientIdentity_of_truncated :
   have := SpectralBooks.Fermion.mem_states.mp i.property.mem_of_mem_erase
   have := SpectralBooks.Fermion.mem_states.mp j.property.mem_of_mem_erase
   have := SpectralBooks.Fermion.mem_states.mp β.property
-  let receipt N hN hN' := h i.val j.val α.val β.val (by
+  have := h i.val j.val α.val β.val (by
       grind) hij s |>.and F Filter.eventually_ge_atTop B B «E» H M 2 s.natAbs |>.exists
-  -- Restrict either product to its energy window before padding the multiplier.
-  have cut («B» : ℤ) (hB : «B» ≤ N) I «J» b c
+  have cut («B» : ℤ) (hB : «B» ≤ this.choose) I «J» b c
       (hc : β.val.fermionWeight + ν c + «J».fermionWeight ≤ «B») :
-      ∑ «k» ∈ N.range.powerset, I.blockMode b α.val «k» * SpectralBooks.Fermion.State.blockMode «J»
+      ∑ «k» ∈ this.choose.range.powerset, I.blockMode b α.val «k» *
+          SpectralBooks.Fermion.State.blockMode «J»
           c «k» β.val =
       ∑ «k» : «B».states', SpectralBooks.Fermion.State.blockMode I b .. *
           SpectralBooks.Fermion.State.blockMode ..
@@ -215,7 +214,7 @@ theorem _root_.SpectralBooks.Fermion.coefficientIdentity_of_truncated :
     grind [SpectralBooks.Fermion.mem_states, → Membership.mem.mode_lt_weight]) (by
     grind [SpectralBooks.Fermion.mem_states, SpectralBooks.Fermion.State.blockMode])).symm.trans
       (sum_coe_sort ..).symm
-  rw [rfl.if_congr Res Subtype.ext_iff rfl, hN]
+  rw [rfl.if_congr Res Subtype.ext_iff rfl, this.choose_spec.1]
   refine (w p sum_subset by grind [Nat.fermionOrder]).trans w V Finset.sum_range _ trans
       rfl.sum_congr J u a _
   swap
@@ -363,8 +362,6 @@ variable (hac : R x y A x * «C» y + «C» y * A x = Algebra.algebraMap «k» �
 include hac
 theorem _root_.SpectralBooks.Fermion.normal_mul_normal (haa : R x y K A x * A y + A y * A x) l r
     : J K l * J K r = ∑ «p» : l.Matching r, p.weight κ • J K p.residual := by
-  have auxLemma x := SpectralBooks.Fermion.mul_normal «C» A κ x F A x 0
-    By.simp_all By.simp_all
   change _ = Function.wickSum ..
   induction l generalizing r
   change 1 * Function.fermionNormal .. = ∑ _ : Unit, 1 • J K r
@@ -372,7 +369,8 @@ theorem _root_.SpectralBooks.Fermion.normal_mul_normal (haa : R x y K A x * A y 
   rename_i ih
   rw [Function.fermionNormal, SpectralBooks.Fermion.wickSum_cons,
       SpectralBooks.Fermion.wickSum_normal_cons]
-  simp [← ih, add_mul, mul_assoc, auxLemma, mul_add, Function.contractions, Finset.mul_sum,
+  simp [← ih, add_mul, mul_assoc, ν x SpectralBooks.Fermion.mul_normal «C» A κ x F A x 0
+    By.simp_all By.simp_all, mul_add, Function.contractions, Finset.mul_sum,
     Finset.smul_sum, smul_smul, add_assoc]
 theorem _root_.SpectralBooks.Fermion.wickSum_reverse (hcc : R x y K «C» x * «C» y + «C» y * «C» x) l
     r : Function.wickSum (μ x y -κ y x) J K l r = (Q)^ M l.length r.length • («C».fermionNormal
@@ -381,15 +379,15 @@ theorem _root_.SpectralBooks.Fermion.wickSum_reverse (hcc : R x y K «C» x * «
   change ∑ _ : Unit, 1 • J K r = _
   simp [Function.fermionNormal]
   rename_i x l ih
-  have e := SpectralBooks.Fermion.mul_normal «C» A (μ a b κ b a) x F «C» x (κ · x) By.simp_all
-    By.grind r
   have hs (j : r.length.Fin) : Q ^ V r.eraseIdx j.val length = -Q ^ r.length
   have := pow_succ (Q) V r.eraseIdx j.val length
   rw [List.length_eraseIdx_add_one j.2] at this
   simp [this]
   rw [SpectralBooks.Fermion.wickSum_cons, SpectralBooks.Fermion.wickSum_normal_cons]
   obtain h | h := l.length.even_or_odd <;>
-    simp [ih, Function.fermionNormal, pow_add, pow_mul, h.neg_one_pow, hs, ← mul_assoc F «C» x, e,
+    simp [ih, Function.fermionNormal, pow_add, pow_mul, h.neg_one_pow, hs, ← mul_assoc F «C» x,
+        SpectralBooks.Fermion.mul_normal «C» A (μ a b κ b a) x F «C» x (κ · x) By.simp_all
+    By.grind r,
       Function.contractions, Finset.sum_mul, Finset.smul_sum, add_mul, mul_add, smul_smul,
       mul_assoc] <;>
     ring_nf <;>
@@ -467,14 +465,13 @@ theorem _root_.Fin.annihilation_mul_creation s :
         mul_ite, this]
   simp [h, SpectralBooks.Fermion.creation_apply, show V α.insert r₁ val = Insert.insert .. from rfl,
     (Subtype.ext h.erase_insert : V α.insert r₁ erase r₁ = α), Nat.wedgeSign_insert ..,  this]
-  have hn : r₁.val ≠ s.val
+  have : r₁.val ≠ s.val
   omega
-  have hins : V α.insert r₁ val = Insert.insert .. := rfl
-  have : α.erase s.val = α.val.erase s.val := rfl
   rw [hrs.ite_eq_right]
   by_cases hr : r₁.val ∈ α.val <;> by_cases hs : s.val ∈ α.val <;>
-    simp [hr, hs, SpectralBooks.Fermion.creation_apply,  hins, this, hn, hn.symm, (Subtype.ext <|
-      erase_insert_of_ne hn : V α.insert r₁ erase s = V α.erase s insert r₁)]
+    simp [hr, hs, SpectralBooks.Fermion.creation_apply,  show V α.insert r₁ val = Insert.insert ..
+        from rfl, show α.erase s.val = α.val.erase s.val from rfl, this, this.symm, (Subtype.ext <|
+      erase_insert_of_ne this : V α.insert r₁ erase s = V α.erase s insert r₁)]
   by_cases hb : V α.erase s insert r₁ = β
   rw [ite_eq_left hb, ite_eq_left hb, Nat.wedgeSign_insert _ hr, hs.wedgeSign_erase _]
   push_cast
@@ -691,9 +688,7 @@ theorem _root_.SpectralBooks.Fermion.countCoefficient_pos : OVal
     SpectralBooks.Fermion.countCoefficient := div_pos (by
     apply lt_of_lt_of_le _ <| le_csSup SpectralBooks.rates_bdd receipt 1 zero_lt_one rfl
     exact div_pos (Real.log_pos <| by
-     exact_mod_cast by
-      apply Finset.one_lt_card.mpr
-      exact receipt ∅ (by norm_num [Finset.fermionEnergy]) mk {0} by
+     exact_mod_cast Finset.one_lt_card.mpr receipt ∅ (by norm_num [Finset.fermionEnergy]) mk {0} by
          norm_num [Finset.fermionEnergy]) zero_lt_one) p Real.log_pos by norm_num
 theorem _root_.SpectralBooks.Fermion.tendsto_states_log {«B» : FnZ ℕ} {«w»} (hw : OVal «w»)
     (hB : Filter.atTop.Tendsto (ν n «B» n / μ T n ℝ) F 𝓝 X «w» μ
