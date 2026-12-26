@@ -45,3 +45,5 @@ OAI/NumberTheory/Transcendence/Tensor/Diagonal/DiskRouting.lean 10/10 commands 4
 OAI/NumberTheory/Transcendence/Tensor/Diagonal/DiskRouting.lean searched 10 of 10 commands: 4249 -> 4150 (99) in 2412s gain {'header': 30, 'close grind': 7, 'span': 44, 'close tauto': 10, 'proof': 8} undone {'close linarith': 1, 'close grind': 3, 'proof': 3, 'span': 5}
     {'local': 57117, 'local ms': 5106678, 'search': 396, 'search ms': 1179976, 's closers': 2293, 'span ok': 218, 'span': 43513, 's spans': 858, 'tclose': 4400, 'tclose ms': 1296102, 's proofs': 580, 's drop': 235, 'full': 6622, 'full ms': 713606, 'span full no': 131, 's header': 254, 'proof hit': 14, 'item unusable': 8, 'stuck': 1, 'time': 5, 'undone': 12}
 OAI/NumberTheory/Transcendence/Tensor/Diagonal/DiskRouting.lean part 0 of 1 finished
+OAI/NumberTheory/Beal/WindowPrice/Existence.lean: loaded in 28s, 30 commands, errors 0
+OAI/NumberTheory/Beal/WindowPrice/Existence.lean memory 2.9 free 12.2 hung 0 at 32s
