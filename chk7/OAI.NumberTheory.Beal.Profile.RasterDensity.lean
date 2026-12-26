@@ -2433,7 +2433,7 @@ structure _root_.Function.API [NumberField «K»] (c : Width.Cost «K») where
   slice_reserve {q A «L»} [Fintype A] [Fintype «L»] [DecidableEq «L»] («P» : Nat.Packet «K» q <| A ×
       «L») s
       top «B» h H m : c (P.markers (s ·.1) top + P.taps («B» ⊗ₖ 1) (h ·.1) + P.taps («B» ⊗ₖ 1) (k H)
-      m) = S l c (V P.slice l markers s top + V P.slice l taps «B» h + (P.slice l).taps «B» H m)
+      m) = S l c (V P.slice l markers s top + V P.slice l taps «B» h + (P.slice l).taps «B» (k H) m)
   reserve {q A} [Fintype A] («P» : Nat.Packet «K» q A) base «B» h H (hh : Q a h a ≤ H) m : m ≠ 0 → c
       (base + P.taps «B» h + P.taps «B» (k H) m) ≤ c B base G P.taps «B» h + P.angle.ω * q * S a C H
       F h a * (Module.finrank ℚ «K» * Real.log m)
