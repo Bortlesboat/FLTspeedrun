@@ -1755,3 +1755,101 @@ Hint: The binding can be removed (if unused) or named `_` (if used implicitly). 
   [apply] _ω
 
 Note: This linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [8964/8991] Built OAI.NumberTheory.Beal.Jets.WittScale (88s)
+warning: OAI/NumberTheory/Beal/Jets/WittScale.lean:111:0: Definition `«Local».norm_p` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/NumberTheory/Beal/Jets/WittScale.lean:113:0: Definition `Nat.norm_p_lt_one` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/NumberTheory/Beal/Jets/WittScale.lean:170:7: Variable name `s` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _s
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: OAI/NumberTheory/Beal/Jets/WittScale.lean:179:0: Definition `Nat.Primes.Fontaine.T_zero_of` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/NumberTheory/Beal/Jets/WittScale.lean:396:8: Variable name `s` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _s
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: OAI/NumberTheory/Beal/Jets/WittScale.lean:396:12: Variable name `g` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _g
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: OAI/NumberTheory/Beal/Jets/WittScale.lean:418:0: Definition `Nat.Primes.Budget.Strip.measurable` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/NumberTheory/Beal/Jets/WittScale.lean:431:0: Definition `Nat.Primes.Budget.Strip.Ceil.nonneg` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/NumberTheory/Beal/Jets/WittScale.lean:440:0: Definition `Nat.Primes.Budget.Strip.Flat.onBand` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/NumberTheory/Beal/Jets/WittScale.lean:703:0: Definition `Nat.SweepData.Valid.base_nonneg` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/NumberTheory/Beal/Jets/WittScale.lean:704:0: Definition `Nat.SweepData.Valid.depth_le` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/NumberTheory/Beal/Jets/WittScale.lean:789:0: Definition `Ultrafilter.Series.World.HasTapMod.sub` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/NumberTheory/Beal/Jets/WittScale.lean:791:0: Definition `Ultrafilter.Series.World.HasTapMod.mul_left` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/NumberTheory/Beal/Jets/WittScale.lean:915:0: Definition `Ultrafilter.Series.World.HasResidue.smul` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/NumberTheory/Beal/Jets/WittScale.lean:1067:0: Definition `Ultrafilter.Series.BProbe.Stable.sup` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/NumberTheory/Beal/Jets/WittScale.lean:1079:0: Definition `Ultrafilter.Coeff.act_apply` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/NumberTheory/Beal/Jets/WittScale.lean:1117:0: Definition `Ultrafilter.Coeff.kill_down` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/NumberTheory/Beal/Jets/WittScale.lean:1161:0: Definition `Ultrafilter.Coeff.ker_interval` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/NumberTheory/Beal/Jets/WittScale.lean:1349:0: Definition `Ultrafilter.Series.Frame.stable_F` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/NumberTheory/Beal/Jets/WittScale.lean:1493:0: Definition `FinPlace.ScaledModel.zoomingRadial` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/NumberTheory/Beal/Jets/WittScale.lean:1666:11: Variable name `j` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _j
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: OAI/NumberTheory/Beal/Jets/WittScale.lean:1927:0: Definition `FinPlace.ScaledModel.view_full` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/NumberTheory/Beal/Jets/WittScale.lean:1949:0: Definition `FinPlace.ScaledModel.view_res` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/NumberTheory/Beal/Jets/WittScale.lean:2054:14: Variable name `j` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _j
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: OAI/NumberTheory/Beal/Jets/WittScale.lean:2314:0: Definition `Sensor.μ_ae_pos` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+⚠ [8965/8991] Built OAI.NumberTheory.Beal.ScaledModel.ProfileClosure (28s)
+warning: OAI/NumberTheory/Beal/ScaledModel/ProfileClosure.lean:30:0: Definition `FinPlace.ScaledModel.RealizesProfile.mono` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/NumberTheory/Beal/ScaledModel/ProfileClosure.lean:50:0: Definition `FinPlace.ScaledModel.RealizesProfile.smul` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
