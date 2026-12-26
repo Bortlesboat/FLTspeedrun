@@ -3,21 +3,5 @@ pkill: killing pid 1551 failed: Operation not permitted
                total        used        free      shared  buff/cache   available
 Mem:              15           0           4           0          10          14
 Swap:             14           0          14
-files changed  56 files changed, 7192 insertions(+), 7946 deletions(-) tokens 549155 -> 543157 5998
-21s ✖ [8937/8991] Building OAI.NumberTheory.Beal.Cone.PriceModel (16s)
-21s error: OAI/NumberTheory/Beal/Cone/PriceModel.lean:917:12: typeclass instance problem is stuck
-21s   Finite ?m.341
-21s 
-21s Note: Lean will not try to resolve this typeclass instance problem because the type argument to `Finite` is a metavariable. This argument must be fully determined before Lean will try to resolve the typeclass.
-21s 
-21s Hint: Adding type annotations and supplying implicit arguments to functions can give Lean more information for typeclass resolution. For example, if you have a variable `x` that you intend to be a `Nat`, but Lean reports it as having an unresolved type like `?m`, replacing `x` with `(x : Nat)` can g
-21s warning: OAI/NumberTheory/Beal/Cone/PriceModel.lean:916:12: This simp argument is unused:
-21s   «p».real_on_comap
-21s 
-21s Hint: Omit it from the simp argument list.
-21s   [apply] simp [«R».map_congr μ j hj this j F hj.ne_of_mem_of_not_mem hR]
-21s 
-21s Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
-21s warning: OAI/NumberTheory/Beal/Cone/PriceModel.lean:916:29: This simp argument is unused:
-21s error: build failed
-BUILD NOT OK 21 s
+files changed  56 files changed, 7193 insertions(+), 7945 deletions(-) tokens 549155 -> 543183 5972
+33s ⚠ [8936/8991] Built OAI.NumberTheory.ExtendedRiemannHypothesis.Price.Arch (28s)
