@@ -155,3 +155,8 @@ files changed  64 files changed, 16756 insertions(+), 18032 deletions(-) tokens 
 763s hr✝ :
 765s ⚠ [8980/8986] Built OAI.M31 (113s)
 767s ✔ [8981/8986] Built OAI.NumberTheory.Beal.WindowProtocol.Main (34s)
+804s ⚠ [8982/8986] Built OAI.M208 (37s)
+807s ⚠ [8983/8986] Built OAI.NumberTheory.Beal.WindowPrice.Existence (39s)
+813s ⚠ [8984/8986] Built OAI.NumberTheory.Beal.Segre.Thermal (45s)
+813s error: build failed
+BUILD NOT OK 813 s
