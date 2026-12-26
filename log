@@ -13,3 +13,5 @@ OAI/M96.lean merge 1 tokens 16027 -> 15923 (104) errors 4 changed 1 bad 1 other 
      751 Unknown constant `Real.of_forall`  Note: Inferred this name from the expected resulting type of `.of_forall`:   (i : ι) → ?m.105 i → ℝ
      752 No goals to be solved
      771 Application type mismatch: The argument   c has type   (i : ι) → Y i → ℝ of sort `Type` but is expected to have type   ∀ᶠ (i : ι) in ↑«u», (A i).Typed ?m.180 (?m.220 i) of sort `Prop` in the applicati
+OAI/M96.lean merge 2 tokens 16027 -> 15928 (99) errors 0 changed 0 bad 0 other 0 41s
+OAI/M96.lean GD OK saved 99 of 16027 in 155s
