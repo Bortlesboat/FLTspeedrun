@@ -8,3 +8,6 @@ OAI/NumberTheory/Transcendence/Tensor/Diagonal/DiskBasic.lean memory 4.2 free 10
 STUCK local '    linarith'
 STUCK local '    nlinarith'
 OAI/NumberTheory/Transcendence/Tensor/Diagonal/DiskBasic.lean memory 4.2 free 10.7 hung 4 at 318s
+STUCK local '    linarith'
+STUCK local '    nlinarith'
+OAI/NumberTheory/Transcendence/Tensor/Diagonal/DiskBasic.lean start again: memory 4.2 free 10.7 hung 6 in progress 3
