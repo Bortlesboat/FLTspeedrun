@@ -28,3 +28,8 @@ OAI/NumberTheory/Beal/Cone/PriceModel.lean errors 0 names 273 25 s
 OAI/NumberTheory/Beal/Profile/ProductBinary.lean errors 0 names 148 40 s
 OAI/NumberTheory/Beal/SpectralBound/Inequality.lean errors 0 names 245 66 s
 OAI/M237.lean errors 0 names 265 46 s
+OAI/M246.lean errors 0 names 210 33 s
+OAI/M83.lean errors 0 names 230 17 s
+OAI/M248.lean errors 0 names 203 74 s
+OAI/NumberTheory/Transcendence/Shared/SpectralBooks/Fermion.lean errors 0 names 338 40 s
+OAI/M203.lean errors 0 names 180 33 s
