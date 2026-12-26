@@ -38,3 +38,4 @@ OAI/M86.lean 90/100 commands 5743 -> 5616 (127) 3005s {'hint simp_all': 14, 'spa
 OAI/M86.lean memory 5.5 free 9.2 hung 0 at 3080s
 OAI/M86.lean memory 5.5 free 9.2 hung 0 at 3200s
 OAI/M86.lean memory 5.5 free 9.2 hung 0 at 3320s
+OAI/M86.lean memory 5.5 free 9.2 hung 0 at 3440s
