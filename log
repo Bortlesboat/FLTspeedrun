@@ -20,3 +20,4 @@ OAI/M226.lean needs TensorPrice.Raw.one_obj
 OAI/M226.lean needs 1 of 9 and then OK 843s
 OAI/M38.lean needs Codec.len_word
 OAI/M31.lean needs Codec.len_word
+OAI/M38.lean needs 1 of 12 and then OK 567s
