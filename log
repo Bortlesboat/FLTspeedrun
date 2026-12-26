@@ -64,3 +64,11 @@ OAI/NumberTheory/Transcendence/Shared/SpectralBooks/Fermion.lean 80/98 commands 
 OAI/NumberTheory/Transcendence/Shared/SpectralBooks/Fermion.lean 90/98 commands 5419 -> 5403 (16) 75s {'fold typed': 5, 'this': 1, 'fold plain': 7, 'join': 1, 'by exact': 2, 'pattern let': 4}
 OAI/NumberTheory/Transcendence/Shared/SpectralBooks/Fermion.lean searched 98 of 98 commands: 6344 -> 6317 (27) in 124s gain {'fold typed': 8, 'this': 2, 'fold plain': 10, 'join': 1, 'by exact': 2, 'pattern let': 4} undone {}
     {'local': 162, 'local ms': 161970, 'try have small': 4, 'try unused have': 25, 'try fold typed': 66, 'hit fold typed': 4, 'try join': 8, 'try pattern rintro': 1, 'full': 25, 'try this': 2, 'hit this': 2, 'full ms': 63199, 'block unusable': 4, 'try fold plain': 12, 'hit fold plain': 3, 'try pattern let': 31, 'hit pattern let': 1, 'hit join': 1, 'try by exact': 1, 'hit by exact': 1, 'no paths': 1}
+OAI/NumberTheory/Transcendence/Shared/SpectralBooks/Fermion.lean merge 0 tokens 6604 -> 6577 (27) errors 0 changed 0 bad 0 other 0 30s
+OAI/NumberTheory/Transcendence/Shared/SpectralBooks/Fermion.lean GD OK saved 27 of 6604 in 155s
+OAI/NumberTheory/Beal/ScaledModel/ProfileClosure.lean: loaded in 12s, 54 commands, errors 0
+OAI/NumberTheory/Beal/ScaledModel/ProfileClosure.lean 10/25 commands 2488 -> 2488 (0) 14s {}
+OAI/NumberTheory/Beal/ScaledModel/ProfileClosure.lean 20/25 commands 2874 -> 2874 (0) 15s {'pattern intro': 3}
+OAI/NumberTheory/Beal/ScaledModel/ProfileClosure.lean memory 2.2 free 12.6 hung 0 at 16s
+OAI/NumberTheory/Beal/ScaledModel/ProfileClosure.lean searched 25 of 25 commands: 3571 -> 3562 (9) in 26s gain {'pattern intro': 3, 'pattern let': 6} undone {}
+    {'local': 43, 'local ms': 15678, 'try fold typed': 9, 'block unusable': 1, 'full': 5, 'try fold plain': 5, 'full ms': 3476, 'try pattern intro': 3, 'hit pattern intro': 1, 'try unused have': 2, 'try join': 5, 'try pattern let': 11, 'hit pattern let': 1, 'try have small': 2}
