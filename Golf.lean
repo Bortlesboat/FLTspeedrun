@@ -546,7 +546,7 @@ def ctxJson (i : Nat) (c : Cmd) : IO Json := do
       let ty ← instantiateMVars d.type
       let fv := (collectFVars {} ty).fvarSet
       let deps := (List.range vars.size).filter fun j => fv.contains vars[j]!.fvarId!
-      let pp ← try pure (← PrettyPrinter.ppExpr ty).pretty 100000 catch _ => pure ""
+      let pp ← try pure (toString (← PrettyPrinter.ppExpr ty)) catch _ => pure ""
       vs := vs.push <| Json.arr #[d.userName.eraseMacroScopes.toString, bi d.binderInfo, toJson deps, d.isLet, pp]
     let mut cs := #[]
     for k in c.consts do

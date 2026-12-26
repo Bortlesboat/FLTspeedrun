@@ -114,6 +114,9 @@ class Worker:
             try:
                 m = json.loads(line)
             except Exception:
+                print("lean says:", line.decode("utf-8", "replace").rstrip()[:300], flush=True)
+                continue
+            if not isinstance(m, dict):
                 continue
             if "id" in m:
                 with self.lock:
