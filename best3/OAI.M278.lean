@@ -1528,7 +1528,7 @@ theorem _root_.Spectral.Input.treeSelection [IsGalois ℚ K₂] s : Function.API
             : K this.data this.root |>.slots), Nat.Packet.markers_zero, zero_add]
         apply Eq.trans_le _ <| this.good.launch _
           (g.n_mono By.decide) _ By.positivity
-          By.rates
+          p g.r_strictMono.monotone by decide
         simp [Spectral.Input.Run.root, Calibration.Tree.Frame.pred, Calibration.Tree.Frame.row,
             Real.frameRoot, NumberField.Embeddings.card, Spectral.Input.Run.denom]
         ring : -g.r J M 10000 ≤ this.gap this.root) : ∃ y ∈ this.heights 0, -g.r _ ≤ y) (by
