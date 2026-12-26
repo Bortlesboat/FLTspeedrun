@@ -44,3 +44,4 @@ OAI/NumberTheory/Beal/Jets/WittScale.lean memory 5.5 free 9.1 hung 0 at 654s
 STUCK local '  use .«mk» ht hf μ φ hφ c.le.has_mask_of_ker_le (k\n      m.modO.toAddMonoidHom) φ J h'
 STUCK local '  use ν h .«mk» ht hf μ φ hφ c.le.has_mask_of_ker_le (k\n      m.modO.toAddMonoidHom) φ J h'
 OAI/NumberTheory/Beal/Jets/WittScale.lean memory 5.5 free 9.1 hung 2 at 774s
+OAI/NumberTheory/Beal/Jets/WittScale.lean 30/89 commands 2471 -> 2447 (24) 815s {'span': 4, 'header': 10, 'proof': 1, 'hint grind': 9, 'hint simp_all': 5}
