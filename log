@@ -1,13 +1,2 @@
 pkill: killing pid 882 failed: Operation not permitted
 pkill: killing pid 1182 failed: Operation not permitted
-OAI/M151.lean: loaded in 13s, 135 commands, errors 0
-OAI/M151.lean searched 2 of 101 commands: 613 -> 611 (2) in 210s gain {'header': 2} undone {}
-    {'full': 3603, 'full ms': 704398, 'local': 1117, 'local ms': 43453, 'span ok': 1, 'span': 3707, 'search': 21, 'search ms': 48855, 's header': 155, 's closers': 195, 's spans': 0, 'tclose': 22, 'tclose ms': 954, 's proofs': 0, 's drop': 0}
-OAI/M151.lean merge 0 tokens 3917 -> 3915 (2) errors 0 changed 0 bad 0 other 0 12s
-OAI/M151.lean GD OK saved 2 of 3917 in 223s
-nshared.so(Lean.Elab.Tactic.evalTactic [boxed, λ]+0x31) [0x7efe26937d01]
-/home/runner/.elan/toolchains/leanprover--lean4---v4.34.1/bin/../lib/lean/libleanshared.so(<apply/1>+0xc77) [0x7efe2ad0b887]
-/home/runner/.elan/toolchains/leanprover--lean4---v4.34.1/bin/../lib/lean/libleanshared.so(Lean.profileitIOUnsafe [λ, arity↓]+0xb) [0x7efe25029a4b]
-/home/runner/.elan/toolchains/leanprover--lean4---v4.34.1/bin/../lib/lean/libleanshared.so(<apply/1>+0xb5a) [0x7efe2ad0b76a]
-/home/runner/.elan/toolchains/leanprover--lean4---v4.34.1/bin/../lib/lean/libleanshared.so(<apply/1>+0xb5a) [0x7efe2ad0b76a]
- 13:46:08 up  1:25,  0 user,  load average: 3.32, 3.00, 1.77
