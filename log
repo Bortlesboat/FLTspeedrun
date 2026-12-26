@@ -30,3 +30,5 @@ OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Arch.lean SD done 155 of 155 ne
 OAI/M96.lean loaded 72 s 419 commands, errors 0
 lemmas in sight 219 switchable 219 commands 97 73s []
 OAI/M96.lean SD done 97 of 97 needs 77 with a stand-in 16 {'tests': 1296} 757s
+OAI/NumberTheory/Transcendence/Tensor/WireGeometry/Comparison.lean loaded 50 s 199 commands, errors 0
+lemmas in sight 4 switchable 4 commands 19 50s []
