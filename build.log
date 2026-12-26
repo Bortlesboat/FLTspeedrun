@@ -423,3 +423,98 @@ Hint: The binding can be removed (if unused) or named `_` (if used implicitly). 
 
 Note: This linter can be disabled with `set_option linter.unusedVariables false`
 ✔ [8932/8983] Built OAI.M74 (37s)
+⚠ [8933/8983] Built OAI.M86 (54s)
+warning: OAI/M86.lean:432:0: Definition `Cone.PriceModel.Body.Sep.add_left` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/M86.lean:444:0: Definition `Cone.PriceModel.Body.Sep.map` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/M86.lean:449:91: Variable name `i` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _i
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: OAI/M86.lean:509:14: Variable name `Y` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _Y
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: OAI/M86.lean:758:0: automatically included section variable(s) unused in theorem `Equiv.ord_equiv`:
+  [Finite Y]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Finite Y] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: OAI/M86.lean:776:11: Variable name `i` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _i
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: OAI/M86.lean:902:0: Definition `Cone.PriceAt.diag` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/M86.lean:993:44: Variable name `hs` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hs
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: OAI/M86.lean:1250:0: Definition `Cone.PriceModel.Body.Holds.eq` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/M86.lean:1455:0: Definition `Cone.Env.IsIso.le_iso` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/M86.lean:1473:0: Definition `Cone.PriceModel.Body.stage_iso` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/M86.lean:1568:0: Definition `Cone.Costs.drift_mix` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/M86.lean:1625:43: Variable name `i` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _i
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: OAI/M86.lean:1625:0: Definition `Cone.Proof.backed_pi` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/M86.lean:1631:61: Variable name `i` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _i
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: OAI/M86.lean:2046:0: Definition `TensorPrice.Price.spec` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/M86.lean:2048:0: Definition `TensorPrice.Price.nonneg` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/M86.lean:2154:23: `Set.iUnion_setOf` has been deprecated: Use `Set.iUnion_ofPred` instead
+⚠ [8934/8983] Built OAI.NumberTheory.Beal.Sensor.Trajectory (19s)
+warning: OAI/NumberTheory/Beal/Sensor/Trajectory.lean:184:0: Definition `Nat.Curve.measurable_cap` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/NumberTheory/Beal/Sensor/Trajectory.lean:185:0: Definition `Nat.Curve.measurable_resid` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/NumberTheory/Beal/Sensor/Trajectory.lean:208:0: Definition `Nat.Curve.Valid.radial_resid` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/NumberTheory/Beal/Sensor/Trajectory.lean:252:0: Definition `Nat.Port.Valid.radial_depth` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/NumberTheory/Beal/Sensor/Trajectory.lean:313:0: Definition `Band.lo_mono` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+info: OAI/NumberTheory/Beal/Sensor/Trajectory.lean:464:0: Error in Linarith.normalizeDenominatorsLHS: Expr.rewrite may not produce subgoals.
+warning: OAI/NumberTheory/Beal/Sensor/Trajectory.lean:536:24: `if_pos` has been deprecated: Use `ite_eq_left` instead
+warning: OAI/NumberTheory/Beal/Sensor/Trajectory.lean:563:0: Definition `Cone.Env.Mux.weight_pos` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
