@@ -34,3 +34,4 @@ OAI/M178.lean memory 5.5 free 9.1 hung 0 at 447s
 OAI/M178.lean 20/31 commands 1428 -> 1394 (34) 490s {'hint grind': 2, 'hint simp_all': 13, 'proof': 2, 'hint exact': 16, 'header proof': 1}
 OAI/M178.lean 30/31 commands 1623 -> 1584 (39) 509s {'hint grind': 2, 'hint simp_all': 13, 'proof': 2, 'hint exact': 16, 'header proof': 1, 'header': 5}
 OAI/M178.lean memory 5.5 free 9.1 hung 0 at 567s
+OAI/M178.lean memory 5.5 free 9.1 hung 0 at 687s
