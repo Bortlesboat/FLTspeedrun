@@ -17,7 +17,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        bench: ['-d', '-i', '-j', '-k']
+        bench: ['', '-b', '-c', '-d', '-e', '-f', '-g', '-h', '-i', '-j', '-k']
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
       - name: Toolchain
