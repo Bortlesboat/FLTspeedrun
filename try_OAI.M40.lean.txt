@@ -18,3 +18,9 @@ hu :
     P₁.soup.Valid x (Function.multisetTab r) ∧
       «G».Match (Function.onPorts P₁.sock r) ∧
         «G».Cut 
+!! 1425 unexpected identifier; expected ')'
+!! 1374 could not synthesize default value for parameter 'h' using tactics
+
+real	2m48.717s
+user	2m27.719s
+sys	0m2.654s

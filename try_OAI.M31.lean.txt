@@ -1,3 +1,34 @@
 !! 736 unexpected identifier; expected ')'
 822 BAD
 !! 1085 unexpected identifier; expected ')'
+!! 1221 could not synthesize default value for parameter 'h' using tactics
+!! 1221 (deterministic) timeout at `whnf`, maximum number of heartbeats (400000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+!! 1221 (deterministic) timeout at `isDefEq`, maximum number of heartbeats (400000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+!! 1218 (deterministic) timeout at `whnf`, maximum number of heartbeats (400000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+!! 1248 Invalid field `extEm`: The environment does not contain `OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.Soup.Sim.extEm`, so it is not possible to project the field `extEm` from an expression
+  «S»
+of type `A.Sim`
+!! 1269 Invalid field `extEm`: The environment does not contain `OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.Soup.Sim.extEm`, so it is not possible to project the field `extEm` from an expression
+  «S»
+of type `A.Sim`
+1270 BAD
+!! 1270 expected goal without metavariables
+!! 1365 Tactic `apply` failed: could not unify the conclusion of `OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.Soup.Sim.notes_box
+  «S»`
+  OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.hostBox.notesAmt («S».notes ?r ?a) («S».box ?c) = ?m.572 ?a ?c
+with the goal
+  OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.hostBox.notesAmt
+      («S».exterior («J».input.hostHeader i «p»)).notes («S».box c) =
+    OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.Soup.Public.fromHeader («J».inpu
