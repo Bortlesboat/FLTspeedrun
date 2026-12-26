@@ -1,6 +1,6 @@
 pkill: killing pid 857 failed: Operation not permitted
 pkill: killing pid 1277 failed: Operation not permitted
-561s ⚠ [8990/8991] Built OAI.NumberTheory.Beal.SpectralBound.Inequality (28s)
-582s ✔ [8991/8991] Built FLT (20s)
-BUILD OK 582 s
-OAI/NumberTheory/Beal/Profile/RasterDensity.lean: loaded in 33s, 613 commands, errors 0
+5s warning: OAI/NumberTheory/Beal/WindowPrice/Recession.lean:93:4: Overlapping instance parameters in `Cone.Env.Mux.Schedule.Run.protocol`:
+5s 
+BUILD OK 5 s
+OAI/NumberTheory/Beal/Jets/WittScale.lean: loaded in 32s, 595 commands, errors 0
