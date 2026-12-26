@@ -17,3 +17,4 @@ OAI/M41.lean 120/124 commands 7080 -> 7035 (45) 171s {'pattern let': 22, 'patter
 OAI/M41.lean memory 2.6 free 12.4 hung 0 at 174s
 OAI/M41.lean memory 2.5 free 12.4 hung 0 at 294s
 OAI/M41.lean memory 2.5 free 12.5 hung 0 at 414s
+OAI/M41.lean memory 2.5 free 12.6 hung 0 at 534s
