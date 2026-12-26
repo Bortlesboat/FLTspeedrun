@@ -187,7 +187,7 @@ theorem _root_.Nat.Labels.saturationBound: Nat.Labels «L» q₁ l₁ → (E m q
           Nat.wShape «p» u n a f) y ∧ (μ j ω Nat.wittW.base <| y j ω) = x
       intro hx
       have := p.prop.pos
-      have eq n := hf.raster_pull_unary («L» := «L») (I :=
+      have eq n := hf.raster_pull_unary («L» := «L») (I₁ :=
           I) By.positivity one_pos _ G Nat.reflects_final «p» n
       simp at eq
       induction n
@@ -224,7 +224,7 @@ theorem _root_.Nat.Labels.saturationBound: Nat.Labels «L» q₁ l₁ → (E m q
       generalize m * n = n at hx ⊢
       have ht := Nat.cast_pos (α := ℝ) |>.mpr F p.prop.pos.pow_pos n
       obtain ⟨y, hy, rfl⟩ := aux n F hf.dilate ht hx
-      have := one_pos.raster_pull_unary_le («L» := «L») (I := I) F p.prop.pos.pow_pos n hf Res
+      have := one_pos.raster_pull_unary_le («L» := «L») (I₁ := I) F p.prop.pos.pow_pos n hf Res
           Nat.ghost_op
       simp only [Nat.cast_one, div_one] at this
       apply low hf ⟨natCast_mem .., by rw [neg_neg, «L».av_p_pos.exp_log]⟩ he

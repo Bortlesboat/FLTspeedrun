@@ -884,7 +884,7 @@ lemma _root_.TensorPrice.Price.space_of_segments
     intro z
     let := ![a, b, c, z]
     rw [dist_comm , dist_comm z , dist_comm z , mul_comm _ T t ℝ]
-    exact WireGeometry.Family.good.comparisons («I» := Fin 4) («F» := Schanuel.Cube.Geodesic.family
+    exact WireGeometry.Family.good.comparisons (I₁ := Fin 4) (F₁ := Schanuel.Cube.Geodesic.family
         «K») (x := 0) (y := 1) (o := 2) (mk _ by
       funext
       rw [TensorPrice.Price.d_pull,e] : Schanuel.Cube.Geodesic.family
