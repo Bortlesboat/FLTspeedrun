@@ -576,6 +576,8 @@ POOL2 = ThreadPoolExecutor(24)
 
 
 def main():
+    if os.environ.get("GOLF_TRACE"):
+        import faulthandler; faulthandler.dump_traceback_later(float(os.environ["GOLF_TRACE"]), repeat=True, file=sys.stdout)
     rel, out = sys.argv[1], sys.argv[2]
     secs = float(sys.argv[3]) if len(sys.argv) > 3 else 1e9
     k, n = map(int, sys.argv[4].split("/")) if len(sys.argv) > 4 else (0, 1)
