@@ -1,41 +1,7 @@
 pkill: killing pid 869 failed: Operation not permitted
 pkill: killing pid 1138 failed: Operation not permitted
-    2 out: Unknown identifier `WindowPrice.fuel_run`
-    1 out: Unknown identifier `WindowPrice.fuel_run`
-    10 out: cannot omit referenced section variable `inst✝²`
-    2 out: too many variable names provided
-OAI/NumberTheory/Beal/WindowPrice/Recession.lean DEAD 1 of 2 out, saved 19 in 80s
-    6 out: unsolved goals x : Map.Plane ⊢ [].mapArea = 0
-    1 out: too many variable names provided
-    5 out: Type mismatch: After simplification, term   congrFun e ↑s  has type   @Eq («L».Leg ↑s) («L».legEquiv x ↑s) (f ⟨↑s, ⋯⟩) but is expected to ha
-OAI/M86.lean DEAD 2 of 2 out, saved 53 in 94s
-    3 out: unsolved goals x : Map.Plane ⊢ [].mapArea = 0
-    1 out: Unknown identifier `Jets.emb_apply`
-OAI/NumberTheory/Beal/JetBounds/Aligned.lean DEAD 0 of 2 out, saved 0 in 192s
-    2 out: Type mismatch: After simplification, term   congrFun e ↑s  has type   @Eq («L».Leg ↑s) («L».legEquiv x ↑s) (f ⟨↑s, ⋯⟩) but is expected to ha
-OAI/M151.lean DEAD 1 of 1 out, saved 26 in 24s
-    1 out: unsolved goals case bot x₁ : WithBot ℝ a₁ : ℝ ⊢ a₁.scaleBot ⊥ = ⊥
-OAI/NumberTheory/Beal/Cone/PriceModel.lean DEAD 0 of 1 out, saved 0 in 41s
-    1 out: unsolved goals ι : Type u : Ultrafilter ι L : «u».Series I : Cone.Sector X : ι → Type inst✝¹ : Function.Each Finite «X» inst✝ : Function.Eac
-OAI/NumberTheory/Beal/JetBounds/BoundedProbes.lean DEAD 0 of 1 out, saved 0 in 21s
-    1 out: Unknown constant `ExtendedRiemannHypothesis.ColdPrice.gaussExact`
-OAI/M246.lean DEAD 0 of 1 out, saved 0 in 45s
-    1 out: unsolved goals case e_f.e_f D₁ β : Type inst✝ : Fintype β b : FnN β L : (i : β) → (b i).Deck D₁ C : CostGate D₁ x : (i : β) → Fin (b i) → Bo
-OAI/NumberTheory/Transcendence/Tensor/Diagonal/SoupFast.lean DEAD 0 of 1 out, saved 0 in 83s
-    2 out: Type mismatch: After simplification, term   congrFun e ↑s  has type   @Eq («L».Leg ↑s) («L».legEquiv x ↑s) (f ⟨↑s, ⋯⟩) but is expected to ha
-    3 out: unsolved goals x : Map.Plane ⊢ [].mapArea = 0
-    9 out: cannot omit referenced section variable `inst✝²`
-    6 out: Invalid rewrite argument: The pattern to be substituted is a metavariable (`?m.108`) in this equality   ?m.108 = exp (log ?m.108)
-    5 out: Invalid rewrite argument: The pattern to be substituted is a metavariable (`?m.108`) in this equality   ?m.108 = exp (log ?m.108)
-    3 out: unsolved goals x : Map.Plane ⊢ [].mapArea = 0
-    8 out: cannot omit referenced section variable `inst✝²`
-    5 out: unsolved goals case false V₁ : Type M₁ : ℕ G : Map V₁ root : FnB V₁ p : V₁ → M₁.parentLabel h : «G».Valid root «p» v : V₁ this :   («G».env 
-    6 out: unsolved goals case inf K : Type u_1 inst✝³ : Field «K» inst✝² : NumberField «K» L : Type u_2 inst✝¹ : Field «L» inst✝ : NumberField «L» f :
-    7 out: cannot omit referenced section variable `inst✝²`
-    6 out: cannot omit referenced section variable `inst✝²`
-    5 out: unsolved goals case false V₁ : Type M₁ : ℕ G : Map V₁ root : FnB V₁ p : V₁ → M₁.parentLabel h : «G».Valid root «p» v : V₁ this :   («G».env 
-    6 out: unsolved goals case fin K : Type u_1 inst✝³ : Field «K» inst✝² : NumberField «K» L : Type u_2 inst✝¹ : Field «L» inst✝ : NumberField «L» f :
-OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Arch.lean DEAD 5 of 10 out, saved 146 in 613s
-    4 out: unsolved goals case false V₁ : Type M₁ : ℕ G : Map V₁ root : FnB V₁ p : V₁ → M₁.parentLabel h : «G».Valid root «p» v : V₁ this :   («G».env 
-    4 out: Type mismatch   ((hq v).right.right e).left has type   («G».env q v).self.parentDepth = ((«G».env q v).nbr («G».env q v).self.2).1.parentDep
-OAI/NumberTheory/Transcendence/Tensor/Diagonal/DiskBasic.lean DEAD 3 of 6 out, saved 48 in 686s
+               total        used        free      shared  buff/cache   available
+Mem:              15           0           7           0           7          14
+Swap:              2           0           2
+kept a copy 2 s
+files changed  56 files changed, 7200 insertions(+), 7917 deletions(-) tokens 549155 -> 543625 5530
