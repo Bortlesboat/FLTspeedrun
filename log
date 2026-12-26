@@ -72,3 +72,4 @@ OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Envelope/Close.lean fine withou
 OAI/NumberTheory/Transcendence/Shared/SpectralBooks/Fermion.lean none apply
 OAI/NumberTheory/Beal/WindowPrice/Existence.lean needs WindowPrice.TapList.read_zero
 OAI/NumberTheory/Beal/Profile/RasterDensity.lean needs Cone.Env.Mux.win_scale
+OAI/NumberTheory/Beal/WindowPrice/Existence.lean needs 4 of 18 and then OK 758s
