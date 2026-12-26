@@ -216,3 +216,90 @@ MeasureTheory.Integrable.weak_of_Ioc 676 -> 636 edits 8 64s
        -        filter_upwards [hν, @ih a this By.grind By.grind, @ih this b By.grind By.grind]
 total [5779, 5682] 97 layout bad 0 {'join': 1, 'pattern let': 42, 'fold plain': 21, 'bullet': 7, 'fold typed': 23} undone {}
 {'full': 70, 'full ms': 62142, 'local': 163, 'local ms': 180684, 'try fold plain': 22, 'try join': 20, 'hit join': 1, 'try pattern let': 54, 'hit pattern let': 12, 'try unused have': 8, 'try fold typed': 34, 'hit fold plain': 5, 'block unusable': 4, 'try bullet': 7, 'hit bullet': 7, 'try have small': 2, 'time': 2, 'hit fold typed': 2}
+loaded 62 s 744
+Diagonal.err_nonneg 12 -> 12 edits 0 0s
+Real.Near.sum_budget 116 -> 116 edits 0 0s
+Multiset.map_tab 24 -> 24 edits 0 0s
+Multiset.tab_eq_iff 88 -> 83 edits 2 0s
+inBal_map 74 -> 71 edits 1 0s
+Nat.Knit.noConfusionType 119 -> 119 edits 0 0s
+Nat.Knit.Valid.exists_match 23 -> 23 edits 0 0s
+Nat.Kit.mk.injEq 24 -> 24 edits 0 0s
+heory.Transcendence.Tensor.Diagonal.Scale.Compression.finite 280 -> 280 edits 0 0s
+Nat.Kit.Refines.recOn 35 -> 35 edits 0 0s
+Nat.Deck.bundle_eq 136 -> 133 edits 1 0s
+Multiset.InBal.inBal_boundary 123 -> 123 edits 0 2s
+Grammar.Zipper.flat_pack 134 -> 134 edits 0 1s
+Grammar.finite_card_list 102 -> 102 edits 0 1s
+Nat.CutDeck.Desc.tab_row 8 -> 8 edits 0 0s
+Nat.CutDeck.tab_present 29 -> 29 edits 0 0s
+Nat.CutDeck.Exhibit.rec 48 -> 48 edits 0 0s
+Nat.CutDeck.Exhibit.realized 6 -> 6 edits 0 0s
+Nat.CutDeck.Catalog.noConfusion 43 -> 43 edits 0 0s
+Nat.CutDeck.Catalog.surj 75 -> 74 edits 1 0s
+Nat.Kit.Reset.sound 200 -> 198 edits 1 0s
+Grammar.Init.canonical 149 -> 143 edits 3 1s
+LT.lt.size_le_volume 58 -> 58 edits 0 0s
+Grammar.Params.bpos 20 -> 20 edits 0 0s
+Grammar.Params.gate_ok 95 -> 95 edits 0 1s
+Grammar.Params.cooled_bounds 240 -> 236 edits 1 1s
+Grammar.Params.Correct.well 524 -> 504 edits 4 13s
+       @@ -6,2 +6,2 @@
+       -    let mk j hj := A.surj «P» F A.output.proj.cfg c rfl
+       -    rw [← hj]
+       +    have := A.surj «P» F A.output.proj.cfg c rfl
+       +    rw [← this.choose_spec]
+       @@ -19,25 +19,25 @@
+       -    · let mk ⟨mk d i, v⟩ s := r
+       -      have auxLemma f : |d.cost f| ≤ p.K*Z₁
+       -      let := Fintype.ofFinite d.W.V
+       -      rw [Nat.CutDeck.Desc.cost, Nat.Knit.cost, ← d.tab_row, Multiset.map_tab, Multiset.sum_tab,
+       -          Finset.sum_apply]
+       -      apply Finset.abs_sum_le_sum_abs .. |>.trans
+       -      apply le_trans <| Finset.sum_le_sum cap h.ready.charge ..
+       -      rw [Finset.sum_const, Finset.card_univ, nsmul_eq_mul, Fintype.card_eq_nat_card, d.card]
+       -      exact_mod_cast d.small.mul_le_mul_right Z₁
+       -      unfold Grammar.Params.buffer at hz
+       -      rw [h.charge, add_mul]
+       -      have : Z p.K * Z₁
+       -      positivity
+       -      cases f
+       -      exact V auxLemma _ trans By.omega
+       -      rename_i j
+       -      fin_cases j <;> simp [Grammar.Params.tariff, Function.four]
+       -      have : d.mass p.q ≤ p.K * p.q^p.K
+       -      rw [Nat.CutDeck.Desc.mass, Nat.Knit.mass, ← d.tab_row, Multiset.map_tab]
+       -      exact p.mass_le d _ k h.ready.heat _
+       -      omega
+       -      grind
+       -      unfold Grammar.Params.low
+       -      split <;> simp <;> omega
+       -      exact abs_add_le .. R add_le_add F auxLemma «G».τ <| (by
+       +    let mk v s := r
+       +    have auxLemma f : |v.1.1.cost f| ≤ p.K*Z₁
+       +    let := Fintype.ofFinite v.1.1.W.V
+       +    rw [Nat.CutDeck.Desc.cost, Nat.Knit.cost, ← v.1.1.tab_row, Multiset.map_tab, Multiset.sum_tab,
+       +        Finset.sum_apply]
+       +    apply Finset.abs_sum_le_sum_abs .. |>.trans
+       +    apply le_trans <| Finset.sum_le_sum cap h.ready.charge ..
+       +    rw [Finset.sum_const, Finset.card_univ, nsmul_eq_mul, Fintype.card_eq_nat_card, v.1.1.card]
+       +    exact_mod_cast v.1.1.small.mul_le_mul_right Z₁
+       +    unfold Grammar.Params.buffer at hz
+       +    rw [h.charge, add_mul]
+       +    have : Z p.K * Z₁
+       +    positivity
+       +    cases f
+       +    exact V auxLemma _ trans By.omega
+       +    rename_i j
+       +    fin_cases j <;> simp [Grammar.Params.tariff, Function.four]
+       +    have : v.1.1.mass p.q ≤ p.K * p.q^p.K
+       +    rw [Nat.CutDeck.Desc.mass, Nat.Knit.mass, ← v.1.1.tab_row, Multiset.map_tab]
+       +    exact p.mass_le v.1.1 _ k h.ready.heat _
+       +    omega
+       +    grind
+       +    unfold Grammar.Params.low
+       +    split <;> simp <;> omega
+       +    exact abs_add_le .. R add_le_add F auxLemma «G».τ <| (by
+       @@ -49 +49 @@
+       -      linarith : |(A.alt d i).e| ≤ Z₁) K trans by omega
+Grammar.Step.arity 199 -> 193 edits 2 2s
