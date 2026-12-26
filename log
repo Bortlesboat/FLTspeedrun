@@ -46,3 +46,8 @@ OAI/NumberTheory/Beal/Mean/Refine.lean none apply
 OAI/NumberTheory/Beal/LocalModel/Construction.lean fine without 17 27s
 OAI/NumberTheory/Beal/PowerPrice/Zoom.lean fine without 9 26s
 OAI/NumberTheory/Beal/Jets/WittScale.lean fine without 17 72s
+OAI/NumberTheory/Beal/Cone/PriceModel.lean needs 1 of 5 and then OK 194s
+OAI/NumberTheory/Beal/Profile/ProductBinary.lean fine without 17 51s
+OAI/NumberTheory/Beal/Profile/Saturation.lean fine without 17 26s
+OAI/NumberTheory/Beal/ScaledModel/ProfileClosure.lean fine without 17 18s
+OAI/NumberTheory/Beal/SectorTap/Sweep.lean fine without 17 20s
