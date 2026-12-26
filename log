@@ -29,3 +29,6 @@ OAI/NumberTheory/Beal/Cone/PriceModel.lean 50/144 commands 6052 -> 5882 (170) 23
 OAI/NumberTheory/Beal/Cone/PriceModel.lean 60/144 commands 6462 -> 6291 (171) 2403s {'span': 49, 'proof': 35, 'drop step': 6, 'header': 52, 'hint simpa': 3, 'hint grind': 15, 'close ac_rfl': 4, 'header proof': 6}
 OAI/NumberTheory/Beal/Cone/PriceModel.lean memory 5.5 free 9.2 hung 0 at 2424s
 OAI/NumberTheory/Beal/Cone/PriceModel.lean 70/144 commands 6741 -> 6559 (182) 2436s {'span': 49, 'proof': 35, 'drop step': 6, 'header': 63, 'hint simpa': 3, 'hint grind': 15, 'close ac_rfl': 4, 'header proof': 6}
+OAI/NumberTheory/Beal/Cone/PriceModel.lean 80/144 commands 7007 -> 6810 (197) 2491s {'span': 49, 'proof': 35, 'drop step': 6, 'header': 72, 'hint simpa': 3, 'hint grind': 15, 'close ac_rfl': 4, 'header proof': 12}
+OAI/NumberTheory/Beal/Cone/PriceModel.lean 90/144 commands 7198 -> 6992 (206) 2511s {'span': 49, 'proof': 35, 'drop step': 6, 'header': 84, 'hint simpa': 3, 'hint grind': 15, 'close ac_rfl': 4, 'header proof': 12}
+OAI/NumberTheory/Beal/Cone/PriceModel.lean 100/144 commands 7370 -> 7156 (214) 2516s {'span': 49, 'proof': 35, 'drop step': 6, 'header': 89, 'hint simpa': 3, 'hint grind': 15, 'close ac_rfl': 4, 'header proof': 12}
