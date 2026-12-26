@@ -113,3 +113,6 @@ OAI/NumberTheory/Transcendence/Tensor/Diagonal/SeparatorConstruction.lean memory
 OAI/NumberTheory/Transcendence/Tensor/Diagonal/SeparatorConstruction.lean memory 4.2 free 10.7 hung 0 at 5199s
 OAI/NumberTheory/Transcendence/Tensor/Diagonal/SeparatorConstruction.lean memory 4.3 free 10.7 hung 0 at 5319s
 OAI/NumberTheory/Transcendence/Tensor/Diagonal/SeparatorConstruction.lean memory 4.2 free 10.7 hung 0 at 5439s
+OAI/NumberTheory/Transcendence/Tensor/Diagonal/SeparatorConstruction.lean searched 25 of 25 commands: 3547 -> 3356 (191) in 5540s gain {'header': 1, 'hint apply': 8, 'close grind': 16, 'hint grind': 3, 'close nlinarith': 7, 'span': 47, 'proof': 77, 'drop step': 32} undone {'span': 8}
+    {'full': 3851, 'full ms': 1627740, 'span ok': 143, 'span': 45366, 's header': 168, 'tclose': 5687, 'tclose ms': 1283006, 'local': 69233, 'local ms': 6911337, 'search': 550, 'search ms': 1459540, 's closers': 3249, 's spans': 297, 's proofs': 618, 's drop': 268, 'span full no': 82, 'proof hit': 20, 'item unusable': 2, 'undone': 8}
+OAI/NumberTheory/Transcendence/Tensor/Diagonal/SeparatorConstruction.lean part 0 of 1 finished
