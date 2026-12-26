@@ -36,3 +36,5 @@ OAI/M93.lean 160/163 commands 6918 -> 6747 (171) 1866s {'span': 16, 'header': 88
 OAI/M93.lean searched 163 of 163 commands: 6943 -> 6772 (171) in 1867s gain {'span': 16, 'header': 88, 'close simp_all': 12, 'proof': 17, 'header proof': 17, 'close abel': 2, 'close simpa': 1, 'hint simp_all': 10, 'hint grind': 1, 'close ac_rfl': 2, 'close grind': 5} undone {'span': 4, 'close infer_instance': 2, 'close simpa': 2, 'close norm_num': 1}
     {'local': 27587, 'local ms': 2133591, 'search': 264, 'search ms': 892800, 's closers': 1882, 'span ok': 267, 'span': 60767, 's spans': 528, 'tclose': 6006, 'tclose ms': 786026, 's proofs': 733, 's drop': 144, 'span full no': 189, 'full': 45921, 'full ms': 5977406, 's header': 2017, 'undone': 9, 'time': 4, 'proof hit': 21, 'item unusable': 3, 'header unusable': 3}
 OAI/M93.lean part 2 of 3 finished
+OAI/M93.lean: loaded in 49s, 759 commands, errors 0
+OAI/M93.lean known commands 163
