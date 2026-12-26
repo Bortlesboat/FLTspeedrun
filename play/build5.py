@@ -35,7 +35,7 @@ edit(D + 'SoupFast.lean', [('import ' + D + 'Bound\n', ''), ('s.T_pos', bsites.T
 edit(D + 'DiskBasic.lean', [('import ' + D + 'Scale\n', '')])
 exec(open('edits4.py', encoding='utf8').read())
 t = open(O + '/FLT.Terms.lean', encoding='utf8').read(); i = t.index('noncomputable def l :='); i = t.rindex('section\nopen Filter Real', 0, i)
-t = t[:i] + open('rate4.lean', encoding='utf8').read() + open('scale6.lean', encoding='utf8').read()
+t = t[:i] + open('rate4.lean', encoding='utf8').read() + open('scale7.lean', encoding='utf8').read()
 open(O + '/FLT.Terms.lean', 'w', encoding='utf8', newline='\n').write(t)
 exec(open('edits5.py', encoding='utf8').read())
 for x in ('Scale', 'BoundCore', 'Bound'): open(O + '/' + D + x + '.lean', 'w').write('')
