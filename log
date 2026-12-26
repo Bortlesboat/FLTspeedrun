@@ -1,11 +1,83 @@
 pkill: killing pid 868 failed: Operation not permitted
 pkill: killing pid 1284 failed: Operation not permitted
-lean says: /mnt/w/cmd/Golf.lean:674:29: error(lean.unknownIdentifier): Unknown constant `Nonempty.some`
-Traceback (most recent call last):
-  File "/mnt/w/cmd/mvt.py", line 5, in <module>
-    t0 = time.time(); q = os.path.join('best', rel.replace('/', '.')); w = golf.Worker(rel, threads=4, path=os.path.abspath(q if os.path.exists(q) else golf.PROOF + '/' + rel))
-                                                                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/mnt/w/cmd/golf.py", line 102, in __init__
-    assert self.info and self.info["op"] == "loaded", self.info
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-AssertionError: None
+loaded 26 s 216
+Function.Angular.sub 36 -> 36 edits 0 0s
+LAYOUT Cone.Sector.eventually_split False ['parse rest']
+theorem _root_.Cone.Sector.eventually_split I :
+    tail D T Filter.atTop F Filter Cone.Sector ∃ «J» «K» «E», D.Split «J» «E» ∧ E.Split I «K» := by
+      filter_upwards [Filter.eventually_ge_atTop receipt C I.lo 1 u I.hi by linarith [I.lt]]] with D h
+      let localVal := Cone.Sector.le_iff.mp h
+      have : I.hi < D.hi
+      grind
+      exact ⟨.«mk» _ _ <| lt_of_le_of_lt localVal.1 <| sub_lt_self _ one_pos, .«mk» _ _ this, .«mk»
+        _ _ <| I.lt.trans this, receipt rfl rfl rfl, rfl,rfl,rfl⟩
+Nat.Primes.LocalModel.BoseImpl.tends_mass 148 -> 144 edits 1 0s
+LE.le.le_of_test 40 -> 40 edits 0 0s
+Nat.Primes.LocalModel.BoseImpl.read_pull 95 -> 95 edits 0 0s
+LE.le.realizes_test_leg 40 -> 40 edits 0 0s
+LE.le.boseImplTap_le_query 31 -> 31 edits 0 0s
+LE.le.boseImplQuery_floor 126 -> 126 edits 0 0s
+Nat.boseImplScore_pow 45 -> 45 edits 0 0s
+LE.le.read_coord 152 -> 152 edits 0 0s
+LE.le.cap_eq_len_query 89 -> 89 edits 0 0s
+Profile.Shape.Unary.realizes_unary 68 -> 68 edits 0 0s
+Profile.Shape.Bilin.boseImplHas_query_bilin 410 -> 389 edits 3 3s
+       @@ -7,10 +7,10 @@
+       -  intro hs ht hx hy
+       -  rw [← Ultrafilter.Series.World.has_shift (a := -a)] at hx hy ⊢
+       -  simp only [hs.boseImplShift_query, ht.boseImplShift_query, LE.le.boseImplShift_query F
+       -      hs.add_nonneg ht, add_neg_cancel] at hx hy ⊢
+       -  have:= Ultrafilter.Series.World.assigns_atom.mpr mk F hx.typed.pair hy.typed
+       -      Ultrafilter.Series.World.has_tap.mp w hx.mono LE.le.boseImplTap_le_query hs |>.2.pair J
+       -          receipt Ultrafilter.Series.World.has_tap.mp w hy.mono LE.le.boseImplTap_le_query ht
+       -  let := c + -a
+       -  have := Ultrafilter.Series.Read.le_iff.mp (by
+       -    refine Filter.Eventually.realizes_weighted G add_nonneg hs ht (by
+       +    intro hs ht hx hy
+       +    rw [← Ultrafilter.Series.World.has_shift (a := -a)] at hx hy ⊢
+       +    simp only [hs.boseImplShift_query, ht.boseImplShift_query, LE.le.boseImplShift_query F
+       +        hs.add_nonneg ht, add_neg_cancel] at hx hy ⊢
+       +    have:= Ultrafilter.Series.World.assigns_atom.mpr mk F hx.typed.pair hy.typed
+       +        Ultrafilter.Series.World.has_tap.mp w hx.mono LE.le.boseImplTap_le_query hs |>.2.pair J
+       +            receipt Ultrafilter.Series.World.has_tap.mp w hy.mono LE.le.boseImplTap_le_query ht
+       +    let := c + -a
+       +    have := Ultrafilter.Series.Read.le_iff.mp (by
+       +      refine Filter.Eventually.realizes_weighted G add_nonneg hs ht (by
+       @@ -18,6 +18,7 @@
+       -            ← Real.exp_add]; ring : «L».av M F «L».lab.scl s F «L».lab.scl t = _) Beal.etype
+       -      (x := μ _ z g.f G Profile.Shape.select «S» z.1 <| Profile.Shape.select «T» z.2) J |>.le
+       -        (LE.le.realizes_select hs Res Nat.Primes.LocalModel.BoseImpl.av_scl Beal.etype K sup
+       -            LE.le.realizes_select ht Res Nat.Primes.LocalModel.BoseImpl.av_scl
+       -            Beal.etype) J
+       -    exact .of_forall μ i z by
+       +            ← Real.exp_add]
+       +        ring : «L».av M F «L».lab.scl s F «L».lab.scl t = _) Beal.etype
+       +        (x := μ _ z g.f G Profile.Shape.select «S» z.1 <| Profile.Shape.select «T» z.2) J |>.le
+       +          (LE.le.realizes_select hs Res Nat.Primes.LocalModel.BoseImpl.av_scl Beal.etype K sup
+       +              LE.le.realizes_select ht Res Nat.Primes.LocalModel.BoseImpl.av_scl
+       +              Beal.etype) J
+       +      exact .of_forall μ i z by
+       @@ -26,17 +27,16 @@
+       -    refine .of_forall ν i J
+       -    rw [← Cone.PriceModel.Leg.atSite_add]
+       -    apply Cone.PriceModel.Leg.atSite_mono
+       -    let x (z : S.X F «L».R i × T.X F «L».R i) := «S».select z.1
+       -    let y (z : S.X F «L».R i × T.X F «L».R i) := «T».select z.2
+       -    have := X «S».closed_weighted F «L».lab.scl s x add G «T».closed_weighted F «L».lab.scl t y
+       -    let mk x' hx := «S».presents_of_le this F «L».int_scl hs Res Cone.PriceModel.Leg.le_add_left
+       -    let mk y' hy := «T».presents_of_le this F «L».int_scl ht Res Membership.mem.le_add_right
+       -    apply «V».le_of_presents
+       -    intro e
+       -    rw [g.map_f, hx e, hy e, g.scale_l, g.scale_r, g.map_f, V.scale_mul_apply] :
+       -        ((«L».query I «V» 0 this <| s+t).read μ _ z g.f z.1 z.2 ) ≤
+       -        («L».query I «S» 0 this s).read J k Prod.fst ⊔
+       -        («L».query I «T» 0 this t).read k Prod.snd)
+       -    (W.shift <| -a) μ i z (x i z, y i z)
+       -  simp only [Ultrafilter.Series.World.sees_sup, Filter.Eventually.worldSees_read Beal.etype] at this
+       -  tauto
+       +      refine .of_forall ν i J
+       +      rw [← Cone.PriceModel.Leg.atSite_add]
+       +      apply Cone.PriceModel.Leg.atSite_mono
+       +      let x (z : S.X F «L».R i × T.X F «L».R i) := «S».select z.1
+       +      have := X «S».closed_weighted F «L».lab.scl s x add G «T».closed_weighted F «L».lab.scl t ν z «T».select z.2
+Filter.Eventually.interp_ask 319 -> 319 edits 0 0s
