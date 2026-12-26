@@ -1,5 +1,5 @@
 pkill -9 -x lean; pkill -9 -f "python3 -u"; sleep 1
-export PATH=$HOME/.elan/bin:$PATH; export GOLF_LOGS=$OUT/logs; mkdir -p $GOLF_LOGS $OUT/gdt; echo 'work/' > $OUT/gdt/.gitignore
-export GOLF_JOBS=5 GOLF_CMDS=2 GOLF_THREADS=4
-timeout 600 python3 -u gdrun.py $OUT/gdt best 150 OAI/M151.lean; tail -c 600 $OUT/logs/*M151*; uptime
-# 1798292499 b
+export PATH=$HOME/.elan/bin:$PATH; export GOLF_LOGS=$OUT/logs; mkdir -p $GOLF_LOGS $OUT/ns; echo 'work/' > $OUT/ns/.gitignore
+python3 -c "import golf; print('\n'.join(f for f in golf.files() if f not in golf.frozen() and f.startswith('OAI/')))" > /tmp/all.txt; wc -l /tmp/all.txt
+xargs -P 4 -n 1 timeout 3000 python3 -u nosimp.py $OUT/ns best drop.json < /tmp/all.txt
+# 1798292585 l
