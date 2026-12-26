@@ -1,2 +1,11 @@
 pkill: killing pid 879 failed: Operation not permitted
 pkill: killing pid 1239 failed: Operation not permitted
+OAI/NumberTheory/Transcendence/Tensor/WireGeometry/Crossing.lean round 0 tokens 4708 -> 4709 (-1) errors 4 changed 5 bad 6 lines 0 94s {'ok': 8, 'kept': 2, 'sections dropped': 1, 'types dropped': 1, 'merged': 2, 'from headers': 2, 'lines joined': 4}
+     15 L0 def _root_.WireGeometry.Cut.wireGeometryWorks [Fin :: <K₁ Y₁ = f.eval + g.eval ∘ WireGeometry.rev> Application type mismatch: The argument   WireGeometry.rev has type   (X₁ : Type ?u.22) → {Y₁ : Type} → WireGeometry.Quad X₁ Y₁ → WireGeometry.Quad X₁ Y₁ of sort `Type (?u.22 + 1)` but is expected to 
+     21 L0 set_option maxHeartbeats 600000 in theorem _root_. :: <· funext ⟨mk i j,a,b⟩> Tactic `apply` failed: could not unify the conclusion of `@funext`   ?f = ?g with the goal   { left := fun i a «k» => ↑(«F».plusLeft i a «k»), right := fun j b «k» => ↑(«F».plusRight j b «k») }.wireGe
+     17 L0 def _root_.Nat.CutSizes x y r r' (n : ℕ) :=   ∃ (« :: changed Nat.CutSizes OLD ()K []inst ()x ()y ()r ()r' ()n NEW ()K₁ ()x ()y ()r ()r' ()n WHY concl Prop || Prop
+     9 L0 abbrev _root_.WireGeometry.Quad := («X» × «X») × Y :: changed WireGeometry.Quad OLD ()X ()Y NEW ()X₁ ()Y₁ WHY arg 0 Type.{u_1} || LEFT [Type, Type]
+     14 L0 def _root_.WireGeometry.Cut.eval (f : WireGeometry :: changed WireGeometry.Cut.eval OLD {}K []inst {}X {}Y {}R []inst ()f ()q NEW {}K₁ {}X₁ []inst {}Y₁ {}R₁ []inst ()f ()q WHY arg 7 WireGeometry.Quad.{0} arg.2 arg.3 || LEFT [WireGeometry.Quad arg.2 arg.3]
+     11 L0 def _root_.WireGeometry.rev : W G WireGeometry.Qua :: changed WireGeometry.rev OLD {}X {}Y ()a NEW ()X₁ {}Y₁ ()a WHY arg 0 Type.{u_1} || LEFT [Type, Type, WireGeometry.Quad arg.0 arg.1]
+OAI/NumberTheory/Beal/Gauss/Sign.lean round 0 tokens 3724 -> 3665 (59) errors 2 changed 0 bad 0 lines 1 101s {'ok': 22, 'kept': 8, 'sections dropped': 4, 'merged': 9, 'from headers': 10, 'lines joined': 9}
+     line 38 <: i.System} {d «M»} {f g : S₁.gaussProfile> Invalid field `gaussProfile`: The environment does not contain `RingHom.System.gaussProfile`, so it is not possible
