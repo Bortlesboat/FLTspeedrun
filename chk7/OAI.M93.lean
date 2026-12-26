@@ -127,7 +127,7 @@ theorem _root_.Gauss.Trial.price_scale [Cone.Costs] [Nonempty «X»] {g} (hg : O
   rw [← show c.map _ = V T.scale g body a «p» _ by
     simp [c, Gauss.Trial.body]
     rfl]
-  change b.cost T.env = _ * V c.map _ cost T.env
+  change b.cost T.env = g⁻¹ * V c.map _ cost T.env
   generalize T.env = «E»
   obtain ⟨«R»,rfl⟩ := E.rows_exists
   apply tendsto_nhds_unique F «R».costsTendsto_cost Res T.body_sep
@@ -139,14 +139,14 @@ theorem _root_.Gauss.Trial.price_scale [Cone.Costs] [Nonempty «X»] {g} (hg : O
   grind [smul_smul]
   rw [(by
     let receipt t h' «k» := show Gauss.MatchBody Res b.backed <| c.backed «R» r from receipt _ G
-        Cone.PriceModel.Body.Gen.add G Cone.PriceModel.Body.Gen.add By.tauto
-            (Cone.PriceModel.Body.gen_sum ν s T.gen_leg .. |>.atSite _)
+        Cone.PriceModel.Body.Gen.add G Cone.PriceModel.Body.Gen.add Res
+     Cone.PriceModel.Body.view_gen (Cone.PriceModel.Body.gen_sum ν s T.gen_leg .. |>.atSite _)
      Res Cone.PriceModel.Body.view_gen Cone.PriceModel.Body.Gen.add G
-                Cone.PriceModel.Body.Gen.add By.tauto
+                Cone.PriceModel.Body.Gen.add Res Cone.PriceModel.Body.view_gen
                     (Cone.PriceModel.Body.gen_sum ν s T.gen_leg .. |>.atSite _) Res
                         Cone.PriceModel.Body.view_gen
     rw [Cone.Costs.ord_eq h', Cone.Costs.ord_eq eK k.map]
-    exact Cone.PriceAt.scale_real .. : X b.backed «R» r ord = _ * (c.backed .. |>.map _).ord)]
+    exact Cone.PriceAt.scale_real .. : X b.backed «R» r ord = g⁻¹ * (c.backed .. |>.map _).ord)]
   simp [Cone.PriceModel.Body.backed]
   grind
 end
@@ -719,7 +719,7 @@ theorem _root_.Ultrafilter.Series.Ctx.Free.congr : Γ.Free b → (tail i «u» b
     h «k» h.mono F k.mono By.simp_all
 theorem _root_.Ultrafilter.Series.Ctx.free_add : Γ.Free (ν i b i + I i) ↔ Γ.Free b ∧ Γ.Free I := by
   use ν h ⟨h.mono <| .of_forall k Cone.PriceModel.Body.le_add ..,
-    h.mono <| .of_forall k le_add_of_nonneg_left <| By.simp_all⟩
+    h.mono <| .of_forall k le_add_of_nonneg_left <| Cone.PriceModel.Body.nonneg _⟩
   intro «k» D _ _ Δ f e
   simpa [Ultrafilter.Series.Ctx.more_more] using «k».2 w e.trans Δ.more_ext _ R «k».1 e
 theorem _root_.Ultrafilter.Series.Ctx.free_sum {b : A → Q i _} :
@@ -1752,9 +1752,10 @@ variable [Finite.Each «X»] [AddCommGroup.Each «X»] [Finite.Each Y] [AddCommG
     (h : «W».Supplies «P» x)
 def _root_.Ultrafilter.Series.World.Supplies.congr (he : tail i «u» x i = x' i) : W.Supplies «P»
     x' := ⟨h.1.mono μ _ hc hc.and he K mono by
-      grind [Ultrafilter.Series.Chart.eval], h.2.mono μ _ hc fun D _ _ Δ f e
+      simp [Ultrafilter.Series.Chart.eval]
+      grind, h.2.mono μ _ hc fun D _ _ Δ f e
       => by
-    refine Eq.trans ? _ F hc e
+    refine Eq.trans ?_ F hc e
     exact congrArg₂ HSub.hSub W congrArg₂ HSub.hSub G Eq.price_congr rfl F he.mono (by
         simp_all [Ultrafilter.Series.Chart.eval]) rfl rfl⟩
 def _root_.Ultrafilter.Series.World.Supplies.neg : W.Supplies «P» L x :=
