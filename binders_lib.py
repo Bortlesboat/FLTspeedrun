@@ -45,4 +45,4 @@ def parse(ts,t):
 def all_files():
     for f in golf.files():
         if f in fr: continue
-        t=open(golf.PROOF+'/'+f,encoding='utf-8').read(); yield f,parse(golf.toks(t),t)
+        t=open(golf.PROOF+'/'+f,encoding='utf-8').read(); yield f,parse(golf.ltoks(t),t)

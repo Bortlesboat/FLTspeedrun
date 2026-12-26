@@ -33,6 +33,21 @@ def toks(text):
     return [(t[1], t[2], t[3], text[t[1]:t[2]]) for t in F.Lexer(text, R).tokens()]
 
 
+GLUED = {"]:": ("]", ":"), "}(": ("}", "("), "|_": ("|", "_")}
+
+
+def ltoks(text):
+    """Like toks, but symbols that only the counter reads as one are given as Lean reads them."""
+    out = []
+    for a, b, c, s in toks(text):
+        if s in GLUED:
+            x, y = GLUED[s]
+            out += [(a, a + len(x), 1, x), (a + len(x), b, 0, y)]
+        else:
+            out.append((a, b, c, s))
+    return out
+
+
 def count(text):
     return F.count_text(text, R)[0]
 

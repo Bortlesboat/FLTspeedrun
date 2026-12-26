@@ -512,6 +512,22 @@ partial def load (path : String) (mod : Name) : IO FileState := do
     ps := ps'
   return { input, cmds }
 
+/-- Leading arguments of a type: name, bracket, and the earlier arguments that its type mentions. -/
+partial def argsJson (ty : Expr) : Json := Id.run do
+  let mut out := #[]
+  let mut t := ty
+  let mut j := 0
+  repeat
+    match t with
+    | .forallE n a b x =>
+      let deps := (List.range j).filter fun d => a.hasLooseBVar (j - 1 - d)
+      let k := match x with | .default => 0 | .implicit => 1 | .strictImplicit => 2 | .instImplicit => 3
+      out := out.push (Json.arr #[n.eraseMacroScopes.toString, toJson (k : Nat), toJson deps])
+      t := b
+      j := j + 1
+    | _ => break
+  return Json.arr out
+
 /-- The section variables in scope at a command (name, bracket, the variables that the type mentions) and,
 for each constant that the command declares, which of them became arguments and the arguments after them. -/
 def ctxJson (i : Nat) (c : Cmd) : IO Json := do
@@ -547,7 +563,8 @@ def ctxJson (i : Nat) (c : Cmd) : IO Json := do
         match t with
         | .forallE n _ b x => rest := rest.push (Json.arr #[n.eraseMacroScopes.toString, bi x]); t := b
         | _ => break
-      cs := cs.push <| Json.mkObj [("name", k.name.toString), ("inc", toJson inc), ("rest", Json.arr rest)]
+      cs := cs.push <| Json.mkObj [("name", k.name.toString), ("inc", toJson inc), ("rest", Json.arr rest),
+        ("args", argsJson k.type)]
     return Json.mkObj [("vars", Json.arr vs), ("consts", Json.arr cs)]
   let r ← ((act ctx).run { c.before with messages := {} }).toBaseIO
   match r with

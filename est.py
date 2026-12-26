@@ -36,7 +36,8 @@ tot=collections.Counter()
 for f in sorted(os.listdir('ctx')):
     F=sim.File('ctx/'+f); cur=collections.Counter()
     for c in F.cmds:
-        ts=golf.toks(c['text']); s=[x[3] for x in ts]
+        ts=golf.ltoks(c['text']); s=[x[3] for x in ts]
+        if not s: continue
         if s[0]=='variable':
             g,_=groups(ts,1,len(ts)); cur['V{}[]']+=1
             for o,ns,ty,cc in g: cur['V{}[]' if o in '{[⦃' else 'V()']+=cc
@@ -80,8 +81,8 @@ for f in sorted(os.listdir('ctx')):
     # header {} [] tokens now
     h=0
     for c in F.cmds:
-        ts=golf.toks(c['text']); i=sim.head(ts)
-        if i is None or ts[0][3]=='variable': continue
+        ts=golf.ltoks(c['text']); i=sim.head(ts)
+        if i is None or not ts or ts[0][3]=='variable': continue
         i+=1
         if i<len(ts) and re.match(r'[\w«]',ts[i][3]): i+=1
         while i<len(ts):

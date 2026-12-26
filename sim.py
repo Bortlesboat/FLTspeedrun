@@ -35,7 +35,7 @@ class File:
     def run(self):
         stack=[[]]; self.uid=0; self.vars={}; self.decls=[]; self.bad=[]; self.other=collections.Counter()
         for c in self.cmds:
-            ts=golf.toks(c['text']); s=[x[3] for x in ts]; k=s[0] if s else ''
+            ts=golf.ltoks(c['text']); s=[x[3] for x in ts]; k=s[0] if s else ''
             if k=='noncomputable' and len(s)>1 and s[1]=='section': k='section'
             if k in('section','namespace'): stack.append(list(stack[-1])); continue
             if k=='end':
@@ -68,14 +68,16 @@ class File:
                 self.uid+=1; v=Var(self.uid,name,3,tuple(tt),refs(tt,scope),cmd); self.vars[v.uid]=v; top.append(v); continue
             for n in ns:
                 n=root(n)
+                if not tt:
+                    scope={v.name:v for v in top if v.name}
                 if not tt and n in scope:                    # only the bracket changes
                     old=scope[n]; self.uid+=1
                     v=Var(self.uid,n,KIND[o],old.ty,old.deps,cmd); self.vars[v.uid]=v
-                    top[top.index(old)]=v
+                    top[top.index(old)]=v; new={old.uid:v.uid}
                     # what depended on the old one depends on this one
                     for j,w in enumerate(top):
-                        if old.uid in w.deps:
-                            self.uid+=1; w2=Var(self.uid,w.name,w.kind,w.ty,[v.uid if d==old.uid else d for d in w.deps],w.cmd); self.vars[w2.uid]=w2; top[j]=w2
+                        if any(d in new for d in w.deps):
+                            self.uid+=1; w2=Var(self.uid,w.name,w.kind,w.ty,[new.get(d,d) for d in w.deps],w.cmd); self.vars[w2.uid]=w2; top[j]=w2; new[w.uid]=w2.uid
                     continue
                 self.uid+=1; v=Var(self.uid,n,KIND[o],tuple(tt),refs(tt,scope),cmd); self.vars[v.uid]=v; top.append(v)
 
