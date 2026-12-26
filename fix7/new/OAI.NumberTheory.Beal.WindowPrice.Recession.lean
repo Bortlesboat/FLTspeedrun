@@ -237,11 +237,11 @@ variable (t)
 theorem _root_.WindowPrice.TestPrice.At.cost_nonneg : Z b₁.cost t := hb.cost_zero (A
     := A) ▸ hb.cost_le By.simp
 variable {t}
-theorem _root_.WindowPrice.TestPrice.At.cost_interp {t₀ s} : s ∈ Set.Icc 0 1 → (∀ «L»
-    : v.ScaledModel κ, Ultrafilter.Series.Read.Interp s F t.read «L» F t'.read «L» F t₀.read «L») →
-        b₁.cost t₀ ≤ B s * b₁.cost t + s * b₁.cost t' := by
+theorem _root_.WindowPrice.TestPrice.At.cost_interp {b s} : s ∈ Set.Icc 0 1 → (∀ «L»
+    : v.ScaledModel κ, Ultrafilter.Series.Read.Interp s F t.read «L» F t'.read «L» F b.read «L») →
+        b₁.cost b ≤ B s * b₁.cost t + s * b₁.cost t' := by
   intro hs h
-  apply hb.le F .cost t₀ <| .add G .const_mul _ F .cost t <| .const_mul s <| .cost t'
+  apply hb.le F .cost b <| .add G .const_mul _ F .cost t <| .const_mul s <| .cost t'
   intro «L»
   rw [← Ultrafilter.Asymptotic.const_le , map_add, Ultrafilter.Asymptotic.const_mul,
       Ultrafilter.Asymptotic.const_mul, «L».const_testPrice, «L».const_testPrice,
