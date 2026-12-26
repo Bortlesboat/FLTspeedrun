@@ -1,30 +1,38 @@
 pkill: killing pid 1066 failed: Operation not permitted
 pkill: killing pid 1487 failed: Operation not permitted
-6s warning: OAI/NumberTheory/Beal/WindowPrice/Recession.lean:93:4: Overlapping instance parameters in `Cone.Env.Mux.Schedule.Run.protocol`:
-6s 
-BUILD OK 6 s
-OAI/M226.lean: loaded in 84s, 277 commands, errors 0
-OAI/M226.lean memory 2.3 free 12.8 hung 0 at 88s
-OAI/M226.lean memory 5.5 free 9.2 hung 0 at 208s
-OAI/M226.lean memory 5.5 free 9.2 hung 0 at 328s
-OAI/M226.lean memory 5.5 free 9.2 hung 0 at 448s
-OAI/M226.lean memory 5.5 free 9.2 hung 0 at 568s
-OAI/M226.lean memory 5.5 free 9.2 hung 0 at 688s
-OAI/M226.lean memory 5.5 free 9.2 hung 0 at 808s
-OAI/M226.lean memory 5.5 free 9.2 hung 0 at 928s
-OAI/M226.lean memory 5.4 free 9.2 hung 0 at 1048s
-OAI/M226.lean memory 5.4 free 9.2 hung 0 at 1168s
-OAI/M226.lean memory 5.4 free 9.2 hung 0 at 1288s
-OAI/M226.lean memory 5.4 free 9.2 hung 0 at 1409s
-OAI/M226.lean memory 5.4 free 9.2 hung 0 at 1529s
-OAI/M226.lean memory 5.4 free 9.2 hung 0 at 1649s
-OAI/M226.lean memory 5.4 free 9.2 hung 0 at 1769s
-OAI/M226.lean memory 5.4 free 9.2 hung 0 at 1889s
-OAI/M226.lean memory 5.5 free 9.2 hung 0 at 2009s
-OAI/M226.lean memory 5.5 free 9.2 hung 0 at 2129s
-OAI/M226.lean memory 5.5 free 9.2 hung 0 at 2249s
-OAI/M226.lean memory 5.5 free 9.2 hung 0 at 2369s
-OAI/M226.lean memory 5.5 free 9.2 hung 0 at 2489s
-OAI/M226.lean memory 5.4 free 9.2 hung 0 at 2609s
-OAI/M226.lean memory 5.4 free 9.2 hung 0 at 2729s
-OAI/M226.lean memory 5.5 free 9.0 hung 0 at 2849s
+ "/mnt/w/cmd/gd.py", line 256, in local
+    with SEM: r = request(self.w, m)
+                  ^^^^^^^^^^^^^^^^^^
+  File "/mnt/w/cmd/gd.py", line 149, in request
+    f = w.ask(dict(m, ms=int(limit * 1000)))        # Lean stops the work by itself after this time
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/w/cmd/golf.py", line 144, in ask
+    self.send(m)
+  File "/mnt/w/cmd/golf.py", line 136, in send
+    self.p.stdin.flush()
+BrokenPipeError: [Errno 32] Broken pipe
+['Function.Compatible.extend'] .i, "t": t, "text": c, "hb": 9000})
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/w/cmd/gd.py", line 149, in request
+    f = w.ask(dict(m, ms=int(limit * 1000)))        # Lean stops the work by itself after this time
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/w/cmd/golf.py", line 144, in ask
+    self.send(m)
+  File "/mnt/w/cmd/golf.py", line 136, in send
+    self.p.stdin.flush()
+BrokenPipeError: [Errno 32] Broken pipe
+
+
+ ^^^^^^^^^^^
+  File "/mnt/w/cmd/gd.py", line 256, in local
+    with SEM: r = request(self.w, m)
+                  ^^^^^^^^^^^^^^^^^^
+  File "/mnt/w/cmd/gd.py", line 149, in request
+    f = w.ask(dict(m, ms=int(limit * 1000)))        # Lean stops the work by itself after this time
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/w/cmd/golf.py", line 144, in ask
+    self.send(m)
+  File "/mnt/w/cmd/golf.py", line 136, in send
+    self.p.stdin.flush()
+BrokenPipeError: [Errno 32] Broken pipe
+
