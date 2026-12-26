@@ -2,3 +2,4 @@ pkill: killing pid 1050 failed: Operation not permitted
 pkill: killing pid 1409 failed: Operation not permitted
 OAI/M248.lean: loaded in 49s, 76 commands, errors 0
 OAI/M248.lean memory 2.4 free 12.7 hung 0 at 54s
+OAI/M248.lean memory 4.3 free 10.7 hung 0 at 174s
