@@ -27,3 +27,4 @@ OAI/M151.lean searched 101 of 101 commands: 3637 -> 3559 (78) in 1283s gain {'he
 OAI/M151.lean part 0 of 1 finished
 OAI/M178.lean: loaded in 83s, 238 commands, errors 0
 OAI/M178.lean memory 2.6 free 12.3 hung 0 at 87s
+OAI/M178.lean memory 5.5 free 9.1 hung 0 at 207s
