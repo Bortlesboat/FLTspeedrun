@@ -838,3 +838,564 @@ hsign :
   Signals.Digits «w» a₁.siteCodec.src (a₁.B (10 ^ 1100)) OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.Host.sign
 he :
   Signals.Digits «w» a₁.invocCodec.src
+    (a₁.siteCodec.len * 0 +
+      (a₁.B
+              (OAI.NumberTheory.Transcendence.Tensor.Diagonal.peak -
+                OAI.NumberTheory.Transcendence.Tensor.Diagonal.gap / 50) +
+            a₁.B (10 ^ 1100) +
+          a₁.invocCodec.len * (0 + 2) +
+        2))
+    OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.Host.normal
+this : (a₁.D + 1).codecFin.len ≤ 2 * a₁.L + 1
+⊢ 1 * (0 + 2) + ((a₁.D + 1).codecFin.len * (0 + 2) + a₁.cablesCodec.len * (0 + 2) + 1 + 0 + 0 + 1) +
+        (0 +
+          (a₁.B
+                  (OAI.NumberTheory.Transcendence.Tensor.Diagonal.peak -
+                    OAI.NumberTheory.Transcendence.Tensor.Diagonal.gap / 50) +
+                a₁.B (10 ^ 1100) +
+              a₁.invocCodec.len * (0 + 2) +
+            2)) +
+      1 ≤
+    a₁.B (10 ^ 1200)
+s : OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale
+A : s.Soup
+S : A.Sim
+⊢ 3 * (s.hostArity + (3 * 1 + 1)) + 5 ≤ s.hostSpan
+site : ℕ
+s s₁ : OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale
+a₁ : ?m.1
+i₁ : s.Pin
+A : s.Soup
+S : A.Sim
+σ : Type
+D : Signals σ
+q : σ → A.Public → ℤ
+r : «S».publicCodec.Emissions s.arityGate D s.noteSlots q (Fin s.noteSlots)
+a : σ
+j : Fin s.noteSlots
+⊢ s.noteSlots ≤ s.hostSpan
+case refine_1.refine_1
+s : OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale
+A : s.Soup
+S : A.Sim
+σ : Type
+D : Signals σ
+q : σ → A.Public → ℤ
+r : «S».publicCodec.Emissions s.arityGate D s.noteSlots q (Fin s.noteSlots)
+j : Fin s.noteSlots
+this : s.arityGate.Bit «S».publicCodec.src (s.hostArity + 0 + 1) (Sum.elim A.threshold fun x => false)
+⊢ «S».publicCodec.len * s.noteSlots + (s.hostArity + 0 + 1) ≤ s.B (10 ^ 615)
+
+case refine_1.refine_2
+s : OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale
+A : s.Soup
+S : A.Sim
+σ : Type
+D : Signals σ
+q : σ → A.Public → ℤ
+r : «S».publicCodec.Emissions s.arityGate D s.noteSlots q (Fin s.noteSlots)
+j : Fin s.noteSlots
+⊢ s.labelCodec.Easy s.arityGate D (s.B (10 ^ 615)) fun x => («S».notes r x j).1.2
+
+case refine_2
+s : OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale
+A : s.Soup
+S : A.Sim
+σ : Type
+D : Signals σ
+q : σ → A.Public → ℤ
+r : «S».publicCodec.Emissions s.arityGate D s.noteSlots q (Fin s.noteSlots)
+j : Fin s.noteSlots
+⊢ Signals.Digits s.arityGate D (s.B (10 ^ 615)) fun x => ↑(«S».notes r x j).2
+case refine_1.refine_2
+s : OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale
+A : s.Soup
+S : A.Sim
+σ : Type
+D : Signals σ
+q : σ → A.Public → ℤ
+r : «S».publicCodec.Emissions s.arityGate D s.noteSlots q (Fin s.noteSlots)
+j : Fin s.noteSlots
+⊢ s.noteSlots ≤ s.B (10 ^ 615)
+
+case refine_2
+s : OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale
+A : s.Soup
+S : A.Sim
+σ : Type
+D : Signals σ
+q : σ → A.Public → ℤ
+r : «S».publicCodec.Emissions s.arityGate D s.noteSlots q (Fin s.noteSlots)
+j : Fin s.noteSlots
+⊢ Signals.Digits s.arityGate D (s.B (10 ^ 615)) fun x => ↑(«S».notes r x j).2
+case refine_2
+s : OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale
+A : s.Soup
+S : A.Sim
+σ : Type
+D : Signals σ
+q : σ → A.Public → ℤ
+r : «S».publicCodec.Emissions s.arityGate D s.noteSlots q (Fin s.noteSlots)
+j : Fin s.noteSlots
+⊢ s.noteSlots ≤ s.B (10 ^ 615)
+site : ℕ
+s s₁ : OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale
+a₁ : ?m.1
+i₁ : s.Pin
+A : s.Soup
+S : A.Sim
+σ : Type
+D : Signals σ
+q : σ → A.Public → ℤ
+r : «S».publicCodec.Emissions s.arityGate D s.noteSlots q (Fin s.noteSlots)
+this :
+  Codec.bool.option.Emits s.arityGate «S».data.row.src ((s.hostArity + 2) * (s.hostArity + 3)) fun a =>
+    Int.recutExtra 1 (A.exp a) (-A.exp a)
+⊢ s.hostArity + (s.hostArity + 2) * (s.hostArity + 3) ≤ s.noteSlots
+site : ℕ
+s s₁ : OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale
+a₁ : ?m.1
+i₁ : s.Pin
+A : s.Soup
+S : A.Sim
+σ : Type
+D : Signals σ
+q : σ → A.Public → ℤ
+r : «S».publicCodec.Emissions s.arityGate D s.noteSlots q (Fin s.noteSlots)
+h : s.headerCodec.Easy s.arityGate s.headerCodec.src 0 id
+⊢ s.N *
+      s.B
+        (OAI.NumberTheory.Transcendence.Tensor.Diagonal.peak -
+          OAI.NumberTheory.Transcendence.Tensor.Diagonal.gap / 10) ≤
+    2 ^ s.hostArity
+site : ℕ
+s s₁ : OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale
+a₁ : ?m.1
+i₁ : s.Pin
+A : s.Soup
+S : A.Sim
+σ : Type
+D : Signals σ
+q : σ → A.Public → ℤ
+r : «S».publicCodec.Emissions s.arityGate D s.noteSlots q (Fin s.noteSlots)
+h : s.headerCodec.Easy s.arityGate s.headerCodec.src 0 id
+this : (-↑A.cap).natAbs ≤ 2 ^ s.hostArity
+a : s.Header
+⊢ s.D + 1 ≤ 2 ^ s.hostArity
+site : ℕ
+s s₁ : OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale
+a₁ : ?m.1
+i₁ : s.Pin
+A : s.Soup
+S : A.Sim
+σ : Type
+D : Signals σ
+q : σ → A.Public → ℤ
+r : «S».publicCodec.Emissions s.arityGate D s.noteSlots q (Fin s.noteSlots)
+h : s.headerCodec.Easy s.arityGate s.headerCodec.src 0 id
+this✝¹ : (-↑A.cap).natAbs ≤ 2 ^ s.hostArity
+this✝ :
+  Codec.bool.option.Emits s.arityGate s.headerCodec.src ((s.hostArity + 2) * (s.hostArity + 3)) fun a =>
+    (-↑A.cap).recutExtra (↑↑(id a).2.2.1) (-↑↑(id a).2.2.1)
+ext :
+  «S».data.coord.Emits s.arityGate s.headerCodec.src (s.inputCodec.len * 0 + s.hostArity) fun xc =>
+    A.extCharge ((id xc).1, (id xc).2.1).1 ((id xc).1, (id xc).2.1).2
+this :
+  Codec.bool.option.Emits s.arityGate s.headerCodec.src
+    (s.pidCodec.len * (0 + 2) + (s.hostArity + 2) * (s.hostArity + 3) + 0 + 1) fun s_1 =>
+    if (id s_1).1 = fun x => false then (-↑A.cap).recutExtra (↑↑(id s_1).2.2.1) (-↑↑(id s_1).2.2.1) else 0
+⊢ s.hostArity + (s.L * 2 + (s.hostArity + 2) * (s.hostArity + 3) + 1) ≤ s.noteSlots
+site : ℕ
+s s₁ : OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale
+a₁ : ?m.1
+i₁ : s.Pin
+A : s.Soup
+S : A.Sim
+σ : Type
+D : Signals σ
+q : σ → A.Public → ℤ
+r✝ : «S».publicCodec.Emissions s.arityGate D s.noteSlots q (Fin s.noteSlots)
+r : A.Row
+⊢ s.hostArity ≤ s.hostSpan
+s : OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale
+A : s.Soup
+S : A.Sim
+f : A.Row → s.hostData := fun r => (none, «S».row r)
+g : s.Header → Option s.Header × s.Payload := fun h => (some h, «S».exterior h)
+⊢ s.hostArity ≤ s.B (10 ^ 620)
+s : OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale
+A : s.Soup
+S : A.Sim
+f : A.Row → s.hostData := fun r => (none, «S».row r)
+g : s.Header → Option s.Header × s.Payload := fun h => (some h, «S».exterior h)
+⊢ s.B (10 ^ 615) ≤ s.B (10 ^ 620)
+s : OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale
+A : s.Soup
+S : A.Sim
+f : A.Row → s.hostData := fun r => (none, «S».row r)
+g : s.Header → Option s.Header × s.Payload := fun h => (some h, «S».exterior h)
+⊢ s.B (10 ^ 615) ≤ s.B (10 ^ 630)
+case refine_2
+s : OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale
+A : s.Soup
+S : A.Sim
+f : A.Row → s.hostData := fun r => (none, «S».row r)
+g : s.Header → Option s.Header × s.Payload := fun h => (some h, «S».exterior h)
+⊢ s.dataCodec.len * (0 + 2) +
+        (0 + (s.hostArity + 0 + s.dataCodec.len * (s.B (10 ^ 620) + 2) + 2) +
+            (0 + (s.B (10 ^ 9) + 0 + s.dataCodec.len * (s.B (10 ^ 630) + 2) + 2)) +
+          1) +
+      1 ≤
+    s.testBudget
+case this
+s : OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale
+A : s.Soup
+h : A.SmallB
+d : A.FastData (s.B 30000) (s.B (10 ^ 600))
+hp : ∀ (x : s.Input), A.val x = ∑ i, 2 ^ (-↑↑i) * ↑(A.pinCounts x ↑i)
+S : A.Sim := { small := h, data := d }
+⊢ max 4 s.arityGate ≤ s.arityGate
+
+case right
+s : OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale
+A : s.Soup
+h : A.SmallB
+d : A.FastData (s.B 30000) (s.B (10 ^ 600))
+hp : ∀ (x : s.Input), A.val x = ∑ i, 2 ^ (-↑↑i) * ↑(A.pinCounts x ↑i)
+S : A.Sim := { small := h, data := d }
+this : max 4 s.arityGate ≤ s.arityGate
+⊢ ∃ x, s.verifier.val x = 1 + A.val x
+case pos
+s : OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale
+A : s.Soup
+h : A.SmallB
+d : A.FastData (s.B 30000) (s.B (10 ^ 600))
+hp : ∀ (x : s.Input), A.val x = ∑ i, 2 ^ (-↑↑i) * ↑(A.pinCounts x ↑i)
+S : A.Sim := { small := h, data := d }
+this✝ : max 4 s.arityGate ≤ s.arityGate
+H : s.hostData → s.testBudget.jointPairsScript s.arityGate
+hH :
+  ∀ («E» : s.dataCodec.idx ⊕ Fin s.testBudget → Set s.hostData),
+    (∀ (i j : s.dataCodec.idx ⊕ Fin s.testBudget), («E» i ∩ «E» j).Nonempty) →
+      ∀ (x : s.hostData),
+        (∀ b ∈ s.dataCodec.src.diagonalAvailable, ∃ i, ∀ t ∈ «E» i, b t = b x) →
+          ∀ (y : s.testBudget.jointPairsScript s.arityGate),
+            (∀ (l : Fin s.testBudget), ∃ i, ∀ t ∈ «E» i, H t l = y l) →
+              H x = y ∧ ∀ b ∈ {fun b => decide («S».Legal b)}, ∃ i, ∀ t ∈ «E» i, b t = b x
+allow : (Fin s.L → Bool) → Bool := fun r => decide (∃ x i, «S».Legal x ∧ ⋯.jointPairsRequest x (H x) i = r)
+ok :
+  ∀ (x : s.hostData) (y : s.testBudget.jointPairsScript s.arityGate),
+    (∀ (i : Fin (s.dataCodec.jointPairsCount s.testBudget)), allow (⋯.jointPairsRequest x y i) = true) ↔
+      «S».Legal x ∧ H x = y
+J : «S».Session := { input := allow, scripts := H, ok := ⋯ }
+x : s.Input
+i✝ : Fin (s.D + 1)
+i : s.Pin
+z : s.hostStates
+hs :
+  ∀ (h : s.Header) («u» : s.hostPlan) (d : s.Addr),
+    ∑ «k», OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.Addr.hostCharge (h.hostLetters «u» «k») d =
+      OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.Addr.hostCharge h.give d +
+        ∑ a,
+          ∑ j,
+            OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.Addr.hostCharge
+              (OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.hostPosts.hostPost
+                (OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.Seat.hostTag h a) («u» a) j)
+              d
+v : s.Plans
+bb :
+  ∀ (b : s.hostBox),
+    x.hostBalance i v (Sum.inl b) =
+      ∑ «p», ∑ a, OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.hostBox.notesAmt (v «p» a).body.notes b
+q : s.pid
+this : x.hostBalance i v (Sum.inr q) = (if x q = true then -↑(2 ^ s.hostSpan) else 0) + ↑(x.hostHits i v q).card
+hx : x q = true
+⊢ Fintype.card s.pid *
+      ((s.B
+            (OAI.NumberTheory.Transcendence.Tensor.Diagonal.peak -
+              OAI.NumberTheory.Transcendence.Tensor.Diagonal.gap / 10) +
+          1) *
+        s.hostRequests) ≤
+    2 ^ s.hostSpan
+
+case neg
+s : OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale
+A : s.Soup
+h : A.SmallB
+d : A.FastData (s.B 30000) (s.B (10 ^ 600))
+hp : ∀ (x : s.Input), A.val x = ∑ i, 2 ^ (-↑↑i) * ↑(A.pinCounts x ↑i)
+S : A.Sim := { small := h, data := d }
+this✝ : max 4 s.arityGate ≤ s.arityGate
+H : s.hostData → s.testBudget.jointPairsScript s.arityGate
+hH :
+  ∀ («E» : s.dataCodec.idx ⊕ Fin s.testBudget → Set s.hostData),
+    (∀ (i j : s.dataCodec.idx ⊕ Fin s.testBudget), («E» i ∩ «E» j).Nonempty) →
+      ∀ (x : s.hostData),
+        (∀ b ∈ s.dataCodec.src.diagonalAvailable, ∃ i, ∀ t ∈ «E» i, b t = b x) →
+          ∀ (y : s.testBudget.jointPairsScript s.arityGate),
+            (∀ (l : Fin s.testBudget), ∃ i, ∀ t ∈ «E» i, H t l = y l) →
+              H x = y ∧ ∀ b ∈ {fun b => decide («S».Legal b)}, ∃ i, ∀ t ∈ «E» i, b t = b x
+allow : (Fin s.L → Bool) → Bool := fun r => decide (∃ x i, «S».Legal x ∧ ⋯.jointPairsRequest x (H x) i = r)
+ok :
+  ∀ (x : s.hostData) (y : s.testBudget.jointPairsScript s.arityGate),
+    (∀ (i : Fin (s.dataCodec.jointPairsCount s.testBudget)), allow (⋯.jointPairsRequest x y i) = true) ↔
+      «S».Legal x ∧ H x = y
+J : «S».Session := { input := allow, scripts := H, ok := ⋯ }
+x : s.Input
+i✝ : Fin (s.D + 1)
+i : s.Pin
+z : s.hostStates
+hs :
+  ∀ (h : s.Header) («u» : s.hostPlan) (d : s.Addr),
+    ∑ «k», OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.Addr.hostCharge (h.hostLetters «u» «k») d =
+      OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.Addr.hostCharge h.give d +
+        ∑ a,
+          ∑ j,
+            OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.Addr.hostCharge
+              (OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.hostPosts.hostPost
+                (OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.Seat.hostTag h a) («u» a) j)
+              d
+v : s.Plans
+bb :
+  ∀ (b : s.hostBox),
+    x.hostBalance i v (Sum.inl b) =
+      ∑ «p», ∑ a, OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.hostBox.notesAmt (v «p» a).body.notes b
+q : s.pid
+this : x.hostBalance i v (Sum.inr q) = (if x q = true then -↑(2 ^ s.hostSpan) else 0) + ↑(x.hostHits i v q).card
+hx : ¬x q = true
+⊢ (if x q = true then -↑(2 ^ s.hostSpan) else 0) + ↑(x.hostHits i v q).card ≤ 0 ↔
+    ∀ (r : s.Reqs), q = x.req i v r → x q = true
+
+case this
+s : OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale
+A : s.Soup
+h : A.SmallB
+d : A.FastData (s.B 30000) (s.B (10 ^ 600))
+hp : ∀ (x : s.Input), A.val x = ∑ i, 2 ^ (-↑↑i) * ↑(A.pinCounts x ↑i)
+S : A.Sim := { small := h, data := d }
+this : max 4 s.arityGate ≤ s.arityGate
+H : s.hostData → s.testBudget.jointPairsScript s.arityGate
+hH :
+  ∀ («E» : s.dataCodec.idx ⊕ Fin s.testBudget → Set s.hostData),
+    (∀ (i j : s.dataCodec.idx ⊕ Fin s.testBudget), («E» i ∩ «E» j).Nonempty) →
+      ∀ (x : s.hostData),
+        (∀ b ∈ s.dataCodec.src.diagonalAvailable, ∃ i, ∀ t ∈ «E» i, b t = b x) →
+          ∀ (y : s.testBudget.jointPairsScript s.arityGate),
+            (∀ (l : Fin s.testBudget), ∃ i, ∀ t ∈ «E» i, H t l = y l) →
+              H x = y ∧ ∀ b ∈ {fun b => decide («S».Legal b)}, ∃ i, ∀ t ∈ «E» i, b t = b x
+allow : (Fin s.L → Bool) → Bool := fun r => decide (∃ x i, «S».Legal x ∧ ⋯.jointPairsRequest x (H x) i = r)
+ok :
+  ∀ (x : s.hostData) (y : s.testBudget.jointPairsScript s.arityGate),
+    (∀ (i : Fin (s.dataCodec.jointPairsCount s.testBudget)), allow (⋯.jointPairsRequest x y i) = true) ↔
+      «S».Legal x ∧ H x = y
+J : «S».Session := { input := allow, scripts := H, ok := ⋯ }
+x : s.Input
+i✝ : Fin (s.D + 1)
+i : s.Pin
+z : s.hostStates
+hs :
+  ∀ (h : s.Header) («u» : s.hostPlan) (d : s.Addr),
+    ∑ «k», OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.Addr.hostCharge (h.hostLetters «u» «k») d =
+      OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.Addr.hostCharge h.give d +
+        ∑ a,
+          ∑ j,
+            OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.Addr.hostCharge
+              (OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.hostPosts.hostPost
+                (OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.Seat.hostTag h a) («u» a) j)
+              d
+v : s.Plans
+bb :
+  ∀ (b : s.hostBox),
+    x.hostBalance i v (Sum.inl b) =
+      ∑ «p», ∑ a, OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.hostBox.notesAmt (v «p» a).body.notes b
+eq : ∀ (q : s.pid), x.hostBalance i v (Sum.inr q) ≤ 0 ↔ ∀ (r : s.Reqs), q = x.req i v r → x q = true
+⊢ x.Permitted i v ↔ ∀ (q : s.pid), x.hostBalance i v (Sum.inr q) ≤ 0
+
+case had
+s : OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale
+A : s.Soup
+h : A.SmallB
+d : A.FastData (s.B 30000) (s.B (10 ^ 600))
+hp : ∀ (x : s.Input), A.val x = ∑ i, 2 ^ (-↑↑i) * ↑(A.pinCounts x ↑i)
+S : A.Sim := { small := h, data := d }
+this✝ : max 4 s.arityGate ≤ s.arityGate
+H : s.hostData → s.testBudget.jointPairsScript s.arityGate
+hH :
+  ∀ («E» : s.dataCodec.idx ⊕ Fin s.testBudget → Set s.hostData),
+    (∀ (i j : s.dataCodec.idx ⊕ Fin s.testBudget), («E» i ∩ «E» j).Nonempty) →
+      ∀ (x : s.hostData),
+        (∀ b ∈ s.dataCodec.src.diagonalAvailable, ∃ i, ∀ t ∈ «E» i, b t = b x) →
+          ∀ (y : s.testBudget.jointPairsScript s.arityGate),
+            (∀ (l : Fin s.testBudget), ∃ i, ∀ t ∈ «E» i, H t l = y l) →
+              H x = y ∧ ∀ b ∈ {fun b => decide («S».Legal b)}, ∃ i, ∀ t ∈ «E» i, b t = b x
+allow : (Fin s.L → Bool) → Bool := fun r => decide (∃ x i, «S».Legal x ∧ ⋯.jointPairsRequest x (H x) i = r)
+ok :
+  ∀ (x : s.hostData) (y : s.testBudget.jointPairsScript s.arityGate),
+    (∀ (i : Fin (s.dataCodec.jointPairsCount s.testBudget)), allow (⋯.jointPairsRequest x y i) = true) ↔
+      «S».Legal x ∧ H x = y
+J : «S».Session := { input := allow, scripts := H, ok := ⋯ }
+x : s.Input
+i✝ : Fin (s.D + 1)
+i : s.Pin
+z : s.hostStates
+hs :
+  ∀ (h : s.Header) («u» : s.hostPlan) (d : s.Addr),
+    ∑ «k», OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.Addr.hostCharge (h.hostLetters «u» «k») d =
+      OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.Addr.hostCharge h.give d +
+        ∑ a,
+          ∑ j,
+            OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.Addr.hostCharge
+              (OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.hostPosts.hostPost
+                (OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.Seat.hostTag h a) («u» a) j)
+              d
+v : s.Plans
+bb :
+  ∀ (b : s.hostBox),
+    x.hostBalance i v (Sum.inl b) =
+      ∑ «p», ∑ a, OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.hostBox.notesAmt (v «p» a).body.notes b
+this : x.Permitted i v ↔ ∀ (q : s.pid), x.hostBalance i v (Sum.inr q) ≤ 0
+⊢ x.Admissible i v ↔
+    Monotone v.queue ∧
+      (∀ (a : s.hostBox),
+          ∑ «p», ∑ a_1, OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.hostBox.notesAmt (v «p» a_1).body.notes a ≤
+            OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.Addr.hostLimit (Sum.inl a)) ∧
+        ∀ (b : s.pid),
+          x.hostBalance i v (Sum.inr b) ≤
+            OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.Addr.hostLimit (Sum.inr b)
+
+case pass
+s : OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale
+A : s.Soup
+h : A.SmallB
+d : A.FastData (s.B 30000) (s.B (10 ^ 600))
+hp : ∀ (x : s.Input), A.val x = ∑ i, 2 ^ (-↑↑i) * ↑(A.pinCounts x ↑i)
+S : A.Sim := { small := h, data := d }
+this : max 4 s.arityGate ≤ s.arityGate
+H : s.hostData → s.testBudget.jointPairsScript s.arityGate
+hH :
+  ∀ («E» : s.dataCodec.idx ⊕ Fin s.testBudget → Set s.hostData),
+    (∀ (i j : s.dataCodec.idx ⊕ Fin s.testBudget), («E» i ∩ «E» j).Nonempty) →
+      ∀ (x : s.hostData),
+        (∀ b ∈ s.dataCodec.src.diagonalAvailable, ∃ i, ∀ t ∈ «E» i, b t = b x) →
+          ∀ (y : s.testBudget.jointPairsScript s.arityGate),
+            (∀ (l : Fin s.testBudget), ∃ i, ∀ t ∈ «E» i, H t l = y l) →
+              H x = y ∧ ∀ b ∈ {fun b => decide («S».Legal b)}, ∃ i, ∀ t ∈ «E» i, b t = b x
+allow : (Fin s.L → Bool) → Bool := fun r => decide (∃ x i, «S».Legal x ∧ ⋯.jointPairsRequest x (H x) i = r)
+ok :
+  ∀ (x : s.hostData) (y : s.testBudget.jointPairsScript s.arityGate),
+    (∀ (i : Fin (s.dataCodec.jointPairsCount s.testBudget)), allow (⋯.jointPairsRequest x y i) = true) ↔
+      «S».Legal x ∧ H x = y
+J : «S».Session := { input := allow, scripts := H, ok := ⋯ }
+x : s.Input
+i✝ : Fin (s.D + 1)
+i : s.Pin
+z : s.hostStates
+hs :
+  ∀ (h : s.Header) («u» : s.hostPlan) (d : s.Addr),
+    ∑ «k», OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.Addr.hostCharge (h.hostLetters «u» «k») d =
+      OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.Addr.hostCharge h.give d +
+        ∑ a,
+          ∑ j,
+            OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.Addr.hostCharge
+              (OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.hostPosts.hostPost
+                (OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.Seat.hostTag h a) («u» a) j)
+              d
+had : ∀ (v : s.Plans), x.Admissible i v ↔ Monotone v.queue ∧ Function.hostFits (x.cargo i v)
+⊢ x.Passed i z ↔ x.Admissible i (Prod.fst ∘ z) ∧ z = x.certify i (Prod.fst ∘ z)
+
+case auxLemma
+s : OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale
+A : s.Soup
+h : A.SmallB
+d : A.FastData (s.B 30000) (s.B (10 ^ 600))
+hp : ∀ (x : s.Input), A.val x = ∑ i, 2 ^ (-↑↑i) * ↑(A.pinCounts x ↑i)
+S : A.Sim := { small := h, data := d }
+this : max 4 s.arityGate ≤ s.arityGate
+H : s.hostData → s.testBudget.jointPairsScript s.arityGate
+hH :
+  ∀ («E» : s.dataCodec.idx ⊕ Fin s.testBudget → Set s.hostData),
+    (∀ (i j : s.dataCodec.idx ⊕ Fin s.testBudget), («E» i ∩ «E» j).Nonempty) →
+      ∀ (x : s.hostData),
+        (∀ b ∈ s.dataCodec.src.diagonalAvailable, ∃ i, ∀ t ∈ «E» i, b t = b x) →
+          ∀ (y : s.testBudget.jointPairsScript s.arityGate),
+            (∀ (l : Fin s.testBudget), ∃ i, ∀ t ∈ «E» i, H t l = y l) →
+              H x = y ∧ ∀ b ∈ {fun b => decide («S».Legal b)}, ∃ i, ∀ t ∈ «E» i, b t = b x
+allow : (Fin s.L → Bool) → Bool := fun r => decide (∃ x i, «S».Legal x ∧ ⋯.jointPairsRequest x (H x) i = r)
+ok :
+  ∀ (x : s.hostData) (y : s.testBudget.jointPairsScript s.arityGate),
+    (∀ (i : Fin (s.dataCodec.jointPairsCount s.testBudget)), allow (⋯.jointPairsRequest x y i) = true) ↔
+      «S».Legal x ∧ H x = y
+J : «S».Session := { input := allow, scripts := H, ok := ⋯ }
+x : s.Input
+i✝ : Fin (s.D + 1)
+i : s.Pin
+pass : ∀ (z : s.hostStates), x.Passed i z ↔ x.Admissible i (Prod.fst ∘ z) ∧ z = x.certify i (Prod.fst ∘ z)
+⊢ ∑ᶠ (c : s.Wiring),
+      ∏ «p», OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.Host.normal (x.hostHeader i «p», ↑c «p») =
+    x.hostScore i
+
+case hv
+s : OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale
+A : s.Soup
+h : A.SmallB
+d : A.FastData (s.B 30000) (s.B (10 ^ 600))
+hp : ∀ (x : s.Input), A.val x = ∑ i, 2 ^ (-↑↑i) * ↑(A.pinCounts x ↑i)
+S : A.Sim := { small := h, data := d }
+this : max 4 s.arityGate ≤ s.arityGate
+H : s.hostData → s.testBudget.jointPairsScript s.arityGate
+hH :
+  ∀ («E» : s.dataCodec.idx ⊕ Fin s.testBudget → Set s.hostData),
+    (∀ (i j : s.dataCodec.idx ⊕ Fin s.testBudget), («E» i ∩ «E» j).Nonempty) →
+      ∀ (x : s.hostData),
+        (∀ b ∈ s.dataCodec.src.diagonalAvailable, ∃ i, ∀ t ∈ «E» i, b t = b x) →
+          ∀ (y : s.testBudget.jointPairsScript s.arityGate),
+            (∀ (l : Fin s.testBudget), ∃ i, ∀ t ∈ «E» i, H t l = y l) →
+              H x = y ∧ ∀ b ∈ {fun b => decide («S».Legal b)}, ∃ i, ∀ t ∈ «E» i, b t = b x
+allow : (Fin s.L → Bool) → Bool := fun r => decide (∃ x i, «S».Legal x ∧ ⋯.jointPairsRequest x (H x) i = r)
+ok :
+  ∀ (x : s.hostData) (y : s.testBudget.jointPairsScript s.arityGate),
+    (∀ (i : Fin (s.dataCodec.jointPairsCount s.testBudget)), allow (⋯.jointPairsRequest x y i) = true) ↔
+      «S».Legal x ∧ H x = y
+J : «S».Session := { input := allow, scripts := H, ok := ⋯ }
+x : s.Input
+i : Fin (s.D + 1)
+auxLemma :
+  ∀ (i : s.Pin),
+    ∑ᶠ (c : s.Wiring),
+        ∏ «p», OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.Host.normal (x.hostHeader i «p», ↑c «p») =
+      x.hostScore i
+⊢ s.verifier.pinCounts x (i, true) + s.verifier.pinCounts x (i, false) =
+    (if ↑i = 0 then 1 else 0) + x.hostScore (i, false)
+
+case h
+s : OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale
+A : s.Soup
+h : A.SmallB
+d : A.FastData (s.B 30000) (s.B (10 ^ 600))
+hp : ∀ (x : s.Input), A.val x = ∑ i, 2 ^ (-↑↑i) * ↑(A.pinCounts x ↑i)
+S : A.Sim := { small := h, data := d }
+this : max 4 s.arityGate ≤ s.arityGate
+H : s.hostData → s.testBudget.jointPairsScript s.arityGate
+hH :
+  ∀ («E» : s.dataCodec.idx ⊕ Fin s.testBudget → Set s.hostData),
+    (∀ (i j : s.dataCodec.idx ⊕ Fin s.testBudget), («E» i ∩ «E» j).Nonempty) →
+      ∀ (x : s.hostData),
+        (∀ b ∈ s.dataCodec.src.diagonalAvailable, ∃ i, ∀ t ∈ «E» i, b t = b x) →
+          ∀ (y : s.testBudget.jointPairsScript s.arityGate),
+            (∀ (l : Fin s.testBudget), ∃ i, ∀ t ∈ «E» i, H t l = y l) →
+              H x = y ∧ ∀ b ∈ {fun b => decide («S».Legal b)}, ∃ i, ∀ t ∈ «E» i, b t = b x
+allow : (Fin s.L → Bool) → Bool := fun r => decide (∃ x i, «S».Legal x ∧ ⋯.jointPairsRequest x (H x) i = r)
+ok :
+  ∀ (x : s.hostData) (y : s.testBudget.jointPairsScript s.arityGate),
+    (∀ (i : Fin (s.dataCodec.jointPairsCount s.testBudget)), allow (⋯.jointPairsRequest x y i) = true) ↔
+      «S».Legal x ∧ H x = y
+J : «S».Session := { input := allow, scripts := H, ok := ⋯ }
+hv :
+  ∀ (x : s.Input) (i : Fin (s.D + 1)),
+    s.verifier.pinCounts x (i, true) + s.verifier.pinCounts x (i, false) =
+      (if ↑i = 0 then 1 else 0) + x.hostScore (i, false)
+⊢ s.verifier.val «J».input = 1 + A.val «J».input
+
+real	2m6.520s
+user	1m46.962s
+sys	0m2.465s
