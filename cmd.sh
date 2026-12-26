@@ -9,4 +9,4 @@ rm -f $S/lib/FLT/Terms.*
 timeout 600 lean -DautoImplicit=false -o $S/lib/FLT/Terms.olean $D/FLT.Terms.lean | grep error | head; cp $D/FLT.Terms.lean $S/Terms.done; fi
 mkdir -p $OUT/ti9; xargs -P 3 -n 1 timeout 1500 python3 -u tinfo2.py $OUT/ti9 $D < ti9$BN.txt
 echo TI9 DONE
-# 1798316582 ff
+# 1798316583 ii
