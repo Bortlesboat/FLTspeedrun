@@ -37,3 +37,8 @@ OAI/M208.lean 30/55 commands 6615 -> 6428 (187) 3549s {'close grind': 7, 'span':
 OAI/M208.lean memory 4.8 free 9.4 hung 0 at 3655s
 OAI/M208.lean 40/55 commands 7041 -> 6834 (207) 3722s {'close grind': 7, 'span': 88, 'proof': 57, 'drop step': 12, 'hint apply': 5, 'header': 21, 'hint simp_all': 19, 'header proof': 5}
 OAI/M208.lean 50/55 commands 7272 -> 7056 (216) 3745s {'close grind': 7, 'span': 88, 'proof': 57, 'drop step': 12, 'hint apply': 5, 'header': 23, 'hint simp_all': 19, 'header proof': 8}
+OAI/M208.lean searched 55 of 55 commands: 7333 -> 7112 (221) in 3764s gain {'close grind': 7, 'span': 88, 'proof': 57, 'drop step': 12, 'hint apply': 5, 'header': 25, 'hint simp_all': 19, 'header proof': 8} undone {'hint grind': 1, 'span': 13, 'proof': 2, 'close tauto': 1}
+    {'local': 92612, 'local ms': 9571451, 'search': 715, 'search ms': 3105280, 's closers': 5891, 'span ok': 335, 'span': 77964, 's spans': 1690, 's proofs': 1779, 's drop': 564, 'tclose': 12177, 'tclose ms': 2385268, 'span full no': 213, 'item unusable': 22, 'time': 24, 'proof hit': 38, 'full': 22600, 'full ms': 3953075, 's header': 1034, 'undone': 17, 'header unusable': 7}
+OAI/M208.lean part 0 of 2 finished
+OAI/NumberTheory/Beal/SectorTap/Tile.lean: loaded in 29s, 37 commands, errors 0
+OAI/NumberTheory/Beal/SectorTap/Tile.lean memory 2.2 free 12.8 hung 0 at 33s
