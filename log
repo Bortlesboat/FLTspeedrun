@@ -15,3 +15,6 @@ lemmas in sight 324 switchable 324 commands 23 25s []
 OAI/M203.lean SD done 23 of 23 needs 24 with a stand-in 2 {'tests': 366} 418s
 OAI/NumberTheory/Transcendence/Tensor/WireGeometry/Crossing.lean loaded 33 s 17 commands, errors 0
 lemmas in sight 178 switchable 178 commands 1 33s []
+OAI/NumberTheory/Transcendence/Tensor/WireGeometry/Crossing.lean SD done 1 of 1 needs 4 with a stand-in 1 {'tests': 104} 2700s
+OAI/NumberTheory/Beal/ScaledModel/ProfileClosure.lean loaded 11 s 54 commands, errors 0
+lemmas in sight 312 switchable 312 commands 11 12s []
