@@ -33,3 +33,19 @@ OAI/M40.lean GD OK saved 167 of 14890 in 245s
 OAI/NumberTheory/Beal/JetBounds/Aligned.lean: loaded in 31s, 314 commands, errors 0
 OAI/NumberTheory/Beal/JetBounds/Aligned.lean memory 2.3 free 12.8 hung 0 at 35s
 OAI/NumberTheory/Beal/JetBounds/Aligned.lean 10/177 commands 2479 -> 2435 (44) 66s {'fold typed': 23, 'pattern let': 20}
+OAI/NumberTheory/Beal/JetBounds/Aligned.lean 20/177 commands 3941 -> 3868 (73) 90s {'fold typed': 25, 'pattern let': 46, 'join': 3, 'fold plain': 3, 'have small': 4}
+OAI/NumberTheory/Beal/JetBounds/Aligned.lean 30/177 commands 4911 -> 4832 (79) 95s {'fold typed': 25, 'pattern let': 46, 'join': 3, 'fold plain': 4, 'have small': 4, 'pattern obtain': 5}
+OAI/NumberTheory/Beal/JetBounds/Aligned.lean 40/177 commands 5523 -> 5440 (83) 96s {'fold typed': 25, 'pattern let': 50, 'join': 3, 'fold plain': 4, 'have small': 4, 'pattern obtain': 5}
+OAI/NumberTheory/Beal/JetBounds/Aligned.lean 50/177 commands 6084 -> 6001 (83) 97s {'fold typed': 27, 'pattern let': 51, 'join': 4, 'fold plain': 4, 'have small': 7, 'pattern obtain': 15, 'this': 1}
+OAI/NumberTheory/Beal/JetBounds/Aligned.lean 60/177 commands 6508 -> 6425 (83) 98s {'fold typed': 27, 'pattern let': 51, 'join': 4, 'fold plain': 4, 'have small': 7, 'pattern obtain': 15, 'this': 1}
+OAI/NumberTheory/Beal/JetBounds/Aligned.lean 70/177 commands 6898 -> 6815 (83) 98s {'fold typed': 27, 'pattern let': 51, 'join': 4, 'fold plain': 4, 'have small': 7, 'pattern obtain': 15, 'this': 1}
+OAI/NumberTheory/Beal/JetBounds/Aligned.lean 80/177 commands 7231 -> 7148 (83) 98s {'fold typed': 27, 'pattern let': 51, 'join': 4, 'fold plain': 4, 'have small': 7, 'pattern obtain': 15, 'this': 1}
+OAI/NumberTheory/Beal/JetBounds/Aligned.lean 90/177 commands 7506 -> 7423 (83) 99s {'fold typed': 27, 'pattern let': 51, 'join': 4, 'fold plain': 4, 'have small': 7, 'pattern obtain': 15, 'this': 1}
+OAI/NumberTheory/Beal/JetBounds/Aligned.lean 100/177 commands 7755 -> 7672 (83) 99s {'fold typed': 27, 'pattern let': 51, 'join': 4, 'fold plain': 4, 'have small': 7, 'pattern obtain': 15, 'this': 1}
+OAI/NumberTheory/Beal/JetBounds/Aligned.lean 110/177 commands 7994 -> 7911 (83) 99s {'fold typed': 27, 'pattern let': 51, 'join': 4, 'fold plain': 4, 'have small': 7, 'pattern obtain': 15, 'this': 1}
+OAI/NumberTheory/Beal/JetBounds/Aligned.lean 120/177 commands 8233 -> 8150 (83) 99s {'fold typed': 27, 'pattern let': 51, 'join': 4, 'fold plain': 4, 'have small': 7, 'pattern obtain': 15, 'this': 1}
+OAI/NumberTheory/Beal/JetBounds/Aligned.lean 130/177 commands 8440 -> 8357 (83) 100s {'fold typed': 27, 'pattern let': 51, 'join': 4, 'fold plain': 4, 'have small': 7, 'pattern obtain': 15, 'this': 1}
+OAI/NumberTheory/Beal/JetBounds/Aligned.lean 140/177 commands 8647 -> 8564 (83) 100s {'fold typed': 27, 'pattern let': 51, 'join': 4, 'fold plain': 4, 'have small': 7, 'pattern obtain': 15, 'this': 1}
+OAI/NumberTheory/Beal/JetBounds/Aligned.lean 150/177 commands 8880 -> 8797 (83) 100s {'fold typed': 27, 'pattern let': 51, 'join': 4, 'fold plain': 4, 'have small': 7, 'pattern obtain': 15, 'this': 1}
+OAI/NumberTheory/Beal/JetBounds/Aligned.lean 160/177 commands 9024 -> 8941 (83) 100s {'fold typed': 27, 'pattern let': 51, 'join': 4, 'fold plain': 4, 'have small': 7, 'pattern obtain': 15, 'this': 1}
+OAI/NumberTheory/Beal/JetBounds/Aligned.lean 170/177 commands 9154 -> 9071 (83) 100s {'fold typed': 27, 'pattern let': 51, 'join': 4, 'fold plain': 4, 'have small': 7, 'pattern obtain': 15, 'this': 1}
