@@ -87,3 +87,6 @@ OAI/M147.lean round 1 tokens 17136 -> 16800 (336) errors 12 changed 3 bad 5 line
      260 L0.5 theorem _root_.PrimeEstimate.Result.spectralBoundB :: <linear_combination (by rates [S.P.angle.leaf_width_sub s₁.band, hr.eta> Invalid field notation: Function `Angle.leaf_width_sub` does not have a usable parameter of type `Angle` for which to substitute `«S».P.angle`  Note: Such a parameter must be explicit, or implicit wit
 OAI/M74.lean round 4 tokens 2793 -> 2764 (29) errors 0 changed 0 bad 0 lines 0 31s {'ok': 6, 'merged': 4}
 OAI/M74.lean OK saved 29 of 2793 after 5 rounds 70s
+OAI/NumberTheory/Transcendence/Schanuel/TensorHeight/Signs.lean round 3 tokens 13745 -> 13661 (84) errors 0 changed 2 bad 0 lines 0 48s {'ok': 163, 'kept': 20, 'sections dropped': 8, 'types dropped': 7, 'merged': 5, 'from headers': 60, 'new variables': 2, 'shared names': 3, 'lines joined': 16, 'name lost': 1}
+     accepted with a statement written in another way: ['RingHom.finPlaceAbove', 'RingHom.placeAbove']
+OAI/NumberTheory/Transcendence/Schanuel/TensorHeight/Signs.lean OK saved 84 of 13745 after 4 rounds 244s
