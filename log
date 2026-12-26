@@ -8,3 +8,5 @@ OAI/M226.lean theorems 136 read 110 failed [] 143 s
 OAI/M40.lean theorems 87 read 57 failed [] 92 s
 OAI/M178.lean theorems 56 read 44 failed [] 241 s
 OAI/M41.lean theorems 46 read 26 failed [] 144 s
+OAI/M205.lean theorems 62 read 47 failed [{'i': 84, 'fail': "header ['p', 'ι', 'K', 'κ', 'u', 'inst', 'v', 's', 'v₁', 'L', 'P', 'b'] ['p'] Jets.ample_neBot"}] 180 s
+OAI/NumberTheory/Beal/JetBounds/Aligned.lean theorems 124 read 116 failed [] 90 s
