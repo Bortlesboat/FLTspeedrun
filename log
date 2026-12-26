@@ -14,3 +14,45 @@ files changed  57 files changed, 14591 insertions(+), 15144 deletions(-) tokens 
 176s ⚠ [8944/8991] Built OAI.M93 (56s)
 187s ⚠ [8945/8991] Built OAI.NumberTheory.Transcendence.Tensor.WireGeometry.Crossing (66s)
 201s ⚠ [8946/8991] Built OAI.NumberTheory.Beal.PowerPrice.Zoom (24s)
+238s ⚠ [8947/8991] Built OAI.NumberTheory.Beal.Cyclic.Bridge (67s)
+242s ⚠ [8948/8991] Built OAI.M96 (65s)
+256s ✖ [8949/8991] Building OAI.M226 (69s)
+256s error: OAI/M226.lean:645:65: Tactic `simp` failed with a nested error:
+256s (deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has been reached
+256s 
+256s Note: Use `set_option maxHeartbeats <num>` to set the limit.
+256s 
+256s Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+256s error: OAI/M226.lean:597:0: (deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has been reached
+256s 
+256s Note: Use `set_option maxHeartbeats <num>` to set the limit.
+256s 
+256s Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+256s error: OAI/M226.lean:713:8: (kernel) unknown constant 'Function.Compatible.exists_total'
+256s warning: OAI/M226.lean:859:51: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+256s 
+256s Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+256s warning: OAI/M226.lean:862:13: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+256s 
+256s Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+256s warning: OAI/M226.lean:870:0: Definition `TensorPrice.Alpha.Complete.rate_multiples` is a proposition; use `theorem` instead of `def`
+256s 
+256s Note: This linter can be disabled with `set_option linter.defProp false`
+256s warning: OAI/M226.lean:912:0: Definition `LT.lt.rate_splice` is a proposition; use `theorem` instead of `def`
+256s 
+256s Note: This linter can be disabled with `set_option linter.defProp false`
+256s warning: OAI/M226.lean:942:0: Definition `LT.lt.rate_of_exact` is a proposition; use `theorem` instead of `def`
+256s error: OAI/M226.lean:1478:6: (kernel) unknown constant 'Function.Compatible.exists_total'
+256s warning: OAI/M226.lean:1757:44: Variable name `i` is not explicitly referenced.
+256s 
+256s Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+256s   [apply] _i
+256s 
+256s Note: This linter can be disabled with `set_option linter.unusedVariables false`
+273s ⚠ [8961/8991] Built OAI.NumberTheory.Beal.Profile.RasterDensity (31s)
+273s warning: OAI/NumberTheory/Beal/Profile/RasterDensity.lean:121:0: Definition `Profile.Shape.ext` is a proposition; use `theorem` instead of `def`
+273s 
+273s Note: This linter can be disabled with `set_option linter.defProp false`
+273s warning: OAI/NumberTheory/Beal/Profile/RasterDensity.lean:160:10: Variable name `c` is not explicitly referenced.
+273s 
+273s Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
