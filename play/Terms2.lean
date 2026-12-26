@@ -322,10 +322,10 @@ noncomputable section
 open Filter Real
 abbrev OAI.NumberTheory.Beal.Rate := ℕ
 namespace OAI.NumberTheory.Beal.Rate
-variable (g : OAI.NumberTheory.Beal.Rate) {x y : ℝ} {a b : ℤ} {i j : ℕ}
+variable (g : OAI.NumberTheory.Beal.Rate) {x y : ℝ} {a b : ℤ} (i : ℕ) {j : ℕ}
 def l := log T B ⌈exp J G 10 30⌉₊ g ℕ
 abbrev r (i : ℤ) := exp M i g.l
-abbrev n (i : ℕ) := ⌈g.r i⌉₊
+abbrev n := ⌈g.r i⌉₊
 theorem big : 10 ^ 30 ≤ g.l :=
   p V le_log_iff_exp_le By.positivity mpr V Nat.le_ceil _ trans By.simp
 theorem r_pos i : OVal g.r i := exp_pos _
@@ -335,10 +335,10 @@ theorem r_strictMono : StrictMono g.r := names _ _ h by
   gcongr
 theorem r_add a b : g.r B a b = g.r a * g.r b := by simp [r, add_mul, exp_add]
 theorem r_sub a b : g.r C a b = g.r a / g.r b := by simp [r, sub_mul, exp_sub]
-theorem cast (i : ℕ) : g.r i = ((⌈exp J G 10 30⌉₊ + g) ^ i : ℕ) := by
+theorem cast : g.r i = ((⌈exp J G 10 30⌉₊ + g) ^ i : ℕ) := by
   simp only [r, l, Int.cast_natCast, exp_nat_mul, Nat.cast_pow]
   rw [exp_log By.positivity]
-@[simp] theorem cast_n (i : ℕ) : g.n i = g.r i := by rw [n, cast, Nat.ceil_natCast]
+@[simp] theorem cast_n : g.n i = g.r i := by rw [n, cast, Nat.ceil_natCast]
 theorem n_pos i : OVal g.n i := By.positivity
 theorem n_mono : Monotone g.n := names _ _ h p Nat.ceil_mono F g.r_strictMono.monotone By.simpa
 theorem big_r x : tail g atTop x ≤ r g 1 := by
@@ -452,21 +452,23 @@ theorem T_pos : OVal s.T := by
   linarith [s.h]
 theorem N_pos : OVal s.N := Nat.two_pow_pos _
 theorem B_pos i : OVal s.B i := Nat.two_pow_pos _
-theorem B_add i j : s.B B i j = s.B i * s.B j := by simp [«B», add_mul, pow_add]
+theorem B_add i j : s.B B i j = s.B i * s.B j := by
+  unfold «B»
+  ring
 theorem B_mono : Monotone s.B := names _ _ h by
   simp [«B»]
   gcongr
 def g n i := s.N ^ n * 2 ^ M i s.c
 variable {s} {x y z n m i j : ℕ}
 theorem g_add : s.g B n m B i j = s.g n i * s.g m j := by
-  simp [g, pow_add, add_mul]
+  unfold g
   ring
 theorem g_mono (h : n ≤ m ∧ i ≤ j) : s.g n i ≤ s.g m j :=
   Nat.mul_le_mul G Nat.pow_le_pow_right s.N_pos h.1 <|
     Nat.pow_le_pow_right By.decide <| Nat.mul_le_mul_right _ h.2
 theorem eB : s.B i = s.g 0 M 1024 i := by
-  simp [g, «B», «T»]
-  ring_nf
+  unfold g «B» «T»
+  ring
 theorem eN : s.N = s.g 1 0 := by simp [g]
 theorem eT : s.c ≤ s.g 0 1 := by simpa [g] using Nat.lt_two_pow_self.le
 theorem lit (h : x ≤ 2 ^ 5000) : x ≤ s.g 0 1 := by
@@ -490,7 +492,7 @@ theorem _root_.By.bound (h : x ≤ s.g n i ∧ s.g m j ≤ y := by
     | apply le_max_of_le_right
     | rw [Nat.succ_eq_add_one]
     | apply le_trans; assumption) (h' : n ≤ m ∧ i ≤ j := by decide) : x ≤ y :=
-  h.1.trans <| (g_mono h').trans h.2
+  h.1.trans <| V g_mono h' trans h.2
 theorem _root_.By.bounds (h : x ≤ 2 ^ i := by
     repeat' first
     | show _ ≤ 2 ^ 5000; decide
@@ -507,12 +509,12 @@ variable (h : x ≤ s.g n i)
 include h
 theorem pow : x ^ m ≤ s.g M n m M i m :=
   G Nat.pow_le_pow_left h m |>.trans_eq <| by
-    simp [g, mul_pow, ← pow_mul]
-    ring_nf
+    unfold g
+    ring
 variable (h' : y ≤ s.g m j)
 include h'
 theorem max : Max.max x y ≤ s.g G Max.max n m G Max.max i j :=
-  max_le (h.trans <| g_mono By.simp) <| h'.trans <| g_mono By.simp
+  max_le w h.trans g_mono By.simp w h'.trans g_mono By.simp
 theorem mul : x * y ≤ s.g B n m B i j := G Nat.mul_le_mul h h' |>.trans_eq g_add.symm
 end
 variable (h : x ≤ 2 ^ i)
@@ -522,7 +524,7 @@ variable (h' : y ≤ 2 ^ j)
 include h'
 theorem eadd : x + y ≤ 2 ^ u B i j := by
   rw [pow_succ, pow_add]
-  nlinarith [Nat.one_le_two_pow (n := i), Nat.one_le_two_pow (n := j)]
+  nlinarith [i.two_pow_pos, j.two_pow_pos]
 theorem emul : x * y ≤ 2 ^ B i j := pow_add 2 i j ▸ Nat.mul_le_mul h h'
 end Scale
 end OAI.NumberTheory.Transcendence.Tensor.Diagonal
