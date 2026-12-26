@@ -94,3 +94,7 @@ OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Arch.lean round 4 tokens 21941 
 OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Arch.lean round 5 tokens 21941 -> 21714 (227) errors 3 changed 2 bad 2 lines 0 33s {'ok': 485, 'kept': 71, 'sections dropped': 15, 'types dropped': 5, 'merged': 22, 'from headers': 187, 'new variables': 9, 'shared names': 2, 'lines joined': 38, 'name lost': 2, 'swapped local names': 3}
      691 L1.5 def _root_.ExtendedRiemannHypothesis.View.join («V :: <intro s receipt x y h> Invalid `⟨...⟩` notation: The expected type of this term could not be determined
      692 L1.0 @[simp] theorem _root_.ExtendedRiemannHypothesis.V :: <V ExtendedRiemannHypothesis.View.join V₁> Function expected at   ExtendedRiemannHypothesis.View.join but this term has type   ExtendedRiemannHypothesis.View ?m.10 ?m.11  Note: Expected a function because this term is being applied to the argu
+OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Arch.lean round 6 tokens 21941 -> 21723 (218) errors 0 changed 0 bad 0 lines 0 33s {'ok': 484, 'kept': 72, 'sections dropped': 15, 'types dropped': 5, 'merged': 22, 'from headers': 183, 'new variables': 8, 'shared names': 2, 'lines joined': 36, 'name lost': 2, 'swapped local names': 3}
+OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Arch.lean OK saved 218 of 21941 after 7 rounds 434s
+               total        used        free      shared  buff/cache   available
+Mem:              15           0           7           0           7          14
