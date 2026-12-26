@@ -66,3 +66,5 @@ OAI/NumberTheory/Beal/SectorTap/Tile.lean searched 19 of 19 commands: 3691 -> 36
 OAI/NumberTheory/Beal/SectorTap/Tile.lean part 0 of 1 finished
 OAI/NumberTheory/Transcendence/Tensor/Diagonal/SeparatorConstruction.lean: loaded in 34s, 86 commands, errors 1
 OAI/NumberTheory/Transcendence/Tensor/Diagonal/SeparatorConstruction.lean memory 2.2 free 12.8 hung 0 at 38s
+OAI/NumberTheory/Transcendence/Tensor/Diagonal/SeparatorConstruction.lean 10/25 commands 152 -> 152 (0) 50s {}
+OAI/NumberTheory/Transcendence/Tensor/Diagonal/SeparatorConstruction.lean 20/25 commands 263 -> 262 (1) 56s {'header': 1}
