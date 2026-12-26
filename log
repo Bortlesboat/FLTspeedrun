@@ -102,3 +102,4 @@ STUCK local '    rw [measurableSet_Ici.setIntegral_indicator, (by\n      grind [
 STUCK local '    rw [measurableSet_Ici.setIntegral_indicator, (by\n      grind [show OVal p.primeEstimateLp from log_pos <| by exact_mod_cast p.property.one_lt] :\n          _ ∩ Set.Ici _ = Set.Icc _ x),\n       
 STUCK local '    rw [measurableSet_Ici.setIntegral_indicator, (by\n      grind [show OVal p.primeEstimateLp from log_pos <| by exact_mod_cast p.property.one_lt] :\n          _ ∩ _ = _),\n              MeasureTheo
 STUCK local '    rw [measurableSet_Ici.setIntegral_indicator, (by\n      grind [show OVal p.primeEstimateLp from log_pos <| by exact_mod_cast p.property.one_lt] :\n          _ ∩ _ = Set.Icc _ x),\n              M
+STUCK search ''
