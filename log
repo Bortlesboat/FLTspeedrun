@@ -303,3 +303,38 @@ Grammar.Params.Correct.well 524 -> 504 edits 4 13s
        @@ -49 +49 @@
        -      linarith : |(A.alt d i).e| ≤ Z₁) K trans by omega
 Grammar.Step.arity 199 -> 193 edits 2 2s
+UNDO pattern let ['missing Grammar.Params.mk.hcongr_5']
+     --- 
+     +++ 
+     @@ -3,12 +3,12 @@
+          [HasPanelCert] [HasOpenLift] [SparseGenus] [HasSeparator] : PatchImpliesCompression := by
+        intro patch m z t _
+     -  let mk «K» receipt e hK sep := HasSeparator.scheme M 12 J B u m
+     -  let receipt «M» _ exp := patch «K»
+     -  let «p» : Grammar.Params := .«mk» J B u m «K» «M» By.simp hK
+     +  have sep := HasSeparator.scheme M 12 J B u m
+     +  let receipt «M» _ exp := patch sep.choose
+     +  let «p» : Grammar.Params := .«mk» J B u m sep.choose «M» By.simp sep.choose_spec.choose_spec.1
+        have hw := Filter.eventually_atTop.mp <| exp p.L p.H p.ML <| p.ML.trans_le p.LH
+     -  use m + t+50 + z + e + p.K + p.a + p.L + hw.choose + 4*p.a*p.K + 12*p.K +
+     +  use m + t+50 + z + sep.choose_spec.choose + p.K + p.a + p.L + hw.choose + 4*p.a*p.K + 12*p.K +
+          p.K*p.q^p.K + p.B + B p.H p.M*2 + p.K+1
+        intro s hs
+     -  have π : p.Plan m z t s e
+     +  have π : p.Plan m z t s sep.choose_spec.choose
+        have hm : m ≤ s.T
+        omega
+     @@ -47,5 +47,5 @@
+        apply le_trans _ <| Nat.pow_le_pow_right By.decide <| hlo r
+        rw [Grammar.Params.cap, Nat.paramsArea, s.B_eq m, s.B_eq _]
+     -  diag_bound s [hm,ht,show e ≤ s.T by omega,hK,hr,hd]
+     +  diag_bound s [hm,ht,show sep.choose_spec.choose ≤ s.T by omega,hK,hr,hd]
+        intro r
+        exact hw.choose_spec _ <| le_trans By.omega F hlo r K trans by
+     @@ -98,5 +98,5 @@
+        change r < s.T at hr
+        let ⟨«u»⟩ := ih hr.le
+     -  have hsep := sep G m.paramsArea s r
+     +  have hsep := sep.choose_spec.choose_spec.2 G m.paramsArea s r
+        have hb : Q x b x ≤ m.paramsArea s r
+        intro x
