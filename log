@@ -27,3 +27,5 @@ OAI/M40.lean DEAD 0 of 1 out, saved 0 in 96s
     1 out: unsolved goals p : Nat.Primes b : «p».Budget f g : b.Strip r : ℝ ⊢ f.val r ≤ ⊥.val r ∨ g.val r ≤ ⊥.val r ↔ f.val r = 0 ∨ g.val r = 0
     1 out: Invalid field `Tight`: The environment does not contain `WireGeometry.Family.Tight`, so it is not possible to project the field `Tight` from
 OAI/NumberTheory/Transcendence/Tensor/WireGeometry/Comparison.lean DEAD 0 of 1 out, saved 0 in 61s
+    3 out: Unknown identifier `aux`
+    2 out: `grind` failed case grind.2.1 p : Nat.Primes b : «p».Budget f g : b.Strip h : Disjoint f g this_1 : ∀ (r : ℝ), f.val r = 0 ∨ g.val r = 0 thi
