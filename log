@@ -23,3 +23,4 @@ OAI/NumberTheory/Beal/Cyclic/Bridge.lean memory 4.7 free 10.4 hung 0 at 2212s
 OAI/NumberTheory/Beal/Cyclic/Bridge.lean searched 1 of 1 commands: 3981 -> 3981 (0) in 2215s gain {} undone {'close tauto': 2, 'close simpa': 1, 'span': 6, 'proof': 3}
     {'local': 38331, 'local ms': 4485048, 'search': 299, 'search ms': 612500, 's closers': 1206, 'span ok': 191, 'span': 23038, 's spans': 517, 's proofs': 324, 's drop': 78, 'item unusable': 27, 'tclose': 3377, 'tclose ms': 745146, 'proof hit': 19, 'span full no': 68, 'full': 286, 'full ms': 1404, 's header': 0, 'undone': 12}
 OAI/NumberTheory/Beal/Cyclic/Bridge.lean part 0 of 1 finished
+OAI/M178.lean: loaded in 101s, 238 commands, errors 0
