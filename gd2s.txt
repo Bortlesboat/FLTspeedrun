@@ -1,0 +1,4 @@
+OAI/M40.lean
+OAI/NumberTheory/Transcendence/Schanuel/TensorHeight/Signs.lean
+OAI/NumberTheory/Transcendence/Tensor/WireGeometry/Crossing.lean
+OAI/NumberTheory/Beal/WindowPrice/Existence.lean

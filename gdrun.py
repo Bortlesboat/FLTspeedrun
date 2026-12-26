@@ -13,11 +13,24 @@ w = golf.Worker(rel, threads=int(os.environ.get('GOLF_THREADS', '2')), path=os.p
 print(f"{rel}: loaded in {time.time()-t0:.0f}s, {len(w.cmds)} commands, errors {sum(1 for c in w.cmds if c['errs'])}", flush=True)
 todo = [c for c in w.cmds if c['consts'] and not c['errs']]; todo.sort(key=lambda c: -len(c['text']))
 got = {}; lk = threading.Lock(); tot = [0, 0, 0]
+part = os.path.join(new, dot + '.part.json'); DONE = {}          # text of a command -> the texts found for it (kept for a restart)
+if os.path.exists(part): DONE = json.load(open(part, encoding='utf-8')); print(rel, 'known commands', len(DONE), flush=True)
+SAVED = [time.time()]
+
+
+def keep(force=False):
+    if force or time.time() - SAVED[0] > 60:
+        SAVED[0] = time.time(); json.dump(DONE, open(part + '.tmp', 'w', encoding='utf-8'), ensure_ascii=False); os.replace(part + '.tmp', part)
 
 
 def one(c):
-    if time.time() - t0 > secs or w.p.poll() is not None: return
     a = golf.count(c['text']); text = c['text']; t = time.time(); steps = []
+    if text in DONE:
+        with lk:
+            tot[0] += a; tot[2] += 1; b = golf.count(DONE[text][-1]) if DONE[text] else a; tot[1] += b
+            if b < a: got[c['i']] = list(DONE[text])
+        return
+    if time.time() - t0 > secs or w.p.poll() is not None: return
     lim = min(t + max(90, 2.5 * a), t0 + secs + 60)
     for rnd in range(2):
         try:
@@ -31,13 +44,15 @@ def one(c):
     with lk:
         tot[0] += a; tot[1] += b; tot[2] += 1
         if b < a: got[c['i']] = steps
-        if tot[2] % 25 == 0: print(f"{rel} {tot[2]}/{len(todo)} commands {tot[0]} -> {tot[1]} ({tot[0]-tot[1]}) {time.time()-t0:.0f}s", flush=True)
+        if time.time() - t0 < secs: DONE[c['text']] = steps if b < a else []
+        keep()
+        if tot[2] % 10 == 0: print(f"{rel} {tot[2]}/{len(todo)} commands {tot[0]} -> {tot[1]} ({tot[0]-tot[1]}) {time.time()-t0:.0f}s {dict(gd.GAIN)}", flush=True)
 
 
 with ThreadPoolExecutor(int(os.environ.get('GOLF_CMDS', '2'))) as ex: list(ex.map(one, todo))
 print(f"{rel} searched {tot[2]} of {len(todo)} commands: {tot[0]} -> {tot[1]} ({tot[0]-tot[1]}) in {time.time()-t0:.0f}s gain {dict(gd.GAIN)} undone {dict(gd.BAD)}", flush=True)
 print('   ', {k: round(v) for k, v in gd.STAT.items()}, flush=True)
-cmds = {c['i']: c for c in w.cmds}; w.close(); time.sleep(1)
+keep(True); cmds = {c['i']: c for c in w.cmds}; w.close(); time.sleep(1)
 json.dump({str(i): {'names': cmds[i]['consts'][:3], 'old': cmds[i]['text'], 'new': v[-1]} for i, v in got.items()}, open(os.path.join(new, dot + '.gd.json'), 'w'), ensure_ascii=False)
 owner = {n: c['i'] for c in w.cmds for n in c['consts']}
 for r in range(10):

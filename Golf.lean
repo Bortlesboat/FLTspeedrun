@@ -563,6 +563,75 @@ def usesJson (r : Recorded) (spots : Array (Nat × Nat × Name)) : IO Json := do
       | .error e => out := out.push (Json.str e)
   return Json.arr out
 
+/-- Does `n` occur in `e`?  With a memo over the shared parts. -/
+partial def occursIn (n : Name) (e : Expr) : StateM (Std.HashMap Expr Bool) Bool := do
+  match e with
+  | .const m _ => return m == n
+  | .app .. | .lam .. | .forallE .. | .letE .. | .mdata .. | .proj .. =>
+    if let some b := (← get)[e]? then return b
+    let b ← match e with
+      | .app f a => occursIn n f <||> occursIn n a
+      | .lam _ t b _ => occursIn n t <||> occursIn n b
+      | .forallE _ t b _ => occursIn n t <||> occursIn n b
+      | .letE _ t v b _ => occursIn n t <||> occursIn n v <||> occursIn n b
+      | .mdata _ x => occursIn n x
+      | .proj _ _ x => occursIn n x
+      | _ => pure false
+    modify (·.insert e b)
+    return b
+  | _ => return false
+
+/-- The arguments of an application, with the names and brackets of the parameters, as they are in this context. -/
+def argList (n : Name) (e : Expr) : MetaM Json := do
+  let mut ps : Array (String × Nat) := #[]
+  let mut ty := (← getConstInfo n).type
+  repeat
+    match ty with
+    | .forallE m _ c bi =>
+      ps := ps.push (m.eraseMacroScopes.toString, match bi with | .default => 0 | .implicit => 1 | .strictImplicit => 2 | .instImplicit => 3)
+      ty := c
+    | .mdata _ c => ty := c
+    | _ => break
+  let mut js := #[]
+  let args := e.getAppArgs
+  for h : i in [0:args.size] do
+    let v := (← instantiateMVars args[i]).consumeMData
+    let (nm, k) := ps[i]?.getD ("", 0)
+    if v.isFVar then
+      let d ← v.fvarId!.getDecl
+      js := js.push (Json.arr #[nm, k, (1 : Nat), toString d.userName.eraseMacroScopes, d.userName.hasMacroScopes])
+    else
+      let s ← try ppE v catch _ => pure "?"
+      js := js.push (Json.arr #[nm, k, (0 : Nat), s, v.hasExprMVar])
+  return Json.arr js
+
+/-- The applications of `n` in the finished proofs and values `cs` (at most 6), each with the arguments as they are there. -/
+partial def occurrences (n : Name) (cs : Array ConstantInfo) : MetaM (Array Json) := do
+  let out ← IO.mkRef (#[] : Array Json)
+  let memo ← IO.mkRef ({} : Std.HashMap Expr Bool)
+  let has (e : Expr) : MetaM Bool := do
+    let (b, m) := (occursIn n e).run (← memo.get)
+    memo.set m
+    return b
+  let rec go (e : Expr) : MetaM Unit := do
+    if (← out.get).size ≥ 6 then return
+    unless ← has e do return
+    match e with
+    | .app .. =>
+      let f := e.getAppFn
+      if f.isConstOf n then out.modify (·.push (← argList n e)) else go f
+      for a in e.getAppArgs do go a
+    | .const .. => out.modify (·.push (Json.arr #[]))
+    | .lam x t b bi => go t; Meta.withLocalDecl x bi t fun y => go (b.instantiate1 y)
+    | .forallE x t b bi => go t; Meta.withLocalDecl x bi t fun y => go (b.instantiate1 y)
+    | .letE x t v b _ => go t; go v; Meta.withLetDecl x t v fun y => go (b.instantiate1 y)
+    | .mdata _ x => go x
+    | .proj _ _ x => go x
+    | _ => return
+  for c in cs do
+    if let some v := c.value? (allowOpaque := true) then go v
+  out.get
+
 structure FileState where
   input : String
   cmds : Array Cmd
@@ -774,6 +843,19 @@ unsafe def main (args : List String) : IO Unit := do
         let mut out := #[]
         for k in c.consts do out := out.push (Json.mkObj [("name", k.name.toString), ("args", ← argsOf c.after.env k.type)])
         return Json.mkObj [("ok", true), ("sigs", Json.arr out)]
+    | "occ" =>              -- the arguments of constants in the finished proofs of a command
+      let some c := f.cmds[nat "i"]? | say (Json.mkObj [("id", nat "id"), ("ok", false)]); continue
+      let ns := (j.getObjValAs? (Array String) "names").toOption.getD #[]
+      bgStop (nat "id") (nat "ms") fun tk _ => do
+        let scope := c.before.scopes.head!
+        let mut out := #[]
+        for n in ns do
+          let ctx : Core.Context := { fileName := "", fileMap := default, maxHeartbeats := 200000000, options := scope.opts, currNamespace := scope.currNamespace, openDecls := scope.openDecls, cancelTk? := some tk }
+          let r ← ((occurrences n.toName c.consts).run' {} {}).toIO ctx { env := c.after.env } |>.toBaseIO
+          match r with
+          | .ok (a, _) => out := out.push (Json.arr a)
+          | .error e => out := out.push (Json.str (toString e))
+        return Json.mkObj [("ok", true), ("occ", Json.arr out)]
     | "forget" =>
       let i := nat "i"
       bases.modify (·.erase i); recs.modify (·.erase i); keys.modify (·.filter fun k _ => k.1 != i)
