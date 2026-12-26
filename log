@@ -49,3 +49,4 @@ OAI/NumberTheory/Beal/WindowPrice/Existence.lean: loaded in 28s, 30 commands, er
 OAI/NumberTheory/Beal/WindowPrice/Existence.lean memory 2.9 free 12.2 hung 0 at 32s
 OAI/NumberTheory/Beal/WindowPrice/Existence.lean 10/12 commands 354 -> 351 (3) 117s {'span': 2, 'drop step': 8, 'header': 3}
 OAI/NumberTheory/Beal/WindowPrice/Existence.lean memory 5.5 free 9.1 hung 0 at 152s
+OAI/NumberTheory/Beal/WindowPrice/Existence.lean memory 5.5 free 9.1 hung 0 at 272s
