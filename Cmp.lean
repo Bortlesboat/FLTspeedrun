@@ -190,7 +190,7 @@ partial def run (path : String) (mod : Name) (old : System.FilePath) (out : Stri
     let after ← match r with
       | .ok (_, s) => pure s
       | .error _ => throw <| IO.userError "elaborator failed"
-    nerr := nerr + (← report after.messages)
+    nerr := nerr + (← report log) + (← report after.messages)      -- Lean drops the syntax errors in `log` when it elaborates
     st := { after with messages := {}, infoState := { enabled := false }, snapshotTasks := #[], traceState := {} }
     ps := ps'
   let t1 ← IO.monoMsNow

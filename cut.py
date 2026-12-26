@@ -10,6 +10,8 @@ def commands(text):
     for k in range(n):
         a = ts[k][0]
         if a == 0 or text[a - 1] == '\n': st.append(k)
+    # an attribute or `.. in` on a line of its own belongs to the command after it
+    st = [k for i, k in enumerate(st) if not (i and (ts[st[i - 1]][3] == '@[' and all(ts[j][3] not in DECL and ts[j][3] != 'instance' for j in range(st[i - 1], k)) or ts[k - 1][3] == 'in'))]
     out = []
     for i, k in enumerate(st):
         e = st[i + 1] if i + 1 < len(st) else n; nm = None
