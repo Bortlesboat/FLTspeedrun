@@ -20,3 +20,9 @@ OAI/NumberTheory/Beal/JetBounds/Taper.lean round 1 tokens 2960 -> 2882 (78) erro
 OAI/NumberTheory/Beal/JetBounds/Taper.lean OK saved 78 of 2960 after 2 rounds 76s
 OAI/M208.lean round 1 tokens 15140 -> 15019 (121) errors 0 changed 1 bad 1 lines 0 78s {'ok': 101, 'kept': 9, 'sections dropped': 4, 'types dropped': 6, 'merged': 21, 'from headers': 16, 'lines joined': 14, 'name lost': 2}
      173 L0 def _root_.Function.Radial.deriv_zero (hx : x ≤ 0) :: changed Function.Radial.deriv_zero OLD {}F {}x ()h ()hx NEW {}F₁ {}x₁ ()h ()hx WHY arg 3 LE.le.{0} Real (Preorder.toLE.{0} Real Real.instPreorder) arg.1 (OfNat.ofNat.{0} Real 0 (Zero.toOfNat0.{0} Real Real.instZero)) || LEFT [LE.le.{0} Real Real.instLE arg.1 (OfNat.ofNat.{0} Real 0 (Zero.toOfNat0.{0} Real Real.instZero))]
+OAI/M38.lean round 1 tokens 7026 -> 6989 (37) errors 0 changed 0 bad 0 lines 0 81s {'ok': 90, 'kept': 5, 'sections dropped': 5, 'merged': 4, 'from headers': 32, 'new variables': 1, 'lines joined': 2, 'swapped local names': 1}
+OAI/M38.lean OK saved 37 of 7026 after 2 rounds 196s
+OAI/M208.lean round 2 tokens 15140 -> 15025 (115) errors 0 changed 0 bad 0 lines 0 43s {'ok': 101, 'kept': 9, 'sections dropped': 4, 'types dropped': 6, 'merged': 21, 'from headers': 16, 'lines joined': 14, 'name lost': 2}
+OAI/M208.lean OK saved 115 of 15140 after 3 rounds 206s
+               total        used        free      shared  buff/cache   available
+Mem:              15           0           7           0           7          14
