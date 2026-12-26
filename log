@@ -74,3 +74,4 @@ OAI/NumberTheory/Beal/WindowProtocol/Main.lean GD OK saved 13 of 4344 in 117s
 OAI/NumberTheory/Beal/PowerPrice/Zoom.lean: loaded in 16s, 35 commands, errors 0
 OAI/NumberTheory/Beal/PowerPrice/Zoom.lean 10/19 commands 376 -> 376 (0) 16s {}
 OAI/NumberTheory/Beal/PowerPrice/Zoom.lean memory 2.2 free 13.0 hung 0 at 20s
+OAI/NumberTheory/Beal/PowerPrice/Zoom.lean memory 2.3 free 12.9 hung 0 at 140s
