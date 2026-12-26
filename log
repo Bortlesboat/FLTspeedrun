@@ -30,3 +30,5 @@ OAI/M264.lean GD OK saved 109 of 14812 in 1113s
 OAI/M205.lean: loaded in 88s, 202 commands, errors 0
 OAI/M205.lean memory 2.3 free 12.8 hung 0 at 92s
 OAI/M205.lean memory 2.5 free 12.5 hung 0 at 212s
+OAI/M205.lean 10/119 commands 4805 -> 4747 (58) 267s {'fold plain': 7, 'pattern obtain': 4, 'fold typed': 21, 'pattern let': 31, 'pattern intro': 2, 'unused have': 8}
+OAI/M205.lean 20/119 commands 6185 -> 6098 (87) 284s {'fold plain': 7, 'pattern obtain': 7, 'fold typed': 23, 'pattern let': 37, 'pattern intro': 2, 'unused have': 8, 'join': 3}
