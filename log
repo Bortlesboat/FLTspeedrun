@@ -1,3 +1,5 @@
 4s warning: OAI/NumberTheory/Beal/WindowPrice/Recession.lean:93:4: Overlapping instance parameters in `Cone.Env.Mux.Schedule.Run.protocol`:
 4s 
 BUILD OK 4 s
+OAI/M147.lean: loaded in 41s, 284 commands, errors 0
+OAI/M147.lean memory 2.7 free 12.2 hung 0 at 45s
