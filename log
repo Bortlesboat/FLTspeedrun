@@ -5,3 +5,4 @@ OAI/NumberTheory/Beal/Jets/WittScale.lean theorems 261 read 207 failed [] 93 s
 OAI/NumberTheory/Transcendence/Tensor/Diagonal/SoupFast.lean theorems 276 read 199 failed [] 130 s
 OAI/M86.lean theorems 205 read 169 failed [] 124 s
 OAI/M226.lean theorems 136 read 110 failed [] 143 s
+OAI/M40.lean theorems 87 read 57 failed [] 92 s
