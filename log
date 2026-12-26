@@ -3,3 +3,4 @@ pkill: killing pid 1487 failed: Operation not permitted
 OAI/M38.lean: loaded in 62s, 121 commands, errors 0
 OAI/M38.lean memory 2.2 free 12.8 hung 0 at 66s
 OAI/M38.lean memory 5.5 free 9.1 hung 0 at 186s
+OAI/M38.lean memory 5.5 free 9.0 hung 0 at 306s
