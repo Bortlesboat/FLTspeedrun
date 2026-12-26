@@ -25,7 +25,7 @@ theorem _root_.Ultrafilter.not_countableInterFilter_iff_exists_tendsto_atTop {ι
   · rintro ⟨f, hf⟩ h
     let mk x hx := w eventually_countable_forall.mpr Filter.tendsto_atTop.mp hf|>.exists
     exact Nat.not_succ_le_self _ By.tauto
-variable {«K» : Type} {κ₁}
+variable {«K» : Type}
 section
 open NumberField Topology
 -- Revised for ShortFLT9, adapted from OpenAI.
@@ -48,8 +48,8 @@ structure _root_.FinPlace.ScaledModel κ where
   av_emb i x : V lab i av F emb x = v.abv x ^ t i
   emb_mem (x : 𝓞 «K») i j : emb x ∈ V lab i «S» j
 attribute [instance] FinPlace.ScaledModel.field FinPlace.ScaledModel.charZero
-variable («L» : v.ScaledModel κ₁) {v}
-def _root_.FinPlace.ScaledModel.nonneg : Z κ₁ := ge_of_tendsto' «L».tendsto_bt names i w mul_pos
+variable {κ v} («L» : v.ScaledModel κ)
+def _root_.FinPlace.ScaledModel.nonneg : Z κ := ge_of_tendsto' «L».tendsto_bt names i w mul_pos
     «L».b_pos i «L».t_pos
 abbrev _root_.FinPlace.ScaledModel.ι := «L».I × Nat.Primes.LocalModel.ι «L».B
 abbrev _root_.FinPlace.ScaledModel.U : Ultrafilter «L».ι := «L».u.bealTensor F
@@ -73,17 +73,19 @@ def _root_.FinPlace.ScaledModel.glob : 𝓞 «K» →+* «L».R j := «L».lab j
     x :=
   «L».lab _ |>.red_of_mem _
 end
+section
 -- From OAI/NumberTheory/Beal/ScaledModel/Series.lean:
 -- Revised for ShortFLT9, adapted from OpenAI.
 -- From OAI/NumberTheory/Beal/Profile/Definitions.lean:
 -- Revised for ShortFLT9, adapted from OpenAI.
 -- Revised for ShortFLT9, adapted from OpenAI.
-variable {K₁} [Field K₁] [NumberField K₁] {v₁ : FinPlace K₁} {κ} («Z» : v₁.ScaledModel κ)
+variable {K₁} [Field K₁] [NumberField K₁] {v : FinPlace K₁} {κ} («Z» : v.ScaledModel κ)
 abbrev _root_.FinPlace.ScaledModel.series : Z.U.Series := ⟨ν j Z.lab j.1 |>.toPriceAt.lab⟩
 def _root_.FinPlace.ScaledModel.win I («S» : Profile.Shape) : ℝ → W ℝ → Cone.Sector.Probe Z.series I
     J w S.X Z.R := μ a f Z.u.probePack ν i Z.lab i |>.raster I «S» a (f <| Z.b i * ·)
 def _root_.FinPlace.ScaledModel.view (c : Beal.Cut) («S» : Profile.Shape) :
     ℝ → W ℝ → c.I.Probe Z.series J w S.X Z.R := μ a f Z.win c.J «S» a f |>.focus _ a.coneUp
+end
 section
 open Polynomial
 -- Revised for ShortFLT9, adapted from OpenAI.
@@ -186,12 +188,11 @@ variable [NFld «K»]
 section
 -- Revised for ShortFLT9, adapted from OpenAI.
 open NumberField Topology Classical
-variable (v κ₂) {«B» : Type} [FieldZero «B»] (emb : «K» →+* «B») (hq)
+variable (v κ) {«B» : Type} [FieldZero «B»] (emb : «K» →+* «B») (hq)
 def _root_.FinPlace.ofPrices {I} («u» : Ultrafilter I) («P» : I → Cone.PriceAt «B») (b t : FnR I)
     (b_pos : Q i OVal b i) (t_pos : Q i OVal t i) (tendsto_b : Filter.Tendsto b «u» Filter.atTop)
-        (tendsto_bt : Filter.Tendsto (ν i b i * t i) «u» <| 𝓝 κ₂) (bt_eq : OVal κ₂ → Q i b i * t i
-            = κ₂) (av_emb : R i x V «P» i av F emb x = v.abv x ^ t i) : FinPlace.ScaledModel v κ₂
-                := by
+        (tendsto_bt : Filter.Tendsto (ν i b i * t i) «u» <| 𝓝 κ) (bt_eq : OVal κ → Q i b i * t i =
+            κ) (av_emb : R i x V «P» i av F emb x = v.abv x ^ t i) : FinPlace.ScaledModel v κ := by
   have hp z : V «P» z av v.resPrime.val < 1
   rw [← map_natCast emb, av_emb]
   exact Real.rpow_lt_one eK v.abv.nonneg v.abv_resPrime_lt_one <| t_pos z
@@ -221,7 +222,7 @@ def _root_.FinPlace.ofPrices {I} («u» : Ultrafilter I) («P» : I → Cone.Pri
   }
 end
 -- Revised for ShortFLT6, adapted from OpenAI.
-variable {v : FinPlace «K»} («L» : v.ScaledModel κ₁) (i₁ n₁)
+variable {v : FinPlace «K»} {κ} («L» : v.ScaledModel κ) (i₁ n₁)
 structure _root_.FinPlace.ScaledModel.Spec i n (c : ℂ_[v.resPrime] → «L».B)
     where
   alg x : IsAlgebraic ℚ <| c x
@@ -386,7 +387,7 @@ def _root_.FinPlace.ScaledModel.Val (x : Q j «L».R j) d := ∃ c : «L».I →
   i O ∧ c i ≠ 0) ∧ (tail j «L».U «L».red j F c j.1 = x j) ∧ Filter.Tendsto (ν i «L».b i * -
       Real.log w V
   «L».lab i av c i) «L».u F 𝓝 d
-lemma _root_.FinPlace.ScaledModel.val_glob {a} : a ≠ 0 → «L».Val J F «L».glob a (κ₁ * - Real.log F
+lemma _root_.FinPlace.ScaledModel.val_glob {a} : a ≠ 0 → «L».Val J F «L».glob a (κ * - Real.log F
     v.abv a) := by
   intros
   have : T a «K» ≠ 0
@@ -397,15 +398,15 @@ lemma _root_.FinPlace.ScaledModel.val_glob {a} : a ≠ 0 → «L».Val J F «L»
   apply «L».tendsto_bt.mul_const _ |>.congr
   intro
   rw [«L».av_emb, Real.log_rpow <| v.abv.pos this, mul_assoc, mul_neg]
-lemma _root_.FinPlace.ScaledModel.val_p : «L».Val J k v.resPrime.val <| κ₁ * Real.log
+lemma _root_.FinPlace.ScaledModel.val_p : «L».Val J k v.resPrime.val <| κ * Real.log
     v.resPrime.val := by
   simpa [v.abv_resPrime] using «L».val_glob <| Nat.cast_ne_zero.mpr v.resPrime.property.ne_zero
-variable {x y e «L»}
-lemma _root_.FinPlace.ScaledModel.Val.nonneg : «L».Val x κ → Z κ := by
+variable {x y d e «L»}
+lemma _root_.FinPlace.ScaledModel.Val.nonneg : «L».Val x d → Z d := by
   intro L c hc _ ht
   exact ht.ge_of_tendsto F hc.mono μ i hi mul_nonneg F «L».b_pos i p neg_nonneg.mpr Real.log_nonpos
       By.simp F V «L».lab i av_le_one hi.1
-lemma _root_.FinPlace.ScaledModel.Val.mul : «L».Val x κ → «L».Val y e → «L».Val (ν j x j * y j) B κ
+lemma _root_.FinPlace.ScaledModel.Val.mul : «L».Val x d → «L».Val y e → «L».Val (ν j x j * y j) B d
     e := by
   intro (L a ha hx ht) L b hb hy ht'
   refine ⟨ν i a i * b i, J, J, J⟩

@@ -4,9 +4,9 @@ noncomputable section
 def _root_.Real.hLow a d (f : FnR ℝ) := J OVal r r * C F f r a ≤ d
 variable {«B»} [FieldZero «B»] {«p»} {«L» : Nat.Primes.LocalModel «B» «p»} {«F» : Type} [Finite
     «F»] {q₁ : ℕ} {l₁ : «F» → «B»}
-structure _root_.Nat.Labels («L» : «p».LocalModel «B») q₁ (l : «F» → «B») where
+structure _root_.Nat.Labels («L» : «p».LocalModel «B») q (l : «F» → «B») where
   mem : Q x l x ∈ «L».O
-  fixed : Q x «L».av (l x ^ q₁ - l x) < 1
+  fixed : Q x «L».av (l x ^ q - l x) < 1
   sep : R x y x ≠ y → G p «L».av l x - l y
 def _root_.Nat.Primes.LocalModel.saturationCode («L» : «p».LocalModel «B») (l : «F» → «B») i x :=
     «L».red i <| l x
