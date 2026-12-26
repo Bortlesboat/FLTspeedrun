@@ -3,7 +3,8 @@ wherever Lean disagrees, until the file compiles and every constant has its old 
 import collections, json, os, re, sys, time, traceback
 import golf, p2, p3, comp, named
 
-ROUNDS = 14
+ROUNDS = 16
+STRICT = set(open(os.path.join(golf.TOOLS, 'strict.txt'), encoding='utf-8').read().split()) if os.path.exists(os.path.join(golf.TOOLS, 'strict.txt')) else set()
 COMMON = {'mk', 'inj', 'ext', 'val', 'symm', 'trans', 'mp', 'mpr', 'le', 'lt', 'of', 'map', 'comp', 'add', 'mul', 'sum', 'left', 'right', 'refl', 'mono', 'cast', 'bound', 'pos', 'nonneg', 'zero', 'one', 'casesOn', 'rec', 'recOn', 'noConfusion', 'fst', 'snd', 'id', 'smul', 'sub', 'neg'}
 
 
@@ -64,11 +65,13 @@ def run(rel, out, NAMED, AT):
             if m['op'] == 'changed' and m['name'] in owner and level[owner[m['name']]] >= 3 and m.get('old') and m.get('new') and [k for a_, k, t_ in m['old']] == [k for a_, k, t_ in m['new']] \
                     and str(m.get('why')).startswith(('concl', 'arg')): soft.append(m['name']); continue
             if m['op'] in ('missing', 'changed') and m['name'] in owner: bad.setdefault(owner[m['name']], m['op'] + ' ' + m['name'] + differs(m))
+        for m in msgs:                                  # the order of arguments matters for the constants in strict.txt
+            if m['op'] == 'order' and m['name'] in STRICT and m['name'] in owner: bad.setdefault(owner[m['name']], 'changed order ' + m['name'])
         hist.append((b, len(bad), len(vbad), round(sec)))
         print(f"{rel} round {r} tokens {a} -> {b} ({a-b}) errors {done.get('errors')} changed {done.get('changed')} bad {len(bad)} lines {len(vbad)} {sec:.0f}s {dict(P.log)}", flush=True)
         for i, m in list(vbad.items())[:3]: print('     line', i, m[:160].replace('\n', ' '), flush=True)
         for i, m in sorted(bad.items(), key=lambda z: (not z[1].startswith(('changed', 'missing')), z[0]))[:8]: print('    ', i, 'L' + str(level[i]), (P.bycmd[i].text[:50] + ' :: ' + m[:420]).replace('\n', ' '), flush=True)
-        if done['op'] == 'done' and not done['errors'] and (not done['changed'] or len(soft) == done['changed']):
+        if done['op'] == 'done' and not done['errors'] and (not done['changed'] or len(soft) == done['changed']) and not any(z.startswith('changed order') for z in bad.values()):
             if soft: print('     accepted with a statement written in another way:', soft[:8], flush=True)
             open(os.path.join(out, 'new', rel.replace('/', '.')), 'w', encoding='utf-8', newline='\n').write(w); best = b; break
         if done['op'] != 'done': print('     DIED', done['msg'][-300:], flush=True); break
