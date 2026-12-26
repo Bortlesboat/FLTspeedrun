@@ -1,5 +1,6 @@
 pkill: killing pid 1061 failed: Operation not permitted
 pkill: killing pid 1385 failed: Operation not permitted
-OAI/M93.lean loaded 89 s 759 commands, errors 127
-OAI/M93.lean round 0 tried 35 possible 13 taken 7 saves 21 total 21 221s [(': redundant binder annotation update', 8), (': Application type mismatch: The argument\n  A\nhas type\n  Fun', 3), (': Application type mismatch: The argument\n  Ultrafilter.Seri', 2)]
-OAI/M93.lean round 1 tried 12 possible 2 taken 2 saves 4 total 25 362s [(': redundant binder annotation update', 3), (': Invalid field `Raw`: The environment does not contain `Ult', 2), (': Invalid field notation: Type of\n  \nis not known; cannot re', 1)]
+
+real	0m8.629s
+user	0m9.829s
+sys	0m1.694s
