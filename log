@@ -5,3 +5,5 @@ OAI/M226.lean theorems 136 read 120 failed [] 236 s
 OAI/M248.lean theorems 33 read 29 failed [] 162 s
 OAI/M205.lean theorems 62 read 52 failed [{'i': 84, 'fail': "header ['p', 'ι', 'K', 'κ', 'u', 'inst', 'v', 's', 'v₁', 'L', 'P', 'b'] ['p'] Jets.ample_neBot"}] 270 s
 OAI/M151.lean theorems 51 read 40 failed [] 37 s
+OAI/NumberTheory/Transcendence/Shared/SpectralBooks/Fermion.lean theorems 32 read 28 failed [] 108 s
+OAI/M274.lean theorems 3 read 0 failed [] 103 s
