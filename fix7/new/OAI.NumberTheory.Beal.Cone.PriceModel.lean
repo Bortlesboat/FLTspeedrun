@@ -263,17 +263,17 @@ end
 section
 open Topology
 -- Revised for ShortFLT9, adapted from OpenAI.
-variable (A «B» : Type) [Field A] [Field «B»]
+variable (A₁ B₁ : Type) [Field A₁] [Field B₁]
 structure _root_.Gauss.Arena where
-  emb : A →+* «B»
-  var : ℝ → ℕ → «B»
-variable (a : Gauss.Arena A «B») («ν» : Type) [Finite «ν»] {A «B»}
-def _root_.Gauss.Arena.scale : ℝ → Gauss.Arena A «B» := ν g mk a.emb (a.var M g ·)
+  emb : A₁ →+* B₁
+  var : ℝ → ℕ → B₁
+variable (a : Gauss.Arena A₁ B₁) («ν» : Type) [Finite «ν»] {A₁ B₁}
+def _root_.Gauss.Arena.scale : ℝ → Gauss.Arena A₁ B₁ := ν g mk a.emb (a.var M g ·)
 def _root_.Gauss.Arena.num : «ν» ↪ ℕ := V V Countable.exists_injective_nat «ν» choose_spec
 variable («w» : «ν» → ℝ) {«ν»}
 def _root_.Gauss.Arena.x j := a.var F «w» j <| Gauss.Arena.num «ν» j
 def _root_.Gauss.Arena.eval := a.emb.eval₂Hom F a.x «w»
-def _root_.Gauss.Arena.Generic («p» : Cone.PriceAt «B») := R r n p.av G a.var r n = Real.exp L r
+def _root_.Gauss.Arena.Generic («p» : Cone.PriceAt B₁) := R r n p.av G a.var r n = Real.exp L r
 section
 variable {«p» a} (h : a.Generic «p»)
 include h
@@ -285,11 +285,11 @@ theorem _root_.Gauss.Arena.Generic.scale {g} (hg : OVal g) : a.scale g K Generic
   rw [h, ← Real.exp_mul]
   grind
 end
-variable {«K» A₁ : Type} [Field «K»] [NumberField «K»] [Field A₁] (i : «K» →+* A₁)
+variable {«K» A : Type} [Field «K»] [NumberField «K»] [Field A] (i : «K» →+* A)
 structure _root_.RingHom.System where
   «B» : Type
   [field : Field «B»] [charZero : CharZero «B»]
-  arena : Gauss.Arena A₁ «B»
+  arena : Gauss.Arena A «B»
   cold : Cone.PriceAt «B»
   Ω : FinPlace «K» → ℝ → Type
   lab : ∀ {v t}, Ω v t → Cone.PriceAt «B»
@@ -322,31 +322,30 @@ structure _root_.RingHom.System.Zoom («S» : i.System) where
 end
 section
 -- Revised for ShortFLT9, adapted from OpenAI.
-variable {ν₁ A₁ B₁ : Type}
-def _root_.Finsupp.gaussWt (d : ν₁ →₀ ℕ) : FnR ν₁ →ₗ[ℝ] ℝ where
+variable {A A₁ B₁ : Type}
+def _root_.Finsupp.gaussWt (d : A →₀ ℕ) : FnR A →ₗ[ℝ] ℝ where
   toFun «w» := d.sum μ j n n * «w» j
   map_add' := by simp [mul_add]
   map_smul' := by
     simp [Finsupp.sum, Finset.mul_sum, mul_left_comm]
 section
 variable [CommMonoid A₁]
-def _root_.Finsupp.gaussMon (d : ν₁ →₀ ℕ) (x : ν₁ → A₁) := d.prod μ j n x j ^ n
+def _root_.Finsupp.gaussMon (d : A →₀ ℕ) (x : A → A₁) := d.prod μ j n x j ^ n
 theorem _root_.Finsupp.mon_radius {«F»} [FunLike «F» ..] [MonoidHomClass «F» ..]
-    {f : «F»} {x : ν₁ → A₁} {«w»} (h : Q j f F x j = Real.exp F «w» j) d :
+    {f : «F»} {x : A → A₁} {«w»} (h : Q j f F x j = Real.exp F «w» j) d :
     f F d.gaussMon x = Real.exp G Finsupp.gaussWt d «w» := by
   simp_all [Finsupp.gaussMon, Finsupp.prod, Finsupp.gaussWt, Finsupp.sum, Real.exp_sum,
       Real.exp_nat_mul]
 end
 variable [CommSemiring A₁] [CommSemiring B₁]
-theorem _root_.LE.le.gaussExpand {«P»} {D : Finset _} (h : P.support ⊆ D) (f : A₁ →+* B₁) (x : ν₁ →
+theorem _root_.LE.le.gaussExpand {«P»} {D : Finset _} (h : P.support ⊆ D) (f : A₁ →+* B₁) (x : A →
     B₁) : f.eval₂Hom x «P» = ∑ d : D, d.val.gaussMon x * f F P.coeff d.val := by
   change MvPolynomial.eval₂ .. = _
   rw [MvPolynomial.eval₂_eq, h.sum_subset , ← Finset.sum_attach]
   exact rfl.sum_congr cap mul_comm ..
   grind
-section
-variable {A «B» : Type} [Field A] [Field «B»] {X₁ : Type}
-def _root_.Finsupp.gaussCoeff («P» : X₁ → MvPolynomial ν₁ A) d := ν x «P» x |>.coeff d
+variable {«B» : Type} [Field A] [Field «B»] {«K» X₁ : Type}
+def _root_.Finsupp.gaussCoeff («P» : X₁ → MvPolynomial «K» A) d := ν x «P» x |>.coeff d
 structure _root_.Gauss.Arena.Good (a : Gauss.Arena A «B») «p» where
   inj {«ν» : Type} [Finite «ν»] («w» : «ν» → ℝ) : Function.Injective <| a.eval «w»
   generic : a.Generic «p»
@@ -355,8 +354,8 @@ structure _root_.Gauss.Arena.Good (a : Gauss.Arena A «B») «p» where
         V
     «P» x support ⊆ D) {d} : d.gaussCoeff «P» ≠ 0 → p.price.real «L» (a.emb ∘ d.gaussCoeff «P») -
     Finsupp.gaussWt d «w» ≤ p.price.real «L» (a.eval «w» ∘ «P») + s.flatWidth * Real.log D.card
-theorem _root_.Ne.eval_ne {a : Gauss.Arena A «B»} [Finite ν₁] {«w»} (h : Function.Injective <|
-    a.eval «w») {«P» : X₁ → MvPolynomial ν₁ A} : tail «P» → a.eval «w» ∘ «P» ≠ 0 := by
+theorem _root_.Ne.eval_ne {a : Gauss.Arena A «B»} [Finite «K»] {«w»} (h : Function.Injective <|
+    a.eval «w») {«P» : X₁ → MvPolynomial «K» A} : tail «P» → a.eval «w» ∘ «P» ≠ 0 := by
   intro hP
   let := Function.ne_iff.mp hP
   exact Function.ne_iff.mpr By.tauto
@@ -365,12 +364,11 @@ def _root_.Gauss.Arena.Extending a := ∀ f : FnR A, ∃ g : FnR «B», ∀ v (�
   Gauss.Arena.Good a «p» ∧ (Q y p.av y ≤ g y) ∧ (Q x p.av F a.emb x = v x) ∧ ∀ {«X»} [Finite «X»]
       «L»
   («T» : «X» → A), p.price.real «L» J W a.emb «T» = P.real «L» «T»
-end
-variable {A «K» : Type} [Field A] [Field ν₁] [NFld «K»]
-def _root_.RingHom.gaussArch {«X» : Type} [Fintype «X»] i («T» : «X» → A) («M» : FnR <| «K» →+*
+variable [NFld «K»]
+def _root_.RingHom.gaussArch [Fintype X₁] i («T» : X₁ → A) («M» : FnR <| «K» →+*
     ℂ) := ∀ σ : A →+* ℂ, S x S w σ «T» x ≤ Real.exp w «M» σ.comp i
-def _root_.Gauss.Arena.Dominates (a : Gauss.Arena A ν₁) («p» : Cone.PriceAt ν₁) (b : Gauss.Arena A
-    ν₁) (q : Cone.PriceAt ν₁) := ∀ {«X»} [Finite «X»] «L» {«T» : «X» → A}, X x F IsIntegral ℤ «T»
+def _root_.Gauss.Arena.Dominates (a : Gauss.Arena A «B») («p» : Cone.PriceAt «B») (b : Gauss.Arena A
+    «B») (q : Cone.PriceAt «B») := ∀ {«X»} [Finite «X»] «L» {«T» : «X» → A}, X x F IsIntegral ℤ «T»
         → q.price.real «L» J W b.emb «T» ≤ p.price.real «L» J W a.emb «T»
 open BigOperators
 structure _root_.RingHom.System.Core {i : «K» →+* A} («S» : i.System) where
