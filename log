@@ -20,3 +20,6 @@ HIT 19 -> 18 998ms Cone.Costs.drift_mix :: simp_all [Cone.Env.drift, Cone.Rows.d
 OAI/M86.lean 30/51 commands 2314 -> 2277 (37) 630s {'deep rw': 5, 'deep simp_all': 9, 'deep simp': 3, 'deep simpa': 8, 'deep grind': 8, 'deep ext': 4}
 HIT 6 -> 2 28ms Cone.PriceModel.Body.FrameLE.comap :: simp ;   tauto <= simpa using h _ s hs
 OAI/M86.lean 40/51 commands 2523 -> 2482 (41) 632s {'deep rw': 5, 'deep simp_all': 9, 'deep simp': 7, 'deep simpa': 8, 'deep grind': 8, 'deep ext': 4}
+HIT 6 -> 4 59ms Tensor.bits_eq :: simp [bits] <= rw [bits, Nat.card_eq_fintype_card]
+OAI/M86.lean memory 2.3 free 12.7 hung 0 at 659s
+OAI/M86.lean 50/51 commands 2711 -> 2668 (43) 662s {'deep rw': 5, 'deep simp_all': 9, 'deep simp': 9, 'deep simpa': 8, 'deep grind': 8, 'deep ext': 4}
