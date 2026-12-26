@@ -99,3 +99,5 @@ OAI/M93.lean 60/164 commands 4611 -> 4498 (113) 1637s {'proof': 31, 'span': 9, '
 OAI/M93.lean 70/164 commands 4980 -> 4852 (128) 1697s {'proof': 31, 'span': 9, 'header': 70, 'header proof': 17, 'close norm_cast': 1}
 OAI/M93.lean memory 5.0 free 8.5 hung 0 at 5626s
 OAI/M93.lean 80/164 commands 5300 -> 5162 (138) 1790s {'proof': 31, 'span': 9, 'header': 79, 'header proof': 18, 'close norm_cast': 1}
+OAI/M93.lean 90/164 commands 5612 -> 5462 (150) 1850s {'proof': 31, 'span': 9, 'header': 87, 'header proof': 20, 'close norm_cast': 1, 'hint grind': 2}
+OAI/M93.lean memory 5.0 free 8.5 hung 0 at 5746s
