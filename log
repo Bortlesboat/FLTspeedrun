@@ -114,3 +114,4 @@ OAI/NumberTheory/Beal/Profile/RasterDensity.lean searched 116 of 116 commands: 6
     {'full': 45892, 'full ms': 11954863, 'local': 23702, 'local ms': 1707633, 'span ok': 197, 'span': 56665, 'search': 261, 'search ms': 814375, 's header': 2513, 's closers': 4642, 's spans': 446, 's proofs': 290, 's drop': 28, 'tclose': 3278, 'tclose ms': 347588, 'time': 8, 'span full no': 133, 'proof hit': 15, 'header unusable': 5, 'undone': 7, 'item unusable': 2}
 OAI/NumberTheory/Beal/Profile/RasterDensity.lean part 1 of 3 finished
 OAI/M264.lean: loaded in 74s, 253 commands, errors 0
+OAI/M264.lean memory 2.3 free 12.8 hung 0 at 78s
