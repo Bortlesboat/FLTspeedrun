@@ -24,3 +24,4 @@ BrokenPipeError: [Errno 32] Broken pipe
 BrokenPipeError: [Errno 32] Broken pipe
 OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Envelope/Close.lean: loaded in 73s, 201 commands, errors 0
 OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Envelope/Close.lean memory 2.3 free 12.9 hung 0 at 77s
+OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Envelope/Close.lean memory 2.4 free 12.6 hung 0 at 197s
