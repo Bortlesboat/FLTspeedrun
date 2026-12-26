@@ -65,3 +65,7 @@ files changed  55 files changed, 7195 insertions(+), 7911 deletions(-) tokens 52
 236s   • `hm`: I̵h̲m̲
 236s   • `hn`: I̵h̲n̲
 239s ⚠ [8966/8991] Built OAI.NumberTheory.Beal.LocalModel.Construction (14s)
+279s ⚠ [8984/8991] Built OAI.M178 (55s)
+289s ⚠ [8989/8991] Built OAI.NumberTheory.Beal.Degree.ExposedDeterminant (9.2s)
+289s error: build failed
+BUILD NOT OK 289 s
