@@ -23,3 +23,5 @@ OAI/NumberTheory/Transcendence/Tensor/Diagonal/SeparatorConstruction.lean loaded
 OAI/NumberTheory/Beal/SpectralBound/Inequality.lean done 115 s without tree 0 []
 OAI/NumberTheory/Transcendence/Tensor/Diagonal/SeparatorConstruction.lean done 72 s without tree 0 []
 OAI/NumberTheory/Transcendence/Tensor/WireGeometry/Crossing.lean loaded 59 s 17 errors 0
+OAI/NumberTheory/Beal/WindowProtocol/Main.lean loaded 43 s 56 errors 0
+OAI/M149.lean loaded 45 s 12 errors 0
