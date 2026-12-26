@@ -23,3 +23,12 @@ Traceback (most recent call last):
     assert self.info and self.info["op"] == "loaded", self.info
            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 AssertionError: None
+Traceback (most recent call last):
+  File "/mnt/w/cmd/tinfo2.py", line 84, in <module>
+    w = golf.Worker(rel, threads=4, path=os.path.abspath(src)); L = [c for c in w.cmds if c['proofs'] and not c['errs']]
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/w/cmd/golf.py", line 102, in __init__
+    assert self.info and self.info["op"] == "loaded", self.info
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: None
+OAI/M205.lean theorems 62 read 47 failed [{'i': 84, 'fail': "header ['p', 'ι', 'K', 'κ', 'u', 'inst', 'v', 's', 'v₁', 'L', 'P', 'b'] ['p'] Jets.ample_neBot"}] 164 s
