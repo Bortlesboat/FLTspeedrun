@@ -78,3 +78,5 @@ FLT.lean memory 2.7 free 12.4 hung 0 at 398s
 FLT.lean memory 3.0 free 12.0 hung 0 at 518s
 FLT.lean memory 5.2 free 9.7 hung 0 at 638s
 FLT.lean memory 2.7 free 12.2 hung 0 at 758s
+FLT.lean searched 2 of 2 commands: 2488 -> 2384 (104) in 861s gain {'pattern let': 34, 'this': 2, 'bullet': 6, 'fold typed': 39, 'pattern obtain': 2, 'pattern rintro': 4, 'pattern intro': 4, 'join': 1, 'have small': 8, 'fold plain': 4} undone {}
+    {'local': 191, 'local ms': 319372, 'try unused have': 40, 'try pattern let': 71, 'hit pattern let': 11, 'try fold typed': 46, 'try this': 2, 'hit this': 2, 'try bullet': 8, 'hit bullet': 6, 'hit fold typed': 4, 'full': 27, 'full ms': 888501, 'try pattern obtain': 6, 'hit pattern obtain': 1, 'try pattern rintro': 2, 'hit pattern rintro': 1, 'try join': 11, 'try have small': 6, 'try pattern intro': 2, 'hit pattern intro': 1, 'hit join': 1, 'hit have small': 2, 'try fold plain': 2, 'hit fold plain': 1}
