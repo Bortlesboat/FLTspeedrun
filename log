@@ -3,3 +3,162 @@ real	0m3.160s
 user	0m2.557s
 sys	0m0.843s
 == OAI.M264.lean
+OAI.M264.lean:1564:8: error: could not synthesize default value for parameter 'h' using tactics
+OAI.M264.lean:1564:8: error: unsolved goals
+case left.h
+D₁ : ℕ
+ι : Type
+inst✝² : Field ι
+inst✝¹ : NumberField ι
+g : OAI.NumberTheory.Beal.Rate
+inst✝ : Profiles
+C : WindowPrice.System ι
+sat : ∀ («L» : «C».v₀.ScaledModel 0), «L».testPrice.SameTaps «C».C → «L».series.Saturated
+P : Nat.Setup ι D₁
+ε : ℝ
+hs : «P».Static g ε
+ha : «P».angle.η = g.r (-1000000000)
+q_lo✝ : g.n 10000000 ≤ «P».q
+q_hi✝ : «P».q ≤ g.n 100000000
+m_le✝ : ∀ (i : «P».L.ι), «P».L.m i ≤ g.n 1
+degree✝ : ↑(Module.finrank ℚ ι) ≤ g.r 1
+log_le✝ : log ↑D₁ ≤ g.r 1
+width_zero✝ : («P».leaf 0).width ≤ g.r 10
+shaped✝ : ∀ (n : ℕ), («P».leaf n).Shaped ε
+tame✝ : ∀ (n : ℕ), «P».stage.Tame («P».leaf n) (g.r 10)
+t w : ℝ
+hw : 2 * ↑(Module.finrank ℚ ι) * «w» ≤ g.r 600000
+⊢ 0 ≤ 2 * ↑(Module.finrank ℚ ι) * «w»
+OAI.M264.lean:1581:25: error: could not synthesize default value for parameter 'h'' using tactics
+OAI.M264.lean:1581:25: error: Expected type must not contain metavariables
+  ?m.447 ≤ 9000000
+OAI.M264.lean:1555:79: error: unsolved goals
+case this
+D₁ : ℕ
+ι : Type
+inst✝⁴ : Field ι
+inst✝³ : NumberField ι
+g : OAI.NumberTheory.Beal.Rate
+inst✝² : Profiles
+C : WindowPrice.System ι
+sat : ∀ («L» : «C».v₀.ScaledModel 0), «L».testPrice.SameTaps «C».C → «L».series.Saturated
+P : Nat.Setup ι D₁
+ε : ℝ
+hs : «P».Static g ε
+ha : «P».angle.η = g.r (-1000000000)
+q_lo✝ : g.n 10000000 ≤ «P».q
+q_hi✝ : «P».q ≤ g.n 100000000
+m_le✝ : ∀ (i : «P».L.ι), «P».L.m i ≤ g.n 1
+degree✝ : ↑(Module.finrank ℚ ι) ≤ g.r 1
+log_le✝ : log ↑D₁ ≤ g.r 1
+width_zero✝ : («P».leaf 0).width ≤ g.r 10
+shaped✝ : ∀ (n : ℕ), («P».leaf n).Shaped ε
+tame✝ : ∀ (n : ℕ), «P».stage.Tame («P».leaf n) (g.r 10)
+aux :
+  ∀ (t «w» : ℝ),
+    2 * ↑(Module.finrank ℚ ι) * «w» ≤ g.r 600000 →
+      t * 2 * ↑(Module.finrank ℚ ι) * «w» - g.r (-10000) ≤ 2 * ↑(Module.finrank ℚ ι) * «w» * (t - g.ρ)
+H : ℝ
+hH : g.r 4500000 ^ 2 ≤ g.r ?m.447
+hh : H ≤ g.r 500000
+n : ℕ
+F : Type
+inst✝¹ : Finite «F»
+inst✝ : Nonempty «F»
+u : ℝ
+lo : g.r 9000000 ≤ «u»
+hi : «u» ≤ g.r 200000000
+this : 0 < «u»
+⊢ g.r 4500000 ≤ √«u»
+
+D₁ : ℕ
+ι : Type
+inst✝⁴ : Field ι
+inst✝³ : NumberField ι
+g : OAI.NumberTheory.Beal.Rate
+inst✝² : Profiles
+C : WindowPrice.System ι
+sat : ∀ («L» : «C».v₀.ScaledModel 0), «L».testPrice.SameTaps «C».C → «L».series.Saturated
+P : Nat.Setup ι D₁
+ε : ℝ
+hs : «P».Static g ε
+ha : «P».angle.η = g.r (-1000000000)
+q_lo✝ : g.n 10000000 ≤ «P».q
+q_hi✝ : «P».q ≤ g.n 100000000
+m_le✝ : ∀ (i : «P».L.ι), «P».L.m i ≤ g.n 1
+degree✝ : ↑(Module.finrank ℚ ι) ≤ g.r 1
+log_le✝ : log ↑D₁ ≤ g.r 1
+width_zero✝ : («P».leaf 0).width ≤ g.r 10
+shaped✝ : ∀ (n : ℕ), («P».leaf n).Shaped ε
+tame✝ : ∀ (n : ℕ), «P».stage.Tame («P».leaf n) (g.r 10)
+aux :
+  ∀ (t «w» : ℝ),
+    2 * ↑(Module.finrank ℚ ι) * «w» ≤ g.r 600000 →
+      t * 2 * ↑(Module.finrank ℚ ι) * «w» - g.r (-10000) ≤ 2 * ↑(Module.finrank ℚ ι) * «w» * (t - g.ρ)
+H : ℝ
+hH : g.r 4500000 ^ 2 ≤ g.r ?m.447
+hh : H ≤ g.r 500000
+n : ℕ
+F : Type
+inst✝¹ : Finite «F»
+inst✝ : Nonempty «F»
+u : ℝ
+lo : g.r 9000000 ≤ «u»
+hi : «u» ≤ g.r 200000000
+this✝ : 0 < «u»
+this : g.r 4500000 ≤ √«u»
+⊢ H * (22 * «P».angle.η + 4 * «P».angle.η * «u» + 2 / √«u») ≤ g.r (-2000000)
+
+case mk
+D₁ : ℕ
+ι : Type
+inst✝² : Field ι
+inst✝¹ : NumberField ι
+g : OAI.NumberTheory.Beal.Rate
+inst✝ : Profiles
+C : WindowPrice.System ι
+sat : ∀ («L» : «C».v₀.ScaledModel 0), «L».testPrice.SameTaps «C».C → «L».series.Saturated
+P : Nat.Setup ι D₁
+ε : ℝ
+hs : «P».Static g ε
+ha : «P».angle.η = g.r (-1000000000)
+q_lo✝ : g.n 10000000 ≤ «P».q
+q_hi✝ : «P».q ≤ g.n 100000000
+m_le✝ : ∀ (i : «P».L.ι), «P».L.m i ≤ g.n 1
+degree✝ : ↑(Module.finrank ℚ ι) ≤ g.r 1
+log_le✝ : log ↑D₁ ≤ g.r 1
+width_zero✝ : («P».leaf 0).width ≤ g.r 10
+shaped✝ : ∀ (n : ℕ), («P».leaf n).Shaped ε
+tame✝ : ∀ (n : ℕ), «P».stage.Tame («P».leaf n) (g.r 10)
+aux :
+  ∀ (t «w» : ℝ),
+    2 * ↑(Module.finrank ℚ ι) * «w» ≤ g.r 600000 →
+      t * 2 * ↑(Module.finrank ℚ ι) * «w» - g.r (-10000) ≤ 2 * ↑(Module.finrank ℚ ι) * «w» * (t - g.ρ)
+gain :
+  ∀ {H : ℝ},
+    g.r 4500000 ^ 2 ≤ g.r ?m.447 →
+      H ≤ g.r 500000 →
+        ∀ {n : ℕ},
+          g.r 9000000 ≤ 2 * ↑n →
+            2 * ↑n ≤ g.r 200000000 →
+              ∀ («F» : Type) [Finite «F»] [Nonempty «F»],
+                «P».angle.ω * log ↑(Nat.card «F») * (2 * ↑n * (H - g.ρ)) ≤ «P».angle.widthGain n H (log ↑(Nat.card «F»))
+⊢ «P».family.Good (fun {«X»} [Finite «X»] [Nonempty «X»] {A} => «C».C.cost) g D₁ ε
+OAI.M264.lean:1708:44: error: invalid binder name `g.r_pos`, it must be atomic
+OAI.M264.lean:1708:52: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  OfNat (Filter ?m.308) 1000000000
+numerals are polymorphic in Lean, but the numeral `1000000000` cannot be used in a context where the expected type is
+  Filter ?m.308
+due to the absence of the instance above
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+OAI.M264.lean:1708:8: error: Invalid `⟨...⟩` notation: The expected type
+  ?m.307 ≤ 1 / 10 → ∃ g, g.η = ?m.307
+is not an inductive type
+
+Note: This notation can only be used when the expected type is an inductive type with a single constructor
+OAI.M264.lean:1709:4: error: No goals to be solved
+
+real	0m44.307s
+user	0m54.331s
+sys	0m1.080s
