@@ -28,11 +28,14 @@ jobs:
           python3 -I judge/check_source.py --repo . --metadata submissions/Bortlesboat.json --proof-dir proof-tokens
           python3 -I judge/flttokens.py check --dir proof-tokens
           python3 -I judge/flttokens.py count --dir proof-tokens
-      - name: Runner, base and exporter
+      - name: Runner
         run: |
           cd "$RUNNER_TEMP/sub"
           .github/scripts/prepare_host.sh --free-disk 24 --sandbox --toolchain "$(python3 -I judge/cfg.py build.toolchain)"
           python3 -I judge/sandbox.py --self-test
+      - name: Base and exporter
+        run: |
+          cd "$RUNNER_TEMP/sub"
           judge/setup_base.sh "$RUNNER_TEMP/base"; judge/build_lean4export.sh; judge/fetch_base_table.sh "$RUNNER_TEMP/base.table"
       - name: Build and export in the sandbox
         run: |
@@ -47,9 +50,10 @@ jobs:
           cd "$RUNNER_TEMP/sub"
           python3 -I judge/fltscore.py score "$RUNNER_TEMP/out/export.ndjson" --base-table "$RUNNER_TEMP/base.table" --json "$RUNNER_TEMP/score.json"
           cat "$RUNNER_TEMP/score.json" | head -60
+      - name: Runner for the kernels
+        run: cd "$RUNNER_TEMP/sub" && .github/scripts/prepare_host.sh --free-disk 8 --toolchain "$(python3 -I judge/cfg.py judging.toolchain)"
       - name: Both kernels
         run: |
           cd "$RUNNER_TEMP/sub"
-          .github/scripts/prepare_host.sh --free-disk 8 --toolchain "$(python3 -I judge/cfg.py judging.toolchain)"
           time judge/run_kernels.sh --export "$RUNNER_TEMP/out/export.ndjson" --out "$RUNNER_TEMP/verification" --keep-going
           ls -la "$RUNNER_TEMP/verification"; head -c 3000 "$RUNNER_TEMP/verification"/*.json
