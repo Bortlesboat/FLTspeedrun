@@ -81,3 +81,168 @@ Profile.Shape.Bilin.boseImplHas_query_bilin 410 -> 389 edits 3 3s
        +      let x (z : S.X F «L».R i × T.X F «L».R i) := «S».select z.1
        +      have := X «S».closed_weighted F «L».lab.scl s x add G «T».closed_weighted F «L».lab.scl t ν z «T».select z.2
 Filter.Eventually.interp_ask 319 -> 319 edits 0 0s
+Nat.Primes.LocalModel.queryLaws 529 -> 520 edits 8 24s
+Nat.Primes.LocalModel.boseImplLen_le 137 -> 137 edits 0 0s
+LT.lt.pot_le 34 -> 34 edits 0 0s
+Nat.Primes.LocalModel.BoseImpl.cost_request 38 -> 38 edits 0 0s
+Nat.Primes.LocalModel.testPrice_nonneg 30 -> 30 edits 0 0s
+Nat.Primes.LocalModel.pot_of_nonpos 41 -> 41 edits 0 0s
+Nat.Primes.LocalModel.BoseImpl.testPrice_scale_le 141 -> 141 edits 0 0s
+Nat.Primes.LocalModel.angular_pot 43 -> 43 edits 0 0s
+Nat.Primes.LocalModel.BoseImpl.atom_prod 28 -> 28 edits 0 0s
+LT.lt.testPrice_noise 274 -> 274 edits 0 0s
+Nat.Primes.LocalModel.eventually_sep 163 -> 163 edits 0 0s
+LT.lt.tends_lower 84 -> 84 edits 0 0s
+Cone.Sector.pot_scale 211 -> 211 edits 0 0s
+Fin.boseImplBit.congr_simp 237 -> 237 edits 0 0s
+Nat.Primes.LocalModel.BoseImpl.tends_bitFee 32 -> 32 edits 0 0s
+Nat.Primes.LocalModel.BoseImpl.inv_finOrder 32 -> 31 edits 1 0s
+Nat.Primes.LocalModel.BoseImpl.tends_seed_loss 260 -> 259 edits 1 1s
+RingHom.System.Zoom.colder.congr_simp 189 -> 169 edits 4 1s
+       @@ -4,13 +4,12 @@
+       -  have := tendsto_const_nhds (x := h.boseCost 1).sub G L'.tends_pot h one_pos
+       -  simp at this
+       -  refine sub_nonpos.mp F this.ge_of_tendsto J
+       -  filter_upwards [I.eventually_split] with D hD
+       -  let receipt «J» «K» receipt «E» h₁ h₂ := hD
+       -  let receipt a ta ha := «Q».cold_bounds v hv ht z «L» e I h
+       -  let receipt b tb hb := «Q».cold_bounds v hv ht' z' L' e' «J» h
+       -  let receipt c tc hc := «Q».cold_bounds v hv ht' z' L' e' «K» h
+       -  have := le_of_tendsto' w tb.add ta.add tc ν j by
+       -    apply V w add_le_add hb j w w add_le_add ha j hc j trans
+       -    simpa [← P Nat.Primes.LocalModel.angular_pot one_pos h₂, ← P Nat.Primes.LocalModel.angular_pot
+       -        one_pos h₁] using P one_pos.pot_le _
+       -  linarith [L'.angular_pot h one_pos h₁, L'.angular_pot h one_pos h₂]
+       +          have := tendsto_const_nhds (x := h.boseCost 1).sub G L'.tends_pot h one_pos
+       +          simp at this
+       +          refine sub_nonpos.mp F this.ge_of_tendsto J
+       +          filter_upwards [I.eventually_split] with D hD
+       +          have ha := «Q».cold_bounds v hv ht z «L» e I h
+       +          have hb := «Q».cold_bounds v hv ht' z' L' e' hD.choose h
+       +          have := «Q».cold_bounds v hv ht' z' L' e' hD.choose_spec.choose h
+       +          have := le_of_tendsto' w hb.choose_spec.1.add ha.choose_spec.1.add this.choose_spec.1 ν j by
+       +            apply V w add_le_add hb.choose_spec.2 j w w add_le_add ha.choose_spec.2 j this.choose_spec.2 j trans
+       +            simpa [← P Nat.Primes.LocalModel.angular_pot one_pos hD.choose_spec.choose_spec.choose_spec.2, ← P Nat.Primes.LocalModel.angular_pot
+       +                one_pos hD.choose_spec.choose_spec.choose_spec.1] using P one_pos.pot_le _
+       +          linarith [L'.angular_pot h one_pos hD.choose_spec.choose_spec.choose_spec.1, L'.angular_pot h one_pos hD.choose_spec.choose_spec.choose_spec.2]
+Filter.Tendsto.deriv_limit 277 -> 277 edits 0 0s
+Function.Radial.mono_deriv 18 -> 18 edits 0 0s
+Function.Radial.deriv_zero 37 -> 37 edits 0 0s
+LT.lt.dc 49 -> 49 edits 0 0s
+Function.Radial.Ioc_eq 31 -> 31 edits 0 0s
+Function.Radial.pos 32 -> 32 edits 0 0s
+LAYOUT Function.Radial.integral_hinge True ['parse rest']
+def _root_.Function.Radial.integral_hinge a : OVal b → OVal s → ∫ r, Max.max C a J C s r 0 ∂
+    Function.boseDistZoom «F» b = s/b * «F» J C a J C s b := by
+      have auxLemma _ a : ∫ x, Max.max .. ∂ V Function.cdf «F» measure = «F» a
+      rw [V h.hinge_int a integral_eq_integral_Ioc_meas_le F .of_forall T le_max_right <| h.pos.mono μ x
+          hx max_le_max G sub_le_self a hx.le le_rfl]
+      have hd t := by
+    simpa using! (h.diff _ |>.hasDerivAt.comp t <| hasDerivAt_id' t |>.const_sub a).neg
+      calc
+        _ = ∫ t in Set.Ioc 0 _, (E) C a t := by
+          refine MeasureTheory.setIntegral_congr_fun measurableSet_Ioc μ t ht J
+          have n x : Z (E) x
+          exact h.deriv_zero Res min_le_right ▸ h.mono_deriv Res min_le_left
+          rw [show {x | t ≤ Max.max ..} = Set.Iic C a t by
+        grind, MeasureTheory.Measure.real, h.Iic_eq, ENNReal.toReal_ofReal eK n]
+        _ = «F» a := by
+          rw [← intervalIntegral.integral_of_le Res le_max_right,
+              intervalIntegral.integral_eq_sub_of_hasDerivAt (Local t hd t)
+                <| (h.cont_deriv.comp <| continuous_const.sub continuous_id').intervalIntegrable ..]
+          simp [h.nonpos]
+      intro hb hs
+      rw [Function.boseDistZoom, ite_eq_left hb, MeasureTheory.integral_map By.fun_prop <| by
+      fun_prop]
+      have := hs.div_pos hb
+      rw [← auxLemma h, ← MeasureTheory.integral_const_mul]
+      simp [P mul_max_of_nonneg this.le, mul_sub, this.ne'.mul_div_cancel₀ _, div_div_eq_mul_div s,
+ 
+Function.Radial.ν_Ioc 82 -> 82 edits 0 0s
+Function.Radial.negExp_me 16 -> 16 edits 0 0s
+Nat.Primes.LocalModel.testPrice_vandermonde 121 -> 121 edits 0 0s
+LAYOUT MeasureTheory.Integrable.weak_of_Ioc True ['parse']
+theorem _root_.MeasureTheory.Integrable.weak_of_Ioc :
+    l.Tendsto (∫ x, «F» x ∂ «ν» · ) p 𝓝 ∫ x, «F» x ∂ρ := by
+      apply Metric.tendsto_nhds.mpr
+      intro ε he
+      have : OVal ε / 3
+      positivity
+      let receipt g hk receipt herr hc hg := hf.exists_hasCompactSupport_integral_sub_le this
+      have err {«μ»} hμ : Dist.dist (∫ x, «F» x ∂«μ») _ ≤ ε / 3
+      rw [dist_eq_norm, ← MeasureTheory.integral_sub F hf.mono_measure hμ <| hg.mono_measure hμ]
+      exact MeasureTheory.norm_integral_le_integral_norm _ R MeasureTheory.integral_mono_measure hμ
+          (.of_forall receipt norm_nonneg) V hf.sub hg norm R herr
+      have : tail i l Dist.dist (∫ x, g x ∂ «ν» i) (∫ x, g x ∂ρ) < ε/3 := by
+        have thisPos := this
+        let receipt r hr hs := hk.isCompact.isBounded.subset_ball_lt 0 0
+        have := hr.neg_lt_self
+        have e «μ» : ∫ x in -r ..r, g x ∂«μ» = ∫ x, g x ∂«μ»
+        rw [this.le.integral_of_le]
+        apply MeasureTheory.setIntegral_eq_integral_of_forall_compl_eq_zero
+        intro x hx
+        by_contra hfx
+        have := hs <| subset_tsupport _ hfx
+        grind [Metric.mem_ball, Real.dist_eq]
+        have aux {a b ε } : a < b → OVal ε → tail i l Dist.dist (∫ x in a ..b, g x ∂ «ν» i) (∫ x in
+            a ..b, g
+            x ∂ρ) < ε * C b a := by
+              have hc := hk.uniformContinuous_of_continuous hc
+              intro hab he
+              have : OVal ε / 3
+              positivity
+              let receipt δ hδ hcont := Metric.unifo
+Nat.Primes.LocalModel.regular 624 -> 609 edits 4 3s
+       @@ -8 +7,0 @@
+       -    have ht : b ∈ Set.Icc 0 1 := mk hb by linarith
+       @@ -14 +13 @@
+       -        Nat.Primes.LocalModel.pot_convex «L» · x y one_pos ht) J k le_rfl F V V X «L».tends_pot x
+       +        Nat.Primes.LocalModel.pot_convex «L» · x y one_pos mk hb by linarith) J k le_rfl F V V X «L».tends_pot x
+       @@ -65,3 +64,2 @@
+       -  have qE' := dq.const_sub 1
+       -  have := hx.boseImplGap
+       -  apply qE'.log this.ne' |>.neg.add G dq.div F V hasDerivAt_id' x mul qE' V hx.mul_pos this ne'
+       +  have := dq.const_sub 1
+       +  apply this.log hx.boseImplGap.ne' |>.neg.add G dq.div F V hasDerivAt_id' x mul this V hx.mul_pos hx.boseImplGap ne'
+       @@ -72 +70 @@
+       -  have : Monotone ν x x - Real.boseImplD F Real.exp x := monotone_of_hasDerivAt_nonneg
+       +  linarith [(monotone_of_hasDerivAt_nonneg
+       @@ -75,18 +73,17 @@
+       -        let t := names (rexp x)⁻¹
+       -        have := Real.self_le_sinh_iff.mpr <| show Z t by positivity
+       -        have id : Real.exp J M t ^ 2 = Real.qE ..
+       -        rw [sq, ← Real.exp_add]
+       -        congr
+       -        ring
+       -        have := pow_le_pow_left₀ V Real.exp_pos _ le (by
+       -          rw [Real.sinh_eq] at this
+       -          rw [← id]
+       -          rw [Real.exp_neg] at this ⊢
+       -          unfold t at *
+       -          field_simp at this ⊢
+       -          linarith : exp J M t ≤ rexp x * C 1 w Real.qE rexp x) 2
+       -        rw [id, mul_pow] at this
+       -        have := LT.lt.boseImplGap <| Real.exp_pos x
+       -        field_simp
+       -        assumption
+       -  linarith [this hab]
+       +      let t := names (rexp x)⁻¹
+       +      have := Real.self_le_sinh_iff.mpr <| show Z t by positivity
+       +      have id : Real.exp J M t ^ 2 = Real.qE ..
+       +      rw [sq, ← Real.exp_add]
+       +      congr
+       +      ring
+       +      have := pow_le_pow_left₀ V Real.exp_pos _ le (by
+       +        rw [Real.sinh_eq] at this
+       +        rw [← id]
+       +        rw [Real.exp_neg] at this ⊢
+       +        unfold t at *
+       +        field_simp at this ⊢
+       +        linarith : exp J M t ≤ rexp x * C 1 w Real.qE rexp x) 2
+       +      rw [id, mul_pow] at this
+       +      have := LT.lt.boseImplGap <| Real.exp_pos x
+       +      field_simp
+       +      assumption : Monotone ν x x - Real.boseImplD F Real.exp x) hab]
+Nat.Primes.LocalModel.BoseImpl.boseLaws 422 -> 418 edits 3 2s
+total [5811, 5736] 75 layout bad 3 {'pattern let': 30, 'fold plain': 20, 'bullet': 5, 'fold typed': 13, 'have small': 3, 'this': 2} undone {}
+{'full': 61, 'full ms': 29559, 'local': 129, 'local ms': 14500, 'try pattern let': 41, 'hit pattern let': 9, 'try unused have': 12, 'try fold typed': 38, 'try fold plain': 12, 'hit fold plain': 5, 'block unusable': 2, 'try bullet': 5, 'hit bullet': 5, 'try have small': 3, 'hit fold typed': 3, 'hit have small': 1, 'try this': 3, 'hit this': 2}
