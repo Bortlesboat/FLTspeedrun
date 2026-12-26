@@ -47,3 +47,7 @@ OAI/NumberTheory/Transcendence/Tensor/WireGeometry/Crossing.lean memory 4.2 free
 OAI/NumberTheory/Transcendence/Tensor/WireGeometry/Crossing.lean memory 4.2 free 10.5 hung 0 at 2199s
 OAI/NumberTheory/Transcendence/Tensor/WireGeometry/Crossing.lean memory 4.2 free 10.6 hung 0 at 2319s
 OAI/NumberTheory/Transcendence/Tensor/WireGeometry/Crossing.lean memory 4.2 free 10.5 hung 0 at 2439s
+OAI/NumberTheory/Transcendence/Tensor/WireGeometry/Crossing.lean 10/10 commands 4585 -> 4583 (2) 2499s {'header': 2}
+OAI/NumberTheory/Transcendence/Tensor/WireGeometry/Crossing.lean searched 10 of 10 commands: 4585 -> 4583 (2) in 2499s gain {'header': 2} undone {'span': 6, 'close simp_all': 1, 'hint simpa': 1, 'close tauto': 1, 'hint simp': 1, 'hint exact': 1, 'close grind': 1}
+    {'full': 2288, 'full ms': 740934, 'span ok': 179, 'span': 30169, 's header': 39, 'local': 42488, 'local ms': 4180355, 'search': 288, 'search ms': 458026, 's closers': 1001, 's spans': 458, 'tclose': 2607, 'tclose ms': 439928, 's proofs': 182, 's drop': 116, 'span full no': 63, 'search hit': 1, 'item unusable': 11, 'proof hit': 4, 'time': 1, 'undone': 12}
+OAI/NumberTheory/Transcendence/Tensor/WireGeometry/Crossing.lean part 0 of 1 finished

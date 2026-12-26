@@ -1,0 +1,1 @@
+{"9": {"names": ["WireGeometry.Cut.ctorIdx", "WireGeometry.Cut.noConfusionType", "WireGeometry.Cut.mk"], "old": "structure _root_.WireGeometry.Cut («K» «X» Y «R» : Type) where\n  (left right : «X» → Y → «R» → «K»)", "new": "structure _root_.WireGeometry.Cut «K» «X» Y «R» : Type where\n  (left right : «X» → Y → «R» → «K»)"}}
