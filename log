@@ -23,3 +23,5 @@ OAI/NumberTheory/Beal/Degree/ExposedDeterminant.lean loaded 14 s 20 commands, er
 lemmas in sight 273 switchable 273 commands 2 14s []
 OAI/NumberTheory/Beal/Degree/ExposedDeterminant.lean SD done 2 of 2 needs 2 with a stand-in 0 {'tests': 40} 173s
 OAI/NumberTheory/Beal/Angle/Small.lean loaded 11 s 3 commands, errors 0
+lemmas in sight 269 switchable 269 commands 1 12s []
+OAI/NumberTheory/Beal/Angle/Small.lean SD done 1 of 1 needs 0 with a stand-in 0 {'tests': 1} 17s
