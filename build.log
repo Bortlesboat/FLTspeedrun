@@ -2446,3 +2446,8 @@ Hint: Omit it from the simp argument list.
   [apply] simp_all [Cone.Env.Mux.Schedule.Run.codes_zero]
 
 Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [8978/8991] Built OAI.NumberTheory.Beal.Degree.ExposedDeterminant (30s)
+warning: OAI/NumberTheory/Beal/Degree/ExposedDeterminant.lean:29:0: Definition `Nat.Primes.Trial.pos` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/NumberTheory/Beal/Degree/ExposedDeterminant.lean:191:31: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
