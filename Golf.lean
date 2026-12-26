@@ -512,6 +512,48 @@ partial def load (path : String) (mod : Name) : IO FileState := do
     ps := ps'
   return { input, cmds }
 
+/-- The section variables in scope at a command (name, bracket, the variables that the type mentions) and,
+for each constant that the command declares, which of them became arguments and the arguments after them. -/
+def ctxJson (i : Nat) (c : Cmd) : IO Json := do
+  let ctx : Command.Context := { fileName := "ctx", fileMap := default, snap? := none, cancelTk? := none }
+  let bi (b : BinderInfo) : Nat := match b with
+    | .default => 0 | .implicit => 1 | .strictImplicit => 2 | .instImplicit => 3
+  let act : Command.CommandElabM Json := Command.runTermElabM fun vars => do
+    let mut vs := #[]
+    for v in vars do
+      let d ← v.fvarId!.getDecl
+      let ty ← instantiateMVars d.type
+      let fv := (collectFVars {} ty).fvarSet
+      let deps := (List.range vars.size).filter fun j => fv.contains vars[j]!.fvarId!
+      vs := vs.push <| Json.arr #[d.userName.eraseMacroScopes.toString, bi d.binderInfo, toJson deps, d.isLet]
+    let mut cs := #[]
+    for k in c.consts do
+      let env := c.after.env
+      let some k := env.find? k.name | continue
+      let mut ty := k.type
+      let mut inc := #[]
+      for h : j in [0:vars.size] do
+        let v := vars[j]
+        let d ← v.fvarId!.getDecl
+        if let .forallE n t b _ := ty then
+          -- universe names may differ, so compare the shapes with the levels erased
+          let er (e : Expr) := (e.replaceLevel fun l => if l.isParam || l.isMVar then some (.param `u) else none)
+          if n.eraseMacroScopes == d.userName.eraseMacroScopes && er t == er (← instantiateMVars d.type) then
+            inc := inc.push j
+            ty := b.instantiate1 v
+      let mut rest := #[]
+      let mut t := ty
+      repeat
+        match t with
+        | .forallE n _ b x => rest := rest.push (Json.arr #[n.eraseMacroScopes.toString, bi x]); t := b
+        | _ => break
+      cs := cs.push <| Json.mkObj [("name", k.name.toString), ("inc", toJson inc), ("rest", Json.arr rest)]
+    return Json.mkObj [("vars", Json.arr vs), ("consts", Json.arr cs)]
+  let r ← ((act ctx).run { c.before with messages := {} }).toBaseIO
+  match r with
+  | .ok (j, _) => return (j.setObjVal! "i" i).setObjVal! "op" "ctx"
+  | .error _ => return Json.mkObj [("op", "ctx"), ("i", i), ("vars", Json.null)]
+
 def cmdJson (i : Nat) (c : Cmd) : Json := Json.mkObj [
   ("i", i), ("start", c.start.byteIdx), ("stop", c.stop.byteIdx), ("ms", c.ms), ("hb", c.hb),
   ("kind", c.stx.getKind.toString), ("errs", toJson c.errs),
@@ -556,6 +598,10 @@ unsafe def main (args : List String) : IO Unit := do
     | "quit" => break
     | "cmds" =>
       for h : i in [0:f.cmds.size] do say (cmdJson i f.cmds[i])
+      say <| Json.mkObj [("op", "end")]
+    | "ctx" =>
+      for h : i in [0:f.cmds.size] do
+        if f.cmds[i].consts.size > 0 then say (← ctxJson i f.cmds[i])
       say <| Json.mkObj [("op", "end")]
     | "tree" =>
       let some c := f.cmds[nat "i"]? | continue
