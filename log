@@ -46,3 +46,4 @@ OAI/M93.lean memory 5.0 free 8.5 hung 0 at 2400s
 OAI/M93.lean memory 5.0 free 8.6 hung 0 at 2520s
 OAI/M93.lean 10/163 commands 1713 -> 1699 (14) 701s {'span': 1, 'hint simpa': 6, 'proof': 3, 'close grind': 4, 'close abel': 2, 'header': 5}
 OAI/M93.lean memory 5.0 free 8.5 hung 0 at 2640s
+OAI/M93.lean memory 5.0 free 8.6 hung 0 at 2760s
