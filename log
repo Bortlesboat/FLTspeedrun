@@ -53,3 +53,4 @@ OAI/M96.lean searched 229 of 229 commands: 9043 -> 8775 (268) in 3014s gain {'he
 OAI/M96.lean part 0 of 1 finished
 OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Arch.lean: loaded in 38s, 799 commands, errors 0
 OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Arch.lean memory 2.8 free 12.3 hung 0 at 42s
+OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Arch.lean memory 4.8 free 8.7 hung 0 at 162s
