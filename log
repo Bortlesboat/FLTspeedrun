@@ -7,3 +7,6 @@ HIT 190 -> 3 70ms Cone.Costs.free_low :: apply Exists.choose ;   tauto <= let :=
 OAI/M86.lean memory 2.3 free 12.7 hung 0 at 289s
 OAI/M86.lean 10/75 commands 1508 -> 1508 (0) 364s {}
 HIT 55 -> 1 10ms TensorPrice.Price.scale :: tauto <= intro h use (c * «p» ·) constructor simp exact k h.mul_nonneg eK p.nonneg intro x y hx hy rw [p.mul hx hy, mul_add] exact ν g V p.res g mul_le_mul_of_nonneg_lef
+OAI/M86.lean memory 2.3 free 12.7 hung 0 at 409s
+OAI/M86.lean 20/75 commands 2469 -> 2469 (0) 431s {}
+HIT 16 -> 1 4ms Function.rawLabel.congr_simp :: simp_all <= simp [TensorPrice.Price.width] exact congrArg names r «p» TensorPrice.Raw.obj <| by simp [Function.layoutShared]
