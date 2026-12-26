@@ -30,3 +30,9 @@ OAI/NumberTheory/Transcendence/Tensor/WireGeometry/Crossing.lean done 110 s with
 OAI/M151.lean loaded 18 s 135 errors 0
 OAI/M149.lean done 85 s without tree 0 []
 OAI/M151.lean done 24 s without tree 0 []
+OAI/NumberTheory/Beal/Mean/Refine.lean loaded 34 s 35 errors 0
+OAI/NumberTheory/Beal/PowerPrice/Zoom.lean loaded 21 s 35 errors 0
+OAI/NumberTheory/Beal/Mean/Refine.lean done 50 s without tree 0 []
+OAI/NumberTheory/Beal/PowerPrice/Zoom.lean done 31 s without tree 0 []
+OAI/NumberTheory/Beal/WindowPrice/Existence.lean loaded 34 s 30 errors 0
+OAI/NumberTheory/Beal/Profile/Saturation.lean loaded 18 s 23 errors 0
