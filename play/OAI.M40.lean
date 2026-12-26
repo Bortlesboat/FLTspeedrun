@@ -695,7 +695,6 @@ theorem _root_.OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.Loom.CutPara
     exact By.bound : G.cross _ ≤ s₁.N * s₁.B C
         OAI.NumberTheory.Transcendence.Tensor.Diagonal.peak J C M 3
         OAI.NumberTheory.Transcendence.Tensor.Diagonal.gap 2)
-  have := hd
   exact By.bound
   intro «k»
   simpa [OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.Soup.group, Multiset.filter_tab]
@@ -1254,9 +1253,7 @@ theorem _root_.OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.Bus.Small.fa
   have ch t d : X B.kit.charge t d natAbs ≤ 2^ s₁.B 1
   apply Int.ofNat_le.mp
   simpa using h.charge ..
-  have nar : V Codec.tiny B.kit.R len ≤ Max.max 4 s₁.mesoWidth := le_trans (by
-      have := tn
-      exact By.bound)
+  have nar : V Codec.tiny B.kit.R len ≤ Max.max 4 s₁.mesoWidth := le_trans By.bound
       Res
       le_max_right
   have r : B.recordCodec.Easy s₁.mesoWidth B.recordCodec.src 0 id := Codec.easyId _
@@ -1287,9 +1284,7 @@ theorem _root_.OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.Bus.Small.fa
     split
     tauto
     simp : (B.bonus B.offset ..).natAbs ≤ s₁.D+s₁.D) K trans By.bounds
-  refine ⟨h.dim, s₁.fast_headerCodec.prod nar.fast_short K mono by
-      have := tn
-      exact By.bound, by
+  refine ⟨h.dim, s₁.fast_headerCodec.prod nar.fast_short K mono By.bound, by
         have := B.recordCodec.env.easyId («w» := s₁.mesoWidth) («k» := 0)
         have ll i : Nat.Test s₁.mesoWidth B.recordCodec.env.src ΣK R ν x B.Linked _ F x.nbr
             i
@@ -1299,7 +1294,6 @@ theorem _root_.OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.Bus.Small.fa
             V V hd.fst.snd.prod hd.snd prod F this.fst.snd.prod this.snd gate_test (by
             apply le_trans _ Res le_max_right
             simp only [Codec.len_prod,Codec.len_port,Codec.len_tiny] at tn ⊢
-            have := tn
             exact By.bound) «p» K mono by simp
         apply V V (gate ν a B.Internal a.1
             a.2).and F this.fst.fst.eq hd.fst.fst or F Nat.Test.ex (ν i (gate ν a B.Bridge a.1 a.2
@@ -1369,7 +1363,7 @@ theorem _root_.CompressionImpliesPhaseA.assemblyStep [SparseGenus] [HasMeso] :
   obtain ⟨c⟩ := this.choose_spec s hs _ (k Nat.mul_pos s.L_pos s.n_pos R Nat.le_add_left ..) k
       hs₁.mono
       (by
-          have := s.arity_bound
+          have := s.header_len
           exact By.bound) <| By.bound
   have h := (.«mk» c.dim V c.tiny _ records V c.tiny _ charge c.slope c.limit : c.bus.Small).fast
   have hr := c.bus.regular c.bus.correct
@@ -1427,9 +1421,8 @@ theorem _root_.CompressionImpliesPhaseA.assemblyStep [SparseGenus] [HasMeso] :
     exact h.dim.trans Nat.lt_two_pow_self.le
     apply V V Codec.fast_bool.prod F V Codec.fast_word _ prod Codec.fast_bool sum w V
         LE.le.fast_short w this.trans
-        (show s.B 1 ≤ s.mesoWidth By.bound).trans Res le_max_right sum d.prod d mono
+        (By.bound : s.B 1 ≤ s.mesoWidth).trans Res le_max_right sum d.prod d mono
     rw [Nat.card_fin]
-    have := this
     exact By.bound
     let := Fintype.ofFinite c.bus.loom.D
     apply V (Nat.Bit.ticket_easy F V h.mark.comp self.self.fst mono By.simp F V h.label.comp

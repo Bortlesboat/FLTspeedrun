@@ -41,6 +41,7 @@ theorem _root_.By.bound (h : x ≤ s.g n i ∧ s.g m j ≤ y := by
   h.1.trans <| (OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.g_mono h').trans h.2
 theorem _root_.By.bounds (h : x ≤ 2 ^ i := by
     repeat' first
+    | show _ ≤ 2 ^ 5000; decide
     | apply OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.epow
     | apply OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.emul
     | apply OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.eadd

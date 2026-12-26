@@ -20,7 +20,7 @@ def convert(f, t):
         if a < p: continue                                   # a call inside the hints of another call
         ln = t.count('\n', 0, a) + 1; gs = G.get(ln, []); K = kind(gs.pop(0)) if gs else 'By.bound'
         if len(set(map(kind, gs))) > 1: rep.append((ln, 'mixed'))
-        st = t.rfind('\n', 0, a) + 1; pre = t[st:a]; H = [h.strip() for h in H]
+        st = t.rfind('\n', 0, a) + 1; pre = t[st:a]; H = [h.strip() for h in H]; H = [h for h in H if not re.fullmatch(r"[\w«»₁₂']+", h)]
         if not pre.strip():                                  # a tactic on its own line
             new = ''.join(f'have := {h}\n{pre}' for h in H) + 'exact ' + K; q = a
         elif re.search(r'\bby\s*$', t[p:a]):

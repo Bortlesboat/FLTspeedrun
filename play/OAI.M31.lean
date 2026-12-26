@@ -722,7 +722,6 @@ theorem _root_.OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.requests_le 
   simp [OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.hostRequests, Codec.jointPairsCount]
   have := V s.fast_data 0 len_le
   unfold Codec.len at this
-  have := this
   exact By.bound
 theorem _root_.OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.hostWidth_le :
     s.dataCodec.jointPairsWidth s.testBudget s.arityGate ≤ s.L := by
@@ -815,7 +814,7 @@ def _root_.OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.allot : s₁.All
         OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.Host.seat_card]
     simp
     have := s₁.requests_le
-    exact By.bounds
+    exact By.bound
 def _root_.OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.Header.hostLetters : s.Header →
     s.hostPlan → s.CargoBlock := μ h «u» Function.extend s.allot F h.hostRaw «u» k mk F .inr
         Bool.false OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.Host.zeroAmt
@@ -888,7 +887,6 @@ theorem _root_.OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.fast_state :
   rw [OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.Host.seat_card,
       OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.Host.pow_qh, show p Q s.ch from V
       s.B_eq _ symm]
-  have := this
   have := s.sort_depth
   exact By.bound
 theorem _root_.OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.length_ok : ν s.stateCodec.len <
@@ -1152,7 +1150,6 @@ theorem _root_.OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.verifier_fas
   simp only [Nat.mul_zero,Codec.len_bool]
   have := a₁.pin_len
   rw [Codec.len_prod, Codec.len_bool, Nat.succ_le_succ_iff] at this
-  have := this
   have := a₁.cables_len.le
   have := a₁.fast_invocCodec («w» := 0).len_le
   exact By.bound

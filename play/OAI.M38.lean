@@ -545,7 +545,6 @@ theorem _root_.OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.Starter.Stag
   intro hf hc
   apply Codec.Emits.ite eK V Codec.easyId _ fst.eq_const (.dense (k Int.digitsConst _) G
       Function.const _ hf <| by
-      have := hc
       exact By.bound : P c.Emits _ k f) Codec.Emits.zero |>.mono
   all_goals try exact 0
   simp
@@ -591,7 +590,6 @@ theorem _root_.OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.Starter.Stag
       kf.mono <| By.bound, by
         have «C» := hh <| V Finite.card_range_le E.paint trans <| by
           simp
-          have := tc
           exact By.bounds
         refine V V up A.public_fast sum w V hh J sum kf.sum w V kf.prod F hh J prod V C.prod
             «C» sum w V hh J prod hh J mono J
@@ -618,7 +616,6 @@ theorem _root_.OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.Starter.Stag
             OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.Starter.Stage.unitCharge]
         apply mix d F E.C.slope d |>.2 r |>.trans
         exact By.bounds
-        have := sc
         exact By.bound : P V Codec.tiny _ Emits F b 300 E.tax)).sumElim
             (E.rowCodec.easyId.val.fst.fst.single F this E.root (by
               grind [OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.Starter.Stage.root])
@@ -722,22 +719,18 @@ theorem _root_.Recut.assemblyStep : Diagonal.CompressionImpliesPhaseB := by
             simpa
             intro a b he
             grind
-      have := hm
       exact By.bound
       have h3 : Q a X A.publicSum g a natAbs ≤ 2 ^ s.amountFuel
       rw [OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.Soup.publicSum_eq]
       have : V A.exponent g natAbs ≤ 2 ^ s.amountFuel
       apply (aux g A.exp A.data.exp_small).trans
-      have := hm
       exact By.bounds
       rintro (a | _ | _| _) <;> simp only [Sum.elim_inl, Sum.elim_inr, Int.recutExtra]
       rw [OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.Soup.charges, Pi.multiset_sum_apply,
           Multiset.map_map]
       apply (aux g _ ν r A.data.charge_emits.bound ..).trans
-      have := hm
       exact By.bounds
       simp
-      have := hm
       exact By.bounds
       simpa
       assumption
@@ -929,7 +922,7 @@ theorem _root_.Recut.assemblyStep : Diagonal.CompressionImpliesPhaseB := by
       simp
       exact By.bound) <| B'.wt_bound n
   obtain ⟨«C»⟩ := hT.choose_spec s hs «S» Recut.terminals_pos (ν n V sm n mono (by
-      have := n.isLt
+      have := n.isLt.le
       exact By.bound) <|
       By.bound)
   let «E» : OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.Starter.Stage B' := .«mk» «S» J

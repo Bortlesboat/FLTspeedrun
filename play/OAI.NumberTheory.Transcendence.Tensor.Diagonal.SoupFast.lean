@@ -2340,7 +2340,7 @@ theorem _root_.PatchImpliesCompression.assemblyStep
   have π : p.Plan m z t s e
   have hm : m ≤ s.T
   omega
-  have ht : t+50 ≤ s.T
+  have ht : t ≤ s.T
   omega
   have hK : p.K ≤ s.T
   omega
@@ -2359,9 +2359,7 @@ theorem _root_.PatchImpliesCompression.assemblyStep
   refine ⟨rfl, By.omega, J, By.grind, J, J, J, J, By.bound, J, J⟩
   rw [s.B_eq m, ← pow_add, s.B_add]
   apply Nat.pow_le_pow_right By.decide
-  apply le_trans _ <| Nat.mul_le_mul_left _ (by
-      have := hm
-      exact By.bound : u M m s.T ≤ s.B 1)
+  apply le_trans _ <| Nat.mul_le_mul_left _ (By.bound : u M m s.T ≤ s.B 1)
   exact Nat.add_le_add_right G Nat.le_mul_of_pos_left _ eK s.B_pos _
   intro r hr
   rw [Grammar.Params.buffer, Nat.patchBits, ← mul_assoc]
@@ -2371,9 +2369,8 @@ theorem _root_.PatchImpliesCompression.assemblyStep
   intro r hr
   rw [Grammar.Params.depth, Nat.paramsWidth, Grammar.Params.quota, Nat.paramsTerminals,
     mul_assoc s.N, mul_left_comm _ s.N, mul_left_comm _ s.N, s.B_eq _, s.B_eq z]
-  have := hr
   have := show p.L ≤ s.T by omega
-  have := show u t ≤ s.T by omega
+  
   have := show p.a ≤ s.T by omega
   have := show z ≤ s.T by omega
   have := Nat.sub_le s.T r
@@ -2381,12 +2378,7 @@ theorem _root_.PatchImpliesCompression.assemblyStep
   intro r d hr hd
   apply le_trans _ <| Nat.pow_le_pow_right By.decide <| hlo r
   rw [Grammar.Params.cap, Nat.paramsArea, s.B_eq m, s.B_eq _]
-  have := hm
-  have := ht
   have := show e ≤ s.T by omega
-  have := hK
-  have := hr
-  have := hd
   exact By.bounds
   intro r
   exact hw.choose_spec _ <| le_trans By.omega F hlo r K trans by
@@ -2394,8 +2386,6 @@ theorem _root_.PatchImpliesCompression.assemblyStep
     omega
   simpa using slack _ 0 By.omega le_rfl R s.B_mono By.omega
   rw [Grammar.Params.cap, s.B_eq _]
-  have := hK
-  have := ht
   exact By.bounds
   intro _ b «S» hb hs
   suffices h : ∀ r ≤ s.T, Nonempty <| p.Stage m z t s «S» r
@@ -3233,7 +3223,6 @@ theorem _root_.OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.fast_headerC
     have := s₁.pin_len
     simp at this
     apply Codec.fast_fin _ |>.prod Codec.fast_bool |>.mono
-    have := this
     exact By.bound : s₁.pinCodec.Fast «w» p s₁.B 10^8) mono
   exact By.bound
 theorem _root_.OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.fast_invocCodec :
@@ -3515,7 +3504,6 @@ theorem _root_.Separator.Fast.test {e} : «S».Info G
   apply (V V h.self.snd.fst.get 0 eq h.self.fst and <| Nat.Test.all ν i V this F rd i and <| V
     h.self.snd.fst.get i.succ eq V h.self.snd.snd.get i fst.fst).mono
   simp
-  have := time
   exact By.bound
 theorem _root_.Separator.Fast.meso : Nonempty <|
     OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.MesoScheme s₁ := by
@@ -3536,7 +3524,7 @@ theorem _root_.Separator.Fast.meso : Nonempty <|
   simp
   exact By.bound
   refine  ⟨LE.le.separatorScheme s₁.mesoNames _ _ By.bound By.bounds
-      (By.bound : 1025 ^ t *
+      (By.bounds : 1025 ^ t *
     u M F s₁.B J G 10 902 4 ≤ s₁.mesoSize), _, this.mono <| By.bound, J, J⟩
   exact Codec.easyId Res Nat.fastAlphabet |>.fst.apply _
   let src := s₁.mesoNames.fastInput t |>.env.src
