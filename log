@@ -23,3 +23,5 @@ OAI/NumberTheory/Beal/PowerPrice/Zoom.lean round 1 tokens 2505 -> 2444 (61) erro
 OAI/NumberTheory/Beal/PowerPrice/Zoom.lean OK saved 61 of 2505 after 2 rounds 63s
 OAI/NumberTheory/Beal/SpectralBound/Inequality.lean round 1 tokens 7224 -> 7218 (6) errors 0 changed 0 bad 0 lines 0 112s {'kept': 3, 'ok': 24, 'merged': 2}
 OAI/NumberTheory/Beal/SpectralBound/Inequality.lean OK saved 6 of 7224 after 2 rounds 222s
+OAI/M31.lean round 2 tokens 11318 -> 11202 (116) errors 0 changed 0 bad 0 lines 0 83s {'ok': 204, 'kept': 19, 'sections dropped': 8, 'merged': 4, 'from headers': 148, 'new variables': 5, 'lines joined': 10}
+OAI/M31.lean OK saved 116 of 11318 after 3 rounds 274s
