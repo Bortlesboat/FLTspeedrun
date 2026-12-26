@@ -1215,3 +1215,336 @@ Hint: The binding can be removed (if unused) or named `_` (if used implicitly). 
   [apply] _i
 
 Note: This linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [8950/8991] Built OAI.NumberTheory.Beal.Profile.RasterDensity (32s)
+warning: OAI/NumberTheory/Beal/Profile/RasterDensity.lean:120:0: Definition `Profile.Shape.ext` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/NumberTheory/Beal/Profile/RasterDensity.lean:159:10: Variable name `c` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _c
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: OAI/NumberTheory/Beal/Profile/RasterDensity.lean:159:12: Variable name `x` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _x
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: OAI/NumberTheory/Beal/Profile/RasterDensity.lean:159:14: Variable name `y` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _y
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: OAI/NumberTheory/Beal/Profile/RasterDensity.lean:160:10: Variable name `c` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _c
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: OAI/NumberTheory/Beal/Profile/RasterDensity.lean:160:12: Variable name `x` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _x
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: OAI/NumberTheory/Beal/Profile/RasterDensity.lean:160:14: Variable name `y` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _y
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: OAI/NumberTheory/Beal/Profile/RasterDensity.lean:289:0: Definition `Angle.omega_pos` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/NumberTheory/Beal/Profile/RasterDensity.lean:290:0: Definition `Angle.mid_le` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/NumberTheory/Beal/Profile/RasterDensity.lean:291:0: Definition `Angle.left_lt_right` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/NumberTheory/Beal/Profile/RasterDensity.lean:292:0: Definition `Angle.radii` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/NumberTheory/Beal/Profile/RasterDensity.lean:654:0: Definition `Membership.mem.approxStage_val` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/NumberTheory/Beal/Profile/RasterDensity.lean:656:0: Definition `Membership.mem.π_approxStage` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/NumberTheory/Beal/Profile/RasterDensity.lean:712:63: Variable name `i` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _i
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: OAI/NumberTheory/Beal/Profile/RasterDensity.lean:741:0: Definition `Nat.Primes.LocalModel.bose` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/NumberTheory/Beal/Profile/RasterDensity.lean:843:0: Definition `Nat.Primes.LocalModel.teich_integral'` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/NumberTheory/Beal/Profile/RasterDensity.lean:844:0: Definition `Nat.Primes.LocalModel.teich_pow'` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/NumberTheory/Beal/Profile/RasterDensity.lean:966:82: Variable name `a` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _a
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: OAI/NumberTheory/Beal/Profile/RasterDensity.lean:987:64: Variable name `x` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _x
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: OAI/NumberTheory/Beal/Profile/RasterDensity.lean:1095:0: Definition `Nat.Packet.taps_taps` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/NumberTheory/Beal/Profile/RasterDensity.lean:1279:0: Definition `MeasureTheory.Measure.integral_le` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/NumberTheory/Beal/Profile/RasterDensity.lean:1288:0: Definition `Real.Radial.cost_base` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/NumberTheory/Beal/Profile/RasterDensity.lean:1301:0: Definition `Real.Radial.cost_int` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/NumberTheory/Beal/Profile/RasterDensity.lean:1611:0: Definition `Real.Span.defect` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/NumberTheory/Beal/Profile/RasterDensity.lean:1975:2: try 'simp' instead of 'simpa'
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+warning: OAI/NumberTheory/Beal/Profile/RasterDensity.lean:2056:0: Definition `Real.Radial.local_tent` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/NumberTheory/Beal/Profile/RasterDensity.lean:2128:0: Definition `Segre.typed_output` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/NumberTheory/Beal/Profile/RasterDensity.lean:2295:0: Definition `Beal.Cut.mem_parts` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/NumberTheory/Beal/Profile/RasterDensity.lean:2393:61: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: OAI/NumberTheory/Beal/Profile/RasterDensity.lean:2393:69: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+⚠ [8951/8991] Built OAI.NumberTheory.Beal.JetBounds.BoundedProbes (11s)
+warning: OAI/NumberTheory/Beal/JetBounds/BoundedProbes.lean:194:24: Variable name `j` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _j
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: OAI/NumberTheory/Beal/JetBounds/BoundedProbes.lean:234:0: Definition `Ultrafilter.Series.BProbe.eq_semantic` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/NumberTheory/Beal/JetBounds/BoundedProbes.lean:246:74: Variable name `i` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _i
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: OAI/NumberTheory/Beal/JetBounds/BoundedProbes.lean:313:37: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+✔ [8952/8991] Built OAI.NumberTheory.Beal.Angle.Small (13s)
+⚠ [8953/8991] Built OAI.M237 (35s)
+warning: OAI/M237.lean:13:0: Definition `TensorPrice.Price.AtMost.mono` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/M237.lean:27:0: Definition `TensorHeight.cost_other` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/M237.lean:787:4: Overlapping instance parameters in `Schanuel.Cube.Device.tensorHeightGrid`:
+
+⚠️ There are 2 `[Field «K»]` instances; one is sufficient.
+
+Note: This linter can be disabled with `set_option linter.overlappingInstances false`
+info: OAI/M237.lean:822:8: Try this:
+  [apply] rwa [TensorHeight.ruler, TensorPrice.Price.pay_single]
+⚠ [8954/8991] Built OAI.NumberTheory.Transcendence.Tensor.Diagonal.DiskBasic (48s)
+warning: OAI/NumberTheory/Transcendence/Tensor/Diagonal/DiskBasic.lean:43:88: Variable name `b` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _b
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: OAI/NumberTheory/Transcendence/Tensor/Diagonal/DiskBasic.lean:49:6: Variable name `p` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _p
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: OAI/NumberTheory/Transcendence/Tensor/Diagonal/DiskBasic.lean:68:0: Definition `LE.le.finBit_hi` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/NumberTheory/Transcendence/Tensor/Diagonal/DiskBasic.lean:106:0: Definition `Codec.finite_dom` of class type is semireducible. Most type class instances should be instance-reducible, so consider marking this
+definition with `@[instance_reducible]`. If it is intentionally semireducible, this warning can be disabled with `set_option warn.classDefReducibility false`.
+warning: OAI/NumberTheory/Transcendence/Tensor/Diagonal/DiskBasic.lean:106:0: Definition `Codec.finite_dom` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/NumberTheory/Transcendence/Tensor/Diagonal/DiskBasic.lean:120:0: Definition `Nat.Makes.weaken` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/NumberTheory/Transcendence/Tensor/Diagonal/DiskBasic.lean:133:0: Definition `Nat.Makes.mono` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/NumberTheory/Transcendence/Tensor/Diagonal/DiskBasic.lean:136:0: Definition `Nat.Makes.more` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/NumberTheory/Transcendence/Tensor/Diagonal/DiskBasic.lean:139:0: Definition `Nat.Makes.sub` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/NumberTheory/Transcendence/Tensor/Diagonal/DiskBasic.lean:182:0: Definition `Nat.Test.congr` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/NumberTheory/Transcendence/Tensor/Diagonal/DiskBasic.lean:184:0: Definition `Nat.Test.bit` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/NumberTheory/Transcendence/Tensor/Diagonal/DiskBasic.lean:197:0: Definition `Signals.Digits.congr` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/NumberTheory/Transcendence/Tensor/Diagonal/DiskBasic.lean:204:0: Definition `Codec.Easy.congr` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/NumberTheory/Transcendence/Tensor/Diagonal/DiskBasic.lean:256:0: Definition `Nat.Test.map₂` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/NumberTheory/Transcendence/Tensor/Diagonal/DiskBasic.lean:263:0: Definition `Nat.Test.and` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/NumberTheory/Transcendence/Tensor/Diagonal/DiskBasic.lean:264:0: Definition `Nat.Test.or` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/NumberTheory/Transcendence/Tensor/Diagonal/DiskBasic.lean:265:0: Definition `Nat.Test.imp` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/NumberTheory/Transcendence/Tensor/Diagonal/DiskBasic.lean:315:0: Definition `Nat.Bit.pull` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/NumberTheory/Transcendence/Tensor/Diagonal/DiskBasic.lean:416:62: Variable name `a` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _a
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: OAI/NumberTheory/Transcendence/Tensor/Diagonal/DiskBasic.lean:436:0: Definition `Codec.Fast.check_input` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/NumberTheory/Transcendence/Tensor/Diagonal/DiskBasic.lean:503:40: Variable name `j` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _j
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: OAI/NumberTheory/Transcendence/Tensor/Diagonal/DiskBasic.lean:504:0: Definition `Codec.Easy.apply` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/NumberTheory/Transcendence/Tensor/Diagonal/DiskBasic.lean:738:0: automatically included section variable(s) unused in theorem `TensorPrice.Price.geodesicStretch`:
+  [FiniteNE «S»]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [FiniteNE «S»] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: OAI/NumberTheory/Transcendence/Tensor/Diagonal/DiskBasic.lean:935:0: Definition `TensorPrice.Price.Base.homog` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+info: OAI/NumberTheory/Transcendence/Tensor/Diagonal/DiskBasic.lean:1065:4: Try this:
+  [apply] rwa [Schanuel.Cube.Device.place, Function.objMap_map] at tile
+warning: OAI/NumberTheory/Transcendence/Tensor/Diagonal/DiskBasic.lean:1083:7: Overlapping instance parameters in `Schanuel.Cube.Batch.cubeScaffold`:
+
+⚠️ There are 2 `[Field «K»]` instances; one is sufficient.
+⚠️ There are 2 `[Fintype ι]` instances; one is sufficient.
+
+Note: This linter can be disabled with `set_option linter.overlappingInstances false`
+warning: OAI/NumberTheory/Transcendence/Tensor/Diagonal/DiskBasic.lean:1096:7: Overlapping instance parameters in `Schanuel.Cube.Batch.device`:
+
+⚠️ There are 2 `[Field «K»]` instances; one is sufficient.
+⚠️ There are 2 `[Fintype ι]` instances; one is sufficient.
+
+Note: This linter can be disabled with `set_option linter.overlappingInstances false`
+warning: OAI/NumberTheory/Transcendence/Tensor/Diagonal/DiskBasic.lean:1103:4: Overlapping instance parameters in `TensorPrice.Price.cubeBaseline`:
+
+⚠️ There are 2 `[Field «K»]` instances; one is sufficient.
+⚠️ There are 2 `[Fintype ι]` instances; one is sufficient.
+
+Note: This linter can be disabled with `set_option linter.overlappingInstances false`
+warning: OAI/NumberTheory/Transcendence/Tensor/Diagonal/DiskBasic.lean:1106:4: Overlapping instance parameters in `Schanuel.Cube.Challenge.price`:
+
+⚠️ There are 2 `[Field «K»]` instances; one is sufficient.
+⚠️ There are 2 `[Fintype ι]` instances; one is sufficient.
+
+Note: This linter can be disabled with `set_option linter.overlappingInstances false`
+warning: OAI/NumberTheory/Transcendence/Tensor/Diagonal/DiskBasic.lean:1107:4: Overlapping instance parameters in `Schanuel.Cube.Challenge.ref`:
+
+⚠️ There are 2 `[Field «K»]` instances; one is sufficient.
+⚠️ There are 2 `[Fintype ι]` instances; one is sufficient.
+
+Note: This linter can be disabled with `set_option linter.overlappingInstances false`
+warning: OAI/NumberTheory/Transcendence/Tensor/Diagonal/DiskBasic.lean:1112:7: Overlapping instance parameters in `Schanuel.Cube.Challenge.outline`:
+
+⚠️ There are 2 `[Field «K»]` instances; one is sufficient.
+⚠️ There are 2 `[Fintype ι]` instances; one is sufficient.
+
+Note: This linter can be disabled with `set_option linter.overlappingInstances false`
+warning: OAI/NumberTheory/Transcendence/Tensor/Diagonal/DiskBasic.lean:1148:4: Overlapping instance parameters in `Schanuel.Cube.Challenge.allowance`:
+
+⚠️ There are 2 `[Field «K»]` instances; one is sufficient.
+⚠️ There are 2 `[Fintype ι]` instances; one is sufficient.
+
+Note: This linter can be disabled with `set_option linter.overlappingInstances false`
+warning: OAI/NumberTheory/Transcendence/Tensor/Diagonal/DiskBasic.lean:1156:4: Overlapping instance parameters in `Function.stencil`:
+
+⚠️ There are 2 `[Field «K»]` instances; one is sufficient.
+⚠️ There are 2 `[Fintype ι]` instances; one is sufficient.
+
+Note: This linter can be disabled with `set_option linter.overlappingInstances false`
+warning: OAI/NumberTheory/Transcendence/Tensor/Diagonal/DiskBasic.lean:1158:4: Overlapping instance parameters in `Function.fill`:
+
+⚠️ There are 2 `[Field «K»]` instances; one is sufficient.
+⚠️ There are 2 `[Fintype ι]` instances; one is sufficient.
+
+Note: This linter can be disabled with `set_option linter.overlappingInstances false`
+warning: OAI/NumberTheory/Transcendence/Tensor/Diagonal/DiskBasic.lean:1509:0: Definition `Map.reach_flip` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/NumberTheory/Transcendence/Tensor/Diagonal/DiskBasic.lean:1526:0: Definition `Map.Reach.symm` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/NumberTheory/Transcendence/Tensor/Diagonal/DiskBasic.lean:1611:0: Definition `Map.Panel.eq_root` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/NumberTheory/Transcendence/Tensor/Diagonal/DiskBasic.lean:1620:0: Definition `Map.Panel.disk` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/NumberTheory/Transcendence/Tensor/Diagonal/DiskBasic.lean:1737:12: try 'simp' instead of 'simpa'
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+warning: OAI/NumberTheory/Transcendence/Tensor/Diagonal/DiskBasic.lean:1783:0: Definition `Map.joinFlip_stub` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/NumberTheory/Transcendence/Tensor/Diagonal/DiskBasic.lean:2191:0: Definition `Nat.Runs.root_root` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/NumberTheory/Transcendence/Tensor/Diagonal/DiskBasic.lean:2501:4: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: OAI/NumberTheory/Transcendence/Tensor/Diagonal/DiskBasic.lean:2651:0: Definition `Codec.Easy.nbr` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/NumberTheory/Transcendence/Tensor/Diagonal/DiskBasic.lean:2791:0: Definition `Nat.separatorLayer` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/NumberTheory/Transcendence/Tensor/Diagonal/DiskBasic.lean:2855:0: Definition `Map.Valid.reached` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
