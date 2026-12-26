@@ -109,3 +109,7 @@ OAI/M176.lean 60/82 commands 2355 -> 2317 (38) 1019s {'hint grind': 2, 'span': 4
 OAI/M176.lean 70/82 commands 2509 -> 2471 (38) 1034s {'hint grind': 2, 'span': 4, 'proof': 9, 'drop step': 11, 'header': 10, 'hint simpa': 1, 'header proof': 1}
 OAI/M176.lean 80/82 commands 2647 -> 2609 (38) 1044s {'hint grind': 2, 'span': 4, 'proof': 9, 'drop step': 11, 'header': 10, 'hint simpa': 1, 'header proof': 1}
 OAI/M176.lean memory 5.4 free 9.1 hung 0 at 1128s
+OAI/M176.lean memory 5.4 free 9.1 hung 0 at 1248s
+OAI/M176.lean searched 82 of 82 commands: 3140 -> 3093 (47) in 1249s gain {'hint grind': 2, 'span': 10, 'proof': 12, 'drop step': 11, 'header': 10, 'hint simpa': 1, 'header proof': 1} undone {}
+    {'local': 20415, 'local ms': 2327093, 'search': 182, 'search ms': 822545, 's closers': 1642, 'span ok': 84, 'span': 27579, 's spans': 393, 'tclose': 4015, 'tclose ms': 844691, 's proofs': 519, 's drop': 71, 'full': 16530, 'full ms': 1700923, 'span full no': 72, 's header': 502, 'proof hit': 7, 'item unusable': 1, 'header unusable': 2}
+OAI/M176.lean part 0 of 1 finished
