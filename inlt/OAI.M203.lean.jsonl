@@ -1,0 +1,2 @@
+{"T": "LT.lt.logHaar_integral_mul", "U": "FinPlace.ScaledModel.Project.len_push", "i": 42, "a": 450, "b": 476, "edit": [7, 450, 497, "(inv_pos.mpr «P».pos).logHaar_mul.integral_comp (inv_pos.mpr «P».pos).mul_me _"], "tried": 3, "err": "", "forms": 7, "first": [], "occ": null, "u": null, "pre": null}
+{"T": "Nat.redSurj", "U": "FinPlace.ScaledModel.buildHigh", "i": 56, "a": 260, "b": 271, "edit": [-1, 260, 273, "Ideal.Quotient.mk_surjective"], "tried": 2, "err": "", "forms": 2, "first": [], "occ": null, "u": null, "pre": null}
