@@ -29,3 +29,5 @@ OAI/M178.lean: loaded in 83s, 238 commands, errors 0
 OAI/M178.lean memory 2.6 free 12.3 hung 0 at 87s
 OAI/M178.lean memory 5.5 free 9.1 hung 0 at 207s
 OAI/M178.lean memory 5.5 free 9.1 hung 0 at 327s
+OAI/M178.lean 10/31 commands 1111 -> 1087 (24) 441s {'hint grind': 2, 'hint simp_all': 5, 'proof': 1, 'hint exact': 16}
+OAI/M178.lean memory 5.5 free 9.1 hung 0 at 447s
