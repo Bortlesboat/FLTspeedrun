@@ -55,3 +55,11 @@ OAI/NumberTheory/Beal/ScaledModel/ProfileClosure.lean FAILED Traceback (most rec
     raise ValueError('unclosed')
 ValueError: unclosed
 
+OAI/NumberTheory/Transcendence/Tensor/WireGeometry/Comparison.lean round 0 tokens 11259 -> 11180 (79) errors 9 changed 7 bad 7 lines 0 37s {'ok': 117, 'kept': 11, 'sections dropped': 5, 'types dropped': 2, 'merged': 9, 'from headers': 64, 'new variables': 2, 'shared names': 1, 'lines joined': 8, 'name lost': 1}
+     131 L0 def _root_.Function.trend (v : k) r b i x :=   r.h :: <def _root_.Function.trend r b i x :=> declaration uses `sorry`
+     143 L0 def _root_.Function.lossBound (v : k) i t :=   Rea :: <def _root_.Function.lossBound i t :=> declaration uses `sorry`
+     145 L0 def _root_.Function.pairBound (v : k) i j t :=   l :: <def _root_.Function.pairBound i j t :=> declaration uses `sorry`
+     149 L0 def _root_.Function.billBound (v : k) t := S i v.l :: <def _root_.Function.billBound t := S i v₁.lo> declaration uses `sorry`
+     150 L0 lemma _root_.Function.Frame.bill_avg : 𝔼 x ∈ D.m.c :: <lemma _root_.Function.Frame.bill_avg : 𝔼 x ∈ D> declaration uses `sorry`
+     152 L0 @[fun_prop] lemma _root_.Function.Frame.continuous :: <@[fun_prop] lemma _root_.Function.Frame.continuous_billBou> declaration uses `sorry`
+     153 L0 lemma _root_.Function.Frame.billBound_zero : K v.b :: <have herr i : v.frameErr i 0 = 0> Unknown identifier `v.frameErr`
