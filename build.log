@@ -2745,3 +2745,29 @@ Note: This linter can be disabled with `set_option linter.defProp false`
 warning: OAI/M208.lean:1654:0: Definition `Nat.Primes.LocalModel.BoseImpl.μ_eq` is a proposition; use `theorem` instead of `def`
 
 Note: This linter can be disabled with `set_option linter.defProp false`
+⚠ [8985/8991] Built OAI.NumberTheory.Beal.Segre.Thermal (51s)
+warning: OAI/NumberTheory/Beal/Segre/Thermal.lean:24:0: Definition `Angle.Grid.positive` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/NumberTheory/Beal/Segre/Thermal.lean:280:2: try 'simp' instead of 'simpa'
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+warning: OAI/NumberTheory/Beal/Segre/Thermal.lean:352:75: This simp argument is unused:
+  Cone.up_zero
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [localVal, FinPlace.ScaledModel.segreFresh, Segre.inputs_cost, Finset.smul_sum]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [8986/8991] Built OAI.M149 (55s)
+warning: OAI/M149.lean:11:0: Definition `AlgEquiv.tapped_conj` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+info: OAI/M149.lean:55:0: Error in Linarith.normalizeDenominatorsLHS: Expr.rewrite may not produce subgoals.
+warning: OAI/M149.lean:459:10: This simp argument is unused:
+  Cone.Env.Signals.neutralSubstitutionSignal
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [e]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
