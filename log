@@ -3,3 +3,5 @@ pkill: killing pid 1138 failed: Operation not permitted
 3s warning: OAI/NumberTheory/Beal/WindowPrice/Recession.lean:93:4: Overlapping instance parameters in `Cone.Env.Mux.Schedule.Run.protocol`:
 3s 
 BUILD OK 3 s
+OAI/M86.lean: loaded in 46s, 473 commands, errors 0
+OAI/M86.lean memory 2.4 free 12.8 hung 0 at 50s
