@@ -1548,3 +1548,29 @@ Note: This linter can be disabled with `set_option linter.defProp false`
 warning: OAI/NumberTheory/Transcendence/Tensor/Diagonal/DiskBasic.lean:2841:0: Definition `Map.Valid.reached` is a proposition; use `theorem` instead of `def`
 
 Note: This linter can be disabled with `set_option linter.defProp false`
+⚠ [8955/8991] Built OAI.NumberTheory.Beal.Profile.ProductBinary (31s)
+warning: OAI/NumberTheory/Beal/Profile/ProductBinary.lean:18:0: Definition `Real.Completion.of_cert` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/NumberTheory/Beal/Profile/ProductBinary.lean:196:19: This simp argument is unused:
+  add_div
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Real.bend]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: OAI/NumberTheory/Beal/Profile/ProductBinary.lean:432:0: Definition `LT.lt.unary_law` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/NumberTheory/Beal/Profile/ProductBinary.lean:457:0: Definition `LT.lt.raster_pull_unary_le` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/NumberTheory/Beal/Profile/ProductBinary.lean:461:0: Definition `Real.Radial.raster_pull_unary` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/NumberTheory/Beal/Profile/ProductBinary.lean:866:2: try 'simp' instead of 'simpa'
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+warning: OAI/NumberTheory/Beal/Profile/ProductBinary.lean:874:0: Definition `Segre.roof_nonneg` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
