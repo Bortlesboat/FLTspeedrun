@@ -21,3 +21,4 @@ OAI/M96.lean searched 26 of 26 commands: 3586 -> 3564 (22) in 1607s gain {'proof
 OAI/M96.lean part 0 of 1 finished
 OAI/NumberTheory/Transcendence/Tensor/Diagonal/DiskRouting.lean: loaded in 66s, 13 commands, errors 0
 OAI/NumberTheory/Transcendence/Tensor/Diagonal/DiskRouting.lean memory 2.3 free 12.6 hung 0 at 70s
+OAI/NumberTheory/Transcendence/Tensor/Diagonal/DiskRouting.lean memory 4.3 free 10.3 hung 0 at 190s
