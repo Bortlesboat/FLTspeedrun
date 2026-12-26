@@ -125,3 +125,23 @@ files changed  56 files changed, 7201 insertions(+), 7917 deletions(-) tokens 54
 33s warning: OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Envelope/Close.lean:705:0: Definition `Function.OrbitCone.extract` is a proposition; use `theorem` instead of `def`
 33s 
 34s ⚠ [8969/8991] Built OAI.NumberTheory.Beal.Jets.WittScale (31s)
+44s ⚠ [8970/8991] Built OAI.NumberTheory.Beal.ScaledModel.ProfileClosure (9.5s)
+47s ⚠ [8971/8991] Built OAI.NumberTheory.Beal.SectorTap.Tile (12s)
+59s ⚠ [8972/8991] Built OAI.NumberTheory.Beal.SectorTap.Sweep (11s)
+70s ⚠ [8973/8991] Built OAI.M151 (11s)
+71s ⚠ [8974/8991] Built OAI.NumberTheory.Beal.JetBounds.Aligned (27s)
+72s ⚠ [8975/8991] Built OAI.NumberTheory.Beal.WindowPrice.Recession (13s)
+72s warning: OAI/NumberTheory/Beal/WindowPrice/Recession.lean:75:4: Overlapping instance parameters in `Cone.Env.Mux.Schedule.error`:
+72s 
+72s ⚠️ There are 2 `[Fintype «J»]` instances; one is sufficient.
+72s ⚠️ There are 2 `[Fintype D]` instances; one is sufficient.
+72s 
+72s Note: This linter can be disabled with `set_option linter.overlappingInstances false`
+72s warning: OAI/NumberTheory/Beal/WindowPrice/Recession.lean:91:4: Overlapping instance parameters in `Cone.Env.Mux.Schedule.Run.raw`:
+72s 
+72s ⚠️ There are 2 `[Fintype «J»]` instances; one is sufficient.
+72s ⚠️ There are 2 `[Fintype D]` instances; one is sufficient.
+72s 
+72s Note: This linter can be disabled with `set_option linter.overlappingInstances false`
+72s warning: OAI/NumberTheory/Beal/WindowPrice/Recession.lean:93:4: Overlapping instance parameters in `Cone.Env.Mux.Schedule.Run.protocol`:
+72s 
