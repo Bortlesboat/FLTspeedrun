@@ -2,10 +2,10 @@
 import collections, json, os, re, sys
 import golf, cut
 from inl import COMP, plain
-D = sys.argv[1] if len(sys.argv) > 1 else 'best'
+D = sys.argv[1] if len(sys.argv) > 1 else 'best'; TI = os.environ.get('TINFO', 'tinfo2')
 info = {}; nh = collections.Counter()
-for f in os.listdir('tinfo'):
-    for x in json.load(open('tinfo/' + f, encoding='utf-8'))['decls']: x['rel'] = f[:-5]; info[plain(x['name'])] = x
+for f in os.listdir(TI):
+    for x in json.load(open(TI + '/' + f, encoding='utf-8'))['decls']: x['rel'] = f[:-5]; info[plain(x['name'])] = x
 use = collections.Counter(); frozen = golf.frozen(); have = set()
 for f in golf.files():
     q = D + '/' + f.replace('/', '.'); t = open(q if os.path.exists(q) else golf.PROOF + '/' + f, encoding='utf-8').read()

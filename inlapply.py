@@ -3,18 +3,18 @@ A lemma goes only if every use of it has an edit; of two lemmas of which one is 
 import collections, json, os, sys
 import golf, cut, comp
 from inl import COMP, plain
-D, O = sys.argv[1], sys.argv[2]; SKIP = set(json.load(open(sys.argv[3], encoding='utf-8'))) if len(sys.argv) > 3 else set(); MIN = int(os.environ.get('MIN', '2'))
+TI = os.environ.get('TINFO', 'tinfo2'); INL = os.environ.get('INL', 'inl2_out'); D, O = sys.argv[1], sys.argv[2]; SKIP = set(json.load(open(sys.argv[3], encoding='utf-8'))) if len(sys.argv) > 3 else set(); MIN = int(os.environ.get('MIN', '2'))
 info = {}
-for f in os.listdir('tinfo'):
-    for x in json.load(open('tinfo/' + f, encoding='utf-8'))['decls']: x['dot'] = f[:-5] if f.endswith('.json') else f; info[x['name']] = x
+for f in os.listdir(TI):
+    for x in json.load(open(TI + '/' + f, encoding='utf-8'))['decls']: x['dot'] = f[:-5] if f.endswith('.json') else f; info[x['name']] = x
 frozen = golf.frozen(); TX = {}
 for f in golf.files():
     q = D + '/' + f.replace('/', '.'); TX[f] = open(q if os.path.exists(q) else golf.PROOF + '/' + f, encoding='utf-8').read()
 dots = {f.replace('/', '.'): f for f in TX}
 S = collections.defaultdict(list); seenfiles = set()
-for f in os.listdir('inla_out'):
+for f in os.listdir(INL):
     seenfiles.add(dots[f[:-6]])
-    for l in open('inla_out/' + f, encoding='utf-8'):
+    for l in open(INL + '/' + f, encoding='utf-8'):
         r = json.loads(l); r['file'] = dots[f[:-6]]; S[r['T']].append(r)
 # every token that ends in the short name of a lemma, by file
 short = collections.defaultdict(set)

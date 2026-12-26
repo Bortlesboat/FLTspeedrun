@@ -1,9 +1,9 @@
 import subprocess,json,sys
 sys.stdout.reconfigure(encoding='utf-8')
 info={}
-import os
-for f in os.listdir('tinfo'):
-    for x in json.load(open('tinfo/'+f,encoding='utf-8'))['decls']: info[x['name']]=x
+import os; TI = os.environ.get('TINFO', 'tinfo2')
+for f in os.listdir(TI):
+    for x in json.load(open(TI+'/'+f,encoding='utf-8'))['decls']: info[x['name']]=x
 g=lambda *a: subprocess.run(['git',*a],cwd='E:/oss/flt-cmd',capture_output=True).stdout.decode('utf-8')
 b,f=sys.argv[1:3]; k=0; lo=int(sys.argv[3]); hi=int(sys.argv[4])
 for l in g('show',f'fork/lab-out{"" if b=="a" else "-"+b}:{sys.argv[5] if len(sys.argv)>5 else "inlt"}/{f}.jsonl').split('\n'):
