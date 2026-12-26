@@ -6,3 +6,6 @@ OAI/NumberTheory/Transcendence/Tensor/Diagonal/SeparatorConstruction.lean: loade
 OAI/M278.lean: loaded in 85s, 207 commands, errors 0
 STUCK search ''
 STUCK local '    let mk b hb:= (.image ν\n                v T v.resPrime.val ℝ).bddAbove'
+STUCK local '  have e «u» = «p» v := .intro v rfl'
+STUCK local '  have «u» «p» «u» = «p» v := .intro v rfl'
+STUCK local '  have _ «p» «u» = «p» v := .intro v rfl'
