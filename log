@@ -2,3 +2,4 @@ pkill: killing pid 869 failed: Operation not permitted
 pkill: killing pid 1183 failed: Operation not permitted
 OAI/NumberTheory/Beal/Profile/ProductBinary.lean: loaded in 25s, 133 commands, errors 0
 OAI/NumberTheory/Beal/Profile/ProductBinary.lean memory 3.0 free 12.3 hung 0 at 29s
+OAI/NumberTheory/Beal/Profile/ProductBinary.lean memory 4.2 free 10.8 hung 0 at 149s
