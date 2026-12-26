@@ -5,4 +5,4 @@ BN=$(tail -1 cmd.sh | awk '{print $3}')
 f=$(grep "^$BN " fixgd.txt | cut -d' ' -f2); d=$(echo $f | tr / .)
 python3 -u gdrun.py $OUT/gd2 best 1 $f
 cp $OUT/gd2/new/$d cur/$d && GOLF_CLASS=mv timeout 3000 python3 -u gdrun.py $OUT/mv1 cur 2500 $f
-# 1798298069 b
+# 1798298123 b
