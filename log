@@ -11,3 +11,98 @@ user	0m9.478s
 sys	0m1.627s
 OAI.M38.lean 8 errors real	1m12.656s
 OAI.M40.lean 6 errors real	2m34.072s
+OAI.NumberTheory.Transcendence.Tensor.Diagonal.SoupFast.lean 12 errors real	3m11.418s
+OAI.NumberTheory.Transcendence.Tensor.Diagonal.DiskBasic.lean 0 errors real	2m0.566s
+OAI.M264.lean 4 errors real	3m14.609s
+=== OAI.NumberTheory.Transcendence.Tensor.Diagonal.SoupFast.lean
+!! 2381 could not synthesize default value for parameter 'h' using tactics
+!! 2381 maximum recursion depth has been reached
+!! 2381 could not synthesize default value for parameter 'h' using tactics
+!! 2381 unsolved goals || ⊢ sorry ≤ s.g ?left.h.h'.h.h'.h.h'.h.h'.h'.h'.n ?left.h.h'.h.h'.h.h'.h.h'.h'.h'.i || ⊢ sorry ≤ s.g ?left.h.h'.h.h'.h.h'.h.h'.h'.h'.m ?left.h.h'.h.h'.h.h'.h.h'.h'.h'.j || ⊢ sorry ≤ s.g ?left.h.h'.h.h'.h.h'.m ?left.h.h'.h.h'.h.h'.j || ⊢ sorry ≤ s.g ?left.h.h'.h.h'.m ?left.h.h'.h.h'.j
+!! 2426 Type mismatch
+  LE.le.trans
+    (Eq.ge
+      (OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.B_add s
+        (m + t + 50 + z + e + «p».K + «p».a + «p».L + hw.choose + 4 * «p».a * «p».K + 12 * «p».K +
+                «p».K * «p».q ^ «p».K +
+              «p».B +
+            («p».H + «p».M) * 2 +
+          «p».K)
+        1))
+    (OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.B_mono s (By.omega hs✝))
+has type
+  s.B
+        (m + t + 50 + z + e + «p».K + «p».a + «p».L + hw.choose + 4 * «p».a * «p».K + 12 * «p».K +
+                «p».K * «p».q ^ «p».K +
+              «p».B +
+            («p».H + «p».M) * 2 +
+          «p».K) *
+      s.B 1 ≤
+    s.B s.T
+but is expected to have type
+  s.B m ≤ 2 ^ ((m + 1) * s.T) * s.B 1
+!! 3400 could not synthesize default value for parameter 'h' using tactics
+!! 3400 (deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has been reached
+!! 3400 (deterministic) timeout at `«synthesize pending MVars»`, maximum number of heartbeats (200000) has been reached
+!! 3355 (deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has been reached
+!! 3522 could not synthesize default value for parameter 'h' using tactics
+!! 3522 maximum recursion depth has been reached
+!! 3505 (kernel) unknown constant 'Separator.Fast.test'
+
+real	3m11.418s
+user	2m57.696s
+sys	0m2.831s
+=== OAI.M264.lean
+1229 Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+!! 1582 could not synthesize default value for parameter 'h' using tactics
+!! 1582 unsolved goals || ⊢ 0 ≤ H
+!! 1589 Application type mismatch: The argument
+  hH
+has type
+  0 ≤ H
+but is expected to have type
+  22 * «P».angle.η ≤ g.r (-1000000000)
+in the application
+  gain hH
+!! 1664 Application type mismatch: The argument
+  ht
+has type
+  0 ≤ t
+but is expected to have type
+  22 * «P».angle.η ≤ g.r (-1000000000)
+in the application
+  gain ht
+
+real	3m14.609s
+user	2m35.363s
+sys	0m2.425s
+=== OAI.M38.lean
+!! 578 could not synthesize default value for parameter 'h' using tactics
+!! 578 (deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has been reached
+!! 517 (deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has been reached
+!! 879 could not synthesize default value for parameter 'h' using tactics
+!! 879 (deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has been reached
+!! 879 (deterministic) timeout at `«synthesize pending MVars»`, maximum number of heartbeats (200000) has been reached
+!! 844 (deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has been reached
+!! 680 (deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has been reached
+
+real	1m12.656s
+user	1m46.119s
+sys	0m2.400s
+=== OAI.M40.lean
+!! 1296 could not synthesize default value for parameter 'h' using tactics
+!! 1296 (deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has been reached
+!! 1237 (deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has been reached
+!! 1425 could not synthesize default value for parameter 'h' using tactics
+!! 1425 (deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has been reached
+!! 1347 (deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has been reached
+
+real	2m34.072s
+user	2m18.372s
+sys	0m2.476s
+SHADOW DONE
