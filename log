@@ -1,113 +1,57 @@
 pkill: killing pid 869 failed: Operation not permitted
 pkill: killing pid 1183 failed: Operation not permitted
-               total        used        free      shared  buff/cache   available
-Mem:              15           0           1           0          13          14
-Swap:             14           0          14
-kept a copy 0 s
-files changed  36 files changed, 3201 insertions(+), 3454 deletions(-) tokens 213175 -> 210784 2391
-22s ⚠ [8935/8991] Built OAI.NumberTheory.Transcendence.Shared.SpectralBooks.Fermion (18s)
-25s ⚠ [8936/8991] Built OAI.NumberTheory.Beal.Mean.Refine (21s)
-35s ⚠ [8937/8991] Built OAI.NumberTheory.Beal.Cone.PriceModel (10s)
-48s ⚠ [8938/8991] Built OAI.M83 (12s)
-54s ✔ [8939/8991] Built OAI.M74 (19s)
-55s ⚠ [8940/8991] Built OAI.NumberTheory.Beal.Gauss.Sign (20s)
-80s ⚠ [8941/8991] Built OAI.M86 (24s)
-92s ⚠ [8942/8991] Built OAI.NumberTheory.Beal.Sensor.Trajectory (12s)
-119s ⚠ [8943/8991] Built OAI.NumberTheory.Transcendence.Schanuel.TensorHeight.Signs (39s)
-122s ⚠ [8944/8991] Built OAI.M93 (42s)
-133s ⚠ [8945/8991] Built OAI.NumberTheory.Transcendence.Tensor.WireGeometry.Crossing (52s)
-139s ⚠ [8946/8991] Built OAI.NumberTheory.Beal.PowerPrice.Zoom (16s)
-169s ⚠ [8947/8991] Built OAI.M96 (47s)
-173s ⚠ [8948/8991] Built OAI.NumberTheory.Beal.Cyclic.Bridge (53s)
-182s ⚠ [8949/8991] Built OAI.M226 (49s)
-201s ⚠ [8950/8991] Built OAI.NumberTheory.Beal.Profile.RasterDensity (32s)
-213s ⚠ [8951/8991] Built OAI.NumberTheory.Beal.JetBounds.BoundedProbes (11s)
-215s ✔ [8952/8991] Built OAI.NumberTheory.Beal.Angle.Small (13s)
-218s ⚠ [8953/8991] Built OAI.M237 (35s)
-231s ⚠ [8954/8991] Built OAI.NumberTheory.Transcendence.Tensor.Diagonal.DiskBasic (48s)
-239s ⚠ [8955/8991] Built OAI.NumberTheory.Beal.Profile.ProductBinary (26s)
-265s ⚠ [8956/8991] Built OAI.NumberTheory.Transcendence.Tensor.Diagonal.SeparatorConstruction (34s)
-282s ✖ [8957/8991] Building OAI.NumberTheory.Beal.Profile.Saturation (16s)
-282s error: OAI/NumberTheory/Beal/Profile/Saturation.lean:190:53: Invalid argument name `I` for function `Real.Radial.raster_pull_unary`
-282s 
-282s Hint: Perhaps you meant one of the following parameter names:
-282s   • `p`: I̵p̲
-282s   • `S`: I̵S̲
-282s   • `f₁`: I̵f̲₁̲
-282s   • `I₁`: I₁̲
-282s   • `a₁`: I̵a̲₁̲
-282s   • `B`: I̵B̲
-282s   • `T`: I̵T̲
-282s   • `m`: I̵m̲
-282s   • `n`: I̵n̲
-282s   • `hm`: I̵h̲m̲
-282s   • `hn`: I̵h̲n̲
-286s ⚠ [8958/8991] Built OAI.NumberTheory.Transcendence.Tensor.Diagonal.DiskRouting (54s)
-297s ⚠ [8959/8991] Built OAI.M41 (65s)
-305s ⚠ [8960/8991] Built OAI.NumberTheory.Beal.LocalModel.Construction (22s)
-305s ⚠ [8978/8991] Built OAI.NumberTheory.ExtendedRiemannHypothesis.Price.Envelope.Close (65s)
-331s ✖ [8979/8991] Building OAI.M246 (25s)
-331s error: OAI/M246.lean:38:34: Invalid argument name `v` for function `Filter.Model.price_limit_of_tendsto`
-331s 
-331s Hint: Perhaps you meant one of the following parameter names:
-331s   • `K₁`: v̵K̲₁̲
-331s   • `I₁`: v̵I̲₁̲
-331s   • `v₁`: v₁̲
-331s   • `S`: v̵S̲
-331s   • `W`: v̵W̲
-331s   • `F`: v̵F̲
-331s   • `φ₁`: v̵φ̲₁̲
-331s   • `w`: v̵w̲
-331s   • `u`: v̵u̲
-331s   • `m`: v̵m̲
-331s   • `tr`: v̵t̲r̲
-331s error: OAI/M246.lean:38:43: could not synthesize default value for parameter 'h' using tactics
-331s error: OAI/M246.lean:38:43: `grind` failed
-331s case grind
-331s A₁ : Type
-331s inst : Field A₁
-331s I₁ : Type u_1
-331s F : I₁ → Type
-331s inst_1 : Function.Each Field «F»
-331s φ : (i : I₁) → A₁ → «F» i
-331s B : Type
-331s W : Finset «B» → ℝ
-331s w₃ : (i : I₁) → AbsoluteValue («F» i) ℝ
-331s inst_2 : Nonempty «B»
-331s u : Ultrafilter I₁
-331s m : (↑«u»).Model φ
-331s error: OAI/M246.lean:30:29: unsolved goals
-331s A₁ : Type
-331s inst✝² : Field A₁
-331s I₁ : Type u_1
-331s F : I₁ → Type
-331s inst✝¹ : Function.Each Field «F»
-331s φ : (i : I₁) → A₁ → «F» i
-331s B : Type
-331s W : Finset «B» → ℝ
-331s w₃ : (i : I₁) → AbsoluteValue («F» i) ℝ
-331s inst✝ : Nonempty «B»
-331s u : Ultrafilter I₁
-331s m : (↑«u»).Model φ
-331s hbdd : ∀ (x : A₁), ∃ b, ∀ᶠ (i : I₁) in ↑«u», (w₃ i) (φ i x) ≤ b
-331s error: OAI/M246.lean:591:10: Type mismatch
-331s   Schanuel.Cube.Challenge.wins
-331s has type
-331s   ∀ (c : Schanuel.Cube.Challenge ?m.159 ?m.158) [Nonempty ?m.158], c.Won
-331s but is expected to have type
-331s   ∀ (c : Schanuel.Cube.Challenge «K» ι✝), c.Won
-331s warning: OAI/M246.lean:829:64: `if_pos` has been deprecated: Use `ite_eq_left` instead
-345s ⚠ [8980/8991] Built OAI.NumberTheory.Transcendence.Tensor.Diagonal.SoupFast (48s)
-345s warning: OAI/NumberTheory/Transcendence/Tensor/Diagonal/SoupFast.lean:158:71: `if_true` has been deprecated: Use `ite_true` instead
-345s warning: OAI/NumberTheory/Transcendence/Tensor/Diagonal/SoupFast.lean:158:80: `if_false` has been deprecated: Use `ite_false` instead
-345s warning: OAI/NumberTheory/Transcendence/Tensor/Diagonal/SoupFast.lean:158:71: `if_true` has been deprecated: Use `ite_true` instead
-345s warning: OAI/NumberTheory/Transcendence/Tensor/Diagonal/SoupFast.lean:158:80: `if_false` has been deprecated: Use `ite_false` instead
-345s warning: OAI/NumberTheory/Transcendence/Tensor/Diagonal/SoupFast.lean:110:2: Unused tactic linter: `push_cast` does nothing
-345s 
-370s ⚠ [8981/8991] Built OAI.M40 (25s)
-383s ⚠ [8982/8991] Built OAI.M178 (97s)
-397s ⚠ [8987/8991] Built OAI.M38 (26s)
-400s ⚠ [8988/8991] Built OAI.NumberTheory.Beal.Degree.ExposedDeterminant (16s)
-417s ⚠ [8990/8991] Built OAI.M31 (47s)
-417s error: build failed
-BUILD NOT OK 417 s
+OAI/M248.lean FAILED Traceback (most recent call last):
+  File "/mnt/w/cmd/fix3.py", line 131, in <module>
+    try: run(rel, out, N, A)
+         ^^^^^^^^^^^^^^^^^^^
+  File "/mnt/w/cmd/fix3.py", line 31, in run
+    F, d1 = p2.load(rel)
+            ^^^^^^^^^^^^
+  File "/mnt/w/cmd/p2.py", line 835, in load
+    F = model.File(rel, raw, c['cmds'])
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/w/cmd/model.py", line 88, in __init__
+    x.text = raw[c['start']:c['stop']].decode('utf-8'); x.ts = golf.ltoks(x.text)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+UnicodeDecodeError: 'utf-8' codec can't decode byte 0xbb in position 0: invalid start byte
+
+OAI/M274.lean FAILED Traceback (most recent call last):
+  File "/mnt/w/cmd/fix3.py", line 131, in <module>
+    try: run(rel, out, N, A)
+         ^^^^^^^^^^^^^^^^^^^
+  File "/mnt/w/cmd/fix3.py", line 31, in run
+    F, d1 = p2.load(rel)
+            ^^^^^^^^^^^^
+  File "/mnt/w/cmd/p2.py", line 835, in load
+    F = model.File(rel, raw, c['cmds'])
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/w/cmd/model.py", line 103, in __init__
+    x.groups, j = groups(x.text, x.ts, 1); self.declare(sc, x.groups, x.i); continue
+                  ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/w/cmd/model.py", line 38, in groups
+    j = match(ts, i); k = KIND[ts[i][3]]; inn = ts[i + 1:j]
+        ^^^^^^^^^^^^
+  File "/mnt/w/cmd/model.py", line 25, in match
+    raise ValueError('unclosed')
+ValueError: unclosed
+
+OAI/NumberTheory/Beal/ScaledModel/ProfileClosure.lean FAILED Traceback (most recent call last):
+  File "/mnt/w/cmd/fix3.py", line 131, in <module>
+    try: run(rel, out, N, A)
+         ^^^^^^^^^^^^^^^^^^^
+  File "/mnt/w/cmd/fix3.py", line 31, in run
+    F, d1 = p2.load(rel)
+            ^^^^^^^^^^^^
+  File "/mnt/w/cmd/p2.py", line 835, in load
+    F = model.File(rel, raw, c['cmds'])
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/w/cmd/model.py", line 103, in __init__
+    x.groups, j = groups(x.text, x.ts, 1); self.declare(sc, x.groups, x.i); continue
+                  ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/w/cmd/model.py", line 38, in groups
+    j = match(ts, i); k = KIND[ts[i][3]]; inn = ts[i + 1:j]
+        ^^^^^^^^^^^^
+  File "/mnt/w/cmd/model.py", line 25, in match
+    raise ValueError('unclosed')
+ValueError: unclosed
+
