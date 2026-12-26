@@ -92,3 +92,4 @@ OAI/NumberTheory/Beal/Profile/RasterDensity.lean memory 5.6 free 9.1 hung 0 at 1
 OAI/NumberTheory/Beal/Profile/RasterDensity.lean memory 5.6 free 9.1 hung 0 at 1607s
 OAI/NumberTheory/Beal/Profile/RasterDensity.lean memory 5.6 free 9.1 hung 0 at 1727s
 OAI/NumberTheory/Beal/Profile/RasterDensity.lean memory 5.6 free 9.1 hung 0 at 1847s
+OAI/NumberTheory/Beal/Profile/RasterDensity.lean 10/116 commands 3176 -> 3138 (38) 1915s {'header': 18, 'close assumption': 2, 'span': 4, 'proof': 8, 'hint simpa': 5, 'this': 1}
