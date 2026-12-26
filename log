@@ -7,3 +7,5 @@ OAI/M278.lean SD done 46 of 46 needs 8 with a stand-in 1 {'tests': 214} 529s
 OAI/NumberTheory/Beal/Cone/PriceModel.lean loaded 18 s 232 commands, errors 0
 lemmas in sight 97 switchable 97 commands 56 18s []
 OAI/NumberTheory/Beal/Cone/PriceModel.lean SD done 56 of 56 needs 49 with a stand-in 32 {'tests': 656} 135s
+OAI/M237.lean loaded 36 s 62 commands, errors 0
+lemmas in sight 187 switchable 187 commands 14 37s []
