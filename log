@@ -17,3 +17,8 @@ OAI/NumberTheory/Beal/Jets/WittScale.lean memory 5.5 free 8.9 hung 0 at 1243s
 OAI/NumberTheory/Beal/Jets/WittScale.lean 50/117 commands 5015 -> 4950 (65) 1293s {'span': 27, 'proof': 14, 'drop step': 1, 'header': 16, 'header proof': 7}
 OAI/NumberTheory/Beal/Jets/WittScale.lean 60/117 commands 5311 -> 5246 (65) 1330s {'span': 27, 'proof': 14, 'drop step': 1, 'header': 16, 'header proof': 7}
 OAI/NumberTheory/Beal/Jets/WittScale.lean 70/117 commands 5583 -> 5516 (67) 1358s {'span': 29, 'proof': 14, 'drop step': 1, 'header': 20, 'header proof': 7}
+OAI/NumberTheory/Beal/Jets/WittScale.lean memory 5.5 free 8.8 hung 0 at 1363s
+OAI/NumberTheory/Beal/Jets/WittScale.lean 80/117 commands 5809 -> 5733 (76) 1369s {'span': 29, 'proof': 14, 'drop step': 1, 'header': 23, 'header proof': 9}
+OAI/NumberTheory/Beal/Jets/WittScale.lean 90/117 commands 6007 -> 5928 (79) 1386s {'span': 29, 'proof': 14, 'drop step': 1, 'header': 25, 'header proof': 10}
+OAI/NumberTheory/Beal/Jets/WittScale.lean 100/117 commands 6180 -> 6087 (93) 1396s {'span': 29, 'proof': 14, 'drop step': 1, 'header': 39, 'header proof': 10}
+OAI/NumberTheory/Beal/Jets/WittScale.lean 110/117 commands 6300 -> 6207 (93) 1399s {'span': 29, 'proof': 14, 'drop step': 1, 'header': 42, 'header proof': 10}
