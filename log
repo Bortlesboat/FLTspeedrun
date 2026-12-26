@@ -32,3 +32,8 @@ OAI/NumberTheory/Beal/LocalModel/Construction.lean 20/39 commands 1536 -> 1502 (
 OAI/NumberTheory/Beal/LocalModel/Construction.lean 30/39 commands 1739 -> 1699 (40) 934s {'proof': 16, 'header': 18, 'span': 22, 'hint simp_all': 1, 'header proof': 3}
 OAI/NumberTheory/Beal/LocalModel/Construction.lean memory 5.5 free 8.8 hung 0 at 981s
 OAI/NumberTheory/Beal/LocalModel/Construction.lean memory 5.4 free 8.8 hung 0 at 1101s
+OAI/NumberTheory/Beal/LocalModel/Construction.lean searched 39 of 39 commands: 3269 -> 3209 (60) in 1165s gain {'proof': 16, 'header': 18, 'span': 22, 'hint simp_all': 1, 'header proof': 3} undone {'span': 15, 'close simp_all': 2, 'proof': 4}
+    {'local': 33279, 'local ms': 2192519, 'search': 258, 'search ms': 687133, 's closers': 1513, 'span ok': 87, 'span': 33921, 's spans': 496, 'tclose': 4961, 'tclose ms': 738070, 'proof hit': 28, 's proofs': 468, 's drop': 66, 'full': 13935, 'full ms': 1907868, 's header': 405, 'span full no': 29, 'undone': 21, 'item unusable': 6, 'header unusable': 1}
+OAI/NumberTheory/Beal/LocalModel/Construction.lean part 0 of 1 finished
+OAI/NumberTheory/Beal/Angle/Small.lean: loaded in 12s, 3 commands, errors 0
+OAI/NumberTheory/Beal/Angle/Small.lean memory 2.2 free 12.5 hung 0 at 16s
