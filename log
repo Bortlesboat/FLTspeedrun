@@ -4,3 +4,4 @@ OAI/M86.lean: loaded in 44s, 473 commands, errors 0
 OAI/M86.lean memory 2.3 free 12.8 hung 0 at 48s
 OAI/M86.lean memory 2.3 free 12.7 hung 0 at 169s
 HIT 190 -> 3 70ms Cone.Costs.free_low :: apply Exists.choose ;   tauto <= let := V.finite_supp.fintype let g («p» : V.supp) x := V.encode x p.val choose t ht using fun «p» : V.supp => CompactIccSpace.isCompact_Icc.bddBelow_image V Con
+OAI/M86.lean memory 2.3 free 12.7 hung 0 at 289s
