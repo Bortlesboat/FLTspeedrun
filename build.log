@@ -1,18 +1,1 @@
-✖ [8927/8986] Building FLT.Terms (6.5s)
-trace: .> LEAN_PATH=/home/runner/work/FLTspeedrun/FLTspeedrun/proof-tokens/.lake/packages/Cli/.lake/build/lib/lean:/home/runner/work/FLTspeedrun/FLTspeedrun/proof-tokens/.lake/packages/batteries/.lake/build/lib/lean:/home/runner/work/FLTspeedrun/FLTspeedrun/proof-tokens/.lake/packages/Qq/.lake/build/lib/lean:/home/runner/work/FLTspeedrun/FLTspeedrun/proof-tokens/.lake/packages/aesop/.lake/build/lib/lean:/home/runner/work/FLTspeedrun/FLTspeedrun/proof-tokens/.lake/packages/proofwidgets/.lake/build/lib/lean:/home/runner/work/FLTspeedrun/FLTspeedrun/proof-tokens/.lake/packages/importGraph/.lake/build/lib/lean:/home/runner/work/FLTspeedrun/FLTspeedrun/proof-tokens/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/home/runner/work/FLTspeedrun/FLTspeedrun/proof-tokens/.lake/packages/plausible/.lake/build/lib/lean:/home/runner/work/FLTspeedrun/FLTspeedrun/proof-tokens/.lake/packages/mathlib/.lake/build/lib/lean:/home/runner/work/FLTspeedrun/FLTspeedrun/proof-tokens/.lake/build/lib/lean /home/runner/.elan/toolchains/leanprover--lean4---v4.34.1/bin/lean /home/runner/work/FLTspeedrun/FLTspeedrun/proof-tokens/FLT/Terms.lean -o /home/runner/work/FLTspeedrun/FLTspeedrun/proof-tokens/.lake/build/lib/lean/FLT/Terms.olean -i /home/runner/work/FLTspeedrun/FLTspeedrun/proof-tokens/.lake/build/lib/lean/FLT/Terms.ilean -c /home/runner/work/FLTspeedrun/FLTspeedrun/proof-tokens/.lake/build/ir/FLT/Terms.c --setup /home/runner/work/FLTspeedrun/FLTspeedrun/proof-tokens/.lake/build/ir/FLT/Terms.setup.json --json
-error: FLT/Terms.lean:362:47: unsolved goals
-g : Rate
-a i : ℤ
-⊢ rexp (↑a * g.l) ^ i = rexp (↑a * g.l * ↑i)
-warning: FLT/Terms.lean:363:11: This simp argument is unused:
-  ← exp_nat_mul
-
-Hint: Omit it from the simp argument list.
-  [apply] simp [r]
-
-Note: Simp arguments with `←` have the additional effect of removing the other direction from the simp set, even if the simp argument itself is unused. If the hint above does not work, try replacing `←` with `-` to only get that effect and silence this warning.
-
-Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
-Some required targets logged failures:
-- FLT.Terms
-error: build failed
+✔ [8927/8986] Built FLT.Terms (8.0s)
