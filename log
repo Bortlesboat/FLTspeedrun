@@ -36,3 +36,4 @@ OAI/M178.lean 30/31 commands 1623 -> 1584 (39) 509s {'hint grind': 2, 'hint simp
 OAI/M178.lean memory 5.5 free 9.1 hung 0 at 567s
 OAI/M178.lean memory 5.5 free 9.1 hung 0 at 687s
 OAI/M178.lean memory 5.5 free 9.1 hung 0 at 807s
+OAI/M178.lean memory 5.5 free 9.1 hung 0 at 927s
