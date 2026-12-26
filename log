@@ -77,3 +77,11 @@ OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Arch.lean 140/247 commands 5759
 OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Arch.lean 150/247 commands 5940 -> 5828 (112) 942s {'span': 1, 'hint grind': 1, 'header': 92, 'proof': 6, 'header proof': 12, 'hint simpa': 4}
 OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Arch.lean 160/247 commands 6162 -> 6041 (121) 953s {'span': 1, 'hint grind': 1, 'header': 97, 'proof': 6, 'header proof': 12, 'hint simpa': 4}
 OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Arch.lean 170/247 commands 6334 -> 6206 (128) 984s {'span': 1, 'hint grind': 1, 'header': 100, 'proof': 6, 'header proof': 16, 'hint simpa': 4}
+OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Arch.lean 180/247 commands 6522 -> 6384 (138) 995s {'span': 1, 'hint grind': 1, 'header': 110, 'proof': 6, 'header proof': 16, 'hint simpa': 4}
+OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Arch.lean 190/247 commands 6677 -> 6529 (148) 1002s {'span': 1, 'hint grind': 1, 'header': 120, 'proof': 6, 'header proof': 16, 'hint simpa': 4}
+OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Arch.lean memory 4.9 free 8.6 hung 0 at 1002s
+OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Arch.lean 200/247 commands 6819 -> 6668 (151) 1007s {'span': 1, 'hint grind': 1, 'header': 126, 'proof': 6, 'header proof': 16, 'hint simpa': 4}
+OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Arch.lean 210/247 commands 6961 -> 6797 (164) 1013s {'span': 1, 'hint grind': 1, 'header': 136, 'proof': 6, 'header proof': 16, 'hint simpa': 4}
+OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Arch.lean 220/247 commands 7094 -> 6924 (170) 1018s {'span': 1, 'hint grind': 1, 'header': 142, 'proof': 6, 'header proof': 16, 'hint simpa': 4}
+OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Arch.lean 230/247 commands 7204 -> 7034 (170) 1022s {'span': 1, 'hint grind': 1, 'header': 142, 'proof': 6, 'header proof': 16, 'hint simpa': 4}
+OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Arch.lean 240/247 commands 7303 -> 7133 (170) 1024s {'span': 1, 'hint grind': 1, 'header': 142, 'proof': 6, 'header proof': 16, 'hint simpa': 4}
