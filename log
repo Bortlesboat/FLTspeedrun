@@ -8,3 +8,6 @@ files changed  36 files changed, 3201 insertions(+), 3454 deletions(-) tokens 21
 22s ⚠ [8935/8991] Built OAI.NumberTheory.Transcendence.Shared.SpectralBooks.Fermion (18s)
 25s ⚠ [8936/8991] Built OAI.NumberTheory.Beal.Mean.Refine (21s)
 35s ⚠ [8937/8991] Built OAI.NumberTheory.Beal.Cone.PriceModel (10s)
+48s ⚠ [8938/8991] Built OAI.M83 (12s)
+54s ✔ [8939/8991] Built OAI.M74 (19s)
+55s ⚠ [8940/8991] Built OAI.NumberTheory.Beal.Gauss.Sign (20s)
