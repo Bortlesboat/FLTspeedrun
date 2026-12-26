@@ -26,3 +26,5 @@ OAI/M278.lean 20/67 commands 3822 -> 3759 (63) 2495s {'span': 46, 'proof': 4, 'h
 OAI/M278.lean memory 5.7 free 8.9 hung 1 at 2570s
 OAI/M278.lean 30/67 commands 4206 -> 4136 (70) 2585s {'span': 46, 'proof': 4, 'header': 8, 'header proof': 18}
 OAI/M278.lean 40/67 commands 4486 -> 4410 (76) 2614s {'span': 46, 'proof': 4, 'header': 8, 'header proof': 18}
+OAI/M278.lean 50/67 commands 4711 -> 4631 (80) 2647s {'span': 46, 'proof': 4, 'header': 8, 'header proof': 18, 'hint simp_all': 4}
+OAI/M278.lean 60/67 commands 4859 -> 4779 (80) 2652s {'span': 46, 'proof': 4, 'header': 8, 'header proof': 18, 'hint simp_all': 4}
