@@ -45,3 +45,7 @@ OAI/M237.lean 30/31 commands 7463 -> 7347 (116) 351s {'pattern let': 58, 'join':
 OAI/M237.lean memory 2.4 free 12.3 hung 0 at 396s
 OAI/M237.lean searched 31 of 31 commands: 8489 -> 8336 (153) in 509s gain {'pattern let': 58, 'join': 8, 'fold typed': 16, 'fold plain': 7, 'pattern obtain': 30, 'this': 1, 'pattern intro': 29} undone {}
     {'local': 673, 'local ms': 1709654, 'try join': 46, 'hit join': 6, 'block unusable': 3, 'full': 159, 'full ms': 384894, 'try pattern rintro': 19, 'try pattern let': 306, 'try pattern obtain': 166, 'hit pattern let': 16, 'try have small': 9, 'try fold typed': 106, 'try fold plain': 33, 'try unused have': 56, 'hit pattern obtain': 7, 'hit fold plain': 3, 'hit fold typed': 7, 'time': 23, 'no paths': 3, 'try by exact': 2, 'try this': 1, 'hit this': 1, 'try pattern intro': 29, 'hit pattern intro': 8}
+OAI/M237.lean merge 0 tokens 8708 -> 8555 (153) errors 3 changed 0 bad 1 other 0 31s
+     566 unexpected identifier; expected ')', ',' or ':'
+     565 Function expected at   TensorHeight.WeightedPrices.PowerBound.res (Function.IntegralEntries.of_fits h ha) ?m.330 ?m.331 but this term has type   ∃ «X» x «L» v,     («L».rawOf v).obj.Res ?m.327 ∧      
+     546 unsolved goals K S : Type inst✝² : Field «K» inst✝¹ : NumberField «K» inst✝ : TensorHeight.Places «K» D Y s : TensorPrice.Menu «K» «S» h : TensorHeight.PriceComparison (fun «p» => «p».pay D - «p».pay 
