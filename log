@@ -34,3 +34,5 @@ OAI/M41.lean memory 2.4 free 12.2 hung 0 at 176s
 HIT 8 -> 1 656ms CrossingImpliesPatch.assemblyStep :: nlinarith <= simpa [mul_comm «K»] using hK.mul_le_mul_left _
 OAI/M41.lean memory 2.4 free 12.2 hung 0 at 296s
 OAI/M41.lean memory 2.4 free 12.2 hung 0 at 416s
+OAI/M41.lean 20/21 commands 820 -> 810 (10) 520s {'deep cases': 2, 'deep unfold': 2, 'deep simp': 6}
+OAI/M41.lean memory 2.4 free 12.3 hung 0 at 536s
