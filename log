@@ -64,3 +64,7 @@ OAI/M205.lean 40/49 commands 1676 -> 1620 (56) 852s {'proof': 13, 'drop step': 2
 OAI/M205.lean searched 49 of 49 commands: 1778 -> 1720 (58) in 863s gain {'proof': 13, 'drop step': 2, 'header': 34, 'hint grind': 3, 'hint simp_all': 5, 'header proof': 1} undone {'span': 1}
     {'local': 7874, 'local ms': 1099903, 'search': 101, 'search ms': 588367, 'time': 1, 's closers': 1092, 'span ok': 46, 'span': 14131, 's spans': 210, 'tclose': 1155, 'tclose ms': 274829, 's proofs': 135, 's drop': 46, 'full': 10741, 'full ms': 2256877, 'item unusable': 2, 'span full no': 29, 's header': 841, 'proof hit': 5, 'undone': 1, 'header unusable': 2}
 OAI/M205.lean part 0 of 1 finished
+OAI/NumberTheory/Transcendence/Schanuel/TensorHeight/Signs.lean: loaded in 42s, 298 commands, errors 28
+OAI/NumberTheory/Transcendence/Schanuel/TensorHeight/Signs.lean searched 0 of 0 commands: 0 -> 0 (0) in 42s gain {} undone {}
+    {}
+OAI/NumberTheory/Transcendence/Schanuel/TensorHeight/Signs.lean part 0 of 1 finished
