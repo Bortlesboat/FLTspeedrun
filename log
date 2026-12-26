@@ -31,3 +31,6 @@ OAI/M86.lean 40/100 commands 4417 -> 4328 (89) 2822s {'hint simp_all': 14, 'span
 OAI/M86.lean memory 5.5 free 9.1 hung 0 at 2840s
 OAI/M86.lean 50/100 commands 4818 -> 4721 (97) 2892s {'hint simp_all': 14, 'span': 31, 'proof': 32, 'header': 11, 'this': 3, 'close grind': 5, 'hint simp': 28, 'drop step': 2, 'close tauto': 3}
 OAI/M86.lean 60/100 commands 5118 -> 5017 (101) 2942s {'hint simp_all': 14, 'span': 31, 'proof': 32, 'header': 15, 'this': 3, 'close grind': 5, 'hint simp': 28, 'drop step': 2, 'close tauto': 3}
+OAI/M86.lean memory 5.5 free 9.2 hung 0 at 2960s
+OAI/M86.lean 70/100 commands 5362 -> 5251 (111) 2986s {'hint simp_all': 14, 'span': 31, 'proof': 32, 'header': 24, 'this': 3, 'close grind': 5, 'hint simp': 28, 'drop step': 2, 'close tauto': 3, 'header proof': 4}
+OAI/M86.lean 80/100 commands 5572 -> 5451 (121) 2997s {'hint simp_all': 14, 'span': 31, 'proof': 32, 'header': 30, 'this': 3, 'close grind': 5, 'hint simp': 28, 'drop step': 2, 'close tauto': 3, 'header proof': 5}
