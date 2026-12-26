@@ -60,3 +60,6 @@ OAI/NumberTheory/Beal/WindowPrice/Recession.lean part 0 of 1 finished
 OAI/M93.lean: loaded in 59s, 759 commands, errors 142
 OAI/M93.lean memory 2.9 free 11.8 hung 0 at 63s
 OAI/M93.lean memory 5.4 free 8.9 hung 0 at 183s
+OAI/M93.lean searched 4 of 4 commands: 919 -> 914 (5) in 263s gain {'proof': 4, 'header': 1} undone {}
+    {'local': 8643, 'local ms': 474155, 'search': 78, 'search ms': 219129, 's closers': 343, 'span ok': 22, 'span': 6353, 's spans': 69, 'tclose': 1166, 'tclose ms': 96331, 's proofs': 45, 's drop': 5, 'span full no': 21, 'proof hit': 2, 'full': 1614, 'full ms': 98217, 'header unusable': 1, 's header': 23}
+OAI/M93.lean part 0 of 1 finished
