@@ -1,2 +1,6 @@
 pkill: killing pid 1061 failed: Operation not permitted
 pkill: killing pid 1551 failed: Operation not permitted
+OAI/NumberTheory/Transcendence/Schanuel/TensorHeight/Signs.lean: loaded in 48s, 298 commands, errors 0
+OAI/NumberTheory/Transcendence/Schanuel/TensorHeight/Signs.lean searched 0 of 183 commands: 0 -> 0 (0) in 48s gain {} undone {}
+    {}
+cp: cannot stat '/mnt/w/out/gd2/new/OAI.NumberTheory.Transcendence.Schanuel.TensorHeight.Signs.lean': No such file or directory
