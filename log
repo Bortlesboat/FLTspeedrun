@@ -29,3 +29,10 @@ OAI/NumberTheory/Transcendence/Tensor/WireGeometry/Comparison.lean round 1 token
      150 L0.5 lemma _root_.Function.Frame.bill_avg : 𝔼 x ∈ D.m.c :: <lemma _root_.Function.Frame.bill_avg : 𝔼 x ∈ D> declaration uses `sorry`
      152 L0.5 @[fun_prop] lemma _root_.Function.Frame.continuous :: <@[fun_prop] lemma _root_.Function.Frame.continuous_billBou> declaration uses `sorry`
      153 L0.5 lemma _root_.Function.Frame.billBound_zero : K v.b :: <have herr i : v.frameErr i 0 = 0> Unknown identifier `v.frameErr`
+OAI/NumberTheory/Beal/JetBounds/BoundedProbes.lean round 3 tokens 2855 -> 2813 (42) errors 0 changed 0 bad 0 lines 0 23s {'ok': 52, 'kept': 26, 'sections dropped': 4, 'types dropped': 1, 'from headers': 32, 'new variables': 1, 'lines joined': 4, 'name lost': 2}
+OAI/NumberTheory/Beal/JetBounds/BoundedProbes.lean OK saved 42 of 2855 after 4 rounds 102s
+OAI/NumberTheory/Transcendence/Tensor/Diagonal/SoupFast.lean round 0 tokens 32574 -> 32085 (489) errors 9 changed 0 bad 1 lines 5 142s {'ok': 431, 'kept': 62, 'sections dropped': 21, 'types dropped': 3, 'merged': 68, 'from headers': 161, 'new variables': 5, 'lines joined': 38, 'name lost': 8, 'swapped local names': 1}
+     line 103 <₁ : D₁ → ℤ) {b₂ : ℕ} (s₁ : b₂.Slab)> Invalid field `Slab`: The environment does not contain `Nat.Slab`, so it is not possible to project the field `Slab` from 
+     line 235 <able (d₁ : «L».Desc) (v₁ : d₁.W.V) {«L»}> Invalid field `W`: The environment does not contain `Nat.CutDeck.Desc.W`, so it is not possible to project the field 
+     line 275 <(«P» : «L».Exhibit c) (a : d₁.Alt) {d₁}> Invalid field `Alt`: The environment does not contain `Nat.CutDeck.Desc.Alt`, so it is not possible to project the fie
+     487 L0 theorem _root_.LT.lt.stepNear {«P»}: OVal «w» → S  :: <.patchBits b₁ _ _ _ _ p.bpos (by unfold Nat.patchBits> unsolved goals D₁ : Type p : Grammar.Params b₁ w₁ : ℕ I : Type b : I → ℕ L : (i : I) → (b i).CutDeck D₁ «p».rate «p».K A : (i : I) → («L» i).Catalog (Grammar.Extended D₁) x : (i : I) → Fin (b i) → Boo
