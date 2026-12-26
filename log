@@ -76,3 +76,4 @@ OAI/NumberTheory/Beal/JetBounds/Aligned.lean round 1 errors 56 58s
    !! NumberTheory/Beal/JetBounds/Aligned.lean Nat.Primes.Fontaine.basis Function expected at «F».R but this term has type Type Note: Expected a function because this term is being applied to the argument «K»
    !! NumberTheory/Beal/JetBounds/Aligned.lean Nat.Primes.Fontaine.basis_apply Invalid field notation: Function `Nat.Primes.Fontaine.basis` does not have a usable parameter of type `Nat.Primes.Fontaine ...` for which to substitute `«F»` Note: Such a parameter must be explicit, or implicit with a unique name, to be used by field notation
     NumberTheory/Beal/JetBounds/Aligned.lean definitions taken back
+mberTheory/Transcendence/Tensor/WireGeometry/Comparison.lean round 0 errors 0 83s
