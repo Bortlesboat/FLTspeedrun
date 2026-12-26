@@ -1,61 +1,46 @@
 pkill: killing pid 1069 failed: Operation not permitted
 pkill: killing pid 1499 failed: Operation not permitted
-OAI/M86.lean: loaded in 58s, 473 commands, errors 0
-OAI/M86.lean memory 2.5 free 12.6 hung 0 at 62s
-OAI/M86.lean memory 5.5 free 9.3 hung 0 at 182s
-OAI/M86.lean memory 5.5 free 9.2 hung 0 at 302s
-OAI/M86.lean memory 5.5 free 9.2 hung 0 at 422s
-OAI/M86.lean memory 5.5 free 9.3 hung 0 at 542s
-OAI/M86.lean memory 5.5 free 9.2 hung 0 at 662s
-OAI/M86.lean memory 5.5 free 9.2 hung 0 at 782s
-OAI/M86.lean memory 5.5 free 9.2 hung 0 at 902s
-OAI/M86.lean memory 5.5 free 9.2 hung 0 at 1022s
-OAI/M86.lean memory 5.5 free 9.2 hung 0 at 1142s
-OAI/M86.lean memory 5.5 free 9.2 hung 0 at 1262s
-OAI/M86.lean memory 5.6 free 9.2 hung 0 at 1382s
-OAI/M86.lean memory 5.6 free 9.2 hung 0 at 1502s
-OAI/M86.lean 10/101 commands 2549 -> 2479 (70) 1536s {'hint simpa': 7, 'hint grind': 9, 'hint simp': 1, 'span': 23, 'proof': 14, 'header': 7, 'hint simp_all': 8}
-OAI/M86.lean memory 5.6 free 9.2 hung 0 at 1622s
-OAI/M86.lean memory 5.6 free 9.2 hung 0 at 1742s
-OAI/M86.lean 20/101 commands 3400 -> 3318 (82) 1817s {'hint simpa': 7, 'hint grind': 9, 'hint simp': 4, 'span': 32, 'proof': 14, 'header': 7, 'hint simp_all': 8}
-OAI/M86.lean memory 5.6 free 9.2 hung 0 at 1862s
-OAI/M86.lean 30/101 commands 5368 -> 5284 (84) 1960s {'hint simpa': 7, 'hint grind': 9, 'hint simp': 4, 'span': 32, 'proof': 14, 'header': 7, 'hint simp_all': 10}
-OAI/M86.lean memory 5.5 free 9.2 hung 0 at 1982s
-OAI/M86.lean 40/101 commands 5725 -> 5627 (98) 2006s {'hint simpa': 7, 'hint grind': 9, 'hint simp': 4, 'span': 32, 'proof': 14, 'header': 21, 'hint simp_all': 10}
-OAI/M86.lean 50/101 commands 6088 -> 5987 (101) 2083s {'hint simpa': 7, 'hint grind': 9, 'hint simp': 4, 'span': 32, 'proof': 14, 'header': 23, 'hint simp_all': 10, 'close norm_cast': 1}
-OAI/M86.lean memory 5.5 free 9.2 hung 0 at 2102s
-OAI/M86.lean 60/101 commands 6425 -> 6315 (110) 2130s {'hint simpa': 7, 'hint grind': 9, 'hint simp': 4, 'span': 32, 'proof': 14, 'header': 28, 'hint simp_all': 10, 'close norm_cast': 1, 'header proof': 4}
-OAI/M86.lean 70/101 commands 6656 -> 6526 (130) 2170s {'hint simpa': 7, 'hint grind': 9, 'hint simp': 4, 'span': 32, 'proof': 14, 'header': 44, 'hint simp_all': 14, 'close norm_cast': 1, 'header proof': 4}
-OAI/M86.lean 80/101 commands 6857 -> 6724 (133) 2181s {'hint simpa': 7, 'hint grind': 9, 'hint simp': 4, 'span': 32, 'proof': 14, 'header': 45, 'hint simp_all': 14, 'close norm_cast': 1, 'header proof': 6}
-OAI/M86.lean 90/101 commands 7015 -> 6875 (140) 2188s {'hint simpa': 7, 'hint grind': 9, 'hint simp': 4, 'span': 32, 'proof': 14, 'header': 52, 'hint simp_all': 14, 'close norm_cast': 1, 'header proof': 6}
-OAI/M86.lean 100/101 commands 7160 -> 7015 (145) 2190s {'hint simpa': 7, 'hint grind': 9, 'hint simp': 4, 'span': 32, 'proof': 14, 'header': 57, 'hint simp_all': 14, 'close norm_cast': 1, 'header proof': 6}
-OAI/M86.lean searched 101 of 101 commands: 7170 -> 7025 (145) in 2190s gain {'hint simpa': 7, 'hint grind': 9, 'hint simp': 4, 'span': 32, 'proof': 14, 'header': 57, 'hint simp_all': 14, 'close norm_cast': 1, 'header proof': 6} undone {'span': 14, 'this': 1, 'close tauto': 1, 'close simpa': 2}
-    {'local': 56474, 'local ms': 5011777, 'search': 464, 'search ms': 1709138, 's closers': 3794, 'span ok': 257, 'span': 68481, 's spans': 848, 's proofs': 545, 's drop': 146, 'tclose': 5984, 'tclose ms': 881253, 'span full no': 160, 'proof hit': 22, 'full': 36230, 'full ms': 3639224, 's header': 940, 'undone': 18, 'item unusable': 15, 'header unusable': 2}
-OAI/M86.lean part 0 of 3 finished
-OAI/NumberTheory/Beal/Jets/WittScale.lean: loaded in 49s, 595 commands, errors 69
-OAI/NumberTheory/Beal/Jets/WittScale.lean memory 2.2 free 12.8 hung 0 at 53s
-OAI/NumberTheory/Beal/Jets/WittScale.lean memory 5.5 free 9.1 hung 0 at 174s
-OAI/NumberTheory/Beal/Jets/WittScale.lean memory 5.5 free 9.1 hung 0 at 294s
-OAI/NumberTheory/Beal/Jets/WittScale.lean memory 5.5 free 9.1 hung 0 at 414s
-OAI/NumberTheory/Beal/Jets/WittScale.lean 10/89 commands 1312 -> 1308 (4) 496s {'span': 1, 'header': 3}
-OAI/NumberTheory/Beal/Jets/WittScale.lean memory 5.5 free 9.1 hung 0 at 534s
-OAI/NumberTheory/Beal/Jets/WittScale.lean 20/89 commands 1997 -> 1985 (12) 645s {'span': 2, 'header': 10}
-OAI/NumberTheory/Beal/Jets/WittScale.lean memory 5.5 free 9.1 hung 0 at 654s
-STUCK local '  use .«mk» ht hf μ φ hφ c.le.has_mask_of_ker_le (k\n      m.modO.toAddMonoidHom) φ J h'
-STUCK local '  use ν h .«mk» ht hf μ φ hφ c.le.has_mask_of_ker_le (k\n      m.modO.toAddMonoidHom) φ J h'
-OAI/NumberTheory/Beal/Jets/WittScale.lean memory 5.5 free 9.1 hung 2 at 774s
-OAI/NumberTheory/Beal/Jets/WittScale.lean 30/89 commands 2471 -> 2447 (24) 815s {'span': 4, 'header': 10, 'proof': 1, 'hint grind': 9, 'hint simp_all': 5}
-OAI/NumberTheory/Beal/Jets/WittScale.lean memory 5.5 free 9.0 hung 2 at 894s
-OAI/NumberTheory/Beal/Jets/WittScale.lean 40/89 commands 2826 -> 2795 (31) 923s {'span': 4, 'header': 10, 'proof': 3, 'hint grind': 9, 'hint simp_all': 5}
-OAI/NumberTheory/Beal/Jets/WittScale.lean 50/89 commands 3094 -> 3060 (34) 973s {'span': 4, 'header': 12, 'proof': 3, 'hint grind': 9, 'hint simp_all': 5, 'header proof': 1}
-OAI/NumberTheory/Beal/Jets/WittScale.lean 60/89 commands 3323 -> 3286 (37) 1010s {'span': 4, 'header': 15, 'proof': 3, 'hint grind': 9, 'hint simp_all': 5, 'header proof': 1}
-OAI/NumberTheory/Beal/Jets/WittScale.lean memory 5.5 free 9.1 hung 2 at 1014s
-OAI/NumberTheory/Beal/Jets/WittScale.lean 70/89 commands 3511 -> 3465 (46) 1024s {'span': 4, 'header': 24, 'proof': 3, 'hint grind': 9, 'hint simp_all': 5, 'header proof': 1}
-OAI/NumberTheory/Beal/Jets/WittScale.lean 80/89 commands 3646 -> 3596 (50) 1031s {'span': 4, 'header': 28, 'proof': 3, 'hint grind': 9, 'hint simp_all': 5, 'header proof': 1}
-OAI/NumberTheory/Beal/Jets/WittScale.lean searched 89 of 89 commands: 3727 -> 3676 (51) in 1033s gain {'span': 4, 'header': 29, 'proof': 3, 'hint grind': 9, 'hint simp_all': 5, 'header proof': 1} undone {'proof': 3, 'close simp': 2, 'close norm_num': 2, 'span': 1, 'close infer_instance': 1}
-    {'full': 23273, 'full ms': 3402332, 'local': 10440, 'local ms': 975994, 'span ok': 94, 'span': 28008, 's header': 1026, 'search': 110, 'search ms': 481754, 's closers': 1327, 's spans': 280, 'tclose': 1826, 'tclose ms': 331641, 's proofs': 156, 's drop': 67, 'span full no': 73, 'proof hit': 6, 'header unusable': 4, 'undone': 9, 'stuck': 2, 'time': 4}
-OAI/NumberTheory/Beal/Jets/WittScale.lean part 0 of 1 finished
-OAI/NumberTheory/Beal/JetBounds/Aligned.lean: loaded in 39s, 314 commands, errors 86
-OAI/NumberTheory/Beal/JetBounds/Aligned.lean searched 0 of 0 commands: 0 -> 0 (0) in 39s gain {} undone {}
-    {}
-OAI/NumberTheory/Beal/JetBounds/Aligned.lean part 0 of 1 finished
+lean says: /mnt/w/cmd/Golf.lean:485:6: error: mutable variable `cl` cannot be shadowed
+773 sections
+217 end section
+64 two declarations, others include
+47 two declarations, others 
+44 end end
+35 one declaration, others include
+20 one declaration, others 
+12 two include in a row
+10 two variable commands in a row
+5 two declarations, others local
+5 one declaration, others open
+3 no declaration
+3 one declaration, others omit
+3 two open in a row
+2 two declarations, others include local
+2 one declaration, others include omit
+2 two declarations, others end include section
+2 two declarations, others include open
+1 file ends with end
+1 two declarations, others include omit
+1 one declaration, others set_option
+1 one declaration, others include open
+1 two declarations, others universe
+1 one declaration, others local
+1 one declaration, others end include local section set_option
+1 one declaration, others include local set_option
+1 one declaration, others local set_option
+1 two declarations, others open
+1 two declarations, others end include omit open section
+1 two declarations, others local open
+v2 ['OAI/M208.lean:1074', 'OAI/NumberTheory/Beal/JetBounds/Aligned.lean:979', 'OAI/NumberTheory/Beal/JetBounds/Aligned.lean:1022', 'OAI/NumberTheory/Beal/JetBounds/Aligned.lean:1023', 'OAI/NumberTheory/Beal/JetBounds/Aligned.lean:1025', 'OAI/NumberTheory/Beal/JetBounds/Aligned.lean:1136', 'OAI/NumberTheory/Beal/Jets/WittScale.lean:1690', 'OAI/NumberTheory/Beal/Jets/WittScale.lean:1857']
+one  ['OAI/M176.lean:438', 'OAI/M176.lean:579', 'OAI/M178.lean:392', 'OAI/M178.lean:925', 'OAI/M246.lean:24', 'OAI/M246.lean:548', 'OAI/M86.lean:1082', 'OAI/M86.lean:1413']
+one include ['OAI/M178.lean:135', 'OAI/M178.lean:689', 'OAI/M178.lean:856', 'OAI/M208.lean:184', 'OAI/M208.lean:644', 'OAI/M226.lean:326', 'OAI/M246.lean:439', 'OAI/M278.lean:344']
+none ['OAI/M176.lean:460', 'OAI/M264.lean:1153', 'OAI/NumberTheory/Beal/SpectralBound/Inequality.lean:313']
+endfile ['FLT/Terms.lean']
+Traceback (most recent call last):
+  File "/mnt/w/cmd/gdrun.py", line 15, in <module>
+    w = golf.Worker(rel, threads=int(os.environ.get('GOLF_THREADS', '2')), path=os.path.abspath(src))
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/w/cmd/golf.py", line 102, in __init__
+    assert self.info and self.info["op"] == "loaded", self.info
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: None
