@@ -27,11 +27,12 @@ theorem of_abs (h : |x| ≤ g.r a) : x ≤ g.r a := (le_abs_self x).trans h
 theorem lone (h : 1 ≤ x) : g.r 0 ≤ x := by simpa
 theorem _root_.By.rates (h : x ≤ g.r a ∧ g.r b ≤ y := by
     constructor <;> repeat' first
-    | assumption
     | exact le_rfl
+    | assumption
     | positivity
     | apply OAI.NumberTheory.Beal.Rate.nat; assumption
     | apply OAI.NumberTheory.Beal.Rate.lnat; assumption
+    | exact OAI.NumberTheory.Beal.Rate.lnat le_rfl
     | apply Eq.le; assumption
     | apply Eq.ge; assumption
     | apply And.right; assumption
