@@ -10,4 +10,4 @@ timeout 600 lean -DautoImplicit=false -o $S/lib/FLT/Terms.olean $D/FLT.Terms.lea
 [ -s chk9$BN.txt ] && python3 -u chk.py $D $REF $OUT/$OD $(cat chk9$BN.txt)
 mkdir -p $OUT/ti9; xargs -P 3 -n 1 timeout 1500 python3 -u tinfo2.py $OUT/ti9 $D < ti9$BN.txt
 echo TI9 DONE
-# 1798316273 oo
+# 1798316396 z
