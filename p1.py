@@ -94,9 +94,11 @@ def prepare(F, x, tree, ctx):
     if not prop: kept &= set(inc)
     r['kept'] = sorted(kept)
     B = []
-    for u in inc:
+    for j in m['inc']:
+        u = x.vars[j].uid
         if u in kept: continue
         v = F.vars[u]; B.append({'n': v.src, 'k': v.kind, 'ty': v.ty, 'raw': '', 'o': 'v', 'u': u})
+        if not v.ty and v.kind != 3: B[-1]['pp'] = c['vars'][j][4]
     hd = []
     for b in d.binders:
         if b.other: hd.append({'n': ' '.join(d.s(z) for z in b.names), 'k': b.kind, 'ty': '', 'raw': x.text[b.a:b.b], 'o': 'h'}); continue
@@ -124,6 +126,10 @@ def work(w, r, d, stat):
         return m
     n = len(r['b']); full = [True] * n
     m = ask(full)
+    if not m['ok'] and any(b.get('pp') for b in r['b']):
+        for b in r['b']:
+            if b.get('pp'): b['ty'] = b['pp']; b['fp'] = 1
+        m = ask(full)
     if not m['ok']: r['why'] = 'expand: ' + str(m.get('err', ['?'])[0])[:200]; return
     r['ok'] = True
     rest = r['b']; hdr = [b['ty'] + ' ' + b['raw'] for b in rest]

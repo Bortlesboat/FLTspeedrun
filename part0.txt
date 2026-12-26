@@ -1,0 +1,15 @@
+OAI/M178.lean
+OAI/M264.lean
+OAI/NumberTheory/Transcendence/Tensor/Diagonal/DiskRouting.lean
+OAI/M226.lean
+OAI/NumberTheory/Beal/Jets/WittScale.lean
+OAI/M93.lean
+OAI/NumberTheory/Transcendence/Schanuel/TensorHeight/Signs.lean
+OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Arch.lean
+OAI/M38.lean
+OAI/M208.lean
+OAI/M176.lean
+OAI/NumberTheory/Beal/LocalModel/Construction.lean
+OAI/NumberTheory/Beal/PowerPrice/Zoom.lean
+OAI/NumberTheory/Beal/ScaledModel/ProfileClosure.lean
+OAI/NumberTheory/Beal/JetBounds/BoundedProbes.lean

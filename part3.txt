@@ -1,0 +1,14 @@
+OAI/M147.lean
+OAI/M41.lean
+OAI/NumberTheory/Beal/Cyclic/Bridge.lean
+OAI/M40.lean
+OAI/M149.lean
+OAI/M203.lean
+OAI/NumberTheory/Transcendence/Shared/SpectralBooks/Fermion.lean
+OAI/NumberTheory/Beal/Mean/Refine.lean
+OAI/M274.lean
+OAI/M86.lean
+OAI/NumberTheory/Beal/Gauss/Sign.lean
+OAI/NumberTheory/Beal/SectorTap/Tile.lean
+OAI/NumberTheory/Beal/Angle/Small.lean
+OAI/M83.lean

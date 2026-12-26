@@ -149,7 +149,12 @@ def checkText (st : Command.State) (text : String) (old? : Option Base) (hb : Na
     return Json.mkObj [("ok", false), ("ms", ms), ("err", toJson errs)]
   for c in expected do
     match fin.env.find? c.name with
-    | none => return Json.mkObj [("ok", false), ("ms", ms), ("err", toJson #[s!"missing {c.name}"])]
+    | none =>
+      -- lemmas that Lean makes on demand inside a proof
+      if allowSorry then
+        if let .str _ l := c.name then
+          if l.startsWith "eq_" || l == "congr_simp" || l.startsWith "hcongr_" || l.startsWith "match_" || l == "injEq" then continue
+      return Json.mkObj [("ok", false), ("ms", ms), ("err", toJson #[s!"missing {c.name}"])]
     | some d =>
       unless sameConst c d (proofs.contains c.name) do
         if let (.defnInfo x, .defnInfo y, some env0) := (c, d, env0?) then
@@ -541,7 +546,8 @@ def ctxJson (i : Nat) (c : Cmd) : IO Json := do
       let ty ← instantiateMVars d.type
       let fv := (collectFVars {} ty).fvarSet
       let deps := (List.range vars.size).filter fun j => fv.contains vars[j]!.fvarId!
-      vs := vs.push <| Json.arr #[d.userName.eraseMacroScopes.toString, bi d.binderInfo, toJson deps, d.isLet]
+      let pp ← try pure (← PrettyPrinter.ppExpr ty).pretty 100000 catch _ => pure ""
+      vs := vs.push <| Json.arr #[d.userName.eraseMacroScopes.toString, bi d.binderInfo, toJson deps, d.isLet, pp]
     let mut cs := #[]
     for k in c.consts do
       let env := c.after.env

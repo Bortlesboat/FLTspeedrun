@@ -1,0 +1,14 @@
+OAI/M205.lean
+OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Envelope/Close.lean
+OAI/NumberTheory/Transcendence/Tensor/WireGeometry/Crossing.lean
+OAI/M96.lean
+OAI/M278.lean
+OAI/NumberTheory/Transcendence/Tensor/WireGeometry/Comparison.lean
+OAI/NumberTheory/Beal/WindowPrice/Existence.lean
+OAI/NumberTheory/Transcendence/Tensor/Diagonal/SeparatorConstruction.lean
+OAI/NumberTheory/Beal/Profile/RasterDensity.lean
+OAI/NumberTheory/Beal/Profile/ProductBinary.lean
+OAI/NumberTheory/Beal/Profile/Saturation.lean
+OAI/NumberTheory/Beal/JetBounds/Taper.lean
+OAI/NumberTheory/Beal/WindowPrice/Recession.lean
+OAI/NumberTheory/Beal/Sensor/Trajectory.lean
