@@ -2410,3 +2410,20 @@ info: OAI/M248.lean:598:2: Try this:
 warning: OAI/M248.lean:745:0: Definition `Nat.Primes.wt_nonneg` is a proposition; use `theorem` instead of `def`
 
 Note: This linter can be disabled with `set_option linter.defProp false`
+⚠ [8969/8983] Built OAI.M176 (54s)
+warning: OAI/M176.lean:105:0: Definition `Cone.Env.Mux.Schedule.Run.val_noiseCoeff` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/M176.lean:429:73: Variable name `k` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _k
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: OAI/M176.lean:526:27: This simp argument is unused:
+  auxLemma'
+
+Hint: Omit it from the simp argument list.
+  [apply] simp_all [Cone.Env.Mux.Schedule.Run.codes_zero]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
