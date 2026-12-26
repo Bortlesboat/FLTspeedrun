@@ -13,3 +13,7 @@ OAI/NumberTheory/Beal/Jets/WittScale.lean merge 1 tokens 22385 -> 22264 (121) er
 OAI/NumberTheory/Beal/Jets/WittScale.lean GD OK saved 121 of 22385 in 171s
 OAI/NumberTheory/Beal/Jets/WittScale.lean: loaded in 57s, 595 commands, errors 0
 OAI/NumberTheory/Beal/Jets/WittScale.lean memory 2.3 free 12.9 hung 0 at 61s
+OAI/NumberTheory/Beal/Jets/WittScale.lean 10/353 commands 5201 -> 5115 (86) 156s {'fold typed': 2, 'pattern let': 53, 'bullet': 2, 'pattern intro': 7, 'fold plain': 8, 'this': 4, 'pattern obtain': 6, 'have small': 4}
+OAI/NumberTheory/Beal/Jets/WittScale.lean 20/353 commands 7334 -> 7239 (95) 180s {'fold typed': 7, 'pattern let': 66, 'bullet': 2, 'pattern intro': 13, 'fold plain': 9, 'this': 5, 'pattern obtain': 11, 'have small': 4, 'unused have': 6}
+OAI/NumberTheory/Beal/Jets/WittScale.lean memory 2.3 free 12.8 hung 0 at 181s
+OAI/NumberTheory/Beal/Jets/WittScale.lean 30/353 commands 8650 -> 8534 (116) 185s {'fold typed': 7, 'pattern let': 66, 'bullet': 2, 'pattern intro': 13, 'fold plain': 10, 'this': 5, 'pattern obtain': 11, 'have small': 4, 'unused have': 6, 'join': 2}
