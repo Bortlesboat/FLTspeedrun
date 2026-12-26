@@ -31,3 +31,5 @@ OAI/NumberTheory/Transcendence/Tensor/Diagonal/DiskBasic.lean 100/107 commands 6
 OAI/NumberTheory/Transcendence/Tensor/Diagonal/DiskBasic.lean searched 107 of 107 commands: 6323 -> 6203 (120) in 2074s gain {'proof': 28, 'span': 29, 'this': 1, 'hint apply': 6, 'header': 37, 'hint grind': 10, 'header proof': 9} undone {'close grind': 2, 'span': 4, 'close nlinarith': 1, 'proof': 2, 'close simpa': 1, 'hint exact': 1, 'close simp': 2, 'close simp_all': 1}
     {'local': 46858, 'local ms': 2924785, 'search': 404, 'search ms': 1919845, 's closers': 3300, 'span ok': 141, 'span': 56298, 's spans': 673, 'tclose': 6732, 'tclose ms': 988535, 's proofs': 537, 's drop': 52, 'proof hit': 17, 'full': 29714, 'full ms': 4463833, 'header unusable': 7, 's header': 1290, 'undone': 14, 'item unusable': 6, 'span full no': 95, 'search hit': 1}
 OAI/NumberTheory/Transcendence/Tensor/Diagonal/DiskBasic.lean part 2 of 4 finished
+OAI/M264.lean: loaded in 100s, 253 commands, errors 0
+OAI/M264.lean memory 2.2 free 12.8 hung 0 at 104s
