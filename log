@@ -49,3 +49,7 @@ OAI/NumberTheory/Beal/JetBounds/Aligned.lean 140/177 commands 8647 -> 8564 (83) 
 OAI/NumberTheory/Beal/JetBounds/Aligned.lean 150/177 commands 8880 -> 8797 (83) 100s {'fold typed': 27, 'pattern let': 51, 'join': 4, 'fold plain': 4, 'have small': 7, 'pattern obtain': 15, 'this': 1}
 OAI/NumberTheory/Beal/JetBounds/Aligned.lean 160/177 commands 9024 -> 8941 (83) 100s {'fold typed': 27, 'pattern let': 51, 'join': 4, 'fold plain': 4, 'have small': 7, 'pattern obtain': 15, 'this': 1}
 OAI/NumberTheory/Beal/JetBounds/Aligned.lean 170/177 commands 9154 -> 9071 (83) 100s {'fold typed': 27, 'pattern let': 51, 'join': 4, 'fold plain': 4, 'have small': 7, 'pattern obtain': 15, 'this': 1}
+OAI/NumberTheory/Beal/JetBounds/Aligned.lean searched 177 of 177 commands: 10791 -> 10680 (111) in 117s gain {'fold typed': 27, 'pattern let': 51, 'join': 4, 'fold plain': 4, 'have small': 7, 'pattern obtain': 15, 'this': 1} undone {}
+    {'local': 353, 'local ms': 208170, 'try have small': 11, 'try fold typed': 82, 'hit fold typed': 7, 'full': 60, 'try join': 62, 'try fold plain': 25, 'full ms': 124932, 'try pattern let': 92, 'try pattern obtain': 39, 'hit pattern obtain': 3, 'hit have small': 2, 'try this': 2, 'hit this': 1, 'try unused have': 16, 'block unusable': 4, 'hit pattern let': 12, 'hit join': 3, 'no paths': 5, 'hit fold plain': 3, 'try pattern intro': 2, 'try pattern rintro': 1}
+OAI/NumberTheory/Beal/JetBounds/Aligned.lean merge 0 tokens 11911 -> 11800 (111) errors 1 changed 6 bad 1 other 0 28s
+     1220 expected '*' or checkColGt
