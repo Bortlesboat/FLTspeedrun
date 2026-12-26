@@ -543,6 +543,20 @@ partial def load (path : String) (mod : Name) : IO FileState := do
     ps := ps'
   return { input, cmds }
 
+/-- Does `e` have the shape of `p`, where the metavariables of `p` stand for anything and universes do not matter? -/
+partial def fits (p e : Expr) : Bool :=
+  if p.getAppFn.isMVar then true else
+  match p, e with
+  | .mdata _ p, e => fits p e
+  | p, .mdata _ e => fits p e
+  | .app f a, .app g b => fits f g && fits a b
+  | .lam _ t b _, .lam _ u c _ => fits t u && fits b c
+  | .forallE _ t b _, .forallE _ u c _ => fits t u && fits b c
+  | .proj _ i s, .proj _ j t => i == j && fits s t
+  | .const n _, .const m _ => n == m
+  | .sort _, .sort _ => true
+  | p, e => p == e
+
 /-- The section variables in scope at a command (name, bracket, the variables that the type mentions) and,
 for each constant that the command declares, which of them became arguments and the arguments after them. -/
 def ctxJson (i : Nat) (c : Cmd) : IO Json := do
@@ -568,9 +582,8 @@ def ctxJson (i : Nat) (c : Cmd) : IO Json := do
         let v := vars[j]
         let d ← v.fvarId!.getDecl
         if let .forallE n t b _ := ty then
-          -- universe names may differ, so compare the shapes with the levels erased
-          let er (e : Expr) := (e.replaceLevel fun l => if l.isParam || l.isMVar then some (.param `u) else none)
-          if n.eraseMacroScopes == d.userName.eraseMacroScopes && er t == er (← instantiateMVars d.type) then
+          -- universe names may differ, and a type that is not written down is still open here
+          if n.eraseMacroScopes == d.userName.eraseMacroScopes && fits (← instantiateMVars d.type) t then
             inc := inc.push j
             ty := b.instantiate1 v
       let mut rest := #[]

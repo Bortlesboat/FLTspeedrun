@@ -124,6 +124,17 @@ def prepare(F, x, tree, ctx):
     r['npins'] = len(pins)
     kept = F.closure(pins, x.vars) if (pins or prop) else set()
     if not prop: kept &= set(inc)
+    # explicit arguments stay in order: what comes before a kept one is kept as well
+    ch = True
+    while ch:
+        ch = False
+        ex = [u for u in inc if F.vars[u].kind == 0]
+        lastk = max([q for q, u in enumerate(ex) if u in kept], default=-1)
+        new = [u for u in ex[:lastk] if u not in kept]
+        if new:
+            k2 = F.closure(kept | set(new), x.vars)
+            if not prop: k2 &= set(inc)
+            if k2 != kept: kept = k2; ch = True
     r['kept'] = sorted(kept)
     B = []
     for j in m['inc']:

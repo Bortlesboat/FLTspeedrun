@@ -49,9 +49,10 @@ def groups(text, ts, i):
 
 
 class Var:
-    __slots__ = ('uid', 'name', 'src', 'kind', 'ty', 'roots', 'deps', 'cmd')
+    __slots__ = ('uid', 'name', 'src', 'kind', 'ty', 'roots', 'deps', 'cmd', 'old', 'at')
 
     def __init__(s, **k):
+        s.old = None; s.at = None
         for a, b in k.items(): setattr(s, a, b)
 
     def __repr__(s): return f"{BR[s.kind][0]}{s.src or ''}:{s.ty}{BR[s.kind][1]}#{s.uid}"
@@ -80,7 +81,7 @@ class Cmd:
 class File:
     def __init__(self, rel, raw, cmds):
         """cmds: [{'i','start','stop'(bytes),...}] as the worker gives them"""
-        self.rel = rel; self.vars = {}; self.uid = 0; self.cmds = []
+        self.rel = rel; self.raw = raw; self.vars = {}; self.uid = 0; self.cmds = []
         st = [Scope()]
         for c in cmds:
             x = Cmd(); x.i = c['i']; x.start = c['start']; x.stop = c['stop']; x.info = c
@@ -134,11 +135,11 @@ class File:
                 n = root(src) or '_'
                 nm = {v.name: v for v in top if v.name}
                 if not g.ty and n in nm:                    # only the bracket changes
-                    old = nm[n]; v = self.new(name=n, src=src, kind=g.kind, ty=old.ty, roots=old.roots, deps=old.deps, cmd=cmd)
+                    old = nm[n]; v = self.new(name=n, src=old.src, kind=g.kind, ty=old.ty, roots=old.roots, deps=old.deps, cmd=cmd, old=old.uid)
                     top[top.index(old)] = v; ren = {old.uid: v.uid}
                     for j, w in enumerate(top):
                         if any(d in ren for d in w.deps):
-                            w2 = self.new(name=w.name, src=w.src, kind=w.kind, ty=w.ty, roots=w.roots, deps=[ren.get(d, d) for d in w.deps], cmd=w.cmd)
+                            w2 = self.new(name=w.name, src=w.src, kind=w.kind, ty=w.ty, roots=w.roots, deps=[ren.get(d, d) for d in w.deps], cmd=cmd, old=w.uid)
                             ren[w.uid] = w2.uid; top[j] = w2
                     sc.inc = {ren.get(u, u) for u in sc.inc}; sc.nota = [(a, {ren.get(u, u) for u in p}) for a, p in sc.nota]
                     continue

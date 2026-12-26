@@ -629,6 +629,29 @@ class Plan:
             out[-1] = out[-1][:-1]; self._len -= 1
 
 
-def link_old(F):
-    """remember which variable a bracket change started from (model.File makes a new Var for it)"""
-    pass
+def load(rel, d='ctx', p='p1'):
+    """model and phase one data from the files on this PC"""
+    m = rel.replace('/', '.')[:-5]
+    c = json.load(open(os.path.join(golf.TOOLS, d, m + '.ctx.json'), encoding='utf-8'))
+    raw = open(os.path.join(golf.PROOF, rel), 'rb').read().replace(b'\r\n', b'\n')
+    F = model.File(rel, raw, c['cmds'])
+    return F, json.load(open(os.path.join(golf.TOOLS, p, m + '.p1.json'), encoding='utf-8'))['decls']
+
+
+def named_args(dirs):
+    """names used in calls `f (x := ..)`: (last component of f, x)"""
+    out = set()
+    for f in os.listdir(dirs):
+        d = json.load(open(os.path.join(dirs, f), encoding='utf-8'))
+        for r in d['decls']:
+            for t in r.get('na', []): out.add(tuple(t))
+    return out
+
+
+if __name__ == '__main__':
+    for rel in sys.argv[1:]:
+        F, p1 = load(rel)
+        P = Plan(F, p1, {})
+        t = P.run(); a = golf.count(F.raw.decode('utf-8')); b = golf.count(t)
+        print(rel, a, '->', b, a - b, dict(P.log), 'slots', len(P.slots), 'sections kept', len(P.kept_secs), 'of', len(P.sec))
+        os.makedirs('out2', exist_ok=True); open('out2/' + rel.replace('/', '.'), 'w', encoding='utf-8', newline='\n').write(t)
