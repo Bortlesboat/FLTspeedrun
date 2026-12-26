@@ -1,0 +1,45 @@
+!! 569 could not synthesize default value for parameter 'h' using tactics
+!! 569 unsolved goals
+case h.a.a.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.h.
+!! 569 could not synthesize default value for parameter 'h' using tactics
+!! 569 could not synthesize default value for parameter 'h'' using tactics
+!! 569 (deterministic) timeout at `isDefEq`, maximum number of heartbeats (200000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+!! 518 (deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+!! 933 could not synthesize default value for parameter 'h' using tactics
+!! 933 unsolved goals
+case left.h.h.h.h.h
+h : Diagonal.HasCompression
+hT :
+  ∃ «T»,
+    ∀ (s : OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale),
+      «T» ≤ s.T →
+        ∀ {A : Type} {b : FnN A} («S» : Function.Each Nat.Slab b),
+          (∀ (a : A), 0 < b a) →
+            (∀ (a : A), («S» a).Small (s.B (10 ^ 1400)) (s.B 10000)) →
+              Nonempty (s.Compression Recut.recutIndex 10000 «S»)
+s : OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale
+hs : hT.choose ≤ s.T
+A : s.Soup
+small : A.SmallA
+f : A.FastData (s.B 1000) (s.B (10 ^ 200))
+ve :
+  ∀ (A : s.Starter) (x : s.Input),
+    A.val x = ∑ᶠ («p» : { «p» // A.Allowed x «p» }), 2 ^ A.temperature ↑«p» * ↑(∏ j, A.factor ↑j)
+B' : s.Starter := ⋯
+ht : s.recutWidth.Test B'.data.row.option.src 0 fun x => (id x).isSome = true
+this✝ : Signals.Digits s.recutWidth B'.data.row.option.src (s.recutFuel + 1) fun x => x.elim 1 B'.weight
+hm : B'.data
+!! 933 could not synthesize default value for parameter 'h'' using tactics
+!! 684 (kernel) unknown constant 'OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.Starter.Stage.fast'
+
+real	1m13.086s
+user	1m47.746s
+sys	0m2.781s
