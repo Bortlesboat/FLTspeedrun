@@ -49,3 +49,30 @@ OAI/M278.lean merge 1 tokens 13755 -> 13652 (103) errors 2 changed 0 bad 1 other
      1012 unsolved goals K₂ : Type inst✝ : NFld K₂ s : Spectral.Input K₂ C : WindowPrice.TestPrice K₂ sel : s.Selection «C» pol : s.Polar «C» tap : s.Taper fun {«X»} [Finite «X»] [Nonempty «X»] {e} => «C».cost 
 OAI/M278.lean merge 2 tokens 13755 -> 13671 (84) errors 0 changed 0 bad 0 other 0 32s
 OAI/M278.lean GD OK saved 84 of 13755 in 364s
+OAI/NumberTheory/Beal/Sensor/Trajectory.lean: loaded in 11s, 192 commands, errors 0
+OAI/NumberTheory/Beal/Sensor/Trajectory.lean 10/147 commands 1457 -> 1456 (1) 13s {'fold typed': 4}
+OAI/NumberTheory/Beal/Sensor/Trajectory.lean 20/147 commands 2046 -> 2043 (3) 13s {'fold typed': 4, 'fold plain': 2}
+OAI/NumberTheory/Beal/Sensor/Trajectory.lean 30/147 commands 2428 -> 2425 (3) 14s {'fold typed': 4, 'fold plain': 2}
+OAI/NumberTheory/Beal/Sensor/Trajectory.lean 40/147 commands 2936 -> 2930 (6) 14s {'fold typed': 4, 'fold plain': 2}
+OAI/NumberTheory/Beal/Sensor/Trajectory.lean 50/147 commands 3230 -> 3224 (6) 14s {'fold typed': 4, 'fold plain': 2}
+OAI/NumberTheory/Beal/Sensor/Trajectory.lean 60/147 commands 3473 -> 3467 (6) 14s {'fold typed': 4, 'fold plain': 2}
+OAI/NumberTheory/Beal/Sensor/Trajectory.lean 70/147 commands 3685 -> 3679 (6) 14s {'fold typed': 4, 'fold plain': 2}
+OAI/NumberTheory/Beal/Sensor/Trajectory.lean 80/147 commands 3904 -> 3898 (6) 14s {'fold typed': 4, 'fold plain': 2}
+OAI/NumberTheory/Beal/Sensor/Trajectory.lean 90/147 commands 4094 -> 4088 (6) 14s {'fold typed': 4, 'fold plain': 2}
+OAI/NumberTheory/Beal/Sensor/Trajectory.lean 100/147 commands 4290 -> 4284 (6) 14s {'fold typed': 4, 'fold plain': 2}
+OAI/NumberTheory/Beal/Sensor/Trajectory.lean 110/147 commands 4469 -> 4463 (6) 14s {'fold typed': 4, 'fold plain': 2}
+OAI/NumberTheory/Beal/Sensor/Trajectory.lean 120/147 commands 4616 -> 4610 (6) 14s {'fold typed': 4, 'fold plain': 2}
+OAI/NumberTheory/Beal/Sensor/Trajectory.lean 130/147 commands 4723 -> 4717 (6) 14s {'fold typed': 4, 'fold plain': 2}
+OAI/NumberTheory/Beal/Sensor/Trajectory.lean 140/147 commands 4840 -> 4834 (6) 14s {'fold typed': 4, 'fold plain': 2}
+OAI/NumberTheory/Beal/Sensor/Trajectory.lean searched 147 of 147 commands: 4906 -> 4900 (6) in 14s gain {'fold typed': 4, 'fold plain': 2} undone {}
+    {'local': 36, 'local ms': 3233, 'try pattern obtain': 9, 'try have small': 1, 'block unusable': 2, 'full': 21, 'full ms': 4603, 'try join': 6, 'try by exact': 1, 'try fold typed': 15, 'try unused have': 5, 'hit fold typed': 3, 'try fold plain': 2, 'hit fold plain': 1, 'try pattern let': 5}
+OAI/NumberTheory/Beal/Sensor/Trajectory.lean memory 0.0 free 99.0 hung 0 at 29s
+OAI/NumberTheory/Beal/Sensor/Trajectory.lean merge 0 tokens 5223 -> 5217 (6) errors 0 changed 0 bad 0 other 0 9s
+OAI/NumberTheory/Beal/Sensor/Trajectory.lean GD OK saved 6 of 5223 in 25s
+OAI/NumberTheory/Beal/JetBounds/Taper.lean: loaded in 14s, 54 commands, errors 0
+OAI/NumberTheory/Beal/JetBounds/Taper.lean 10/32 commands 1264 -> 1262 (2) 16s {'pattern let': 2, 'have small': 3}
+OAI/NumberTheory/Beal/JetBounds/Taper.lean 20/32 commands 1631 -> 1629 (2) 16s {'pattern let': 2, 'have small': 3}
+OAI/NumberTheory/Beal/JetBounds/Taper.lean 30/32 commands 1792 -> 1790 (2) 16s {'pattern let': 2, 'have small': 3}
+OAI/NumberTheory/Beal/JetBounds/Taper.lean memory 2.2 free 12.9 hung 0 at 18s
+OAI/NumberTheory/Beal/JetBounds/Taper.lean searched 32 of 32 commands: 2529 -> 2524 (5) in 20s gain {'pattern let': 2, 'have small': 3} undone {}
+    {'local': 25, 'local ms': 1612, 'try join': 13, 'try pattern let': 2, 'hit pattern let': 1, 'full': 11, 'full ms': 3310, 'block unusable': 1, 'try fold typed': 8, 'try have small': 1, 'hit have small': 1, 'try unused have': 1}
