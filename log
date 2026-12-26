@@ -17,3 +17,4 @@ OAI/NumberTheory/Beal/Jets/WittScale.lean 30/117 commands 4040 -> 4021 (19) 1157
 OAI/NumberTheory/Beal/Jets/WittScale.lean memory 5.5 free 9.2 hung 0 at 1261s
 OAI/NumberTheory/Beal/Jets/WittScale.lean 40/117 commands 4503 -> 4468 (35) 1370s {'span': 4, 'proof': 16, 'header': 7, 'header proof': 3, 'hint simp_all': 5}
 OAI/NumberTheory/Beal/Jets/WittScale.lean memory 5.5 free 9.2 hung 0 at 1381s
+OAI/NumberTheory/Beal/Jets/WittScale.lean 50/117 commands 4885 -> 4847 (38) 1441s {'span': 4, 'proof': 16, 'header': 10, 'header proof': 3, 'hint simp_all': 5}
