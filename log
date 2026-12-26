@@ -51,3 +51,6 @@ OAI/NumberTheory/Beal/Profile/ProductBinary.lean fine without 17 51s
 OAI/NumberTheory/Beal/Profile/Saturation.lean fine without 17 26s
 OAI/NumberTheory/Beal/ScaledModel/ProfileClosure.lean fine without 17 18s
 OAI/NumberTheory/Beal/SectorTap/Sweep.lean fine without 17 20s
+OAI/NumberTheory/Beal/SectorTap/Tile.lean fine without 17 31s
+OAI/NumberTheory/Beal/Sensor/Trajectory.lean fine without 9 16s
+OAI/NumberTheory/Beal/Segre/Thermal.lean fine without 18 51s
