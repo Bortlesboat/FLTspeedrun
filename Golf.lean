@@ -581,6 +581,13 @@ def ctxJson (i : Nat) (c : Cmd) : IO Json := do
       for h : j in [0:vars.size] do
         let v := vars[j]
         let d ← v.fvarId!.getDecl
+        let nm := d.userName.eraseMacroScopes
+        let mut hidden := false                 -- a later variable with this name hides it
+        if d.binderInfo != .instImplicit then
+          for j' in [j+1:vars.size] do
+            let e ← vars[j']!.fvarId!.getDecl
+            if e.userName.eraseMacroScopes == nm && e.binderInfo != .instImplicit then hidden := true
+        if hidden then continue
         if let .forallE n t b _ := ty then
           -- universe names may differ, and a type that is not written down is still open here
           if n.eraseMacroScopes == d.userName.eraseMacroScopes && fits (← instantiateMVars d.type) t then

@@ -219,6 +219,9 @@ def work(w, r, d, stat):
     for q, b in enumerate(rest): b['t'] = 0 if (q in ok or not b['ty']) and b['k'] != 3 and not b['raw'] else 1
 
 
+REDO = json.load(open(os.path.join(golf.TOOLS, 'redo.txt'))) if os.environ.get('REDO') else None
+
+
 def run(rel, out):
     t0 = time.time(); w = golf.Worker(rel, threads=2)
     w.send({'op': 'ctx'}); ctx = {}
@@ -230,6 +233,10 @@ def run(rel, out):
     bad = F.check(ctx)
     trees = {}
     ds = [x for x in F.cmds if x.decl]
+    old = None
+    if REDO and rel in REDO:                    # only some declarations; the others keep their old result
+        old = json.load(open(os.path.join(golf.TOOLS, 'p1', rel.replace('/', '.')[:-5] + '.p1.json'), encoding='utf-8'))['decls']
+        ds = [x for x in ds if x.i in set(REDO[rel])]
     for x in ds: w.send({'op': 'tree', 'i': x.i})
     for x in ds:
         m = w.q.get(timeout=300); trees[m['i']] = m['tree']
@@ -245,6 +252,8 @@ def run(rel, out):
         try: work(w, p[0], p[1], stat)
         except Exception as e: p[0]['ok'] = False; p[0]['why'] = 'py ' + repr(e)
     with ThreadPoolExecutor(3) as ex: list(ex.map(one, prep))
+    if old is not None:
+        new = {r['i']: r for r in res}; res = [new.get(r['i'], r) for r in old]
     json.dump({'file': rel, 'decls': res}, open(os.path.join(out, rel.replace('/', '.')[:-5] + '.p1.json'), 'w'), ensure_ascii=False)
     n = len(res); k = sum(r['ok'] for r in res)
     dropped = sum(golf.count(b['ty']) + 1 for r in res if r['ok'] for b in r['b'] if b['ty'] and not b['t'])

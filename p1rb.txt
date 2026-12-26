@@ -1,0 +1,9 @@
+OAI/M41.lean
+OAI/M264.lean
+OAI/M278.lean
+OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Envelope/Close.lean
+OAI/NumberTheory/Beal/JetBounds/Aligned.lean
+OAI/NumberTheory/Transcendence/Tensor/WireGeometry/Crossing.lean
+OAI/NumberTheory/Transcendence/Schanuel/TensorHeight/Signs.lean
+OAI/M147.lean
+OAI/NumberTheory/Beal/SectorTap/Sweep.lean

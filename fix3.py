@@ -31,8 +31,11 @@ def run(rel, out, NAMED, AT):
         F, d1 = p2.load(rel)
         P = p3.Plan3(F, d1, dict(mode=dict(st['mode']), nohoist=set(st['nohoist']), keepsec=set(st['keepsec']), frozen=set(st['frozen']), nonew=set(st['nonew']), named=named.named(rel), at=AT))
         P.run3(); t = P.text3(); a = golf.count(F.raw.decode('utf-8')); b = golf.count(t); w = comp.wrap(t)
-        msgs, sec = comp.compile(rel, w, os.path.join(out, 'work'))
-        done = msgs[-1]
+        for again in range(4):
+            msgs, sec = comp.compile(rel, w, os.path.join(out, 'work'))
+            done = msgs[-1]
+            if done['op'] == 'done': break
+            time.sleep(30 + 40 * again)                 # most likely the memory was full
         lines = w.split('\n'); starts = [0]
         for l in lines: starts.append(starts[-1] + len(l) + 1)
         ns = nonspace(w); nt = nonspace(t); wh = sorted((nt[o], i) for o, i in P.where if i is not None)

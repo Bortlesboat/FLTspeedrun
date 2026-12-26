@@ -1,4 +1,4 @@
 pkill -9 -x lean; pkill -9 -f "python3 -u"; sleep 1
-export PATH=$HOME/.elan/bin:$PATH; export GOLF_LOGS=$OUT/logs; mkdir -p $GOLF_LOGS $OUT/fix; echo 'work/' > $OUT/fix/.gitignore
-xargs -P 4 -n 1 timeout 5000 python3 -u fix3.py $OUT/fix < r5j.txt; free -g | head -2
-# 1798261086 j
+export PATH=$HOME/.elan/bin:$PATH; export GOLF_LOGS=$OUT/logs; export REDO=1; mkdir -p $GOLF_LOGS $OUT/p1
+xargs -P 4 -n 1 timeout 1800 python3 -u p1.py $OUT/p1 < p1rb.txt; free -g | head -2
+# 1798261407 b

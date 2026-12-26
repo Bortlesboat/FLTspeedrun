@@ -117,7 +117,8 @@ class Plan:
         if r and r['ok']: s = set(r['inc'])
         else:
             rs = {root(t[3]) for t in x.ts if not t[3].startswith('.')}
-            s = {v.uid for v in x.vars if v.name and v.name in rs} | set(x.inc)
+            last = {v.name: v.uid for v in x.vars if v.name}      # a later variable hides an earlier one with its name
+            s = {u for n, u in last.items() if n in rs} | set(x.inc)
             for at, u in x.nota:
                 if at and at[0] in {t[3] for t in x.ts}: s |= u
         s = F.closure(s, x.vars) if s else s
@@ -716,7 +717,7 @@ class Plan:
 
     def slot_names(self, x):
         """section variables of the old text -> their new names, at a command that stays"""
-        return {v.name: self.slots[self.uidslot[v.uid]].name for v in x.vars if v.name and v.uid in self.uidslot and self.slots[self.uidslot[v.uid]].name}
+        return {v.name: self.slots[self.uidslot[v.uid]].name if v.uid in self.uidslot else v.name for v in x.vars if v.name and (v.uid not in self.uidslot or self.slots[self.uidslot[v.uid]].name)}
 
     def emit(self):
         F = self.F; raw = F.raw; out = []; pos = 0; self.argren = {}
@@ -737,7 +738,8 @@ class Plan:
             t = x.text
             if x.i in self.ok: t = self.decl_text(x)
             elif x.decl or x.word in ('local notation', 'include', 'omit', 'attribute') or x.word in model.NOTA:
-                ren = self.slot_names(x)
+                ren = self.slot_names(x); us = self.keptD[x.i][0] if x.i in self.keptD else self.nota.get(x.i, set())
+                un = {self.F.vars[u].name for u in us}; ren = {a: b for a, b in ren.items() if a in un}      # only names of variables that are used here
                 if x.word == 'local notation' or x.word in model.NOTA:
                     par = {root(z[3]) for z in x.ts[:next(q for q, z in enumerate(x.ts) if z[3] == '=>')] if not z[3].startswith('"')}
                     ren = {a: b for a, b in ren.items() if a not in par}
@@ -762,7 +764,16 @@ def load(rel, d='ctx', p='p1'):
     c = json.load(open(os.path.join(golf.TOOLS, d, m + '.ctx.json'), encoding='utf-8'))
     raw = open(os.path.join(golf.PROOF, rel), 'rb').read().replace(b'\r\n', b'\n')
     F = model.File(rel, raw, c['cmds'])
-    return F, json.load(open(os.path.join(golf.TOOLS, p, m + '.p1.json'), encoding='utf-8'))['decls']
+    p1 = json.load(open(os.path.join(golf.TOOLS, p, m + '.p1.json'), encoding='utf-8'))['decls']; by = {x.i: x for x in F.cmds}
+    for r in p1:
+        if hidden(F, by[r['i']], r): r['ok'] = False; r['why'] = 'hidden variable'
+    return F, p1
+
+
+def hidden(F, x, r):
+    """phase one took a variable that a later one with the same name hides"""
+    last = {v.name: v.uid for v in x.vars if v.name and v.kind != 3}
+    return any(F.vars[u].name and F.vars[u].kind != 3 and last[F.vars[u].name] != u for u in r.get('inc', ()))
 
 
 def named_args(dirs):
