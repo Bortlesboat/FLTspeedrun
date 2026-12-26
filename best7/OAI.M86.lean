@@ -152,7 +152,7 @@ def _root_.Function.Each.envPi [Finite κ] (A : Cone.Env.Each X₁) : Cone.Env Q
     use Function.Each.rowsPi «R»
     funext
     simp [Cone.Rows.pi_rel, hR]
-def _root_.Cone.Env.Typed I (f : κ → Y) := ∀ x x', A.rel I x x' → f x = f x'
+def _root_.Cone.Env.Typed I (f : κ → Y) := ∀ ⦃x x'⦄, A.rel I x x' → f x = f x'
 def _root_.Cone.Env.Local (f : κ → Y) := ∀ ⦃I x x'⦄, A.rel I x x' → B.rel I F f x F f x'
 def _root_.Cone.Env.IsIso (f : κ ≃ Y) := ∀ I x x', A.rel I x x' ↔ B.rel I F f x F f x'
 variable {f : κ → Y} {g : Y → «Z»} {A «B»}
@@ -495,7 +495,7 @@ theorem _root_.Cone.PriceModel.Body.sep_backed «R» r : b.backed «R» r |>.Sep
 def _root_.Cone.PriceModel.Body.cost (A : Cone.Env «X») :=
   Filter.atTop.limUnder ν r X b.backed A.rows r ord - r * A.rows.base
 end
-def _root_.Cone.PriceModel.Body.FrameLE (b c : Cone.PriceModel.Body «L» «X») d := ∀ Y [Finite Y]
+def _root_.Cone.PriceModel.Body.FrameLE (b c : Cone.PriceModel.Body «L» «X») d := ∀ ⦃Y⦄ [Finite Y]
   [Nonempty Y] f (s : «L».Body Y), s.Sep → (s + b.comap f).ord ≤ (s + c.comap f).ord + d
 theorem _root_.Cone.PriceModel.Body.FrameLE.trans {b : Cone.PriceModel.Body «L» «X»} {c e d d'} :
     b.FrameLE c d → c.FrameLE e d' → b.FrameLE e B d d' := by

@@ -701,7 +701,7 @@ structure _root_.Function.Constraints where
   mul {x y } {«p» q} : L₁ x «p» → L₁ y q → L₁ M x y B «p» q
   mul_upper {x y } {«p» q} : U₁ x «p» → U₁ y q → U₁ M x y B «p» q
   sup {x y } {«p» q} : U₁ x «p» → U₁ y q → U₁ (x ⊔ y) G Max.max «p» q
-def _root_.Function.Consistent := ∀ x y «p» q, L₁ x «p» → U₁ y q → R₁ x y → «p» ≤ q
+def _root_.Function.Consistent := ∀ ⦃x y «p» q⦄, L₁ x «p» → U₁ y q → R₁ x y → «p» ≤ q
 variable {R₁}
 theorem _root_.Function.Compatible.extend {«u» «L» U c} [Tensor.Tropical.SupDistrib A] :
     R₁.Compatible → R₁.IsPowerUnit «u» → U «u» c → «L».Constraints U → R₁.Consistent «L» U → E v

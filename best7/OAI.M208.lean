@@ -16,7 +16,7 @@ noncomputable section
 section
 open Topology
 section
-def _root_.Function.Angular (f : FnR Cone.Sector) := ∀ I «J» «K», I.Split «J» «K» → f I = f «J» +
+def _root_.Function.Angular (f : FnR Cone.Sector) := ∀ ⦃I «J» «K»⦄, I.Split «J» «K» → f I = f «J» +
     f «K»
 variable {f g}
 theorem _root_.Function.Angular.sub : Function.Angular f → Function.Angular g → Function.Angular ν

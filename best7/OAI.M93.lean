@@ -536,8 +536,8 @@ structure _root_.Ultrafilter.Series.Ctx.Iso (Γ : Q) (Δ : «L».Ctx D) (e : Q i
     where
   env : tail i «u» V Δ.A i IsIso F Γ.A i <| e i
   body : tail i «u» Δ.b i = V Γ.b i comap F e i
-def _root_.Ultrafilter.Series.Ctx.Free (b : X i w Cone.PriceModel.Body «L».lab i «C») := ∀ D
-  [Finite.Each D] [Nonempty.Each D] ⦃Δ : «L».Ctx D⦄ f, Γ.Ext Δ f → (Δ.more ν i b i K comap f
+def _root_.Ultrafilter.Series.Ctx.Free (b : X i w Cone.PriceModel.Body «L».lab i «C») := ∀ ⦃D⦄
+  [Finite.Each D] [Nonempty.Each D] ⦃Δ : «L».Ctx D⦄ ⦃f⦄, Γ.Ext Δ f → (Δ.more ν i b i K comap f
   i).price = Δ.price
 def _root_.Ultrafilter.Series.Ctx.At (s : ι → Plane) (x : J Q i «C» «X» i) :=
   Γ.Free names i w eK Cone.PriceModel.bodyTap s i x
@@ -576,9 +576,9 @@ def _root_.Ultrafilter.Series.Ctx.att (Γ : «L».Ctx «C») («P» : «L».Raw 
         i comap ν «p» fee G x i «p».1 «p».2).Encodes Prod.snd).add_left _
 variable («P» : «L».Raw «X») (x : J Q i «C» «X» i)
 def _root_.Ultrafilter.Series.Ctx.inc := X Γ.att «P» x price - Γ.price - P.seed.price
-def _root_.Ultrafilter.Series.Ctx.Supplies := ∀ D [Finite.Each D] [Nonempty.Each D] ⦃Δ : «L».Ctx
+def _root_.Ultrafilter.Series.Ctx.Supplies := ∀ ⦃D⦄ [Finite.Each D] [Nonempty.Each D] ⦃Δ : «L».Ctx
     D⦄
-  f, Γ.Ext Δ f → K Δ.inc «P» μ i d x i G f i d
+  ⦃f⦄, Γ.Ext Δ f → K Δ.inc «P» μ i d x i G f i d
 def _root_.Ultrafilter.Series.Ctx.Occurs := E y Γ.Local P.B y ∧ Γ.Free ν i V P.b i comap J tail c F
     x i y i c
 end
@@ -2365,8 +2365,8 @@ theorem _root_.Ultrafilter.Series.assigns_base : V L₁.ctxBase A₁ Assigns A�
     ⟨Filter.Eventually.of_forall By.simp, Ultrafilter.Series.Ctx.at_body By.simp⟩
 def _root_.Ultrafilter.Series.Read.cost («R» : G) := V «L».ctxBase A eval «R» k id
 variable («R» «S» d)
-def _root_.Ultrafilter.Series.Read.UB := ∀ D [Finite.Each D] [Nonempty.Each D] ⦃Γ : «L».Ctx D⦄
-    x,
+def _root_.Ultrafilter.Series.Read.UB := ∀ ⦃D⦄ [Finite.Each D] [Nonempty.Each D] ⦃Γ : «L».Ctx D⦄
+    ⦃x⦄,
   Γ.Assigns A x → Γ.eval «R» x ≤ Γ.eval «S» x + d
 def _root_.Ultrafilter.Series.Read.Bound := Q «T» («R» ⊔ «T»).cost ≤ («S» ⊔ «T»).cost + d
 @[simp] theorem _root_.Ultrafilter.Series.Read.cost_bot : K (⊥ : Ultrafilter.Series.Read «L» A).cost

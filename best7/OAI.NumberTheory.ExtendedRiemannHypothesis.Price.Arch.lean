@@ -1251,7 +1251,7 @@ def _root_.Layout.rel_of_notMem {s} (h : s ∉ «L».supp) x y :=
   Classical.byContradiction (h receipt x y ·)
 local notation "G" => «X» → «K»
 def _root_.Layout.At s (f : G) := R x y «L».rel s x y → f x = f y
-def _root_.Layout.Local (f : «X» → Y) := Q s ∀ x y, «L».rel s x y → M.rel s F f x F f y
+def _root_.Layout.Local (f : «X» → Y) := Q s ∀ ⦃x y⦄, «L».rel s x y → M.rel s F f x F f y
 def _root_.Layout.Pure [CommMonoid «K»] («T» : G) := ∃ (s : _) (c : «K») (f : «S» → G), X i
     F «L».At i f ∧ Q x «T» x = c * ∏ i ∈ s, f i x
 def _root_.Layout.Res [CommSemiring «K»] («T» : G) «M» (U : Y → «K») :=
@@ -2024,12 +2024,12 @@ def _root_.ExtendedRiemannHypothesis.View.rel_of_notMem (h : s ∉ V.supp) x y :
 theorem _root_.ExtendedRiemannHypothesis.View.trans {x y z} : V.rel s x y → V.rel s y z → V.rel s x
     z := V.equivalence s |>.trans
 def _root_.ExtendedRiemannHypothesis.View.Has s (f : «X» → A) := ∀ ⦃x y⦄, V.rel s x y → f x = f y
-def _root_.ExtendedRiemannHypothesis.View.Separates := ∀ x y, (Q s V.rel s x y) → x = y
+def _root_.ExtendedRiemannHypothesis.View.Separates := ∀ ⦃x y⦄, (Q s V.rel s x y) → x = y
 instance : PartialOrder W where
-  le «V» «W» := ∀ s x y, _ → V.rel s x y
+  le «V» «W» := ∀ ⦃s x y⦄, W.rel s x y → V.rel s x y
   le_refl _ _ _ _ := id
-  le_trans := By.tauto
-  le_antisymm _ _ h «k» := ExtendedRiemannHypothesis.View.ext By.tauto
+  le_trans _ := By.tauto
+  le_antisymm _ _ h «k» := ExtendedRiemannHypothesis.View.ext k By.tauto
 instance : OrderBot W where
   bot := receipt _ k ⟨By.grind, By.simp, By.grind⟩ by simp
   bot_le _ _ _ _ _ := trivial

@@ -95,7 +95,7 @@ structure _root_.Plane.Mask a b c I «p» where
           «K») «L»
           (ν x if test F h₁ x F «u» x F h₂ x F v x <| g x then 1 else 0) «p»
 abbrev _root_.Plane.capOutput s a b I := Finset.sh s I K prod Layout.wire a b I
-def _root_.Function.Pays I (q : Finset Plane → ℝ) := ∀ s t a b c, s.Step t a b c → ∀ n r,
+def _root_.Function.Pays I (q : Finset Plane → ℝ) := ∀ ⦃s t a b c⦄, s.Step t a b c → ∀ ⦃n⦄ ⦃r⦄,
   Plane.Mask a b c (Fin n → I) r → (q t + Dist.dist a b * bits I) * n ≤ q s * n + r
 set_option maxHeartbeats 400000 in
 lemma _root_.Function.Pays.insert_le [FiniteNE «S»] (h : Function.Pays «S» q) {z} :

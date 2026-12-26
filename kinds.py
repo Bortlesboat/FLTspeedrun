@@ -38,7 +38,7 @@ def binders(t):
     return kw, r
 def differs(old, new):
     """do explicit and implicit arguments differ? (names that both have, explicit ones that one of them lacks)"""
-    ka, a = binders(old); kb, b = binders(new); br = lambda t: [x[3] for x in golf.ltoks(t)].count('{')
+    ka, a = binders(old); kb, b = binders(new); br = lambda t: [sum(x[3] == s for x in golf.ltoks(t)) for s in '{⦃']
     if ka not in ('theorem', 'lemma') and br(old) != br(new): return 'number of { }'
     for n in set(a) | set(b):
         x, y = a.get(n), b.get(n)

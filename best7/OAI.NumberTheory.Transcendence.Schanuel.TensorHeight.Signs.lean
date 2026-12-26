@@ -474,7 +474,7 @@ def _root_.Layout.SpanBound := ∃ (I : Type) (_ : Fintype I), Fintype.card I �
   «K») (y : I → «X» → «K»), (Q x v₁ x = S i c i * y i x) ∧ Q i W₁.LocalExpansion L₁ F y i B a₁ F
       bits
   «X» b₁
-def _root_.TensorPrice.Obj.HasSpanBound (r : TensorPrice.Obj «K» «S») a b «W» := ∀ «X» [Fintype
+def _root_.TensorPrice.Obj.HasSpanBound (r : TensorPrice.Obj «K» «S») a b «W» := ∀ ⦃«X»⦄ [Fintype
   «X»] «L» (v : «X» → «K»), V «L».rawOf v obj = r → Layout.SpanBound «L» v a b «W»
 local notation "Q" => «W».LocalExpansion «L» v a b
 theorem _root_.TensorHeight.WeightTest.LocalExpansion.mono : Q → a ≤ a' → b ≤ b' → (R r j «W» r j →

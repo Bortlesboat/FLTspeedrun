@@ -414,7 +414,7 @@ theorem _root_.Nat.Primes.Budget.Strip.nonneg r : Z g r := by
   exact g.win.le hr
   exact g.off hr |>.ge
 def _root_.Nat.Primes.Budget.Strip.measurable := g.win.measurable
-def _root_.Nat.Primes.Budget.Strip.On := ∀ r, r ∉ D → K g r
+def _root_.Nat.Primes.Budget.Strip.On := ∀ ⦃r⦄, r ∉ D → K g r
 variable {D}
 theorem _root_.Nat.Primes.Budget.Strip.on_of_pos {g : b.Strip} (h : J OVal r r ∉ D → K g r) :
     g.On D := k ν hr lt_or_ge .. |>.elim By.tauto g.off
