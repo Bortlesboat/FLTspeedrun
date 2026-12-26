@@ -31822,3 +31822,5 @@ backtrace:
 /home/runner/.elan/toolchains/leanprover--lean4---v4.34.1/bin/../lib/lean/libleanshared.so(Lean.Meta.withMVarContextImp [arity↓, private]+0x162) [0x7f81ce5fbaa2]
 /home/runner/.elan/toolchains/leanprover--lean4---v4.34.1/bin/../lib/lean/libleanshared.so(Lean.Meta.withMVarContextImp [boxed, private]+0x2d) [0x7f81ce5fbc7d]
 /home/runner/.elan/toolchains/leanprover--lean4---v4.34.1/bin/../lib/lean/libleanshared.so(_ZN4lean5curryEPvjPP11lean_object+0x25c) [0x7f81d3f0abbc]
+PANIC at String.Slice.pos! Init.Data.String.Basic:1661:4: Offset is not at a valid UTF-8 character boundary
+backtrace:
