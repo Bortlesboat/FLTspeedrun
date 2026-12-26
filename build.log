@@ -1655,3 +1655,49 @@ Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
 warning: OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Envelope/Close.lean:1986:0: Definition `Function.Price.Tower.grows_project` is a proposition; use `theorem` instead of `def`
 
 Note: This linter can be disabled with `set_option linter.defProp false`
+⚠ [8959/8991] Built OAI.NumberTheory.Transcendence.Tensor.Diagonal.DiskRouting (109s)
+warning: OAI/NumberTheory/Transcendence/Tensor/Diagonal/DiskRouting.lean:92:28: This simp argument is unused:
+  Fin.val_one'
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [← Equiv.Perm.mul_apply, ← pow_succ', this.pow_apply_eq_pow_apply F Finset.mem_univ a, Nat.ModEq,
+    Fin.add_def]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [8960/8991] Built OAI.M41 (125s)
+warning: OAI/M41.lean:557:2: try 'simp' instead of 'simpa'
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+warning: OAI/M41.lean:777:75: Variable name `n` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _n
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: OAI/M41.lean:777:0: Definition `Nat.tendsto_div_const` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/M41.lean:956:10: This simp argument is unused:
+  nsmul_eq_mul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [m]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: OAI/M41.lean:1163:65: This simp argument is unused:
+  and_assoc
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [q, ok, Patch.Space.Strand.Ok, Patch.send_inj.eq_iff, and_comm, and_left_comm, eq_comm]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: OAI/M41.lean:1165:67: This simp argument is unused:
+  this
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [c, cost, Finset.sum_insert hi, Nat.Edge.inc, Nat.patchHit]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: OAI/M41.lean:1353:15: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
