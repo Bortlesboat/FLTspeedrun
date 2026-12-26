@@ -71,3 +71,5 @@ OAI/M74.lean memory 2.5 free 12.5 hung 0 at 396s
 OAI/M74.lean memory 2.4 free 12.7 hung 0 at 516s
 OAI/M74.lean searched 6 of 6 commands: 2676 -> 2668 (8) in 617s gain {'bullet': 5, 'join': 2, 'this': 1} undone {}
     {'local': 91, 'local ms': 638547, 'try fold typed': 20, 'no paths': 4, 'full': 7, 'full ms': 124283, 'try unused have': 10, 'try bullet': 5, 'hit bullet': 5, 'try fold plain': 2, 'try join': 3, 'try have small': 4, 'hit join': 1, 'try this': 1, 'hit this': 1, 'time': 4, 'try pattern let': 42}
+OAI/M74.lean merge 0 tokens 2764 -> 2756 (8) errors 0 changed 0 bad 0 other 0 28s
+OAI/M74.lean GD OK saved 8 of 2764 in 646s
