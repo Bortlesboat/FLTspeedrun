@@ -1,7 +1,7 @@
 
-real	0m3.250s
-user	0m2.219s
-sys	0m1.226s
+real	0m3.503s
+user	0m2.369s
+sys	0m1.336s
 == OAI.M278.lean
 OAI.M278.lean:1003:10: error: could not synthesize default value for parameter 'h' using tactics
 OAI.M278.lean:1003:10: error: unsolved goals
@@ -218,44 +218,6 @@ this : tag j ≤ g₁.n 10000
 a✝ : (g₁.r 10000 - ↑(tag j)) * g₁.r 50000 + Real.log s.band.lo < -g₁.r 70000
 ⊢ False
 failed
-OAI.M278.lean:1298:62: error: could not synthesize default value for parameter 'h'' using tactics
-OAI.M278.lean:1298:62: error: Tactic `decide` proved that the proposition
-  50000 ≤ 1
-is false
-OAI.M278.lean:1300:47: error: mod_cast has type
-  g₁.r 1 ≤ g₁.r 50000
-but is expected to have type
-  t + 1 ≤ l
-OAI.M278.lean:1302:4: error: Tactic `tauto` failed
-
-case inl
-m : ℕ
-g₁ : OAI.NumberTheory.Beal.Rate
-K₂ K₁ : Type
-l : ℕ
-inst✝⁵ : NFld K₂
-s : Spectral.Input K₂
-C : WindowPrice.TestPrice K₂
-ε : ℝ
-inst✝⁴ : Fintype K₁
-J : Type
-r : s.Run «C» m g₁ ε
-x : Calibration.Tree.Node K₂ K₁ «J»
-inst✝³ : DecidableEq K₁
-inst✝² : Fintype «J»
-inst✝¹ : IsGalois ℚ K₂
-inst✝ : Nonempty K₁
-hx : r.Valid l x
-j k : «J»
-hjk : j ≠ «k»
-tag : «J» → ℕ
-this✝ : ∀ (j : «J»), tag j < l ∧ (x.f.reb j).slot.band = s.treeBand g₁ (tag j)
-hi : Function.Injective fun j => (tag j, (x.f.reb j).slot.σ)
-apart : ∀ {t l : ℕ}, g₁.r 1 ≤ g₁.r 50000 → (s.treeBand g₁ l).hi ≤ (s.treeBand g₁ t).lo
-this : ?m.742 < tag «k»
-⊢ s.treeBand g₁ (tag j) = s.treeBand g₁ (tag «k») ∧ ¬(x.f.reb j).slot.σ = (x.f.reb «k»).slot.σ ∨
-    (s.treeBand g₁ (tag j)).hi ≤ (s.treeBand g₁ (tag «k»)).lo ∨
-      (s.treeBand g₁ (tag «k»)).hi ≤ (s.treeBand g₁ (tag j)).lo
 OAI.M278.lean:1544:4: error: linarith failed to find a contradiction
 case hbc
 K₂ : Type
@@ -292,6 +254,6 @@ a✝ : -g.r (-10000) + g.r ↑10000 * g.r (-2000) ≤ g.r 7500
 ⊢ False
 failed
 
-real	0m23.355s
-user	0m37.191s
-sys	0m1.281s
+real	0m26.177s
+user	0m41.089s
+sys	0m1.623s
