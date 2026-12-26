@@ -90,3 +90,7 @@ OAI/M74.lean OK saved 29 of 2793 after 5 rounds 70s
 OAI/NumberTheory/Transcendence/Schanuel/TensorHeight/Signs.lean round 3 tokens 13745 -> 13661 (84) errors 0 changed 2 bad 0 lines 0 48s {'ok': 163, 'kept': 20, 'sections dropped': 8, 'types dropped': 7, 'merged': 5, 'from headers': 60, 'new variables': 2, 'shared names': 3, 'lines joined': 16, 'name lost': 1}
      accepted with a statement written in another way: ['RingHom.finPlaceAbove', 'RingHom.placeAbove']
 OAI/NumberTheory/Transcendence/Schanuel/TensorHeight/Signs.lean OK saved 84 of 13745 after 4 rounds 244s
+OAI/M147.lean round 2 tokens 17136 -> 16810 (326) errors 0 changed 0 bad 0 lines 0 50s {'ok': 137, 'kept': 30, 'sections dropped': 16, 'types dropped': 4, 'merged': 55, 'from headers': 57, 'new variables': 1, 'shared names': 2, 'lines joined': 25, 'name lost': 1, 'swapped local names': 3}
+OAI/M147.lean OK saved 326 of 17136 after 3 rounds 277s
+               total        used        free      shared  buff/cache   available
+Mem:              15           0           7           0           7          14
