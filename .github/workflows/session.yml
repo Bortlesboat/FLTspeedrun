@@ -1,0 +1,35 @@
+# A runner that stays up for a few hours and runs the small scripts pushed to lab-cmd of this fork.
+name: Shorter proofs workbench
+on:
+  push:
+    branches: ['lab-session']
+permissions:
+  contents: write
+  actions: read
+defaults:
+  run:
+    shell: bash
+jobs:
+  session:
+    if: github.repository == 'Bortlesboat/FLTspeedrun'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 355
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - name: Toolchain
+        run: .github/scripts/prepare_host.sh --free-disk 18 --toolchain "$(python3 -I judge/cfg.py build.toolchain)"
+      - name: Mathlib
+        run: cd proof-tokens && time lake exe cache get > /dev/null && df -h . /mnt && free -g && nproc
+      - name: Compiled files of the current record
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          sudo mkdir -p /mnt/w && sudo chown "$USER" /mnt/w
+          for i in $(seq 60); do
+            gh run download "$(cat lab/build_run)" -R "$GITHUB_REPOSITORY" -n oleans -D /mnt/w/oleans && break
+            sleep 20
+          done
+          mkdir -p proof-tokens/.lake && tar -C proof-tokens/.lake -I zstd -xf /mnt/w/oleans/oleans.tar.zst && rm /mnt/w/oleans/oleans.tar.zst
+          tail -3 /mnt/w/oleans/build.log
+      - name: Workbench
+        run: python3 lab/session.py 5.7
