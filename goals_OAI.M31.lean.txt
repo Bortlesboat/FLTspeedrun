@@ -36,3 +36,11 @@
 @ 1245 s.hostArity ≤ s.B (10 ^ 620)
 @ 1245 s.B (10 ^ 615) ≤ s.B (10 ^ 620)
 @ 1252 s.B (10 ^ 615) ≤ s.B (10 ^ 630)
+@ 1258 s.dataCodec.len * (0 + 2) + (0 + (s.hostArity + 0 + s.dataCodec.len * (s.B (10 ^ 620) + 2) + 2) + (0 + (s.B (10 ^ 9) + 0 + s.dataCodec.len * (s.B (10 ^ 630) + 2) + 2)) + 1) + 1 ≤ s.testBudget
+@ 1429 max 4 s.arityGate ≤ s.arityGate
+@ 1516 Fintype.card s.pid * ((s.B (OAI.NumberTheory.Transcendence.Tensor.Diagonal.peak - OAI.NumberTheory.Transcendence.Tensor.Diagonal.gap / 10) + 1) * s.hostRequests) ≤ 2 ^ s.hostSpan
+     this✝ : max 4 s.arityGate ≤ s.arityGate
+
+real	2m4.806s
+user	1m44.470s
+sys	0m2.481s
