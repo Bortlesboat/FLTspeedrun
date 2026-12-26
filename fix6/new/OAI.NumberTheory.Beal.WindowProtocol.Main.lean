@@ -52,22 +52,20 @@ section
 -- Revised for ShortFLT9, adapted from OpenAI.
 open BigOperators
 variable {«K» «X» «J» D} [NFld «K»] {A : Cone.Env «X»} {N} («P» : A.Mux «K» «J» D N)
-variable [Finite «X»] {«F»}
 section
 open Classical
-variable («σ» : «K» →+* ℂ)
+variable [Finite «X»] («σ» : «K» →+* ℂ) («w» : A.Win «K»)
 def _root_.Cone.Env.Mux.rad i (j : Fin u N) :=
   Real.log w j.prob P.base i/2 - V P.win i rms - Real.log ‖σ V P.win i d‖
 def _root_.Cone.Env.Mux.radius i (t : P.Term i) :=
   P.rad σ i t.1 + if t.2.isSome then 0 else P.win i |>.tau
 def _root_.Beal.Cut.partsBound : Beal.Cut → ℝ := ν c if c.J = c.I then 1 else 3
 local instance : Fintype «X» := Fintype.ofFinite «X»
-variable («w» : A.Win «K»)
 def _root_.RingHom.muxMoment (σ : «K» →+* ℂ) := 𝔼 x, μ S p σ w.x x / w.d
 def _root_.RingHom.muxMass σ :=
   B w.cut.partsBound (Real.exp ν w.tau * RingHom.muxMoment «w» σ) / Real.exp ν w.rms
-variable [Nonempty «X»] [Fintype «J»] [Fintype D] {b} [idx : Fintype F «P».Assign b] [Field «F»]
-    [CharZero «F»] [IsAlgClosed «F»] (e : «K» →+* «F»)
+variable [Nonempty «X»] [Fintype «J»] [Fintype D] {b} [idx : Fintype F «P».Assign b] {«F»} [Field
+    «F»] [CharZero «F»] [IsAlgClosed «F»] (e : «K» →+* «F»)
 lemma _root_.Cone.Env.Mux.rms_rig h «T» : P.rig e h «T» Bool.true b |>.RMS e P.radius := by
   refine ⟨ν σ names i σ.muxMass P.win, J, E i⟩
   intro σ i
@@ -130,17 +128,18 @@ lemma _root_.Cone.Env.Mux.rms_rig h «T» : P.rig e h «T» Bool.true b |>.RMS e
   rw [mul_div_cancel₀ _ By.norm_num, this.exp_log, this.ne'.mul_inv_cancel₀]
 end
 section
+variable [Finite «X»]
 def _root_.Cone.Env.Mux.beta κ α σ i j := κ * B α W P.rad σ i j
 end
 variable [Fintype D]
 def _root_.Cone.Env.Mux.dues κ (v : FinPlace «K») :=
   S i P.weight i * M κ L w Real.log v.abv V P.win i d
 def _root_.Cone.Env.Mux.duesInf κ (σ : «K» →+* ℂ) := S i P.weight i * M κ F Real.log ‖σ V P.win i d‖
+variable [Finite «X»]
 def _root_.Cone.Env.Mux.offset κ α σ := S i P.weight i * S j j.prob F P.base i * P.beta κ α σ i j
-variable {X₁ J₁ D₁} [NFld «F»] [FiniteNE X₁] [Fintype J₁] [Fintype D₁] {A₂ : Cone.Env X₁} {N₁} (P₁
-    : A₂.Mux «F» J₁ D₁ N₁) {F₁} [FieldZero F₁] [IsAlgClosed F₁]
-variable {v κ} (h δ β live)
-variable {e : «F» →+* F₁} {S₁ : e.System} («Z» : S₁.Zoom)
+variable {J₁ D₁} [FiniteNE «J»] [Fintype J₁] [Fintype D₁] {A₂ : Cone.Env «J»} (P₁ : A₂.Mux «K» J₁
+    D₁ N) {«F»} [FieldZero «F»] [IsAlgClosed «F»] {v κ} (h δ β live) {e : «K» →+* «F»} {S₁ :
+        e.System} («Z» : S₁.Zoom)
 def _root_.Cone.Env.Mux.frozen «T» :=
   «Z».powerPriceFrozen (P₁.rig e h «T» live ·) <| P₁.score h «T» δ β
 def _root_.Cone.Env.Mux.warm (z : Z.Z v κ) «T» :=
@@ -151,7 +150,7 @@ lemma _root_.Cone.Env.Mux.frozen_eq (hs : S₁.Valid) v : P₁.frozen h δ β li
         hs
     v (P₁.rig e h «T» live · |>.trial) ν n Function.Var.powerPriceExtend _ G Real.powerPriceWt _ n 0
 variable [Degree.PenaltyTheory]
-lemma _root_.Cone.Env.Mux.eventually_payable : FinPlace «F» → S₁.Valid → tail «T» Filter.atTop
+lemma _root_.Cone.Env.Mux.eventually_payable : FinPlace «K» → S₁.Valid → tail «T» Filter.atTop
     «Z».Payable (P₁.rig e 1 «T» Bool.true ·) (P₁.score 1 «T» 0 0) P₁.weight:= by
   intro v hs
   filter_upwards [Filter.eventually_gt_atTop 0, P₁.eventually_floorScore_lt one_pos ..] with «T» hT
@@ -240,7 +239,8 @@ end
 open BigOperators
 variable {«K»} [NFld «K»] {«F»} [FieldZero «F»] [IsAlgClosed «F»] {e : «K» →+* «F»} {S₁ : e.System}
     («Z» : S₁.Zoom) {«X»} [FiniteNE «X»] {A : Cone.Env «X»} {«J» D} [Fintype
-  «J»] [Fintype D] {N} («P» : A.Mux «K» «J» D N) {v κ h} [Cone.Costs] [Bose] [Profiles]
+  «J»] [Fintype D] {N} («P» : A.Mux «K» «J» D N) {v κ h} [Cone.Costs] [Bose] [Profiles] (hs :
+      S₁.Valid)
 lemma _root_.RingHom.zoomNet e («L» : FinPlace.ScaledModel v κ) (a : Gauss.Arena «F» «L».B) (he :
     a.emb.comp e = «L».emb) (ha : Q «k» a.Generic V «L».lab «k» toPriceAt) b (hb : ∃ g > 0, Q «k»
         «L».b
@@ -276,7 +276,6 @@ lemma _root_.Cone.Env.Mux.covary e («L» : FinPlace.ScaledModel v κ) (a : Gaus
       Real.muxHeight, Cone.Env.Mux.scale, Nat.bandAt]
   grind
   simp [Function.Var.powerPriceExtend]
-variable (hs : S₁.Valid)
 include hs
 lemma _root_.RingHom.System.Zoom.homogeneous v {g} : OVal g → (P.scale g 1 one_pos).cost F Z.coldLab
     v 0 = g * P.cost F Z.coldLab v 0 := by
