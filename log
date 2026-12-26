@@ -49,3 +49,5 @@ OAI/M93.lean memory 5.0 free 8.5 hung 0 at 2640s
 OAI/M93.lean memory 5.0 free 8.6 hung 0 at 2760s
 OAI/M93.lean memory 5.0 free 8.8 hung 0 at 2880s
 OAI/M93.lean 20/163 commands 2528 -> 2473 (55) 1018s {'span': 3, 'hint simpa': 7, 'proof': 17, 'close grind': 4, 'close abel': 2, 'header': 24, 'hint grind': 1}
+OAI/M93.lean memory 5.0 free 8.8 hung 0 at 3000s
+OAI/M93.lean 30/163 commands 3244 -> 3168 (76) 1161s {'span': 6, 'hint simpa': 7, 'proof': 21, 'close grind': 4, 'close abel': 2, 'header': 33, 'hint grind': 1, 'close ac_rfl': 2}
