@@ -48,3 +48,163 @@ x y n m i j : ℕ
 s : Scale
 h : x ≤ s.T
 ⊢ 0 ≤ s.N ^ ?left.h.h.h.h.h.h.m * s.b ^ ?left.h.h.h.h.h.h.j
+  61 /mnt/w/out/try_OAI.M31.lean.txt
+  42 /mnt/w/out/try_OAI.M38.lean.txt
+  26 /mnt/w/out/try_OAI.M40.lean.txt
+  20 /mnt/w/out/try_OAI.NumberTheory.Transcendence.Tensor.Diagonal.SoupFast.lean.txt
+ 149 total
+==> /mnt/w/out/try_OAI.M31.lean.txt <==
+!! 736 unexpected identifier; expected ')'
+822 BAD
+!! 1085 unexpected identifier; expected ')'
+!! 1221 could not synthesize default value for parameter 'h' using tactics
+!! 1221 (deterministic) timeout at `whnf`, maximum number of heartbeats (400000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+!! 1221 (deterministic) timeout at `isDefEq`, maximum number of heartbeats (400000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+!! 1218 (deterministic) timeout at `whnf`, maximum number of heartbeats (400000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+!! 1248 Invalid field `extEm`: The environment does not contain `OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.Soup.Sim.extEm`, so it is not possible to project the field `extEm` from an expression
+  «S»
+of type `A.Sim`
+!! 1269 Invalid field `extEm`: The environment does not contain `OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.Soup.Sim.extEm`, so it is not possible to project the field `extEm` from an expression
+  «S»
+of type `A.Sim`
+1270 BAD
+!! 1270 expected goal without metavariables
+!! 1365 Tactic `apply` failed: could not unify the conclusion of `OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.Soup.Sim.notes_box
+  «S»`
+  OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.hostBox.notesAmt («S».notes ?r ?a) («S».box ?c) = ?m.572 ?a ?c
+with the goal
+  OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.hostBox.notesAmt
+      («S».exterior («J».input.hostHeader i «p»)).notes («S».box c) =
+    OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.Soup.Public.fromHeader («J».inpu
+!! 1394 Tactic `apply` failed: could not unify the conclusion of `OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.Host.transport
+  fun a => ?m.831`
+  ∑ᶠ (b : ?m.825), ?m.829 b = ∑ᶠ (a : ?m.824), ?m.828 a
+with the goal
+  OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.hostBox.notesAmt («J».plans i a «p» none).body.notes b =
+    ∑ᶠ (a : «J».Good i), A.weights (Function.contents ↑a)
+
+Note: The full type of `OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.Host.transport fun a => ?m.831` is
+  
+!! 1538 unexpected identifier; expected ')'
+!! 1428 unsolved goals
+case pos
+s : OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale
+A : s.Soup
+h : A.SmallB
+d : A.FastData (s.B 30000) (s.B (10 ^ 600))
+hp : ∀ (x : s.Input), A.val x = ∑ i, 2 ^ (-↑↑i) * ↑(A.pinCounts x ↑i)
+S : A.Sim := { small := h, data := d }
+this✝² : max 4 s.arityGate ≤ s.arityGate
+H : s.hostData → s.testBudget.jointPairsScript s.arityGate
+hH :
+  ∀ («E» : s.dataCodec.idx ⊕ Fin s.testBudget → Set s.hostData),
+    (∀ (i j : s.dataCodec.idx ⊕ Fin s.testBudget), («E» i ∩ «E» j).Nonem
+
+real	2m59.056s
+user	2m29.259s
+
+==> /mnt/w/out/try_OAI.M38.lean.txt <==
+!! 565 could not synthesize default value for parameter 'h' using tactics
+!! 519 (deterministic) timeout at `whnf`, maximum number of heartbeats (400000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+!! 724 unexpected token 'have'; expected ')'
+!! 694 unsolved goals
+h✝ : Diagonal.HasCompression
+hT :
+  ∃ «T»,
+    ∀ (s : OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale),
+      «T» ≤ s.T →
+        ∀ {A : Type} {b : FnN A} («S» : Function.Each Nat.Slab b),
+          (∀ (a : A), 0 < b a) →
+            (∀ (a : A), («S» a).Small (s.B (10 ^ 1400)) (s.B 10000)) →
+              Nonempty (s.Compression Recut.recutIndex 10000 «S»)
+s : OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale
+hs : hT.choose ≤ s.T
+A✝ : s.Soup
+small : A✝.SmallA
+f : A✝.FastDa
+!! 674 unsolved goals
+case ve
+h : Diagonal.HasCompression
+hT :
+  ∃ «T»,
+    ∀ (s : OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale),
+      «T» ≤ s.T →
+        ∀ {A : Type} {b : FnN A} («S» : Function.Each Nat.Slab b),
+          (∀ (a : A), 0 < b a) →
+            (∀ (a : A), («S» a).Small (s.B (10 ^ 1400)) (s.B 10000)) →
+              Nonempty (s.Compression Recut.recutIndex 10000 «S»)
+s : OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale
+hs : hT.choose ≤ s.T
+A✝ : s.Soup
+small : A✝.SmallA
+f : A✝
+
+real	1m50.714s
+user	1m55.135s
+sys	0m2.524s
+
+==> /mnt/w/out/try_OAI.M40.lean.txt <==
+!! 703 unexpected identifier; expected ')'
+!! 612 unsolved goals
+case aux.refl.right
+s₁ : OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale
+L : s₁.Loom
+P₁ : «L».CutParams
+hL : «L».Regular
+hd : Nat.card «L».D ≤ s₁.B 1
+x : s₁.Input
+W : Type
+w✝ : Finite «W»
+f : «W» → «L».R
+this : «L».Valid x (Function.multisetTab f)
+G : Map «W»
+r : «W» → P₁.Row
+hu :
+  (fun f => Multiset.map f (Function.multisetTab r)) P₁.base = Function.multisetTab f ∧
+    P₁.soup.Valid x (Function.multisetTab r) ∧
+      «G».Match (Function.onPorts P₁.sock r) ∧
+        «G».Cut 
+!! 1425 unexpected identifier; expected ')'
+!! 1374 could not synthesize default value for parameter 'h' using tactics
+
+real	2m48.717s
+user	2m27.719s
+sys	0m2.654s
+
+==> /mnt/w/out/try_OAI.NumberTheory.Transcendence.Tensor.Diagonal.SoupFast.lean.txt <==
+!! 2373 unexpected token 'have'; expected ')'
+!! 2358 could not synthesize default value for parameter 'h' using tactics
+!! 2361 could not synthesize default value for parameter 'h' using tactics
+!! 2372 could not synthesize default value for parameter 'h' using tactics
+!! 3411 could not synthesize default value for parameter 'h' using tactics
+!! 3356 (deterministic) timeout at `whnf`, maximum number of heartbeats (400000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+!! 3522 could not synthesize default value for parameter 'h' using tactics
+!! 3506 (deterministic) timeout at `whnf`, maximum number of heartbeats (400000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+
+real	3m7.520s
+user	3m51.089s
+sys	0m2.683s
