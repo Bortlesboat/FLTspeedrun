@@ -67,3 +67,5 @@ OAI/NumberTheory/Beal/Segre/Thermal.lean memory 2.4 free 12.3 hung 0 at 395s
 OAI/NumberTheory/Beal/Segre/Thermal.lean memory 2.4 free 12.4 hung 0 at 515s
 OAI/NumberTheory/Beal/Segre/Thermal.lean memory 2.4 free 12.2 hung 0 at 635s
 OAI/NumberTheory/Beal/Segre/Thermal.lean memory 2.4 free 12.2 hung 0 at 755s
+OAI/NumberTheory/Beal/Segre/Thermal.lean searched 15 of 15 commands: 5172 -> 5130 (42) in 797s gain {'pattern obtain': 6, 'this': 8, 'bullet': 2, 'fold plain': 2, 'have small': 4, 'fold typed': 4, 'join': 2, 'pattern let': 12} undone {'unused have': 2}
+    {'local': 196, 'local ms': 318093, 'try join': 24, 'try fold typed': 99, 'try this': 14, 'try unused have': 52, 'try fold plain': 4, 'try pattern let': 92, 'block unusable': 14, 'full': 164, 'hit unused have': 2, 'try pattern obtain': 28, 'hit pattern obtain': 4, 'full ms': 1119191, 'hit this': 10, 'hit pattern let': 10, 'try have small': 4, 'undone': 2, 'try bullet': 2, 'hit bullet': 2, 'hit fold plain': 1, 'hit have small': 1, 'hit fold typed': 2, 'hit join': 1}
