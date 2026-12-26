@@ -4,3 +4,25 @@ OAI/M40.lean: loaded in 33s, 345 commands, errors 0
 OAI/M40.lean memory 2.3 free 12.8 hung 0 at 37s
 OAI/M40.lean 10/237 commands 4756 -> 4699 (57) 150s {'join': 1, 'fold plain': 5, 'have small': 14, 'fold typed': 18, 'pattern let': 48, 'pattern obtain': 10}
 OAI/M40.lean memory 2.4 free 12.5 hung 0 at 157s
+OAI/M40.lean 20/237 commands 6182 -> 6107 (75) 164s {'join': 1, 'fold plain': 5, 'have small': 14, 'fold typed': 18, 'pattern let': 64, 'pattern obtain': 10, 'this': 2}
+OAI/M40.lean 30/237 commands 6938 -> 6847 (91) 170s {'join': 1, 'fold plain': 5, 'have small': 14, 'fold typed': 18, 'pattern let': 66, 'pattern obtain': 10, 'this': 2, 'unused have': 14}
+OAI/M40.lean 40/237 commands 7632 -> 7536 (96) 172s {'join': 1, 'fold plain': 5, 'have small': 14, 'fold typed': 18, 'pattern let': 71, 'pattern obtain': 10, 'this': 2, 'unused have': 14}
+OAI/M40.lean 50/237 commands 8071 -> 7975 (96) 173s {'join': 1, 'fold plain': 5, 'have small': 14, 'fold typed': 18, 'pattern let': 71, 'pattern obtain': 10, 'this': 2, 'unused have': 14}
+OAI/M40.lean 60/237 commands 9780 -> 9640 (140) 174s {'join': 1, 'fold plain': 5, 'have small': 14, 'fold typed': 18, 'pattern let': 71, 'pattern obtain': 10, 'this': 3, 'unused have': 14}
+OAI/M40.lean 70/237 commands 10130 -> 9990 (140) 175s {'join': 1, 'fold plain': 5, 'have small': 14, 'fold typed': 18, 'pattern let': 71, 'pattern obtain': 10, 'this': 3, 'unused have': 14}
+OAI/M40.lean 80/237 commands 10470 -> 10330 (140) 175s {'join': 1, 'fold plain': 5, 'have small': 14, 'fold typed': 18, 'pattern let': 71, 'pattern obtain': 10, 'this': 3, 'unused have': 14}
+OAI/M40.lean 90/237 commands 10764 -> 10624 (140) 175s {'join': 1, 'fold plain': 5, 'have small': 14, 'fold typed': 18, 'pattern let': 71, 'pattern obtain': 10, 'this': 3, 'unused have': 14}
+OAI/M40.lean 100/237 commands 10986 -> 10846 (140) 175s {'join': 1, 'fold plain': 5, 'have small': 14, 'fold typed': 18, 'pattern let': 71, 'pattern obtain': 10, 'this': 3, 'unused have': 14}
+OAI/M40.lean 110/237 commands 11185 -> 11045 (140) 175s {'join': 1, 'fold plain': 5, 'have small': 14, 'fold typed': 18, 'pattern let': 71, 'pattern obtain': 10, 'this': 3, 'unused have': 14}
+OAI/M40.lean 120/237 commands 11373 -> 11233 (140) 176s {'join': 1, 'fold plain': 5, 'have small': 14, 'fold typed': 18, 'pattern let': 71, 'pattern obtain': 10, 'this': 3, 'unused have': 14}
+OAI/M40.lean 130/237 commands 11550 -> 11410 (140) 176s {'join': 1, 'fold plain': 5, 'have small': 14, 'fold typed': 18, 'pattern let': 71, 'pattern obtain': 10, 'this': 3, 'unused have': 14}
+OAI/M40.lean 140/237 commands 11718 -> 11578 (140) 176s {'join': 1, 'fold plain': 5, 'have small': 14, 'fold typed': 18, 'pattern let': 71, 'pattern obtain': 10, 'this': 3, 'unused have': 14}
+OAI/M40.lean 150/237 commands 11865 -> 11725 (140) 176s {'join': 1, 'fold plain': 5, 'have small': 14, 'fold typed': 18, 'pattern let': 71, 'pattern obtain': 10, 'this': 3, 'unused have': 14}
+OAI/M40.lean 160/237 commands 11988 -> 11848 (140) 176s {'join': 1, 'fold plain': 5, 'have small': 14, 'fold typed': 18, 'pattern let': 71, 'pattern obtain': 10, 'this': 3, 'unused have': 14}
+OAI/M40.lean 170/237 commands 12099 -> 11959 (140) 176s {'join': 1, 'fold plain': 5, 'have small': 14, 'fold typed': 18, 'pattern let': 71, 'pattern obtain': 10, 'this': 3, 'unused have': 14}
+OAI/M40.lean 180/237 commands 12227 -> 12087 (140) 176s {'join': 1, 'fold plain': 5, 'have small': 14, 'fold typed': 18, 'pattern let': 71, 'pattern obtain': 10, 'this': 3, 'unused have': 14}
+OAI/M40.lean 190/237 commands 12311 -> 12171 (140) 176s {'join': 1, 'fold plain': 5, 'have small': 14, 'fold typed': 18, 'pattern let': 71, 'pattern obtain': 10, 'this': 3, 'unused have': 14}
+OAI/M40.lean 200/237 commands 12416 -> 12276 (140) 176s {'join': 1, 'fold plain': 5, 'have small': 14, 'fold typed': 18, 'pattern let': 71, 'pattern obtain': 10, 'this': 3, 'unused have': 14}
+OAI/M40.lean 210/237 commands 12515 -> 12375 (140) 176s {'join': 1, 'fold plain': 5, 'have small': 14, 'fold typed': 18, 'pattern let': 71, 'pattern obtain': 10, 'this': 3, 'unused have': 14}
+OAI/M40.lean 220/237 commands 12606 -> 12466 (140) 176s {'join': 1, 'fold plain': 5, 'have small': 14, 'fold typed': 18, 'pattern let': 71, 'pattern obtain': 10, 'this': 3, 'unused have': 14}
+OAI/M40.lean 230/237 commands 12730 -> 12590 (140) 177s {'join': 1, 'fold plain': 5, 'have small': 14, 'fold typed': 18, 'pattern let': 71, 'pattern obtain': 10, 'this': 3, 'unused have': 14}
