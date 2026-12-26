@@ -63,3 +63,5 @@ OAI/M274.lean searched 15 of 15 commands: 4600 -> 4522 (78) in 335s gain {'join'
     {'local': 202, 'local ms': 338799, 'try join': 19, 'try have small': 10, 'try unused have': 29, 'try pattern obtain': 21, 'hit join': 3, 'try fold typed': 33, 'hit fold typed': 3, 'full': 3, 'full ms': 34922, 'hit unused have': 2, 'hit have small': 1, 'no paths': 4, 'try pattern rintro': 8, 'hit pattern rintro': 3, 'try pattern let': 50, 'try this': 2, 'hit this': 2, 'hit pattern let': 4, 'try fold plain': 4, 'try by exact': 1, 'hit by exact': 1, 'try pattern intro': 1}
 OAI/M274.lean merge 0 tokens 4729 -> 4651 (78) errors 0 changed 0 bad 0 other 0 31s
 OAI/M274.lean GD OK saved 78 of 4729 in 366s
+OAI/M74.lean: loaded in 32s, 13 commands, errors 0
+OAI/M74.lean memory 2.2 free 13.0 hung 0 at 36s
