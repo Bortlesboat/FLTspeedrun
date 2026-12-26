@@ -359,7 +359,7 @@ theorem key : 10000000000 * g.l ≤ g.r 2 := by
   have := add_one_le_exp g.l
   simp [r, two_mul, exp_add]
   nlinarith
-theorem r_pow a i : g.r a ^ i = g.r (a * i) := by
+theorem r_pow a (i : ℕ) : g.r a ^ i = g.r (a * i) := by
   simp [r, ← exp_nat_mul]
   ring_nf
 theorem exp_le_r (h : x ≤ -g.r 2) : exp x ≤ g.r (-10000000000) := by simp [r]; linarith [g.key]
