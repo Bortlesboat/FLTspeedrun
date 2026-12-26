@@ -20,3 +20,6 @@ OAI/NumberTheory/Beal/WindowPrice/Recession.lean theorems 46 read 20 failed [] 3
 OAI/NumberTheory/Transcendence/Tensor/Diagonal/SeparatorConstruction.lean theorems 11 read 6 failed [] 90 s
 OAI/M274.lean theorems 3 read 0 failed [] 91 s
 OAI/NumberTheory/Transcendence/Tensor/Diagonal/DiskRouting.lean theorems 5 read 1 failed [] 109 s
+OAI/NumberTheory/Transcendence/Tensor/WireGeometry/Crossing.lean theorems 2 read 0 failed [] 159 s
+OAI/NumberTheory/Beal/ScaledModel/ProfileClosure.lean theorems 22 read 13 failed [] 31 s
+OAI/NumberTheory/Beal/SectorTap/Tile.lean theorems 15 read 9 failed [] 65 s
