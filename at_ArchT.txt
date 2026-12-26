@@ -1,0 +1,350 @@
+!! 100 Type mismatch: After simplification, term
+  FinPlace.resPrime_mem (FinPlace.comap g «w»)
+ has type
+  Membership.mem.{u_1, u_1} (FinPlace.comap g «w»).asIdeal ↑↑(FinPlace.comap g «w»).resPrime
+but is expected to have type
+  Membership.mem.{u_2, u_2} «w».asIdeal ↑↑(FinPlace.comap g «w»).resPrime
+!! 134 unsolved goals || ⊢ (Place.inf (v✝.comap f)).base = (Place.inf v✝).base || ⊢ (Place.fin (FinPlace.comap f v✝)).base = (Place.fin v✝).base
+!! 171 Invalid rewrite argument: The pattern to be substituted is a metavariable (`?m.108`) in this equality
+  ?m.108 = exp (log ?m.108)
+!! 454 unsolved goals || ⊢ (I.scale c₁ hc).lo ≤ r ∧ r < (I.scale c₁ hc).hi ↔ c₁ * I.lo ≤ r ∧ r < c₁ * I.hi
+!! 460 unsolved goals || ⊢ (I.scale c₁ hc).lo⁻¹ - (I.scale c₁ hc).hi⁻¹ = I.lo⁻¹ * c₁⁻¹ - I.hi⁻¹ * c₁⁻¹
+!! 463 `simp` made no progress
+!! 463 `simp` made no progress
+!! 1136 Function expected at
+  I.lid a t c
+but this term has type
+  ℝ
+
+Note: Expected a function because this term is being applied to the argument
+  r
+!! 1137 Function expected at
+  I.lid a t c
+but this term has type
+  ℝ
+
+Note: Expected a function because this term is being applied to the argument
+  r
+!! 1138 don't know how to synthesize implicit argument `r` || ⊢ ℝ
+!! 1139 Tactic `apply` failed: could not unify the type of `Set.IsBand.window (Band.isBand I) ?m.11 (fun x x_1 => sorry) ?m.18 || ⊢ Function.Window a fun x => I.lid a t c
+!! 1151 don't know how to synthesize implicit argument `r` || ⊢ ℝ
+!! 1154 Tactic `rfl` failed: The left-hand side || ⊢ (fun x => if ?m.7 ∈ I then max a (t + 0 / ?m.7) else a) = I.up a t
+!! 1208 could not synthesize default value for parameter 'h' using tactics
+!! 1208 Tactic `tauto` failed || ⊢ ∀ (x : «X» × Y), L₁.rel s x.1 x.1 ∧ «M».rel s x.2 x.2
+!! 1218 could not synthesize default value for parameter 'h' using tactics
+!! 1218 Tactic `tauto` failed || ⊢ ∀ (x : (i : I) → A i) (i : I), («L» i).rel s (x i) (x i)
+!! 1223 could not synthesize default value for parameter 'h' using tactics
+!! 1223 Tactic `tauto` failed || ⊢ ∀ (x : Y), L₁.rel s (e x) (e x)
+!! 1231 could not synthesize default value for parameter 'h' using tactics
+!! 1231 Tactic `tauto` failed || ⊢ ∀ (x : «X») (s : «S»), f s = t → L₁.rel s x x
+!! 1420 unsolved goals || ⊢ t = s₁
+!! 1430 `simp` made no progress
+!! 1439 Tactic `assumption` failed || ⊢ ¬(«L».comap e).rel x✝¹ (e.symm x) (e.symm y)
+!! 1456 `simp` made no progress
+!! 1459 could not synthesize default value for parameter 'h' using tactics
+!! 1459 simp_all made no progress
+!! 1464 could not synthesize default value for parameter 'h' using tactics
+!! 1464 unsolved goals || ⊢ x✝ = y✝
+!! 1468 could not synthesize default value for parameter 'h' using tactics
+!! 1468 simp_all made no progress
+!! 1468 could not synthesize default value for parameter 'h' using tactics
+!! 1468 simp_all made no progress
+!! 1482 Application type mismatch: The argument
+  ht
+has type
+  t ∉ «L».supp
+of sort `Prop` but is expected to have type
+  «S»
+of sort `Type` in the application
+  Layout.rel_of_notMem «L» ht
+!! 1482 `simp` made no progress
+!! 1484 could not synthesize default value for parameter 'h' using tactics
+!! 1484 Tactic `tauto` failed || ⊢ «L».Local «M» fun x => y
+!! 1485 could not synthesize default value for parameter 'h' using tactics
+!! 1485 unsolved goals || ⊢ ∀ (a : X₁) (b : «X») (a_1 : X₁) (b_1 : «X»), («L».prod «M»).rel x✝ (a, b) (a_1, b_1) → «L».rel x✝ a a_1
+!! 1486 could not synthesize default value for parameter 'h' using tactics
+!! 1486 unsolved goals || ⊢ ∀ (a : X₁) (b : «X») (a_1 : X₁) (b_1 : «X»), («L».prod «M»).rel x✝ (a, b) (a_1, b_1) → «M».rel x✝ b b_1
+!! 1512 Application type mismatch: The argument
+  h s ?m.101
+has type
+  ∀ (y : X₁), «L».rel s ?m.101 y → «M».rel s (g ?m.101) (g y)
+but is expected to have type
+  «M».rel s (g this.choose) ?m.99
+in the application
+  Layout.trans «M» (h s ?m.101)
+!! 1512 `grind` failed || ⊢ False [grind] Goal diagnostics [facts] Asserted facts [prop] «L».Local «M» g [prop] Function.Injective g [prop] «M».rel s (g x) (g y) [prop] ∃ x_1, ∀ (s_1 : «S»), «L».rel s_1 x_1 (if s_1 = s then x else y) [prop] ∀ (s_1 : «S»), «L».rel s_1 «w» (if s_1 = s then x else y) [eqc] True propositions [prop] Nonempty X₁ [prop] ∃ x_1, ∀ (s_1 : «S»), «L».rel s_1 x_1 (if s_1 = s then x else y) [prop] Funct
+!! 1533 could not synthesize default value for parameter 'h' using tactics
+!! 1533 `simp` made no progress
+!! 1556 Type mismatch: After simplification, term
+  congrFun (Exists.choose_spec this) ↑s
+ has type
+  @Eq («L».Leg ↑s) («L».legEquiv this.choose ↑s) (f ⟨↑s, ⋯⟩)
+but is expected to have type
+  @Eq («L».Leg ↑s) («L».coord (↑s) this.choose) (f s)
+!! 1625 could not synthesize default value for parameter 'h' using tactics
+!! 1625 `grind` failed || ⊢ False [grind] Goal diagnostics [facts] Asserted facts [prop] L₁.Pure «T» [prop] L₁.supp ⊆ ↑s [prop] (∀ (i : «S»), L₁.At i (f i)) ∧ ∀ (x : «X»), «T» x = c * ∏ i ∈ t, f i x [prop] i ∈ t \ (s ∩ t) [prop] ¬?m.264 [prop] (L₁.supp ⊆ ↑s) = ∀ x ∈ L₁.supp, x ∈ ↑s [prop] Function.Injective SetLike.coe [prop] (i ∈ t \ (s ∩ t)) = (i ∈ t ∧ i ∉ s ∩ t) [prop] (i ∈ s ∩ t) = (i ∈ s ∧ i ∈ t) [eqc] True propositio
+!! 1625 Application type mismatch: The argument
+  Layout.rel_of_notMem L₁ ?m.266 ?m.267 ?m.268 ?m.269
+has type
+  L₁.rel ?m.266 ?m.268 ?m.269
+but is expected to have type
+  L₁.rel i a (?m.261 i)
+in the application
+  e.left i a (?m.261 i) (Layout.rel_of_notMem L₁ ?m.266 ?m.267 ?m.268 ?m.269)
+!! 1650 Application type mismatch: The argument
+  e
+has type
+  L₁.rel i x y
+of sort `Prop` but is expected to have type
+  «X»
+of sort `Type` in the application
+  hf i e
+!! 1642 unsolved goals || ⊢ (if N.coord i (f x) = N.coord i («V» x) then 1 else 0) = if N.coord i (f y) = N.coord i («V» y) then 1 else 0 || ⊢ ∀ (x : «X»), (fun x => if f x = «V» x then 1 else 0) x = 1 * ∏ i ∈ this, if N.coord i (f x) = N.coord i («V» x) then 1 else 0
+!! 1676 could not synthesize default value for parameter 'h' using tactics
+!! 1676 Tactic `assumption` failed || ⊢ (L₁.prod N).rel i (x, Quotient.out z) (x', Quotient.out z)
+!! 1677 Tactic `introN` failed: There are no additional binders or `let` bindings in the goal to introduce || ⊢ (if i ∈ s then e.choose i (x, Quotient.out z) else 1) = if i ∈ s then e.choose i (x', Quotient.out z) else 1
+!! 1757 Application type mismatch: The argument
+  «W» s
+has type
+  ℝ
+of sort `Type` but is expected to have type
+  Type ?u.59
+of sort `Type (?u.59 + 1)` in the application
+  @Real.soft («W» s)
+!! 1787 Application type mismatch: The argument
+  «L»
+has type
+  Layout «S» «X»
+of sort `Type` but is expected to have type
+  Type
+of sort `Type 1` in the application
+  AbsoluteValue.FlexPrice.real «L»
+!! 1787 failed to synthesize instance of type class
+  OfNat Type 0
+numerals are polymorphic in Lean, but the numeral `0` cannot be used in a context where the expected type is
+  Type
+due to the absence of the instance above
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+!! 1787 unsolved goals || ⊢ sorry () = 0
+!! 1790 Application type mismatch: The argument
+  «L»
+has type
+  Layout «S» «X»
+of sort `Type` but is expected to have type
+  Type
+of sort `Type 1` in the application
+  AbsoluteValue.FlexPrice.real «L»
+!! 1791 Application type mismatch: The argument
+  «L»
+has type
+  Layout «S» «X»
+of sort `Type` but is expected to have type
+  Type
+of sort `Type 1` in the application
+  AbsoluteValue.FlexPrice.real «L»
+!! 1794 Unknown identifier `h`
+!! 1791 unsolved goals || ⊢ «P».val «L» 0 ≤ sorry () || ⊢ «P».val «L» «T» ≤ sorry
+!! 1852 could not synthesize default value for parameter 'h' using tactics
+!! 1852 Tactic `tauto` failed || ⊢ «L».Local «L» fun x_1 => x
+!! 1867 could not synthesize default value for parameter 'h' using tactics
+!! 1867 Tactic `tauto` failed || ⊢ «L».Local «L» fun x_1 => x
+!! 1874 typeclass instance problem is stuck
+  Nonempty ?m.81
+
+Note: Lean will not try to resolve this typeclass instance problem because the type argument to `Nonempty` is a metavariable. This argument must be fully determined before Lean will try to resolve the typeclass.
+
+Hint: Adding type annotations and supplying implicit arguments to functions can give Lean more information for typeclass resolution. For example, if you have a variable `x` that you intend to be a `Nat`, but Lean reports it as having an unresolved type like `?m`, replacing `x` with `(x : Nat)` can get typeclass resolution un-stuck.
+!! 1894 Application type mismatch: The argument
+  «L».prod «M»
+has type
+  Layout «S» («X» × Y)
+of sort `Type` but is expected to have type
+  Type
+of sort `Type 1` in the application
+  AbsoluteValue.FlexPrice.real («L».prod «M»)
+!! 1894 failed to synthesize instance of type class
+  Finite X✝
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+!! 1895 Application type mismatch: The argument
+  «L»
+has type
+  Layout «S» «X»
+of sort `Type` but is expected to have type
+  Type
+of sort `Type 1` in the application
+  AbsoluteValue.FlexPrice.real «L»
+!! 1894 failed to synthesize instance of type class
+  Field «T»
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+!! 1896 Application type mismatch: The argument
+  «M»
+has type
+  Layout «S» Y
+of sort `Type` but is expected to have type
+  Type
+of sort `Type 1` in the application
+  AbsoluteValue.FlexPrice.real «M»
+!! 1896 failed to synthesize instance of type class
+  Field U
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+!! 1894 Invalid field notation: Field projection operates on types of the form `C ...` where C is a constant. The expression
+  «T»
+has type `Type` which does not have the necessary form.
+!! 1894 failed to synthesize instance of type class
+  OfNat Type 0
+numerals are polymorphic in Lean, but the numeral `0` cannot be used in a context where the expected type is
+  Type
+due to the absence of the instance above
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+!! 1894 failed to synthesize instance of type class
+  OfNat Type 0
+numerals are polymorphic in Lean, but the numeral `0` cannot be used in a context where the expected type is
+  Type
+due to the absence of the instance above
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+!! 1898 Unknown identifier `«P».val_eq_real`
+!! 1898 Unknown identifier `«P».val_eq_real`
+!! 1898 Unknown identifier `«P».val_eq_real`
+!! 1899 Unknown identifier `«P».val_tmul`
+!! 1902 Application type mismatch: The argument
+  Layout.pi «L»
+has type
+  Layout ?m.24 ((i : ?m.23) → ?m.25 i)
+of sort `Type` but is expected to have type
+  Type
+of sort `Type 1` in the application
+  AbsoluteValue.FlexPrice.real (Layout.pi «L»)
+!! 1902 Application type mismatch: The argument
+  «L» i
+has type
+  Layout ?m.24 (?m.25 i)
+of sort `Type` but is expected to have type
+  Type
+of sort `Type 1` in the application
+  AbsoluteValue.FlexPrice.real («L» i)
+!! 1905 Unknown identifier `«P».val_eq_real`
+!! 1906 Unknown identifier `«P».val_tpi`
+!! 1906 Unknown identifier `«P».val_eq_real`
+!! 1943 Tactic `rewrite` failed: Did not find an occurrence of the pattern || ⊢ √(∑ x, ∑ y, v (Function.tensorTmul «T» U (x, y)) ^ 2) = √(∑ x, v («T» x) ^ 2) * √(∑ x, v (U x) ^ 2)
+!! 1945 unsolved goals || ⊢ √(∑ x, v (tpi «T» x) ^ 2) = √(∑ x, (∏ x_1, v («T» x_1 (x x_1))) ^ 2)
+!! 1968 Application type mismatch: The argument
+  ⇑i ∘ «T»
+has type
+  «X» → A
+but is expected to have type
+  Type
+in the application
+  AbsoluteValue.FlexPrice.real «L» (⇑i ∘ «T»)
+!! 1968 Invalid field notation: Type of
+  v
+is not known; cannot resolve field `val`
+
+Hint: Consider replacing the field projection with a call to one of the following:
+  • `AddUnits.val`
+  • `ArchimedeanOrder.val`
+  • `Char.val`
+  • `DerivedWanted.val`
+  • `Fin.val`
+  • `Finset.val`
+  • `GroupLike.val`
+  • `HomogeneousLocalization.val`
+  • `IntermediateField.val`
+  • `IterateAddAct.val`
+  • `IterateMulAct.val`
+  • `MulArchimedeanOrder.val`
+  • `NonScalar.val`
+  • `PNat.val`
+  • `PreQuasiregular.val`
+  • `PreTilt.val`
+  • `Semiquot.val`
+  • `SheafOfModules.val`
+  • `Subalgebra.val`
+  • `SubalgebraClass.val`
+  • `Subtype.val`
+  • `Units.val`
+  • `ZMod.val`
+  • `AbsoluteValue.FlexPrice.val`
+  • `Algebra.Generators.val`
+  • `Array.Mem.val`
+  • `CategoryTheory.Sheaf.val`
+  • `Group.Generators.val`
+  • `Heyting.Regular.val`
+  • `Lean.ExprStructEq.val`
+  • `Metric.Snowflaking.val`
+  • `NumberField.RingOfIntegers.val`
+  • `OrderHom.Subtype.val`
+  • `Real.JBound.val`
+  • `Real.JExact.val`
+  • `ST.Out.val`
+  • `SheafOfModules.Hom.val`
+  • `Valuation.IsUniformizer.val`
+  • `Valuation.Uniformizer.val`
+  • `Vector.Mem.val`
+  • `Algebra.Extension.Cotangent.val`
+  • `Algebra.Generators.Hom.val`
+  • `CategoryTheory.ActionCategory.homOfPair.val`
+  • `CategoryTheory.Functor.Elements.val`
+  • `CategoryTheory.OverPresheafAux.OverArrows.val`
+  • `Lean.Doc.Parser.val`
+  • `Lean.Doc.WithSyntax.val`
+  • `Lean.Elab.FieldInfo.val`
+  • `Lean.Language.DynamicSnapshot.val`
+  • `Lean.Language.SyntaxGuarded.val`
+  • `Lean.Meta.InstanceEntry.val`
+  • `Lean.Server.WithRpcRef.val`
+  • `Module.End.Eigenvalues.val`
+  • `Module.End.UnifEigenvalues.val`
+  • `Nat.Jet.Proxy.val`
+  • `Std.Time.Timestamp.val`
+  • `Std.Time.WallTime.val`
+  • `Batteries.BinomialHeap.Imp.FindMin.val`
+  • `CategoryTheory.Functor.WellOrder
+!! 1968 failed to synthesize instance of type class
+  Finite X✝
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+!! 1980 Application type mismatch: The argument
+  Layout.atom 0 Unit
+has type
+  Layout ?m.30 Unit
+of sort `Type` but is expected to have type
+  Type
+of sort `Type 1` in the application
+  @h ?m.27 ?m.28 (Layout.atom 0 Unit)
+!! 1985 Application type mismatch: The argument
+  ⇑i ∘ «T»
+has type
+  «X» → A
+but is expected to have type
+  Type
+in the application
+  AbsoluteValue.FlexPrice.real «L» (⇑i ∘ «T»)
+!! 1985 failed to synthesize instance of type class
+  Finite X✝
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+!! 1998 Tactic `tauto` failed || ⊢ ∃ «P», 0 ≤ ∑ j, (v j).place.weight * (sorry - sorry) + t * Function.priceArch «T»
+!! 2034 This instance has 1 argument that cannot be inferred using typeclass synthesis. Specifically
+
+  argument 2: `{Y : False}`
+
+These arguments are not instance-implicit and appear neither in another instance-implicit argument nor the return type, so they cannot be inferred using typeclass synthesis.
+!! 2042 failed to synthesize instance of type class
+  Max W
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+!! 2052 don't know how to synthesize implicit argument `Y` || ⊢ False
+!! 2064 could not synthesize default value for parameter 'h' using tactics
+!! 2064 Tactic `tauto` failed || ⊢ ∀ (x : Y), «V».rel x✝ (f x) (f x)
+!! 2068 could not synthesize default value for parameter 'h' using tactics
+!! 2068 maximum number of errors (100; from option `maxErrors`) reached, exiting
+
+real	0m21.292s
+user	0m35.189s
+sys	0m1.664s
