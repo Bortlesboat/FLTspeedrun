@@ -23,3 +23,6 @@ OAI/M31.lean needs Codec.len_word
 OAI/M38.lean needs 1 of 12 and then OK 567s
 OAI/M41.lean fine without 12 85s
 OAI/M178.lean needs Cone.PriceModel.Leg.space_zero
+OAI/M40.lean needs Codec.len_word
+OAI/M74.lean needs Layout.map_comap
+OAI/M31.lean needs 1 of 12 and then OK 771s
