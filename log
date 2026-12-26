@@ -20,3 +20,5 @@ OAI/NumberTheory/Beal/Sensor/Trajectory.lean theorems 99 read 72 failed [] 22 s
 OAI/M203.lean theorems 36 read 23 failed [] 52 s
 OAI/NumberTheory/Beal/SectorTap/Sweep.lean theorems 43 read 36 failed [] 35 s
 OAI/NumberTheory/Beal/Segre/Thermal.lean theorems 8 read 2 failed [] 85 s
+OAI/M151.lean theorems 51 read 38 failed [] 27 s
+OAI/NumberTheory/Beal/WindowProtocol/Main.lean theorems 14 read 9 failed [] 73 s
