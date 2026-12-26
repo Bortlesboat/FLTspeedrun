@@ -1,2 +1,5 @@
-OAI/NumberTheory/Beal/Gauss/Sign.lean loaded 23s
-OAI/NumberTheory/Beal/Gauss/Sign.lean commands 3 places 14 worked 1 in 278s {'sites': 14, 'done': 1}
+               total        used        free      shared  buff/cache   available
+Mem:              15           0           6           0           7          14
+Swap:             14           0          14
+kept a copy 1 s
+files changed  56 files changed, 7200 insertions(+), 7917 deletions(-) tokens 549155 -> 543625 5530
