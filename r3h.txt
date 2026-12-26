@@ -1,0 +1,8 @@
+OAI/M237.lean
+OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Arch.lean
+OAI/NumberTheory/Transcendence/Tensor/WireGeometry/Comparison.lean
+OAI/NumberTheory/Transcendence/Tensor/Diagonal/SoupFast.lean
+OAI/NumberTheory/Beal/Gauss/Sign.lean
+OAI/NumberTheory/Transcendence/Schanuel/TensorHeight/Signs.lean
+OAI/NumberTheory/Beal/SectorTap/Sweep.lean
+OAI/NumberTheory/Beal/Mean/Refine.lean

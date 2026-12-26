@@ -1,0 +1,8 @@
+OAI/M41.lean
+OAI/NumberTheory/Transcendence/Shared/SpectralBooks/Fermion.lean
+OAI/M248.lean
+OAI/NumberTheory/Transcendence/Tensor/Diagonal/DiskBasic.lean
+OAI/M149.lean
+OAI/NumberTheory/Beal/JetBounds/BoundedProbes.lean
+OAI/NumberTheory/Beal/Segre/Thermal.lean
+OAI/NumberTheory/Beal/ScaledModel/ProfileClosure.lean

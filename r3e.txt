@@ -1,0 +1,8 @@
+OAI/M31.lean
+OAI/M278.lean
+OAI/NumberTheory/Beal/Profile/RasterDensity.lean
+OAI/NumberTheory/Beal/Cyclic/Bridge.lean
+OAI/M246.lean
+OAI/NumberTheory/Beal/WindowPrice/Existence.lean
+OAI/M83.lean
+OAI/NumberTheory/Beal/Degree/ExposedDeterminant.lean

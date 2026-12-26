@@ -552,22 +552,29 @@ class Plan:
 
     # ---------------------------------------------------------------- names
     def choose_names(self):
-        taken = set()
+        """names are different among variables that are in scope together"""
+        taken = collections.defaultdict(list)
+        def rng(s):
+            c = s.kinds[0][0]
+            return (c, self.endc(c)) if hasattr(self, 'endc') else (0, 10 ** 9)
+        def busy(n, r): return any(a < r[1] and r[0] < b for a, b in taken.get(n, ()))
         order = sorted(self.slots.values(), key=lambda s: (s.fixed is None, -sum(s.names.values()), s.id))
         for s in order:
             if s.kinds[0][1] == 3 and not s.names: s.name = ''; continue
+            r = rng(s)
             c = [s.fixed] if s.fixed else []
             c += [n for n, _ in s.names.most_common()]
             fb = getattr(self, 'forbid', {}).get(s.id, ())
-            nm = next((n for n in c if n and n not in taken and n not in fb), None)
+            nm = next((n for n in c if n and not busy(n, r) and n not in fb), None)
+            if s.fixed and nm != s.fixed: self.log['name lost'] += 1
             if nm is None:
                 base = re.sub('[₁-₉]+$', '', c[0]) if c else 'x'
                 k = 1
                 while True:
                     nm = base + ''.join(SUB[int(z) - 1] for z in str(k)) if '0' not in str(k) else None
-                    if nm and nm not in taken and nm not in self.vocab(): break
+                    if nm and not busy(nm, r) and nm not in self.vocab(): break
                     k += 1
-            s.name = nm; taken.add(nm)
+            s.name = nm; taken[nm].append(r)
 
     def vocab(self):
         if not hasattr(self, '_v'):

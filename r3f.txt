@@ -1,0 +1,8 @@
+OAI/M40.lean
+OAI/NumberTheory/Beal/WindowProtocol/Main.lean
+OAI/M86.lean
+OAI/M226.lean
+OAI/M176.lean
+OAI/NumberTheory/Beal/SectorTap/Tile.lean
+OAI/NumberTheory/Beal/Angle/Small.lean
+OAI/M151.lean
