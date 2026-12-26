@@ -29,15 +29,15 @@ for f in bsites.FILES:
         if m != 1: print('!!', f, m, 'matches for', old[:100]); continue
         t2 = k.sub(lambda _: new, t2)
     o = 'set_option exponentiation.threshold 6000\n'; t2 = t2.replace(o, '')
-    t2 = re.sub(r'((?:^import .*\n)+)', lambda m: m.group(1) + o + (bsites.HB if f == 'OAI.M31.lean' else ''), t2, count=1, flags=re.M)
+    t2 = re.sub(r'((?:^import .*\n)+)', lambda m: m.group(1) + o + (bsites.HB.replace('400000', '1000000') if f == 'OAI.M31.lean' else ''), t2, count=1, flags=re.M)
     open(O + '/' + f, 'w', encoding='utf8', newline='\n').write(t2)
 edit(D + 'SoupFast.lean', [('import ' + D + 'Bound\n', ''), ('s.T_pos', bsites.TPOS)] if hasattr(bsites, 'TPOS') else [('import ' + D + 'Bound\n', '')])
 edit(D + 'DiskBasic.lean', [('import ' + D + 'Scale\n', '')])
 exec(open('edits4.py', encoding='utf8').read())
-exec(open('edits5.py', encoding='utf8').read())
 t = open(O + '/FLT.Terms.lean', encoding='utf8').read(); i = t.index('noncomputable def l :='); i = t.rindex('section\nopen Filter Real', 0, i)
-t = t[:i] + open('rate3.lean', encoding='utf8').read() + open('scale4.lean', encoding='utf8').read()
+t = t[:i] + open('rate4.lean', encoding='utf8').read() + open('scale6.lean', encoding='utf8').read()
 open(O + '/FLT.Terms.lean', 'w', encoding='utf8', newline='\n').write(t)
+exec(open('edits5.py', encoding='utf8').read())
 for x in ('Scale', 'BoundCore', 'Bound'): open(O + '/' + D + x + '.lean', 'w').write('')
 A = B = 0
 for f in golf.files():

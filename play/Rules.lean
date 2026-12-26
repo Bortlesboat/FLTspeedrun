@@ -31,7 +31,8 @@ run_cmd
       let some i := env.getModuleIdxFor? n | continue
       let m := env.header.moduleNames[i]!
       unless m.getRoot == `OAI || m.getRoot == `FLT do continue
-      if let some v := c.value? (allowOpaque := true) then goExpr tgt cnt tot v
+      if let some v := c.value? (allowOpaque := true) then
+        if (v.find? (·.isConstOf tgt)).isSome then goExpr tgt cnt tot v
     IO.println s!"== {tgt} {← tot.get}"
     for (ky, nu) in (← cnt.get).toList do
       if (ky.toString.splitOn "Rate.").length > 1 || (ky.toString.splitOn "Scale.").length > 1 || (`And).isPrefixOf ky || ky.toString.startsWith "le_" || ky.toString.startsWith "Eq" || ky.toString.startsWith "max" || ky.toString.startsWith "pow" || ky.toString.startsWith "Nat.succ" || ky.toString.startsWith "LE" || ky.toString.startsWith "Mathlib.Meta" || ky.toString.startsWith "Nat.lt" then IO.println s!"{nu} {ky}"

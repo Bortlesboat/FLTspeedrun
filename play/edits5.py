@@ -13,7 +13,8 @@ edit('OAI.M31.lean', [
   (f'simp [ {S}Host.pow_qh]', 'simp\n      rfl'),
   (f'rw [{S}Host.seat_card, {S}Host.pow_qh, show p Q s.ch from V s.B_eq _ symm]', f'rw [{S}Host.seat_card]'),
   (f'rw [Fintype.card_fin, pow_add, {S}Host.pow_qh]', 'rw [Fintype.card_fin, pow_add]')])
-edit('FLT.lean', [(f'have hs := {S}exists_large G Max.max a.choose b.choose', f'let s : {S[:-1]} := ⟨a.choose + b.choose + 5000, By.simp⟩'),
-  ('have hb := max_le_iff.mp hs.choose_spec', f'have hb : a.choose + b.choose ≤ s.T := by\n        simp [s, {S}T]\n        linarith'),
+edit('FLT.lean', [(f'have hs := {S}exists_large G Max.max a.choose b.choose have hb := max_le_iff.mp hs.choose_spec', f'have ⟨s, hs⟩ : E s a.choose + b.choose ≤ {S}T s := by\n        use ⟨a.choose + b.choose + 5000, By.simp⟩\n        simp [{S}T]\n        linarith'),
   (f'{S}Host.assemblyStep hs.choose', f'{S}Host.assemblyStep s'),
   ('a.choose_spec hs.choose hb.1 ', 'a.choose_spec s By.omega '), ('b.choose_spec hs.choose hb.2 ', 'b.choose_spec s By.omega ')])
+edit('OAI.M264.lean', [('have gain {H} (hH ) (hh', 'have gain {H} (hH : Z H) (hh')])
+edit('FLT.Terms.lean', [('class FiniteNE (α : Sort*) : Prop where', 'class FiniteNE α where')])
