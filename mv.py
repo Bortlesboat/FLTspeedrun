@@ -48,9 +48,10 @@ def w_item(it, col, o):
     for k, x in enumerate(it.atoms):
         ws = x.ws if k else ''
         if x.seq:
-            q = x.seq
-            if not multi(q): o.put(ws or ' '); w_item(q.items[0], o.cur, o)
-            elif prev in ('·', '('): o.put(ws); w_seq(q, o.cur, o)
+            q = x.seq; c0 = q.items[0].col + col - it.col
+            if '\n' in ws and prev != '(' and c0 > col: o.nl(c0); w_seq(q, c0, o)          # as it was
+            elif not multi(q) and '\n' not in ws: o.put(ws or ' '); w_item(q.items[0], o.cur, o)
+            elif prev in ('·', '('): o.put('' if '\n' in ws else ws); w_seq(q, o.cur, o)
             else: c = o.ind + 2; o.nl(c); w_seq(q, c, o)
             prev = ' '; continue
         if k and '\n' in ws:
@@ -256,6 +257,19 @@ def opened(at):
 
 class Mv(gd.Command):
     KEEP = 14
+
+    def walk(self, t):
+        super().walk(t); cut = set()                     # a symbol like ]] that belongs half to a block
+        def go(l):
+            for a, b, its in l:
+                cut.add(a); cut.add(b)
+                for x, sub in its: go(sub)
+        go(self.seqs); out = []
+        for z in self.toks:
+            p = [c for c in range(z[0] + 1, z[1]) if c in cut] if z[1] - z[0] < 4 else []
+            if p and z[3][0] in ')]}⟩': out += [(z[0], p[0], z[2], z[3][:p[0] - z[0]]), (p[0], z[1], 0, z[3][p[0] - z[0]:])]
+            else: out.append(z)
+        self.toks = out
 
     def seq(self, a, b, its):
         q = super().seq(a, b, its); q.end = q.items[-1].e; return q
