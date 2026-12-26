@@ -2,3 +2,4 @@ pkill: killing pid 874 failed: Operation not permitted
 pkill: killing pid 1204 failed: Operation not permitted
 FLT/Terms.lean: loaded in 11s, 331 commands, errors 0
 FLT/Terms.lean memory 2.2 free 12.9 hung 0 at 15s
+FLT/Terms.lean 10/204 commands 821 -> 577 (244) 70s {'header': 190, 'close grind': 18, 'close ring': 6, 'span': 14, 'drop step': 11, 'proof': 5}
