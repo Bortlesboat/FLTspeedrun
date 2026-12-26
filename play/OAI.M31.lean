@@ -1,3 +1,4 @@
+import BoundOld
 import OAI.M40
 noncomputable section
 variable (site : ℕ)
@@ -642,21 +643,21 @@ theorem _root_.OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.fast_addr : 
   apply V V Codec.fast_bool.prod Res
       OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.Host.fast_word_fin sum Res
       OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.Host.fast_word_fin mono
-  trace_state; diag_bound s
+  first | (exact By.bound) | (exact By.bounds) | (trace "BAD"; diag_bound s)
 theorem _root_.OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.fast_amt : s.amtCodec.Fast «w» p
     s.B 10^612 := by
   apply Codec.fast_signed _ |>.mono
-  trace_state; diag_bound s
+  first | (exact By.bound) | (exact By.bounds) | (trace "BAD"; diag_bound s)
 theorem _root_.OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.fast_letter : s.letterCodec.Fast
     «w» p s.B 10^613 := by
   apply OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.fast_addr .. |>.prod Res
       OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.fast_amt |>.equiv _ |>.mono
-  trace_state; diag_bound s
+  first | (exact By.bound) | (exact By.bounds) | (trace "BAD"; diag_bound s)
 theorem _root_.OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.fast_bundle : s.bundleCodec.Fast
     «w» p s.B 10^614 := by
   apply OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.fast_letter ..
       |>.prod eK Codec.fast_signed |>.mono
-  trace_state; diag_bound s
+  first | (exact By.bound) | (exact By.bounds) | (trace "BAD"; diag_bound s)
 theorem _root_.OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.sort_depth : s.sortNet.depth ≤ μ
     s.cargoB := OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.Host.sorter_depth ..
 end
@@ -703,18 +704,18 @@ theorem _root_.OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.Host.fast_pa
       Codec.fast_signed 0 prod Codec.Fast.pi k V Codec.fast_bool.prod Res
       OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.Host.fast_word_fin prod Res
       OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.fast_amt
-  this.mono <| by simp; trace_state; diag_bound s
+  this.mono <| by simp; first | (exact By.bound) | (exact By.bounds) | (trace "BAD"; diag_bound s)
 theorem _root_.OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.fast_packet «w» :
     s.hostPacketCodec.Fast «w» p s.B 10^710 :=
   OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.Host.fast_payload .. |>.prod (Codec.Fast.pi
       k Res OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.Host.fast_word_fin) |>.mono <| by
         simp
-        trace_state; diag_bound s
+        first | (exact By.bound) | (exact By.bounds) | (trace "BAD"; diag_bound s)
 theorem _root_.OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.fast_data «w» : s.dataCodec.Fast
     «w» p s.B 10^620 := by
   apply V s.fast_headerCodec.option.prod Res
       OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.Host.fast_payload mono
-  trace_state; diag_bound s
+  first | (exact By.bound) | (exact By.bounds) | (trace "BAD"; diag_bound s)
 def _root_.OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.hostRequests :=
     s.dataCodec.jointPairsCount s.testBudget
 theorem _root_.OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.requests_le : s.hostRequests ≤
@@ -722,13 +723,11 @@ theorem _root_.OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.requests_le 
   simp [OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.hostRequests, Codec.jointPairsCount]
   have := V s.fast_data 0 len_le
   unfold Codec.len at this
-  trace_state; diag_bound s [this]
+  first | (have := (this); exact By.bound) | (have := (this); exact By.bounds) | (trace "BAD"; diag_bound s [this])
 theorem _root_.OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.hostWidth_le :
     s.dataCodec.jointPairsWidth s.testBudget s.arityGate ≤ s.L := by
   change Nat.clog 2 s.hostRequests + _ ≤ _
-  trace_state; diag_bound s [(by
-    rw [Nat.clog_le_iff_le_pow By.decide]
-    trace_state; diag_bound s [s.requests_le] : Nat.clog 2 F
+  first | (have := ((by rw [Nat.clog_le_iff_le_pow By.decide] diag_bound s [s.requests_le] : Nat.clog 2 F OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.hostRequests s ≤ s.B 1)); exact By.bound) | (have := ((by rw [Nat.clog_le_iff_le_pow By.decide] diag_bound s [s.requests_le] : Nat.clog 2 F OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.hostRequests s ≤ s.B 1)); exact By.bounds) | (trace "BAD"; diag_bound s [(by rw [Nat.clog_le_iff_le_pow By.decide] diag_bound s [s.requests_le] : Nat.clog 2 F OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.hostRequests s ≤ s.B 1)])first | (have := (s.requests_le); exact By.bound) | (have := (s.requests_le); exact By.bounds) | (trace "BAD"; diag_bound s [s.requests_le]) : Nat.clog 2 F
         OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.hostRequests s ≤ s.B 1)]
 def _root_.OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.qh := C
     OAI.NumberTheory.Transcendence.Tensor.Diagonal.peak X
@@ -811,7 +810,7 @@ def _root_.OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.allot : s₁.All
     rw [Fintype.card_option, Fintype.card_prod,
         OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.Host.seat_card]
     simp
-    trace_state; diag_bound s₁ [s₁.requests_le]
+    first | (have := (s₁.requests_le); exact By.bound) | (have := (s₁.requests_le); exact By.bounds) | (trace "BAD"; diag_bound s₁ [s₁.requests_le])
 def _root_.OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.Header.hostLetters : s.Header →
     s.hostPlan → s.CargoBlock := μ h «u» Function.extend s.allot F h.hostRaw «u» k mk F .inr
         Bool.false OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.Host.zeroAmt
@@ -885,9 +884,9 @@ theorem _root_.OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.fast_state :
   rw [OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.Host.seat_card,
       OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.Host.pow_qh, show p Q s.ch from V
       s.B_eq _ symm]
-  trace_state; diag_bound s [this, s.sort_depth]
+  first | (have := (this); have := (s.sort_depth); exact By.bound) | (have := (this); have := (s.sort_depth); exact By.bounds) | (trace "BAD"; diag_bound s [this, s.sort_depth])
 theorem _root_.OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.length_ok : ν s.stateCodec.len <
-    s.n := by trace_state; diag_bound s [V s.fast_state 0 len_le]
+    s.n := by first | (have := (V s.fast_state 0 len_le); exact By.bound) | (have := (V s.fast_state 0 len_le); exact By.bounds) | (trace "BAD"; diag_bound s [V s.fast_state 0 len_le])
 end
 def _root_.OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.hostState.hostPair b (j : s.n.Fin)
     :=
@@ -971,7 +970,7 @@ theorem _root_.OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.verifier_fas
   apply (a₁.fast_headerCodec.prod F Codec.Fast.pi T
       OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.fast_state).mono
   simp
-  trace_state; diag_bound a₁
+  first | (exact By.bound) | (exact By.bounds) | (trace "BAD"; diag_bound a₁)
   have hb := a₁.easy_decode «w»
   have hsign : Signals.Digits «w»
     a₁.siteCodec.src F a₁.B J G 10 1100
@@ -1072,8 +1071,7 @@ theorem _root_.OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.verifier_fas
     intro f g hf hg
     apply (hf.fst.order_lt hg.fst K or hf.fst.eq hg.fst K and hf.snd.order_le
         hg.snd).congr .. |>.mono
-    trace_state; diag_bound a₁ [OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.fast_addr a₁ «w» |>.len_le,
-        OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.fast_amt a₁ «w» |>.len_le]
+    first | (have := (OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.fast_addr a₁ «w» |>.len_le); have := (OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.fast_amt a₁ «w» |>.len_le); exact By.bound) | (have := (OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.fast_addr a₁ «w» |>.len_le); have := (OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.fast_amt a₁ «w» |>.len_le); exact By.bounds) | (trace "BAD"; diag_bound a₁ [OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.fast_addr a₁ «w» |>.len_le, OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.fast_amt a₁ «w» |>.len_le])
     intro a
     change _ ↔ V f a rank ≤ V g a rank
     simp [Prod.Lex.le_iff,OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.Letter.rank]
@@ -1094,7 +1092,7 @@ theorem _root_.OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.verifier_fas
     simp [h' j hj]
     intro e _ _
     simp [e]
-    trace_state; diag_bound a₁ [V a₁.fast_addr «w» len_le]
+    first | (have := (V a₁.fast_addr «w» len_le); exact By.bound) | (have := (V a₁.fast_addr «w» len_le); exact By.bounds) | (trace "BAD"; diag_bound a₁ [V a₁.fast_addr «w» len_le])
     have hbd a : ((x a).1.amt.val + if «C» a then 0 else (y a).2.val).natAbs ≤ J B u a₁.accBits
     apply Int.natAbs_add_le .. |>.trans
     rw [pow_succ, mul_two]
@@ -1111,16 +1109,12 @@ theorem _root_.OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.verifier_fas
         cases OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.Addr.hostThreshold _ <;> simp
             [Nat.one_le_two_pow]) (ν a (y a).2.property)
             |>.not.congr k not_lt) |>.mono
-    trace_state; diag_bound a₁
-    trace_state; diag_bound a₁ [a₁.sort_depth, V a₁.fast_letter «w» len_le, V a₁.fast_bundle «w» len_le,
-        OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.Host.sorter_depth
-        B a₁.L a₁.qh F OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.Packet a₁, V
-            a₁.fast_packet
-            «w» len_le] : Nat.Test «w»
+    first | (exact By.bound) | (exact By.bounds) | (trace "BAD"; diag_bound a₁)
+    first | (have := (a₁.sort_depth); have := (V a₁.fast_letter «w» len_le); have := (V a₁.fast_bundle «w» len_le); have := (OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.Host.sorter_depth B a₁.L a₁.qh F OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.Packet a₁); have := (V a₁.fast_packet «w» len_le); exact By.bound) | (have := (a₁.sort_depth); have := (V a₁.fast_letter «w» len_le); have := (V a₁.fast_bundle «w» len_le); have := (OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.Host.sorter_depth B a₁.L a₁.qh F OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.Packet a₁); have := (V a₁.fast_packet «w» len_le); exact By.bounds) | (trace "BAD"; diag_bound a₁ [a₁.sort_depth, V a₁.fast_letter «w» len_le, V a₁.fast_bundle «w» len_le, OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.Host.sorter_depth B a₁.L a₁.qh F OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.Packet a₁, V a₁.fast_packet «w» len_le]) : Nat.Test «w»
         a₁.siteCodec.src (a₁.B <| 10^1030) ..) G Finset.univ.prod_sign By.tauto By.grind <|
             Int.digitsConst («k» := 0) 0).mono
   simp
-  trace_state; diag_bound a₁
+  first | (exact By.bound) | (exact By.bounds) | (trace "BAD"; diag_bound a₁)
   have he : Signals.Digits «w» a₁.invocCodec.src _
       OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.Host.normal
   intro i
@@ -1139,7 +1133,7 @@ theorem _root_.OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.verifier_fas
   simp only [Nat.mul_zero,Codec.len_bool]
   have := a₁.pin_len
   rw [Codec.len_prod, Codec.len_bool, Nat.succ_le_succ_iff] at this
-  trace_state; diag_bound a₁ [this, a₁.cables_len.le, a₁.fast_invocCodec («w» := 0).len_le]
+  first | (have := (this); have := (a₁.cables_len.le); have := (a₁.fast_invocCodec («w» := 0).len_le); exact By.bound) | (have := (this); have := (a₁.cables_len.le); have := (a₁.fast_invocCodec («w» := 0).len_le); exact By.bounds) | (trace "BAD"; diag_bound a₁ [this, a₁.cables_len.le, a₁.fast_invocCodec («w» := 0).len_le])
 def _root_.OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.Host.wire : s.hostStates →
     s.Wiring := by
   intro z
@@ -1159,14 +1153,14 @@ abbrev _root_.OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.Soup.Sim.publ
 theorem _root_.OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.Soup.Sim.public_len :
     S.publicCodec.len ≤ s.hostSpan := by
   apply S.data.coord_fast.sum Codec.fast_bool.option |>.len_le.trans
-  trace_state; diag_bound s
+  first | (exact By.bound) | (exact By.bounds) | (trace "BAD"; diag_bound s)
 def _root_.OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.Soup.Sim.box : A.Public →
     s.hostBox := J tail c A.publicThreshold S.publicCodec.patch F S.publicCodec.intoFin S.public_len
         c
 variable {«σ» D} {q : «σ» → A.Public → ℤ} (r : «S».publicCodec.Emissions s.arityGate D s.noteSlots
     q s.noteSlots.Fin)
 def _root_.OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.Soup.Sim.notes : σ → s.Notes := μ a
-    j fee F S.box G r.dst j a mk _ r.small j a R Nat.pow_le_pow_right By.decide <| by trace_state; diag_bound s
+    j fee F S.box G r.dst j a mk _ r.small j a R Nat.pow_le_pow_right By.decide <| by first | (exact By.bound) | (exact By.bounds) | (trace "BAD"; diag_bound s)
 theorem _root_.OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.Soup.Sim.notes_box a c :
     OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.hostBox.notesAmt G S.notes r a F S.box c =
     q a c := by
@@ -1182,31 +1176,31 @@ theorem _root_.OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.Soup.Sim.eas
   have : Nat.Bit _ S.publicCodec.src .. :=
     S.data.threshold_easy.sumElim (X Bool.false.bitConst)
   apply V this.comp F r.dst_easy j mono
-  trace_state; diag_bound s [S.public_len]
+  first | (have := (S.public_len); exact By.bound) | (have := (S.public_len); exact By.bounds) | (trace "BAD"; diag_bound s [S.public_len])
   apply r.dst_easy j |>.patch _ |>.mono
-  trace_state; diag_bound s
+  first | (exact By.bound) | (exact By.bounds) | (trace "BAD"; diag_bound s)
   apply r.amount_easy j |>.mono
-  trace_state; diag_bound s
+  first | (exact By.bound) | (exact By.bounds) | (trace "BAD"; diag_bound s)
 def _root_.OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.Soup.Public.fromHeader :
     s.Header → FnZ A.Public := ν h let : ℤ := h.2.2.1.val
   Sum.elim G A.extCharge h.1 h.2.1 G s.once W Int.recutExtra J M A.cap this J M this h.1
 def _root_.OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.Soup.Sim.rowEm :
     S.publicCodec.Emissions s.arityGate S.data.row.src s.noteSlots A.publicRow s.noteSlots.Fin := by
   have := Nat.one_le_two_pow.emits_extra 1 S.data.exp_easy S.data.exp_small
-  exact Classical.choice (S.data.charge_emits.sumElim this K mono by trace_state; diag_bound s).pad
+  exact Classical.choice (S.data.charge_emits.sumElim this K mono by first | (exact By.bound) | (exact By.bounds) | (trace "BAD"; diag_bound s)).pad
 def _root_.OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.Soup.Sim.extEm :
     S.publicCodec.Emissions s.arityGate s.headerCodec.src s.noteSlots
     OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.Soup.Public.fromHeader
     s.noteSlots.Fin := by
   have h := s.headerCodec.easyId («w» := s.arityGate) («k» := 0)
   have : (- T A.cap ℤ).natAbs ≤ Q s.hostArity := by
-    simpa using S.small.trans <| by trace_state; diag_bound s
+    simpa using S.small.trans <| by first | (exact By.bound) | (exact By.bounds) | (trace "BAD"; diag_bound s)
   have:= this.emits_extra _ w V Codec.easy_fin_iff.mp h.snd.snd.fst cast.mono Nat.zero_le _ ν a
-      a.2.2.1.isLt.le.trans <| by trace_state; diag_bound s
+      a.2.2.1.isLt.le.trans <| by first | (exact By.bound) | (exact By.bounds) | (trace "BAD"; diag_bound s)
   have ext := S.data.ext_emits.comp F h.fst.prod h.snd.fst
   have := this.ite F h.fst.eq_const Bool.false (X .zero)
   exact Classical.choice (ext.sumElim this K mono by simp
-                                                     trace_state; diag_bound s).pad
+                                                     first | (exact By.bound) | (exact By.bounds) | (trace "BAD"; diag_bound s)).pad
 def _root_.OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.Soup.Sim.unit :
     OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.Host.Weight := .«mk» 1 le_rfl
 def _root_.OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.simBlank :
@@ -1221,7 +1215,7 @@ theorem _root_.OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.hostBox.blan
       OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.simBlank,
       OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.Host.zeroAmt]
 def _root_.OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.Soup.Sim.row : A.Row → s.Payload :=
-    ν r (S.data.row.patch w S.data.row.intoFin S.data.row_fast.len_le.trans (by trace_state; diag_bound s) r,
+    ν r (S.data.row.patch w S.data.row.intoFin S.data.row_fast.len_le.trans (by first | (exact By.bound) | (exact By.bounds) | (trace "BAD"; diag_bound s)) r,
     mk F A.weight r by have := abs_le.mp <| A.weight_bound r; omega, S.notes S.rowEm r)
 def _root_.OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.Soup.Sim.padded (a : Option A.Row)
     := a.elim s.simBlank S.row
@@ -1242,20 +1236,20 @@ theorem _root_.OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.Soup.Sim.tes
         Codec.easy_prod_iff.mpr
         ⟨S.data.row.easyId.patch _,
       Codec.easy_prod_iff.mpr mk w Codec.easy_signed_iff.mpr S.data.weight_easy.mono
-          (by trace_state; diag_bound s) S.easy_notes S.rowEm K mono by trace_state; diag_bound s⟩) (ν i f.from_input _
+          (by first | (exact By.bound) | (exact By.bounds) | (trace "BAD"; diag_bound s)) S.easy_notes S.rowEm K mono by first | (exact By.bound) | (exact By.bounds) | (trace "BAD"; diag_bound s)⟩) (ν i f.from_input _
               |>.snd.fst _ |>.congr k Function.Embedding.patch_apply .. : P S.data.row.Easy 0 id) F
               .const True).or <| s.fast_headerCodec.test_image_exists (r := 0)
               («p» := s.B <|
           10^630) (f := g) (d := s.dataCodec) (Codec.easy_prod_iff.mpr mk V Codec.easyId _ some
               Codec.easy_prod_iff.mpr
       mk eK Codec.idx.const Codec.easy_prod_iff.mpr mk eK Codec.idx.const S.easy_notes S.extEm
-          K mono by trace_state; diag_bound s) (Codec.Easy.of_some V g.from_input _ fst :
+          K mono by first | (exact By.bound) | (exact By.bounds) | (trace "BAD"; diag_bound s)) (Codec.Easy.of_some V g.from_input _ fst :
           P s.headerCodec.Easy 0 id) F .const True).congr J |>.mono J
   rintro ⟨_|h, b⟩ <;> simp
       [OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.Soup.Sim.Legal, f, g, Option.exists,
       OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.Soup.Sim.padded, eq_comm]
   simp only [Nat.mul_zero]
-  trace_state; diag_bound s [V s.fast_data 0 len_le]
+  first | (have := (V s.fast_data 0 len_le); exact By.bound) | (have := (V s.fast_data 0 len_le); exact By.bounds) | (trace "BAD"; diag_bound s [V s.fast_data 0 len_le])
 structure _root_.OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.Soup.Sim.Session where
   input : s.Input
   scripts : s.hostData → s.hostScript
@@ -1426,7 +1420,7 @@ theorem _root_.OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.Host.assembl
   simp [OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.Soup.term, hi, Fin.val_inj, mul_ite]
   let «S» : A.Sim := .«mk» h d
   have : Max.max 4 s.arityGate ≤ s.arityGate
-  trace_state; diag_bound s
+  first | (exact By.bound) | (exact By.bounds) | (trace "BAD"; diag_bound s)
   classical
   obtain ⟨H, hH⟩ := this.helpers S.test_legal.bit _
   let allow r := Decidable.decide <| ∃ (x : s.hostData) (i : Fin _), S.Legal x ∧
@@ -1513,9 +1507,7 @@ theorem _root_.OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.Host.assembl
   apply OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.Input.hostHits .. |>.card_le_univ.trans
   simp only [Fintype.card_prod,
       OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.Host.seat_card, Fintype.card_fin]
-  trace_state; diag_bound s [s.requests_le, show Fintype.card s.pid ≤ s.N by
-      simp [OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.pid,
-          OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.N]]
+  first | (have := (s.requests_le); have := (show Fintype.card s.pid ≤ s.N by simp [OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.pid, OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.N]); exact By.bound) | (have := (s.requests_le); have := (show Fintype.card s.pid ≤ s.N by simp [OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.pid, OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.N]); exact By.bounds) | (trace "BAD"; diag_bound s [s.requests_le, show Fintype.card s.pid ≤ s.N by simp [OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.pid, OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.N]])
   simp [hx, OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.Input.hostHits]
   simp [eq, OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.Input.Permitted,
       OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.Input.hostAllowed,

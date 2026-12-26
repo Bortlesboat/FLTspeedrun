@@ -1,3 +1,4 @@
+import BoundOld
 import OAI.M40
 -- From OAI/NumberTheory/Transcendence/Tensor/Diagonal/PhaseBRows.lean:
 -- Revised for ShortFLT9, adapted from OpenAI.
@@ -519,22 +520,22 @@ theorem _root_.OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.Starter.Stag
     E.output.FastB := by
   let b j := s.B <| 10^j
   have wd : s.recutWidth ≤ s.stageW
-  trace_state; diag_bound s
+  first | (exact By.bound) | (exact By.bounds) | (trace "BAD"; diag_bound s)
   let := Fintype.ofFinite E.C.D
   have sc : Fintype.card E.Small ≤ s.B 2
   simp [← Nat.card_eq_fintype_card]
-  trace_state; diag_bound s [E.C.dim]
+  first | (have := (E.C.dim); exact By.bound) | (have := (E.C.dim); exact By.bounds) | (trace "BAD"; diag_bound s [E.C.dim])
   have hh {«X»} [Finite «X»] : Nat.card «X» ≤ 2 ^ s.B 20000 → V Codec.tiny «X» Fast s.stageW F s.B
     21000
   intro h
   apply V V Codec.fast_fin _ equiv _ mono
-  trace_state; diag_bound s [Nat.clog_le_of_le_pow h]
+  first | (have := (Nat.clog_le_of_le_pow h); exact By.bound) | (have := (Nat.clog_le_of_le_pow h); exact By.bounds) | (trace "BAD"; diag_bound s [Nat.clog_le_of_le_pow h])
   have tc : Nat.card E.Tile ≤ 2 ^ s.B 19999
   grw [Nat.card_sigma, Finset.sum_le_sum Local n E.C.tiny n |>.records]
   simp
-  trace_state; diag_bound s
-  have tf := hh p tc.trans by trace_state; diag_bound s
-  have tl : _ ≤ Max.max 4 s.stageW := tf.len_le.trans <| by trace_state; diag_bound s
+  first | (exact By.bound) | (exact By.bounds) | (trace "BAD"; diag_bound s)
+  have tf := hh p tc.trans by first | (exact By.bound) | (exact By.bounds) | (trace "BAD"; diag_bound s)
+  have tl : _ ≤ Max.max 4 s.stageW := tf.len_le.trans <| by first | (exact By.bound) | (exact By.bounds) | (trace "BAD"; diag_bound s)
   have up {α j} {c : Codec α} (h : c.Fast s.recutWidth j) : c.Fast s.stageW j := mk h.len_le
       h.test.weaken wd
           Set.subset_union_left le_rfl Set.subset_union_left
@@ -543,10 +544,10 @@ theorem _root_.OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.Starter.Stag
   intro hf hc
   apply Codec.Emits.ite eK V Codec.easyId _ fst.eq_const (.dense (k Int.digitsConst _) G
       Function.const _ hf <| by
-      trace_state; diag_bound s [hc] : P c.Emits _ k f) Codec.Emits.zero |>.mono
+      first | (have := (hc); exact By.bound) | (have := (hc); exact By.bounds) | (trace "BAD"; diag_bound s [hc]) : P c.Emits _ k f) Codec.Emits.zero |>.mono
   all_goals try exact 0
   simp
-  trace_state; diag_bound s
+  first | (exact By.bound) | (exact By.bounds) | (trace "BAD"; diag_bound s)
   have := E.tile_easy.gate_digits tl
   simp at this
   have ht {α} {c : Codec α} (f : E.Tile → α) : P c.Easy 1 J w f E.tile := ν j E.tile_easy.gate
@@ -557,21 +558,21 @@ theorem _root_.OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.Starter.Stag
       r.val.2.2.property) eK s.B_pos Codec.Emits.zero |>.mono
   all_goals try exact 0
   simp
-  trace_state; diag_bound s
+  first | (exact By.bound) | (exact By.bounds) | (trace "BAD"; diag_bound s)
   have mix d {a : ℤ} (ha : F |a|) := by
     have hm r : (a * E.post r A.hot).natAbs ≤ 2 ^ b 260
     rw [Int.natAbs_mul]
-    trace_state; diag_bound s [(by linarith : F a.natAbs), post.bound_two r A.hot]
+    first | (have := ((by linarith : F a.natAbs)); have := (post.bound_two r A.hot); exact By.bound) | (have := ((by linarith : F a.natAbs)); have := (post.bound_two r A.hot); exact By.bounds) | (trace "BAD"; diag_bound s [(by linarith : F a.natAbs), post.bound_two r A.hot])
     have h r : (E.mix r d a).natAbs ≤ 2 ^ b 270
     apply Int.natAbs_add_le .. |>.trans
     apply Nat.add_le_add (b := 2 ^ s.B 1) J (hm r) |>.trans
-    trace_state; diag_bound s
+    first | (exact By.bound) | (exact By.bounds) | (trace "BAD"; diag_bound s)
     apply Int.ofNat_le.mp
     simpa using! E.C.tiny _ |>.charge ..
     apply And.intro (V this J F E.fee d add W a.digitsConst.mul w post.eval Codec.idx.const A.hot _
         hm _ h K mono (J : _ ≤ b 300)) h
     all_goals try exact 0
-    trace_state; diag_bound s [A.public_fast.len_le]
+    first | (have := (A.public_fast.len_le); exact By.bound) | (have := (A.public_fast.len_le); exact By.bounds) | (trace "BAD"; diag_bound s [A.public_fast.len_le])
   have kf := up A.data.key_fast
   have e := mix E.gate.τ (a := 1) By.decide
   exact ⟨E.rowCodec, A.data.key, E.coordCodec, by
@@ -580,26 +581,26 @@ theorem _root_.OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.Starter.Stag
             E.rawCodec.easyId.snd.eq_const A.blank mono
         all_goals try exact 0
         rw [Nat.mul_zero]
-        trace_state; diag_bound s [A.packet_fast.len_le],
-      kf.mono <| by trace_state; diag_bound s, by
+        first | (have := (A.packet_fast.len_le); exact By.bound) | (have := (A.packet_fast.len_le); exact By.bounds) | (trace "BAD"; diag_bound s [A.packet_fast.len_le]),
+      kf.mono <| by first | (exact By.bound) | (exact By.bounds) | (trace "BAD"; diag_bound s), by
         have «C» := hh <| V Finite.card_range_le E.paint trans <| by
           simp
-          trace_state; diag_bound s [tc]
+          first | (have := (tc); exact By.bound) | (have := (tc); exact By.bounds) | (trace "BAD"; diag_bound s [tc])
         refine V V up A.public_fast sum w V hh J sum kf.sum w V kf.prod F hh J prod V C.prod
             «C» sum w V hh J prod hh J mono J
-        trace_state; diag_bound s [Nat.card_eq_fintype_card.trans_le sc]
+        first | (have := (Nat.card_eq_fintype_card.trans_le sc); exact By.bound) | (have := (Nat.card_eq_fintype_card.trans_le sc); exact By.bounds) | (trace "BAD"; diag_bound s [Nat.card_eq_fintype_card.trans_le sc])
         all_goals try simp
-        all_goals trace_state <;> diag_bound s,
+        all_goals first | (exact By.bound) | (exact By.bounds) | (trace "BAD"; diag_bound s),
       E.rowCodec.easyId.val.fst.fst, by
         apply Nat.Bit.mono F w Nat.Bit.sumElim w Nat.Bit.sumElim W A.data.threshold_easy.weaken wd
             Set.subset_union_left le_rfl Set.subset_union_left eK Bool.bitConst (Nat.Bit.sumElim eK
                 Bool.bitConst names Nat.Bit.sumElim eK Bool.bitConst)
         all_goals try exact 0
-        trace_state; diag_bound s,
+        first | (exact By.bound) | (exact By.bounds) | (trace "BAD"; diag_bound s),
       this E.score K mono s.B_pos _,
       ν r by
     apply e.2 r |>.trans
-    trace_state; diag_bound s, e.1.mono <| by trace_state; diag_bound s, V post.sumElim w ((by
+    first | (exact By.bound) | (exact By.bounds) | (trace "BAD"; diag_bound s), e.1.mono <| by first | (exact By.bound) | (exact By.bounds) | (trace "BAD"; diag_bound s), V post.sumElim w ((by
         refine .dense J J J
         rintro (_ | d)
         exact this (μ F E.Anchor · 1)K mono s.B_pos _
@@ -608,8 +609,8 @@ theorem _root_.OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.Starter.Stag
         grind [OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.Starter.Stage.tax,
             OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.Starter.Stage.unitCharge]
         apply mix d F E.C.slope d |>.2 r |>.trans
-        trace_state; diag_bound s
-        trace_state; diag_bound s [sc] : P V Codec.tiny _ Emits F b 300 E.tax)).sumElim
+        first | (exact By.bound) | (exact By.bounds) | (trace "BAD"; diag_bound s)
+        first | (have := (sc); exact By.bound) | (have := (sc); exact By.bounds) | (trace "BAD"; diag_bound s [sc]) : P V Codec.tiny _ Emits F b 300 E.tax)).sumElim
             (E.rowCodec.easyId.val.fst.fst.single F this E.root (by
               grind [OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.Starter.Stage.root])
                   le_rfl).sumElim (by
@@ -618,7 +619,7 @@ theorem _root_.OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.Starter.Stag
                           apply (by
                             refine .dense J J <| by
                               simp
-                              trace_state; diag_bound s
+                              first | (exact By.bound) | (exact By.bounds) | (trace "BAD"; diag_bound s)
                             intro q
                             refine (V E.tile_easy.prod w Codec.easy_bool_iff.mpr eK V
                                 E.rowCodec.easyId.val.fst.fst.prod E.rowCodec.easyId.val.snd patch
@@ -627,7 +628,7 @@ theorem _root_.OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.Starter.Stag
                                         E.Anchor «p».1 F
                                         q.2.vote «p».2).mono eK s.B_pos
                             rw [Codec.len_prod, Codec.len_bool]
-                            trace_state; diag_bound s [tf.len_le]
+                            first | (have := (tf.len_le); exact By.bound) | (have := (tf.len_le); exact By.bounds) | (trace "BAD"; diag_bound s [tf.len_le])
                             grind [OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.Starter.Stage.ballot,
                               Bool.vote, Nat.two_pow_pos]
                               : P V Codec.tiny _ Emits F b 250 E.ballot) |>.embed (Prod.mk w
@@ -637,7 +638,7 @@ theorem _root_.OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.Starter.Stag
                           all_goals simp
                               [OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.Starter.Stage.token]
                           grind) mono
-                      trace_state; diag_bound s : P E.localCodec.Emits F b 260 E.check) |>.embed (Prod.mk <|
+                      first | (exact By.bound) | (exact By.bounds) | (trace "BAD"; diag_bound s) : P E.localCodec.Emits F b 260 E.check) |>.embed (Prod.mk <|
                           E.tag ·) k
                           Prod.mk_right_injective _
                     exact k V V E.rowCodec.easyId.val.fst.fst.prod F ht Sigma.fst mono eK s.B_pos
@@ -645,7 +646,7 @@ theorem _root_.OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.Starter.Stag
                     simp [OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.Starter.Stage.perWorker]
                     rintro x ⟨⟩
                     simp [OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.Starter.Stage.perWorker]
-                    grind) mono <| by trace_state; diag_bound s, by
+                    grind) mono <| by first | (exact By.bound) | (exact By.bounds) | (trace "BAD"; diag_bound s), by
         refine w p Codec.Emits.mono Codec.Emits.sumElim G Codec.Emits.sumElim (J : P
             A.data.coord.Emits s.recutFuel _) names F once A.offsets J <| Codec.Emits.sumElim W once
                 E.offset ?_ sc X Codec.Emits.zero
@@ -658,17 +659,17 @@ theorem _root_.OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.Starter.Stag
          }⟩
         rintro (_|_|_) <;> simp
             [OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.Starter.offsets,
-            Int.recutExtra] <;> trace_state <;> diag_bound s [A.small.cap]
+            Int.recutExtra] <;> first | (have := (A.small.cap); exact By.bound) | (have := (A.small.cap); exact By.bounds) | (trace "BAD"; diag_bound s [A.small.cap])
         simp
-        trace_state; diag_bound s
+        first | (exact By.bound) | (exact By.bounds) | (trace "BAD"; diag_bound s)
         rintro ⟨⟩ <;> simp
             [OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.Starter.Stage.offset]
-        trace_state; diag_bound s
+        first | (exact By.bound) | (exact By.bounds) | (trace "BAD"; diag_bound s)
         trans s.D
         apply Int.ofNat_le.mp
         simpa using E.C.limit _
-        trace_state; diag_bound s
-        trace_state; diag_bound s⟩
+        first | (exact By.bound) | (exact By.bounds) | (trace "BAD"; diag_bound s)
+        first | (exact By.bound) | (exact By.bounds) | (trace "BAD"; diag_bound s)⟩
 end
 theorem _root_.Recut.assemblyStep : Diagonal.CompressionImpliesPhaseB := by
   intro h
@@ -700,29 +701,19 @@ theorem _root_.Recut.assemblyStep : Diagonal.CompressionImpliesPhaseB := by
               Int.recutExtra, g, hk])) inferInstance
       have h2 : Function.diagonalLoad F A.publicSum g ≤ s.packetLimit
       apply V load g trans
-      trace_state; diag_bound s [show Function.diagonalLoad F A.charges g ≤ g.card * s.recutFuel by
-        apply (Multiset.le_sum_of_subadditive _ Diagonal.load_zero.le load_add_le <| g.map
-            A.charge).trans
-        simpa using Multiset.sum_map_le_sum_map (g := s.recutFuel) (f := Function.diagonalLoad ∘
-            A.charge) Local r by
-            let receipt I _ mk hI r := A.data.charge_emits
-            choose f hf using fun a : {a // A.charge .. ≠ 0} => r.some.hit a.property
-            apply Nat.card_le_card_of_injective f .. |>.trans
-            simpa
-            intro a b he
-            grind,hm]
+      first | (have := (show Function.diagonalLoad F A.charges g ≤ g.card * s.recutFuel by apply (Multiset.le_sum_of_subadditive _ Diagonal.load_zero.le load_add_le <| g.map A.charge).trans simpa using Multiset.sum_map_le_sum_map (g := s.recutFuel) (f := Function.diagonalLoad ∘ A.charge) Local r by let receipt I _ mk hI r := A.data.charge_emits choose f hf using fun a : {a // A.charge .. ≠ 0} => r.some.hit a.property apply Nat.card_le_card_of_injective f .. |>.trans simpa intro a b he grind); have := (hm); exact By.bound) | (have := (show Function.diagonalLoad F A.charges g ≤ g.card * s.recutFuel by apply (Multiset.le_sum_of_subadditive _ Diagonal.load_zero.le load_add_le <| g.map A.charge).trans simpa using Multiset.sum_map_le_sum_map (g := s.recutFuel) (f := Function.diagonalLoad ∘ A.charge) Local r by let receipt I _ mk hI r := A.data.charge_emits choose f hf using fun a : {a // A.charge .. ≠ 0} => r.some.hit a.property apply Nat.card_le_card_of_injective f .. |>.trans simpa intro a b he grind); have := (hm); exact By.bounds) | (trace "BAD"; diag_bound s [show Function.diagonalLoad F A.charges g ≤ g.card * s.recutFuel by apply (Multiset.le_sum_of_subadditive _ Diagonal.load_zero.le load_add_le <| g.map A.charge).trans simpa using Multiset.sum_map_le_sum_map (g := s.recutFuel) (f := Function.diagonalLoad ∘ A.charge) Local r by let receipt I _ mk hI r := A.data.charge_emits choose f hf using fun a : {a // A.charge .. ≠ 0} => r.some.hit a.property apply Nat.card_le_card_of_injective f .. |>.trans simpa intro a b he grind,hm])
       have h3 : Q a X A.publicSum g a natAbs ≤ 2 ^ s.amountFuel
       rw [OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.Soup.publicSum_eq]
       have : V A.exponent g natAbs ≤ 2 ^ s.amountFuel
       apply (aux g A.exp A.data.exp_small).trans
-      trace_state; diag_bound s [hm]
+      first | (have := (hm); exact By.bound) | (have := (hm); exact By.bounds) | (trace "BAD"; diag_bound s [hm])
       rintro (a | _ | _| _) <;> simp only [Sum.elim_inl, Sum.elim_inr, Int.recutExtra]
       rw [OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.Soup.charges, Pi.multiset_sum_apply,
           Multiset.map_map]
       apply (aux g _ ν r A.data.charge_emits.bound ..).trans
-      trace_state; diag_bound s [hm]
+      first | (have := (hm); exact By.bound) | (have := (hm); exact By.bounds) | (trace "BAD"; diag_bound s [hm])
       simp
-      trace_state; diag_bound s [hm]
+      first | (have := (hm); exact By.bound) | (have := (hm); exact By.bounds) | (trace "BAD"; diag_bound s [hm])
       simpa
       assumption
       let n : s.Index'
@@ -826,7 +817,7 @@ theorem _root_.Recut.assemblyStep : Diagonal.CompressionImpliesPhaseB := by
   choose «S» sm value using ν n (by
     apply (B'.data.key_fast.prod L .pi B'.packet_fast |>.prod L .pi B'.data.row_fast.option).mono
     rw [Nat.card_fin <| OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.recutBlock s]
-    trace_state; diag_bound s [OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.Index'.slots_card n] :
+    first | (have := (OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.Index'.slots_card n); exact By.bound) | (have := (OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.Index'.slots_card n); exact By.bounds) | (trace "BAD"; diag_bound s [OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.Index'.slots_card n]) :
         B'.codec n |>.Fast s.recutWidth <| s.B <| 10^1100).slab
     w V hl n mono Nat.zero_le _ (by
       unfold OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.Starter.wt
@@ -840,15 +831,14 @@ theorem _root_.Recut.assemblyStep : Diagonal.CompressionImpliesPhaseB := by
             <| hp n i |>.fst.order_lt
                 X hp n j fst).mono J |>.congr E g)
         rw [Codec.len_signed]
-        trace_state; diag_bound s [OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.Index'.slots_card n,
-            B'.public_fast.len_le]
+        first | (have := (OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.Index'.slots_card n); have := (B'.public_fast.len_le); exact By.bound) | (have := (OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.Index'.slots_card n); have := (B'.public_fast.len_le); exact By.bounds) | (trace "BAD"; diag_bound s [OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.Index'.slots_card n, B'.public_fast.len_le])
         simp [Subtype.ext_iff]
         rfl
         have hLocal' : Nat.Test s.recutWidth localVal'.src this ν g B'.Pure g.1.1 g.2
         refine (Nat.Test.all ν i (hr n i).isSome.test.imp <| V hm.comp G hr n i eq V he n
             fst.fst.some).mono J |>.congr ν g J
         simp
-        trace_state; diag_bound s [B'.data.row_fast.len_le, B'.data.key_fast.len_le]
+        first | (have := (B'.data.row_fast.len_le); have := (B'.data.key_fast.len_le); exact By.bound) | (have := (B'.data.row_fast.len_le); have := (B'.data.key_fast.len_le); exact By.bounds) | (trace "BAD"; diag_bound s [B'.data.row_fast.len_le, B'.data.key_fast.len_le])
         simp [OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.Starter.Pure, Function.contents]
         rw [forall_comm (α := B'.Row)]
         apply forall_congr'
@@ -864,7 +854,7 @@ theorem _root_.Recut.assemblyStep : Diagonal.CompressionImpliesPhaseB := by
         apply (((B'.data.charge_emits.sumElim <| LE.le.emits_extra 1 Nat.one_le_two_pow
           B'.data.exp_easy B'.data.exp_small).comp Diagonal.get_present).mono <| by
               simp
-              trace_state; diag_bound s).congr
+              first | (exact By.bound) | (exact By.bounds) | (trace "BAD"; diag_bound s)).congr
         rintro ⟨_|x,h⟩ _
         tauto
         rfl
@@ -872,12 +862,12 @@ theorem _root_.Recut.assemblyStep : Diagonal.CompressionImpliesPhaseB := by
         simp
         apply (Codec.Emits.sum ν i hb.comp <| hr n i).mono
         simp
-        trace_state; diag_bound s
+        first | (exact By.bound) | (exact By.bounds) | (trace "BAD"; diag_bound s)
         have hLocal''' : Nat.Test s.recutWidth localVal'.src this ν g B'.Ordered g.2
         apply (Nat.Test.all ν i Nat.Test.all ν j eK X Nat.Test.const |>.imp p X hr n i order_le hr n
             j).mono
         simp
-        trace_state; diag_bound s [B'.data.row_fast.len_le]
+        first | (have := (B'.data.row_fast.len_le); exact By.bound) | (have := (B'.data.row_fast.len_le); exact By.bounds) | (trace "BAD"; diag_bound s [B'.data.row_fast.len_le])
         have : B'.publicCodec.Emits s.recutWidth localVal'.src this ν g -B'.summary (B'.job n g)
         refine ((Codec.Emits.sum ν i R p w Codec.Easy.single (hp n i).fst.mono eK Nat.zero_le V
             Codec.easy_signed_iff.mp X hp n i snd neg s.amountFuel By.grind).mono J).congr J u g a
@@ -886,7 +876,7 @@ theorem _root_.Recut.assemblyStep : Diagonal.CompressionImpliesPhaseB := by
         exact (g.1.2 _).2.property.trans <| Nat.pow_le_pow_right By.decide By.grind
         grind
         rw [← Nat.card_eq_fintype_card]
-        trace_state; diag_bound s [OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.Index'.slots_card n]
+        first | (have := (OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.Index'.slots_card n); exact By.bound) | (have := (OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.Index'.slots_card n); exact By.bounds) | (trace "BAD"; diag_bound s [OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.Index'.slots_card n])
         simp [OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.Starter.summary,
             Function.sparseSummary, Finset.sum_apply, Diagonal.postAt_apply,
             OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.Starter.job,
@@ -894,8 +884,8 @@ theorem _root_.Recut.assemblyStep : Diagonal.CompressionImpliesPhaseB := by
         congr with i
         grind
         apply V hLocal.and w hLocal'''.and hLocal'.and (((hLocal''.add this).mono
-          (k' := s.B <| 10^990) <| by trace_state; diag_bound s).test_zero.congr k sub_eq_zero) mono
-        trace_state; diag_bound s [B'.public_fast.len_le] : Nat.Test s.recutWidth localVal'.src (s.B <| 10^1000)
+          (k' := s.B <| 10^990) <| by first | (exact By.bound) | (exact By.bounds) | (trace "BAD"; diag_bound s)).test_zero.congr k sub_eq_zero) mono
+        first | (have := (B'.public_fast.len_le); exact By.bound) | (have := (B'.public_fast.len_le); exact By.bounds) | (trace "BAD"; diag_bound s [B'.public_fast.len_le]) : Nat.Test s.recutWidth localVal'.src (s.B <| 10^1000)
           ν g B'.Pass ..)
         W Finset.prod_sign _ (Local i this.comp <| hr n i) J
         <| Int.digitsConst («k» := 0) 0).mono J
@@ -904,15 +894,14 @@ theorem _root_.Recut.assemblyStep : Diagonal.CompressionImpliesPhaseB := by
        | none
        | some r => simpa [← Int.ofNat_le] using B'.weight_bound r
       simp
-      trace_state; diag_bound s) <| B'.wt_bound n
-  obtain ⟨«C»⟩ := hT.choose_spec s hs «S» Recut.terminals_pos (ν n V sm n mono (by trace_state; diag_bound s
-      [n.isLt]) <|
-      by trace_state; diag_bound s)
+      first | (exact By.bound) | (exact By.bounds) | (trace "BAD"; diag_bound s)) <| B'.wt_bound n
+  obtain ⟨«C»⟩ := hT.choose_spec s hs «S» Recut.terminals_pos (ν n V sm n mono (by first | (have := (n.isLt); exact By.bound) | (have := (n.isLt); exact By.bounds) | (trace "BAD"; diag_bound s [n.isLt])) <|
+      by first | (exact By.bound) | (exact By.bounds) | (trace "BAD"; diag_bound s))
   let «E» : OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.Starter.Stage B' := .«mk» «S» J
       «C»
   refine ⟨E.output, J, E.fast, ν x J⟩
   change s.recutVolume * s.B 1 ≤ _
-  trace_state; diag_bound s
+  first | (exact By.bound) | (exact By.bounds) | (trace "BAD"; diag_bound s)
   rw [E.value_eq]
   let := Fintype.ofFinite B'.Job
   rw [show 1 / 4 = Nat.diagonalErr 2 by
@@ -957,7 +946,7 @@ theorem _root_.Recut.assemblyStep : Diagonal.CompressionImpliesPhaseB := by
       let := Fintype.ofFinite B'.Packet
       simp [«R»]
       simp only [← Nat.card_eq_fintype_card]
-      trace_state; diag_bound s [auxLemma B'.data.key_fast, auxLemma B'.packet_fast]) <| by trace_state; diag_bound s
+      first | (have := (auxLemma B'.data.key_fast); have := (auxLemma B'.packet_fast); exact By.bound) | (have := (auxLemma B'.data.key_fast); have := (auxLemma B'.packet_fast); exact By.bounds) | (trace "BAD"; diag_bound s [auxLemma B'.data.key_fast, auxLemma B'.packet_fast])) <| by first | (exact By.bound) | (exact By.bounds) | (trace "BAD"; diag_bound s)
   intro «p» _
   simp_rw [← E.spec]
   exact E.C.near _ F B'.sum_terminals p.property _ _ <| (by

@@ -1,3 +1,4 @@
+import BoundOld
 import OAI.NumberTheory.Transcendence.Tensor.Diagonal.Bound
 import OAI.NumberTheory.Transcendence.Tensor.Diagonal.SeparatorConstruction
 noncomputable section
@@ -2343,7 +2344,7 @@ theorem _root_.PatchImpliesCompression.assemblyStep
   have hK : p.K ≤ s.T
   omega
   have : s.T ≤ s.B 1
-  trace_state; diag_bound s
+  first | (exact By.bound) | (exact By.bounds) | (trace "BAD"; diag_bound s)
   have hlo r : s.B 1 ≤ t.paramsWidth s r := s.B_mono By.omega R fee <| Nat.pow_pos By.decide
   have slack «C» «Z» (h : «Z»+«C» ≤ s.B 1) {r} (hr : r ≤
       s.T) : «Z» + «C» * t.paramsWidth s r ≤ s.B B t 14
@@ -2354,10 +2355,10 @@ theorem _root_.PatchImpliesCompression.assemblyStep
   exact Nat.le_mul_of_pos_right _ eK s.B_pos
   rw [s.B_add 12, s.B_eq 12, pow_mul]
   exact Nat.mul_le_mul_right _ p hr.pow_le_pow_right by decide
-  refine ⟨rfl, By.omega, J, By.grind, J, J, J, J, by trace_state; diag_bound s, J, J⟩
+  refine ⟨rfl, By.omega, J, By.grind, J, J, J, J, by first | (exact By.bound) | (exact By.bounds) | (trace "BAD"; diag_bound s), J, J⟩
   rw [s.B_eq m, ← pow_add, s.B_add]
   apply Nat.pow_le_pow_right By.decide
-  apply le_trans _ <| Nat.mul_le_mul_left _ (by trace_state; diag_bound s [hm] : u M m s.T ≤ s.B 1)
+  apply le_trans _ <| Nat.mul_le_mul_left _ (by first | (have := (hm); exact By.bound) | (have := (hm); exact By.bounds) | (trace "BAD"; diag_bound s [hm]) : u M m s.T ≤ s.B 1)
   exact Nat.add_le_add_right G Nat.le_mul_of_pos_left _ eK s.B_pos _
   intro r hr
   rw [Grammar.Params.buffer, Nat.patchBits, ← mul_assoc]
@@ -2367,19 +2368,18 @@ theorem _root_.PatchImpliesCompression.assemblyStep
   intro r hr
   rw [Grammar.Params.depth, Nat.paramsWidth, Grammar.Params.quota, Nat.paramsTerminals,
     mul_assoc s.N, mul_left_comm _ s.N, mul_left_comm _ s.N, s.B_eq _, s.B_eq z]
-  trace_state; diag_bound s [hr, show p.L ≤ s.T by omega, show u t ≤ s.T by omega,
-    show p.a ≤ s.T by omega, show z ≤ s.T by omega]
+  first | (have := (hr); have := (show p.L ≤ s.T by omega); have := (show u t ≤ s.T by omega); have := (show p.a ≤ s.T by omega); have := (show z ≤ s.T by omega); exact By.bound) | (have := (hr); have := (show p.L ≤ s.T by omega); have := (show u t ≤ s.T by omega); have := (show p.a ≤ s.T by omega); have := (show z ≤ s.T by omega); exact By.bounds) | (trace "BAD"; diag_bound s [hr, show p.L ≤ s.T by omega, show u t ≤ s.T by omega, show p.a ≤ s.T by omega, show z ≤ s.T by omega])
   intro r d hr hd
   apply le_trans _ <| Nat.pow_le_pow_right By.decide <| hlo r
   rw [Grammar.Params.cap, Nat.paramsArea, s.B_eq m, s.B_eq _]
-  trace_state; diag_bound s [hm,ht,show e ≤ s.T by omega,hK,hr,hd]
+  first | (have := (hm); have := (ht); have := (show e ≤ s.T by omega); have := (hK); have := (hr); have := (hd); exact By.bound) | (have := (hm); have := (ht); have := (show e ≤ s.T by omega); have := (hK); have := (hr); have := (hd); exact By.bounds) | (trace "BAD"; diag_bound s [hm,ht,show e ≤ s.T by omega,hK,hr,hd])
   intro r
   exact hw.choose_spec _ <| le_trans By.omega F hlo r K trans by
     unfold Nat.patchBits
     omega
   simpa using slack _ 0 By.omega le_rfl R s.B_mono By.omega
   rw [Grammar.Params.cap, s.B_eq _]
-  trace_state; diag_bound s [hK,ht]
+  first | (have := (hK); have := (ht); exact By.bound) | (have := (hK); have := (ht); exact By.bounds) | (trace "BAD"; diag_bound s [hK,ht])
   intro _ b «S» hb hs
   suffices h : ∀ r ≤ s.T, Nonempty <| p.Stage m z t s «S» r
   let ⟨«u»⟩ := h s.T le_rfl
@@ -3217,16 +3217,16 @@ theorem _root_.OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.fast_headerC
     have := s₁.pin_len
     simp at this
     apply Codec.fast_fin _ |>.prod Codec.fast_bool |>.mono
-    trace_state; diag_bound s₁ [this] : s₁.pinCodec.Fast «w» p s₁.B 10^8) mono
-  trace_state; diag_bound s₁
+    first | (have := (this); exact By.bound) | (have := (this); exact By.bounds) | (trace "BAD"; diag_bound s₁ [this]) : s₁.pinCodec.Fast «w» p s₁.B 10^8) mono
+  first | (exact By.bound) | (exact By.bounds) | (trace "BAD"; diag_bound s₁)
 theorem _root_.OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.fast_invocCodec :
     s₁.invocCodec.Fast «w» p s₁.B OAI.NumberTheory.Transcendence.Tensor.Diagonal.peak + 10^9 := by
   apply s₁.fast_headerCodec.prod (by
     apply (Codec.Fast.pi receipt Codec.fast_word).mono
     simp
-    trace_state; diag_bound s₁ : s₁.cablesCodec.Fast «w» p s₁.B
+    first | (exact By.bound) | (exact By.bounds) | (trace "BAD"; diag_bound s₁) : s₁.cablesCodec.Fast «w» p s₁.B
         OAI.NumberTheory.Transcendence.Tensor.Diagonal.peak + 10^8) |>.mono
-  trace_state; diag_bound s₁
+  first | (exact By.bound) | (exact By.bounds) | (trace "BAD"; diag_bound s₁)
 variable {s₁}
 def _root_.OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.Host.run («F» :
     OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.Host s₁) : FnZ s₁.Invoc
@@ -3389,67 +3389,67 @@ theorem _root_.Separator.Fast.test {e} : «S».Info G
           h.self.fst.snd.len.mul_le_mul_right _ and w (p hr.not.congr by
             simp : «S».gradedQuery _ (r · = Bool.false)).imp (this.mono (by
                 simp
-                trace_state; diag_bound S.scale) |>.congr By.grind : «S».gradedQuery G
+                first | (exact By.bound) | (exact By.bounds) | (trace "BAD"; diag_bound S.scale)) |>.congr By.grind : «S».gradedQuery G
                     OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.fastCost
       S.scale 18 ν s (e s).self.1.1.val = u (V e s nbr (e s).self.1.2).1.1.1.val).and (Nat.Test.all
           ν i V h.self.fst.fst.val.eq F up i imp F h.self.fst.snd.val.le
       i.port_const.val) mono <| by
     simp
-    trace_state; diag_bound S.scale
+    first | (exact By.bound) | (exact By.bounds) | (trace "BAD"; diag_bound S.scale)
   intro hw
   have read i : «S».Amount G OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.fastCost S.scale
       18 ..
   have := h.nbr i |>.fst
   apply pick w V this.fst.val.eq zero not.and V h.side i eq this.snd V h.nbr i snd.fst.val |>.mono
-  trace_state; diag_bound S.scale
+  first | (exact By.bound) | (exact By.bounds) | (trace "BAD"; diag_bound S.scale)
   apply (V this.and F h.self.snd.fst.val.eq w hw.add ad read and w V hr.imp F h.self.snd.snd.val.eq
       h.self.snd.fst.val and Nat.Test.all ν i h.self.snd.snd.eq V h.nbr i snd.snd).mono
   simp
-  trace_state; diag_bound S.scale
+  first | (exact By.bound) | (exact By.bounds) | (trace "BAD"; diag_bound S.scale)
   have load {a} (h : «S».Access G OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.fastCost
       S.scale 12 «M».fastHeader a) : «S».Amount G
           OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.fastCost S.scale 14 ..
   apply V V h.snd.snd.fst.val.scale (by omega : «Q» ≤ Q mk mk) add h.snd.fst.val mono
-  trace_state; diag_bound S.scale
+  first | (exact By.bound) | (exact By.bounds) | (trace "BAD"; diag_bound S.scale)
   have this {e} (h : «S».Info G OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.fastCost
       S.scale 11 «M».roundInput e) : «S».gradedQuery F (mk) 31 ν «u»
       Separator.Round.Test «Q» <| e «u»
   let := ν «u» V e «u» map ν r fee r.2.1 r.2.2.1
   have info : «S».Info G OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.fastCost S.scale 12 _
       this :=
-    ⟨h.self.snd.fst.prod h.self.snd.snd.fst |>.mono <| by trace_state; diag_bound S.scale, ν t by
+    ⟨h.self.snd.fst.prod h.self.snd.snd.fst |>.mono <| by first | (exact By.bound) | (exact By.bounds) | (trace "BAD"; diag_bound S.scale), ν t by
     apply h.nbr t |>.snd.fst.prod V h.nbr t snd.snd.fst |>.mono
-    trace_state; diag_bound S.scale, ν t by
+    first | (exact By.bound) | (exact By.bounds) | (trace "BAD"; diag_bound S.scale), ν t by
     apply h.side t |>.mono
-    trace_state; diag_bound S.scale⟩
+    first | (exact By.bound) | (exact By.bounds) | (trace "BAD"; diag_bound S.scale)⟩
   have weight s : «S».Amount G OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.fastCost S.scale
       24 ν «u» Separator.Round.Stat.roundWeight «Q» F this «u» s
   have h := info
   cases s
   apply one.mono
-  trace_state; diag_bound S.scale
+  first | (exact By.bound) | (exact By.bounds) | (trace "BAD"; diag_bound S.scale)
   rename_i s
   have j t := h.nbr t |>.fst
   apply (ad ν t pick F (ν t h.self.fst.eq F j t |>.not.and (by
     rcases s with _| («k»|(«k»|«k»))
     exact Nat.Test.const True
     apply j t |>.val.lt V h.self.snd.snd.snd.snd.get «k» val |>.mono
-    trace_state; diag_bound S.scale
+    first | (exact By.bound) | (exact By.bounds) | (trace "BAD"; diag_bound S.scale)
     apply V V j t eq F h.self.snd.snd.snd.snd.get «k» mono
-    trace_state; diag_bound S.scale
+    first | (exact By.bound) | (exact By.bounds) | (trace "BAD"; diag_bound S.scale)
     have la := load h.self.snd
     have := load V h.nbr t snd
     apply (V V j t eq F h.self.snd.snd.snd.snd.get «k» and p (V la.lt this or p V this.eq la
         and j t
         |>.val.lt h.self.fst.val).and h.nbr t |>.snd.fst.eq F j t).mono
-    trace_state; diag_bound S.scale : Diagonal.Graded.Source.gradedQuery «S» F (mk) 19 ν «u» Fin.counts «Q» (this
+    first | (exact By.bound) | (exact By.bounds) | (trace "BAD"; diag_bound S.scale) : Diagonal.Graded.Source.gradedQuery «S» F (mk) 19 ν «u» Fin.counts «Q» (this
         «u»).self.1 (this «u»).self.2 (V this «u» nbr t).1.1 (V this «u» nbr t).1.2 s)) t one).mono
-  trace_state; diag_bound S.scale
+  first | (exact By.bound) | (exact By.bounds) | (trace "BAD"; diag_bound S.scale)
   have rows s : «S».Info G OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.fastCost S.scale 12
       _ ν «u» V e «u» map ν r fee r.2.1 F r.2.2.2 s :=
-    ⟨V h.self.snd.fst.prod F h.self.snd.snd.snd.get s mono <| by trace_state; diag_bound S.scale, ν t by
+    ⟨V h.self.snd.fst.prod F h.self.snd.snd.snd.get s mono <| by first | (exact By.bound) | (exact By.bounds) | (trace "BAD"; diag_bound S.scale), ν t by
     apply V V h.nbr t snd.fst.prod F V h.nbr t snd.snd.snd.get s mono
-    trace_state; diag_bound S.scale, info.side⟩
+    first | (exact By.bound) | (exact By.bounds) | (trace "BAD"; diag_bound S.scale), info.side⟩
   have : «S».gradedQuery G OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.fastCost S.scale 24
       _
   have hz s := rows s |>.self.snd.snd.snd.val
@@ -3458,19 +3458,19 @@ theorem _root_.Separator.Fast.test {e} : «S».Info G
   apply (V info.self.snd.snd.fst.val.eq F hz Option.none and w V info.self.snd.snd.snd.fst.val.eq w
       hz Option.some Option.none and V Nat.Test.all (fun T «k» Separator.Trial => (by
       have room : (1024 ≤ Q mk mk)
-      trace_state; diag_bound S.scale
+      first | (exact By.bound) | (exact By.bounds) | (trace "BAD"; diag_bound S.scale)
       have idx := info.self.snd.snd.snd.fst.val.scale <| k.isLt.le.trans room
       have := info.self.snd.snd.snd.fst.val.eq zero
       apply V V this.imp F V info.self.snd.snd.snd.snd.get «k» eq info.self.fst and w this.not.imp
           V V V hz F Option.some «k».less scale room le idx and w idx.lt V V hz F Option.some
           «k».less add w hz Option.some «k».roundMass scale room mono
-      trace_state; diag_bound S.scale : Diagonal.Graded.Source.gradedQuery «S» F (mk) 18 _)) and w V V
+      first | (exact By.bound) | (exact By.bounds) | (trace "BAD"; diag_bound S.scale) : Diagonal.Graded.Source.gradedQuery «S» F (mk) 18 _)) and w V V
           Nat.Test.all
           J V ok not and F info.self.snd.fst.eq info.self.fst or Nat.Test.ex ν «k» V ok «k» and
           w V info.self.snd.fst.eq F info.self.snd.snd.snd.snd.get «k» and Nat.Test.all ν l V ok l
           imp <| Nat.Test.const («k»:=0) <| «k» ≤ l).mono
   simp
-  trace_state; diag_bound S.scale
+  first | (exact By.bound) | (exact By.bounds) | (trace "BAD"; diag_bound S.scale)
   apply V (Nat.Test.all ν t info.nbr t |>.fst.eq info.self.fst |>.imp <|
       info.self.snd.eq V info.nbr t snd).and F (Nat.Test.all ν s aux (by
         let := rows s
@@ -3478,37 +3478,37 @@ theorem _root_.Separator.Fast.test {e} : «S».Info G
             S.scale 14 .. :=
           let g := this.nbr i |>.snd.prod F this.side i
           let d := this.nbr i |>.fst.eq info.self.fst
-          ⟨g.len.trans <| by trace_state; diag_bound S.scale,
-            X g.easy.ite d V this.self.snd.prod i.port_const easy mono <| by trace_state; diag_bound S.scale⟩
-        use this.self.snd.mono <| by trace_state; diag_bound S.scale, ν i V next i fst, ν i V next i snd) ((V
-            h.self.fst.eq h.self.snd.fst mono <| by trace_state; diag_bound S.scale).congr
+          ⟨g.len.trans <| by first | (exact By.bound) | (exact By.bounds) | (trace "BAD"; diag_bound S.scale),
+            X g.easy.ite d V this.self.snd.prod i.port_const easy mono <| by first | (exact By.bound) | (exact By.bounds) | (trace "BAD"; diag_bound S.scale)⟩
+        use this.self.snd.mono <| by first | (exact By.bound) | (exact By.bounds) | (trace "BAD"; diag_bound S.scale), ν i V next i fst, ν i V next i snd) ((V
+            h.self.fst.eq h.self.snd.fst mono <| by first | (exact By.bound) | (exact By.bounds) | (trace "BAD"; diag_bound S.scale)).congr
         <| by
             simp : «S».gradedQuery _ ν «u» Decidable.decide ((e «u»).self.1 = (e «u»).self.2.1) =
                 Bool.true) F weight s).and this mono
   simp
-  trace_state; diag_bound S.scale
+  first | (exact By.bound) | (exact By.bounds) | (trace "BAD"; diag_bound S.scale)
   have rd i : «S».Info G OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.fastCost S.scale 11 _
       ν «u» V e «u» map ν r (r.1, r.2.1 i.castSucc, r.2.2 i) :=
     ⟨V h.self.fst.prod w V h.self.snd.fst.get i.castSucc prod h.self.snd.snd.get i mono
-    <| by trace_state; diag_bound S.scale, ν j by
+    <| by first | (exact By.bound) | (exact By.bounds) | (trace "BAD"; diag_bound S.scale), ν j by
     apply h.nbr j |>.fst.prod w V V h.nbr j snd.fst.get i.castSucc prod V h.nbr j snd.snd.get i
         |>.mono
-    trace_state; diag_bound S.scale, ν j by
+    first | (exact By.bound) | (exact By.bounds) | (trace "BAD"; diag_bound S.scale), ν j by
     apply V h.side j mono
-    trace_state; diag_bound S.scale⟩
+    first | (exact By.bound) | (exact By.bounds) | (trace "BAD"; diag_bound S.scale)⟩
   apply (V V h.self.snd.fst.get 0 eq h.self.fst and <| Nat.Test.all ν i V this F rd i and <| V
     h.self.snd.fst.get i.succ eq V h.self.snd.snd.get i fst.fst).mono
   simp
-  trace_state; diag_bound S.scale [time]
+  first | (have := (time); exact By.bound) | (have := (time); exact By.bounds) | (trace "BAD"; diag_bound S.scale [time])
 theorem _root_.Separator.Fast.meso : Nonempty <|
     OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.MesoScheme s₁ := by
   let t := 4096 * M J G 10 905 s₁.T
   let := 2 ^ s₁.fastCost 0
   have room : u M 4 s₁.mesoNames ≤ this
-  trace_state; diag_bound s₁
+  first | (exact By.bound) | (exact By.bounds) | (trace "BAD"; diag_bound s₁)
   have fin m (hk : m ≤ this) : m.codecFin.Fast s₁.mesoWidth F s₁.fastCost 1
   apply Codec.fast_fin m |>.mono
-  trace_state; diag_bound s₁ [V Nat.clog_le_iff_le_pow By.decide mpr hk]
+  first | (have := (V Nat.clog_le_iff_le_pow By.decide mpr hk); exact By.bound) | (have := (V Nat.clog_le_iff_le_pow By.decide mpr hk); exact By.bounds) | (trace "BAD"; diag_bound s₁ [V Nat.clog_le_iff_le_pow By.decide mpr hk])
   have name := fin s₁.mesoNames By.omega
   have : V s₁.mesoNames.fastAlphabet t Fast s₁.mesoWidth F s₁.fastCost 8
   have := fin u M s₁.mesoNames 4 By.omega
@@ -3516,23 +3516,22 @@ theorem _root_.Separator.Fast.meso : Nonempty <|
     omega).prod X fin _ room prod (Codec.Fast.pi k name) prod <| Codec.Fast.pi k name.prod
       Codec.fast_port |>.prod <| this.prod this).mono
   simp
-  trace_state; diag_bound s₁
-  refine  ⟨LE.le.separatorScheme s₁.mesoNames _ _ (by trace_state; diag_bound s₁) (by trace_state; diag_bound s₁)
-      (by trace_state; diag_bound s₁ : 1025 ^ t *
-    u M F s₁.B J G 10 902 4 ≤ s₁.mesoSize), _, this.mono <| by trace_state; diag_bound s₁, J, J⟩
+  first | (exact By.bound) | (exact By.bounds) | (trace "BAD"; diag_bound s₁)
+  refine  ⟨LE.le.separatorScheme s₁.mesoNames _ _ (by first | (exact By.bound) | (exact By.bounds) | (trace "BAD"; diag_bound s₁)) (by first | (exact By.bound) | (exact By.bounds) | (trace "BAD"; diag_bound s₁))
+      (by first | (exact By.bound) | (exact By.bounds) | (trace "BAD"; diag_bound s₁) : 1025 ^ t *
+    u M F s₁.B J G 10 902 4 ≤ s₁.mesoSize), _, this.mono <| by first | (exact By.bound) | (exact By.bounds) | (trace "BAD"; diag_bound s₁), J, J⟩
   exact Codec.easyId Res Nat.fastAlphabet |>.fst.apply _
   let src := s₁.mesoNames.fastInput t |>.env.src
   have easy : Nat.fastInput .. |>.env.Easy s₁.mesoWidth src F s₁.fastCost 9 id := Codec.easyId _
   have := (name.prod this |>.mono (k' :=
       OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.fastCost s₁ 9) <| by
-        trace_state; diag_bound
-         s₁).len_le
+        first | (exact By.bound) | (exact By.bounds) | (trace "BAD"; diag_bound s₁)).len_le
   apply Separator.Fast.test (⟨.«mk» this easy.self, ν i mk this easy.nbr i |>.fst, ν i
       ⟨Codec.len_port.le.trans
-      <| by trace_state; diag_bound s₁,easy.nbr i |>.snd⟩⟩: Diagonal.Graded.Source.Info ⟨s₁,src⟩ ..) (by
-      trace_state; diag_bound s₁) F Nat.le_of_lt J |>.mono
-  trace_state; diag_bound s₁
-  trace_state; diag_bound s₁
+      <| by first | (exact By.bound) | (exact By.bounds) | (trace "BAD"; diag_bound s₁),easy.nbr i |>.snd⟩⟩: Diagonal.Graded.Source.Info ⟨s₁,src⟩ ..) (by
+      first | (exact By.bound) | (exact By.bounds) | (trace "BAD"; diag_bound s₁)) F Nat.le_of_lt J |>.mono
+  first | (exact By.bound) | (exact By.bounds) | (trace "BAD"; diag_bound s₁)
+  first | (exact By.bound) | (exact By.bounds) | (trace "BAD"; diag_bound s₁)
 end
 open Classical
 -- Revised for ShortFLT9, adapted from OpenAI.

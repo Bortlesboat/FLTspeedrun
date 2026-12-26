@@ -34,6 +34,7 @@ theorem _root_.By.bound (h : x ≤ s.N ^ n * s.b ^ i ∧ s.N ^ m * s.b ^ j ≤ y
     | apply OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.pow
     | apply OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.max
     | apply le_max_of_le_right
+    | rw [Nat.succ_eq_add_one]
     | apply le_trans; assumption) (h' : n ≤ m ∧ i ≤ j := by decide) : x ≤ y := sorry
 theorem _root_.By.bounds (h : x ≤ 2 ^ i := by
     repeat' first
