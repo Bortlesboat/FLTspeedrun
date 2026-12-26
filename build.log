@@ -1701,3 +1701,39 @@ Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
 warning: OAI/M41.lean:1353:15: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
 
 Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+⚠ [8961/8991] Built OAI.NumberTheory.Transcendence.Tensor.Diagonal.SeparatorConstruction (61s)
+warning: OAI/NumberTheory/Transcendence/Tensor/Diagonal/SeparatorConstruction.lean:635:4: exponent 3074 exceeds the threshold 256, exponentiation operation was not evaluated, use `set_option exponentiation.threshold <num>` to set a new threshold
+⚠ [8962/8991] Built OAI.M178 (218s)
+warning: OAI/M178.lean:284:2: try 'simp' instead of 'simpa'
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+warning: OAI/M178.lean:288:2: try 'simp' instead of 'simpa'
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+warning: OAI/M178.lean:253:0: Definition `IsNonarchimedean.hinge_max` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/M178.lean:291:0: Definition `IsNonarchimedean.mid_energy` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/M178.lean:421:74: Variable name `j` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _j
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: OAI/M178.lean:440:30: This simp argument is unused:
+  Cone.Fam.tmul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Cone.Fam.total_apply, Function.famTpi, Plane.atom, d, Cone.PriceModel.Lines.act, Degree.dia,
+    mulVec_diagonal, Finset.prod_mul_distrib, Finset.sum_mul, mul_assoc, mul_comm]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+info: OAI/M178.lean:941:0: Error in Linarith.normalizeDenominatorsLHS: Expr.rewrite may not produce subgoals.
+warning: OAI/M178.lean:1486:13: Variable name `ω` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _ω
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
