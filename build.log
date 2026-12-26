@@ -1,4 +1,4 @@
-⚠ [8933/8991] Built OAI.NumberTheory.Beal.Mean.Refine (57s)
+⚠ [8933/8991] Replayed OAI.NumberTheory.Beal.Mean.Refine
 warning: OAI/NumberTheory/Beal/Mean/Refine.lean:41:8: Variable name `a` is not explicitly referenced.
 
 Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
@@ -37,8 +37,53 @@ Hint: The binding can be removed (if unused) or named `_` (if used implicitly). 
   [apply] _i
 
 Note: This linter can be disabled with `set_option linter.unusedVariables false`
-✖ [8934/8991] Building OAI.NumberTheory.ExtendedRiemannHypothesis.Price.Arch (63s)
-trace: .> LEAN_PATH=/home/runner/work/FLTspeedrun/FLTspeedrun/proof-tokens/.lake/packages/Cli/.lake/build/lib/lean:/home/runner/work/FLTspeedrun/FLTspeedrun/proof-tokens/.lake/packages/batteries/.lake/build/lib/lean:/home/runner/work/FLTspeedrun/FLTspeedrun/proof-tokens/.lake/packages/Qq/.lake/build/lib/lean:/home/runner/work/FLTspeedrun/FLTspeedrun/proof-tokens/.lake/packages/aesop/.lake/build/lib/lean:/home/runner/work/FLTspeedrun/FLTspeedrun/proof-tokens/.lake/packages/proofwidgets/.lake/build/lib/lean:/home/runner/work/FLTspeedrun/FLTspeedrun/proof-tokens/.lake/packages/importGraph/.lake/build/lib/lean:/home/runner/work/FLTspeedrun/FLTspeedrun/proof-tokens/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/home/runner/work/FLTspeedrun/FLTspeedrun/proof-tokens/.lake/packages/plausible/.lake/build/lib/lean:/home/runner/work/FLTspeedrun/FLTspeedrun/proof-tokens/.lake/packages/mathlib/.lake/build/lib/lean:/home/runner/work/FLTspeedrun/FLTspeedrun/proof-tokens/.lake/build/lib/lean /home/runner/.elan/toolchains/leanprover--lean4---v4.34.1/bin/lean /home/runner/work/FLTspeedrun/FLTspeedrun/proof-tokens/OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Arch.lean -o /home/runner/work/FLTspeedrun/FLTspeedrun/proof-tokens/.lake/build/lib/lean/OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Arch.olean -i /home/runner/work/FLTspeedrun/FLTspeedrun/proof-tokens/.lake/build/lib/lean/OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Arch.ilean -c /home/runner/work/FLTspeedrun/FLTspeedrun/proof-tokens/.lake/build/ir/OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Arch.c --setup /home/runner/work/FLTspeedrun/FLTspeedrun/proof-tokens/.lake/build/ir/OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Arch.setup.json --json
+⚠ [8934/8991] Replayed OAI.NumberTheory.Transcendence.Shared.SpectralBooks.Fermion
+warning: OAI/NumberTheory/Transcendence/Shared/SpectralBooks/Fermion.lean:106:31: This simp argument is unused:
+  dite_eq_left
+
+Hint: Omit it from the simp argument list.
+  [apply] simp_all [Finset.stateMinor]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: OAI/NumberTheory/Transcendence/Shared/SpectralBooks/Fermion.lean:316:4: Overlapping instance parameters in `List.Matching.weight`:
+
+⚠️ There are 2 `[CommRing «k»]` instances; one is sufficient.
+
+Note: This linter can be disabled with `set_option linter.overlappingInstances false`
+warning: OAI/NumberTheory/Transcendence/Shared/SpectralBooks/Fermion.lean:465:11: This simp argument is unused:
+  ha
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [h, show α.erase r₁.val = α.val.erase r₁.val from rfl,
+    (Subtype.ext h.insert_erase : V α.erase r₁ insert r₁ = α), Membership.mem.wedgeSign_erase .., mul_ite, this]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: OAI/NumberTheory/Transcendence/Shared/SpectralBooks/Fermion.lean:467:8: This simp argument is unused:
+  mul_ite
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [h, ha, show α.erase r₁.val = α.val.erase r₁.val from rfl,
+    (Subtype.ext h.insert_erase : V α.erase r₁ insert r₁ = α), Membership.mem.wedgeSign_erase .., this]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [8935/8991] Replayed OAI.NumberTheory.Transcendence.Tensor.WireGeometry.Comparison
+warning: OAI/NumberTheory/Transcendence/Tensor/WireGeometry/Comparison.lean:185:0: Definition `Schanuel.Cube.Batch.side_pos` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/NumberTheory/Transcendence/Tensor/WireGeometry/Comparison.lean:308:0: Definition `Function.Frame.bill_nonneg` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/NumberTheory/Transcendence/Tensor/WireGeometry/Comparison.lean:487:0: Definition `Function.Net.bound` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/NumberTheory/Transcendence/Tensor/WireGeometry/Comparison.lean:527:36: This simp argument is unused:
+  he
+
+Hint: Omit it from the simp argument list.
+  [apply] simp_all [y, Nat.cubeCell, Nat.add_mul_div_right, Nat.cubeStep]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [8936/8991] Built OAI.NumberTheory.ExtendedRiemannHypothesis.Price.Arch (28s)
 warning: OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Arch.lean:9:0: Definition `Nat.prime_log_pos` is a proposition; use `theorem` instead of `def`
 
 Note: This linter can be disabled with `set_option linter.defProp false`
@@ -167,113 +212,63 @@ Note: This linter can be disabled with `set_option linter.defProp false`
 warning: OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Arch.lean:1268:0: Definition `Layout.rel_of_notMem` is a proposition; use `theorem` instead of `def`
 
 Note: This linter can be disabled with `set_option linter.defProp false`
-error: OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Arch.lean:1492:7: unexpected token 'variable'; expected 'lemma'
-warning: OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Arch.lean:1538:2: try 'simp' instead of 'simpa'
+warning: OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Arch.lean:1537:2: try 'simp' instead of 'simpa'
 
 Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
-warning: OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Arch.lean:1536:2: Try this: intro h _
-warning: OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Arch.lean:1553:64: Variable name `x` is not explicitly referenced.
+warning: OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Arch.lean:1535:2: Try this: intro h _
+warning: OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Arch.lean:1552:64: Variable name `x` is not explicitly referenced.
 
 Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
   [apply] _x
 
 Note: This linter can be disabled with `set_option linter.unusedVariables false`
-warning: OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Arch.lean:1553:66: Variable name `y` is not explicitly referenced.
+warning: OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Arch.lean:1552:66: Variable name `y` is not explicitly referenced.
 
 Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
   [apply] _y
 
 Note: This linter can be disabled with `set_option linter.unusedVariables false`
-warning: OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Arch.lean:1760:25: Variable name `L` is not explicitly referenced.
+warning: OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Arch.lean:1759:25: Variable name `L` is not explicitly referenced.
 
 Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
   [apply] _L
 
 Note: This linter can be disabled with `set_option linter.unusedVariables false`
-warning: OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Arch.lean:2040:0: Definition `ExtendedRiemannHypothesis.View.rel_of_notMem` is a proposition; use `theorem` instead of `def`
+warning: OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Arch.lean:2039:0: Definition `ExtendedRiemannHypothesis.View.rel_of_notMem` is a proposition; use `theorem` instead of `def`
 
 Note: This linter can be disabled with `set_option linter.defProp false`
-warning: OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Arch.lean:2165:72: Variable name `s` is not explicitly referenced.
+warning: OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Arch.lean:2164:72: Variable name `s` is not explicitly referenced.
 
 Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
   [apply] _s
 
 Note: This linter can be disabled with `set_option linter.unusedVariables false`
-warning: OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Arch.lean:2170:9: Variable name `f` is not explicitly referenced.
+warning: OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Arch.lean:2169:9: Variable name `f` is not explicitly referenced.
 
 Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
   [apply] _f
 
 Note: This linter can be disabled with `set_option linter.unusedVariables false`
-warning: OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Arch.lean:2190:32: Variable name `x` is not explicitly referenced.
+warning: OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Arch.lean:2189:32: Variable name `x` is not explicitly referenced.
 
 Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
   [apply] _x
 
 Note: This linter can be disabled with `set_option linter.unusedVariables false`
-warning: OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Arch.lean:2190:34: Variable name `y` is not explicitly referenced.
+warning: OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Arch.lean:2189:34: Variable name `y` is not explicitly referenced.
 
 Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
   [apply] _y
 
 Note: This linter can be disabled with `set_option linter.unusedVariables false`
-warning: OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Arch.lean:2258:4: Overlapping instance parameters in `TensorPrice.Obj`:
+warning: OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Arch.lean:2257:4: Overlapping instance parameters in `TensorPrice.Obj`:
 
 ⚠️ There are 2 `[Field «K»]` instances; one is sufficient.
 
 Note: This linter can be disabled with `set_option linter.overlappingInstances false`
-warning: OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Arch.lean:2333:0: Definition `Not.iso_of` is a proposition; use `theorem` instead of `def`
+warning: OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Arch.lean:2332:0: Definition `Not.iso_of` is a proposition; use `theorem` instead of `def`
 
 Note: This linter can be disabled with `set_option linter.defProp false`
-warning: OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Arch.lean:2386:2: Unused tactic linter: `change r.lay.Res r.val s.lay 0` does nothing
+warning: OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Arch.lean:2385:2: Unused tactic linter: `change r.lay.Res r.val s.lay 0` does nothing
 
 Note: This linter can be disabled with `set_option linter.unusedTactic false`
-⚠ [8938/8991] Built OAI.NumberTheory.Transcendence.Shared.SpectralBooks.Fermion (67s)
-warning: OAI/NumberTheory/Transcendence/Shared/SpectralBooks/Fermion.lean:106:31: This simp argument is unused:
-  dite_eq_left
-
-Hint: Omit it from the simp argument list.
-  [apply] simp_all [Finset.stateMinor]
-
-Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
-warning: OAI/NumberTheory/Transcendence/Shared/SpectralBooks/Fermion.lean:316:4: Overlapping instance parameters in `List.Matching.weight`:
-
-⚠️ There are 2 `[CommRing «k»]` instances; one is sufficient.
-
-Note: This linter can be disabled with `set_option linter.overlappingInstances false`
-warning: OAI/NumberTheory/Transcendence/Shared/SpectralBooks/Fermion.lean:465:11: This simp argument is unused:
-  ha
-
-Hint: Omit it from the simp argument list.
-  [apply] simp [h, show α.erase r₁.val = α.val.erase r₁.val from rfl,
-    (Subtype.ext h.insert_erase : V α.erase r₁ insert r₁ = α), Membership.mem.wedgeSign_erase .., mul_ite, this]
-
-Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
-warning: OAI/NumberTheory/Transcendence/Shared/SpectralBooks/Fermion.lean:467:8: This simp argument is unused:
-  mul_ite
-
-Hint: Omit it from the simp argument list.
-  [apply] simp [h, ha, show α.erase r₁.val = α.val.erase r₁.val from rfl,
-    (Subtype.ext h.insert_erase : V α.erase r₁ insert r₁ = α), Membership.mem.wedgeSign_erase .., this]
-
-Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
-⚠ [8976/8991] Built OAI.NumberTheory.Transcendence.Tensor.WireGeometry.Comparison (74s)
-warning: OAI/NumberTheory/Transcendence/Tensor/WireGeometry/Comparison.lean:185:0: Definition `Schanuel.Cube.Batch.side_pos` is a proposition; use `theorem` instead of `def`
-
-Note: This linter can be disabled with `set_option linter.defProp false`
-warning: OAI/NumberTheory/Transcendence/Tensor/WireGeometry/Comparison.lean:308:0: Definition `Function.Frame.bill_nonneg` is a proposition; use `theorem` instead of `def`
-
-Note: This linter can be disabled with `set_option linter.defProp false`
-warning: OAI/NumberTheory/Transcendence/Tensor/WireGeometry/Comparison.lean:487:0: Definition `Function.Net.bound` is a proposition; use `theorem` instead of `def`
-
-Note: This linter can be disabled with `set_option linter.defProp false`
-warning: OAI/NumberTheory/Transcendence/Tensor/WireGeometry/Comparison.lean:527:36: This simp argument is unused:
-  he
-
-Hint: Omit it from the simp argument list.
-  [apply] simp_all [y, Nat.cubeCell, Nat.add_mul_div_right, Nat.cubeStep]
-
-Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
-Some required targets logged failures:
-- OAI.NumberTheory.ExtendedRiemannHypothesis.Price.Arch
-error: build failed
