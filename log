@@ -1,3 +1,15 @@
 real	0m5.633s
 user	0m4.139s
 sys	0m1.752s
+=== HB_OAI.NumberTheory.Transcendence.Tensor.Diagonal.SoupFast.lean
+3526 2
+3526 0
+3526 4
+!! 3526 unsolved goals || ⊢ autoParam (5000 + 10 ^ 902 * s₁.T ≤ 10 ^ 905 * s₁.T) By.bounds._auto_3
+!! 3527 could not synthesize default value for parameter 'h' using tactics
+!! 3527 (deterministic) timeout at `«tactic execution»`, maximum number of heartbeats (200000) has been reached
+!! 3508 (deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has been reached
+
+real	1m13.338s
+user	2m0.338s
+sys	0m2.495s
