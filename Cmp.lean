@@ -101,16 +101,19 @@ def freeIdx : Expr → Nat
   | .fvar ⟨.num _ i⟩ => i
   | _ => 0
 
+/-- universe levels in normal form: `max 1 (u+1)` and `u+1` are the same -/
+def levels (e : Expr) : Expr := e.replaceLevel fun l => some l.normalize
+
 /-- the same statement, where implicit arguments may come in another order and names may differ -/
 def sameType (ps : Perms) (c d : ConstantInfo) : Bool × Perms := Id.run do
   if c.levelParams.length != d.levelParams.length then return (false, ps)
-  let ct := normal {} c.type
+  let ct := levels (normal {} c.type)
   let o := tele ct
   let ot := o.types.size
   let vars := (Array.range ot).map freeVar
   let oty := o.types.mapIdx fun i t => t.instantiateRev (vars.extract 0 i)
   let oc := o.concl.instantiateRev vars
-  let dt := normal ps d.type
+  let dt := levels (normal ps d.type)
   for ls in (c.levelParams :: (if c.levelParams.length ≤ 4 then perms c.levelParams else [])) do
     let t := dt.instantiateLevelParams d.levelParams (ls.map mkLevelParam)
     let ul := c.levelParams.map fun n => (ls.idxOf? n).getD 0
