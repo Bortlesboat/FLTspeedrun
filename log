@@ -2,3 +2,5 @@ OAI/NumberTheory/Beal/Jets/WittScale.lean theorems 261 read 221 failed [{'i': 24
 OAI/M278.lean theorems 69 read 44 failed [] 105 s
 OAI/NumberTheory/Beal/WindowPrice/Recession.lean theorems 46 read 32 failed [] 28 s
 OAI/M237.lean theorems 15 read 10 failed [] 94 s
+OAI/NumberTheory/Beal/WindowProtocol/Main.lean theorems 14 read 9 failed [] 77 s
+OAI/M178.lean theorems 56 read 45 failed [] 223 s
