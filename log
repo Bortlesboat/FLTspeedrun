@@ -54,3 +54,5 @@ OAI/NumberTheory/Beal/SpectralBound/Inequality.lean memory 2.4 free 12.7 hung 0 
 OAI/NumberTheory/Beal/SpectralBound/Inequality.lean memory 2.5 free 12.6 hung 0 at 651s
 OAI/NumberTheory/Beal/SpectralBound/Inequality.lean searched 27 of 27 commands: 7008 -> 6870 (138) in 759s gain {'fold plain': 14, 'bullet': 6, 'pattern let': 38, 'this': 7, 'fold typed': 43, 'unused have': 8, 'join': 3, 'pattern obtain': 18} undone {}
     {'local': 461, 'local ms': 1037031, 'block unusable': 6, 'full': 29, 'full ms': 186423, 'try fold plain': 19, 'hit fold plain': 7, 'try bullet': 12, 'hit bullet': 6, 'try fold typed': 83, 'try unused have': 62, 'try have small': 23, 'no paths': 7, 'try join': 51, 'try pattern obtain': 64, 'try this': 16, 'hit this': 7, 'try pattern let': 86, 'hit pattern let': 11, 'hit fold typed': 5, 'try pattern rintro': 6, 'hit unused have': 1, 'time': 1, 'hit join': 1, 'hit pattern obtain': 3}
+OAI/NumberTheory/Beal/SpectralBound/Inequality.lean merge 0 tokens 7218 -> 7080 (138) errors 0 changed 0 bad 0 other 0 46s
+OAI/NumberTheory/Beal/SpectralBound/Inequality.lean GD OK saved 138 of 7218 in 805s
