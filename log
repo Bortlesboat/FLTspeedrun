@@ -20,3 +20,4 @@ OAI/NumberTheory/Beal/Cone/PriceModel.lean 10/144 commands 3331 -> 3229 (102) 17
 OAI/NumberTheory/Beal/Cone/PriceModel.lean memory 5.5 free 9.2 hung 0 at 1824s
 OAI/NumberTheory/Beal/Cone/PriceModel.lean memory 5.5 free 9.2 hung 0 at 1944s
 OAI/NumberTheory/Beal/Cone/PriceModel.lean memory 5.5 free 9.2 hung 0 at 2064s
+OAI/NumberTheory/Beal/Cone/PriceModel.lean 20/144 commands 4497 -> 4360 (137) 2117s {'span': 48, 'proof': 31, 'drop step': 6, 'header': 33, 'hint simpa': 3, 'hint grind': 15}
