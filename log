@@ -44,3 +44,7 @@ OAI/M264.lean memory 4.4 free 10.1 hung 0 at 1869s
 OAI/M264.lean 20/74 commands 2290 -> 2257 (33) 1917s {'proof': 5, 'span': 45, 'close assumption': 1, 'hint grind': 2, 'header': 5}
 OAI/M264.lean memory 4.4 free 10.1 hung 0 at 1989s
 OAI/M264.lean 30/74 commands 2546 -> 2511 (35) 1999s {'proof': 5, 'span': 45, 'close assumption': 1, 'hint grind': 2, 'header': 7}
+OAI/M264.lean 40/74 commands 2736 -> 2697 (39) 2027s {'proof': 5, 'span': 45, 'close assumption': 1, 'hint grind': 2, 'header': 11}
+OAI/M264.lean 50/74 commands 2887 -> 2845 (42) 2037s {'proof': 5, 'span': 45, 'close assumption': 1, 'hint grind': 2, 'header': 14}
+OAI/M264.lean 60/74 commands 3023 -> 2979 (44) 2048s {'proof': 5, 'span': 45, 'close assumption': 1, 'hint grind': 2, 'header': 16}
+OAI/M264.lean 70/74 commands 3099 -> 3055 (44) 2056s {'proof': 5, 'span': 45, 'close assumption': 1, 'hint grind': 2, 'header': 16}
