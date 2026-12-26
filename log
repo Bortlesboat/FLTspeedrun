@@ -119,3 +119,7 @@ NumberTheory/Transcendence/Shared/SpectralBooks/Fermion.lean round 1 errors 12 5
 OAI/NumberTheory/Beal/Segre/Thermal.lean round 0 errors 0 84s
 NumberTheory/Transcendence/Shared/SpectralBooks/Fermion.lean round 2 errors 0 57s
 ory/Transcendence/Tensor/Diagonal/SeparatorConstruction.lean round 0 errors 0 63s
+OAI/NumberTheory/Beal/SectorTap/Sweep.lean round 0 errors 0 30s
+OAI/M151.lean round 0 errors 0 19s
+OAI/M149.lean round 0 errors 0 108s
+OAI/NumberTheory/Beal/WindowProtocol/Main.lean round 0 errors 0 55s
