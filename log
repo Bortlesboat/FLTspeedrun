@@ -25,3 +25,7 @@ OAI/M93.lean merge 2 tokens 25583 -> 25466 (117) errors 4 changed 0 bad 0 other 
 OAI/M93.lean takes back 3 definitions or statements
 OAI/M93.lean merge 3 tokens 25583 -> 25482 (101) errors 0 changed 0 bad 0 other 0 49s
 OAI/M93.lean GD OK saved 101 of 25583 in 248s
+OAI/M93.lean: loaded in 50s, 759 commands, errors 0
+OAI/M93.lean known commands 495
+OAI/M93.lean memory 2.4 free 12.8 hung 0 at 165s
+OAI/M93.lean 460/499 commands 22190 -> 21982 (208) 59s {'pattern let': 15}
