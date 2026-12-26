@@ -30,3 +30,5 @@ OAI/M147.lean 80/82 commands 4763 -> 4622 (141) 2113s {'span': 68, 'proof': 9, '
 OAI/M147.lean searched 82 of 82 commands: 4788 -> 4641 (147) in 2117s gain {'span': 68, 'proof': 9, 'header': 56, 'hint grind': 5, 'close norm_cast': 1, 'close simp': 1, 'header proof': 6} undone {'close simp': 1}
     {'local': 29527, 'local ms': 4127737, 'search': 261, 'search ms': 998731, 's closers': 2202, 'span ok': 157, 'span': 51772, 's spans': 821, 's proofs': 1533, 's drop': 104, 'tclose': 3498, 'tclose ms': 615655, 'proof hit': 11, 'span full no': 94, 'full': 35713, 'full ms': 5372940, 's header': 1343, 'time': 8, 'item unusable': 3, 'undone': 1}
 OAI/M147.lean part 1 of 2 finished
+OAI/NumberTheory/Beal/ScaledModel/ProfileClosure.lean: loaded in 15s, 54 commands, errors 0
+OAI/NumberTheory/Beal/ScaledModel/ProfileClosure.lean memory 2.2 free 12.8 hung 0 at 19s
