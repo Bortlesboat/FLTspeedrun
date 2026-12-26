@@ -2,3 +2,5 @@ pkill: killing pid 1066 failed: Operation not permitted
 pkill: killing pid 1487 failed: Operation not permitted
 OAI/NumberTheory/Beal/JetBounds/Aligned.lean theorems 124 read 116 failed [] 100 s
 OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Envelope/Close.lean theorems 74 read 50 failed [] 177 s
+OAI/M176.lean theorems 35 read 30 failed [] 126 s
+OAI/M226.lean theorems 136 read 110 failed [] 228 s
