@@ -38,9 +38,15 @@ def isNoise (n : Name) : Bool :=
     | .str _ l => l.startsWith "eq_" || l == "congr_simp" || l.startsWith "hcongr_" || l.startsWith "match_" || l == "injEq" || l.startsWith "proof_"
     | _ => true
 
+partial def kinds : Expr → List BinderInfo
+  | .forallE _ _ b i => i :: kinds b
+  | .mdata _ e => kinds e
+  | _ => []
+
+/-- the same statement with the same brackets; names of arguments may differ -/
 def sameType (c d : ConstantInfo) : Bool :=
-  c.levelParams.length == d.levelParams.length &&
-    Expr.equal (d.type.instantiateLevelParams d.levelParams (c.levelParams.map mkLevelParam)) c.type
+  let t := d.type.instantiateLevelParams d.levelParams (c.levelParams.map mkLevelParam)
+  c.levelParams.length == d.levelParams.length && t == c.type && kinds t == kinds c.type
 
 partial def run (path : String) (mod : Name) (old : System.FilePath) (out : String) : IO Unit := do
   let t0 ← IO.monoMsNow
