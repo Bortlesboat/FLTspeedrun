@@ -43,3 +43,6 @@ OAI/M205.lean 100/119 commands 9080 -> 8986 (94) 305s {'fold plain': 7, 'pattern
 OAI/M205.lean 110/119 commands 9211 -> 9117 (94) 307s {'fold plain': 7, 'pattern obtain': 7, 'fold typed': 23, 'pattern let': 41, 'pattern intro': 2, 'unused have': 8, 'join': 3}
 OAI/M205.lean memory 2.4 free 12.6 hung 0 at 332s
 OAI/M205.lean memory 2.6 free 12.5 hung 0 at 452s
+OAI/M205.lean searched 119 of 119 commands: 13104 -> 12941 (163) in 569s gain {'fold plain': 10, 'pattern obtain': 18, 'fold typed': 29, 'pattern let': 62, 'pattern intro': 5, 'unused have': 21, 'join': 4, 'pattern rintro': 4, 'this': 5, 'have small': 1} undone {}
+    {'local': 795, 'local ms': 1250122, 'try join': 76, 'try unused have': 46, 'try pattern rintro': 14, 'try fold plain': 38, 'hit fold plain': 5, 'try fold typed': 179, 'hit fold typed': 10, 'try have small': 23, 'try this': 13, 'try pattern obtain': 136, 'hit pattern obtain': 4, 'try pattern let': 192, 'hit pattern let': 22, 'hit unused have': 5, 'full': 46, 'full ms': 82114, 'hit join': 2, 'try pattern intro': 8, 'hit pattern intro': 2, 'hit pattern rintro': 1, 'no paths': 13, 'hit this': 5, 'block unusable': 5, 'hit have small': 1, 'try bullet': 2}
+OAI/M205.lean memory 0.0 free 99.0 hung 0 at 1141s
