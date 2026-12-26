@@ -1,2 +1,4 @@
 pkill: killing pid 1065 failed: Operation not permitted
 pkill: killing pid 1410 failed: Operation not permitted
+OAI/M264.lean: loaded in 91s, 253 commands, errors 0
+OAI/M264.lean memory 2.3 free 12.8 hung 0 at 95s
