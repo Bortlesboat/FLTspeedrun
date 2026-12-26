@@ -16,3 +16,4 @@ lemmas in sight 175 switchable 175 commands 116 47s []
 OAI/M86.lean SD done 116 of 116 needs 117 with a stand-in 23 {'tests': 1786} 691s
 OAI/M226.lean loaded 47 s 277 commands, errors 0
 lemmas in sight 187 switchable 187 commands 77 47s []
+OAI/M226.lean SD done 77 of 77 needs 30 with a stand-in 11 {'tests': 536} 223s
