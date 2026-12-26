@@ -38,3 +38,7 @@ hs : hT.choose ≤ s.T
 A✝ : s.Soup
 small : A✝.SmallA
 f : A✝
+
+real	6m33.214s
+user	5m9.138s
+sys	0m5.850s
