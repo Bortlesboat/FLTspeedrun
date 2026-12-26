@@ -1,0 +1,12 @@
+!! 2358 could not synthesize default value for parameter 'h' using tactics
+!! 2358 maximum recursion depth has been reached
+use `set_option maxRecDepth <num>` to increase limit
+use `set_option diagnostics true` to get diagnostic information
+!! 2361 could not synthesize default value for parameter 'h' using tactics
+!! 2361 maximum recursion depth has been reached
+use `set_option maxRecDepth <num>` to increase limit
+use `set_option diagnostics true` to get diagnostic information
+!! 2371 could not synthesize default value for parameter 'h' using tactics
+!! 2371 maximum recursion depth has been reached
+use `set_option maxRecDepth <num>` to increase limit
+use `set_option diagnostics true` to get diagnostic information

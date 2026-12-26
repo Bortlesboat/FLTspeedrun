@@ -1,0 +1,16 @@
+!! 730 unexpected identifier; expected ')', ',' or ':'
+!! 730 Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  Nat.clog ?m.22 ?m.25 ≤ ?m.26
+in the target expression
+  ?m.18
+
+s : OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale
+⊢ ?m.18
+!! 728 unsolved goals
+s : OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale
+⊢ Nat.clog 2 s.hostRequests + (s.arityGate + s.arityGate) ≤ s.L
+813 BAD
+!! 887 could not synthesize default value for parameter 'h'' using tactics
+!! 887 maximum recursion depth has been reached
+use `set_option maxRecDepth <num>` to increase limit
+use `set_option diagnostics true` to get diagnostic information
