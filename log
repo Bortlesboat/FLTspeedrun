@@ -29,3 +29,5 @@ files changed  64 files changed, 16756 insertions(+), 18032 deletions(-) tokens 
 464s ⚠ [8952/8986] Built OAI.NumberTheory.Beal.Profile.Saturation (27s)
 473s ⚠ [8953/8986] Built OAI.M41 (93s)
 475s ⚠ [8954/8986] Built OAI.NumberTheory.ExtendedRiemannHypothesis.Price.Envelope.Close (95s)
+490s ⚠ [8955/8986] Built OAI.NumberTheory.Beal.LocalModel.Construction (26s)
+499s ⚠ [8956/8986] Built OAI.NumberTheory.Transcendence.Tensor.Diagonal.DiskRouting (119s)

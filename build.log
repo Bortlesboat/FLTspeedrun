@@ -1684,3 +1684,22 @@ Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
 warning: OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Envelope/Close.lean:1993:0: Definition `Function.Price.Tower.grows_project` is a proposition; use `theorem` instead of `def`
 
 Note: This linter can be disabled with `set_option linter.defProp false`
+⚠ [8955/8986] Built OAI.NumberTheory.Beal.LocalModel.Construction (26s)
+warning: OAI/NumberTheory/Beal/LocalModel/Construction.lean:52:0: Definition `FinPlace.ScaledModel.nonneg` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/NumberTheory/Beal/LocalModel/Construction.lean:71:21: Variable name `x` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _x
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [8956/8986] Built OAI.NumberTheory.Transcendence.Tensor.Diagonal.DiskRouting (119s)
+warning: OAI/NumberTheory/Transcendence/Tensor/Diagonal/DiskRouting.lean:91:30: This simp argument is unused:
+  Fin.val_one'
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [← Equiv.Perm.mul_apply, ← pow_succ', this.pow_apply_eq_pow_apply F Finset.mem_univ a, Nat.ModEq,
+    Fin.add_def]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
