@@ -1,8 +1,5 @@
-pkill -9 -x lean; pkill -9 -x lake; pkill -9 -f "python3 -u"; sleep 1
-export PATH=$HOME/.elan/bin:$PATH; export GOLF_LOGS=$OUT/logs; mkdir -p $GOLF_LOGS $OUT/gd3; echo 'work/' > $OUT/gd3/.gitignore
-export GOLF_JOBS=6 GOLF_CMDS=3 GOLF_THREADS=4
-BN=$(tail -1 cmd.sh | awk '{print $3}')
-while read f k n; do
-  for j in $(seq 60); do timeout 14000 python3 -u gdrun.py $OUT/gd3 best2 13000 $f $k $n; [ $? = 75 ] || break; done
-done < gd3$BN.txt
-# 1798306397 s
+pkill -9 -x lean 2>/dev/null; pkill -9 -f "python3 -u" 2>/dev/null; export PATH=$HOME/.elan/bin:$PATH
+export LEAN_PATH=$(python3 -c "import golf; print(golf.lean_path())"):$PWD/play
+cd play; (time timeout 600 lean -o BoundOld.olean BoundOld.lean) 2>&1 | cut -c1-900 | python3 lerr.py | head -50
+(time timeout 900 lean --json PerfB.lean) 2>&1 | python3 gt.py | head -200
+# 1798306726 m
