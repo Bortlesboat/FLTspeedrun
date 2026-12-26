@@ -66,3 +66,6 @@ OAI/NumberTheory/Beal/WindowProtocol/Main.lean: loaded in 31s, 56 commands, erro
 OAI/NumberTheory/Beal/WindowProtocol/Main.lean memory 2.3 free 13.0 hung 0 at 35s
 OAI/NumberTheory/Beal/WindowProtocol/Main.lean 10/31 commands 1655 -> 1655 (0) 42s {}
 OAI/NumberTheory/Beal/WindowProtocol/Main.lean 20/31 commands 1898 -> 1898 (0) 43s {}
+OAI/NumberTheory/Beal/WindowProtocol/Main.lean 30/31 commands 2999 -> 2999 (0) 81s {'fold typed': 2, 'pattern let': 6, 'this': 1, 'have small': 4}
+OAI/NumberTheory/Beal/WindowProtocol/Main.lean searched 31 of 31 commands: 3988 -> 3975 (13) in 86s gain {'fold typed': 2, 'pattern let': 6, 'this': 1, 'have small': 4} undone {}
+    {'local': 73, 'local ms': 147256, 'try join': 5, 'try fold plain': 2, 'try this': 4, 'try fold typed': 31, 'try have small': 4, 'try unused have': 3, 'try pattern obtain': 5, 'hit fold typed': 1, 'try pattern let': 4, 'hit pattern let': 1, 'hit this': 1, 'hit have small': 1, 'full': 1, 'full ms': 10137}
