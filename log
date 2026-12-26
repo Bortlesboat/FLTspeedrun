@@ -43,3 +43,4 @@ OAI/NumberTheory/Beal/SpectralBound/Inequality.lean memory 5.8 free 9.1 hung 0 a
 OAI/NumberTheory/Beal/SpectralBound/Inequality.lean memory 5.8 free 9.1 hung 0 at 4501s
 OAI/NumberTheory/Beal/SpectralBound/Inequality.lean memory 5.7 free 9.1 hung 0 at 4622s
 OAI/NumberTheory/Beal/SpectralBound/Inequality.lean memory 5.7 free 9.1 hung 0 at 4742s
+OAI/NumberTheory/Beal/SpectralBound/Inequality.lean 10/27 commands 2177 -> 2112 (65) 4780s {'hint simpa': 1, 'span': 163, 'proof': 15, 'close simp_all': 3, 'drop step': 9, 'hint grind': 3, 'hint exact': 1, 'header': 7, 'close norm_cast': 1, 'close grind': 10}
