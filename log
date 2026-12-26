@@ -5,3 +5,9 @@ OAI/M38.lean: loaded in 43s, 120 commands, errors 0
 STUCK local '          simpa [OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.Starter.temperature,\n              OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.Starter.hot,\n              OAI.NumberTh
 STUCK local '          simpa [OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.Starter.temperature,\n              OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.Starter.hot,\n              OAI.NumberTh
 STUCK local '          simpa [OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.Starter.temperature,\n              OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.Starter.hot,\n              OAI.NumberTh
+STUCK local '  choose f hf using show Q a a = .«mk» n x from by\n    sorry'
+STUCK local '  choose f hf using show Q a _ = .«mk» n x from by\n    sorry'
+STUCK local '  choose f hf using show Q a E g a = .«mk» n x from by\n    sorry'
+STUCK local '  choose f hf using show Q a E _ a = .«mk» n x from by\n    sorry'
+STUCK local '  choose f hf using show Q a E x a = .«mk» n x from by\n    sorry'
+STUCK local '  choose f hf using show Q a E x _ = .«mk» n x from by\n    sorry'
