@@ -24,3 +24,5 @@ OAI/M86.lean 100/100 commands 6189 -> 6056 (133) 1463s {'span': 48, 'hint simpa'
 OAI/M86.lean searched 100 of 100 commands: 6189 -> 6056 (133) in 1463s gain {'span': 48, 'hint simpa': 2, 'proof': 27, 'header': 31, 'hint grind': 14, 'drop step': 3, 'this': 1, 'hint apply': 6, 'header proof': 1} undone {'span': 9, 'close simp': 1, 'close simp_all': 1}
     {'local': 50589, 'local ms': 3226052, 'search': 388, 'search ms': 1055240, 's closers': 2264, 'span ok': 199, 'span': 58558, 's spans': 590, 's proofs': 574, 's drop': 73, 'span full no': 124, 'tclose': 7084, 'tclose ms': 800519, 'full': 27743, 'full ms': 2441415, 's header': 660, 'undone': 11, 'item unusable': 6, 'proof hit': 14, 'header unusable': 1}
 OAI/M86.lean part 2 of 3 finished
+OAI/NumberTheory/Transcendence/Tensor/Diagonal/DiskBasic.lean: loaded in 43s, 660 commands, errors 0
+OAI/NumberTheory/Transcendence/Tensor/Diagonal/DiskBasic.lean memory 2.4 free 12.4 hung 0 at 47s
