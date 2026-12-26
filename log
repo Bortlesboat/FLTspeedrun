@@ -6,65 +6,28 @@
 93:theorem addA6 : x + y ≤ s
 96:theorem addA7 : x + y ≤ s
 97:theorem addA8 : x + y ≤ s
-!! 91 Application type mismatch: The argument
-  max h
-has type
-  ?m.44 ≤ s.g ?m.46 ?m.48 → Max.max x ?m.44 ≤ s.g (Max.max n ?m.46) (Max.max i ?m.48)
-but is expected to have type
-  ?m.36 ≤ g ?m.35 ?m.38 ?m.40
-in the application
-  mul (max h)
-!! 92 Application type mismatch: The argument
-  max h
-has type
-  ?m.37 ≤ s.g ?m.39 ?m.41 → Max.max x ?m.37 ≤ s.g (Max.max n ?m.39) (Max.max i ?m.41)
-but is expected to have type
-  ?m.29 ≤ g ?m.28 ?m.31 ?m.33
-in the application
-  mul (max h)
-!! 92 could not synthesize default value for parameter 'h' using tactics
-!! 92 omega could not prove the goal:
+!! 95 omega could not prove the goal:
 a possible counterexample may satisfy the constraints
+  k ≥ 0
   f ≥ 0
   e ≥ 0
+  e - 2*f ≥ 0
   d ≥ 0
-  d - e ≥ 0
+  d - f ≥ 0
   b ≥ 0
-  b + e - f ≥ 1
+  b - f ≤ 0
+  b + f - k ≥ 1
   a ≥ 0
   a - b ≥ 0
 where
  a := ↑(s.g n i)
  b := ↑x
  d := ↑(s.g m j)
- e := ↑y
- f := ↑?m.24
-!! 94 Application type mismatch: The argument
-  max h
-has type
-  ?m.32 ≤ s.g ?m.34 ?m.36 → Max.max x ?m.32 ≤ s.g (Max.max n ?m.34) (Max.max i ?m.36)
-but is expected to have type
-  ?m.24 ≤ g ?m.23 ?m.26 ?m.28
-in the application
-  mul (max h)
-!! 93 unsolved goals || ⊢ x + y ≤ s.g (Max.max n m) (Max.max i j + 1)
-!! 96 Application type mismatch: The argument
-  max h
-has type
-  ?m.31 ≤ s.g ?m.33 ?m.35 → Max.max x ?m.31 ≤ s.g (Max.max n ?m.33) (Max.max i ?m.35)
-but is expected to have type
-  ?m.23 ≤ g ?m.22 ?m.25 ?m.27
-in the application
-  mul (max h)
-!! 97 Application type mismatch: The argument
-  max h
-has type
-  ?m.49 ≤ s.g ?m.51 ?m.53 → Max.max x ?m.49 ≤ s.g (Max.max n ?m.51) (Max.max i ?m.53)
-but is expected to have type
-  ?m.41 ≤ g ?m.40 ?m.43 ?m.45
-in the application
-  mul (max h)
+ e := ↑(s.g (Max.max n m + 0) (Max.max i j + 1))
+ f := if ↑x ≤ ↑y then ↑y else ↑x
+ k := ↑(s.g (Max.max n m) (Max.max i j + 1))
+!! 96 linarith failed to find a contradiction || ⊢ False failed
 
-real	0m3.717s
-user	0m2.973s
-sys	0m1.390s
+real	0m3.929s
+user	0m3.366s
+sys	0m1.440s
