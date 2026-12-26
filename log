@@ -1,59 +1,44 @@
-OAI/M86.lean: loaded in 43s, 473 commands, errors 0
-OAI/M86.lean memory 2.6 free 12.3 hung 0 at 47s
-OAI/M86.lean memory 5.5 free 9.1 hung 0 at 167s
-OAI/M86.lean memory 5.5 free 9.1 hung 0 at 287s
-OAI/M86.lean memory 5.4 free 9.1 hung 0 at 407s
-OAI/M86.lean memory 5.5 free 9.1 hung 0 at 527s
-OAI/M86.lean memory 5.5 free 9.1 hung 0 at 647s
-OAI/M86.lean memory 5.5 free 9.1 hung 0 at 767s
-OAI/M86.lean memory 5.5 free 9.1 hung 0 at 887s
-OAI/M86.lean 10/100 commands 2976 -> 2915 (61) 1004s {'span': 29, 'hint simpa': 1, 'proof': 12, 'header': 5, 'hint grind': 14}
-OAI/M86.lean memory 5.5 free 9.1 hung 0 at 1007s
-OAI/M86.lean memory 5.5 free 9.1 hung 0 at 1127s
-OAI/M86.lean 20/100 commands 3817 -> 3723 (94) 1211s {'span': 47, 'hint simpa': 1, 'proof': 24, 'header': 5, 'hint grind': 14, 'drop step': 3}
-OAI/M86.lean memory 5.5 free 9.1 hung 0 at 1247s
-OAI/M86.lean 30/100 commands 4396 -> 4297 (99) 1280s {'span': 48, 'hint simpa': 2, 'proof': 24, 'header': 13, 'hint grind': 14, 'drop step': 3, 'this': 1}
-OAI/M86.lean 40/100 commands 4832 -> 4724 (108) 1346s {'span': 48, 'hint simpa': 2, 'proof': 24, 'header': 16, 'hint grind': 14, 'drop step': 3, 'this': 1}
-OAI/M86.lean memory 5.5 free 9.1 hung 0 at 1367s
-OAI/M86.lean 50/100 commands 5180 -> 5066 (114) 1393s {'span': 48, 'hint simpa': 2, 'proof': 27, 'header': 19, 'hint grind': 14, 'drop step': 3, 'this': 1}
-OAI/M86.lean 60/100 commands 5455 -> 5335 (120) 1420s {'span': 48, 'hint simpa': 2, 'proof': 27, 'header': 22, 'hint grind': 14, 'drop step': 3, 'this': 1, 'hint apply': 6}
-OAI/M86.lean 70/100 commands 5709 -> 5584 (125) 1433s {'span': 48, 'hint simpa': 2, 'proof': 27, 'header': 24, 'hint grind': 14, 'drop step': 3, 'this': 1, 'hint apply': 6}
-OAI/M86.lean 80/100 commands 5897 -> 5769 (128) 1448s {'span': 48, 'hint simpa': 2, 'proof': 27, 'header': 27, 'hint grind': 14, 'drop step': 3, 'this': 1, 'hint apply': 6}
-OAI/M86.lean 90/100 commands 6082 -> 5951 (131) 1458s {'span': 48, 'hint simpa': 2, 'proof': 27, 'header': 30, 'hint grind': 14, 'drop step': 3, 'this': 1, 'hint apply': 6}
-OAI/M86.lean 100/100 commands 6189 -> 6056 (133) 1463s {'span': 48, 'hint simpa': 2, 'proof': 27, 'header': 31, 'hint grind': 14, 'drop step': 3, 'this': 1, 'hint apply': 6, 'header proof': 1}
-OAI/M86.lean searched 100 of 100 commands: 6189 -> 6056 (133) in 1463s gain {'span': 48, 'hint simpa': 2, 'proof': 27, 'header': 31, 'hint grind': 14, 'drop step': 3, 'this': 1, 'hint apply': 6, 'header proof': 1} undone {'span': 9, 'close simp': 1, 'close simp_all': 1}
-    {'local': 50589, 'local ms': 3226052, 'search': 388, 'search ms': 1055240, 's closers': 2264, 'span ok': 199, 'span': 58558, 's spans': 590, 's proofs': 574, 's drop': 73, 'span full no': 124, 'tclose': 7084, 'tclose ms': 800519, 'full': 27743, 'full ms': 2441415, 's header': 660, 'undone': 11, 'item unusable': 6, 'proof hit': 14, 'header unusable': 1}
-OAI/M86.lean part 2 of 3 finished
-OAI/NumberTheory/Transcendence/Tensor/Diagonal/DiskBasic.lean: loaded in 43s, 660 commands, errors 0
-OAI/NumberTheory/Transcendence/Tensor/Diagonal/DiskBasic.lean memory 2.4 free 12.4 hung 0 at 47s
-OAI/NumberTheory/Transcendence/Tensor/Diagonal/DiskBasic.lean memory 5.5 free 8.8 hung 0 at 167s
-OAI/NumberTheory/Transcendence/Tensor/Diagonal/DiskBasic.lean memory 5.5 free 8.8 hung 0 at 287s
-OAI/NumberTheory/Transcendence/Tensor/Diagonal/DiskBasic.lean memory 5.5 free 8.8 hung 0 at 407s
-OAI/NumberTheory/Transcendence/Tensor/Diagonal/DiskBasic.lean memory 5.5 free 8.8 hung 0 at 527s
-OAI/NumberTheory/Transcendence/Tensor/Diagonal/DiskBasic.lean memory 5.5 free 8.8 hung 0 at 647s
-OAI/NumberTheory/Transcendence/Tensor/Diagonal/DiskBasic.lean memory 5.5 free 8.8 hung 0 at 767s
-OAI/NumberTheory/Transcendence/Tensor/Diagonal/DiskBasic.lean memory 5.5 free 8.8 hung 0 at 887s
-OAI/NumberTheory/Transcendence/Tensor/Diagonal/DiskBasic.lean memory 5.5 free 8.8 hung 0 at 1007s
-OAI/NumberTheory/Transcendence/Tensor/Diagonal/DiskBasic.lean memory 5.5 free 8.8 hung 0 at 1127s
-OAI/NumberTheory/Transcendence/Tensor/Diagonal/DiskBasic.lean 10/108 commands 2459 -> 2352 (107) 1184s {'close grind': 14, 'proof': 43, 'span': 14, 'header': 22, 'drop step': 14}
-OAI/NumberTheory/Transcendence/Tensor/Diagonal/DiskBasic.lean memory 5.5 free 8.8 hung 0 at 1247s
-OAI/NumberTheory/Transcendence/Tensor/Diagonal/DiskBasic.lean 20/108 commands 3174 -> 3056 (118) 1333s {'close grind': 14, 'proof': 45, 'span': 14, 'header': 24, 'drop step': 14, 'hint simpa': 7}
-OAI/NumberTheory/Transcendence/Tensor/Diagonal/DiskBasic.lean memory 5.5 free 8.8 hung 0 at 1367s
-OAI/NumberTheory/Transcendence/Tensor/Diagonal/DiskBasic.lean 30/108 commands 3788 -> 3667 (121) 1402s {'close grind': 14, 'proof': 45, 'span': 15, 'header': 26, 'drop step': 14, 'hint simpa': 7}
-OAI/NumberTheory/Transcendence/Tensor/Diagonal/DiskBasic.lean 40/108 commands 4168 -> 4040 (128) 1459s {'close grind': 16, 'proof': 45, 'span': 18, 'header': 26, 'drop step': 14, 'hint simpa': 7, 'close norm_cast': 2}
-OAI/NumberTheory/Transcendence/Tensor/Diagonal/DiskBasic.lean 50/108 commands 4434 -> 4306 (128) 1479s {'close grind': 16, 'proof': 45, 'span': 18, 'header': 31, 'drop step': 14, 'hint simpa': 7, 'close norm_cast': 2}
-OAI/NumberTheory/Transcendence/Tensor/Diagonal/DiskBasic.lean memory 5.5 free 8.8 hung 0 at 1487s
-OAI/NumberTheory/Transcendence/Tensor/Diagonal/DiskBasic.lean 60/108 commands 4677 -> 4538 (139) 1497s {'close grind': 16, 'proof': 45, 'span': 18, 'header': 37, 'drop step': 14, 'hint simpa': 7, 'close norm_cast': 2}
-OAI/NumberTheory/Transcendence/Tensor/Diagonal/DiskBasic.lean 70/108 commands 4892 -> 4748 (144) 1505s {'close grind': 16, 'proof': 45, 'span': 18, 'header': 39, 'drop step': 14, 'hint simpa': 7, 'close norm_cast': 2, 'header proof': 3}
-OAI/NumberTheory/Transcendence/Tensor/Diagonal/DiskBasic.lean 80/108 commands 5063 -> 4916 (147) 1518s {'close grind': 16, 'proof': 45, 'span': 18, 'header': 42, 'drop step': 14, 'hint simpa': 7, 'close norm_cast': 2, 'header proof': 3}
-OAI/NumberTheory/Transcendence/Tensor/Diagonal/DiskBasic.lean 90/108 commands 5214 -> 5062 (152) 1524s {'close grind': 16, 'proof': 45, 'span': 18, 'header': 42, 'drop step': 14, 'hint simpa': 7, 'close norm_cast': 2, 'header proof': 8}
-OAI/NumberTheory/Transcendence/Tensor/Diagonal/DiskBasic.lean 100/108 commands 5348 -> 5187 (161) 1530s {'close grind': 16, 'proof': 45, 'span': 18, 'header': 50, 'drop step': 14, 'hint simpa': 7, 'close norm_cast': 2, 'header proof': 9}
-OAI/NumberTheory/Transcendence/Tensor/Diagonal/DiskBasic.lean memory 5.5 free 8.7 hung 0 at 1607s
-OAI/NumberTheory/Transcendence/Tensor/Diagonal/DiskBasic.lean memory 5.5 free 8.8 hung 0 at 1727s
-OAI/NumberTheory/Transcendence/Tensor/Diagonal/DiskBasic.lean searched 108 of 108 commands: 7777 -> 7616 (161) in 1728s gain {'close grind': 16, 'proof': 45, 'span': 18, 'header': 50, 'drop step': 14, 'hint simpa': 7, 'close norm_cast': 2, 'header proof': 9} undone {'close tauto': 2, 'span': 6, 'close simpa': 2, 'close infer_instance': 1, 'close norm_num': 2, 'close simp_all': 1, 'close grind': 5, 'proof': 1, 'drop step': 1}
-    {'local': 71117, 'local ms': 3866100, 'search': 613, 'search ms': 1741426, 's closers': 3117, 's spans': 472, 's proofs': 562, 's drop': 67, 'span ok': 288, 'span': 66992, 'tclose': 8041, 'tclose ms': 804569, 'proof hit': 33, 'span full no': 195, 'full': 27021, 'full ms': 1418223, 's header': 387, 'item unusable': 28, 'header unusable': 6, 'undone': 21}
-OAI/NumberTheory/Transcendence/Tensor/Diagonal/DiskBasic.lean part 0 of 4 finished
-OAI/NumberTheory/Beal/Profile/ProductBinary.lean: loaded in 25s, 133 commands, errors 1
-OAI/NumberTheory/Beal/Profile/ProductBinary.lean searched 0 of 0 commands: 0 -> 0 (0) in 25s gain {} undone {}
-    {}
-OAI/NumberTheory/Beal/Profile/ProductBinary.lean part 0 of 1 finished
+lean says: /mnt/w/cmd/Golf.lean:485:6: error: mutable variable `cl` cannot be shadowed
+773 sections
+217 end section
+64 two declarations, others include
+47 two declarations, others 
+44 end end
+35 one declaration, others include
+20 one declaration, others 
+12 two include in a row
+10 two variable commands in a row
+5 two declarations, others local
+5 one declaration, others open
+3 no declaration
+3 one declaration, others omit
+3 two open in a row
+2 two declarations, others include local
+2 one declaration, others include omit
+2 two declarations, others end include section
+2 two declarations, others include open
+1 file ends with end
+1 two declarations, others include omit
+1 one declaration, others set_option
+1 one declaration, others include open
+1 two declarations, others universe
+1 one declaration, others local
+1 one declaration, others end include local section set_option
+1 one declaration, others include local set_option
+1 one declaration, others local set_option
+1 two declarations, others open
+1 two declarations, others end include omit open section
+1 two declarations, others local open
+v2 ['OAI/M208.lean:1074', 'OAI/NumberTheory/Beal/JetBounds/Aligned.lean:979', 'OAI/NumberTheory/Beal/JetBounds/Aligned.lean:1022', 'OAI/NumberTheory/Beal/JetBounds/Aligned.lean:1023', 'OAI/NumberTheory/Beal/JetBounds/Aligned.lean:1025', 'OAI/NumberTheory/Beal/JetBounds/Aligned.lean:1136', 'OAI/NumberTheory/Beal/Jets/WittScale.lean:1690', 'OAI/NumberTheory/Beal/Jets/WittScale.lean:1857']
+one  ['OAI/M176.lean:438', 'OAI/M176.lean:579', 'OAI/M178.lean:392', 'OAI/M178.lean:925', 'OAI/M246.lean:24', 'OAI/M246.lean:548', 'OAI/M86.lean:1082', 'OAI/M86.lean:1413']
+one include ['OAI/M178.lean:135', 'OAI/M178.lean:689', 'OAI/M178.lean:856', 'OAI/M208.lean:184', 'OAI/M208.lean:644', 'OAI/M226.lean:326', 'OAI/M246.lean:439', 'OAI/M278.lean:344']
+none ['OAI/M176.lean:460', 'OAI/M264.lean:1153', 'OAI/NumberTheory/Beal/SpectralBound/Inequality.lean:313']
+endfile ['FLT/Terms.lean']
+Traceback (most recent call last):
+  File "/mnt/w/cmd/gdrun.py", line 15, in <module>
+    w = golf.Worker(rel, threads=int(os.environ.get('GOLF_THREADS', '2')), path=os.path.abspath(src))
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/w/cmd/golf.py", line 102, in __init__
+    assert self.info and self.info["op"] == "loaded", self.info
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: None
