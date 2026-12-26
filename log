@@ -10,3 +10,4 @@ OAI/M86.lean memory 2.3 free 12.7 hung 0 at 564s
 OAI/M86.lean memory 2.3 free 12.7 hung 0 at 684s
 OAI/M86.lean 10/75 commands 1537 -> 1537 (0) 713s {}
 HIT 9 -> 2 436ms Fin.expect_step :: simp ;     grind <= simp [not_ne_iff.mp J w hk P auxLemma]
+OAI/M86.lean memory 2.3 free 12.7 hung 0 at 804s
