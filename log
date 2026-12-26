@@ -1,98 +1,124 @@
-Play.lean:7:3: error: unexpected token 'L'; expected identifier
-Play.lean:8:7: error: unexpected token 'k'; expected '_' or identifier
-Play.lean:9:7: error: unexpected token 'k'; expected '_' or identifier
-Play.lean:13:13: error: unexpected token 'k'; expected ':'
-Play.lean:14:30: error(lean.invalidField): Invalid field `L`: The environment does not contain `Subtype.L`, so it is not possible to project the field `L` from an expression
+Play.lean:8:19: error(lean.invalidField): Invalid field `H`: The environment does not contain `Subtype.H`, so it is not possible to project the field `H` from an expression
+  g
+of type `{ x // x ∈ Rate }`
+Play.lean:9:23: error: unexpected token '⌋₊'; expected term
+Play.lean:13:24: error(lean.invalidField): Invalid field `r`: The environment does not contain `Subtype.r`, so it is not possible to project the field `r` from an expression
+  g
+of type `{ x // x ∈ Rate }`
+Play.lean:14:30: error(lean.invalidField): Invalid field `H`: The environment does not contain `Subtype.H`, so it is not possible to project the field `H` from an expression
   g
 of type `{ x // x ∈ Rate }`
 Play.lean:14:118: error(lean.unknownIdentifier): Unknown identifier `g.step`
-Play.lean:15:57: error: unexpected token ','; expected term
-Play.lean:15:18: error(lean.invalidField): Invalid field `L`: The environment does not contain `Subtype.L`, so it is not possible to project the field `L` from an expression
+Play.lean:15:18: error(lean.invalidField): Invalid field `H`: The environment does not contain `Subtype.H`, so it is not possible to project the field `H` from an expression
   g
 of type `{ x // x ∈ Rate }`
-Play.lean:15:32: error(lean.invalidField): Invalid field `L`: The environment does not contain `Subtype.L`, so it is not possible to project the field `L` from an expression
+Play.lean:15:32: error(lean.invalidField): Invalid field `H`: The environment does not contain `Subtype.H`, so it is not possible to project the field `H` from an expression
   g
 of type `{ x // x ∈ Rate }`
-Play.lean:15:40: error(lean.invalidField): Invalid field `L`: The environment does not contain `Subtype.L`, so it is not possible to project the field `L` from an expression
+Play.lean:15:40: error(lean.invalidField): Invalid field `H`: The environment does not contain `Subtype.H`, so it is not possible to project the field `H` from an expression
   g
 of type `{ x // x ∈ Rate }`
 Play.lean:15:47: error: unsolved goals
 ⊢ sorry () = sorry () * sorry ()
-Play.lean:16:55: error: unexpected token ']'; expected term
-Play.lean:16:38: error(lean.invalidField): Invalid field `L`: The environment does not contain `Subtype.L`, so it is not possible to project the field `L` from an expression
+Play.lean:15:56: warning: This simp argument is unused:
+  H
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [add_mul, exp_add]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Play.lean:15:59: warning: This simp argument is unused:
+  add_mul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [H, exp_add]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Play.lean:15:68: warning: This simp argument is unused:
+  exp_add
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [H, add_mul]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Play.lean:16:38: error(lean.invalidField): Invalid field `H`: The environment does not contain `Subtype.H`, so it is not possible to project the field `H` from an expression
   g
 of type `{ x // x ∈ Rate }`
-Play.lean:16:45: error: unsolved goals
-x : ℝ
-h : x ≤ 10 ^ 24
-⊢ x ≤ sorry ()
-Play.lean:18:24: error(lean.invalidField): Invalid field `L`: The environment does not contain `Subtype.L`, so it is not possible to project the field `L` from an expression
+Play.lean:16:68: error(lean.unknownIdentifier): Unknown identifier `g.step`
+Play.lean:16:54: warning: This simp argument is unused:
+  H
+
+Hint: Omit it from the simp argument list.
+  [apply] simp
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Play.lean:18:24: error(lean.invalidField): Invalid field `H`: The environment does not contain `Subtype.H`, so it is not possible to project the field `H` from an expression
   g
 of type `{ x // x ∈ Rate }`
-Play.lean:18:41: error(lean.invalidField): Invalid field `L`: The environment does not contain `Subtype.L`, so it is not possible to project the field `L` from an expression
+Play.lean:18:41: error(lean.invalidField): Invalid field `H`: The environment does not contain `Subtype.H`, so it is not possible to project the field `H` from an expression
   g
 of type `{ x // x ∈ Rate }`
-Play.lean:18:58: error(lean.invalidField): Invalid field `L`: The environment does not contain `Subtype.L`, so it is not possible to project the field `L` from an expression
+Play.lean:18:58: error(lean.invalidField): Invalid field `H`: The environment does not contain `Subtype.H`, so it is not possible to project the field `H` from an expression
   g
 of type `{ x // x ∈ Rate }`
-Play.lean:19:13: error(lean.unknownIdentifier): Unknown identifier `g.L_mono.monotone`
+Play.lean:19:13: error(lean.unknownIdentifier): Unknown identifier `g.H_mono.monotone`
 Play.lean:18:77: error: unsolved goals
 x y : ℝ
 hx : x ≤ sorry
 hy : y ≤ sorry
 ⊢ x + y ≤ sorry
-Play.lean:24:24: error(lean.invalidField): Invalid field `L`: The environment does not contain `Subtype.L`, so it is not possible to project the field `L` from an expression
+Play.lean:24:24: error(lean.invalidField): Invalid field `H`: The environment does not contain `Subtype.H`, so it is not possible to project the field `H` from an expression
   g
 of type `{ x // x ∈ Rate }`
-Play.lean:24:41: error(lean.invalidField): Invalid field `L`: The environment does not contain `Subtype.L`, so it is not possible to project the field `L` from an expression
+Play.lean:24:41: error(lean.invalidField): Invalid field `H`: The environment does not contain `Subtype.H`, so it is not possible to project the field `H` from an expression
   g
 of type `{ x // x ∈ Rate }`
-Play.lean:24:70: error(lean.invalidField): Invalid field `L`: The environment does not contain `Subtype.L`, so it is not possible to project the field `L` from an expression
+Play.lean:24:70: error(lean.invalidField): Invalid field `H`: The environment does not contain `Subtype.H`, so it is not possible to project the field `H` from an expression
   g
 of type `{ x // x ∈ Rate }`
-Play.lean:25:6: error(lean.unknownIdentifier): Unknown identifier `L_add`
+Play.lean:25:6: error(lean.unknownIdentifier): Unknown identifier `H_add`
 Play.lean:24:83: error: unsolved goals
 x y : ℝ
 hx : x ≤ sorry
 hy : y ≤ sorry
 h : 0 ≤ x
 ⊢ x * y ≤ sorry
-Play.lean:27:24: error(lean.invalidField): Invalid field `L`: The environment does not contain `Subtype.L`, so it is not possible to project the field `L` from an expression
+Play.lean:27:24: error(lean.invalidField): Invalid field `H`: The environment does not contain `Subtype.H`, so it is not possible to project the field `H` from an expression
   g
 of type `{ x // x ∈ Rate }`
-Play.lean:27:37: error(lean.invalidField): Invalid field `L`: The environment does not contain `Subtype.L`, so it is not possible to project the field `L` from an expression
+Play.lean:27:37: error(lean.invalidField): Invalid field `H`: The environment does not contain `Subtype.H`, so it is not possible to project the field `H` from an expression
   g
 of type `{ x // x ∈ Rate }`
-Play.lean:27:58: error(lean.invalidField): Invalid field `L`: The environment does not contain `Subtype.L`, so it is not possible to project the field `L` from an expression
+Play.lean:27:58: error(lean.invalidField): Invalid field `H`: The environment does not contain `Subtype.H`, so it is not possible to project the field `H` from an expression
   g
 of type `{ x // x ∈ Rate }`
-Play.lean:28:13: error(lean.unknownIdentifier): Unknown identifier `g.L`
-Play.lean:32:21: error(lean.invalidField): Invalid field `L`: The environment does not contain `Subtype.L`, so it is not possible to project the field `L` from an expression
+Play.lean:28:13: error(lean.unknownIdentifier): Unknown identifier `g.H`
+Play.lean:32:21: error(lean.invalidField): Invalid field `H`: The environment does not contain `Subtype.H`, so it is not possible to project the field `H` from an expression
   g
 of type `{ x // x ∈ Rate }`
-Play.lean:32:38: error(lean.invalidField): Invalid field `L`: The environment does not contain `Subtype.L`, so it is not possible to project the field `L` from an expression
+Play.lean:32:38: error(lean.invalidField): Invalid field `H`: The environment does not contain `Subtype.H`, so it is not possible to project the field `H` from an expression
   g
 of type `{ x // x ∈ Rate }`
-Play.lean:32:51: error(lean.invalidField): Invalid field `L`: The environment does not contain `Subtype.L`, so it is not possible to project the field `L` from an expression
+Play.lean:32:51: error(lean.invalidField): Invalid field `H`: The environment does not contain `Subtype.H`, so it is not possible to project the field `H` from an expression
   g
 of type `{ x // x ∈ Rate }`
-Play.lean:33:6: error(lean.unknownIdentifier): Unknown identifier `L_add`
+Play.lean:33:6: error(lean.unknownIdentifier): Unknown identifier `H_add`
 Play.lean:32:72: error: unsolved goals
 x y : ℝ
 hx : sorry ≤ x
 hy : sorry ≤ y
 ⊢ sorry ≤ x * y
-Play.lean:35:23: error(lean.invalidField): Invalid field `L`: The environment does not contain `Subtype.L`, so it is not possible to project the field `L` from an expression
+Play.lean:35:23: error(lean.invalidField): Invalid field `H`: The environment does not contain `Subtype.H`, so it is not possible to project the field `H` from an expression
   g
 of type `{ x // x ∈ Rate }`
-Play.lean:35:36: error(lean.invalidField): Invalid field `L`: The environment does not contain `Subtype.L`, so it is not possible to project the field `L` from an expression
+Play.lean:35:36: error(lean.invalidField): Invalid field `H`: The environment does not contain `Subtype.H`, so it is not possible to project the field `H` from an expression
   g
 of type `{ x // x ∈ Rate }`
-Play.lean:36:13: error(lean.unknownIdentifier): Unknown identifier `g.L_mono.monotone`
+Play.lean:36:13: error(lean.unknownIdentifier): Unknown identifier `g.H_mono.monotone`
 Play.lean:37:36: error(lean.invalidField): Invalid field `r`: The environment does not contain `Subtype.r`, so it is not possible to project the field `r` from an expression
   g
 of type `{ x // x ∈ Rate }`
-Play.lean:37:54: error(lean.unknownIdentifier): Unknown identifier `g.L_mono`
+Play.lean:37:54: error(lean.unknownIdentifier): Unknown identifier `g.H_mono`
 Play.lean:38:24: error(lean.invalidField): Invalid field `r`: The environment does not contain `Subtype.r`, so it is not possible to project the field `r` from an expression
   g
 of type `{ x // x ∈ Rate }`
@@ -103,7 +129,7 @@ Play.lean:38:46: error(lean.invalidField): Invalid field `r`: The environment do
   g
 of type `{ x // x ∈ Rate }`
 Play.lean:38:62: error(lean.unknownIdentifier): Unknown identifier `r`
-Play.lean:38:74: error(lean.unknownIdentifier): Unknown identifier `L_add`
+Play.lean:38:74: error(lean.unknownIdentifier): Unknown identifier `H_add`
 Play.lean:38:53: error: unsolved goals
 i : ?m.2
 j : ?m.12 i
@@ -112,39 +138,13 @@ Play.lean:38:65: warning: This simp argument is unused:
   add_mul
 
 Hint: Omit it from the simp argument list.
-  [apply] simp [r, L_add]
+  [apply] simp [r, H_add]
 
 Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
-Play.lean:39:43: error: unexpected token ']'; expected term
 Play.lean:39:19: error(lean.invalidField): Invalid field `r`: The environment does not contain `Subtype.r`, so it is not possible to project the field `r` from an expression
   g
 of type `{ x // x ∈ Rate }`
 Play.lean:39:39: error(lean.unknownIdentifier): Unknown identifier `r`
 Play.lean:39:30: error: unsolved goals
 ⊢ sorry () = 1
-Play.lean:41:14: error: unexpected token 'k'; expected '_' or identifier
-Play.lean:43:16: error: unexpected token 'k'; expected '_' or identifier
-Play.lean:44:19: error: unexpected token 'k'; expected '_' or identifier
-Play.lean:45:23: error: unexpected token 'k'; expected '_' or identifier
-Play.lean:50:12: error(lean.invalidField): Invalid field `r`: The environment does not contain `Subtype.r`, so it is not possible to project the field `r` from an expression
-  g
-of type `{ x // x ∈ Rate }`
-Play.lean:50:33: error(lean.invalidField): Invalid field `r`: The environment does not contain `Subtype.r`, so it is not possible to project the field `r` from an expression
-  g
-of type `{ x // x ∈ Rate }`
-Play.lean:50:49: error: could not synthesize default value for parameter 'h' using tactics
-Play.lean:50:49: error: Expected type must not contain metavariables
-  ?m.8 ≤ ?m.9
-Play.lean:51:21: error(lean.invalidField): Invalid field `r`: The environment does not contain `Subtype.r`, so it is not possible to project the field `r` from an expression
-  g
-of type `{ x // x ∈ Rate }`
-Play.lean:51:41: error(lean.invalidField): Invalid field `r`: The environment does not contain `Subtype.r`, so it is not possible to project the field `r` from an expression
-  g
-of type `{ x // x ∈ Rate }`
-Play.lean:51:58: error(lean.invalidField): Invalid field `r`: The environment does not contain `Subtype.r`, so it is not possible to project the field `r` from an expression
-  g
-of type `{ x // x ∈ Rate }`
-Play.lean:51:73: error: could not synthesize default value for parameter 'h' using tactics
-Play.lean:51:73: error: Expected type must not contain metavariables
-  ?m.31 ≤ ?m.32
-Play.lean:52:27: error(lean.invalidField): Invalid field `r`: The environment does not contain `Subtype.r`, so it is not possible to project the field `r` from an expression
+Play.lean:39:42: warning: This simp argument is unused:
