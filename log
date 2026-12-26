@@ -17,3 +17,5 @@ files changed  55 files changed, 7831 insertions(+), 8554 deletions(-) tokens 52
 136s ⚠ [8944/8991] Built OAI.M93 (41s)
 145s ⚠ [8945/8991] Built OAI.NumberTheory.Transcendence.Tensor.WireGeometry.Crossing (50s)
 153s ⚠ [8946/8991] Built OAI.NumberTheory.Beal.PowerPrice.Zoom (16s)
+187s ⚠ [8947/8991] Built OAI.M96 (50s)
+191s ⚠ [8948/8991] Built OAI.NumberTheory.Beal.Cyclic.Bridge (57s)
