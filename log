@@ -17,3 +17,5 @@ OAI/M86.lean SD done 116 of 116 needs 117 with a stand-in 23 {'tests': 1786} 691
 OAI/M226.lean loaded 47 s 277 commands, errors 0
 lemmas in sight 187 switchable 187 commands 77 47s []
 OAI/M226.lean SD done 77 of 77 needs 30 with a stand-in 11 {'tests': 536} 223s
+OAI/NumberTheory/Beal/JetBounds/Aligned.lean loaded 29 s 314 commands, errors 24
+lemmas in sight 319 switchable 319 commands 42 30s []
