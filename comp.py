@@ -31,9 +31,10 @@ def wrap(text, n=100):
     out = []
     for l in text.split('\n'):
         while len(l) > n:
-            ind = len(l) - len(l.lstrip(' ')); ts = golf.ltoks(l); cut = 0
+            ind = len(l) - len(l.lstrip(' ')); ts = golf.ltoks(l); cut = 0; pr = ''
             for a, b, c, s in ts:
-                if a <= n and a > ind + 8 and l[a - 1] == ' ' and s not in ('by', 'at', 'with', '|', '·', ';'): cut = a
+                if a <= n and a > ind + 8 and l[a - 1] == ' ' and pr != 'at' and s not in ('by', 'at', 'with', '|', '·', ';'): cut = a
+                pr = s
             if not cut: break
             out.append(l[:cut].rstrip()); l = ' ' * (ind + 4) + l[cut:]
         out.append(l)

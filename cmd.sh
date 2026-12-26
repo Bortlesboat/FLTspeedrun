@@ -1,4 +1,4 @@
-pkill -9 -x lean 2>/dev/null; pkill -9 -f "python3 -u" 2>/dev/null; export PATH=$HOME/.elan/bin:$PATH
-export LEAN_PATH=$(python3 -c "import golf; print(golf.lean_path())"):$PWD/play
-cd play; for f in $(cat files.txt); do (time timeout 1500 lean --json -DmaxHeartbeats=1600000 $f) 2>&1 | python3 gj.py > $OUT/goals_$f.txt & done; wait; wc $OUT/goals_*
-# 1798303543 m
+pkill -9 -x lean; pkill -9 -x lake; pkill -9 -f "python3 -u"; sleep 1
+export PATH=$HOME/.elan/bin:$PATH
+python3 -u full.py best3
+# 1798303717 h

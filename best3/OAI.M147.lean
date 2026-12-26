@@ -1487,6 +1487,7 @@ theorem _root_.Spectral.Input.Scene.Settled.bound {g ε m «C» «W»} (h : z.Se
   intro hn hl shallow_bound
   rw [(by
     unfold Spectral.Input.State.margin Spectral.Input.State.capAt Spectral.Input.State.budget
+    generalize g.r 40000 = x
     grind : Spectral.Input.State.margin .. * l = Spectral.Input.State.capAt S₁ l + l / S₁.top * C F
         g.r 40000 S₁.budget)]
   have := h.record.recession v «T» ht l hn hl
@@ -1555,7 +1556,7 @@ theorem _root_.PrimeEstimate.Result.spectralBoundBound [IsGalois ℚ K₂] (hp :
         <|
         Nat.cast_pos.mpr Module.finrank_pos] at this
     assumption
-  apply ge_of_tendsto <| by
+  apply ge_of_tendsto (f := ν r _ + z.penalty * OAI.NumberTheory.Beal.Rate.r r (-500)) <| by
     simpa [OAI.NumberTheory.Beal.Rate.r, Real.exp_neg] using tendsto_const_nhds.add <|
       (OAI.NumberTheory.Beal.Rate.tendsto_atTop (a := 500) By.decide).inv_tendsto_atTop.const_mul z.penalty
   filter_upwards [hcold z.U z.t z.width_lt z.t_lt z.flag_lt z.flag_add_lt

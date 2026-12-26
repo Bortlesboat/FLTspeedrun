@@ -1216,8 +1216,8 @@ lemma _root_.Nat.Primes.Fontaine.factor s : ∃ e : Nat.Primes.Branch .. → F.R
       rw [map_prod]
       exact (he σ₁).prod_eq_zero Res Finset.mem_univ
     have := congrArg (ν x ∏ τ, ‖F.ev u s τ x‖) hu.choose_spec
-    simp [Finset.prod_comm, hp, Nat.Primes.Fontaine.norm_ev_xi_succ, Finset.prod_mul_distrib] at
-        this
+    simp [Finset.prod_comm, hp, Nat.Primes.Fontaine.norm_ev_xi_succ,
+      Finset.prod_mul_distrib] at this
     have := mul_eq_left₀ V p.normP_pos.pow_pos _ ne' this.symm
     rw [← norm_prod, ← F.shift_norm] at this
     have  := by simpa using F.unit this |>.map V F.frob s symm
