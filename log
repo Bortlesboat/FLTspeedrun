@@ -38,3 +38,4 @@ OAI/M278.lean 100/133 commands 7764 -> 7731 (33) 130s {'fold plain': 14, 'patter
 OAI/M278.lean 110/133 commands 9001 -> 8958 (43) 131s {'fold plain': 14, 'pattern let': 22, 'join': 4, 'this': 1}
 OAI/M278.lean 120/133 commands 9136 -> 9093 (43) 131s {'fold plain': 14, 'pattern let': 22, 'join': 4, 'this': 1}
 OAI/M278.lean 130/133 commands 9240 -> 9197 (43) 131s {'fold plain': 14, 'pattern let': 22, 'join': 4, 'this': 1}
+OAI/M278.lean memory 2.5 free 12.5 hung 0 at 158s
