@@ -70,7 +70,8 @@ def errorsOf (log : MessageLog) (max := 3) (allowSorry := false) (quiet := false
   for m in log.toList do
     if m.severity == .error || (!allowSorry && m.kind == `hasSorry) then
       if out.size < max then
-        out := out.push s!"{m.pos.line}:{m.pos.column} {if quiet then "" else ((← m.data.toString).take 400).toString}"
+        let txt ← if quiet then pure "" else pure ((← m.data.toString).take 400).toString
+        out := out.push s!"{m.pos.line}:{m.pos.column} {txt}"
       else return out
   return out
 
