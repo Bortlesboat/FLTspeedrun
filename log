@@ -59,3 +59,5 @@ files changed  57 files changed, 14591 insertions(+), 15144 deletions(-) tokens 
 285s ⚠ [8962/8991] Built OAI.NumberTheory.Beal.JetBounds.BoundedProbes (11s)
 285s ✔ [8963/8991] Built OAI.NumberTheory.Beal.Angle.Small (12s)
 303s ⚠ [8964/8991] Built OAI.NumberTheory.Beal.Profile.ProductBinary (30s)
+323s ⚠ [8965/8991] Built OAI.NumberTheory.Beal.Profile.Saturation (19s)
+325s ⚠ [8966/8991] Built OAI.NumberTheory.Beal.LocalModel.Construction (21s)

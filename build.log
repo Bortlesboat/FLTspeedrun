@@ -1388,3 +1388,17 @@ Note: This linter can be disabled with `set_option linter.unnecessarySimpa false
 warning: OAI/NumberTheory/Beal/Profile/ProductBinary.lean:886:0: Definition `Segre.roof_nonneg` is a proposition; use `theorem` instead of `def`
 
 Note: This linter can be disabled with `set_option linter.defProp false`
+⚠ [8965/8991] Built OAI.NumberTheory.Beal.Profile.Saturation (19s)
+warning: OAI/NumberTheory/Beal/Profile/Saturation.lean:36:0: Definition `Set.IsBand.saturationRadial` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+⚠ [8966/8991] Built OAI.NumberTheory.Beal.LocalModel.Construction (21s)
+warning: OAI/NumberTheory/Beal/LocalModel/Construction.lean:52:0: Definition `FinPlace.ScaledModel.nonneg` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/NumberTheory/Beal/LocalModel/Construction.lean:71:21: Variable name `x` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _x
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
