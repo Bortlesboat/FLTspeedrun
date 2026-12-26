@@ -13,3 +13,4 @@ OAI/NumberTheory/Beal/Cone/PriceModel.lean: loaded in 23s, 232 commands, errors 
 OAI/NumberTheory/Beal/Cone/PriceModel.lean memory 2.2 free 12.7 hung 0 at 27s
 OAI/NumberTheory/Beal/Cone/PriceModel.lean memory 2.2 free 12.7 hung 0 at 147s
 HIT 7 -> 2 31ms AbsoluteValue.PlanePrice.priceScale :: simp ;     tauto <= simpa [IsNonarchimedean.powAbs] using hi i
+OAI/NumberTheory/Beal/Cone/PriceModel.lean memory 2.3 free 12.7 hung 0 at 267s
