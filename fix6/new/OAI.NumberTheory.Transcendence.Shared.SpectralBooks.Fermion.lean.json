@@ -1,1 +1,1 @@
-{"rel": "OAI/NumberTheory/Transcendence/Shared/SpectralBooks/Fermion.lean", "ok": true, "old": 6711, "new": 6645, "hist": [[6610, 3, 0, 61], [6610, 3, 0, 45], [6614, 2, 0, 48], [6645, 0, 0, 36]], "mode": [[51, 2], [93, 2]], "nohoist": [], "keepsec": [0, 1], "frozen": [2]}
+{"rel": "OAI/NumberTheory/Transcendence/Shared/SpectralBooks/Fermion.lean", "ok": true, "old": 6711, "new": 6605, "hist": [[6604, 1, 0, 68], [6604, 1, 0, 62], [6605, 0, 0, 44]], "mode": [[93, 2]], "nohoist": [], "keepsec": [], "frozen": []}

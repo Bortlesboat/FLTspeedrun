@@ -39,3 +39,11 @@ OAI/NumberTheory/Transcendence/Shared/SpectralBooks/Fermion.lean round 1 tokens 
      93 L1 theorem _root_.SpectralBooks.Fermion.creation_mul_ :: <K i.creation «k» * j.creation «k» + j.crea> Unknown identifier `i.creation`
 OAI/NumberTheory/Beal/SectorTap/Tile.lean round 1 tokens 3987 -> 3934 (53) errors 0 changed 0 bad 0 lines 0 37s {'ok': 17, 'kept': 2, 'sections dropped': 2, 'types dropped': 1, 'merged': 7, 'from headers': 12, 'shared names': 1, 'lines joined': 3}
 OAI/NumberTheory/Beal/SectorTap/Tile.lean OK saved 53 of 3987 after 2 rounds 88s
+OAI/M74.lean round 4 tokens 2793 -> 2764 (29) errors 0 changed 0 bad 0 lines 0 42s {'ok': 6, 'merged': 4}
+OAI/M74.lean OK saved 29 of 2793 after 5 rounds 88s
+OAI/M203.lean round 0 tokens 6121 -> 6065 (56) errors 0 changed 0 bad 0 lines 0 57s {'kept': 7, 'ok': 39, 'sections dropped': 2, 'types dropped': 1, 'merged': 12, 'from headers': 8, 'shared names': 1, 'lines joined': 4}
+OAI/M203.lean OK saved 56 of 6121 after 1 rounds 57s
+OAI/NumberTheory/Transcendence/Shared/SpectralBooks/Fermion.lean round 2 tokens 6711 -> 6605 (106) errors 0 changed 0 bad 0 lines 0 44s {'ok': 92, 'kept': 6, 'sections dropped': 1, 'types dropped': 1, 'merged': 6, 'from headers': 85, 'new variables': 5, 'lines joined': 7}
+OAI/NumberTheory/Transcendence/Shared/SpectralBooks/Fermion.lean OK saved 106 of 6711 after 3 rounds 176s
+               total        used        free      shared  buff/cache   available
+Mem:              15           0           7           0           7          14
