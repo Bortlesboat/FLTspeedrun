@@ -14,3 +14,4 @@ lemmas in sight 392 switchable 392 commands 5 56s []
 OAI/NumberTheory/Beal/SpectralBound/Inequality.lean SD done 5 of 5 needs 13 with a stand-in 1 {'tests': 201} 1861s
 OAI/NumberTheory/Beal/Segre/Thermal.lean loaded 37 s 26 commands, errors 0
 lemmas in sight 328 switchable 328 commands 4 38s []
+OAI/NumberTheory/Beal/Segre/Thermal.lean SD done 4 of 4 needs 6 with a stand-in 0 {'tests': 104} 1536s
