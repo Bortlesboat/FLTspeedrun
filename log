@@ -76,3 +76,4 @@ OAI/NumberTheory/Beal/Profile/ProductBinary.lean 30/70 commands 4117 -> 4070 (47
 OAI/NumberTheory/Beal/Profile/ProductBinary.lean 40/70 commands 4447 -> 4400 (47) 185s {'pattern let': 75, 'this': 1, 'unused have': 3, 'fold typed': 1, 'fold plain': 2, 'pattern intro': 22}
 OAI/NumberTheory/Beal/Profile/ProductBinary.lean 50/70 commands 4700 -> 4653 (47) 186s {'pattern let': 75, 'this': 1, 'unused have': 3, 'fold typed': 1, 'fold plain': 2, 'pattern intro': 22}
 OAI/NumberTheory/Beal/Profile/ProductBinary.lean 60/70 commands 4826 -> 4779 (47) 187s {'pattern let': 75, 'this': 1, 'unused have': 3, 'fold typed': 1, 'fold plain': 2, 'pattern intro': 22}
+OAI/NumberTheory/Beal/Profile/ProductBinary.lean memory 2.3 free 12.4 hung 0 at 283s
