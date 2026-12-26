@@ -44,3 +44,8 @@ OAI/M278.lean searched 133 of 133 commands: 13121 -> 13017 (104) in 273s gain {'
 OAI/M278.lean merge 0 tokens 13755 -> 13651 (104) errors 2 changed 0 bad 1 other 0 29s
      1147 expected '*' or checkColGt
      1012 unsolved goals K₂ : Type inst✝ : NFld K₂ s : Spectral.Input K₂ C : WindowPrice.TestPrice K₂ sel : s.Selection «C» pol : s.Polar «C» tap : s.Taper fun {«X»} [Finite «X»] [Nonempty «X»] {e} => «C».cost 
+OAI/M278.lean merge 1 tokens 13755 -> 13652 (103) errors 2 changed 0 bad 1 other 0 29s
+     1147 expected '*' or checkColGt
+     1012 unsolved goals K₂ : Type inst✝ : NFld K₂ s : Spectral.Input K₂ C : WindowPrice.TestPrice K₂ sel : s.Selection «C» pol : s.Polar «C» tap : s.Taper fun {«X»} [Finite «X»] [Nonempty «X»] {e} => «C».cost 
+OAI/M278.lean merge 2 tokens 13755 -> 13671 (84) errors 0 changed 0 bad 0 other 0 32s
+OAI/M278.lean GD OK saved 84 of 13755 in 364s
