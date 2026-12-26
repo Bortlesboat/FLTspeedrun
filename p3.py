@@ -136,6 +136,10 @@ class Plan3(p2.Plan):
             r = self.ok[i]; last = {c.split('.')[-1].strip('«»') for c in self.bycmd[i].info.get('consts', [])[:1]}
             self.rec[i] = r['kw'] != 'theorem' and any(tk[3].split('.')[-1].strip('«»') in last for tk in golf.ltoks(self.bycmd[i].text[r['endb']:]))
         self.same0 = {i: {self.slotof[v.uid] for v in self.bycmd[i].vars if v.uid in self.slotof} for i in self.opts.get('same', ())}
+        self.loose0 = {}
+        for i in list(self.items) + list(self.keptD):
+            x = self.bycmd[i]; r = self.p1.get(i) or {}
+            if r.get('kw') != 'theorem' and any(z[3] == 'by' or z[3].startswith('By.') for z in golf.ltoks(x.text)): self.loose0[i] = {self.slotof[v.uid] for v in x.vars if v.uid in self.slotof}
         self.kinduse = {}                               # (slot, command) -> kind needed there
         for i, it in self.items.items():
             for q, sl in self.use[i].items(): self.kinduse[(sl, i)] = it[q].kind
@@ -292,9 +296,16 @@ class Plan3(p2.Plan):
 
     def quiet(self, i):
         """nothing is in scope at command i that was not there before (only where this was asked for)"""
+        if self.loose(i): return False
         if i not in self.same0: return True
         old = {self.find(e) for e in self.same0[i]}
         return not any(s.alive and s.id not in old and self.vis(s, i) for s in self.S)
+
+    def loose(self, i):
+        """a definition with a tactic block sees an untyped variable that it did not see before: a tactic may give it a type and use it"""
+        if i not in self.loose0: return False
+        old = {self.find(e) for e in self.loose0[i]}
+        return any(s.alive and s.kind != 3 and not s.ty and s.id not in old and self.vis(s, i) for s in self.S)
 
     def fixes(self, y, i):
         """is there a variable in scope at command i whose type tells the type of the untyped slot y?"""
@@ -496,6 +507,15 @@ class Plan3(p2.Plan):
             if self.bad(rng): self.kept_secs.append(s); self.refresh()
             else: self.log['sections dropped'] += 1
 
+    def reach(self, fam):
+        """the declarations that a move of these slots can change, besides their users"""
+        out = {i for i in list(self.loose0) + list(self.same0) if any(self.vis(self.S[x], i) for x in fam)}
+        for x in fam:
+            if self.S[x].kind == 3:                     # an instance reaches every declaration that uses what it depends on
+                ds = [set(self.S[d].users) for d in self.idep.get(x, ())]
+                out |= {(i if i >= 0 else -i - 1) for i in (set.intersection(*ds) if ds else self.everyone())}
+        return out
+
     def try_merge(self, a, b):
         """b becomes a (a is declared first)"""
         A, B = self.S[a], self.S[b]
@@ -518,9 +538,7 @@ class Plan3(p2.Plan):
         self.parent[b] = a; B.alive = False; A.users = ua | ub
         A.fixed = A.fixed or B.fixed
         who = {(i if i >= 0 else -i - 1) for i in A.users}
-        self.anch(); self.refresh(); self.remap_kinds(who)
-        if A.kind == 3:
-            pass
+        self.anch(); self.refresh(); self.remap_kinds(who); who |= self.reach([A.id])
         ok = not self.bad(who)
         if ok and A.kind != 3:
             # instances that belong to both are now the same or both come in: merge equal ones
@@ -601,7 +619,7 @@ class Plan3(p2.Plan):
             if not self.take_type(X, Y): self.restore(z); self.cur = cur; return False
             self.parent[y] = x; Y.alive = False; X.users = X.users | Y.users; X.fixed = X.fixed or Y.fixed; X.names += Y.names
         who = {(i if i >= 0 else -i - 1) for i in A.users}
-        self.anch(); self.refresh(); self.remap_kinds(who)
+        self.anch(); self.refresh(); self.remap_kinds(who); who |= self.reach(fam)
         if not self.bad(who):
             c = self.total()
             if c < cur: self.cur = c; return True
@@ -750,7 +768,10 @@ class Plan3(p2.Plan):
 
     def free_types(self):
         for s in self.S:
-            if s.alive and s.kind != 3 and s.ty and not s.forced and not self.typed(s) and not self.untypable(s): s.ty0 = s.ty; s.ty = []; self.log['types dropped'] += 1
+            if s.alive and s.kind != 3 and s.ty and not s.forced and not self.typed(s) and not self.untypable(s):
+                old = s.ty, s.ty0; s.ty0 = s.ty; s.ty = []; self.anch()
+                if self.bad({(i if i >= 0 else -i - 1) for i in s.users} | self.reach([s.id])): s.ty, s.ty0 = old; self.anch(); continue
+                self.log['types dropped'] += 1
         self.anch(); self.refresh()
 
     def unused(self):
@@ -831,6 +852,7 @@ class Plan3(p2.Plan):
         if not getattr(self, 'steps', True): self.secs = 0; self.trace = trace; return 0
         def step(nm, f):
             f(); self.cur = self.total(); trace.append((nm, self.cur))
+            if verbose: print(nm, self.cur, 'bad', [i for i in self.everyone() if self.bad([i])])
         step('unused', self.unused); step('sections', self.drop_sections); step('types', self.free_types)
         step('merge', self.merge_all); step('promote', self.promote)
         for _ in range(3):
@@ -838,6 +860,8 @@ class Plan3(p2.Plan):
             self.cur = self.total(); self.promote()
         self.cur = self.total(); trace.append(('create', self.cur))
         step('merge2', self.merge_all); step('types2', self.free_types); step('unused2', self.unused); step('pool', self.pool); step('points', self.points)
+        self.badend = [i for i in self.everyone() if self.bad([i])]
+        if self.badend: self.log['bad at end'] = len(self.badend)
         self.trace = trace; self.secs = time.time() - t0
         return start - self.cur
 

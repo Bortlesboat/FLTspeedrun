@@ -1,3 +1,4 @@
 pkill -9 -x lean; pkill -9 -f "python3 -u"; sleep 1
-export NP=4; python3 -u allp3.py; mkdir -p $OUT/out3; cp out3/* $OUT/out3/; python3 -u allstart.py | tail -60
-# 1798288201 k
+export PATH=$HOME/.elan/bin:$PATH; export GOLF_LOGS=$OUT/logs; mkdir -p $GOLF_LOGS $OUT/fix6; echo 'work/' > $OUT/fix6/.gitignore
+xargs -P 4 -n 1 timeout 5000 python3 -u fix3.py $OUT/fix6 < r6a.txt; free -g | head -2
+# 1798288424 a
