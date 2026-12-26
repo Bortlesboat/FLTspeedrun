@@ -58,3 +58,4 @@ OAI/M274.lean: loaded in 34s, 21 commands, errors 0
 OAI/M274.lean 10/15 commands 260 -> 260 (0) 34s {}
 OAI/M274.lean memory 2.2 free 12.9 hung 0 at 38s
 OAI/M274.lean memory 2.3 free 12.8 hung 0 at 158s
+OAI/M274.lean memory 2.3 free 12.7 hung 0 at 278s
