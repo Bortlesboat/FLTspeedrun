@@ -1,0 +1,5 @@
+pkill: killing pid 1061 failed: Operation not permitted
+pkill: killing pid 1385 failed: Operation not permitted
+kept a copy 0 s
+files changed  12 files changed, 1059 insertions(+), 1475 deletions(-) tokens 572162 -> 567303 4859
+15s ✔ [8924/8983] Built FLT.Terms (11s)
