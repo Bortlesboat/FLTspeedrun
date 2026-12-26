@@ -1,50 +1,5 @@
-Play.lean:87:87: error: could not synthesize default value for parameter 'h' using tactics
-Play.lean:87:87: error: unsolved goals
-case left.hy.hy.hx.h
-g : Rate
-x y : ℝ
-a b : ℤ
-h EE : ℝ
-c : ℕ
-t : ℝ
-h1 : h ≤ g.r 12000
-hc : c ≤ g.n 1
-hE : g.r 10000000000 ≤ EE
-ht : t ≤ g.r 1
-⊢ 0 ≤ 3 / EE
 
-case left.hy.h
-g : Rate
-x y : ℝ
-a b : ℤ
-h EE : ℝ
-c : ℕ
-t : ℝ
-h1 : h ≤ g.r 12000
-hc : c ≤ g.n 1
-hE : g.r 10000000000 ≤ EE
-ht : t ≤ g.r 1
-⊢ 0 ≤ 2 * (3 / EE) * max 0 (g.r 510000 + (t / 2 + t + t))
-
-case left.h
-g : Rate
-x y : ℝ
-a b : ℤ
-h EE : ℝ
-c : ℕ
-t : ℝ
-h1 : h ≤ g.r 12000
-hc : c ≤ g.n 1
-hE : g.r 10000000000 ≤ EE
-ht : t ≤ g.r 1
-⊢ 0 ≤ ↑c * (2 * (3 / EE) * max 0 (g.r 510000 + (t / 2 + t + t)))
-Play.lean:99:13: warning: Variable name `y` is not explicitly referenced.
-
-Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
-  [apply] _y
-
-Note: This linter can be disabled with `set_option linter.unusedVariables false`
-
-real	0m7.060s
-user	0m7.498s
-sys	0m0.894s
+real	0m3.210s
+user	0m2.622s
+sys	0m0.838s
+== OAI.M264.lean
