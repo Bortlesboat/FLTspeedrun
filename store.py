@@ -44,7 +44,8 @@ def marks(old, new):
 
 
 def put(src, out, kinds):
-    import cut, comp
+    import cut, comp, kinds as KD
+    rej = 0
     S = {}; X = set(json.load(open('excl.json'))) if os.path.exists('excl.json') else set()
     for k in kinds:
         for h, x in load(k).items():
@@ -56,8 +57,11 @@ def put(src, out, kinds):
             c = t[x:y]; b = len(c.rstrip())
             for _ in range(6):                          # a result can have a result of its own
                 h = key(c)
+                if h not in S: h = key(marks(t[x:y], c))
                 if h not in S: break
-                c = min(S[h], key=lambda z: z['to'])['new']; ch = True; n += 1
+                z = min(S[h], key=lambda z: z['to'])['new']
+                if KD.binders(c)[0] not in ('theorem', 'lemma', None) and KD.differs(c, z): rej += 1; break          # a definition with other brackets or arguments
+                c = z; ch = True; n += 1
             if c != t[x:y] and c: c = marks(t[x:y], c)
             parts.append(t[e:x]); parts.append(c if c != t[x:y] and c else t[x:y]); 
             if parts[-1] is not t[x:y] and t[x + b:y].strip() == '' and not parts[-1].endswith(t[x + b:y]): parts[-1] = parts[-1].rstrip() + t[x + b:y]
@@ -66,7 +70,7 @@ def put(src, out, kinds):
         if ch: u = comp.wrap(u)
         tot[0] += a; tot[1] += golf.count(u)
         if ch or has: open(out + '/' + f.replace('/', '.'), 'w', encoding='utf-8', newline='\n').write(u)
-    print('commands replaced', n, 'tokens', tot[0], '->', tot[1], tot[0] - tot[1])
+    print('commands replaced', n, 'refused', rej, 'tokens', tot[0], '->', tot[1], tot[0] - tot[1])
 
 
 if __name__ == '__main__':

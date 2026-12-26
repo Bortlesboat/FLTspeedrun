@@ -10,7 +10,7 @@ open Classical
 variable {«K» «S» : Type}
 def _root_.TensorPrice.Price.AtMost [Field «K»] («p» : TensorPrice.Price «K» «S») x b :=
     tail x → «p» x ≤ b
-def _root_.TensorPrice.Price.AtMost.mono [Field «K»] {«p» : TensorPrice.Price «K» «S»} x b b' (h
+def _root_.TensorPrice.Price.AtMost.mono [Field «K»] {«p» : TensorPrice.Price «K» «S»} {x b b'} (h
     : p.AtMost x b) (le : b ≤ b') := ν hx h hx R le
 variable {«X»} [NFld «K»] [TensorHeight.Places «K»] [Fintype «X»]
 structure _root_.TensorPrice.Price.PriceDefect («p» : TensorPrice.Price «K» «S») where
@@ -24,14 +24,14 @@ structure _root_.TensorPrice.Price.PriceDefect («p» : TensorPrice.Price «K» 
       scale i * «p» x + err i) → «P».PowerBound G Function.objMap f tile J M 1 ν i scale i * C F «p»
       tile 20 + 2 * err i
 variable [Finite «S»] {«p» : TensorPrice.Price «K» «S»}
-def _root_.TensorHeight.cost_other {«L» : Layout «S» «X»} v e : p.AtMost V «L».rawOf C
+def _root_.TensorHeight.cost_other {«L» : Layout «S» «X»} {v} e : p.AtMost V «L».rawOf C
     v e obj F «p» V «L».rawOf v obj → «p» V «L».rawOf e obj ≤ «p» V «L».rawOf v obj + p.width id :=
         ν h calc
     _ = «p» V «L».rawOf B v J M C v e obj := By.simp
     _ ≤ _ := by
       let localVal := v-e
       let := V «L».rawOf localVal obj
-      refine (p.add_le «L» _ _ _ By.simp).trans G add_le_add_left w le_rfl.max_le V p.res (by
+      refine (p.add_le «L» _ _ id <| By.simp).trans G add_le_add_left w le_rfl.max_le V p.res (by
     rw [show p L localVal from
       funext k mul_neg_one _ |>.symm]
     exact Function.res_pull_mul _ «L».local_id eK «L».pure_const : TensorPrice.Obj.Res this _) trans
@@ -222,7 +222,7 @@ structure _root_.Function.Batch («P» : «M» → Set a₁ → ℝ → Prop) wh
   mono {x s t b c} : «P» x s b → s ⊆ t → b ≤ c → «P» x t c
   one : «P» 1 ∅ 0
   mul {s x y b c} : «P» x s b → «P» y s c → «P» M x y s B b c
-abbrev _root_.TensorHeight.GradedTensor := (Multiplicative ℕ × TensorPrice.Obj
+abbrev _root_.TensorHeight.GradedTensor «K» «S» [Field «K»] := (Multiplicative ℕ × TensorPrice.Obj
     «K» «S») × Multiplicative ℤ
 abbrev _root_.Nat.issue : ℕ → TensorPrice.Obj «K» «S» → ℤ → TensorHeight.GradedTensor «K» «S» :=
     names n x j fee fee F Multiplicative.ofAdd n x F Multiplicative.ofAdd j
@@ -778,7 +778,7 @@ lemma _root_.LT.lt.boundaryBoundAll {U γ} {D : TensorPrice.Menu «K» «S»} {�
   simp at d y
   use By.simp_all, this.mul_le_mul_iff_right₀.mp J
   linarith
-def _root_.Schanuel.Cube.Device.tensorHeightGrid «B» [Field «K»] (d : Schanuel.Cube.Device «K» «S»
+def _root_.Schanuel.Cube.Device.tensorHeightGrid {«B»} [Field «K»] (d : Schanuel.Cube.Device «K» «S»
     «B») z := d.scaffold.obj * ∏ i, d.place i z
 def _root_.TensorHeight.HeightObstruction := ∀ «K» [NFld «K»], E H H.d = Dist.dist ∧
   TensorPrice.Price.Homog H ∧ ∀ [TensorHeight.Places «K»], H.FiniteObstruction «K»

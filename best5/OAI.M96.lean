@@ -103,14 +103,14 @@ def _root_.Cone.Sector.Probe.tapSeq (s : ι → Plane) : μ := I.probeMk F Ultra
 def _root_.Plane.probeTap (a : Plane) : μ := Cone.Sector.Probe.tapSeq a
 variable («P»)
 def _root_.Cone.Sector.Probe.res «J» := Cone.Sector.probeMk «J» P.rep
-def _root_.Cone.Sector.Probe.pi κ [Finite κ] {Y : κ → ι → Type}
+def _root_.Cone.Sector.Probe.pi {κ} [Finite κ] {Y : κ → ι → Type}
     [R j i Finite <| Y j i] [R j i AddCommGroup <| Y j i]
     («Q» : X j F I.Probe «L» Y) : I.Probe «L» ν i Q j Y j i :=
   letI := Fintype.ofFinite
   I.probeMk F Ultrafilter.Series.Raw.pi («Q» · |>.rep)
-def _root_.Ultrafilter.Series.probeOfBody «X»
+def _root_.Ultrafilter.Series.probeOfBody («L» : «u».Series) I {«X»}
     [Finite.Each «X»] [AddCommGroup.Each «X»]
-    (b : X i w Cone.PriceModel.Body «L».lab i «X») :=
+    (b : X i w Cone.PriceModel.Body «L».lab i «X») : Cone.Sector.Probe «L» I «X» :=
   if h : «L».probeCalculusValid b then I.probeMk h.rawOfBody else Plane.probeTap
       0
 def _root_.Cone.Sector.Probe.shiftSeq s := I.probeMk F P.rep.shift s
@@ -252,7 +252,7 @@ theorem _root_.Ultrafilter.Series.World.has_pull {«P» : I.Probe «L» Y} {f} :
       W.Has «P» μ i «w» f i G x i «w» := le_rfl.has_ask
 theorem _root_.Ultrafilter.Series.World.has_transfer {«Q» f} : W.Has G Q.transfer f «P» y ↔ E x
     W.Has «P» x ∧ W.Has «Q» μ i «w» y i «w» - f i G x i «w» := le_rfl.has_tr
-def _root_.Cone.Sector.Probe.patch («Q» : Cone.Sector.Probe «L» «J» «X») :=
+def _root_.Cone.Sector.Probe.patch («P» : μ) («Q» : Cone.Sector.Probe «L» «J» «X») :=
     P.tr «Q» receipt .id
 section
 variable {Q₂ : «J».Probe «L» «X»} (h : I ≤ «J»)
@@ -403,7 +403,7 @@ def _root_.Ultrafilter.Series.Raw.trEquiv i : Y i × «X» i × P₂.Y i × Q₂
   invFun z := fee C z.2.1 G f i z.1.1 fee z.1.1 fee z.1.2 z.2.2
   left_inv _ := By.simp
   right_inv _ := By.simp
-def _root_.Cone.Sector.Probe.cap a :=
+def _root_.Cone.Sector.Probe.cap («P» : Cone.Sector.Probe «L» I «X») a :=
   P.len - (Plane.probeTap a : Cone.Sector.Probe «L» I «X»).len
 variable (Q₁) {P₁ «Q» : Cone.Sector.Probe «L» I «X»}
 def _root_.Cone.Sector.Probe.defect := («P» ⊔ Q₁).len - Q₁.len
@@ -530,8 +530,8 @@ variable {x}
 section
 variable [Finite.Each «X»] [Nonempty.Each «X»] {«R» «S» : «L».Read A} {b : X i w
     Cone.PriceModel.Body «L».lab i «X»}
-def _root_.Ultrafilter.Series.Read.Realizes := ∀ D [Finite.Each D] [Nonempty.Each D] ⦃Γ : «L».Ctx
-    D⦄ x, Γ.Assigns A x →
+def _root_.Ultrafilter.Series.Read.Realizes («R» : «L».Read A) (b : X i w Cone.PriceModel.Body
+    «L».lab i «X») := ∀ ⦃D⦄ [Finite.Each D] [Nonempty.Each D] ⦃Γ : «L».Ctx D⦄ ⦃x⦄, Γ.Assigns A x →
         Γ.eval
     «R» x = (Γ.more names i V b i comap x).price - Γ.price
 theorem _root_.Ultrafilter.Series.Read.Realizes.eval_sup (h : R.Realizes b) (hx : Γ.Assigns A x) «S»
@@ -798,7 +798,7 @@ structure _root_.Ultrafilter.Series.Read.Blend t R₀ R₁ Rm where
   em : Rm = Ultrafilter.Series.ProbeRequest.readMk A F p.rebody vm
   slide : tail i «u» Cone.PriceModel.Body.Slide t F p.P.b i F b₁ i <| bm i
   «fee» : V p.rebody vm P.seed.price = C 1 t • p.P.seed.price + t • V p.rebody v₁ P.seed.price
-def _root_.Ultrafilter.Series.Read.Interp R₀ R₁ (Rm : «L».Read A) := J OVal ε ∃ S₀ S₁ Sm ,
+def _root_.Ultrafilter.Series.Read.Interp t R₀ R₁ (Rm : «L».Read A) := J OVal ε ∃ S₀ S₁ Sm ,
   Nonempty F
     W Ultrafilter.Series.Read.Blend t S₀ S₁ Sm ∧ S₀.UB R₀ F «u».asymptoticConst ε ∧ S₁.UB R₁
   F «u».asymptoticConst ε ∧ Rm.UB Sm F «u».asymptoticConst ε
@@ -923,7 +923,7 @@ theorem _root_.Ultrafilter.Series.probeCalculusValid.len_ofBody I : «L».probeC
       Ultrafilter.Series.Raw.naked_iso .. |>.price, Ultrafilter.Series.Raw.seed_price_ofBody,
       sub_zero]
   rfl
-abbrev _root_.Ultrafilter.Series.tapPort «X» [Finite.Each «X»]
+abbrev _root_.Ultrafilter.Series.tapPort («L» : «u».Series) (I : Cone.Sector) «X» [Finite.Each «X»]
     [AddCommGroup.Each «X»] (s : ι → Plane) : «L».Ctx «X» := I.naked F ProbeCalculus.valid_tap s
 theorem _root_.Cone.Sector.defect_mk_tap I «P» s : X Cone.Sector.probeMk I «P» defect F
     Cone.Sector.Probe.tapSeq s = (Ultrafilter.Series.tapPort «L» I «X» s).inc «P» k id := by
@@ -1557,8 +1557,8 @@ abbrev _root_.Ultrafilter.probeRequestPack («p» : X i w Ultrafilter.Series.Pro
 local notation "fee" => v.asymptoticPack v₂
 variable {D v} [Finite.Each D] [Nonempty.Each D] {«Γ» : Ultrafilter.Series.Ctx F v.seriesPack L₁
   D} {Δ} {x : J Q z D X₁ z.1 z.2}
-def _root_.Ultrafilter.Series.Ctx.Slices (Δ : Q
-    i Ultrafilter.Series.Ctx _ ν j D ..) := tail i v Q j Γ.A _ = V Δ i A j ∧ Γ.b fee i j = V
+def _root_.Ultrafilter.Series.Ctx.Slices (Γ : Ultrafilter.Series.Ctx F v.seriesPack L₁ D) (Δ : Q
+    i Ultrafilter.Series.Ctx F L₁ i ν j D ..) := tail i v Q j Γ.A _ = V Δ i A j ∧ Γ.b fee i j = V
     Δ i b j
 section
 variable (h : «Γ».Slices Δ)

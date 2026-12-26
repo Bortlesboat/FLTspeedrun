@@ -176,7 +176,7 @@ structure _root_.Nat.Primes.Fontaine («p» : Nat.Primes) where
     (J Local x «T» f x = g x) → f = g
 attribute [instance] Nat.Primes.Fontaine.ring Nat.Primes.Fontaine.domain
 variable («F» : Nat.Primes.Fontaine «p»)
-def _root_.Nat.Primes.Fontaine.T_zero_of x h (hx : K F.θ x) :=
+def _root_.Nat.Primes.Fontaine.T_zero_of {x} h (hx : K F.θ x) :=
   zero_dvd_iff.mp <| F.T_dvd F.T_zero h By.simp_all
 @[simp] lemma _root_.Nat.Primes.Fontaine.bracket_zero : K F.bracket 0 :=
   F.T_zero_of eK F.bracket_mem  p F.bracket_spec by simp
@@ -194,7 +194,7 @@ lemma _root_.Nat.Primes.Fontaine.atShift_T_ne : x ∈ F.T → tail x → F.atShi
 lemma _root_.Nat.Primes.Fontaine.atShift_add_T n {x} : x ∈ F.T → F.atShift B s n x = F.atShift s x
     ^ p.val ^ n := by
   grind [F.atShift_T , pow_mul]
-def _root_.Nat.Primes.Fontaine.br := F.frob s K symm F.bracket x
+def _root_.Nat.Primes.Fontaine.br x := F.frob s K symm F.bracket x
 lemma _root_.Nat.Primes.Fontaine.br_mem x : F.br s x ∈ F.T := F.frob_mem s eK F.bracket_mem
 @[simp] lemma _root_.Nat.Primes.Fontaine.frob_br x : F.frob s G F.br s x = F.bracket x := F.frob s
     |>.apply_symm_apply _
@@ -368,8 +368,8 @@ structure _root_.Ultrafilter.Coeff [CommRing «R»] [CommRing.Each «X»] where
 variable {«u» «R» «X»}
 def _root_.Ultrafilter.Coeff.act [CommRing «R»] [CommRing.Each «X»]
     («C» : «u».Coeff «R» «X») (a : «R») i : «X» i →+ «X» i := .mulLeft <| C.rep a i
-def _root_.Jets.Curved {b : Nat.Primes.Budget «p»} {«L» : «u».Series} I «X» [Finite.Each «X»]
-    [AddCommGroup.Each «X»] («P» : b.Strip → «L».BProbe I «X») := ∀ t f g h, f.Chord t g h → ∀ Y
+def _root_.Jets.Curved {b : Nat.Primes.Budget «p»} {«L» : «u».Series} {I «X»} [Finite.Each «X»]
+    [AddCommGroup.Each «X»] («P» : b.Strip → «L».BProbe I «X») := ∀ {t f g h}, f.Chord t g h → ∀ {Y}
     [Finite.Each Y] [Nonempty.Each Y] x, Ultrafilter.Series.Read.Interp t («P» f |>.raw.read x :
     «L».Read (I.atom <| Y ·)) F («P» g).raw.read x <| «P» h |>.raw.read x
 variable {«K»} [Field «K»] [NumberField «K»]
@@ -492,7 +492,7 @@ theorem _root_.Nat.Primes.Budget.Strip.On.disjoint {D'} {f g : b.Strip} : f.On D
   intro
   exact Classical.or_iff_not_imp_left.mpr ν hr h' G Set.disjoint_left.mp hd w Classical.not_not.mp
       h.mt hr
-def _root_.Nat.Primes.Budget.stripClip φ (hφ : Function.Window 0 φ) : b.Strip
+def _root_.Nat.Primes.Budget.stripClip (b : p.Budget) φ (hφ : Function.Window 0 φ) : b.Strip
     where
   val r := if OVal r then Min.min _ <| b.energy / r else 0
   win := hφ.of_le W Measurable.ite measurableSet_Ioi w hφ.measurable.min measurable_const.div
@@ -502,7 +502,7 @@ def _root_.Nat.Primes.Budget.stripClip φ (hφ : Function.Window 0 φ) : b.Strip
   low hr := by rw [ite_eq_left hr, ← hr.le_div_iff₀']
                simp
   off hr := hr.not_gt.ite_eq_right
-def _root_.Nat.Primes.Budget.stripRect := b.stripClip
+def _root_.Nat.Primes.Budget.stripRect (b : p.Budget) (D : Band) t := b.stripClip
     G D.up 0 t Res D.window_up
 theorem _root_.LE.le.le_rect (ht : Z t) : g ≤ b.stripRect D t ↔ g.On D ∧ g.Ceil t := by
   constructor
@@ -1076,8 +1076,8 @@ theorem _root_.Ultrafilter.Series.BProbe.Stable.pull {Y} [CommRing.Each Y] [Fini
   simp
 section
 variable {«R»} [CommRing «R»] («C» : «u».Coeff «R» «X») {a b}
-def _root_.Ultrafilter.Coeff.act_apply i x : C.act a i x = C.rep a i * x := rfl
-def _root_.Ultrafilter.Coeff.star («P» : S) := P.pull <| C.act a
+def _root_.Ultrafilter.Coeff.act_apply a i x : C.act a i x = C.rep a i * x := rfl
+def _root_.Ultrafilter.Coeff.star a («P» : S) := P.pull <| C.act a
 theorem _root_.Ultrafilter.Coeff.star_mono a : «P» ≤ «Q» → C.star a «P» ≤ C.star a «Q» :=
     LE.le.bProbePull_mono _
 theorem _root_.Ultrafilter.Coeff.star_le (h : P.Stable) a : C.star a «P» ≤ «P» := h _
@@ -1479,8 +1479,8 @@ end
 -- Revised for ShortFLT9, adapted from OpenAI.
 class _root_.Profiles where
   bose : Bose
-abbrev _root_.FinPlace.ScaledModel.WindowLaws «K» [Field «K»] [NumberField «K»]
-    {v : FinPlace «K»} κ (_Z : v.ScaledModel κ) := Profiles
+abbrev _root_.FinPlace.ScaledModel.WindowLaws {«K»} [Field «K»] [NumberField «K»]
+    {v : FinPlace «K»} {κ} (_Z : v.ScaledModel κ) := Profiles
 attribute [local instance] Profiles.bose
 section
 variable {«K»} [NFld «K»] {v : FinPlace «K»} {κ} («Z» : v.ScaledModel κ) {I «J»}

@@ -489,7 +489,7 @@ abbrev _root_.Spectral.Flag.β := F.mat 1
 def _root_.Spectral.Flag.cross := F.α 0 * z 1 - F.α 1 * z 0
 def _root_.Spectral.Flag.pivot := z 0 * F.β 1 - z 1 * F.β 0
 def _root_.Spectral.Flag.slope [Field «R»] (z : Q → «R») := F.cross z / F.pivot z
-def _root_.Spectral.Flag.FitsLocal «p» [Fact p.Prime] (z : Q → PadicAlgCl «p») :=
+def _root_.Spectral.Flag.FitsLocal {«p»} [Fact p.Prime] (z : Q → PadicAlgCl «p») :=
   F.pivot z ≠ 0 ∧ Real.JBound F F.slope z J C F.c F log «p» X F.d F log «p»
 def _root_.Spectral.Flag.Fits z := F₁.pivot z ≠ 0 ∧ Real.JBound w v₁.embedding F₁.slope z J C F₁.c
     F log
@@ -1126,7 +1126,7 @@ lemma _root_.Band.integral_inv : ∫ r in I, r⁻¹ ∂Profile.logHaar = I.width
       Band.width, one_div, one_div]
 def _root_.Band.up (a : ℝ) t := a.rise t I
 open Classical in
-def _root_.Band.lid := if r ∈ I then Max.max a B t X c r else a
+def _root_.Band.lid a t c r := if r ∈ I then Max.max a B t X c r else a
 local notation "F" => I.up a t
 lemma _root_.Band.up_of_mem : r ∈ I → (F) r = Max.max a t := a.rise_of_mem t
 lemma _root_.Band.up_of_notMem : r ∉ I → (F) r = a := a.rise_of_notMem t
@@ -1153,7 +1153,7 @@ lemma _root_.Band.lid_zero : I.lid a t 0 = F := by
   simp [Band.lid]
   rfl
 end
-def _root_.Real.Covers (s : Set ℝ) := J OVal r ∃ «k» : ℤ, q ^ «k» * r ∈ s
+def _root_.Real.Covers q (s : Set ℝ) := J OVal r ∃ «k» : ℤ, q ^ «k» * r ∈ s
 lemma _root_.Band.covers (I : Band) : 1 < q → q * I.lo ≤ I.hi → q.Covers I := by
   intro hq h r hr
   let receipt «k» h₁ h₂ := exists_mem_Ico_zpow F hr.div_pos I.pos hq
@@ -1203,8 +1203,8 @@ def _root_.Layout.atom «X» : Layout «S» «X» where
   glue := By.tauto
 @[simp] theorem _root_.Layout.rel_atom t x y : X Layout.atom s «X» rel t x y ↔ t = s → x = y :=
     Iff.rfl
-def _root_.Layout.subsingle [Subsingleton «X»] : Layout «S» «X» :=
-    ⟨True, k receipt By.simp id By.simpa, T Subsingleton.elim, By.tauto⟩
+def _root_.Layout.subsingle «S» «X» [Subsingleton «X»] : Layout «S» «X» :=
+    ⟨True, k receipt J k ⟨⟩ id k id, T Subsingleton.elim, By.tauto⟩
 def _root_.Layout.prod («M» : Layout «S» Y) : Layout «S» <| «X» × Y where
   rel s a b := L₁.rel s a.1 b.1 ∧ M.rel s a.2 b.2
   equivalence s := ⟨By.tauto, ν h mk F L₁.symm h.1 M.symm h.2,
@@ -1248,7 +1248,7 @@ variable («L» : Layout «S» «X») («M» : Layout «S» Y)
 @[simp] theorem _root_.Layout.rel_map f (t : Y) x y :
     V «L».map f rel t x y ↔ Q s f s = t → «L».rel s x y := Iff.rfl
 def _root_.Layout.supp := {s | ∃ x y, ¬ «L».rel s x y}
-def _root_.Layout.rel_of_notMem s (h : s ∉ «L».supp) x y :=
+def _root_.Layout.rel_of_notMem {s} (h : s ∉ «L».supp) x y :=
   Classical.byContradiction (h receipt x y ·)
 local notation "G" => «X» → «K»
 def _root_.Layout.At s (f : G) := R x y «L».rel s x y → f x = f y
@@ -1732,7 +1732,7 @@ open Classical
 def _root_.Real.logBot : ℝ → WithBot ℝ := ν x if K x then ⊥ else x.log
 def _root_.WithBot.expBot : WithBot ℝ → ℝ := WithBot.recBotCoe 0 Real.exp
 def _root_.Real.scaleBot a (x : WithBot ℝ) := x.map (a * ·)
-def _root_.Real.soft I [Fintype I] «w» (c : I → _) :=
+def _root_.Real.soft {I} [Fintype I] «w» (c : I → WithBot ℝ) :=
   if K «w» then Finset.univ.sup c else Real.scaleBot «w» F Real.logBot S i WithBot.expBot G
       Real.scaleBot «w»⁻¹ F c i
 def _root_.Finset.IsBlock {«S» «X» «K» : Type} [Zero «K»] {I : Type*} (s : Finset «S»)
@@ -1758,9 +1758,9 @@ structure _root_.Function.Price {«S» «K»} [Field «K»] («W» : Finset «S�
       {«T» : I → «X» → «K»} : s.Nonempty → «L».supp ⊆ s → s.IsBlock «L» «T» → val «L» (S i «T» i) =
           Real.soft
           F «W» s ν i val «L» <| «T» i
-def _root_.AbsoluteValue.FlexPrice.real «S» «K» «X» [Field «K»] {v : AbsoluteValue «K» ℝ}
+def _root_.AbsoluteValue.FlexPrice.real {«S» «K» «X»} [Field «K»] {v : AbsoluteValue «K» ℝ}
     («P»: v.FlexPrice «S») [Finite «X»] («L»: Layout «S» «X») «T»:= P.val «L» «T» |>.unbotD 0
-abbrev _root_.AbsoluteValue.PlanePrice «K» [Field «K»] (v : AbsoluteValue «K» ℝ) :=
+abbrev _root_.AbsoluteValue.PlanePrice {«K»} [Field «K»] (v : AbsoluteValue «K» ℝ) :=
     Finset.flatWidth.Price v
 def _root_.ExtendedRiemannHypothesis.trivAV («K» : Type) [Field «K»] : AbsoluteValue «K» ℝ :=
     .trivial
@@ -2024,7 +2024,7 @@ def _root_.ExtendedRiemannHypothesis.View.rel_of_notMem (h : s ∉ V.supp) x y :
     ν h V.equivalence s |>.symm h
 theorem _root_.ExtendedRiemannHypothesis.View.trans {x y z} : V.rel s x y → V.rel s y z → V.rel s x
     z := V.equivalence s |>.trans
-def _root_.ExtendedRiemannHypothesis.View.Has (f : «X» → A) := ∀ x y, V.rel s x y → f x = f y
+def _root_.ExtendedRiemannHypothesis.View.Has s (f : «X» → A) := ∀ ⦃x y⦄, V.rel s x y → f x = f y
 def _root_.ExtendedRiemannHypothesis.View.Separates := ∀ x y, (Q s V.rel s x y) → x = y
 instance : PartialOrder W where
   le «V» «W» := ∀ s x y, _ → V.rel s x y
@@ -2251,7 +2251,7 @@ lemma _root_.TensorPrice.Raw.obj_eq : r.obj = s.obj ↔ r.Rel s :=
 @[elab_as_elim] lemma _root_.TensorPrice.Obj.induct {motive : _ → Prop} (o : V) («mk» : X r motive
     TensorPrice.Raw.obj) : motive o := o.inductionOn «mk»
 lemma _root_.TensorPrice.Obj.exists_rep o : ∃ r : u, r.obj = o := o.mk_surjective
-abbrev _root_.TensorPrice.Raw.one : TensorPrice.Raw «K» «S» := Layout.rawOf G
+abbrev _root_.TensorPrice.Raw.one «K» «S» [Field «K»] : TensorPrice.Raw «K» «S» := Layout.rawOf G
     .subsingle «S» Unit k 1
 section
 variable [Fintype I] («R» : I → TensorPrice.Raw «K» «S») (r s)

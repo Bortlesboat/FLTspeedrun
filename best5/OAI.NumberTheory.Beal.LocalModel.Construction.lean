@@ -165,7 +165,7 @@ theorem _root_.Nat.Primes.exists_of_price «P» (hp : P.av p.val < 1) (halg : No
         C_dvd_iff_dvd_coeff .. |>.mpr ν i J
     apply ZMod.intCast_zmod_eq_zero_iff_dvd .. |>.mp
     simpa using congrArg (·.coeff i) h : IsAlgebraic F ZMod p.val _).isIntegral
-def _root_.Nat.Primes.LocalModel.withPrice «p» («L» : Nat.Primes.LocalModel «B» «p») «P» (h :
+def _root_.Nat.Primes.LocalModel.withPrice {«p»} («L» : Nat.Primes.LocalModel «B» «p») «P» (h :
     «L».toPriceAt = «P») :=
   { «L» with
     toPriceAt := «P»
@@ -183,16 +183,16 @@ section
 -- Revised for ShortFLT9, adapted from OpenAI.
 open NumberField Topology Classical
 variable (v κ) {«B» : Type} [FieldZero «B»] (emb : «K» →+* «B») (hq)
-def _root_.FinPlace.ofPrices I («u» : Ultrafilter I) («P» : I → Cone.PriceAt «B») (b t : FnR I)
+def _root_.FinPlace.ofPrices {I} («u» : Ultrafilter I) («P» : I → Cone.PriceAt «B») (b t : FnR I)
     (b_pos : Q i OVal b i) (t_pos : Q i OVal t i) (tendsto_b : Filter.Tendsto b «u» Filter.atTop)
         (tendsto_bt : Filter.Tendsto (ν i b i * t i) «u» <| 𝓝 κ) (bt_eq : OVal κ → Q i b i * t i =
             κ) (av_emb : R i x V «P» i av F emb x = v.abv x ^ t i) : FinPlace.ScaledModel v κ := by
   have hp z : V «P» z av v.resPrime.val < 1
   rw [← map_natCast emb, av_emb]
-  exact Real.rpow_lt_one By.positivity v.abv_resPrime_lt_one By.grind
+  exact Real.rpow_lt_one eK v.abv.nonneg v.abv_resPrime_lt_one <| t_pos z
   exact {
     «B», emb, I, «u»
-    lab i := P Nat.Primes.make By.tauto hq _
+    lab i := P Nat.Primes.make F hp i hq _
     b
     t
     b_pos
@@ -210,7 +210,7 @@ def _root_.FinPlace.ofPrices I («u» : Ultrafilter I) («P» : I → Cone.Price
       rw [map_zsmul]
       apply Subring.zsmul_mem
       refine (P Nat.Primes.exists_of_price F hp z hq _).choose_spec.2 _ J J j
-      exact Finset.mem_image.mpr By.tauto
+      exact Finset.mem_image.mpr receipt _ hi rfl
       exact Nat.Primes.LocalModel.mem_O_of_isIntegral _ G IsIntegral.map this.toIntAlgHom eK
           NumberField.RingOfIntegers.isIntegral
   }

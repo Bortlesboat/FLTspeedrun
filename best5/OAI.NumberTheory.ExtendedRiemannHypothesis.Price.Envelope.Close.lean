@@ -94,7 +94,7 @@ structure _root_.Plane.Mask a b c I «p» where
           (S' :=
           «K») «L»
           (ν x if test F h₁ x F «u» x F h₂ x F v x <| g x then 1 else 0) «p»
-abbrev _root_.Plane.capOutput a b I := Finset.sh s I K prod Layout.wire a b I
+abbrev _root_.Plane.capOutput s a b I := Finset.sh s I K prod Layout.wire a b I
 def _root_.Function.Pays I (q : Finset Plane → ℝ) := ∀ s t a b c, s.Step t a b c → ∀ n r,
   Plane.Mask a b c (Fin n → I) r → (q t + Dist.dist a b * bits I) * n ≤ q s * n + r
 set_option maxHeartbeats 400000 in
@@ -575,8 +575,8 @@ lemma _root_.Function.OrbitCone.coeff_le {a b x y} (hh : Q t a * «p» M x t ≤
     x ≤ b * q y := by simpa using h a G Function.const Unit b x y By.simpa
 lemma _root_.Function.OrbitCone.le_mul {b x y} (hh : Q t «p» M x t ≤ b * «p» M y t) :
     q x ≤ b * q y := one_mul q x ▸ h.coeff_le By.simpa
-def _root_.Function.OrbitCone.le x y (hh : Q t «p» M x t ≤ _) := one_mul F q y ▸
-  h.le_mul By.simpa
+def _root_.Function.OrbitCone.le {x y} (hh : Q t «p» M x t ≤ «p» M y t) := one_mul F q y ▸
+  h.le_mul <| By.simpa
 lemma _root_.Function.OrbitCone.bound (hq : q 1 = 1) {x b} (hh : Q t «p» M x t ≤ b * «p» t) : q x ≤
     b := mul_one b ▸ hq ▸ h.le_mul (by simp_all)
 lemma _root_.Function.OrbitCone.nonneg (hp : Q x Z «p» x) x : Z q x := by
@@ -762,11 +762,11 @@ variable [Finite X₁] [Finite «R»] {«L» : Layout «S» X₁} {«M» : Layou
 def _root_.AbsoluteValue.FlexPrice.rate_map (h : Q «T» p.val «M» F e «T» ≤ p.val «L» «T») «T» :=
     e.hull_map_le (k Real.expW_nonneg ..) (k Real.expW_nonneg ..) (k hw.expW_strictMono.monotone eK
     h) «T»
-def _root_.AbsoluteValue.FlexPrice.rate_map_mul a (h : Q «T» p.val «M» F e «T» ≤ a + p.val «L»
+def _root_.AbsoluteValue.FlexPrice.rate_map_mul {a} (h : Q «T» p.val «M» F e «T» ≤ a + p.val «L»
     «T») «T» := e.hull_map_le_mul (k Real.expW_nonneg ..) (k Real.expW_nonneg ..) Res
         Real.expW_nonneg (k
     V hw.expW_strictMono.monotone eK h trans_eq Res ExtendedRiemannHypothesis.Envelope.expW_add) «T»
-def _root_.AbsoluteValue.FlexPrice.rate_pull f (hf : M.Local «L» f) «T» := p.rate_map hw ⟨.«mk» _
+def _root_.AbsoluteValue.FlexPrice.rate_pull {f} (hf : M.Local «L» f) «T» := p.rate_map hw ⟨.«mk» _
     rfl, cap rfl⟩ (k p.val_le_of_pull hf k rfl) «T»
 lemma _root_.AbsoluteValue.FlexPrice.rate_smul «L» c («T» : X₁ → «K») :
     p.envelopeRate «w» «L» (c • «T») = «w».expW w Real.logBot v c * p.envelopeRate «w» «L» «T» := by
@@ -873,7 +873,7 @@ def _root_.AbsoluteValue.logSup («T» : «S» → «R») := ⨆ x, Real.logBot 
 variable [Finite «S»]
 lemma _root_.AbsoluteValue.entry_le_logSup «T» (x : «S») : Real.logBot w v₁ «T» x ≤ v₁.logSup «T» :=
   Finite.le_ciSup J Z x Real.logBot eK v₁ x
-def _root_.AbsoluteValue.logSup_le {«T» : «S» → «R»} a (h : Q x Real.logBot w v₁ «T» x ≤ a) :
+def _root_.AbsoluteValue.logSup_le {«T» : «S» → «R»} {a} (h : Q x Real.logBot w v₁ «T» x ≤ a) :
     v₁.logSup «T» ≤ a := ciSup_le' h
 
 
@@ -884,7 +884,7 @@ def _root_.ExtendedRiemannHypothesis.ColdPrice.BelowCost := ∀ «X» [Finite «
   «R»), p.val «L» «T» ≤ H.val «L» «T» + v.logSup «T»
 def _root_.ExtendedRiemannHypothesis.ColdPrice.envelopeAdmissible :=
   H.BelowCost «p» ∧ Q s s.Nonempty → p.Fold s s.flatWidth
-abbrev _root_.ExtendedRiemannHypothesis.ColdPrice.Points := {«p» : AbsoluteValue.FlexPrice Plane
+abbrev _root_.ExtendedRiemannHypothesis.ColdPrice.Points v := {«p» : AbsoluteValue.FlexPrice Plane
     v // H.envelopeAdmissible «p»}
 instance : CompactSpace F H.Points v := by
   apply isCompact_iff_compactSpace.mp
@@ -1305,7 +1305,7 @@ theorem _root_.ExtendedRiemannHypothesis.ColdPrice.WireTight.envelopeLe_shared [
   intro a b «J» _ _
   rw [hw, H.val_wire, Plane.width_pair]
 variable [NumberField «K»]
-def _root_.ExtendedRiemannHypothesis.Envelope.upgrade H {v : AbsoluteValue «K» ℝ} («p» : H.Points
+def _root_.ExtendedRiemannHypothesis.Envelope.upgrade {H} {v : AbsoluteValue «K» ℝ} («p» : H.Points
     v) : ExtendedRiemannHypothesis.ColdPrice.WireTight H p.val → v.PlanePrice := ν hw ⟨p.val,
     H.width_nonneg, H.width_singleton, names hs hL hb le_antisymm (p.property.2 _ hs hL _) <|
     p.val.le_block_of_shared hs G H.width_nonneg _ hs (names I _ _ hw.envelopeLe_shared I

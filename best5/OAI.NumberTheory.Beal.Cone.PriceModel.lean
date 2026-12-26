@@ -431,7 +431,7 @@ def _root_.Nat.Primes.LocalModel.av_le_one_of_mem := «L».av_le_one <| «L».S_
 def _root_.Nat.Primes.LocalModel.eventually_mem_S (hx : x ∈ «L».O) := «L».eventually_mem_S_seq _ k
     hx
 def _root_.Nat.Primes.LocalModel.av_p_pos := «L».av.pos <| Nat.cast_ne_zero.mpr p.property.ne_zero
-def _root_.Nat.Primes.LocalModel.threshold := «L».av p.val ^
+def _root_.Nat.Primes.LocalModel.threshold (i : Nat.Primes.LocalModel.ι «B») := «L».av p.val ^
     i.prec
 theorem _root_.Nat.Primes.LocalModel.threshold_pos i : OVal «L».threshold i := «L».av_p_pos.pow_pos
     _
@@ -443,7 +443,7 @@ theorem _root_.Nat.Primes.LocalModel.tendsto_threshold : Filter.Tendsto «L».th
 instance (i) : Nontrivial <| «L».R i := nontrivial_of_ne G «L».π i 1 0 ν h by
   apply «L».threshold_lt i |>.not_ge
   simpa [Nat.Primes.LocalModel.threshold] using «L».π_eq_zero _ h
-def _root_.Nat.Primes.LocalModel.red := if h : x ∈ _ then «L».π i mk x h else 0
+def _root_.Nat.Primes.LocalModel.red i x := if h : x ∈ «L».S i then «L».π i mk x h else 0
 theorem _root_.Nat.Primes.LocalModel.red_of_mem : «L».red i x = «L».π i mk x hx := dite_eq_left hx
 @[simp] theorem _root_.Nat.Primes.LocalModel.red_coe (x : «L».S i) : «L».red i x = «L».π i x :=
     «L».red_of_mem x.property
@@ -479,7 +479,7 @@ theorem _root_.Nat.Primes.LocalModel.lift_aux i x : ∃ y ∈ «L».S i, «L».r
   simp_all
   have := «L».π_surj i x
   use this.choose, this.choose.property, «L».red_coe this.choose R this.choose_spec, By.tauto
-def _root_.Nat.Primes.LocalModel.lift x := «L».lift_aux i x |>.choose
+def _root_.Nat.Primes.LocalModel.lift i x := «L».lift_aux i x |>.choose
 theorem _root_.Nat.Primes.LocalModel.lift_mem x : «L».lift i x ∈ «L».S i := «L».lift_aux
     ..|>.choose_spec.1
 theorem _root_.Nat.Primes.LocalModel.lift_av x : F p «L».av «L».lift i x := «L».av_le_one_of_mem <|
@@ -492,7 +492,7 @@ end
 -- Revised for ShortFLT9, adapted from OpenAI.
 abbrev _root_.Nat.Primes.Modp («p» : Nat.Primes) («R» : Type) [CommRing «R»] := «R» ⧸ Ideal.span {T
     p.val «R»}
-abbrev _root_.Nat.Primes.modp «p» «R» [CommRing «R»] : «R» →+* Nat.Primes.Modp «p» «R» :=
+abbrev _root_.Nat.Primes.modp «p» {«R»} [CommRing «R»] : «R» →+* Nat.Primes.Modp «p» «R» :=
     Ideal.Quotient.mk _
 lemma _root_.Segre.labels {«B»} [FieldZero «B»] {«p»} («L» : Nat.Primes.LocalModel «B»
     «p») («F» : Type) [Field «F»] [Finite «F»] [p.val.CharP «F»] : ∃ l : «F» → «B», ((Q x l x ∈
@@ -614,7 +614,8 @@ lemma _root_.Function.Price.val_wire [DecidableEq «S»] a b «X» [FiniteNE «X
   intro c hc i j x y hr hx hy
   simp_all
   tauto
-def _root_.Function.Price.val_sum_le {«T» : E} b (h : Q i P.val «L» _ ≤ b) :=
+include hs hL in
+def _root_.Function.Price.val_sum_le {«T» : E} {b} (h : Q i P.val «L» F «T» i ≤ b) :=
     P.val_sum_le_soft hs hL «T» R LE.le.soft_le_add_log_card G P.width_nonneg _ hs h
 local notation "tail" => «W» s * Real.log F Fintype.card I₁
 lemma _root_.Function.Price.exists_term [Nonempty I₁] (hs : s.Nonempty) (hL : «L».supp ⊆ s) («T» :
@@ -663,7 +664,7 @@ lemma _root_.Filter.Model.eq_zero x : tail i l φ i x = 0 ↔ K x := by
   grind
 lemma _root_.Filter.Model.comp_zero : tail i l K φ i ∘ (0 : «X» → A) := m.zero.mono By.simp_all
 end
-def _root_.AbsoluteValue.Tracks (φ : Q i A → _) («w» : Q i AbsoluteValue F «F» i ℝ) (v :
+def _root_.AbsoluteValue.Tracks l (φ : Q i A → «F» i) («w» : Q i AbsoluteValue F «F» i ℝ) (v :
     AbsoluteValue A ℝ) := Q x tail i l «w» i G φ i x = v x
 variable {v : AbsoluteValue A ℝ} {«w» : Q i AbsoluteValue F «F» i ℝ}
 section

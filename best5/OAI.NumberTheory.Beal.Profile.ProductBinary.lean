@@ -140,7 +140,7 @@ variable {I₁} {S₁ : Profile.Shape}
 section
 variable {«B»} [FieldZero «B»] {«L» : Nat.Primes.LocalModel «B» «p»}
 section
-abbrev _root_.Nat.Primes.LocalModel.layer (D : Beal.Cut) S₁ :
+abbrev _root_.Nat.Primes.LocalModel.layer («L» : «p».LocalModel «B») (D : Beal.Cut) S₁ :
     ℝ → FnR ℝ → «L».Screen D.I S₁ := μ a f «L».raster D.J S₁ a f |>.focus D.I a.coneUp
 variable {a b «k» : ℝ} {c D} [Bose]
 local notation "k" => «L».raster I₁ S₁
@@ -604,7 +604,7 @@ lemma _root_.Real.Radial.low_eligible {f «u» a b «w»} : «w».Radial f → a
   simp_all
   nlinarith [hf.le h]
 
-abbrev _root_.Profile.Shape.Bilin.product «V» : «T».Bilin «S» «V» →
+abbrev _root_.Profile.Shape.Bilin.product {«V»} : «T».Bilin «S» «V» →
     «W».hVal «T» → «W».hVal «S» → «W».hVal «V» := fun β x y i «w» => β.f G x i «w» <| y i «w»
 lemma _root_.Profile.Shape.Bilin.product_lsc {I «J»} [Bose] {«V» D a «u» v f g} (β :
     Profile.Shape.Bilin «S» «T» «V») {x y} : Real.Radial «u» f → Real.Radial v
@@ -978,7 +978,7 @@ structure _root_.Segre.Mesh where
   ele : Q j e j ≤ s j
 attribute [instance] Segre.Mesh.fin Segre.Mesh.ne
 variable («M» : Segre.Mesh) (j)
-def _root_.Segre.Mesh.so := 2 * M.s j - M.e j
+def _root_.Segre.Mesh.so j := 2 * M.s j - M.e j
 lemma _root_.Segre.Mesh.sopos : OVal M.so j := by
   unfold Segre.Mesh.so
   linarith [M.spos j, M.ele j]

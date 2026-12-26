@@ -8,19 +8,19 @@ open Classical Topology
 -- From OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Direct.lean:
 -- Revised for ShortFLT9, adapted from OpenAI.
 -- Revised for ShortFLT9, adapted from OpenAI.
-def _root_.LE.le.selector «X» «J» «S» {s : Finset «S»} {«L» : Layout ..} (hL : «L».supp ⊆ s)
-    (g : «J» → _) (hg : Q j «L».Local «L» <| g j) : ∃ f : «X» × (s → «J») → «X», V «L».prod
+def _root_.LE.le.selector {«X» «J» «S»} {s : Finset «S»} {«L» : Layout «S» «X»} (hL : «L».supp ⊆ s)
+    (g : «J» → «X» → «X») (hg : Q j «L».Local «L» <| g j) : ∃ f : «X» × (s → «J») → «X», V «L».prod
         F
     Subtype.val.layoutShared «J» «Local» «L» f ∧ R x j f (x,k j) = g j x := by
   choose f hf using fun z : «X» × (s → «J») => «L».glue z.1 (if h : · ∈ s then g eK z.2 z.1 else
       z.1)
   refine ⟨f, names a x y E h, μ x j «L».separate E a⟩
-  refine «L».trans Res hf G «L».trans ? _ F «L».symm Res hf
+  refine «L».trans Res hf G «L».trans ?_ F «L».symm Res hf
   split
   rename_i ha
   rw [h.2 J L a ha rfl]
   exact hg _ a h.1
-  simp_all
+  exact h.1
   by_cases a ∈ s
   grind
   grind [«L».rel_of_notMem]

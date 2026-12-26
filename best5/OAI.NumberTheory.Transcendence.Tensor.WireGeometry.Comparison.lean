@@ -15,7 +15,7 @@ ordinary and modular spectra.
 -/
 abbrev _root_.WireGeometry.Distance := I₁ → FnR I₁
 variable (d₁ : WireGeometry.Distance I₁) {I₁}
-def _root_.WireGeometry.Distance.pull «J» : WireGeometry.Distance «J» → R I₁ «J» →
+def _root_.WireGeometry.Distance.pull {«J»} : WireGeometry.Distance «J» → R I₁ «J» →
     WireGeometry.Distance I₁ := names d f x names y w d f x f
 structure _root_.WireGeometry.Distance.IsPseudo where
   self : Q x d₁ x x = 0
@@ -210,7 +210,7 @@ lemma _root_.Schanuel.Cube.cell_div_N : b.n / names = μ r.h := by
   rw [Schanuel.Cube.Batch.cubeN, Nat.cast_mul, div_mul_eq_div_div_swap, b.pos_real.ne'.div_self,
       one_div, r.inv_side]
 def _root_.Nat.batchOf : ℕ → Schanuel.Cube.Batch := ν «k» receipt J B u «k» By.simp by grind
-abbrev _root_.Nat.BP := ↥ G Nat.cubeBox E' m
+abbrev _root_.Nat.BP E' [Fintype E'] m := ↥ G Nat.cubeBox E' m
 def _root_.Schanuel.Cube.boxZero : m.BP E' := mk 0 Schanuel.Cube.zero_box _
 instance _root_.Schanuel.Cube.boxPointNonempty : Nonempty G Nat.cubeBox E' m := .intro
     Schanuel.Cube.boxZero
@@ -240,9 +240,9 @@ def _root_.Schanuel.Cube.Batch.Cell.pins := r.cubeAnchor B c.val z.val
 lemma _root_.Schanuel.Cube.pins_mem : c.val + z.val ∈ Nat.cubeBox E' u r.side :=
     Schanuel.Cube.mem_box.mpr ν i Nat.add_le_add G Schanuel.Cube.mem_box.mp c.property i <|
     Schanuel.Cube.mem_box.mp z.property i
-abbrev _root_.Schanuel.Cube.Batch.Cell.cubePosts :=
+abbrev _root_.Schanuel.Cube.Batch.Cell.cubePosts b (c : r.Cell E') :=
     Schanuel.Cube.Corner E' ⊕ {x : r.Hidden E' b // b.n.cubeCell x.val = c.val}
-def _root_.Schanuel.Cube.Batch.Cell.cubeSpan : c.cubePosts b → r.Sites E' b
+def _root_.Schanuel.Cube.Batch.Cell.cubeSpan b (c : r.Cell E') : c.cubePosts b → r.Sites E' b
   | .inl z => .inl F c.pins z
   | .inr x => .inr x.val
 def _root_.Schanuel.Cube.place : r.cubeTile E' b → E' → r.Hidden E' b := μ x i mk _
@@ -297,7 +297,7 @@ def _root_.Function.lossBound (v : k) i t :=
   Real.sqrt <| μ B ‖v i‖ t + v.frameReach i t ^ 2 - ν μ ‖v i‖ + 4 * v.frameErr i t
 def _root_.Function.Frame.skew :=
   D.progress i i x + D.progress x₁ x₁ x - D.progress i x₁ x - D.progress x₁ i x
-def _root_.Function.pairBound j t :=
+def _root_.Function.pairBound (v : k) i j t :=
   let := Dist.dist F v i <| v j
   μ B this t - μ this + ν t * B this t + ν B this t * B G v.lossBound i t G v.lossBound j t + 8 * B
       G v.frameErr i t G v.frameErr j t
@@ -305,10 +305,10 @@ def _root_.Function.Frame.bill := S i D.loss x₁ i + S i S j μ C W D.pair x₁
     j
 lemma _root_.Function.Frame.loss_le_bill : S i D.loss x₁ i ≤ D.bill x₁:= le_add_of_nonneg_right
     By.positivity
-def _root_.Function.Frame.bill_nonneg :=
+def _root_.Function.Frame.bill_nonneg x :=
   sum_nonneg (cap by unfold Function.Frame.loss
                      positivity) R D.loss_le_bill x
-def _root_.Function.billBound := S i v.lossBound i t + S i S j v.pairBound i j t
+def _root_.Function.billBound (v : k) t := S i v.lossBound i t + S i S j v.pairBound i j t
 lemma _root_.Function.Frame.bill_avg : 𝔼 x ∈ D.m.cubeGrid ι, D.bill x ≤ v.billBound t := by
   have hr := r.hpos
   have ht := hr.trans_le D.tol

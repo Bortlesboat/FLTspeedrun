@@ -15,7 +15,7 @@ local notation "μ" => 𝓞 «K»
 structure _root_.Nat.Act m where
   mat : Matrix m.calibrationLetter F Nat.calibrationLetter m (μ)
   h : m.calibrationLetter → ℝ
-def _root_.Real.logScale m : ℝ → Nat.calibrationLetter m → ℝ := ν «w» Sum.elim J k 0 «w»
+def _root_.Real.logScale {m} : ℝ → Nat.calibrationLetter m → ℝ := ν «w» Sum.elim J k 0 «w»
 variable [NumberField «K»] {m «K»} (s : Spectral.Input «K») (U₁ t₁)
 structure _root_.Nat.Act.Vol (a : Nat.Act «K» m) «w» where
   len : («K» →+* ℂ) → m.calibrationLetter → ℝ
@@ -26,7 +26,7 @@ structure _root_.Nat.Act.Vol (a : Nat.Act «K» m) «w» where
   norm_sq : R σ i S j ‖(lo σ * a.mat.map (σ ·)) i j‖^2 * Real.exp M 2 G Real.logScale «w» j
       ≤ Real.exp M 2 G len σ i
   total : Q σ S i len σ i = ∑ j : m.calibrationLetter, «w».logScale j
-def _root_.Nat.Act.Vol.pred {a : Nat.Act «K» m} «w» (v : a.Vol «w») := S i a.h i * S σ v.len σ i
+def _root_.Nat.Act.Vol.pred {a : Nat.Act «K» m} {«w»} (v : a.Vol «w») := S i a.h i * S σ v.len σ i
 def _root_.Nat.Act.idle : Nat.Act «K» m := mk 1 k 0
 def _root_.Matrix.xOnly : Matrix m.calibrationCoord m.calibrationCoord μ → FnR m.calibrationCoord →
     Nat.Act «K» m := μ «M» h ⟨.fromBlocks «M» 0 0 1, Sum.elim h k 0⟩
@@ -289,7 +289,7 @@ theorem _root_.Angle.mem_leaf_of_double (a : Angle) {D r} : ν r ∈ D → r ∈
   rw [Band.mem_iff, Angle.leaf_lo, Angle.leaf_hi]
   constructor <;> linarith [h.1, h.2, a.pos.mul_pos D.pos, a.pos.mul_pos D.hi_pos]
 variable (D : Band) (κ) (E₁ : Band) («p» : Nat.Primes)
-def _root_.Band.echoDepth := 2 / D.lo * X F Real.log p.val p.val
+def _root_.Band.echoDepth («p» : Nat.Primes) := 2 / D.lo * X F Real.log p.val p.val
 def _root_.Band.echoProfile (r : ℝ) :=
   if ν r ∈ E₁ ∧ ν r/M κ p.val ∈ D then κ * Real.log p.val / r else 0
 def _root_.Band.echoAmount := ∫ r, D.echoProfile κ E₁ «p» r ∂Profile.logHaar
@@ -328,7 +328,7 @@ variable {«u» «w» ε «K»}
 theorem _root_.Echo.mem_primes : ε ∈ «u».echoPrimes «w» ↔ «u» ≤ Real.log ε.val ∧ Real.log ε.val <
     «w» := by
   grind [Real.echoPrimes, PrimeEstimate.mem_primes]
-def _root_.Real.Clear := R x y κ ≤ x → x ≤ y →
+def _root_.Real.Clear ε := R x y κ ≤ x → x ≤ y →
     |∑ «p» ∈ x.echoPrimes y, Real.log p.val / p.val - C y x| ≤ ε
 theorem _root_.Real.Clear.sum_amount D (h : Real.Clear «u» ε) {κ} (hk : OVal κ) «E» : «u» ≤
     Real.log X E.lo κ - D.hi.log → Real.log X E.lo κ - D.lo.log + E.len ≤ «w» → C E.len ε * ν

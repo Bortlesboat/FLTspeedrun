@@ -72,7 +72,7 @@ lemma _root_.Jets.WittBuild.surj_untilt z : ∃ x : p.wittBuildB, x.untilt = z :
   use this.choose
   erw [← Perfection.coeff_zero_symm_quotientMulEquiv, this.choose_spec]
   rfl
-def _root_.Nat.Primes.wittBuild_θ : Nat.Primes.wittBuildW «p» →+* ℂ_[«p»] := Algebra.algebraMap
+def _root_.Nat.Primes.wittBuild_θ «p» : Nat.Primes.wittBuildW «p» →+* ℂ_[«p»] := Algebra.algebraMap
     .. |>.comp Res WittVector.fontaineTheta
 lemma _root_.Nat.Primes.wittBuildB.θ_t x : p.wittBuild_θ G WittVector.teichmuller «p» x =
     x.untilt := congrArg Subtype.val <| By.simp
@@ -517,9 +517,9 @@ def _root_.Spectral.Input.jetsCold := V s.flag v₁ cross w s.L s.slot τ
 end
 local notation "k" => Gal(«K»/ℚ)
 variable {s}
-def _root_.FinPlace.jetsBranch : ℕ → k → v.resPrime.jetsSlot «K» := μ m τ fee m F
+def _root_.FinPlace.jetsBranch (v : FinPlace «K») : ℕ → k → v.resPrime.jetsSlot «K» := μ m τ fee m F
     v.jetsEmb τ
-def _root_.Nat.Primes.Prism.AtLeast «p» («P» : Nat.Primes.Prism «p» «K») x c :=
+def _root_.Nat.Primes.Prism.AtLeast {«p»} («P» : Nat.Primes.Prism «p» «K») x c :=
   P.isTeich x ∧ R (tail x) Q i c ≤ P.w i x
 structure _root_.Spectral.Input.Clearing (s : Spectral.Input «K») (v : FinPlace «K») («P» :
     v.resPrime.Prism «K») where
@@ -539,7 +539,7 @@ structure _root_.Spectral.Input.Clearing (s : Spectral.Input «K») (v : FinPlac
   deriv : P.AtLeast t₁ B «Z» V s.flag v d
   alpha τ : P.eta G v.jetsBranch 0 τ ^ 2 ∣ z^2 * P.of G s.jetsHot v τ - a*z
   beta τ : P.eta G v.jetsBranch 0 τ ^ 2 ∣ z^2 * P.of G s.jetsCold v τ - a*B t₀ M F P.xi 0 t₁
-def _root_.Nat.Primes.Prism.derivation «p» («P» : Nat.Primes.Prism «p» «K») : p.val.Jet where
+def _root_.Nat.Primes.Prism.derivation {«p»} («P» : Nat.Primes.Prism «p» «K») : p.val.Jet where
   D x := P.D x
   add x y := by
     rw [show T (x+y:) ℂ_[«p»] = _ from map_add Res Algebra.algebraMap x y]
@@ -640,7 +640,7 @@ instance _root_.Jets.ample_neBot : Nat.Primes.ample «p» |>.NeBot := Filter.com
     use b, h _ hb
 abbrev _root_.Nat.Primes.Budget.alphabet (b : Nat.Primes.Budget «p») («K» : Type) [Field
     «K»] := Nat.ModO «K» <| p.val ^ b.n
-def _root_.Spectral.Input.markerGroup (i : s.Rows) :=
+def _root_.Spectral.Input.markerGroup (s : Spectral.Input «K») (i : s.Rows) :=
   Finset.univ.filter (s.slot · = i)
 variable (P₁ : v.resPrime.Prism «K») (s)
 def _root_.Spectral.Input.collisions i :=

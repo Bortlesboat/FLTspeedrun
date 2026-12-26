@@ -150,7 +150,7 @@ end
 variable [NumberField «K»] {b} {«P» : «p».Prism «K»}
 section
 variable («T» : «L».Frame «P» b) (I m j) {s t g «p»}
-def _root_.Ultrafilter.Series.Frame.block := T.C.star (P.xi m ^ C b.n j) <| T.F I g
+def _root_.Ultrafilter.Series.Frame.block m j g := T.C.star (P.xi m ^ C b.n j) <| T.F I g
 section
 local notation "names" => T.block I m j
 theorem _root_.Ultrafilter.Series.Frame.stable_block g : (names) g |>.Stable :=
@@ -221,7 +221,7 @@ theorem _root_.Ultrafilter.Series.Frame.cap_lit : g.Simple → j ≤ T.F I g →
   simp only [hy] at this
   exact P Ultrafilter.scale_inj <| Ultrafilter.Series.BProbe.cost_read_id _ |>.symm.trans this
 end
-def _root_.Ultrafilter.Series.Frame.jet j g := T.C.star (P.coeta s ^ j) <| T.block I s.1 j g
+def _root_.Ultrafilter.Series.Frame.jet s j g := T.C.star (P.coeta s ^ j) <| T.block I s.1 j g
 variable (j₁)
 theorem _root_.Ultrafilter.Series.Frame.stable_jet g : T.jet I j j₁ g |>.Stable :=
   T.C.stable_star P G T.stable_block I _ _
@@ -336,7 +336,7 @@ theorem _root_.Ultrafilter.Series.Frame.le_cap_star_jet (hs : s.1 ≤ b.shifts) 
   rw [Ultrafilter.Coeff.star_swap, T.kill_one I hs, Ultrafilter.Coeff.star_bot]
 end
 variable («T» : «L».Frame «P» b) (I) {j : ℕ} {f g : b.Strip} {t D α «p»}
-def _root_.Nat.Primes.Budget.Strip.High t := g.On D ∧ J Local r D t ≤ r * g r
+def _root_.Nat.Primes.Budget.Strip.High (g : b.Strip) D t := g.On D ∧ J Local r D t ≤ r * g r
 theorem _root_.Nat.Primes.Budget.Strip.High.mono (h : g.High D t) {v} : v ≤ t → g.High D v := ν hle
     mk h.1 μ r hr hle.trans <| h.2 r hr
 section
@@ -524,7 +524,7 @@ variable [NumberField «K»] {b} {«P» : Nat.Primes.Prism «p» «K»} («T» :
 def _root_.Ultrafilter.Series.Frame.etaVal («W» : «L».World) : p.jetsSlot «K» → W.Val T.X := names s
     i
     _ T.C.rep F P.eta s i
-def _root_.Ultrafilter.Series.Frame.supply_eta A (hx : W₁.SuppliesAtCut f G T.C.star F P.eta s A
+def _root_.Ultrafilter.Series.Frame.supply_eta {A} (hx : W₁.SuppliesAtCut f G T.C.star F P.eta s A
     x₁) := hx.image
 theorem _root_.Ultrafilter.Series.Frame.correct : s.1 ≤ b.shifts → W₁.Has (T.jet g s 1 f).raw x₁ →
     ∃ x' e, W₁.Has X T.F g f raw x' ∧ W₁.Has (Plane.probeTap 0 : g.Probe ..) e ∧ x₁ = x' +
@@ -652,7 +652,7 @@ def _root_.Ultrafilter.Series.Frame.Realized («F» : «L».series.Frame «P» b
           v.resPrime.val n) (τ⁻¹ • x))
 def _root_.FinPlace.Available «P» :=
   ∀ κ («L» : v₁.ScaledModel κ), OVal κ → Q b ∃ «F» : «L».series.Frame «P» b, «F».Realized
-def _root_.Jets.Lower := ∀ v : FinPlace «K», E «P» v.Available «P»
+def _root_.Jets.Lower «K» [NFld «K»] := ∀ v : FinPlace «K», E «P» v.Available «P»
 theorem _root_.Jets.exists_budget «p» «E» s n :
     ∃ b : Nat.Primes.Budget «p», «E» ≤ b.energy ∧ s ≤ b.shifts ∧ n ≤ b.n := by
   obtain ⟨d, hd⟩ := exists_nat_gt <| p.val^s * Max.max .. / Real.log p.val
@@ -859,7 +859,7 @@ theorem _root_.LT.lt.step_threshold : OVal κ → v.jetsFreq κ 1 * c * A ≤ κ
   rw [le_div_iff₀' eK NumberTheory.prime_pos]
   simp_all [FinPlace.jetsFreq, mul_assoc]
 variable [IsGalois ℚ «K»]
-def _root_.FinPlace.jetsTwist τ := τ * v.bealFrob⁻¹
+def _root_.FinPlace.jetsTwist (v : FinPlace «K») τ := τ * v.bealFrob⁻¹
 theorem _root_.Ultrafilter.Series.Frame.jet_twist (hu : G w v.abv discr «K») (hs : 1 ≤ b.shifts) I
     τ {j} (hj : j ≤ 2) {g} (low : g.Low <| j * v.resPrime.jetsThreshold 1) : T.jet I fee 1 w
     v.jetsEmb v.jetsTwist τ 1 g ≤ T.jet I fee 0 F v.jetsEmb τ j g := by
@@ -923,8 +923,8 @@ variable {«B» : Type} [CommRing «B»] (f : A →+* «B») (g : 𝓞 «K» →
     {«K» A}
 def _root_.Jets.Over.l : A →+* S := Algebra.algebraMap A <| A ⊗[ℤ] _
 def _root_.Jets.Over.r : 𝓞 «K» →+* S := Algebra.TensorProduct.includeRight.toRingHom
-abbrev _root_.Jets.Over.Ix := Fin <| Module.finrank ℚ «K»
-def _root_.Jets.Over.basis : Module.Basis F Jets.Over.Ix «K» ℤ <| 𝓞 «K» :=
+abbrev _root_.Jets.Over.Ix («K» : Type) [NFld «K»] := Fin <| Module.finrank ℚ «K»
+def _root_.Jets.Over.basis «K» [NFld «K»] : Module.Basis F Jets.Over.Ix «K» ℤ <| 𝓞 «K» :=
     Module.finBasis .. |>.reindex w finCongr RingOfIntegers.rank «K»
 def _root_.Jets.Over.equiv : S ≃+ (Jets.Over.Ix «K» → A) := Jets.Over.basis «K»
     |>.baseChange A |>.equivFun.toAddEquiv

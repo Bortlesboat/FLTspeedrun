@@ -241,7 +241,7 @@ theorem _root_.OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.Starter.Stag
   simp [Bool.vote, hn] at this
   intro e q
   simp [auxLemma h, e]
-def _root_.OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.Starter.Stage.tint : Socket V
+def _root_.OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.Starter.Stage.tint n : Socket V
     E.kit n «K» → Socket E.ColorSpace := ν o fee J L n o.1 mk n o.2
 def _root_.OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.Starter.Stage.paint (d : E.Tile ×
     Port × Bool) :=
@@ -497,8 +497,8 @@ abbrev _root_.OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.Starter.Stage
     E.Raw := V A.data.key.prod F Codec.tiny E.Tile prod A.packetCodec
 abbrev _root_.OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.Starter.Stage.rowCodec : Codec
     E.Row := E.rawCodec.subtype E.Allowed
-abbrev _root_.OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.Starter.workerCodec :=
-    A.data.key.prod F Codec.tiny s.Index'
+abbrev _root_.OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.Starter.workerCodec (A :
+    s.Starter) := A.data.key.prod F Codec.tiny s.Index'
 abbrev _root_.OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.Starter.Stage.localCodec : Codec
     E.Local :=
   V V Codec.tiny E.Color prod F Codec.tiny E.Color sum w V Codec.tiny _ prod Codec.tiny _

@@ -45,8 +45,8 @@ def _root_.Fin.Pick (q : Separator.Trial → M₁.Fin) («P» : FnP Separator.Tr
 abbrev _root_.Fin.Before j (h : ℕ) h' := h' < h ∨ h = h' ∧ i < j
 def _root_.Map.separatorTargets : M₁.Fin → Separator.Trial → M₁.Fin :=
     names i i.quantile G Map.separatorWt «G» «p»
-def _root_.Map.separatorOk j := j.Before i W «G».separatorLoad «p» «Q» j W «G».separatorLoad «p»
-    «Q» i ∧ f j = j ∧ «G».separatorLoad «p» «Q» i < 1024 * «Q» * Map.separatorWt «G» «p» i j
+def _root_.Map.separatorOk i j := j.Before i W «G».separatorLoad «p» «Q» j W «G».separatorLoad «p»
+    «Q» i ∧ f j = j ∧ G «G».separatorLoad «p» «Q» i < 1024 * «Q» * Map.separatorWt «G» «p» i j
 def _root_.Map.Rule := Q i Fin.Pick i G «G».separatorTargets «p» i (Map.separatorOk «G» «p» «Q» f i
   <| Map.separatorTargets «G» «p» i ·) F f i
 variable (h : Map.Rule «G» «p» «Q» f) {«G» «p» «Q» f}
@@ -603,11 +603,11 @@ theorem _root_.Map.certificate (hn : Function.Injective n)
   unfold x at this
   have := Nat.mul_le_mul_right w G.cross «p» M 4096 b ha
   grind
-def _root_.LE.le.separatorScheme «Q» b a «K»: ν a ≤ «Q» → 4 * «Q» ≤ Q b → 1025 ^ M 4096 b * u
+def _root_.LE.le.separatorScheme M₁ «Q» b {a «K»}: ν a ≤ «Q» → 4 * «Q» ≤ Q b → 1025 ^ M 4096 b * u
     M «Q» 4 ≤ «K» → Nat.SepScheme M₁ a «K» := names ha hb hK .«mk» _ inferInstance _ Separator.key
-    (fun «G» n hn => by
+    (fun {«V»} _ «G» n hn => by
         let := Fintype.ofFinite
-        exact «G».certificate n hn «Q» b ha hb hK |>.1) fun «G» n hn => by
+        exact «G».certificate n hn «Q» b ha hb hK |>.1) fun {«V»} _ «G» n hn => by
         let := Fintype.ofFinite
         exact «G».certificate n hn «Q» b ha hb hK |>.2
 end

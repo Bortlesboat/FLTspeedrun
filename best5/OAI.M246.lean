@@ -90,7 +90,7 @@ structure _root_.ExtendedRiemannHypothesis.ColdPrice.Valid (H : ExtendedRiemannH
   bdd y : p.av y ≤ g y
   upper {«X» } [Finite «X»] «L»
     {«T» : «X» → A₁} : X x F IsIntegral ℤ «T» → p.price.real «L» J W a₁.emb «T» ≤ H.real «L» «T»
-abbrev _root_.Gauss.Code :=
+abbrev _root_.Gauss.Code («B» : Type) :=
     FnR «B» × ((n : ℕ) → Layout Plane n.Fin → FnR (n.Fin → «B»))
 def _root_.Cone.PriceAt.gaussCode : Cone.PriceAt «B» → Gauss.Code «B» :=
     ν «p» fee p.av k p.price.real
@@ -117,12 +117,12 @@ def _root_.RingHom.unitTest : i₁.Test := by
   intro
   simp
 variable (b : H₁.Box a₁) (r : i₁.Test) {i₁}
-def _root_.RingHom.Test.prod ( q : i₁.Test) : i₁.Test := ⟨_, r.L.prod q.L, _, r.ne.tmul_ne_zero
+def _root_.RingHom.Test.prod (r q : i₁.Test) : i₁.Test := ⟨_, r.L.prod q.L, _, r.ne.tmul_ne_zero
     q.ne,
   k r.int _ K mul q.int _, r.M + q.M, by
       intro
-      simp [Fintype.sum_prod_type, ← Finset.mul_sum,
-        ← Finset.sum_mul,Real.exp_add]
+      simp only [Function.tensorTmul,map_mul,norm_mul,Fintype.sum_prod_type, ← Finset.mul_sum,
+        ← Finset.sum_mul,Pi.add_apply,Real.exp_add]
       gcongr
       exact r.arch _
       exact q.arch _⟩

@@ -51,7 +51,7 @@ theorem _root_.Function.Embedding.patch_apply x i : c.patch e x F e i = c.val x 
 theorem _root_.Eq.patch_injective : Function.Injective <| c.patch e :=
   J P h c.inj F funext ν i by rw [← e.patch_apply, h, Function.Embedding.patch_apply]
 variable (c)
-def _root_.Codec.intoFin n (h : c.len ≤ n) :=
+def _root_.Codec.intoFin {n} (h : c.len ≤ n) :=
   Finite.equivFin c.idx K toEmbedding.trans Fin.castLEEmb h
 variable (c₁ : Codec «σ») {c}
 theorem _root_.Codec.Easy.patch [Finite I] {«S» : Signals σ} (h : c.Easy «w» «S» «k» «p») (e :
@@ -61,7 +61,7 @@ theorem _root_.Codec.Easy.patch [Finite I] {«S» : Signals σ} (h : c.Easy «w�
   obtain ⟨i, rfl⟩ := hj
   exact h i |>.congr k Function.Embedding.patch_apply .. |>.symm
   exact Bool.false.bitConst.congr k Function.extend_apply' _ J k Bool.false _ hj |>.symm
-abbrev _root_.Nat.jointPairsScript := Fin «k» → Fin q → Bool
+abbrev _root_.Nat.jointPairsScript «k» q := Fin «k» → Fin q → Bool
 theorem _root_.LE.le.helpers {D} (hq : Max.max 4 «w» ≤ q) (h : «w».Makes «p» «k» D) (I : Type)
     : ∃ H : σ → Nat.jointPairsScript .., ∀ «E» : I → Set σ, (R i j «E» i ∩ «E» j |>.Nonempty) → Q
     x (J Local b «p».diagonalAvailable E i J Local t F «E» i b t = b x) → ∀ y : «k».jointPairsScript
@@ -98,7 +98,7 @@ theorem _root_.LE.le.helpers {D} (hq : Max.max 4 «w» ≤ q) (h : «w».Makes �
   exact Fin.cons_self_tail y
 def _root_.Codec.jointPairsView : σ → «k».jointPairsScript q → c₁.idx ⊕ Fin «k» → FnB q.Fin := ν x
     Sum.elim Local i c₁.val x i
-abbrev _root_.Nat.jointPairsScriptCodec : Codec <| Nat.jointPairsScript «k» q :=
+abbrev _root_.Nat.jointPairsScriptCodec «k» q : Codec <| Nat.jointPairsScript «k» q :=
     Function.Each.codecPi receipt Codec.word
 def _root_.Codec.jointPairsCount «k» := Nat.card <| (c₁.idx ⊕ «k».Fin) × (c₁.idx ⊕ Fin «k»)
 def _root_.Codec.jointPairsWidth «k» q := Nat.clog 2 F c₁.jointPairsCount «k» + C q
@@ -135,7 +135,7 @@ structure _root_.Function.RealizationLoom {α : Type} {b} (lab : α → _ → Bo
 attribute [instance] Function.RealizationLoom.finite
 section
 variable {n m b}
-abbrev _root_.Nat.loomGridV := Fin u n × Fin u m
+abbrev _root_.Nat.loomGridV n m := Fin u n × Fin u m
 local notation "μ" => Nat.loomGridV n m
 def _root_.LoomGrid.turn : Dart F n.loomGridV m → Dart μ
   | fee fee i j 0 => i.cases fee fee 0 j 0 ν i fee fee i.castSucc j 2
@@ -153,8 +153,8 @@ def _root_.Nat.loomGridGrid n m : Map <| Nat.loomGridV n m := by
   cases j using Fin.cases <;> simp
 @[simp] theorem _root_.LoomGrid.flip : X Nat.loomGridGrid n m flip = LoomGrid.turn := rfl
 def _root_.LE.le.loomGridStart : b ≤ u m → b.Fin → μ := μ hb «k» fee 0 F hb.castLE «k»
-def _root_.Nat.loomGridV.loomGridTerminal (v : μ) : Option <| Fin b :=
-  if h : v.1 = 0 ∧ _ then Option.some mk v.2 h.2 else Option.none
+def _root_.Nat.loomGridV.loomGridTerminal b (v : μ) : Option <| Fin b :=
+  if h : v.1 = 0 ∧ v.2.val < b then Option.some mk v.2 h.2 else Option.none
 theorem _root_.LE.le.terminal_iff hb (v : μ) «k» :
     v.loomGridTerminal b = Option.some «k» ↔ v = LE.le.loomGridStart hb «k» :=
         by grind [Nat.loomGridV.loomGridTerminal, LE.le.loomGridStart, Prod.ext]
@@ -229,7 +229,7 @@ abbrev _root_.Function.RealizationLoom.loomGridState (v : Nat.loomGridV ..) := {
     // «L».ok v.1 v.2 q.1 q.2}
 def _root_.LoomGrid.name {«X» : Type} [Finite «X»] :=
   Finite.equivFin «X» |>.toEmbedding.trans Fin.valEmbedding
-def _root_.Function.RealizationLoom.loomGridLabel v (s : «L».loomGridState v) («p» : Port) :=
+def _root_.Function.RealizationLoom.loomGridLabel {v} (s : «L».loomGridState v) («p» : Port) :=
     if «p» = 0 ∨ «p» = 2 then LoomGrid.name s.val.2 else LoomGrid.name s.val.1
 def _root_.Function.RealizationLoom.loomGridRule : n.loomGridV m → LocalRule := ν v
     ⟨«L».loomGridState
@@ -543,7 +543,7 @@ theorem _root_.OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.Loom.CutPara
   linarith
   linarith
   tauto
-def _root_.OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.Loom.CutParams.label
+def _root_.OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.Loom.CutParams.label (r : P₁.Row)
     := r.val.self.2
 def _root_.OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.Loom.CutParams.Certified («G» : Map
     «V») (f : «V» → «L».R) (c : «V» → P₁.Alphabet) :=
@@ -997,7 +997,7 @@ def _root_.OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.Bus.Snapshot.dea
   rw [s₁.ask_cable, S.panel «p» |>.eq_root hv]
   rfl
 end
-structure _root_.OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.Bus.Deal.Run
+structure _root_.OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.Bus.Deal.Run (t : B₁.Deal x)
     where
   «V» : s₁.pid → Type
   [finite («p») : Finite <| «V» «p»]

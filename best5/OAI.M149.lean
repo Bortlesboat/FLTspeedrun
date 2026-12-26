@@ -8,10 +8,10 @@ open NumberField
 variable {«K»} [NFld «K»] {v : FinPlace «K»} {κ} {«L» : v.ScaledModel κ} {«W» : «L».series.World}
     {c}
 local notation "μ" => Gal(«K»/ℚ)
-def _root_.AlgEquiv.tapped_conj (σ : μ) {y : W.Val k 𝓞 «K»} t (hy : W.HasTapMod c t 0 y) :=
+def _root_.AlgEquiv.tapped_conj (σ : μ) {y : W.Val k 𝓞 «K»} {t} (hy : W.HasTapMod c t 0 y) :=
     hy.map k ⟨mk (σ • ·) smul_zero _, smul_add _⟩
-def _root_.Ultrafilter.Series.World.RealizesRow (D : Band) t (χ :
-    NeutralSubstitution.Row «K») (y : _ → W.Val k 𝓞 «K») := «L».RealizesProfile «W» c W D.lid 0
+def _root_.Ultrafilter.Series.World.RealizesRow («W» : «L».series.World) c (D : Band) t (χ :
+    NeutralSubstitution.Row «K») (y : Fin 2 → W.Val k 𝓞 «K») := «L».RealizesProfile «W» c W D.lid 0
         t
         M κ J M w Real.log v.abv χ.clearRow.d μ j ω S i χ.clearRow.num i * y i j ω
 variable {y D t} {χ : NeutralSubstitution.Row «K»} [«L».WindowLaws]
@@ -46,7 +46,7 @@ lemma _root_.AlgEquiv.of_taps (σ : μ) (hy : X «k» W W.HasTapMod c t 0 y) (h 
   apply h.elim _ («L».nonneg.mul_nonpos_of_nonneg_of_nonpos <| Real.log_nonpos eK v.abv.nonneg <|
       · i)
   simp_all
-abbrev _root_.Nat.ModO.neutralSubstitutionPlay n : Nat.ModO «K» n → 𝓞 «K» := Module.Basis.modORep
+abbrev _root_.Nat.ModO.neutralSubstitutionPlay {n} : Nat.ModO «K» n → 𝓞 «K» := Module.Basis.modORep
     <| RingOfIntegers.basis «K»
 def _root_.Cone.Env.Signals.neutralSubstitutionSignal {A : Cone.Env c} (Y : A.Signals «K» y) :
     W.Val c

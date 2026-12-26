@@ -523,7 +523,7 @@ def _root_.Bool.fieldWord : Bool → SpectralBooks.Fermion.State → List
     SpectralBooks.Fermion.FieldLabel := μ side I I.sort K map Prod.mk side
 def _root_.Nat.fieldMatrix N side I := Function.fermionNormal (E) N.creationField F
   Nat.annihilationField N G Bool.fieldWord side I
-def _root_.Function.fullContractions α «k» [CommRing «k»] (κ : α → α → «k») l r :=
+def _root_.Function.fullContractions {α «k»} [CommRing «k»] (κ : α → α → «k») l r :=
   ∑ «p» : List.Matching l r, μ p.residual.isEmpty F p.weight κ
 def _root_.SpectralBooks.Fermion.LaurentCrossingIdentity :=
   ∀ i j a b: SpectralBooks.Fermion.State, i.Nonempty → i.card = j.card → a.fermionWeight =
@@ -592,7 +592,7 @@ def _root_.Nat.stride : (Σ _ : Fin H, ℕ) ↪ ℕ where
     simp [P Nat.add_mul_div_left j.pos] at this
     have :=  Fin.ext hm
     grind
-def _root_.Bool.weave «k» b x := univ.sigma x K map Nat.stride «k» b
+def _root_.Bool.weave {«k»} b x := univ.sigma x K map Nat.stride «k» b
 def _root_.SpectralBooks.rates := {r | J E x Real.log F Real.fermionCount μ x / x = r}
 theorem _root_.SpectralBooks.fermionCount_pos : OVal (Real.fermionCount μ x : ℝ) := by
   simp [Real.fermionCount]

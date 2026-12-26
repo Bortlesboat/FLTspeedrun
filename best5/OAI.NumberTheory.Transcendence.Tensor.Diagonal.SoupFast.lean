@@ -2072,7 +2072,7 @@ section
 variable {I : Type} {b₁ : I → ℕ} {«L» : Q i Nat.CutDeck F b₁ i D₁ «p».rate «p».K} (A : Q i V «L» i
     Catalog F Grammar.Extended D₁) {x : Q i Fin F b₁ i → Bool} {c : Q i V «L» i Cfg F x i} («P» : Q
         i V «L» i Exhibit F c i) {«p»}
-abbrev _root_.Grammar.Step.Fiber := (i : I) → {«u» // V A i back «u» = c
+abbrev _root_.Grammar.Step.Fiber (c : Q i «L» i K Cfg x i) := (i : I) → {«u» // V A i back «u» = c
     i}
 abbrev _root_.Grammar.Step.Parts := (i : I) × V «P» i I
 abbrev _root_.Grammar.Step.Parts.desc (s : Grammar.Step.Parts «P») := «P» s.1 |>.d s.2
@@ -2503,7 +2503,7 @@ open Classical
 variable {«S» : Signals D₁} {«w» «k» l m n}
 def _root_.Function.lowBits : ℕ → FnZ D₁ → Signals D₁ := μ n x Set.range fun i : Fin n => ν s x s
     |>.testBit i
-def _root_.Nat.Low («S» : Signals D₁) «k» n x := Nat.Makes «w» «S» «k» <| Function.lowBits n x
+def _root_.Nat.Low «w» («S» : Signals D₁) «k» n x := Nat.Makes «w» «S» «k» <| Function.lowBits n x
 section
 variable {x y : D₁ → ℤ} (h : Nat.Low «w» «S» «k» n x)
 local notation "W" => «w».Low «S» «k» n
@@ -2519,7 +2519,7 @@ theorem _root_.Nat.Low.const a : W <| k a := by
   apply Nat.Makes.stop
   rintro _ ⟨i,rfl⟩
   exact .inr By.grind
-def _root_.Nat.Low.bit i hi := Nat.Makes.bit h mk G .«mk» i hi rfl
+def _root_.Nat.Low.bit {i} hi := Nat.Makes.bit h mk G .«mk» i hi rfl
 theorem _root_.Nat.Low.of_bit (h : ∀ i < n, «w».Bit «S» «k» ν s x s |>.testBit i) : Nat.Low «w» «S»
     M n «k» n x := by
   simpa [Nat.Low, Function.lowBits] using Nat.Makes.range fun i : Fin n => By.simp_all
@@ -2679,7 +2679,7 @@ theorem _root_.Signals.Digits.eq {y} (h : «S».Digits «w» «k» m) (g : «S»
     (hx : Q s V m s natAbs ≤ Q n) (hy : Q s V y s natAbs ≤ Q n) :
     «w».Test «S» M B n 2 B B «k» l 2 ν s m s = y s := by
   simpa using Codec.Easy.eq (x:=(mk _ hx ·)) (y:=(mk _ hy ·)) F Codec.easy_signed_iff.mpr h By.tauto
-def _root_.Nat.NDigits «S» «k» (x : FnN D₁) := Signals.Digits «w» «S» «k» (x ·)
+def _root_.Nat.NDigits «w» «S» «k» (x : FnN D₁) := Signals.Digits «w» «S» «k» (x ·)
 section
 variable {x y} (h : Nat.NDigits «w» «S» «k» x) (g : Nat.NDigits «w» «S» l y)
 section
@@ -2952,10 +2952,10 @@ theorem _root_.Codec.Emissions.hit {x a} : q x a ≠ 0 → E i a = r.dst i x := 
   by_contra
   apply ha
   exact r.apply .. R by simp_all
-def _root_.Codec.Emissions.mono k' : «k» ≤ k' → c.Emissions «w» «S» k' q Y := ν h ⟨r.dst,
+def _root_.Codec.Emissions.mono {k'} : «k» ≤ k' → c.Emissions «w» «S» k' q Y := ν h ⟨r.dst,
     r.amount, ν i r.dst_easy i |>.mono h, ν i r.amount_easy i |>.mono h, μ i x r.small .. R
     h.pow_le_pow_right zero_lt_two, r.spec⟩
-def _root_.Codec.Emissions.add «J» [Fintype «J»] q' (r' : c.Emissions «w» «S» «k» q' «J») :
+def _root_.Codec.Emissions.add {«J»} [Fintype «J»] {q'} (r' : c.Emissions «w» «S» «k» q' «J») :
     c.Emissions «w» «S» «k» (ν x q x + q' x) <| Y ⊕ «J» := by
   use Sum.elim r.dst r'.dst, Sum.elim r.amount r'.amount, Sum.rec r.dst_easy r'.dst_easy, Sum.rec
     r.amount_easy r'.amount_easy, Sum.rec r.small r'.small

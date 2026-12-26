@@ -48,7 +48,7 @@ def _root_.RingHom.ofDesc (f : μ → «S») (g : p.WittVector «R» →+* «S»
     obtain ⟨x,rfl⟩ := a.ofFull_surjective
     obtain ⟨y,rfl⟩ := b.ofFull_surjective
     simp [← map_mul,h]
-def _root_.Nat.wittW.map «F» [FunLike «F» ..] [RingHomClass «F» «R» «S»] : «F» → μ
+def _root_.Nat.wittW.map {«F»} [FunLike «F» ..] [RingHomClass «F» «R» «S»] : «F» → μ
     →+* p.wittW s «S» := by
   intro f
   apply RingHom.ofDesc J Z x Nat.wittW.mk J w f x.slot w Nat.wittW.ofFull.comp WittVector.map f
@@ -158,8 +158,8 @@ abbrev _root_.Profile.Shape.mul : Profile.Shape.id.Bilin Profile.Shape.id Profil
   map_f φ := By.norm_num
   scale_l c x y := mul_assoc ..
   scale_r c x y := mul_left_comm ..
-def _root_.Profile.Shape.Unary.Reflects m n «S» «T» (g : Profile.Shape.Unary m n «S» «T») := Q i E
-  j m * S.w i = n * T.w j ∧ ∀ «R» [CommRing «R»] (x : S.X «R»), T.coord F g.f x j = S.coord x i
+def _root_.Profile.Shape.Unary.Reflects {m n «S» «T»} (g : Profile.Shape.Unary m n «S» «T») := Q i E
+  j m * S.w i = n * T.w j ∧ ∀ {«R»} [CommRing «R»] (x : S.X «R»), T.coord F g.f x j = S.coord x i
 end
 section
 -- Revised for ShortFLT9, adapted from OpenAI.
@@ -286,7 +286,7 @@ variable (g : Angle)
 def _root_.Angle.omega_pos := g.mass_mid ▸ g.mid.mass_pos
 def _root_.Angle.mid_le := g.mid_le_wide.trans g.wide_le
 def _root_.Angle.left_lt_right := g.left_lt_wide.trans g.wide.lt R g.wide_lt_right
-def _root_.Angle.radii x y z r₁ r₂ r hx hy (hz : z ∈ g.mid) (hr : Z r) (he : r₁+r₂=r) (hv :
+def _root_.Angle.radii {x y z r₁ r₂ r} hx hy (hz : z ∈ g.mid) (hr : Z r) (he : r₁+r₂=r) (hv :
     r₁*x+r₂*y=r*z) := g.radii_wide hx hy F g.mid_le_wide hz hr he hv
 attribute [simp] Angle.mass_left Angle.mass_right Angle.mass_mid
 def _root_.Angle.side b := cond b g.right g.left
@@ -508,7 +508,7 @@ open Topology
 variable {«E» «F»} [Finite «E»]
 section
 variable («L»)
-def _root_.Nat.Primes.LocalModel.boseImplFee (a c : Plane) i :=
+def _root_.Nat.Primes.LocalModel.boseImplFee («S» : Profile.Shape) (a c : Plane) i :=
   Nat.card S.D * Real.boseCost G Dist.dist a c L w Real.log «L».threshold i
 theorem _root_.Nat.Primes.LocalModel.BoseImpl.tends_fee «S» a c :
     Filter.Tendsto W «L».boseImplFee «S» a c F Nat.Primes.LocalModel.U «B» mk 𝓝 := by
@@ -674,7 +674,7 @@ variable {«B»} [FieldZero «B»] {«p»}
 section
 variable («L» : Nat.Primes.LocalModel «B» «p»)
 def _root_.Nat.Primes.LocalModel.μ := ν I Function.boseDistZoom («L».pot I · 1)
-structure _root_.Nat.Primes.LocalModel.QueryLaws where
+structure _root_.Nat.Primes.LocalModel.QueryLaws («L» : p.LocalModel «B») where
   shift_query {I «S» a c s} (hs : Z s) d :
     («L».query I «S» a c s).shift d = «L».query I «S» B a d B c d s
   res_query {I «J» «S» a c s}: Z s → «J» ≤ I → («L».query I «S» a c s).res «J» = «L».query «J» «S» a
@@ -699,12 +699,12 @@ structure _root_.Nat.Primes.LocalModel.QueryLaws where
           («L».query I «V» a c B s t) μ i z g.f G x i z <| y i z
   cap_query {I a c s} «S» [Fintype S.D] : Z s → («L».query I «S» a c s).«cap» a = S d («L».ask I a c
       M F S.w d s).«cap» a
-  realizes_read_ask {I c s «u»} {«X» } [Finite.Each «X»]
-      [Nonempty.Each «X»] {A} {x : J Q i «X» «B»} : (tail i F Nat.Primes.LocalModel.U «B» V A i
+  realizes_read_ask {I c s «u»} {«X» : Nat.Primes.LocalModel.ι «B» → Type} [Finite.Each «X»]
+      [Nonempty.Each «X»] {A} {x : J Q i «X» «B»} : ((tail i F Nat.Primes.LocalModel.U «B» V A i
           Typed I F x i ∧ Q z x i z ∈ «L».S i) → «L».av «u» = Real.exp L s → Z s → («L».ask I 0 c s
               |>.read μ i z «L».red i G x i z : Ultrafilter.Series.Read «L».series A).Realizes ν i
-                  (Cone.PriceModel.legPower «L».lab ν z «u» * x i z).atSite c
-  ub_tap_read_ask {I a c s} {«X» } [Finite.Each «X»]
+                  (Cone.PriceModel.legPower «L».lab ν z «u» * x i z).atSite c)
+  ub_tap_read_ask {I a c s} {«X» : Nat.Primes.LocalModel.ι «B» → Type} [Finite.Each «X»]
       [Nonempty.Each «X»] {A Y} [Finite Y] {f : J Q i «X» Y} (hf : tail i F
       Nat.Primes.LocalModel.U «B» V A i Typed I <| f i) {x : Q i Y → _} (hx : tail i F
           Nat.Primes.LocalModel.U «B» Pairwise μ y z G p «L».av «L».lift i G x i y - «L».lift i G x
@@ -746,7 +746,7 @@ class _root_.UnivBose where
       S.lab s → L'.toPriceAt = S.lab s' → «L».μ = L'.μ
 section
 -- Revised for ShortFLT9, adapted from OpenAI.
-def _root_.Function.boseSliceDegree m n («w» : n.Fin → m.Fin) : Fin u M n m := mk _ by
+def _root_.Function.boseSliceDegree {m n} («w» : n.Fin → m.Fin) : Fin u M n m := mk _ by
     simpa using Finset.sum_le_sum (s := Finset.univ) Local i «w» i |>.isLt.le
 abbrev _root_.Nat.boseSliceSlice m n D := {«w» : Fin n → Fin m // «w».boseSliceDegree = D}
 variable {«L»} {«X» D : Type} {«M» : Cone.PriceModel.Leg «L» «X»} {s}
@@ -1138,7 +1138,7 @@ lemma _root_.Ultrafilter.Series.World.Has.post_tapSeq {s} (hx: W.Has (Cone.Secto
   rw [Ultrafilter.Series.World.has_tapSeq] at hx ⊢
   use hx.1.map _
   exact hx.2.map _
-def _root_.Cone.Sector.Probe.push :=
+def _root_.Cone.Sector.Probe.push («P» : I.Probe «L» «X») (f : Q i «X» i →+ Y i) :=
   Cone.Sector.Probe.tapSeq J w Real.coneUp P.exists_le_tapSeq.choose |>.transfer f «P»
 section
 variable (hf : Q i Function.Surjective <| f i)
@@ -1228,8 +1228,8 @@ Authors: Zhouhang Zhou, Yury Kudryashov, Sébastien Gouëzel, Rémy Degenne
 open ENNReal
 variable {«B»} [FieldZero «B»] {«p»}
   {«L» : Nat.Primes.LocalModel «B» «p»} {I «J» : Cone.Sector} {«S» a b h s t «k»} {f g j : ℝ → ℝ}
-def _root_.Real.bend : W F FnR ℝ := μ f r Max.max h <| f r - «k» / r
-def _root_.Real.gLine := Real.bend a s k b
+def _root_.Real.bend (h «k» : ℝ) : W F FnR ℝ := μ f r Max.max h <| f r - «k» / r
+def _root_.Real.gLine a b s := Real.bend a s k b
 lemma _root_.LT.lt.radial_line : OVal s → Real.Radial a G a.gLine b s := P LT.lt.hinge
 lemma _root_.Real.Radial.radial_bend_pos : Real.Radial a f → OVal «k» → Real.Radial
     h G h.bend «k» f := by
@@ -1307,7 +1307,7 @@ instance : MeasureTheory.Measure.Spectrum <| «L».μShape I «S» b where
         tsum_fintype]
     exact ENNReal.sum_lt_top.mpr cap P «L».bose.μ_Ici_lt_top hl
 end
-abbrev _root_.Nat.Primes.LocalModel.gQ (a b s : ℝ) : «L».Screen I «S»
+abbrev _root_.Nat.Primes.LocalModel.gQ («L» : p.LocalModel «B») I «S» (a b s : ℝ) : «L».Screen I «S»
     :=
     «L».query I «S» a.coneUp b.coneUp s
 lemma _root_.LE.le.up_le : a ≤ h → J Local r I r.temp a.coneUp ≤ r.temp F Real.coneUp h := by
@@ -1602,7 +1602,7 @@ def _root_.Real.Span.defect (hg : a.Span g «R») :
   unfold Cone.Sector.Probe.defect Cone.Sector.Probe.cap
   simp
 end
-def _root_.Real.Rep (f : FnR ℝ) («P» : «L».Screen I «S») :=
+def _root_.Real.Rep a (f : FnR ℝ) («P» : «L».Screen I «S») :=
   E e Real.Span a e «P» ∧ J OVal r a.gClip e r = f r
 lemma _root_.Real.Rep.congr : a.Rep f «P» → (J OVal r f r = g r) → a.Rep g «P» := by
   rintro ⟨e, he⟩ h
@@ -1725,7 +1725,7 @@ variable {«B»} [FieldZero «B»] {«p»} {«L» : Nat.Primes.LocalModel «B» 
 section
 local notation "W" => Nat.Primes.LocalModel.gQ «L» I «S»
 local notation "V" => «L».μShape I «S» 1
-def _root_.Real.Test h s c «k» b := E «X» (W) b a 0 ≤ «X» ∧ «X» ≤ (W) b a 0 ⊔ (W) b h s ∧
+def _root_.Real.Test a f «P» h s c «k» b := E «X» (W) b a 0 ≤ «X» ∧ «X» ≤ (W) b a 0 ⊔ (W) b h s ∧
     «X» ⊔
   a.coneUp.probeTap = «P» ∧ b.Rep G b.bend «k» f G X.pull b.coneUp G «L».sc «S» c
 structure _root_.Real.Cert a f («P» : «L».Screen I «S») where
@@ -2090,7 +2090,7 @@ abbrev _root_.Angle.segreEnv (g : Angle) n «R» : Cone.Env <| Bool × Fin n →
 lemma _root_.Segre.typed {g n «R» Y} (f : (Bool × Fin n → «R») → Y) : Angle.segreEnv g .. |>.Typed
     g.all f := J P he congrArg f <| funext ν i he i <| g.side_le i.1
 variable {ι} {«u» : Ultrafilter ι}
-def _root_.Angle.outputs {«L» : «u».Series} g n «R» [CommRing.Each «R»] [Finite.Each «R»] :
+def _root_.Angle.outputs {«L» : «u».Series} g n {«R»} [CommRing.Each «R»] [Finite.Each «R»] :
     g.all.Probe «L» «R» → «L».Read (Angle.segreEnv g n <| «R» ·) := ν «P» Finset.univ.sup fun «k» :
         Fin fee ν n => P.read μ _ x Function.segreCoeff x «k»
 variable («L» : «u».Series)
@@ -2106,7 +2106,8 @@ section
 variable {ι} {«u» : Ultrafilter ι} {«L» : «u».Series} {«W» : «L».World}
   (g : Angle) (n : ℕ) {«R» : ι → Type} [CommRing.Each «R»] [Finite.Each «R»]
 abbrev _root_.Angle.envs («R» : TyOn ι) := (Angle.segreEnv g n <| «R» ·)
-abbrev _root_.Ultrafilter.Series.Sides := Q b Cone.Sector.Probe «L» F g.side b «R»
+abbrev _root_.Ultrafilter.Series.Sides («L»: «u».Series) (g: Angle) «R» [CommRing.Each «R»]
+    [Finite.Each «R»] := Q b Cone.Sector.Probe «L» F g.side b «R»
 local notation "X" => g.envs n «R»
 def _root_.Angle.segreInputs : «L».Sides g «R» → «L».Read X :=
     ν A Finset.univ.sup ν i A i.1 |>.read μ _ x x i
@@ -2397,7 +2398,7 @@ theorem _root_.Cone.Env.Mux.eventually_floorScore_lt [Finite D] {h} (hh : OVal h
 end
 -- Revised for ShortFLT9, adapted from OpenAI.
 open NumberField Kronecker
-def _root_.Nat.Packet.slice «K» [Field «K»] q A «L» («P» : q.Packet «K» <| A × «L»)
+def _root_.Nat.Packet.slice {«K»} [Field «K»] {q A «L»} («P» : q.Packet «K» <| A × «L»)
     : «L» → Nat.Packet «K» q A := ν l .«mk» P.angle P.stage ν a P.leaf fee a l
 abbrev _root_.Width.Cost «K» [Field «K»] :=
   ∀ «X» [Finite «X»] [Nonempty «X»] {A : Cone.Env «X»}, A.Test «K» → ℝ

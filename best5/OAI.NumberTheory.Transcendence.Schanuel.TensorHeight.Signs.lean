@@ -7,7 +7,7 @@ def _root_.Nat.wild : ℕ → ℝ := ν «p» W «p» 2 1
 variable (p₁) (short₁ : Bool)
 def _root_.Nat.vf := if short₁ then p₁.wild else Nat.wild p₁ / 2
 def _root_.Nat.shapeDepth m := m - 2 * Nat.vf p₁ short₁
-def _root_.Bool.ε «R» [One «R»] [Neg «R»] : Bool → «R» := ν short if short then 1 else ν
+def _root_.Bool.ε {«R»} [One «R»] [Neg «R»] : Bool → «R» := ν short if short then 1 else ν
 def _root_.Real.shapeScore σ c d := ν C (Real.exp names L σ * p₁.sqrt * Real.sqrt M d C M 2 c d) c
     / fee p₁
 inductive _root_.Nat.Primes.shapeLocal («p» : Nat.Primes) q (x : p.val.PadicAlgCl) gain : Prop
@@ -33,7 +33,7 @@ structure _root_.LT.lt.Credible («F» : Spectral.Flag) σ q hq g where
 def _root_.Spectral.Flag.shapePenalty («F» : Spectral.Flag) := names p Real.log μ mk F.α + F.α 1 ^ 2
 def _root_.PadicAlgCl.shapeCorr {«p»} [Fact p.Prime] («w» z : PadicAlgCl «p») :=
   Real.log G Max.max 1 ‖z‖ - Real.log G Max.max ‖Fin.shapeRow «w» z 0‖ ‖Fin.shapeRow «w» z 1‖
-def _root_.LT.lt.Witness «p» [Fact p.Prime] q hq («w» : PadicAlgCl «p») z g := «w».shapeCorr z ≤
+def _root_.LT.lt.Witness {«p»} [Fact p.Prime] {q} hq («w» : PadicAlgCl «p») z g := «w».shapeCorr z ≤
     p.wild * Real.log «p» ∧ E «F» F.FitsLocal G Fin.shapeRow «w» z ∧ LT.lt.Credible «F»
         «F».shapePenalty q hq C M g F Real.log «p» ν F «w».shapeCorr z ∧ (OVal F.w → tail p F.cross
             Fin.shapeRow «w» z) ∧ («p» ≠ 2 → G S fee μ z → G S u μ z → g = 0 ∧ F.Null)
@@ -53,7 +53,7 @@ theorem _root_.Cyclic.psi_freq («F» : Spectral.Flag) hq : F.psi F q.cyclicFreq
         MeasureTheory.integral_Ico_eq_integral_Ioc,
     intervalIntegral.integral_of_le <| by linarith [hq.log_pos]]
   simp [div_eq_mul_inv, Real.exp_neg]
-def _root_.Real.chosenW σ c d := Real.exp names L σ * Real.sqrt q * Real.sqrt M d C M 2 c d
+def _root_.Real.chosenW q σ c d := Real.exp names L σ * Real.sqrt q * Real.sqrt M d C M 2 c d
 end
 -- Revised for ShortFLT9, adapted from OpenAI.
 /-
@@ -459,7 +459,7 @@ end
 section
 variable {«K» «S» «X» Y} [Field «K»] [NumberField «K»] [TensorHeight.Places «K»] [Fintype «X»]
     [Fintype Y]
-abbrev _root_.TensorHeight.WeightTest := TensorPrice.Obj «K» «S» → FnP ℤ
+abbrev _root_.TensorHeight.WeightTest «K» «S» [Field «K»] := TensorPrice.Obj «K» «S» → FnP ℤ
 variable (L₁) (v₁ : «X» → «K») (a₁ b₁ : ℝ) (W₁ : TensorHeight.WeightTest «K» «S») {«L» : Layout «S»
     «X»} {A v} {z : Y → «K»} {a b a' b' : ℝ} {«W» W' W'' : TensorHeight.WeightTest «K» «S»}
 def _root_.TensorHeight.WeightTest.LocalExpansion := v₁.IntegralEntries ∧ E «u»
@@ -1501,7 +1501,7 @@ lemma _root_.Place.le_abvMax (hx : Set.range x |>.Finite) i : v.abv F x i ≤ v.
   le_ciSup (show BddAbove p Set.range v.abv ∘ x by
     rw [Set.range_comp]
     exact hx.image _ |>.bddAbove) i
-def _root_.Place.abvMax_le r hr (h : Q i v.abv F x i ≤ r) := Real.iSup_le h hr
+def _root_.Place.abvMax_le {r} hr (h : Q i v.abv F x i ≤ r) := Real.iSup_le h hr
 lemma _root_.Place.abvMax_pos : V Set.range x Finite → tail x → OVal v.abvMax x := by
   intro hx hx0
   have := Function.ne_iff.mp hx0
@@ -1524,9 +1524,9 @@ lemma _root_.RingHom.sum_weight_above : ∑ «w» : i.placeAbove v₁, w.val.wei
   rw [← finsum_eq_sum_of_fintype, finsum_subtype_eq_finsum_cond]
   simp_all [finsum_eq_if, RingHom.sum_weight_comap]
 variable {v : FinPlace «K»}
-def _root_.Eq.over' {«w» : FinPlace «L»} i : w.comap i = v → V Place.fin «w» comap i
+def _root_.Eq.over' {«w» : FinPlace «L»} {i} : w.comap i = v → V Place.fin «w» comap i
     = Place.fin v := ν h congrArg Place.fin h
-abbrev _root_.RingHom.finPlaceAbove := {«w» // FinPlace.comap i «w» = v}
+abbrev _root_.RingHom.finPlaceAbove v := {«w» // FinPlace.comap i «w» = v}
 variable (v)
 def _root_.FinPlace.aboveEquiv : i.finPlaceAbove v ≃ i.placeAbove F Place.fin v := Equiv.ofBijective
   (mk _ Eq.over' ·.property) ⟨J P h By.grind, by

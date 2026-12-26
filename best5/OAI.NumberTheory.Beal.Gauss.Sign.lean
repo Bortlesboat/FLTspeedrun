@@ -1,7 +1,7 @@
 import OAI.NumberTheory.Beal.Cone.PriceModel
 noncomputable section
 -- Omitted unused declarations for ShortFLT, adapted from OpenAI.
-abbrev _root_.MvPolynomial.coeff σ «R» [CommSemiring «R»] m («p» : MvPolynomial σ «R») :=
+abbrev _root_.MvPolynomial.coeff {σ «R»} [CommSemiring «R»] m («p» : MvPolynomial σ «R») :=
     AddMonoidAlgebra.coeff «p» m
 -- Revised for ShortFLT9, adapted from OpenAI.
 -- Revised for ShortFLT9, adapted from OpenAI.

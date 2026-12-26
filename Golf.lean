@@ -234,7 +234,7 @@ def checkText (st : Command.State) (text : String) (old? : Option Base) (hb : Na
     | some d =>
       unless sameConst c d (proofs.contains c.name) do
         if let (.defnInfo x, .defnInfo y, some env0) := (c, d, env0?) then
-          if x.levelParams == y.levelParams && x.type == y.type then
+          if x.levelParams == y.levelParams && x.type == y.type && sameArgs x.type y.type && ((sameBi x.type y.type).run' {}).run then
             if ← sameValue env0 fin.env x.value y.value then continue
         return Json.mkObj [("ok", false), ("ms", ms), ("err", toJson #[s!"changed {c.name}"]), ("name", c.name.toString),
           ("old", ← argsOf fin.env c.type), ("new", ← argsOf fin.env d.type)]

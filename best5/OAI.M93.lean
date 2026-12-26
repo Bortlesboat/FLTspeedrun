@@ -78,7 +78,7 @@ theorem _root_.Gauss.Trial.body_sep : T.body a «p» w₃ |>.Sep :=
   V ExtendedRiemannHypothesis.View.Separates.sep_view T.sep add_right _
 def _root_.Gauss.Trial.price := T.body a «p» w₃ |>.cost T.env
 def _root_.RingHom.System.coldPrice «w» := T₁.price S.arena S.cold «w»
-def _root_.RingHom.System.loss «w» v t (s : S.Ω v t) :=
+def _root_.RingHom.System.loss «w» {v t} (s : S.Ω v t) :=
   S.coldPrice T₁ «w» - T₁.price S.arena F S.lab s «w»
 structure _root_.RingHom.System.Valid where
   hom {«ν» «X» : Type} [Finite «ν»] [Finite «X»] [Nonempty «X»] (T₁: Gauss.Trial A «ν» «X») «w»
@@ -190,7 +190,7 @@ theorem _root_.Ultrafilter.Asymptotic.mk_congr : b =ᶠ[«u»] g → «u».asymp
 def _root_.Ultrafilter.Asymptotic.rep x := Ultrafilter.Asymptotic.mk_surjective «u» x |>.choose
 @[simp] theorem _root_.Ultrafilter.Asymptotic.mk_rep x : «u».asymptoticMk x.rep = x :=
     Ultrafilter.Asymptotic.mk_surjective .. |>.choose_spec
-def _root_.Ultrafilter.Pre (f g : FnR ι) := J OVal ε tail i «u» f i ≤ g i + ε
+def _root_.Ultrafilter.Pre («u» : Ultrafilter ι) (f g : FnR ι) := J OVal ε tail i «u» f i ≤ g i + ε
 theorem _root_.Eq.pre_eq : «u».asymptoticMk b = «u».asymptoticMk g → «u».Pre b g := names h _ hε V
     V Ultrafilter.Asymptotic.mk_eq.mp h eventually hε.ge_mem_nhds mono By.grind
 theorem _root_.Filter.EventuallyLE.pre_ev : b ≤ᶠ[«u»] g → «u».Pre b g := names h _ hε h.mono <| by
@@ -408,7 +408,7 @@ theorem _root_.Eq.split_of_left : I.lo = J.lo → J.hi < I.hi → E «K» I.Spli
   μ hl hh receipt (.«mk» _ _ hh) hl By.simpa
 theorem _root_.LT.lt.split_of_right : I.lo < K.lo → K.hi = I.hi → E «J» I.Split «J» «K» :=
   μ hl hh receipt (.«mk» _ _ hl) rfl By.simp_all
-def _root_.Cone.Sector.Bisect := I.Split «J» «K» ∨ I.Split «K» «J»
+def _root_.Cone.Sector.Bisect (I : Cone.Sector) «J» «K» := I.Split «J» «K» ∨ I.Split «K» «J»
 local notation "k" => I.Bisect «J» «K»
 theorem _root_.Cone.Sector.Split.bisect : I.Split «J» «K» → k := .inl
 theorem _root_.Cone.Sector.Bisect.symm : k → I.Bisect «K» «J» := or_comm.mp
@@ -529,10 +529,10 @@ variable («Γ» : «L».Ctx «C»)
 def _root_.Ultrafilter.Series.Ctx.Typed I (x : J Q i «C» «X» i) := tail i «u» V Γ.A i Typed I <| x i
 def _root_.Ultrafilter.Series.Ctx.Local (A : Cone.Env.Each «X») (x : J Q i «C» _) :=
   tail i «u» V Γ.A i «Local» F A i <| x i
-structure _root_.Ultrafilter.Series.Ctx.Ext (Δ : «L».Ctx D) f where
+structure _root_.Ultrafilter.Series.Ctx.Ext (Γ : Q) (Δ : «L».Ctx D) f where
   local' : Δ.Local Γ.A f
   more : tail i «u» E b' Δ.b i = V Γ.b i comap F f i + b'
-structure _root_.Ultrafilter.Series.Ctx.Iso (Δ : «L».Ctx D) (e : Q i _)
+structure _root_.Ultrafilter.Series.Ctx.Iso (Γ : Q) (Δ : «L».Ctx D) (e : Q i D i ≃ «C» i)
     where
   env : tail i «u» V Δ.A i IsIso F Γ.A i <| e i
   body : tail i «u» Δ.b i = V Γ.b i comap F e i
@@ -1381,9 +1381,9 @@ structure _root_.Ultrafilter.Series.Tag («L» : «u».Series) where
   [fin : Finite.Each «X»] [grp : AddCommGroup.Each «X»]
   probe : «L».Raw «X»
 attribute [instance] Ultrafilter.Series.Tag.fin Ultrafilter.Series.Tag.grp
-abbrev _root_.Ultrafilter.Series.Args : «L».Tag → TyOn ι :=
+abbrev _root_.Ultrafilter.Series.Args («L» : «u».Series) : «L».Tag → TyOn ι :=
     Ultrafilter.Series.Tag.X
-abbrev _root_.Ultrafilter.Series.Samples := «L».Args.saturationSample
+abbrev _root_.Ultrafilter.Series.Samples («L» : «u».Series) := «L».Args.saturationSample
 section
 structure _root_.Ultrafilter.Series.Chart («L» : «u».Series) where
   «C» : _
@@ -1790,7 +1790,7 @@ theorem _root_.Ultrafilter.Series.World.supplies_prod : W.Supplies F P.prod «Q�
   intro h D _ _ Δ f e
   erw [Ultrafilter.Series.Ctx.inc_prod ,
       h.1.ext e |>.inc, V h.1.ext e inc_att _ μ i d c.eval .., h.2.ext e |>.inc, add_zero]
-def _root_.Ultrafilter.Series.World.Supplies.eval c : W.root ≤ c → c.Recovers x → V W.ctx c
+def _root_.Ultrafilter.Series.World.Supplies.eval {c} : W.root ≤ c → c.Recovers x → V W.ctx c
     Supplies «P» F c.eval x := μ hc r hc.lift_supplies.mp w h.congr r.mono W hi V funext hi symm
 theorem _root_.Ultrafilter.Series.World.supplies_iff : W.Supplies «P» x ↔ E y W.Local P.B y ∧ W.Free
     P.b ν i J tail «w» F x i y i «w» := by
@@ -2150,7 +2150,7 @@ theorem _root_.Gauss.Arena.Dominates.price_le {a b} {«p» q : Cone.PriceAt «B�
         this.eval_ne
         hq.inj «w») _
 include hs
-def _root_.RingHom.System.Core.price_le «w» v t (s : S.Ω v t) :=
+def _root_.RingHom.System.Core.price_le «w» {v t} (s : S.Ω v t) :=
   Gauss.Arena.Dominates.price_le «T» F hs.dom s hs.cold_good F hs.good s «w»
 theorem _root_.RingHom.System.Core.bounded_price: «S».gaussBounded F T.price S.arena:= J P «w»
     Function.Bdd.of_interval ν s le_trans F neg_le_neg W hs.price_le F T.scale J M 1 «w» s <| by
@@ -2209,14 +2209,14 @@ structure _root_.Ultrafilter.Series.ProbeRequest («L» : «u».Series) («X» :
   «P» : «L».Raw Y
   f : J Q i «X» Y i
 attribute [instance] Ultrafilter.Series.ProbeRequest.fin Ultrafilter.Series.ProbeRequest.grp
-def _root_.Function.Each.semantics («p» : «L».ProbeRequest «X») («W» : «L».World) x :=
+def _root_.Function.Each.semantics A («p» : «L».ProbeRequest «X») («W» : «L».World) x :=
   W.Assigns A x ∧ W.Supplies p.P μ i «w» p.f i <| x i «w»
 abbrev _root_.Ultrafilter.Series.ProbeRequest.join («p» q : «L».ProbeRequest «X») : «L».ProbeRequest
     «X» := G F p.P.prod q.P ν i J tail x F p.f i q.f i x
 variable (L₁ : «u».Series)
 abbrev _root_.Ultrafilter.Series.probeRequestEmpty «X» : L₁.ProbeRequest «X» :=
   G F Ultrafilter.Series.Raw.tap 0 cap ()
-def _root_.Ultrafilter.Series.Read «X» (A : Cone.Env.Each «X») [Finite.Each
+def _root_.Ultrafilter.Series.Read {«X»} (A : Cone.Env.Each «X») [Finite.Each
     «X»]
     [Nonempty.Each «X»] := ↥ F Set.range (A.semantics («L» := L₁))
 variable [Finite.Each «X»] [Nonempty.Each «X»] («R» : «L».Read A) {«S» : «L».Read A} {«p» :
@@ -2363,7 +2363,7 @@ theorem _root_.Ultrafilter.Series.Ctx.price_base : K L₁.ctxBase A₁ |>.price 
   simp [Ultrafilter.Series.Ctx.price, Cone.Costs.cost_tap_zero, Ultrafilter.Asymptotic.mk_const]
 theorem _root_.Ultrafilter.Series.assigns_base : V L₁.ctxBase A₁ Assigns A₁ k id :=
     ⟨Filter.Eventually.of_forall By.simp, Ultrafilter.Series.Ctx.at_body By.simp⟩
-def _root_.Ultrafilter.Series.Read.cost := V «L».ctxBase A eval «R» k id
+def _root_.Ultrafilter.Series.Read.cost («R» : G) := V «L».ctxBase A eval «R» k id
 variable («R» «S» d)
 def _root_.Ultrafilter.Series.Read.UB := ∀ D [Finite.Each D] [Nonempty.Each D] ⦃Γ : «L».Ctx D⦄
     x,
@@ -2692,7 +2692,7 @@ theorem _root_.Ultrafilter.Series.Read.Bound.bound_fresh {D «T» : Ultrafilter.
 end
 -- Revised for ShortFLT9, adapted from OpenAI.
 variable {x : «u».Asymptotic} {y b r s ε}
-def _root_.Ultrafilter.Asymptotic.Near := |x - «u».asymptoticConst r| ≤ «u».asymptoticConst ε
+def _root_.Ultrafilter.Asymptotic.Near x r ε := |x - «u».asymptoticConst r| ≤ «u».asymptoticConst ε
 section
 variable (h : x.Near r ε)
 include h
