@@ -26,3 +26,6 @@ OAI/M93.lean 759 commands 127 with errors
 OAI/M41.lean: loaded in 52s, 163 commands, errors 0
 OAI/M41.lean memory 2.3 free 12.5 hung 0 at 56s
 HIT 5 -> 3 66ms Nat.Polygon.Small.sum_bound :: cases h ;   grind <= split exact h.weight _ tauto
+HIT 5 -> 3 465ms Patch.Network.Joint.left_mem :: unfold Patch.Network.Joint.legs ;   grind <= simp [Patch.Network.Joint.legs] grind
+OAI/M41.lean 10/21 commands 403 -> 399 (4) 103s {'deep cases': 2, 'deep unfold': 2}
+HIT 8 -> 2 109ms Patch.card_bdy :: simp ;   ring <= simp [two_mul, pow_mul, pow_add]
