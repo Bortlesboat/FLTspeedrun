@@ -135,6 +135,29 @@ def parseOne (st : Command.State) (text : String) : Option String := Id.run do
   if log.hasErrors || !Parser.isTerminalCommand stx then return some "parse rest"
   return none
 
+/-- Arguments of a type: name, bracket, the earlier arguments that its type mentions, the type as Lean
+prints it; the last entry is the conclusion. -/
+def argsJson (ty : Expr) : MetaM Json := Meta.forallTelescope ty fun xs r => do
+  let mut out := #[]
+  let pp (e : Expr) : MetaM String := try pure (toString (← PrettyPrinter.ppExpr e)) catch _ => pure "?"
+  let ids := xs.map (·.fvarId!)
+  let dep (e : Expr) : List Nat :=
+    let fv := (collectFVars {} e).fvarSet
+    (List.range xs.size).filter fun d => fv.contains ids[d]!
+  for x in xs do
+    let d ← x.fvarId!.getDecl
+    let k := match d.binderInfo with | .default => 0 | .implicit => 1 | .strictImplicit => 2 | .instImplicit => 3
+    out := out.push (Json.arr #[d.userName.eraseMacroScopes.toString, toJson (k : Nat), toJson (dep d.type), ← pp d.type])
+  out := out.push (Json.arr #["", toJson (9 : Nat), toJson (dep r), ← pp r])
+  return Json.arr out
+
+def argsOf (env : Environment) (ty : Expr) : IO Json := do
+  let r ← ((argsJson ty).run' {} {} |>.toIO { fileName := "", fileMap := default, maxHeartbeats := 100000000,
+    options := ({} : Options).setNat `pp.maxSteps 100000 |>.setNat `format.width 1000000 } { env }) |>.toBaseIO
+  return match r with
+    | .ok (j, _) => j
+    | .error _ => Json.null
+
 def checkText (st : Command.State) (text : String) (old? : Option Base) (hb : Nat)
     (expected : Array ConstantInfo) (proofs : NameSet) (single := false) (allowSorry := false)
     (env0? : Option Environment := none) : IO Json := do
@@ -160,7 +183,8 @@ def checkText (st : Command.State) (text : String) (old? : Option Base) (hb : Na
         if let (.defnInfo x, .defnInfo y, some env0) := (c, d, env0?) then
           if x.levelParams == y.levelParams && x.type == y.type then
             if ← sameValue env0 fin.env x.value y.value then continue
-        return Json.mkObj [("ok", false), ("ms", ms), ("err", toJson #[s!"changed {c.name}"])]
+        return Json.mkObj [("ok", false), ("ms", ms), ("err", toJson #[s!"changed {c.name}"]), ("name", c.name.toString),
+          ("old", ← argsOf fin.env c.type), ("new", ← argsOf fin.env d.type)]
   return Json.mkObj [("ok", true), ("ms", ms)]
 
 partial def treeJson (s : Syntax) : Json :=
@@ -517,22 +541,6 @@ partial def load (path : String) (mod : Name) : IO FileState := do
     ps := ps'
   return { input, cmds }
 
-/-- Leading arguments of a type: name, bracket, and the earlier arguments that its type mentions. -/
-partial def argsJson (ty : Expr) : Json := Id.run do
-  let mut out := #[]
-  let mut t := ty
-  let mut j := 0
-  repeat
-    match t with
-    | .forallE n a b x =>
-      let deps := (List.range j).filter fun d => a.hasLooseBVar (j - 1 - d)
-      let k := match x with | .default => 0 | .implicit => 1 | .strictImplicit => 2 | .instImplicit => 3
-      out := out.push (Json.arr #[n.eraseMacroScopes.toString, toJson (k : Nat), toJson deps])
-      t := b
-      j := j + 1
-    | _ => break
-  return Json.arr out
-
 /-- The section variables in scope at a command (name, bracket, the variables that the type mentions) and,
 for each constant that the command declares, which of them became arguments and the arguments after them. -/
 def ctxJson (i : Nat) (c : Cmd) : IO Json := do
@@ -570,7 +578,7 @@ def ctxJson (i : Nat) (c : Cmd) : IO Json := do
         | .forallE n _ b x => rest := rest.push (Json.arr #[n.eraseMacroScopes.toString, bi x]); t := b
         | _ => break
       cs := cs.push <| Json.mkObj [("name", k.name.toString), ("inc", toJson inc), ("rest", Json.arr rest),
-        ("args", argsJson k.type)]
+        ("args", ← argsOf env k.type)]
     return Json.mkObj [("vars", Json.arr vs), ("consts", Json.arr cs)]
   let r ← ((act ctx).run { c.before with messages := {} }).toBaseIO
   match r with

@@ -57,8 +57,32 @@ def main_const(name, consts):
     return consts[0] if consts else None
 
 
-class D:
-    pass
+ATOMS = {l.strip() for l in open(os.path.join(golf.ROOT, 'judge/tokens/allowed_atoms.txt'), encoding='utf-8') if l.strip() and not l.startswith('#')}
+
+
+def write_name(n):
+    return '«' + n + '»' if n in ATOMS else n
+
+
+def rename(text, ren):
+    """replace the variables `ren` (old root -> new root) in a term or type"""
+    out = []; last = 0
+    for a, b, c, s in golf.ltoks(text):
+        if s.startswith('.') or s in ATOMS: continue
+        r = root(s)
+        if r in ren:
+            m = re.match(r"«[^»]*»|[^\W\d][\w'!?₀-₉ₐ-ₜ]*", s)
+            out.append(text[last:a]); out.append(write_name(ren[r]) + s[m.end():]); last = b
+    out.append(text[last:])
+    return ''.join(out)
+
+
+def same_args(old, new):
+    """the same arguments and conclusion in another order (explicit ones in the same order)"""
+    if not old or not new or len(old) != len(new): return False
+    key = lambda x: ('' if x[1] == 3 or '✝' in x[0] else x[0], x[1], x[3])
+    if sorted(map(key, old)) != sorted(map(key, new)): return False
+    return [key(x) for x in old if x[1] == 0] == [key(x) for x in new if x[1] == 0]
 
 
 def binder_text(b, typed):
@@ -98,15 +122,23 @@ def prepare(F, x, tree, ctx):
         u = x.vars[j].uid
         if u in kept: continue
         v = F.vars[u]; B.append({'n': v.src, 'k': v.kind, 'ty': v.ty, 'raw': '', 'o': 'v', 'u': u})
-        if not v.ty and v.kind != 3: B[-1]['pp'] = c['vars'][j][4]
     hd = []
     for b in d.binders:
         if b.other: hd.append({'n': ' '.join(d.s(z) for z in b.names), 'k': b.kind, 'ty': '', 'raw': x.text[b.a:b.b], 'o': 'h'}); continue
         ty = d.s(b.ty) if b.ty else ''
         for z in (b.names or [None]): hd.append({'n': d.s(z) if z else '', 'k': b.kind, 'ty': ty, 'raw': '', 'o': 'h'})
     hn = {root(b['n']) for b in hd if b['n']}
-    if any(root(b['n']) in hn for b in B if b['n']) or len({root(b['n']) for b in hd if b['n'] and b['n'] != '_'}) < sum(1 for b in hd if b['n'] and b['n'] != '_'):
-        r['why'] = 'shadow'; r['b'] = B + hd; return r, None
+    if len({root(b['n']) for b in hd if b['n'] and b['n'] != '_'}) < sum(1 for b in hd if b['n'] and b['n'] != '_'):
+        r['why'] = 'double name'; r['b'] = B + hd; return r, None
+    ren = {}
+    for b in B:
+        n0 = root(b['n']) if b['n'] else None
+        if n0 in hn: ren[n0] = n0 + "₉"
+    if ren:
+        for b in B:
+            b['ty'] = rename(b['ty'], ren)
+            if b['n'] and root(b['n']) in ren: b['n'] = ren[root(b['n'])]
+        r['ren'] = ren
     r['b'] = B + hd
     return r, d
 
@@ -119,19 +151,28 @@ def compose(r, d, typed):
     return t[:r['at']] + ' ' + hdr + ' ' + t[r['endb']:].lstrip()
 
 
+def good(m):
+    if not m['ok'] and 'old' in m and same_args(m['old'], m['new']): m['ok'] = True; m['perm'] = True
+    return m
+
+
 def work(w, r, d, stat):
     def ask(typed):
         stat['tries'] += 1
-        m = w.ask({'op': 'try', 'i': r['i'], 'text': compose(r, d, typed), 'hb': 400000, 'sorry': 1}).result(timeout=300)
-        return m
+        return good(w.ask({'op': 'try', 'i': r['i'], 'text': compose(r, d, typed), 'hb': 400000, 'sorry': 1}).result(timeout=300))
     n = len(r['b']); full = [True] * n
     m = ask(full)
-    if not m['ok'] and any(b.get('pp') for b in r['b']):
+    if not m['ok']:
+        pos = {u: j for j, u in enumerate(r['inc'])}; nv = len(r['inc']); h = 0; ch = False
+        ren = r.get('ren', {})
         for b in r['b']:
-            if b.get('pp'): b['ty'] = b['pp']; b['fp'] = 1
-        m = ask(full)
-    if not m['ok']: r['why'] = 'expand: ' + str(m.get('err', ['?'])[0])[:200]; return
-    r['ok'] = True
+            if b['o'] == 'v': j = pos[b['u']]
+            else: j = nv + h; h += 1
+            if not b['ty'] and not b['raw'] and b['k'] != 3 and j < len(r['args']) - 1:
+                b['ty'] = rename(r['args'][j][3], ren if b['o'] == 'v' else {}); b['fp'] = 1; ch = True
+        if ch: m = ask(full)
+    if not m['ok']: r['why'] = 'expand: ' + str(m.get('err', ['?'])[0])[:400] + (' OLD ' + str(m['old'])[:600] + ' NEW ' + str(m['new'])[:600] if 'old' in m else ''); return
+    r['ok'] = True; r['perm'] = bool(m.get('perm'))
     rest = r['b']; hdr = [b['ty'] + ' ' + b['raw'] for b in rest]
     stm = d.text[r['endb']:(d.val[0] if r['kw'] == 'theorem' and d.val else len(d.text))]
     cand = []
@@ -147,7 +188,7 @@ def work(w, r, d, stat):
         elif len(cand) > 1:
             fs = [(q, w.ask({'op': 'try', 'i': r['i'], 'text': compose(r, d, typed({q})), 'hb': 400000, 'sorry': 1})) for q in cand]
             stat['tries'] += len(fs)
-            good = [q for q, f in fs if f.result(timeout=300)['ok']]
+            good = [q for q, f in fs if good(f.result(timeout=300))['ok']]
             if good:
                 if ask(typed(set(good)))['ok']: ok = set(good)
                 else:
