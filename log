@@ -1,32 +1,98 @@
 pkill: killing pid 1065 failed: Operation not permitted
 pkill: killing pid 1410 failed: Operation not permitted
-OAI/NumberTheory/Beal/Profile/RasterDensity.lean theorems 225 read 164 failed [] 144 s
-OAI/NumberTheory/Transcendence/Tensor/Diagonal/DiskBasic.lean theorems 258 read 182 failed [] 157 s
-OAI/M93.lean theorems 387 read 306 failed [] 160 s
-OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Envelope/Close.lean theorems 70 read 47 failed [{'i': 67, 'fail': "header ['M', 'inst', 'p', 'q', 'h', 'z', 'I', 'inst'] ['M', 'inst', 'p', 'q', 'h', 'z'] Function.OrbitCone.shift"}] 113 s
-OAI/M147.lean theorems 80 read 54 failed [] 163 s
-OAI/M96.lean theorems 215 read 201 failed [] 166 s
-OAI/M208.lean theorems 90 read 59 failed [] 111 s
-OAI/NumberTheory/Transcendence/Schanuel/TensorHeight/Signs.lean theorems 123 read 87 failed [] 111 s
-OAI/M278.lean theorems 69 read 40 failed [] 159 s
-OAI/M264.lean theorems 64 read 38 failed [] 240 s
-OAI/NumberTheory/Transcendence/Tensor/WireGeometry/Comparison.lean theorems 62 read 45 failed [{'i': 95, 'fail': 'header [\'I₁\', "E\'", \'i\', \'inst\', \'m\', \'x\', \'v\', \'r\', \'b\'] ["E\'", \'inst\', \'m\'] Schanuel.Cube.boxPointNonempty'}] 134 s
-OAI/M237.lean theorems 15 read 8 failed [] 129 s
-OAI/M246.lean theorems 15 read 6 failed [] 110 s
-OAI/M176.lean theorems 34 read 29 failed [] 82 s
-OAI/M83.lean theorems 138 read 119 failed [] 56 s
-OAI/M248.lean theorems 33 read 24 failed [] 128 s
-OAI/NumberTheory/Beal/WindowPrice/Recession.lean theorems 46 read 20 failed [] 39 s
-OAI/NumberTheory/Transcendence/Tensor/Diagonal/SeparatorConstruction.lean theorems 11 read 6 failed [] 90 s
-OAI/M274.lean theorems 3 read 0 failed [] 91 s
-OAI/NumberTheory/Transcendence/Tensor/Diagonal/DiskRouting.lean theorems 5 read 1 failed [] 109 s
-OAI/NumberTheory/Transcendence/Tensor/WireGeometry/Crossing.lean theorems 2 read 0 failed [] 159 s
-OAI/NumberTheory/Beal/ScaledModel/ProfileClosure.lean theorems 22 read 13 failed [] 31 s
-OAI/NumberTheory/Beal/SectorTap/Tile.lean theorems 15 read 9 failed [] 65 s
-OAI/NumberTheory/Beal/Cyclic/Bridge.lean theorems 1 read 0 failed [] 137 s
-OAI/NumberTheory/Beal/Degree/ExposedDeterminant.lean theorems 5 read 1 failed [] 60 s
-OAI/NumberTheory/Beal/JetBounds/Taper.lean theorems 19 read 12 failed [] 52 s
-OAI/NumberTheory/Beal/Mean/Refine.lean theorems 25 read 18 failed [] 70 s
-OAI/NumberTheory/Beal/Profile/Saturation.lean theorems 3 read 1 failed [] 27 s
-OAI/NumberTheory/Beal/Angle/Small.lean theorems 1 read 1 failed [] 32 s
-OAI/M74.lean theorems 3 read 3 failed [] 66 s
+lean says: /mnt/w/cmd/Golf.lean:674:29: error(lean.unknownIdentifier): Unknown constant `Nonempty.some`
+Traceback (most recent call last):
+  File "/mnt/w/cmd/inl2.py", line 515, in <module>
+    if __name__ == '__main__': main()
+                               ^^^^^^
+  File "/mnt/w/cmd/inl2.py", line 455, in main
+    t0 = time.time(); w = golf.Worker(rel, threads=int(os.environ.get('GOLF_THREADS', '3')), path=os.path.abspath(src)); log = open(os.path.join(out, dot + '.jsonl'), 'w', encoding='utf-8'); lk = threading.Lock(); st = collections.Counter()
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/w/cmd/golf.py", line 102, in __init__
+    assert self.info and self.info["op"] == "loaded", self.info
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: None
+lean says: /mnt/w/cmd/Golf.lean:674:29: error(lean.unknownIdentifier): Unknown constant `Nonempty.some`
+Traceback (most recent call last):
+  File "/mnt/w/cmd/inl2.py", line 515, in <module>
+    if __name__ == '__main__': main()
+                               ^^^^^^
+  File "/mnt/w/cmd/inl2.py", line 455, in main
+    t0 = time.time(); w = golf.Worker(rel, threads=int(os.environ.get('GOLF_THREADS', '3')), path=os.path.abspath(src)); log = open(os.path.join(out, dot + '.jsonl'), 'w', encoding='utf-8'); lk = threading.Lock(); st = collections.Counter()
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/w/cmd/golf.py", line 102, in __init__
+    assert self.info and self.info["op"] == "loaded", self.info
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: None
+lean says: /mnt/w/cmd/Golf.lean:674:29: error(lean.unknownIdentifier): Unknown constant `Nonempty.some`
+Traceback (most recent call last):
+  File "/mnt/w/cmd/inl2.py", line 515, in <module>
+    if __name__ == '__main__': main()
+                               ^^^^^^
+  File "/mnt/w/cmd/inl2.py", line 455, in main
+    t0 = time.time(); w = golf.Worker(rel, threads=int(os.environ.get('GOLF_THREADS', '3')), path=os.path.abspath(src)); log = open(os.path.join(out, dot + '.jsonl'), 'w', encoding='utf-8'); lk = threading.Lock(); st = collections.Counter()
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/w/cmd/golf.py", line 102, in __init__
+    assert self.info and self.info["op"] == "loaded", self.info
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: None
+lean says: /mnt/w/cmd/Golf.lean:674:29: error(lean.unknownIdentifier): Unknown constant `Nonempty.some`
+Traceback (most recent call last):
+  File "/mnt/w/cmd/inl2.py", line 515, in <module>
+    if __name__ == '__main__': main()
+                               ^^^^^^
+  File "/mnt/w/cmd/inl2.py", line 455, in main
+    t0 = time.time(); w = golf.Worker(rel, threads=int(os.environ.get('GOLF_THREADS', '3')), path=os.path.abspath(src)); log = open(os.path.join(out, dot + '.jsonl'), 'w', encoding='utf-8'); lk = threading.Lock(); st = collections.Counter()
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/w/cmd/golf.py", line 102, in __init__
+    assert self.info and self.info["op"] == "loaded", self.info
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: None
+lean says: /mnt/w/cmd/Golf.lean:674:29: error(lean.unknownIdentifier): Unknown constant `Nonempty.some`
+Traceback (most recent call last):
+  File "/mnt/w/cmd/inl2.py", line 515, in <module>
+    if __name__ == '__main__': main()
+                               ^^^^^^
+  File "/mnt/w/cmd/inl2.py", line 455, in main
+    t0 = time.time(); w = golf.Worker(rel, threads=int(os.environ.get('GOLF_THREADS', '3')), path=os.path.abspath(src)); log = open(os.path.join(out, dot + '.jsonl'), 'w', encoding='utf-8'); lk = threading.Lock(); st = collections.Counter()
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/w/cmd/golf.py", line 102, in __init__
+    assert self.info and self.info["op"] == "loaded", self.info
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: None
+lean says: /mnt/w/cmd/Golf.lean:674:29: error(lean.unknownIdentifier): Unknown constant `Nonempty.some`
+Traceback (most recent call last):
+  File "/mnt/w/cmd/inl2.py", line 515, in <module>
+    if __name__ == '__main__': main()
+                               ^^^^^^
+  File "/mnt/w/cmd/inl2.py", line 455, in main
+    t0 = time.time(); w = golf.Worker(rel, threads=int(os.environ.get('GOLF_THREADS', '3')), path=os.path.abspath(src)); log = open(os.path.join(out, dot + '.jsonl'), 'w', encoding='utf-8'); lk = threading.Lock(); st = collections.Counter()
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/w/cmd/golf.py", line 102, in __init__
+    assert self.info and self.info["op"] == "loaded", self.info
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: None
+lean says: /mnt/w/cmd/Golf.lean:674:29: error(lean.unknownIdentifier): Unknown constant `Nonempty.some`
+Traceback (most recent call last):
+  File "/mnt/w/cmd/inl2.py", line 515, in <module>
+    if __name__ == '__main__': main()
+                               ^^^^^^
+  File "/mnt/w/cmd/inl2.py", line 455, in main
+    t0 = time.time(); w = golf.Worker(rel, threads=int(os.environ.get('GOLF_THREADS', '3')), path=os.path.abspath(src)); log = open(os.path.join(out, dot + '.jsonl'), 'w', encoding='utf-8'); lk = threading.Lock(); st = collections.Counter()
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/w/cmd/golf.py", line 102, in __init__
+    assert self.info and self.info["op"] == "loaded", self.info
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: None
+lean says: /mnt/w/cmd/Golf.lean:674:29: error(lean.unknownIdentifier): Unknown constant `Nonempty.some`
+Traceback (most recent call last):
+  File "/mnt/w/cmd/inl2.py", line 515, in <module>
+    if __name__ == '__main__': main()
+                               ^^^^^^
+  File "/mnt/w/cmd/inl2.py", line 455, in main
+    t0 = time.time(); w = golf.Worker(rel, threads=int(os.environ.get('GOLF_THREADS', '3')), path=os.path.abspath(src)); log = open(os.path.join(out, dot + '.jsonl'), 'w', encoding='utf-8'); lk = threading.Lock(); st = collections.Counter()
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/w/cmd/golf.py", line 102, in __init__
+    assert self.info and self.info["op"] == "loaded", self.info
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: None
