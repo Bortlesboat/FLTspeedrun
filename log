@@ -74,3 +74,4 @@ OAI/NumberTheory/Beal/WindowPrice/Existence.lean needs WindowPrice.TapList.read_
 OAI/NumberTheory/Beal/Profile/RasterDensity.lean needs Cone.Env.Mux.win_scale
 OAI/NumberTheory/Beal/WindowPrice/Existence.lean needs 4 of 18 and then OK 758s
 OAI/NumberTheory/Transcendence/Tensor/Diagonal/DiskRouting.lean fine without 12 47s
+OAI/NumberTheory/Transcendence/Tensor/Diagonal/SeparatorConstruction.lean fine without 12 39s
