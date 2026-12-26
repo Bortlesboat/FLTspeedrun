@@ -49,3 +49,6 @@ OAI/M237.lean merge 0 tokens 8708 -> 8555 (153) errors 3 changed 0 bad 1 other 0
      566 unexpected identifier; expected ')', ',' or ':'
      565 Function expected at   TensorHeight.WeightedPrices.PowerBound.res (Function.IntegralEntries.of_fits h ha) ?m.330 ?m.331 but this term has type   ∃ «X» x «L» v,     («L».rawOf v).obj.Res ?m.327 ∧      
      546 unsolved goals K S : Type inst✝² : Field «K» inst✝¹ : NumberField «K» inst✝ : TensorHeight.Places «K» D Y s : TensorPrice.Menu «K» «S» h : TensorHeight.PriceComparison (fun «p» => «p».pay D - «p».pay 
+OAI/M237.lean merge 1 tokens 8708 -> 8567 (141) errors 0 changed 0 bad 0 other 0 31s
+OAI/M237.lean GD OK saved 141 of 8708 in 571s
+OAI/NumberTheory/Transcendence/Shared/SpectralBooks/Fermion.lean: loaded in 30s, 128 commands, errors 0
