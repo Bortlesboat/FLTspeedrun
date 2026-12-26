@@ -56,3 +56,4 @@ OAI/M246.lean memory 2.3 free 12.9 hung 0 at 32s
 OAI/M246.lean 10/29 commands 1334 -> 1324 (10) 53s {'this': 1, 'pattern let': 9}
 OAI/M246.lean 20/29 commands 1663 -> 1653 (10) 54s {'this': 1, 'pattern let': 9}
 OAI/M246.lean memory 2.5 free 12.6 hung 0 at 153s
+OAI/M246.lean memory 2.3 free 12.7 hung 0 at 273s
