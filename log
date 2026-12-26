@@ -88,3 +88,7 @@ OAI/M83.lean searched 186 of 186 commands: 6428 -> 6372 (56) in 36s gain {'fold 
     {'local': 128, 'local ms': 48169, 'try join': 18, 'try fold plain': 1, 'try unused have': 25, 'no paths': 4, 'try fold typed': 16, 'hit fold typed': 2, 'full': 12, 'try this': 1, 'hit this': 1, 'full ms': 5909, 'try pattern let': 31, 'hit pattern let': 7, 'hit join': 2, 'try have small': 1, 'try pattern intro': 4, 'hit pattern intro': 1}
 OAI/M83.lean merge 0 tokens 6862 -> 6806 (56) errors 0 changed 0 bad 0 other 0 16s
 OAI/M83.lean GD OK saved 56 of 6862 in 53s
+OAI/NumberTheory/Beal/Mean/Refine.lean: loaded in 24s, 35 commands, errors 0
+OAI/NumberTheory/Beal/Mean/Refine.lean 10/29 commands 580 -> 580 (0) 27s {}
+OAI/NumberTheory/Beal/Mean/Refine.lean memory 2.2 free 13.0 hung 0 at 28s
+OAI/NumberTheory/Beal/Mean/Refine.lean 20/29 commands 853 -> 841 (12) 41s {'pattern intro': 32, 'join': 2, 'pattern let': 6, 'fold typed': 6}
