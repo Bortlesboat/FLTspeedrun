@@ -5,3 +5,6 @@ Mem:              15           0           7           0           7          14
 OAI/NumberTheory/Transcendence/Tensor/Diagonal/DiskRouting.lean: loaded in 53s, 13 commands, errors 0
 OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Envelope/Close.lean: loaded in 78s, 202 commands, errors 0
 STUCK search ''
+STUCK local '      let «mk» (d : Dart «V») : _ := fee G .«mk» _ rfl d.2'
+STUCK local '      let «mk» (d : Dart «V») : Dart _ := fee G .«mk» _ rfl d.2'
+STUCK local '      let «mk» (d : Dart «V») : Dart w «W» «p» d.1 := fee G .«mk»'
