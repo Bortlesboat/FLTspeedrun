@@ -1559,7 +1559,7 @@ theorem _root_.WindowPrice.System.widthGood : P.family.Good C.C.cost g D₁ ε :
   unfold OAI.NumberTheory.Beal.Rate.ρ
   rw [mul_comm]
   exact By.rates
-  have gain {H} (hH ) (hh : H ≤ g.r 500000) {n : ℕ} (lo : g.r 9000000 ≤ ν n)
+  have gain {H} (hH : Z H) (hh : H ≤ g.r 500000) {n : ℕ} (lo : g.r 9000000 ≤ ν n)
     (hi : ν n ≤ g.r 200000000) («F» : Type) [Finite «F»] [Nonempty «F»] :
     P.angle.ω * log F Nat.card «F» * M M 2 n C H g.ρ ≤ Angle.widthGain P.angle n H w log Nat.card
     «F»

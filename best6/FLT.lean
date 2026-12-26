@@ -72,9 +72,9 @@ theorem _root_.fermatLastTheorem : FermatLastTheorem := by
       have a := @CompressionImpliesPhaseA.assemblyStep
           SparseGenus.assemblyStep ⟨Separator.Fast.meso⟩ this
       have b := Recut.assemblyStep this
-      let s : OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale := ⟨a.choose + b.choose + 5000, By.simp⟩
-      have hb : a.choose + b.choose ≤ s.T := by
-        simp [s, OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.T]
+      have ⟨s, hs⟩ : E s a.choose + b.choose ≤ OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.T s := by
+        use ⟨a.choose + b.choose + 5000, By.simp⟩
+        simp [OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.T]
         linarith
       have := OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.Host.assemblyStep s
       have f := a.choose_spec s By.omega  this.choose this.choose_spec.1
