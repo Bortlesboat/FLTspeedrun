@@ -56,3 +56,4 @@ OAI/NumberTheory/Beal/SectorTap/Sweep.lean searched 55 of 55 commands: 4051 -> 3
 OAI/NumberTheory/Beal/SectorTap/Sweep.lean part 0 of 1 finished
 OAI/NumberTheory/Beal/LocalModel/Construction.lean: loaded in 25s, 64 commands, errors 0
 OAI/NumberTheory/Beal/LocalModel/Construction.lean memory 2.5 free 12.5 hung 0 at 29s
+OAI/NumberTheory/Beal/LocalModel/Construction.lean memory 5.5 free 9.0 hung 0 at 149s
