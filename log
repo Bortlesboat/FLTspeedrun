@@ -74,3 +74,4 @@ OAI/NumberTheory/Transcendence/Tensor/Diagonal/SoupFast.lean searched 123 of 123
 OAI/NumberTheory/Transcendence/Tensor/Diagonal/SoupFast.lean part 2 of 4 finished
 OAI/NumberTheory/Beal/Profile/RasterDensity.lean: loaded in 41s, 613 commands, errors 0
 OAI/NumberTheory/Beal/Profile/RasterDensity.lean memory 2.5 free 12.7 hung 0 at 45s
+OAI/NumberTheory/Beal/Profile/RasterDensity.lean memory 5.0 free 8.5 hung 0 at 165s
