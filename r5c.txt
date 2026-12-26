@@ -1,0 +1,6 @@
+OAI/M178.lean
+OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Envelope/Close.lean
+OAI/M248.lean
+OAI/NumberTheory/Beal/WindowPrice/Existence.lean
+OAI/M83.lean
+OAI/NumberTheory/Beal/Sensor/Trajectory.lean

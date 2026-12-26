@@ -60,8 +60,11 @@ def main_const(name, consts):
 ATOMS = {l.split()[0] for l in open(os.path.join(golf.ROOT, 'judge/tokens/allowed_atoms.txt'), encoding='utf-8') if l.strip() and not l.startswith('#')}
 
 
+SYMBOLS = set('σφψζΛωΩπΓθ')           # written plain they are notation wherever the right namespace is open
+
+
 def write_name(n):
-    return '«' + n + '»' if n in ATOMS else n
+    return '«' + n + '»' if n in ATOMS or n in SYMBOLS else n
 
 
 def rename(text, ren):

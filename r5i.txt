@@ -1,0 +1,6 @@
+OAI/M264.lean
+OAI/M205.lean
+OAI/M226.lean
+OAI/M176.lean
+OAI/NumberTheory/Transcendence/Schanuel/TensorHeight/Signs.lean
+OAI/NumberTheory/Beal/WindowPrice/Recession.lean

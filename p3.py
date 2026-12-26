@@ -17,6 +17,17 @@ class S:
     __slots__ = ('id', 'kind', 'ty', 'pp', 'key', 'cmd', 'seq', 'names', 'name', 'fixed', 'users', 'alive', 'forced', 'src', 'org', 'idep')
 
 
+def strong(ty, y):
+    """does a variable of this type tell the type of y?  Only if y is written as an argument of something"""
+    for k, z in enumerate(ty):
+        if isinstance(z, str) or z[0] != y or z[1]: continue
+        b = ty[k - 1] if k and isinstance(ty[k - 1], str) else ' x' if k else ''
+        b = b.rstrip()
+        if not b and k > 1: b = 'x'
+        if b and (b[-1] in ')]»}' or b[-1].isalnum() or b[-1] in "_'!?₀₁₂₃₄₅₆₇₈₉") and golf.ltoks(b)[-1][3] not in ATOMS: return True
+    return False
+
+
 class Plan3(p2.Plan):
     # ------------------------------------------------------------ building the state of the old text
     def build(self):
@@ -53,6 +64,17 @@ class Plan3(p2.Plan):
                 u = {v.uid for v in x.vars if v.name and v.name in rs}
                 if x.word == 'omit': u |= {v.uid for v in x.vars if v.kind == 3}
             if u: self.nota[x.i] = u; used |= u
+        def canon(u):
+            while F.vars[u].old: u = F.vars[u].old
+            return u
+        uc = {canon(u) for u in used}
+        for x in F.cmds:                                # a variable that nothing uses may still tell the type of an untyped one
+            if x.i in self.items: nd = {canon(t.u) for t in self.items[x.i] if t.o == 'v' and t.typed and t.kind != 3 and not F.vars[canon(t.u)].ty}
+            elif x.i in self.keptD: nd = {canon(u) for u in self.keptD[x.i][0] if F.vars[u].kind != 3 and not F.vars[canon(u)].ty}
+            else: continue
+            for u in nd:
+                c = [v for v in x.vars if v.ty and u in {canon(d) for d in v.deps} and strong(split_refs(v.ty, {F.vars[u].name: 0}), 0)]
+                if c and not any(canon(v.uid) in uc for v in c): used.add(c[0].uid); uc.add(canon(c[0].uid))
         todo = list(used); used = set()
         while todo:
             u = todo.pop()
@@ -158,10 +180,27 @@ class Plan3(p2.Plan):
             for q, sl in self.use[u].items():
                 if self.find(sl) == s.id and self.items[u][q].typed: need = True
         if not s.ty: return False
-        if need: return True
+        if need or self.holds(s): return True
         for t in self.anchored.get(s.id, ()):
             if t == s.id or not self.S[t].alive: continue
             if not any(u >= 0 and any(self.find(sl) == s.id and not self.items[u][q].typed for q, sl in self.use[u].items()) for u in s.users & self.S[t].users): return True
+        return False
+
+    def holds(self, s):
+        """does the type of s tell the type of an untyped variable where nothing else does?"""
+        for z in s.ty:
+            if isinstance(z, str): continue
+            r = self.S[self.find(z[0])]
+            if r.ty or r.kind == 3 or not r.alive or r.id == s.id: continue
+            if not self.strongly(s.id, r.id): continue
+            other = [self.S[a] for a in self.anchored.get(r.id, ()) if a != s.id and a != r.id and self.S[a].alive and self.strongly(a, r.id)]
+            for u in r.users:
+                i = u if u >= 0 else -u - 1
+                if not self.vis(s, i) or any(self.vis(a, i) for a in other): continue
+                if i in self.items: need = any(self.find(sl) == r.id and self.items[i][q].typed and (i, q) not in self.free0 for q, sl in self.use[i].items())
+                elif i in self.keptD: need = any(self.find(self.slotof[w]) == r.id and (i, w) not in self.free0 for w in self.keptD[i][0])
+                else: need = False
+                if need: return True
         return False
 
     def pos(self, s): return (s.cmd, s.seq)
@@ -208,6 +247,7 @@ class Plan3(p2.Plan):
                 if s.ty or self.anchored.get(y):
                     if self.ikey(i, q) != self.skey(s) and t.u != s.org: return False
                 elif t.typed and not (t.u and self.find(self.slotof[t.u]) == y): return False
+                if t.typed and not s.ty and (i, q) not in self.free0 and not self.fixes(y, i): return False
             ex = [(0, self.pos(self.S[us[q]])) if q in us else (1, (q, 0)) for q, t in enumerate(it) if t.kind == 0]
             if ex:
                 old = 0
@@ -220,7 +260,9 @@ class Plan3(p2.Plan):
         else:
             w, inc = self.keptD[i]
             for u in w:
-                if not self.vis(self.S[self.find(self.slotof[u])], i): return False
+                y = self.find(self.slotof[u])
+                if not self.vis(self.S[y], i): return False
+                if not self.S[y].ty and self.S[y].kind != 3 and (i, u) not in self.free0 and not self.fixes(y, i): return False
             if inc is None: return True
             sl = {self.find(self.slotof[u]) for u in inc}
             if len(sl) < len(inc): return False
@@ -235,6 +277,24 @@ class Plan3(p2.Plan):
                 old = {self.find(e) for e in self.ext0[i]}
                 if any(e not in old for e in ex): return False
         return True
+
+    def fixes(self, y, i):
+        """is there a variable in scope at command i whose type tells the type of the untyped slot y?"""
+        return any(a != y and self.S[a].alive and self.vis(self.S[a], i) and self.strongly(a, y) for a in self.anchored.get(y, ()))
+
+    def strongly(self, a, y): return strong([z if isinstance(z, str) else (self.find(z[0]), z[1]) for z in self.S[a].ty], y)
+
+    def noanchor(self):
+        """untyped variables that needed nothing of the kind in the old text"""
+        self.free0 = set()
+        for i, it in self.items.items():
+            for q, sl in self.use[i].items():
+                y = self.find(sl)
+                if it[q].typed and not self.S[y].ty and not self.fixes(y, i): self.free0.add((i, q))
+        for i, (w, inc) in self.keptD.items():
+            for u in w:
+                y = self.find(self.slotof[u])
+                if not self.S[y].ty and not self.fixes(y, i): self.free0.add((i, u))
 
     def extras(self):
         """instances that a definition sees and does not use, in the old text"""
@@ -629,8 +689,24 @@ class Plan3(p2.Plan):
                 if s.alive and not s.users and not self.anchored.get(s.id):
                     # it may fix the type of another variable
                     ref = [self.S[self.find(z[0])] for z in s.ty if not isinstance(z, str)]
-                    if any(not r.ty and r.kind != 3 and self.untypable(r) and len(self.anchored[r.id]) == 1 for r in ref): continue
-                    s.alive = False; ch = True; self.log['unused'] += 1
+                    nd = [r for r in ref if not r.ty and r.kind != 3]
+                    s.alive = False; self.anch(); w = [u if u >= 0 else -u - 1 for r in nd for u in r.users]
+                    if w and self.bad(w):
+                        # without it a type has to be written elsewhere
+                        ok = False; old = [(r, r.ty) for r in nd]
+                        for r in nd:
+                            for u in sorted(r.users):
+                                if u >= 0 and not r.ty:
+                                    for q, sl in self.use[u].items():
+                                        if self.find(sl) == r.id and self.items[u][q].typed:
+                                            z = [z if isinstance(z, str) else (self.use[u].get(z[0]), z[1]) for z in self.items[u][q].refs]
+                                            if all(isinstance(k, str) or k[0] is not None and self.pos(self.S[self.find(k[0])]) < self.pos(r) for k in z) and self.free_since(''.join(k if isinstance(k, str) else ' ' for k in z), r.cmd, u, False): r.ty = z; break
+                        self.anch(); self.refresh(); t = self.total()
+                        if t < self.cur and not self.bad(self.everyone()): ok = True; self.cur = t; self.log['type written'] += 1
+                        if not ok:
+                            for r, z in old: r.ty = z
+                            s.alive = True; self.anch(); self.refresh(); continue
+                    ch = True; self.log['unused'] += 1
             self.anch(); self.refresh(); self.remap_kinds()
 
     def points(self):
@@ -664,7 +740,7 @@ class Plan3(p2.Plan):
             self.log = collections.Counter(); self.map = {}; self.items = {}
             self.build(); self._end = {}
             self.hc = {i: self.hcost(i) for i in self.items}
-            self.refresh(); self.remap_kinds(); self.extras()
+            self.refresh(); self.remap_kinds(); self.extras(); self.noanchor()
             w = [i for i in self.everyone() if (i in self.items or i in self.keptD) and not self.check(i)]
             if not w: break
             self.log['bad at start'] = len(w); self.badstart = w
@@ -722,13 +798,18 @@ class Plan3(p2.Plan):
         kept = {id(s) for s in self.kept_secs}
         self.dropped = {s['a'] for s in self.sec if id(s) not in kept} | {s['b'] for s in self.sec if id(s) not in kept and s['b'] is not None}
         self.forbid = collections.defaultdict(set)
+        for i, qs in self.prots.items():                # a protected name in the header keeps its name
+            hn = {self.items[i][q].name for q in qs if self.map[i][q] == 'H'}
+            for y in self.map[i].values():
+                if hn and y != 'H': self.forbid[y] |= hn
         for x in self.F.cmds:
             if not x.decl: continue
             r = self.p1.get(x.i)
             if not r or r.get('kw') not in ('structure', 'inductive', 'class', 'class inductive'): continue
             if x.i in self.items: mine = {y for y in self.map[x.i].values() if y != 'H'}
             else: mine = {self.uidslot[u] for u in self.keptD[x.i][0]}
-            ws = self.words(x.text)
+            ws = self.words(x.text); fn = self.fnames(x)
+            for y in mine: self.forbid[y] |= fn
             for s in self.S:
                 if s.alive and s.kind != 3 and s.id not in mine and self.vis(s, x.i): self.forbid[s.id] |= ws
         self.choose_names()

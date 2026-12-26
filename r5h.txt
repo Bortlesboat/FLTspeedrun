@@ -1,0 +1,6 @@
+OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Arch.lean
+OAI/M86.lean
+OAI/NumberTheory/Beal/JetBounds/Aligned.lean
+OAI/NumberTheory/Beal/SpectralBound/Inequality.lean
+OAI/NumberTheory/Beal/Angle/Small.lean
+OAI/NumberTheory/Beal/Segre/Thermal.lean

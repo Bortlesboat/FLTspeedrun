@@ -2,7 +2,7 @@
 import sys, named, p2, p3, golf
 N = named.named(); A = named.with_at()
 def show(rel, cs, n=260):
-    F, p1 = p2.load(rel); P = p3.Plan3(F, p1, dict(named=N, at=A)); P.run3(); t = P.text3(); lines = {}
+    F, p1 = p2.load(rel); P = p3.Plan3(F, p1, dict(named=named.named(rel), at=A)); P.run3(); t = P.text3(); lines = {}
     for o, i in P.where:
         if i is not None and i < 0: lines[-i - 1] = t[o:t.index('\n', o)]
     print('=====', rel, dict(P.log))

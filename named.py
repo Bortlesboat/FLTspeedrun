@@ -4,9 +4,19 @@ from model import root
 STOP = {'by', 'exact', 'refine', 'apply', 'rw', 'simp', 'have', 'fun', '=>', ':=', ',', '<|', '|>.', '$', 'at', 'with', 'from', 'show', 'let', 'if', 'then', 'else', 'do', 'return', ';', '·', '|', '=', '<', '>', '≤', '≥', '∈', '∀', '∃', '+', '-', '*', '/', '^', '←', '↔', '→', '∧', '∨', '¬', '@[', 'in', 'of', 'using', 'only'}
 
 
-def named():
-    out = set(); n = 0
+def named(skip=None):
+    """pairs from all files, or from all files but one"""
+    if not CACHE: scan()
+    return set().union(*(v for f, v in CACHE.items() if f != skip))
+
+
+CACHE = {}
+
+
+def scan():
+    n = 0
     for f in golf.files():
+        out = CACHE[f] = set()
         ts = golf.ltoks(open(golf.PROOF + '/' + f, encoding='utf-8').read()); st = []; op = {}
         for j, t in enumerate(ts):
             if t[3] in golf.OPEN: st.append(j)
@@ -20,7 +30,6 @@ def named():
                     if s in STOP or s in golf.OPEN: break
                     if root(s) or s.startswith('.'): out.add((s.split('.')[-1].strip('«»'), nm))
                     k -= 1
-    return out
 
 
 

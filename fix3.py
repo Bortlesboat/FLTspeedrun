@@ -29,7 +29,7 @@ def run(rel, out, NAMED, AT):
     best = None; hist = []
     for r in range(ROUNDS):
         F, d1 = p2.load(rel)
-        P = p3.Plan3(F, d1, dict(mode=dict(st['mode']), nohoist=set(st['nohoist']), keepsec=set(st['keepsec']), frozen=set(st['frozen']), nonew=set(st['nonew']), named=NAMED, at=AT))
+        P = p3.Plan3(F, d1, dict(mode=dict(st['mode']), nohoist=set(st['nohoist']), keepsec=set(st['keepsec']), frozen=set(st['frozen']), nonew=set(st['nonew']), named=named.named(rel), at=AT))
         P.run3(); t = P.text3(); a = golf.count(F.raw.decode('utf-8')); b = golf.count(t); w = comp.wrap(t)
         msgs, sec = comp.compile(rel, w, os.path.join(out, 'work'))
         done = msgs[-1]
@@ -71,6 +71,9 @@ def run(rel, out, NAMED, AT):
                 v = F.vars[u]
                 while v.old: v = F.vars[v.old]
                 st['frozen'].add(v.uid); st['frozen'].add(u)
+                if not v.ty and v.kind != 3:            # a variable that nothing uses may tell its type
+                    c = [t.uid for t in P.bycmd[i].vars if t.ty and t.kind != 3 and (u in t.deps or v.uid in t.deps)]
+                    st['frozen'] |= set(c[:2])
             for s in P.sec:
                 if s['a'] < i and (s['b'] is None or i < s['b']): st['keepsec'].add(s['a'])
         first = min(vbad) if vbad else 10 ** 9

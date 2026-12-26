@@ -582,14 +582,16 @@ class Plan:
         return self._v
 
     # ---------------------------------------------------------------- text
-    def tytext(self, pieces):
-        return ''.join(z if isinstance(z, str) else write_name(self.slots[z[0]].name) + z[1] for z in pieces)
+    def tytext(self, pieces, i=10 ** 9):
+        t = ''.join(z if isinstance(z, str) else write_name(self.slots[z[0]].name) + z[1] for z in pieces)
+        sub = self.argsub(t, i) if getattr(self, 'argren', None) else None
+        return self.rename(t, {}, sub=sub) if sub else t
 
     def line(self, slots, changes, cmd):
         """a `variable` command for the slots, in order"""
         gs = []
         for s in sorted(slots, key=lambda s: s.pos):
-            k = s.kinds[0][1]; ty = self.tytext(s.ty) if s.ty else ''
+            k = s.kinds[0][1]; ty = self.tytext(s.ty, cmd) if s.ty else ''
             nm = write_name(s.name) if s.name else ''
             if k == 3: gs.append([k, [nm] if nm else [], ty]); continue
             if gs and gs[-1][0] == k and gs[-1][2] == ty and k != 3: gs[-1][1].append(nm)
@@ -612,9 +614,57 @@ class Plan:
                 ren[w] = f; self.log['swapped local names'] += 1
         return {a: b for a, b in ren.items() if a != b}
 
-    def rename(self, text, ren, skip=(), base=0):
-        out = []; last = 0
+    def sig(self, i):
+        """names of the arguments of a planned declaration (None: not known)"""
+        return {t.name for t in self.items[i] if t.name} if i in self.items else None
+
+    def newarg(self, f, name, i):
+        """new name of the argument `name` of the function written as f, called in command i"""
+        if not hasattr(self, '_last'):
+            self._last = collections.defaultdict(list)
+            for x in self.F.cmds:
+                if x.decl:
+                    for c in x.info.get('consts', []): self._last[c.split('.')[-1].strip('«»')].append((x.i, c.replace('«', '').replace('»', '')))
+        f = f.strip('@() ').replace('«', '').replace('»', '').replace('_root_.', ''); l = f.split('.')[-1]
+        c = [(j, n) for j, n in self._last.get(l, ()) if j < i]
+        d = [(j, n) for j, n in c if n == f or n.endswith('.' + f)]
+        if '.' in f.strip('.') and d: c = d
+        c = [(j, n) for j, n in c if self.sig(j) is None or name in self.sig(j)]
+        new = {self.argren.get(j, {}).get(name, name) for j, n in c}
+        if len(new) > 1: self.log['unclear argument'] += 1; new = {self.argren.get(c[-1][0], {}).get(name, name)}
+        return new.pop() if new else name
+
+    def argsub(self, text, i, sp=None):
+        """offset -> new name, for the `(name := ..)` in a text"""
+        out = {}
+        if ':=' not in text or not self.argren: return out
+        if sp is not None:
+            for a, b, k, e in sp:
+                if k == 'arg' and e:
+                    n = root(text[a:b]); m = self.newarg(text[e[0]:e[1]], n, i)
+                    if m != n: out[a] = m
+            return out
+        ts = golf.ltoks(text); st = []; op = {}
+        for j, t in enumerate(ts):
+            if t[3] in golf.OPEN: st.append(j)
+            elif t[3] in golf.CLOSE and st: op[j] = st.pop()
+        for j in range(len(ts) - 2):
+            if ts[j][3] == '(' and ts[j + 2][3] == ':=' and root(ts[j + 1][3]):
+                k = j - 1; head = None
+                while k >= 0:
+                    z = ts[k][3]
+                    if z in golf.CLOSE and k in op: k = op[k] - 1; continue
+                    if z in ATOMS or not (NAME.match(z) or z.startswith('.') or z[0].isdigit() or z == '_'): break
+                    if NAME.match(z): head = z
+                    k -= 1
+                if head:
+                    n = root(ts[j + 1][3]); m = self.newarg(head, n, i); out[ts[j + 1][0]] = m
+        return out
+
+    def rename(self, text, ren, skip=(), base=0, sub=None):
+        out = []; last = 0; sub = sub or {}
         for a, b, c, s in golf.ltoks(text):
+            if (base + a) in sub: out.append(text[last:a]); out.append(write_name(sub[base + a])); last = b; continue
             if s.startswith('.') or s in ATOMS or (base + a) in skip: continue
             m = NAME.match(s)
             if not m: continue
@@ -633,13 +683,13 @@ class Plan:
         words = self.words(rest) | {t.name for q, t in enumerate(it) if mp[q] == 'H' and t.name}
         for q, t in enumerate(it):
             if mp[q] == 'H': words |= self.words(t.ty) | self.words(t.raw)
-        ren = self.permutation(ren, words)
+        ren = self.permutation(ren, words); self.argren[x.i] = ren
         hdr = []
         for q, t in enumerate(it):
             if mp[q] != 'H': continue
-            if t.raw: hdr.append(self.rename(t.raw, ren)); continue
+            if t.raw: hdr.append(self.rename(t.raw, ren, sub=self.argsub(t.raw, x.i))); continue
             nm = self.rename(t.src, ren) if t.src else ''
-            ty = self.rename(t.ty, ren) if t.typed or t.kind == 3 else ''
+            ty = self.rename(t.ty, ren, sub=self.argsub(t.ty, x.i)) if t.typed or t.kind == 3 else ''
             if t.kind == 3: hdr.append('[' + (nm + ' : ' if nm else '') + ty + ']'); continue
             if hdr and isinstance(hdr[-1], list) and hdr[-1][0] == t.kind and hdr[-1][2] == ty and not (t.typed and self.uses_name(ty, hdr[-1][1])): hdr[-1][1].append(nm)
             else: hdr.append([t.kind, [nm], ty])
@@ -651,19 +701,25 @@ class Plan:
             if k == 0 and not ty and named: out += [n for n in ns]
             else: out.append(BR[k][0] + ' '.join(ns) + (' : ' + ty if ty else '') + BR[k][1])
         head = x.text[:r['at']]
-        rest = self.rename(rest, ren, skip, r['endb'])
+        rest = self.rename(rest, ren, skip, r['endb'], self.argsub(x.text, x.i, r['sp']))
         sep = '' if rest.startswith(('\n', ' ')) or not rest else ' '
         return head + (' ' + ' '.join(out) if out else '') + sep + rest
 
     def uses_name(self, ty, ns):
         return any(n.strip('«»') in self.words(ty) for n in ns)
 
+    def fnames(self, x):
+        """names of the fields of a structure: they hide variables with the same name"""
+        r = self.p1.get(x.i)
+        if not r or r.get('kw') not in ('structure', 'class'): return set()
+        return {root(x.text[a:b]) for a, b, k, e in r.get('sp', ()) if k == 'fname'}
+
     def slot_names(self, x):
         """section variables of the old text -> their new names, at a command that stays"""
         return {v.name: self.slots[self.uidslot[v.uid]].name for v in x.vars if v.name and v.uid in self.uidslot and self.slots[self.uidslot[v.uid]].name}
 
     def emit(self):
-        F = self.F; raw = F.raw; out = []; pos = 0
+        F = self.F; raw = F.raw; out = []; pos = 0; self.argren = {}
         ins = collections.defaultdict(list); chg = collections.defaultdict(list)
         for s in self.slots.values():
             ins[s.pos[0]].append(s)
@@ -685,10 +741,11 @@ class Plan:
                 if x.word == 'local notation' or x.word in model.NOTA:
                     par = {root(z[3]) for z in x.ts[:next(q for q, z in enumerate(x.ts) if z[3] == '=>')] if not z[3].startswith('"')}
                     ren = {a: b for a, b in ren.items() if a not in par}
-                ren = self.permutation({a: b for a, b in ren.items() if a in self.words(t)}, self.words(t))
-                if ren:
-                    r = self.p1.get(x.i); skip = {a for a, b, k, e in r['sp']} if r and 'sp' in r else ()
-                    t = self.rename(t, ren, skip)
+                fn = self.fnames(x); ren = {a: b for a, b in ren.items() if a not in fn}
+                ren = self.permutation({a: b for a, b in ren.items() if a in self.words(t)}, self.words(t) - fn)
+                if x.decl: self.argren[x.i] = ren
+                r = self.p1.get(x.i); sp = r['sp'] if r and 'sp' in r else None; sub = self.argsub(t, x.i, sp)
+                if ren or sub: t = self.rename(t, ren, {a for a, b, k, e in sp or ()}, 0, sub)
             put(t, x.i)
         put(raw[pos:].decode('utf-8'))
         return ''.join(out)
