@@ -6,3 +6,5 @@ OAI/M86.lean memory 2.3 free 12.7 hung 0 at 179s
 HIT 16 -> 11 340ms Cone.PriceModel.bodyTaps.congr_simp :: rw [← Finset.singleton_union] ;   grind [ Cone.PriceModel.Body.taps_union, Cone.PriceModel.Body.taps_singleton] <= rename_i h ih rw [h.sum_insert, ← Finset.singleton_union, Cone.PriceModel.Body.taps_union, Cone.PriceModel.Body.taps_singleton, ih]
 HIT 20 -> 12 284ms Cone.PriceModel.bodyTaps.congr_simp :: simp_all [Cone.PriceModel.bodyTaps, Cone.PriceModel.Body.slide_sum, add_smul, SemigroupAction.mul_smul, Plane.slide_tap] <= rw [← Cone.PriceModel.bodyTaps, hh] simp refine Cone.PriceModel.Body.slide_sum _ J simp_all [add_smul, SemigroupAction.mul_smul, Plane.slide_tap]
 OAI/M86.lean memory 2.3 free 12.7 hung 0 at 299s
+HIT 19 -> 12 226ms Finset.Nonempty.width_tail_sub :: simpa [ Cone.width_eq_integral_add, Finset.image_union, Real.proofTail, Cone.Proof.neg_smul, add_sub_add_comm] <= simp at this apply this.congr intro simp only [Cone.width_eq_integral_add, Finset.image_union, Real.proofTail, Cone.Proof.neg_smul, add_sub_add_comm]
+OAI/M86.lean memory 2.3 free 12.6 hung 0 at 419s
