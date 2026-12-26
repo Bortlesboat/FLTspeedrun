@@ -57,3 +57,4 @@ OAI/M178.lean memory 5.7 free 9.1 hung 0 at 959s
 OAI/M178.lean memory 5.7 free 9.0 hung 0 at 1079s
 OAI/M178.lean memory 5.7 free 9.0 hung 0 at 1199s
 OAI/M178.lean memory 5.7 free 9.1 hung 0 at 1319s
+OAI/M178.lean 10/33 commands 1307 -> 1285 (22) 1325s {'header': 8, 'span': 3, 'proof': 11}
