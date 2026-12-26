@@ -127,3 +127,11 @@ OAI/NumberTheory/Transcendence/Tensor/WireGeometry/Crossing.lean round 10 tokens
      21 L8 set_option maxHeartbeats 600000 in theorem _root_. :: <· funext ⟨mk i j,a,b⟩> Tactic `apply` failed: could not unify the conclusion of `@funext`   ?f = ?g with the goal   { left := fun i a «k» => ↑(«F».plusLeft i a «k»), right := fun j b «k» => ↑(«F».plusRight j b «k») }.wireGe
      17 L10 def _root_.Nat.CutSizes x y r r' (n : ℕ) :=   ∃ (« :: changed Nat.CutSizes OLD ()K []inst ()x ()y ()r ()r' ()n NEW ()K₁ ()x ()y ()r ()r' ()n WHY concl Prop || Prop
      9 L10 abbrev _root_.WireGeometry.Quad := («X» × «X») × Y :: changed WireGeometry.Quad OLD ()X ()Y NEW {}X₂ ()Y₁ WHY arg 0 Type || LEFT [Type, Type]
+OAI/NumberTheory/Transcendence/Tensor/WireGeometry/Crossing.lean round 11 tokens 4708 -> 4714 (-6) errors 6 changed 4 bad 5 lines 0 27s {'ok': 2, 'kept': 8}
+     11 L12 def _root_.WireGeometry.rev : W G WireGeometry.Qua :: <f _root_.WireGeometry.rev : W G WireGeometry.Quad X₂ Y₁ := ν q fee> Function expected at   WireGeometry.Quad X₂ but this term has type   Type  Note: Expected a function because this term is being applied to the argument   Y₁
+     15 L9 def _root_.WireGeometry.Cut.wireGeometryWorks [Fin :: <def _root_.WireGeometry.Cut.wireGeometryWork> declaration uses `sorry`
+     21 L9 set_option maxHeartbeats 600000 in theorem _root_. :: <· funext ⟨mk i j,a,b⟩> Tactic `apply` failed: could not unify the conclusion of `@funext`   ?f = ?g with the goal   { left := fun i a «k» => ↑(«F».plusLeft i a «k»), right := fun j b «k» => ↑(«F».plusRight j b «k») }.wireGe
+     17 L11 def _root_.Nat.CutSizes x y r r' (n : ℕ) :=   ∃ (« :: changed Nat.CutSizes OLD ()K []inst ()x ()y ()r ()r' ()n NEW ()K₁ ()x ()y ()r ()r' ()n WHY concl Prop || Prop
+     9 L11 abbrev _root_.WireGeometry.Quad := («X» × «X») × Y :: changed WireGeometry.Quad OLD ()X ()Y NEW {}X₂ ()Y₁ WHY arg 0 Type || LEFT [Type, Type]
+OAI/M40.lean round 4 tokens 14967 -> 14852 (115) errors 2 changed 1 bad 1 lines 0 78s {'ok': 205, 'kept': 32, 'sections dropped': 12, 'merged': 16, 'from headers': 46, 'lines joined': 8, 'name lost': 5, 'swapped local names': 4}
+     248 L3 abbrev _root_.PhaseA.p := 10^1300 :: <abbrev _root_.PhaseA.p := 10^1300> invalid declaration name `p`, there is a section variable with the same name
