@@ -2238,3 +2238,107 @@ Note: This linter can be disabled with `set_option linter.defProp false`
 warning: OAI/NumberTheory/Beal/WindowPrice/Recession.lean:548:0: Definition `Cone.Env.Mux.limit_gridFee` is a proposition; use `theorem` instead of `def`
 
 Note: This linter can be disabled with `set_option linter.defProp false`
+⚠ [8964/8983] Built OAI.NumberTheory.Beal.JetBounds.Taper (36s)
+warning: OAI/NumberTheory/Beal/JetBounds/Taper.lean:74:0: Definition `Nat.Primes.Budget.Chart.flat` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/NumberTheory/Beal/JetBounds/Taper.lean:87:0: Definition `Nat.Primes.Budget.Chart.area_cool` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+info: OAI/NumberTheory/Beal/JetBounds/Taper.lean:175:4: Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+⚠ [8965/8983] Built OAI.M40 (119s)
+warning: OAI/M40.lean:244:31: Variable name `v` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _v
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: OAI/M40.lean:279:28: This simp argument is unused:
+  Nat.card_fun
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Nat.card_prod, pow_add] at this ⊢
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: OAI/M40.lean:935:51: Variable name `d` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _d
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: OAI/M40.lean:995:43: Variable name `p` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _p
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: OAI/M40.lean:995:47: Variable name `i` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _i
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: OAI/M40.lean:995:49: Variable name `j` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _j
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: OAI/M40.lean:1018:6: Variable name `p` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _p
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: OAI/M40.lean:1025:0: Definition `OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.Bus.Deal.Run.panel` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/M40.lean:1029:0: Definition `OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.Bus.Deal.Run.bit` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/M40.lean:1036:0: Definition `OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.Bus.Deal.Run.bit_stub` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/M40.lean:1060:4: Try this: intro (mk«p» v) (mk q «w») h
+warning: OAI/M40.lean:1234:0: Definition `OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.Pin.pin_bound` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/M40.lean:1454:47: `if_true` has been deprecated: Use `ite_true` instead
+warning: OAI/M40.lean:1474:16: This simp argument is unused:
+  sub_nonpos
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.Bus.Accepted, CostGate.Accept,
+    Multiset.sum_map_add, «B».sum_bonus, «B».sum_cost, OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.Bus.offset,
+    ← add_sub_assoc]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: OAI/M40.lean:1496:48: This simp argument is unused:
+  Function.comp_def
+
+Hint: Omit it from the simp argument list.
+  [apply] simp +contextual [Multiset.filter_map, OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.header]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: OAI/M40.lean:1687:0: Definition `Monotone.contents_inj` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+⚠ [8966/8983] Built OAI.NumberTheory.Beal.Degree.ExposedDeterminant (26s)
+warning: OAI/NumberTheory/Beal/Degree/ExposedDeterminant.lean:29:0: Definition `Nat.Primes.Trial.pos` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/NumberTheory/Beal/Degree/ExposedDeterminant.lean:191:33: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+warning: OAI/NumberTheory/Beal/Degree/ExposedDeterminant.lean:99:68: This simp argument is unused:
+  Nat.Primes.LocalModel.oneBody
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Function.degreePlain, Cone.PriceModel.Leg.place_sum, Cone.PriceModel.Body.comap_add,
+    Cone.PriceModel.Body.comap_sum, Cone.PriceModel.Body.comap_tap, Function.id_comp, Cone.PriceModel.Leg.comap_atSite,
+    Finset.sum_add_distrib, Degree.tap_pi]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
