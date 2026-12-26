@@ -2964,3 +2964,43 @@ warning: OAI/M264.lean:1373:5: Try this: intro _ _
 warning: OAI/M264.lean:1373:5: Try this: intro _ _
 warning: OAI/M264.lean:1373:5: Try this: intro _ _
 warning: OAI/M264.lean:1373:5: Try this: intro _ _
+⚠ [8982/8983] Built OAI.NumberTheory.Beal.SpectralBound.Inequality (52s)
+warning: OAI/NumberTheory/Beal/SpectralBound/Inequality.lean:18:0: Definition `Degree.Segre.split` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/NumberTheory/Beal/SpectralBound/Inequality.lean:92:20: This simp argument is unused:
+  mul_pow
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [← sq, Nat.segreInputs.segreSign, f, y, div_pow, «T», b, ← Finset.expect_div]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+info: OAI/NumberTheory/Beal/SpectralBound/Inequality.lean:297:6: Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+info: OAI/NumberTheory/Beal/SpectralBound/Inequality.lean:378:58: Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+warning: OAI/NumberTheory/Beal/SpectralBound/Inequality.lean:554:8: This simp argument is unused:
+  forall_and
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Cone.Env.Test.read_add, Ultrafilter.Series.World.sees_sup, Cone.Env.Test.read_sum,
+    Ultrafilter.Series.World.sees_finset_sup, Spectral.Input.State.sees_ask, hx, true_and, Finset.mem_univ,
+    forall_true_left]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: OAI/NumberTheory/Beal/SpectralBound/Inequality.lean:696:46: This simp argument is unused:
+  Filter.Eventually.worldSees_read eK ν i.of_forall k Segre.typed _
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Ultrafilter.Series.World.sees_finset_sup,
+    Filter.Eventually.worldSees_read F.of_forall receipt Segre.typed, hx]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
