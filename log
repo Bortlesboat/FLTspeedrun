@@ -1,31 +1,5 @@
 Play.lean:87:87: error: could not synthesize default value for parameter 'h' using tactics
 Play.lean:87:87: error: unsolved goals
-case left.hy.hy.hx.hy.hy
-g : Rate
-x y : ℝ
-a b : ℤ
-h EE : ℝ
-c : ℕ
-t : ℝ
-h1 : h ≤ g.r 12000
-hc : c ≤ g.n 1
-hE : g.r 10000000000 ≤ EE
-ht : t ≤ g.r 1
-⊢ EE⁻¹ ≤ g.r b
-
-case left.hy.hy.hx.hy.h
-g : Rate
-x y : ℝ
-a b : ℤ
-h EE : ℝ
-c : ℕ
-t : ℝ
-h1 : h ≤ g.r 12000
-hc : c ≤ g.n 1
-hE : g.r 10000000000 ≤ EE
-ht : t ≤ g.r 1
-⊢ 0 ≤ EE⁻¹
-
 case left.hy.hy.hx.h
 g : Rate
 x y : ℝ
@@ -64,87 +38,13 @@ hc : c ≤ g.n 1
 hE : g.r 10000000000 ≤ EE
 ht : t ≤ g.r 1
 ⊢ 0 ≤ ↑c * (2 * (3 / EE) * max 0 (g.r 510000 + (t / 2 + t + t)))
-Play.lean:87:87: error: could not synthesize default value for parameter 'h'' using tactics
-Play.lean:87:87: error: Expected type must not contain free variables
-  12000 + (↑1 + (1 + (1 + b) + (max 510000 (max (max (1 + 1) 1 + 1) 1 + 1) + 1))) ≤ -10000000
+Play.lean:99:13: warning: Variable name `y` is not explicitly referenced.
 
-Hint: Use the `+revert` option to automatically clean up and revert free variables
-Play.lean:88:40: error: could not synthesize default value for parameter 'h' using tactics
-Play.lean:88:40: error: unsolved goals
-case right.hy
-g : Rate
-x y : ℝ
-a b : ℤ
-⊢ g.r b ≤ 10⁻¹
-Play.lean:88:40: error: could not synthesize default value for parameter 'h'' using tactics
-Play.lean:88:40: error: Expected type must not contain free variables
-  -1000000000 ≤ 0 + b
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _y
 
-Hint: Use the `+revert` option to automatically clean up and revert free variables
-Play.lean:92:68: error: could not synthesize default value for parameter 'h' using tactics
-Play.lean:92:68: error: unsolved goals
-case left.hy.hy.hy
-g : Rate
-x y : ℝ
-a b : ℤ
-H η n : ℝ
-h : H ≤ g.r 500000
-h1 : η ≤ g.r (-1000000000)
-h2 : 2 * n ≤ g.r 200000000
-h3 : g.r 4500000 ≤ √(2 * n)
-h4 : 0 ≤ η
-h5 : 0 ≤ n
-⊢ (√(2 * n))⁻¹ ≤ g.r b
-Play.lean:92:68: error: could not synthesize default value for parameter 'h'' using tactics
-Play.lean:92:68: error: Expected type must not contain free variables
-  500000 + (max (max (1 + -1000000000) (1 + -1000000000 + 200000000) + 1) (1 + b) + 1) ≤ -2000000
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
 
-Hint: Use the `+revert` option to automatically clean up and revert free variables
-Play.lean:98:218: error: could not synthesize default value for parameter 'h' using tactics
-Play.lean:98:218: error: unsolved goals
-case left.hx.hx.hy.hy.hx.hx
-g : Rate
-x y : ℝ
-a b : ℤ
-KK JJ : ℕ
-η t s e : ℝ
-h : KK ≤ g.n 1
-h1 : JJ ≤ g.n 12000
-h2 : η ≤ g.r (-1000000000)
-h3 : g.r (-1000000000) ≤ η
-h4 : t ≤ g.r 200000
-h5 : 0 ≤ s
-h6 : 0 ≤ t - s
-h7 : 0 < e
-h8 : e ≤ g.r (-10000000000)
-h9 : 0 < η
-⊢ npowRec 0 (g.r 11) ≤ g.r b
-
-case left.hy.hy
-g : Rate
-x y : ℝ
-a b : ℤ
-KK JJ : ℕ
-η t s e : ℝ
-h : KK ≤ g.n 1
-h1 : JJ ≤ g.n 12000
-h2 : η ≤ g.r (-1000000000)
-h3 : g.r (-1000000000) ≤ η
-h4 : t ≤ g.r 200000
-h5 : 0 ≤ s
-h6 : 0 ≤ t - s
-h7 : 0 < e
-h8 : e ≤ g.r (-10000000000)
-h9 : 0 < η
-⊢ (η * η / 100)⁻¹ ≤ g.r b
-Play.lean:98:218: error: could not synthesize default value for parameter 'h'' using tactics
-Play.lean:98:218: error: Expected type must not contain free variables
-  max
-        (max (max (-9000000 + (↑1 + 600000)) (max 6000 (-9000000) + 1 + (b + 11 + 11)) + 1)
-            (↑12000 + (1 + -1000000000 + (max 200000 1 + 1))) +
-          1)
-        (11 + 12000 + 510001 + -10000000000 + b) +
-      1 ≤
-    7500
-
-Hint: Use the `+revert` option to automatically clean up and revert free variables
+real	0m7.060s
+user	0m7.498s
+sys	0m0.894s
