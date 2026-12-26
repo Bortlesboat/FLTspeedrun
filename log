@@ -9,3 +9,7 @@ OAI/M93.lean 3 for ( hb : «L».probeCalculusValid b ) uses 2 V I  total 28 test
 OAI/M93.lean 3 for ( «P» : «L».Raw «X» ) uses 2 SV E  total 31 tests 1522 215s
 OAI/M93.lean 3 for [ Finite.Each Y ] uses 2 V  total 34 tests 1533 216s
 OAI/M93.lean 1 for [ Fintype κ ] uses 2 SV E  total 35 tests 2683 269s
+OAI/M93.lean build 0 tokens 24720 -> 24685 (35) errors 298 changed 121 bad 52 48s
+     87 None Application type mismatch: The argument   s has type   «S».Ω v t but is expected to have type   FinPlace «K» in the application   «S».loss T₁ «w» s
+     89 None Type mismatch   «S».loss T₁ «w» has type   (v : FinPlace «K») → (t : ℝ) → «S».Ω v t → ℝ but is expected to have type   «S».Ω v t → ℝ
+     91 None Application type mismatch: The argument   «S».loss T₁ «w» has type   (v : FinPlace «K») → (t : ℝ) → «S».Ω v t → ℝ but is expected to have type   «S».Ω v t → ℝ in the application   («S».mean v t) («S».
