@@ -36,3 +36,5 @@ OAI/M96.lean memory 4.1 free 10.9 hung 0 at 2461s
 OAI/M96.lean 120/229 commands 6576 -> 6400 (176) 2540s {'header': 83, 'header proof': 15, 'span': 24, 'proof': 23, 'drop step': 2, 'hint simp_all': 28, 'hint grind': 1}
 OAI/M96.lean memory 4.1 free 10.9 hung 0 at 2581s
 OAI/M96.lean 130/229 commands 6939 -> 6741 (198) 2649s {'header': 100, 'header proof': 15, 'span': 24, 'proof': 23, 'drop step': 2, 'hint simp_all': 28, 'hint grind': 3, 'hint apply': 3}
+OAI/M96.lean 140/229 commands 7281 -> 7073 (208) 2698s {'header': 110, 'header proof': 15, 'span': 24, 'proof': 23, 'drop step': 2, 'hint simp_all': 28, 'hint grind': 3, 'hint apply': 3}
+OAI/M96.lean memory 4.4 free 10.7 hung 0 at 2701s
