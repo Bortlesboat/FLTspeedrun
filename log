@@ -4,147 +4,17 @@ pkill: killing pid 1183 failed: Operation not permitted
 Mem:              15           0           5           0           9          14
 Swap:             14           0          14
 files changed  56 files changed, 7201 insertions(+), 7917 deletions(-) tokens 549155 -> 543622 5533
-33s ✖ [8967/8991] Building OAI.NumberTheory.ExtendedRiemannHypothesis.Price.Envelope.Close (29s)
-33s error: OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Envelope/Close.lean:98:28: Application type mismatch: The argument
-33s   x
-33s has type
-33s   «K»
-33s but is expected to have type
-33s   «X»
-33s in the application
-33s   h₁ x
-33s error: OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Envelope/Close.lean:98:36: Application type mismatch: The argument
-33s   x
-33s has type
-33s   «K»
-33s but is expected to have type
-33s   «X»
-33s in the application
-33s   «u» x
-33s error: OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Envelope/Close.lean:98:43: Application type mismatch: The argument
-33s   x
-33s has type
-33s   «K»
-33s but is expected to have type
-33s   «X»
-33s in the application
-33s   h₂ x
-33s error: OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Envelope/Close.lean:98:49: Application type mismatch: The argument
-33s   x
-33s has type
-33s   «K»
-33s but is expected to have type
-33s   «X»
-33s in the application
-33s   v x
-33s error: OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Envelope/Close.lean:98:56: Application type mismatch: The argument
-33s   x
-33s has type
-33s   «K»
-33s but is expected to have type
-33s   «X»
-33s in the application
-33s   g x
-33s error: OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Envelope/Close.lean:95:77: failed to synthesize instance of type class
-33s   Finite «K»
-33s 
-33s Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
-33s error: OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Envelope/Close.lean:95:77: failed to synthesize instance of type class
-33s   Field ℕ
-33s 
-33s Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
-33s error: OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Envelope/Close.lean:95:73: Application type mismatch: The argument
-33s   g
-33s has type
-33s   «X» → I
-33s but is expected to have type
-33s   «K» → ?m.64
-33s in the application
-33s   «L».At c g
-33s error: OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Envelope/Close.lean:101:2: Unknown constant `Plane.Mask`
-33s error: OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Envelope/Close.lean:117:12: Unknown constant `Plane.Mask`
-33s error: OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Envelope/Close.lean:124:8: Tactic `introN` failed: There are no additional binders or `let` bindings in the goal to introduce
-33s 
-33s case dec
-33s S : Type
-33s q : Finset Plane → ℝ
-33s s : Finset Plane
-33s inst✝ : FiniteNE «S»
-33s h : Function.Pays «S» q
-33s z : Plane
-33s hs : s.Nonempty
-33s hm✝ : ∀ v ∈ s, ‖v‖ ≤ ‖z‖
-33s cost : Finset Plane → ℝ := fun s => q s - s.flatWidth * bits «S»
-33s s✝ t✝ : Finset Plane
-33s a b c : Plane
-33s error: OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Envelope/Close.lean:381:13: Invalid field `Fin`: The environment does not contain `Real.Fin`, so it is not possible to project the field `Fin` from an expression
-33s   n
-33s of type `ℝ`
-33s error: OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Envelope/Close.lean:387:2: stuck at solving universe constraint
-33s   ?u.63 + 1 =?= max 1 ?u.24
-33s while trying to unify
-33s   Type ?u.63 : Type (?u.63 + 1)
-33s with
-33s   Sort (max 1 ?u.24) : Type (max 1 ?u.24)
-33s error: OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Envelope/Close.lean:387:2: stuck at solving universe constraint
-33s   ?u.62 + 1 =?= max 1 ?u.24
-33s while trying to unify
-33s   Type ?u.62 : Type (?u.62 + 1)
-33s with
-33s   Sort (max 1 ?u.24) : Type (max 1 ?u.24)
-33s error: OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Envelope/Close.lean:387:2: stuck at solving universe constraint
-33s   max 1 ?u.24 =?= ?u.58 + 1
-33s while trying to unify
-33s   Sort (max 1 ?u.24) : Type (max 1 ?u.24)
-33s with
-33s   Type ?u.58 : Type (?u.58 + 1)
-33s error: OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Envelope/Close.lean:379:84: stuck at solving universe constraint
-33s   ?u.63 + 1 =?= max 1 ?u.24
-33s while trying to unify
-33s   Type ?u.63 : Type (?u.63 + 1)
-33s with
-33s   Sort (max 1 ?u.24) : Type (max 1 ?u.24)
-33s error: OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Envelope/Close.lean:379:84: stuck at solving universe constraint
-33s   ?u.62 + 1 =?= max 1 ?u.24
-33s while trying to unify
-33s   Type ?u.62 : Type (?u.62 + 1)
-33s with
-33s   Sort (max 1 ?u.24) : Type (max 1 ?u.24)
-33s error: OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Envelope/Close.lean:379:84: stuck at solving universe constraint
-33s   max 1 ?u.24 =?= ?u.58 + 1
-33s while trying to unify
-33s   Sort (max 1 ?u.24) : Type (max 1 ?u.24)
-33s with
-33s   Type ?u.58 : Type (?u.58 + 1)
-33s warning: OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Envelope/Close.lean:585:0: Definition `Function.OrbitCone.le` is a proposition; use `theorem` instead of `def`
-33s 
-33s Note: This linter can be disabled with `set_option linter.defProp false`
-33s warning: OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Envelope/Close.lean:618:0: Definition `Eq.orbitConeStep` is a proposition; use `theorem` instead of `def`
-33s 
-33s Note: This linter can be disabled with `set_option linter.defProp false`
-33s warning: OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Envelope/Close.lean:705:0: Definition `Function.OrbitCone.extract` is a proposition; use `theorem` instead of `def`
-33s 
-34s ⚠ [8969/8991] Built OAI.NumberTheory.Beal.Jets.WittScale (31s)
-44s ⚠ [8970/8991] Built OAI.NumberTheory.Beal.ScaledModel.ProfileClosure (9.5s)
-47s ⚠ [8971/8991] Built OAI.NumberTheory.Beal.SectorTap.Tile (12s)
-59s ⚠ [8972/8991] Built OAI.NumberTheory.Beal.SectorTap.Sweep (11s)
-70s ⚠ [8973/8991] Built OAI.M151 (11s)
-71s ⚠ [8974/8991] Built OAI.NumberTheory.Beal.JetBounds.Aligned (27s)
-72s ⚠ [8975/8991] Built OAI.NumberTheory.Beal.WindowPrice.Recession (13s)
-72s warning: OAI/NumberTheory/Beal/WindowPrice/Recession.lean:75:4: Overlapping instance parameters in `Cone.Env.Mux.Schedule.error`:
-72s 
-72s ⚠️ There are 2 `[Fintype «J»]` instances; one is sufficient.
-72s ⚠️ There are 2 `[Fintype D]` instances; one is sufficient.
-72s 
-72s Note: This linter can be disabled with `set_option linter.overlappingInstances false`
-72s warning: OAI/NumberTheory/Beal/WindowPrice/Recession.lean:91:4: Overlapping instance parameters in `Cone.Env.Mux.Schedule.Run.raw`:
-72s 
-72s ⚠️ There are 2 `[Fintype «J»]` instances; one is sufficient.
-72s ⚠️ There are 2 `[Fintype D]` instances; one is sufficient.
-72s 
-72s Note: This linter can be disabled with `set_option linter.overlappingInstances false`
-72s warning: OAI/NumberTheory/Beal/WindowPrice/Recession.lean:93:4: Overlapping instance parameters in `Cone.Env.Mux.Schedule.Run.protocol`:
-72s 
-90s ⚠ [8976/8991] Built OAI.NumberTheory.Beal.JetBounds.Taper (19s)
-106s ⚠ [8977/8991] Built OAI.M203 (34s)
-120s ⚠ [8978/8991] Built OAI.M176 (29s)
+3s warning: OAI/NumberTheory/Beal/WindowPrice/Recession.lean:75:4: Overlapping instance parameters in `Cone.Env.Mux.Schedule.error`:
+3s 
+3s ⚠️ There are 2 `[Fintype «J»]` instances; one is sufficient.
+3s ⚠️ There are 2 `[Fintype D]` instances; one is sufficient.
+3s 
+3s Note: This linter can be disabled with `set_option linter.overlappingInstances false`
+3s warning: OAI/NumberTheory/Beal/WindowPrice/Recession.lean:91:4: Overlapping instance parameters in `Cone.Env.Mux.Schedule.Run.raw`:
+3s 
+3s ⚠️ There are 2 `[Fintype «J»]` instances; one is sufficient.
+3s ⚠️ There are 2 `[Fintype D]` instances; one is sufficient.
+3s 
+3s Note: This linter can be disabled with `set_option linter.overlappingInstances false`
+3s warning: OAI/NumberTheory/Beal/WindowPrice/Recession.lean:93:4: Overlapping instance parameters in `Cone.Env.Mux.Schedule.Run.protocol`:
+3s 
