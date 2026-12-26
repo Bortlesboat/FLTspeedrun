@@ -34,3 +34,5 @@ OAI/M40.lean needs 1 of 12 and then OK 581s
 OAI/M93.lean fine without 9 68s
 OAI/M96.lean fine without 9 68s
 OAI/NumberTheory/Beal/Angle/Small.lean fine without 17 18s
+OAI/NumberTheory/Beal/Degree/ExposedDeterminant.lean fine without 17 27s
+OAI/NumberTheory/Beal/Cyclic/Bridge.lean fine without 9 54s
