@@ -16,3 +16,6 @@ OAI/M96.lean memory 6.0 free 8.4 hung 0 at 1257s
 OAI/M96.lean memory 6.0 free 8.4 hung 0 at 1377s
 OAI/M96.lean 20/26 commands 3219 -> 3211 (8) 1424s {'proof': 7, 'span': 1}
 OAI/M96.lean memory 6.0 free 8.4 hung 0 at 1497s
+OAI/M96.lean searched 26 of 26 commands: 3586 -> 3564 (22) in 1607s gain {'proof': 8, 'span': 14} undone {'hint simp': 1, 'close simpa': 1, 'span': 7, 'proof': 1}
+    {'local': 28049, 'local ms': 4640339, 'search': 264, 'search ms': 1087017, 's closers': 2829, 'span ok': 112, 'span': 23132, 's spans': 746, 'tclose': 3982, 'tclose ms': 626585, 's proofs': 418, 's drop': 215, 'full': 8203, 'full ms': 1904334, 'span full no': 94, 's header': 392, 'time': 7, 'item unusable': 7, 'proof hit': 3, 'undone': 10, 'header unusable': 1}
+OAI/M96.lean part 0 of 1 finished
