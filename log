@@ -14,3 +14,6 @@ STUCK local '  let _ FinPlace «K» := .«mk» I inferInstance <| by\n    intro 
 STUCK local '  let v FinPlace «K» := .«mk» I inferInstance <| by\n    intro e\n    rw [e] at this\n    exact Nat.cast_ne_zero.mpr h.ne_zero this'
 STUCK local '  let v : _ := .«mk» I inferInstance <| by\n    intro e\n    rw [e] at this\n    exact Nat.cast_ne_zero.mpr h.ne_zero this'
 STUCK local '  let := .«mk» I inferInstance <| by\n    intro e\n    rw [e] at this\n    exact Nat.cast_ne_zero.mpr h.ne_zero this'
+STUCK tclose 'simpa'
+STUCK local '  assumption'
+STUCK local '  rfl'
