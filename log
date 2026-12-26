@@ -7,3 +7,6 @@ OAI/M205.lean theorems 62 read 52 failed [{'i': 84, 'fail': "header ['p', 'ι', 
 OAI/M151.lean theorems 51 read 40 failed [] 37 s
 OAI/NumberTheory/Transcendence/Shared/SpectralBooks/Fermion.lean theorems 32 read 28 failed [] 108 s
 OAI/M274.lean theorems 3 read 0 failed [] 103 s
+OAI/NumberTheory/Beal/LocalModel/Construction.lean theorems 21 read 18 failed [] 62 s
+OAI/NumberTheory/Beal/PowerPrice/Zoom.lean theorems 6 read 4 failed [] 37 s
+TI9 DONE
