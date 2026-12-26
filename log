@@ -1,3 +1,4 @@
 pkill: killing pid 865 failed: Operation not permitted
 pkill: killing pid 1224 failed: Operation not permitted
 OAI/NumberTheory/Beal/Profile/RasterDensity.lean: loaded in 35s, 613 commands, errors 76
+OAI/NumberTheory/Beal/Profile/RasterDensity.lean memory 2.5 free 12.5 hung 0 at 39s
