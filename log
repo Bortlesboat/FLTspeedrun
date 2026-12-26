@@ -1,2 +1,12 @@
 pkill: killing pid 871 failed: Operation not permitted
 pkill: killing pid 1171 failed: Operation not permitted
+OAI/NumberTheory/Beal/WindowPrice/Existence.lean round 0 tokens 2937 -> 2934 (3) errors 0 changed 0 bad 0 lines 0 51s {'ok': 10, 'kept': 2, 'lines joined': 1}
+OAI/NumberTheory/Beal/WindowPrice/Existence.lean OK saved 3 of 2937 after 1 rounds 51s
+OAI/M248.lean round 0 tokens 7144 -> 7124 (20) errors 0 changed 0 bad 0 lines 0 72s {'ok': 44, 'kept': 4, 'merged': 5, 'from headers': 20, 'lines joined': 1}
+OAI/M248.lean OK saved 20 of 7144 after 1 rounds 72s
+OAI/M178.lean round 0 tokens 15203 -> 14998 (205) errors 20 changed 4 bad 4 lines 1 72s {'ok': 113, 'kept': 10, 'sections dropped': 8, 'types dropped': 5, 'merged': 29, 'from headers': 82, 'new variables': 3, 'lines joined': 15}
+     line 211 <Fintype I₂] [DecidableEq I₂] [NeZero n₁]> typeclass instance problem is stuck   Zero ?m.1  Note: Lean will not try to resolve this typeclass instance problem b
+     212 L0 def _root_.Nat.degreeMean d (n : ℕ) [NeZero n] (g  :: <o n] (g : FnR <| FnN I₂) := 𝔼 m : n.degreeKeys d, g mk> failed to synthesize instance of type class   Fintype (n.degreeKeys d)  Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+     215 L0 def _root_.Nat.sceneLoss (n : ℕ) (d : FnN I) (a t  :: <d : FnN I₂) (a : ℝ) t «w» := (S i C M M 3 a F d i M B M n t J C> failed to synthesize instance of type class   Fintype I₂  Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+     216 L0 set_option maxHeartbeats 400000 in theorem _root_. :: <.Scene.Good.gain {ε a t} (h : C₂.Good s₂ ε n₁ d) (hq : OVal s) {«S»}> failed to synthesize instance of type class   Fintype I₂  Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+     250 L0 def _root_.Nat.Primes.LocalModel.ι.rearScene : «L» :: <h> Unknown identifier `h`
