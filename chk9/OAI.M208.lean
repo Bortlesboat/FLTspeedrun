@@ -455,7 +455,7 @@ variable {«X»} [Finite.Each «X»] [Nonempty.Each «X»] («L»)
 abbrev _root_.Nat.Primes.LocalModel.boseImplRadial I h s := «L».ask I 0 F Real.coneUp h s
 abbrev _root_.Nat.Primes.LocalModel.boseImplRequest I (f : J Q i «X» «L».R i) (h s : ℝ) :
     «L».series.boseImplTest I «X» := «L».boseImplRadial I h s |>.read f
-def _root_.Nat.Primes.LocalModel.boseImplTestPrice I (f : J Q i «X» _) h s :=
+def _root_.Nat.Primes.LocalModel.boseImplTestPrice I (f : J Q i «X» «L».R i) h s :=
   Ultrafilter.Asymptotic.st («L».boseImplRequest I f h s).cost
 variable [Cone.Costs] {h s} (I₁) (f : J Q i «X» «L».R i) {t}
 theorem _root_.Nat.Primes.LocalModel.BoseImpl.radial_of_nonpos : h ≤ 0 → Z s → «L».boseImplRadial I₁
@@ -582,7 +582,7 @@ theorem _root_.LE.le.request_mul (f : J Q i «X» _) g : Z s → Z t → «L».b
   exact ν hx mk hx.1.1 Profile.Shape.mul.boseImplHas_query_bilin hs ht hx.1.2 hx.2.2
 section
 omit [Cone.Costs]
-def _root_.Nat.Primes.LocalModel.BoseImpl.atom_prod : receipt I.atom = ν i V I.atom F «X» i prod w
+def _root_.Nat.Primes.LocalModel.BoseImpl.atom_prod : receipt i I.atom = ν i V I.atom F «X» i prod w
     I.atom Y i := by
   ext
   simp [Prod.ext_iff, imp_and]
@@ -746,11 +746,11 @@ def _root_.Nat.Primes.LocalModel.eventually_sep {x : m.Fin → «B»} (hx : Q j 
     let a := «L».lift i <| «L».red i F x j
     let := «L».lift i <| «L».red i F x «k»
     rw [show a-this = x j-x «k» + C C a F x j C this F x «k» by ring,
-      «L».ultra.add_eq_left_of_lt By.simp <| by
+      «L».ultra.add_eq_left_of_lt eK AbsoluteValue.map_neg <| by
       rw [hsep h, sub_eq_add_neg]
       apply «L».ultra .. |>.trans_lt
       rw [«L».av.map_neg]
-      exact lt_of_le_of_lt names max_le F «L».lift_red_sub By.grind <| «L».threshold_lt i,
+      exact lt_of_le_of_lt names max_le F «L».lift_red_sub eK hi <| «L».threshold_lt i,
           hsep h]
 def _root_.Nat.Primes.tends_tail «p» d (hs : OVal s) := Real.boseCost_tendsto_atTop d K comp V
     tendsto_natCast_atTop_atTop.comp F Nat.Primes.tends_q «p» atTop_mul_const' hs
@@ -1060,6 +1060,7 @@ theorem _root_.Nat.Primes.LocalModel.BoseImpl.tends_seed_loss {«Z» : Type} {z}
 end
 section
 variable {«p» A} [FieldZero A] [IsAlgClosed A] [Cone.Costs]
+variable (A) in
 def _root_.Cone.Sector.sensor (I : Cone.Sector) (b h : ℝ) : Function.Rig A b.Seed fun _ : Unit
     => Unit := ⟨I.atom _, ExtendedRiemannHypothesis.View.copy .., h, cap Real.Seed.value A,
         J P h h rfl, J P x Real.Seed.value_integral ..⟩
@@ -1170,7 +1171,7 @@ theorem _root_.Filter.Tendsto.deriv_limit {«Z» l} {f : «Z» → FnR ℝ} {d y
     with i hi yi si
   exact hi.1.le_slope_of_hasDerivAt trivial trivial yi hi.2 |>.trans_lt si
 structure _root_.Function.Radial («F» : W ℝ) where
-  nonpos {x } : x ≤ 0 → «F» x = 0
+  nonpos {x : ℝ} : x ≤ 0 → «F» x = 0
   convex : Set.univ.ConvexOn ℝ «F»
   diff : Differentiable ℝ «F»
   bound {x y} : x ≤ y → deriv «F» y.exp - deriv «F» x.exp ≤ y - x
@@ -1231,8 +1232,8 @@ def _root_.Function.Radial.hinge_int a : «F».cdf.measure.Integrable ν x Max.m
 def _root_.Function.Radial.integral_hinge a : OVal b → OVal s → ∫ r, Max.max C a J C s r 0 ∂
     Function.boseDistZoom «F» b = s/b * «F» J C a J C s b := by
   have auxLemma _ a : ∫ x, Max.max .. ∂ V Function.cdf «F» measure = «F» a
-  rw [V h.hinge_int a integral_eq_integral_Ioc_meas_le F .of_forall By.simpa <| h.pos.mono μ x
-      hx max_le_max By.linarith le_rfl]
+  rw [V h.hinge_int a integral_eq_integral_Ioc_meas_le F .of_forall T le_max_right <| h.pos.mono μ x
+      hx max_le_max G sub_le_self a hx.le le_rfl]
   have hd t := by
     simpa using! (h.diff _ |>.hasDerivAt.comp t <| hasDerivAt_id' t |>.const_sub a).neg
   calc
@@ -1240,19 +1241,19 @@ def _root_.Function.Radial.integral_hinge a : OVal b → OVal s → ∫ r, Max.m
       refine MeasureTheory.setIntegral_congr_fun measurableSet_Ioc μ t ht J
       have n x : Z (E) x
       exact h.deriv_zero Res min_le_right ▸ h.mono_deriv Res min_le_left
-      rw [show {x | _} = Set.Iic C a t by
-        grind, MeasureTheory.Measure.real, h.Iic_eq, ENNReal.toReal_ofReal By.tauto]
+      rw [show {x | t ≤ Max.max ..} = Set.Iic C a t by
+        grind, MeasureTheory.Measure.real, h.Iic_eq, ENNReal.toReal_ofReal eK n]
     _ = «F» a := by
       rw [← intervalIntegral.integral_of_le Res le_max_right,
           intervalIntegral.integral_eq_sub_of_hasDerivAt (Local t hd t)
-            <| (h.cont_deriv.comp By.fun_prop).intervalIntegrable ..]
+            <| (h.cont_deriv.comp <| continuous_const.sub continuous_id').intervalIntegrable ..]
       simp [h.nonpos]
   intro hb hs
   rw [Function.boseDistZoom, ite_eq_left hb, MeasureTheory.integral_map By.fun_prop <| by
       fun_prop]
   have := hs.div_pos hb
   rw [← auxLemma h, ← MeasureTheory.integral_const_mul]
-  simp [P mul_max_of_nonneg this.le, mul_sub, this.ne'.mul_div_cancel₀ , div_div_eq_mul_div s,
+  simp [P mul_max_of_nonneg this.le, mul_sub, this.ne'.mul_div_cancel₀ _, div_div_eq_mul_div s,
       mul_div_right_comm]
 def _root_.Function.radial_ν «F» b := Function.cdf «F» |>.measure.map (Real.log X · b)
 section

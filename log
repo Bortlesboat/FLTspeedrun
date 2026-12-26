@@ -3,3 +3,8 @@ pkill: killing pid 1493 failed: Operation not permitted
 OAI/M41.lean round 0 errors 1 3s
    !! OAI/M41.lean None import OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale failed, environment already contains 'OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.mk._flat_ctor' from FLT.Terms
 OAI/NumberTheory/Beal/JetBounds/Taper.lean round 0 errors 0 26s
+OAI/M208.lean round 0 errors 2 37s
+   !! OAI/M208.lean RingHom.System.Zoom.cold_bounds Application type mismatch: The argument A has type Type of sort `Type 1` but is expected to have type ℝ of sort `Type` in the application I.sensor A
+    OAI/M208.lean definitions taken back
+OAI/M208.lean round 1 errors 0 28s
+CHK DONE 64s taken back 6 not good ['OAI/M41.lean']
