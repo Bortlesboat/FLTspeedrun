@@ -16,3 +16,4 @@ OAI/M237.lean needs 1 of 9 and then OK 411s
 OAI/M274.lean fine without 19 30s
 OAI/M264.lean fine without 19 87s
 OAI/M278.lean fine without 19 72s
+OAI/M226.lean needs TensorPrice.Raw.one_obj
