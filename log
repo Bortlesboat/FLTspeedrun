@@ -55,3 +55,4 @@ OAI/NumberTheory/Beal/ScaledModel/ProfileClosure.lean searched 25 of 25 commands
 OAI/NumberTheory/Beal/ScaledModel/ProfileClosure.lean part 0 of 1 finished
 OAI/NumberTheory/Beal/JetBounds/Taper.lean: loaded in 20s, 54 commands, errors 0
 OAI/NumberTheory/Beal/JetBounds/Taper.lean memory 2.2 free 12.8 hung 0 at 24s
+OAI/NumberTheory/Beal/JetBounds/Taper.lean memory 5.5 free 9.0 hung 0 at 144s
