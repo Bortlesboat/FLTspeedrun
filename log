@@ -16,3 +16,5 @@ OAI/NumberTheory/Beal/Profile/ProductBinary.lean theorems 51 read 37 failed [] 7
 OAI/NumberTheory/Transcendence/Shared/SpectralBooks/Fermion.lean theorems 32 read 28 failed [] 76 s
 OAI/M38.lean theorems 22 read 17 failed [{'i': 99, 'fail': "header ['s', 'A', 'E', 'r', 't', 'p', 'v'] ['s', 'A', 'E'] OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.Starter.Stage.colorFinite"}] 110 s
 OAI/NumberTheory/Beal/SpectralBound/Inequality.lean theorems 10 read 5 failed [] 134 s
+OAI/NumberTheory/Beal/Sensor/Trajectory.lean theorems 99 read 72 failed [] 22 s
+OAI/M203.lean theorems 36 read 23 failed [] 52 s
