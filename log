@@ -1,2 +1,3 @@
 OAI/M96.lean: loaded in 31s, 419 commands, errors 20
 OAI/M96.lean memory 2.2 free 12.6 hung 0 at 35s
+OAI/M96.lean 10/242 commands 1843 -> 1796 (47) 61s {'fold typed': 4, 'pattern let': 13, 'pattern obtain': 4, 'fold plain': 2, 'pattern intro': 23, 'this': 1}
