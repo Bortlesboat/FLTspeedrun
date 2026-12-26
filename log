@@ -1,3 +1,7 @@
 OAI/M83.lean loaded 16 s 253 commands, errors 0
 names 38 usable 36 simp commands 69 19s
 studied 37s {'tests': 270, 'ms': 101194} removable 59 harm 15
+round 0 places 4 names 27 net 56 failing 2 [(['instIsProbabilityMeasureRealSlopeVol'], ['Real.coneUp']), (['Cone.width_eq_integral_add'], ['PiLp.inner_apply'])] 52s
+round 1 places 4 names 27 net 53 failing 0 [] 65s
+compile 0 tokens 6727 -> 6674 53 errors 0 8s []
+OAI/M83.lean SS OK saved 53 of 6727 74s
