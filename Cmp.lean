@@ -49,7 +49,7 @@ partial def run (path : String) (mod : Name) (old : System.FilePath) (out : Stri
   let ictx := Parser.mkInputContext input path
   let (header, ps, msgs) ← Parser.parseHeader ictx
   let (env, msgs) ← processHeader header baseOpts msgs ictx (trustLevel := 1024) (leakEnv := true) (mainModule := mod)
-  let mut nerr := 0
+  let mut nerr : Nat := 0
   let report (log : MessageLog) : IO Nat := do
     let mut k := 0
     for m in log.toList do
@@ -78,7 +78,7 @@ partial def run (path : String) (mod : Name) (old : System.FilePath) (out : Stri
     ps := ps'
   let t1 ← IO.monoMsNow
   let (data, _) ← readModuleData old
-  let mut nch := 0
+  let mut nch : Nat := 0
   for c in data.constants do
     if isNoise c.name then continue
     match st.env.find? c.name with
@@ -88,7 +88,7 @@ partial def run (path : String) (mod : Name) (old : System.FilePath) (out : Stri
         nch := nch + 1
         say <| Json.mkObj [("op", "changed"), ("name", c.name.toString), ("old", ← argsOf st.env c.type), ("new", ← argsOf st.env d.type)]
   if nerr == 0 && out != "" then writeModule st.env out
-  say <| Json.mkObj [("op", "done"), ("errors", nerr), ("changed", nch), ("ms", t1 - t0)]
+  say <| Json.mkObj [("op", "done"), ("errors", toJson nerr), ("changed", toJson nch), ("ms", toJson (t1 - t0))]
 
 end Cmp
 
