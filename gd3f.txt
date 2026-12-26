@@ -1,0 +1,2 @@
+OAI/NumberTheory/Beal/JetBounds/Aligned.lean 0 1
+OAI/NumberTheory/Transcendence/Schanuel/TensorHeight/Signs.lean 0 2

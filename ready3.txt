@@ -1,0 +1,7 @@
+OAI/M205.lean
+OAI/M38.lean
+OAI/M74.lean
+OAI/NumberTheory/Beal/Gauss/Sign.lean
+OAI/NumberTheory/Beal/JetBounds/Aligned.lean
+OAI/NumberTheory/Beal/Profile/Saturation.lean
+OAI/NumberTheory/Transcendence/Schanuel/TensorHeight/Signs.lean
