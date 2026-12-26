@@ -33,3 +33,4 @@ OAI/M147.lean memory 5.6 free 9.1 hung 0 at 3205s
 OAI/M147.lean 30/83 commands 3587 -> 3514 (73) 3247s {'close simp_all': 3, 'proof': 15, 'span': 25, 'this': 1, 'hint grind': 1, 'header proof': 3, 'hint exact': 6, 'header': 19}
 OAI/M147.lean memory 5.7 free 9.1 hung 0 at 3325s
 OAI/M147.lean 40/83 commands 3943 -> 3862 (81) 3342s {'close simp_all': 3, 'proof': 15, 'span': 25, 'this': 1, 'hint grind': 1, 'header proof': 3, 'hint exact': 6, 'header': 27}
+OAI/M147.lean 50/83 commands 4176 -> 4095 (81) 3380s {'close simp_all': 3, 'proof': 15, 'span': 25, 'this': 1, 'hint grind': 1, 'header proof': 3, 'hint exact': 6, 'header': 27}
