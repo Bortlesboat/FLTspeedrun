@@ -9,3 +9,6 @@ OAI/M208.lean SD done 46 of 46 needs 38 with a stand-in 5 {'tests': 621} 357s
 OAI/M205.lean loaded 49 s 202 commands, errors 3
 lemmas in sight 330 switchable 330 commands 34 51s []
 OAI/M205.lean SD done 34 of 34 needs 19 with a stand-in 4 {'tests': 348} 206s
+OAI/M248.lean loaded 42 s 76 commands, errors 0
+lemmas in sight 321 switchable 321 commands 20 42s []
+OAI/M248.lean SD done 20 of 20 needs 0 with a stand-in 0 {'tests': 20} 65s
