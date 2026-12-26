@@ -82,3 +82,4 @@ OAI/NumberTheory/Beal/Cyclic/Bridge.lean searched 1 of 1 commands: 3981 -> 3981 
 OAI/NumberTheory/Beal/Cyclic/Bridge.lean part 0 of 1 finished
 OAI/M226.lean: loaded in 72s, 277 commands, errors 8
 OAI/M226.lean memory 2.5 free 12.5 hung 0 at 76s
+OAI/M226.lean memory 5.4 free 9.1 hung 0 at 196s
