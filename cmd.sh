@@ -4,4 +4,4 @@ export GOLF_JOBS=6 GOLF_CMDS=3 GOLF_THREADS=4
 BN=$(tail -1 cmd.sh | awk '{print $3}')
 python3 -u full.py best | tail -3
 while read f; do timeout 9000 python3 -u gdrun.py $OUT/gd2 best 7000 $f; done < gd2$BN.txt
-# 1798292937 m
+# 1798292938 n
