@@ -33,3 +33,6 @@ files changed  64 files changed, 16758 insertions(+), 18033 deletions(-) tokens 
 66s C : WindowPrice.TestPrice K₂
 66s W : FinPlace K₂ → WindowPrice.TestPrice K₂
 68s ⚠ [8983/8986] Built OAI.M203 (34s)
+123s ⚠ [8984/8986] Built OAI.M205 (54s)
+123s error: build failed
+BUILD NOT OK 123 s

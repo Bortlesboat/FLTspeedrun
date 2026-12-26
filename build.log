@@ -2897,3 +2897,46 @@ Hint: The binding can be removed (if unused) or named `_` (if used implicitly). 
   [apply] _j
 
 Note: This linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [8984/8986] Built OAI.M205 (54s)
+warning: OAI/M205.lean:219:88: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: OAI/M205.lean:376:0: Definition `Nat.Primes.Budget.Strip.On.le` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/M205.lean:381:0: Definition `Nat.Primes.Budget.Strip.On.tilt_le` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/M205.lean:395:0: Definition `Jets.ample_energy` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/M205.lean:720:43: Variable name `σ` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _σ
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: OAI/M205.lean:895:0: automatically included section variable(s) unused in theorem `Nat.Primes.Fontaine.dualEv_incl`:
+  [IsGalois ℚ K₁]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [IsGalois ℚ K₁] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: OAI/M205.lean:897:0: automatically included section variable(s) unused in theorem `Nat.Primes.Fontaine.dualEv_const`:
+  [IsGalois ℚ K₁]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [IsGalois ℚ K₁] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: OAI/M205.lean:928:26: `TensorProduct.induction_on` has been deprecated: Use `TensorProduction.inductionOn` instead
+warning: OAI/M205.lean:1119:0: Definition `Ultrafilter.Series.World.Gets.mono` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/M205.lean:1135:2: try 'simp' instead of 'simpa'
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+info: OAI/M205.lean:1572:2: Try this:
+  [apply] rwa [Band.hi_scale, mul_assoc, mul_comm D.hi, hk.inv_mul_le_iff₀]
+Some required targets logged failures:
+- OAI.M147
+error: build failed
