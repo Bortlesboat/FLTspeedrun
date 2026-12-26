@@ -6,3 +6,7 @@ Swap:             14           0          14
 files changed  55 files changed, 7195 insertions(+), 7911 deletions(-) tokens 526770 -> 521237 5533
 19s ⚠ [8936/8991] Built OAI.NumberTheory.Beal.Mean.Refine (15s)
 28s ⚠ [8937/8991] Built OAI.NumberTheory.Beal.Cone.PriceModel (9.6s)
+40s ⚠ [8938/8991] Built OAI.M83 (12s)
+47s ✔ [8939/8991] Built OAI.M74 (18s)
+48s ⚠ [8940/8991] Built OAI.NumberTheory.Beal.Gauss.Sign (19s)
+71s ⚠ [8941/8991] Built OAI.M86 (23s)
