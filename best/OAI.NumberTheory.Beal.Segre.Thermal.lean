@@ -246,8 +246,7 @@ lemma _root_.Nat.mainTerm_nonneg : Z n.mainTerm := by
 variable {g D t}
 set_option maxHeartbeats 400000 in
 lemma _root_.FinPlace.ScaledModel.meshCompare [Z.WindowLaws] {«M» : Segre.Mesh} [Bose]
-    [Degree.SegreTheory] : M.Fits g D t → Z.U.asymptoticConst M n.mainTerm M g.ω M.gain ≤ X
-        g.outputs
+    [Degree.SegreTheory]: M.Fits g D t → Z.U.asymptoticConst M n.mainTerm M g.ω M.gain ≤ X g.outputs
     n W «Z».segreWindow g D t cost := by
   intro h
   let localVal := «Z».segreFresh g n M.G2

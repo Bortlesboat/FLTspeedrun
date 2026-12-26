@@ -125,6 +125,7 @@ lemma _root_.WindowPrice.exists_targets : ∃ m : Mean WindowPrice.Factor, J Loc
   refine V hf 1 not_gt F Finset.univ_nonempty.sum_neg Local j mul_neg_of_pos_of_neg By.grind
       By.grind
 def _root_.WindowPrice.factorMean := WindowPrice.exists_targets.choose
+variable {κ₁ : ℝ}
 section
 -- Revised for ShortFLT9, adapted from OpenAI.
 section
@@ -145,7 +146,7 @@ structure _root_.WindowPrice.System «K» [Field «K»] [NumberField «K»] wher
   pf {«X»} [Finite «X»] [Nonempty «X»] {A : Cone.Env «X»} {κ} (h : OVal κ)
       {s} {t : A.Test «K»} : t.Covered s → ∑ v ∈ s, v.place.weight * (C.cost t - X «W» v κ cost t) ≤
       C.cost F t.discount κ - C.cost t + κ * t.fee
-variable {«K»} [Field «K»] [NumberField «K»] {κ₁}
+variable {«K»} [Field «K»] [NumberField «K»]
 theorem _root_.FinPlace.ScaledModel.testPrice_at {v : FinPlace «K»} («L» : v.ScaledModel κ₁) :
     «L».testPrice.At v κ₁ := rfl.transfer_of_eq
 section
@@ -187,8 +188,8 @@ structure _root_.WindowPrice.Frame.OK {«X»} [Finite «X»] [Nonempty «X»] {A
       cost t ≤ F.C.cost F t.discount κ - F.C.cost t + κ * t.fee
 def _root_.WindowPrice.Frame.discount_zero : t₂.discount 0 = t₂ := by
   induction t₂ using Cone.Env.Test.induct <;> simp_all
-lemma _root_.WindowPrice.Frame.ok_limit (t' : ℕ → Cone.Env.Test «K» «E») (h : Function.Each F.OK
-    t') τ (htaps : Q n t₂.Taps → V t' n Taps) (hpure : Q n t₂.Pure → V t' n Pure) (hcov : Q n J Q s
+lemma _root_.WindowPrice.Frame.ok_limit (t' : ℕ → Cone.Env.Test «K» «E») (h : Function.Each F.OK t')
+    τ (htaps : Q n t₂.Taps → V t' n Taps) (hpure : Q n t₂.Pure → V t' n Pure) (hcov : Q n J Q s
     t₂.Covered V t' n Covered s) (hfee : Q n V t' n «fee» = t₂.fee) (lim : ∀ {b :
     WindowPrice.TestPrice «K»} {v κ}, b.At v κ → ∀ d {g}, OVal g → Filter.Tendsto (ν n b.cost <| t'
     n |>.discount d |>.scale g) Filter.atTop F 𝓝 B F b.cost (t₂.discount d |>.scale g) M g τ) : F.OK
@@ -214,10 +215,10 @@ lemma _root_.WindowPrice.Frame.ok_limit (t' : ℕ → Cone.Env.Test «K» «E»)
       simpa [hfee ] using h n |>.pf hk <| hcov n s ht
 end
 variable {«K»} [Field «K»] [NumberField «K»] {v : FinPlace «K»} {κ} («L» : v.ScaledModel κ) {«X»}
-    {A : Cone.Env «X»}
+    {A : Cone.Env «X»} {b₁ : WindowPrice.TestPrice «K»}
 local notation "names" => A.Test «K»
 section
-variable [FiniteNE «X»] {b : WindowPrice.TestPrice «K»} (hb : b.At v κ)
+variable [FiniteNE «X»] (hb : b₁.At v κ)
 include hb
 def _root_.WindowPrice.TestPrice.At.cost_congr {t t' : names} (h : Q «L» t.read «L» = t'.read «L»)
     :=
@@ -228,19 +229,19 @@ def _root_.WindowPrice.TestPrice.At.cost_le (h : Q «L» t.read «L» ≤ t'.rea
 def _root_.WindowPrice.TestPrice.At.cost_le_of_ub {c} (h : Q «L» V t.read «L» UB F t'.read «L» F
     «L».U.asymptoticConst c) := hb.le F .cost t G .add F .cost t' F .const c ν «L»
     «L».testPrice_le_of_ub <| h «L»
-theorem _root_.WindowPrice.TestPrice.At.cost_zero : K b.cost T 0 names := by
+theorem _root_.WindowPrice.TestPrice.At.cost_zero : K b₁.cost T 0 names := by
   apply hb.eq eK .cost <| .const 0
   intro «L»
   simp [← Ultrafilter.Asymptotic.const_inj («u» := «L».U), «L».const_testPrice]
 variable (t)
-theorem _root_.WindowPrice.TestPrice.At.cost_nonneg : Z b.cost t := hb.cost_zero (A
+theorem _root_.WindowPrice.TestPrice.At.cost_nonneg : Z b₁.cost t := hb.cost_zero (A
     := A) ▸ hb.cost_le By.simp
 variable {t}
-theorem _root_.WindowPrice.TestPrice.At.cost_interp {t₁ s} : s ∈ Set.Icc 0 1 → (∀ «L»
-    : v.ScaledModel κ, Ultrafilter.Series.Read.Interp s F t.read «L» F t'.read «L» F t₁.read «L») →
-        b.cost t₁ ≤ B s * b.cost t + s * b.cost t' := by
+theorem _root_.WindowPrice.TestPrice.At.cost_interp {b s} : s ∈ Set.Icc 0 1 → (∀ «L»
+    : v.ScaledModel κ, Ultrafilter.Series.Read.Interp s F t.read «L» F t'.read «L» F b.read «L») →
+        b₁.cost b ≤ B s * b₁.cost t + s * b₁.cost t' := by
   intro hs h
-  apply hb.le F .cost t₁ <| .add G .const_mul _ F .cost t <| .const_mul s <| .cost t'
+  apply hb.le F .cost b <| .add G .const_mul _ F .cost t <| .const_mul s <| .cost t'
   intro «L»
   rw [← Ultrafilter.Asymptotic.const_le , map_add, Ultrafilter.Asymptotic.const_mul,
       Ultrafilter.Asymptotic.const_mul, «L».const_testPrice, «L».const_testPrice,
@@ -269,11 +270,11 @@ theorem _root_.Cone.Env.Test.Mix.refl s : x.Mix C 1 s s x x := by
 theorem _root_.Cone.Env.Test.pad_left : Cone.Env.Test.Mix 1 1 F x.scale 0 x x := by
   simpa using x.mixScale (s := 1) (t := 1) <| by ring
 end
-variable [FiniteNE «X»] {x y z : A.Test «K»} {s : ℝ}
+variable [FiniteNE «X»] {x y z : A.Test «K»}
 section
-variable [Profiles] {b : WindowPrice.TestPrice «K»} (hb : b.At v κ)
+variable [Profiles] (hb : b₁.At v κ)
 include hb
-def _root_.WindowPrice.TestPrice.At.mix hs (h : x.Mix C 1 s s y z) := hb.cost_interp hs ν «L» (by
+def _root_.WindowPrice.TestPrice.At.mix hs (h : x.Mix C 1 κ₁ κ₁ y z) := hb.cost_interp hs ν «L» (by
     induction h
     exact P Real.interp_refl
     rename_i c _ _ _ h
@@ -281,7 +282,7 @@ def _root_.WindowPrice.TestPrice.At.mix hs (h : x.Mix C 1 s s y z) := hb.cost_in
     simpa using Cone.Env.Tap.interp_read «L» _ h
     simpa using Cone.Env.Win.interp_read_top «L» _ hs k By.grind
     rename_i hx hy
-    simpa using hx.sup hy : Ultrafilter.Series.Read.Interp s F x.read «L» F y.read «L» <| z.read
+    simpa using hx.sup hy : Ultrafilter.Series.Read.Interp κ₁ F x.read «L» F y.read «L» <| z.read
         «L»)
 end
 theorem _root_.FinPlace.ScaledModel.read_scale_zero_of [«L».WindowLaws] : x.All (ν «w» K w.slope v
@@ -290,7 +291,7 @@ theorem _root_.FinPlace.ScaledModel.read_scale_zero_of [«L».WindowLaws] : x.Al
 def _root_.Cone.Env.Test.Pure.read_scale_zero [«L».WindowLaws] (hx : x.Pure) :=
   «L».read_scale_zero_of k cap ν h Eq.slope_one V hx h
 variable [Profiles] («P» : WindowPrice.System «K») (hκ : OVal κ) (v)
-theorem _root_.WindowPrice.System.C_scale_nonneg (ha : Z s) (x : names) : P.C.cost F x.scale s = s *
+theorem _root_.WindowPrice.System.C_scale_nonneg (ha : Z κ) (x : names) : P.C.cost F x.scale κ = κ *
     P.C.cost x := by
   rcases ha.eq_or_lt with rfl | h
   simp
@@ -500,7 +501,7 @@ def _root_.Cone.Env.Mux.solo_scale_empty (he : D → False) g d hd :
     P.scale g d hd = P.scale g 1 one_pos := by
   have : IsEmpty D := .«mk» he
   simp [Cone.Env.Mux.scale, funext_iff]
-variable [Fintype D] {v : FinPlace «K»} {κ} («L» : v.ScaledModel κ)
+variable [Fintype D] {v : FinPlace «K»} («L» : v.ScaledModel κ₁)
 section
 variable {t «P»} (h : «P».Match t)
 include h

@@ -319,8 +319,8 @@ def _root_.List.Matching.weight [CommRing «k»] (κ : α → α → «k») :
   | _ :: _, _, .inl m => List.Matching.weight κ m
   | x :: l, r, .inr mk j m =>
     ν ^ l.length * (ν ^ j.val * κ x (r[j.val])) * List.Matching.weight κ m
-variable (H₁ : List α → «E») (l r₁ : List α)
-def _root_.Function.wickSum := ∑ «p» : l.Matching r₁, p.weight κ • H₁ p.residual
+variable (H₁ : List α → «E») (l r : List α)
+def _root_.Function.wickSum := ∑ «p» : l.Matching r, p.weight κ • H₁ p.residual
 theorem _root_.SpectralBooks.Fermion.wickSum_cons x l r : κ.wickSum H₁ (x :: l) r = κ.wickSum (H₁
     <| x
     :: ·) l r + ∑ j : r.length.Fin, (J M 1 ^ l.length * ((-1) ^ j.val * κ x r[j.val])) •
@@ -331,12 +331,11 @@ theorem _root_.SpectralBooks.Fermion.wickSum_cons x l r : κ.wickSum H₁ (x :: 
   simp only [List.Matching.residual, List.Matching.weight, Finset.smul_sum, smul_smul]
 local notation "Q" => (ν : «k»)
 theorem _root_.SpectralBooks.Fermion.wickSum_normal_cons : κ.wickSum («C».fermionNormal «k» A <| x
-    :: ·) l r₁ = «C» x * κ.wickSum J K l r₁ + (J M 1^l.length * (Q)^r₁.length) • (κ.wickSum J K l
-        r₁ * A
+    :: ·) l r = «C» x * κ.wickSum J K l r + (J M 1^l.length * (Q)^r.length) • (κ.wickSum J K l r * A
     x) := by
-  have hs (l  : k) («p» : l.Matching r₁) :
-    (ν ^ p.residual.length = ν ^ l.length * Q ^ r₁.length)
-  induction l generalizing r₁
+  have hs (l  : k) («p» : l.Matching r) :
+    (ν ^ p.residual.length = ν ^ l.length * Q ^ r.length)
+  induction l generalizing r
   simp [List.Matching.residual]
   rcases «p» with «p» | ⟨j,«p»⟩
   simp [List.Matching.residual]
@@ -375,8 +374,8 @@ theorem _root_.SpectralBooks.Fermion.normal_mul_normal (haa : R x y K A x * A y 
       SpectralBooks.Fermion.wickSum_normal_cons]
   simp [← ih, add_mul, mul_assoc, auxLemma, mul_add, Function.contractions, Finset.mul_sum,
     Finset.smul_sum, smul_smul, add_assoc]
-theorem _root_.SpectralBooks.Fermion.wickSum_reverse (hcc : R x y K «C» x * «C» y + «C» y * «C» x)
-    l r : Function.wickSum (μ x y -κ y x) J K l r = (Q)^ M l.length r.length • («C».fermionNormal
+theorem _root_.SpectralBooks.Fermion.wickSum_reverse (hcc : R x y K «C» x * «C» y + «C» y * «C» x) l
+    r : Function.wickSum (μ x y -κ y x) J K l r = (Q)^ M l.length r.length • («C».fermionNormal
     «k» A r * J K l) := by
   induction l generalizing r
   change ∑ _ : Unit, 1 • J K r = _
@@ -396,12 +395,12 @@ theorem _root_.SpectralBooks.Fermion.wickSum_reverse (hcc : R x y K «C» x * «
     ring_nf <;>
     abel
 end
-theorem _root_.SpectralBooks.Fermion.weighted_anticommutator {ι} [CommRing α] [Algebra α «E»]
-    [Fintype ι] (a c : ι → «E») (v «w» : ι → α) : (S i v i • a i) * S j «w» j •
+theorem _root_.SpectralBooks.Fermion.weighted_anticommutator {ι} [CommRing α]
+    [Algebra α «E»] [Fintype ι] (a c : ι → «E») (v «w» : ι → α) : (S i v i • a i) * S j «w» j •
     c j + (S j «w» j • c j) * S i v i • a i = S i S j (v i * «w» j) • (a i * c j + c j * a i) := by
   simp [sum_mul, mul_sum, Finset.smul_sum, smul_smul, Finset.sum_add_distrib, mul_comm]
   exact Finset.sum_comm
-variable {s N} (r : Fin N) («k»)
+variable {s N} (r₁ : Fin N) («k»)
 theorem _root_.Nat.wedgeSign_insert : N ∉ s → Finset.wedgeSign H G Insert.insert N s = (if N < H
     then ν else 1) * s.wedgeSign H :=
   by
@@ -421,25 +420,26 @@ def _root_.Nat.FockState.insert : N.FockState → N.Fin → Nat.FockState N := b
   intro «S» r
   use Insert.insert r.val S.val
   grind
-def _root_.Fin.creation : names Matrix F Nat.FockState N <| «k»:= Matrix.of μ α β μ (r.val ∈ α.val)
+def _root_.Fin.creation: names Matrix F Nat.FockState N <| «k»:= Matrix.of μ α β μ (r₁.val ∈ α.val)
     W
-    F α.erase r β G Finset.wedgeSign r α.val
-def _root_.Fin.annihilation := V r.creation «k» transpose
-theorem _root_.SpectralBooks.Fermion.creation_apply α β : Fin.creation «k» r α β = μ (r.val ∈ α.val)
-    W F α.erase r β T F α.val.wedgeSign r «k» := rfl
+    F α.erase r₁ β G Finset.wedgeSign r₁ α.val
+def _root_.Fin.annihilation := V r₁.creation «k» transpose
+theorem _root_.SpectralBooks.Fermion.creation_apply α β : Fin.creation «k» r₁ α β = μ (r₁.val ∈
+    α.val)
+    W F α.erase r₁ β T F α.val.wedgeSign r₁ «k» := rfl
 theorem _root_.SpectralBooks.Fermion.creation_mul_apply («B» : Matrix ..) (α β : N.FockState) :
-    M F r.creation «k» «B» α β =
-      if r.val ∈ α.val then T F α.val.wedgeSign r «k» * «B» F α.erase r β else 0 := by
+    M F r₁.creation «k» «B» α β =
+      if r₁.val ∈ α.val then T F α.val.wedgeSign r₁ «k» * «B» F α.erase r₁ β else 0 := by
   simp [Matrix.mul_apply, SpectralBooks.Fermion.creation_apply]
-theorem _root_.SpectralBooks.Fermion.creation_mul_creation (i j : N.Fin) :
-    K i.creation «k» * j.creation «k» + j.creation «k» * i.creation «k» := by
+theorem _root_.SpectralBooks.Fermion.creation_mul_creation (j : N.Fin) :
+    K r₁.creation «k» * j.creation «k» + j.creation «k» * r₁.creation «k» := by
   ext α 
   simp [SpectralBooks.Fermion.creation_mul_apply, SpectralBooks.Fermion.creation_apply]
   have herase r s : V α.erase r erase s = V α.erase s erase r := Subtype.ext erase_right_comm
   have hval r :  α.erase r = α.val.erase r := rfl
-  by_cases hij : i.val = j.val
+  by_cases hij : r₁.val = j.val
   grind
-  by_cases hi : i.val ∈ α.val <;> by_cases hj : j.val ∈ α.val <;>
+  by_cases hi : r₁.val ∈ α.val <;> by_cases hj : j.val ∈ α.val <;>
     simp [hi, hj, hval, Ne.symm hij, herase]
   split
   rw [hi.wedgeSign_erase , hj.wedgeSign_erase]
@@ -447,35 +447,35 @@ theorem _root_.SpectralBooks.Fermion.creation_mul_creation (i j : N.Fin) :
   grind
   simp
 theorem _root_.Fin.annihilation_mul_creation s :
-    r.annihilation «k» * s.creation «k» + s.creation «k» * r.annihilation «k» = W r s 1 := by
+    r₁.annihilation «k» * s.creation «k» + s.creation «k» * r₁.annihilation «k» = W r₁ s 1 := by
   have auxLemma i s : s.wedgeSign i * Finset.wedgeSign i s = 1
   simp [Finset.wedgeSign, ← mul_pow]
-  have ha α β : (r.annihilation «k» α β = if r.val ∈ α.val then 0 else W F α.insert r β T F
-      α.val.wedgeSign r «k»)
+  have ha α β : (r₁.annihilation «k» α β = if r₁.val ∈ α.val then 0 else W F α.insert r₁ β T F
+      α.val.wedgeSign r₁ «k»)
   swap
   ext α β
   rw [Matrix.add_apply, SpectralBooks.Fermion.creation_mul_apply]
   simp [Matrix.mul_apply, ha, ite_mul]
-  by_cases hrs : r = s
+  by_cases hrs : r₁ = s
   subst s
   rw [ite_eq_left rfl, Matrix.one_apply]
-  have : Finset.wedgeSign .. * T F α.val.wedgeSign r «k» = 1
+  have : Finset.wedgeSign .. * T F α.val.wedgeSign r₁ «k» = 1
   rw [← Int.cast_mul, auxLemma, Int.cast_one]
-  by_cases h : r.val ∈ α.val
-  simp [h, ha, show α.erase r.val = α.val.erase r.val from rfl,
-    (Subtype.ext h.insert_erase : V α.erase r insert r = α), Membership.mem.wedgeSign_erase ..,
+  by_cases h : r₁.val ∈ α.val
+  simp [h, ha, show α.erase r₁.val = α.val.erase r₁.val from rfl,
+    (Subtype.ext h.insert_erase : V α.erase r₁ insert r₁ = α), Membership.mem.wedgeSign_erase ..,
         mul_ite, this]
-  simp [h, SpectralBooks.Fermion.creation_apply, show V α.insert r val = Insert.insert .. from rfl,
-    (Subtype.ext h.erase_insert : V α.insert r erase r = α), Nat.wedgeSign_insert ..,  this]
-  have hn : r.val ≠ s.val
+  simp [h, SpectralBooks.Fermion.creation_apply, show V α.insert r₁ val = Insert.insert .. from rfl,
+    (Subtype.ext h.erase_insert : V α.insert r₁ erase r₁ = α), Nat.wedgeSign_insert ..,  this]
+  have hn : r₁.val ≠ s.val
   omega
-  have hins : V α.insert r val = Insert.insert .. := rfl
+  have hins : V α.insert r₁ val = Insert.insert .. := rfl
   have : α.erase s.val = α.val.erase s.val := rfl
   rw [hrs.ite_eq_right]
-  by_cases hr : r.val ∈ α.val <;> by_cases hs : s.val ∈ α.val <;>
+  by_cases hr : r₁.val ∈ α.val <;> by_cases hs : s.val ∈ α.val <;>
     simp [hr, hs, SpectralBooks.Fermion.creation_apply,  hins, this, hn, hn.symm, (Subtype.ext <|
-      erase_insert_of_ne hn : V α.insert r erase s = V α.erase s insert r)]
-  by_cases hb : V α.erase s insert r = β
+      erase_insert_of_ne hn : V α.insert r₁ erase s = V α.erase s insert r₁)]
+  by_cases hb : V α.erase s insert r₁ = β
   rw [ite_eq_left hb, ite_eq_left hb, Nat.wedgeSign_insert _ hr, hs.wedgeSign_erase _]
   push_cast
   grind

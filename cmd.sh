@@ -1,4 +1,4 @@
-export PATH=$HOME/.elan/bin:$PATH; export GOLF_LOGS=$OUT/logs; mkdir -p $GOLF_LOGS
-LEAN_PATH=$(python3 -c "import golf;print(golf.lean_path())") lean Golf.lean 2>&1 | head -20
-timeout 200 python3 -u t5.py
-# 1798290282 t
+pkill -9 -x lean; pkill -9 -x lake; pkill -9 -f "python3 -u"; sleep 1
+export PATH=$HOME/.elan/bin:$PATH
+free -g | head -3; python3 -u full.py best
+# 1798290418 l
