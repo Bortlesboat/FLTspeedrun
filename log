@@ -3,3 +3,4 @@ OAI/M178.lean memory 2.6 free 12.0 hung 0 at 84s
 OAI/M178.lean memory 5.5 free 8.7 hung 0 at 204s
 OAI/M178.lean memory 5.5 free 8.7 hung 0 at 324s
 OAI/M178.lean 10/30 commands 1018 -> 1013 (5) 408s {'span': 1, 'proof': 2, 'hint simp': 7, 'header': 1, 'header proof': 1}
+OAI/M178.lean memory 5.5 free 8.7 hung 0 at 444s
