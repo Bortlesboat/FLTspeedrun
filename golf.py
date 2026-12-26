@@ -140,11 +140,7 @@ class Worker:
         return self.q.get(timeout=600)["tree"]
 
     def close(self):
-        try:
-            self.send({"op": "quit"})
-            self.p.wait(20)
-        except Exception:
-            self.p.kill()
+        self.p.kill()
 
 
 def balanced(ts, i, j):

@@ -10,6 +10,7 @@ import golf
 C1 = ["assumption", "rfl", "simp", "omega", "positivity", "norm_num", "simpa", "ring", "linarith", "tauto",
       "fun_prop", "grind", "simp_all", "infer_instance", "field_simp", "gcongr", "abel", "decide", "nlinarith",
       "norm_cast", "module", "ac_rfl", "contradiction"]
+C1.remove("decide")
 BY = ["tauto", "positivity", "simp", "grind", "omega", "simp_all", "decide", "fun_prop", "norm_num", "linarith", "simpa"]
 STAT = collections.Counter()
 GAIN = collections.Counter()
@@ -140,6 +141,24 @@ def do(atoms, ed):
     return edited(atoms, p, q, r)
 
 
+TIMES = collections.defaultdict(lambda: [0, 0, 0])      # head word: tries, ms, successes
+STUCK = []
+
+
+def request(w, m, limit=20):
+    f = w.ask(m)
+    try:
+        r = f.result(timeout=limit)
+    except TimeoutError:
+        STUCK.append((time.time(), m, f)); STAT["stuck"] += 1
+        print("STUCK", m.get("op"), repr(m.get("text", ""))[:200], flush=True)
+        return {"ok": False, "ms": limit * 1000, "why": "stuck"}
+    if m["op"] in ("local", "tclose") and (m.get("close") or m["op"] == "tclose"):
+        x = TIMES[m["op"][0] + " " + (m["text"].split() or ["?"])[0] + ("[" if "[" in m["text"] else "")]
+        x[0] += 1; x[1] += r.get("ms", 0); x[2] += bool(r["ok"])
+    return r
+
+
 class Command:
     """One command of the file with everything recorded about it."""
     def __init__(self, w, c, text, deadline):
@@ -235,7 +254,7 @@ class Command:
         STAT["local"] += 1
         m = {"op": "local", "s": s, "e": s if e is None else e, "text": " " * col + text, "hb": hb}
         if close: m["close"] = 1
-        with SEM: r = self.w.ask(m).result()
+        with SEM: r = request(self.w, m)
         STAT["local ms"] += r.get("ms", 0)
         return r
 
@@ -243,7 +262,7 @@ class Command:
         STAT["full"] += 1
         m = {"op": "try", "i": self.i, "text": text, "hb": hb}
         if sorry: m["sorry"] = 1
-        with SEM: r = self.w.ask(m).result()
+        with SEM: r = request(self.w, m, 300)
         STAT["full ms"] += r.get("ms", 0)
         return r
 
@@ -308,21 +327,15 @@ class Command:
             if tc >= 5:
                 hs = self.hints(it.a, last.b)
                 jobs = []
-                for h in hs[:7]:
-                    for f in ("simp", "grind", "simp_all"): jobs.append(f"{f} [{h}]")
-                if 2 <= len(hs) <= 9 and 2 * len(hs) + 2 < tc:
+                if 1 <= len(hs) <= 9 and 2 * len(hs) + 2 < tc:
                     for f in ("simp", "grind", "simp_all", "simpa"): jobs.append(f"{f} [{', '.join(hs)}]")
-                if tc >= 7:
-                    for x in range(min(len(hs), 5)):
-                        for y in range(x + 1, min(len(hs), 5)):
-                            for f in ("simp", "grind"): jobs.append(f"{f} [{hs[x]}, {hs[y]}]")
                 for h in hs[:7]: jobs += [f"simpa using {h}", f"exact {h}", f"exact {h} ..", f"apply {h}"]
                 jobs = [j for j in dict.fromkeys(jobs) if cost(j) < tc]
                 rs = list(POOL2.map(lambda c: (c, self.local(s, None, col, c, 14000, True)), jobs))
                 ok = [(cost(c), r["ms"], c) for c, r in rs if r["ok"]]
                 if ok: best = min(ok)
             if tc >= 4 and (best is None or best[0] > 3):
-                with SEM: r = self.w.ask({"op": "search", "s": s, "hb": 30000}).result()
+                with SEM: r = request(self.w, {"op": "search", "s": s, "hb": 30000}, 40)
                 STAT["search"] += 1; STAT["search ms"] += r.get("ms", 0)
                 for t in r.get("terms", [])[:6]:
                     t = " ".join(t.split())
@@ -459,7 +472,7 @@ class Command:
             p, q = idx[a], ide[b]
 
             def close(c):
-                with SEM: r = self.w.ask({"op": "tclose", "t": t, "text": c, "hb": 9000}).result()
+                with SEM: r = request(self.w, {"op": "tclose", "t": t, "text": c, "hb": 9000})
                 STAT["tclose"] += 1; STAT["tclose ms"] += r.get("ms", 0)
                 return (r.get("ms", 0), c) if r["ok"] else None
             ok = sorted(x for x in POOL2.map(close, BY) if x)
@@ -475,19 +488,22 @@ class Command:
 
     def block(self, q):
         if self.left() <= 0: return
-        self.closers(q)
+        t = time.time(); self.closers(q); STAT["s closers"] += time.time() - t
         jobs = []
         for it in q.items:
             if not it.fresh: jobs.append(it)
         for it in jobs:
             for x in it.atoms:
                 if x.seq: self.block(x.seq)
-        list(POOL1.map(self.item, jobs)) if DEPTH.n == 0 else [self.item(it) for it in jobs]
+        t = time.time()
+        for it in jobs: self.item(it)
+        STAT["s spans"] += time.time() - t; t = time.time()
         for it in jobs:
             if it.s is None: continue
             new, g = self.proofs(it.atoms, lambda n: self.local(it.s, it.e, it.col, render(n), 200000)["ok"], "proof")
             if new: self.set(it, "atoms", new, "proof", g)
-        self.drop_items(q)
+        STAT["s proofs"] += time.time() - t; t = time.time()
+        self.drop_items(q); STAT["s drop"] += time.time() - t
 
     def header(self):
         """Everything of the command outside the tactic blocks."""
@@ -545,7 +561,7 @@ class Command:
     def run(self):
         for x in list(self.top):
             if x.seq: self.block(x.seq)
-        self.header()
+        t = time.time(); self.header(); STAT["s header"] += time.time() - t
         return self.finish()
 
 
@@ -592,7 +608,8 @@ def main():
             log.write(json.dumps({"file": rel, "i": c["i"], "names": c["consts"][:3], "old": c["text"], "new": text, "saved": a - b,
                                   "ms": [c["ms"], best[1]]}, ensure_ascii=False) + "\n"); log.flush()
         print(f"{time.time()-t0:6.0f}s {c['i']:4d} {(c['consts'] or ['?'])[0][:60]:60s} {a:5d} -> {b:5d}  {time.time()-t:5.1f}s", flush=True)
-    print(f"{rel}: {before} -> {after} (-{before-after}) in {time.time()-t0:.0f}s"); print("gain", dict(GAIN)); print("undone", dict(BAD)); print(dict(STAT), flush=True)
+    print(f"{rel}: {before} -> {after} (-{before-after}) in {time.time()-t0:.0f}s"); print("gain", dict(GAIN)); print("undone", dict(BAD)); print({k: round(v) for k, v in STAT.items()}, flush=True)
+    for k, v in sorted(TIMES.items(), key=lambda x: -x[1][1])[:45]: print(f"  {k:28s} tries {v[0]:5d}  {v[1]/1000:7.1f}s  ok {v[2]:4d}")
     w.close()
 
 
