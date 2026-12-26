@@ -40,3 +40,4 @@ OAI/M83.lean memory 5.4 free 9.1 hung 0 at 386s
 OAI/M83.lean memory 5.4 free 9.2 hung 0 at 506s
 OAI/M83.lean 10/186 commands 1513 -> 1502 (11) 510s {'close norm_cast': 2, 'span': 4, 'proof': 2, 'header': 2, 'this': 1, 'hint simp_all': 9}
 OAI/M83.lean memory 5.4 free 9.2 hung 0 at 626s
+OAI/M83.lean memory 5.4 free 9.2 hung 0 at 746s
