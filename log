@@ -3,3 +3,5 @@ pkill: killing pid 1385 failed: Operation not permitted
 OAI/M246.lean theorems 15 read 7 failed [] 99 s
 FLT.lean theorems 1 read 0 failed [] 112 s
 OAI/M31.lean theorems 55 read 45 failed [] 180 s
+OAI/M38.lean theorems 22 read 16 failed [{'i': 98, 'fail': "header ['s', 'A', 'E', 'r', 't', 'p', 'v'] ['s', 'A', 'E'] OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.Starter.Stage.colorFinite"}] 222 s
+OAI/M40.lean theorems 87 read 60 failed [] 215 s
