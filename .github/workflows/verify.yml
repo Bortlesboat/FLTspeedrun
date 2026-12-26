@@ -1,0 +1,55 @@
+# Runs the contest's own checks, as described in judge/README.md, on one branch of this fork before it is submitted.
+name: Check an entry before submitting
+on:
+  push:
+    branches: ['lab-verify*']
+permissions:
+  contents: read
+defaults:
+  run:
+    shell: bash
+jobs:
+  verify:
+    if: github.repository == 'Bortlesboat/FLTspeedrun'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 340
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - name: The entry
+        run: |
+          sha=$(cat lab/entry); echo "$sha"; git worktree add --detach "$RUNNER_TEMP/sub" "$sha"
+          cd "$RUNNER_TEMP/sub"; git log -1 --format='%H %s'
+          git remote add up https://github.com/AndrewVSutherland2/FLTspeedrun.git; git fetch -q up main
+          echo "behind upstream main by $(git rev-list --count HEAD..up/main), ahead by $(git rev-list --count up/main..HEAD)"
+          git diff --stat up/main...HEAD | tail -3
+          python3 -I judge/check_source.py --repo . --metadata submissions/Bortlesboat.json --proof-dir proof-tokens
+          python3 -I judge/flttokens.py check --dir proof-tokens
+          python3 -I judge/flttokens.py count --dir proof-tokens
+      - name: Runner, base and exporter
+        run: |
+          cd "$RUNNER_TEMP/sub"
+          .github/scripts/prepare_host.sh --free-disk 24 --sandbox --toolchain "$(python3 -I judge/cfg.py build.toolchain)"
+          python3 -I judge/sandbox.py --self-test
+          judge/setup_base.sh "$RUNNER_TEMP/base"; judge/build_lean4export.sh; judge/fetch_base_table.sh "$RUNNER_TEMP/base.table"
+      - name: Build and export in the sandbox
+        run: |
+          cd "$RUNNER_TEMP/sub"; mkdir -p "$RUNNER_TEMP/out"
+          time judge/build_export.sh --board tokens --proof proof-tokens --base "$RUNNER_TEMP/base" --out "$RUNNER_TEMP/out"
+          ls -la "$RUNNER_TEMP/out"; cat "$RUNNER_TEMP/out/build.json"
+      - name: Log of a failed build
+        if: failure()
+        run: tail -n 150 "$RUNNER_TEMP/out/build.log" "$RUNNER_TEMP/out/export.log" || true
+      - name: Score
+        run: |
+          cd "$RUNNER_TEMP/sub"
+          python3 -I judge/fltscore.py score "$RUNNER_TEMP/out/export.ndjson" --base-table "$RUNNER_TEMP/base.table" --json "$RUNNER_TEMP/score.json"
+          cat "$RUNNER_TEMP/score.json" | head -60
+      - name: Both kernels
+        run: |
+          cd "$RUNNER_TEMP/sub"
+          .github/scripts/prepare_host.sh --free-disk 8 --toolchain "$(python3 -I judge/cfg.py judging.toolchain)"
+          time judge/run_kernels.sh --export "$RUNNER_TEMP/out/export.ndjson" --out "$RUNNER_TEMP/verification" --keep-going
+          ls -la "$RUNNER_TEMP/verification"; head -c 3000 "$RUNNER_TEMP/verification"/*.json
