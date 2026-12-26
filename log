@@ -1,122 +1,17 @@
 pkill: killing pid 1061 failed: Operation not permitted
 pkill: killing pid 1385 failed: Operation not permitted
-kept a copy 0 s
-files changed  12 files changed, 1059 insertions(+), 1475 deletions(-) tokens 572162 -> 567303 4859
-15s ✔ [8924/8983] Built FLT.Terms (11s)
-86s ⚠ [8925/8983] Built OAI.NumberTheory.Beal.Mean.Refine (70s)
-88s ⚠ [8926/8983] Built OAI.NumberTheory.Transcendence.Shared.SpectralBooks.Fermion (72s)
-95s ⚠ [8927/8983] Built OAI.NumberTheory.ExtendedRiemannHypothesis.Price.Arch (79s)
-102s ⚠ [8928/8983] Built OAI.NumberTheory.Transcendence.Tensor.WireGeometry.Comparison (86s)
-114s ⚠ [8929/8983] Built OAI.NumberTheory.Beal.Cone.PriceModel (19s)
-137s ⚠ [8930/8983] Built OAI.M83 (22s)
-151s ⚠ [8931/8983] Built OAI.NumberTheory.Beal.Gauss.Sign (36s)
-152s ✔ [8932/8983] Built OAI.M74 (37s)
-207s ⚠ [8933/8983] Built OAI.M86 (54s)
-226s ⚠ [8934/8983] Built OAI.NumberTheory.Beal.Sensor.Trajectory (19s)
-275s ⚠ [8935/8983] Built OAI.NumberTheory.Transcendence.Schanuel.TensorHeight.Signs (68s)
-289s ⚠ [8936/8983] Built OAI.M93 (82s)
-294s ⚠ [8937/8983] Built OAI.NumberTheory.Transcendence.Tensor.WireGeometry.Crossing (87s)
-323s ⚠ [8938/8983] Built OAI.NumberTheory.Beal.PowerPrice.Zoom (33s)
-357s ⚠ [8939/8983] Built OAI.NumberTheory.Beal.Cyclic.Bridge (82s)
-379s ⚠ [8940/8983] Built OAI.M96 (89s)
-400s ⚠ [8941/8983] Built OAI.M226 (106s)
-439s ⚠ [8942/8983] Built OAI.NumberTheory.Beal.Profile.RasterDensity (60s)
-460s ⚠ [8943/8983] Built OAI.NumberTheory.Beal.JetBounds.BoundedProbes (20s)
-466s ✔ [8944/8983] Built OAI.NumberTheory.Beal.Angle.Small (26s)
-475s ⚠ [8945/8983] Built OAI.M237 (74s)
-497s ⚠ [8946/8983] Built OAI.NumberTheory.Transcendence.Tensor.Diagonal.DiskBasic (96s)
-518s ⚠ [8947/8983] Built OAI.NumberTheory.Beal.Profile.ProductBinary (58s)
-583s ⚠ [8948/8983] Built OAI.NumberTheory.Transcendence.Tensor.Diagonal.SeparatorConstruction (64s)
-620s ⚠ [8949/8983] Built OAI.NumberTheory.Beal.Profile.Saturation (37s)
-622s ⚠ [8950/8983] Built OAI.M41 (124s)
-622s ⚠ [8951/8983] Built OAI.NumberTheory.ExtendedRiemannHypothesis.Price.Envelope.Close (124s)
-640s ⚠ [8952/8983] Built OAI.NumberTheory.Transcendence.Tensor.Diagonal.DiskRouting (143s)
-660s ⚠ [8953/8983] Built OAI.NumberTheory.Beal.LocalModel.Construction (39s)
-702s ⚠ [8954/8983] Built OAI.M246 (61s)
-747s ⚠ [8955/8983] Built OAI.NumberTheory.Beal.Jets.WittScale (87s)
-770s ⚠ [8956/8983] Built OAI.NumberTheory.Beal.ScaledModel.ProfileClosure (22s)
-775s ⚠ [8957/8983] Built OAI.NumberTheory.Transcendence.Tensor.Diagonal.SoupFast (153s)
-781s ⚠ [8958/8983] Built OAI.NumberTheory.Beal.SectorTap.Tile (34s)
-813s ⚠ [8959/8983] Built OAI.NumberTheory.Beal.SectorTap.Sweep (31s)
-837s ⚠ [8960/8983] Built OAI.M151 (23s)
-838s ⚠ [8961/8983] Built OAI.NumberTheory.Beal.JetBounds.Aligned (68s)
-842s ⚠ [8962/8983] Built OAI.M178 (219s)
-867s ⚠ [8963/8983] Built OAI.NumberTheory.Beal.WindowPrice.Recession (30s)
-867s warning: OAI/NumberTheory/Beal/WindowPrice/Recession.lean:75:4: Overlapping instance parameters in `Cone.Env.Mux.Schedule.error`:
-867s 
-867s ⚠️ There are 2 `[Fintype «J»]` instances; one is sufficient.
-867s ⚠️ There are 2 `[Fintype D]` instances; one is sufficient.
-867s 
-867s Note: This linter can be disabled with `set_option linter.overlappingInstances false`
-867s warning: OAI/NumberTheory/Beal/WindowPrice/Recession.lean:91:4: Overlapping instance parameters in `Cone.Env.Mux.Schedule.Run.raw`:
-867s 
-867s ⚠️ There are 2 `[Fintype «J»]` instances; one is sufficient.
-867s ⚠️ There are 2 `[Fintype D]` instances; one is sufficient.
-867s 
-867s Note: This linter can be disabled with `set_option linter.overlappingInstances false`
-867s warning: OAI/NumberTheory/Beal/WindowPrice/Recession.lean:93:4: Overlapping instance parameters in `Cone.Env.Mux.Schedule.Run.protocol`:
-867s 
-878s ⚠ [8964/8983] Built OAI.NumberTheory.Beal.JetBounds.Taper (36s)
-895s ⚠ [8965/8983] Built OAI.M40 (119s)
-905s ⚠ [8966/8983] Built OAI.NumberTheory.Beal.Degree.ExposedDeterminant (26s)
-933s ⚠ [8967/8983] Built OAI.M203 (65s)
-936s ⚠ [8968/8983] Built OAI.M248 (97s)
-960s ⚠ [8969/8983] Built OAI.M176 (54s)
-1012s ⚠ [8970/8983] Built OAI.M38 (78s)
-1063s ✖ [8971/8983] Building OAI.M147 (168s)
-1063s error: OAI/M147.lean:1491:4: `grind` failed
-1063s case grind.1
-1063s A₁ K₂ : Type
-1063s q : ℕ
-1063s inst : NFld K₂
-1063s s₁ : Spectral.Input K₂
-1063s inst_1 : Fintype A₁
-1063s z : s₁.Scene
-1063s S₁ : s₁.State q A₁
-1063s g : OAI.NumberTheory.Beal.Rate
-1063s ε : ℝ
-1063s m : ℕ
-1063s C : WindowPrice.TestPrice K₂
-1063s W : FinPlace K₂ → WindowPrice.TestPrice K₂
-1063s error: OAI/M147.lean:1588:33: unknown tactic
-1063s warning: OAI/M147.lean:1689:0: Definition `Ultrafilter.Series.Read.Afford.weaken` is a proposition; use `theorem` instead of `def`
-1063s 
-1063s Note: This linter can be disabled with `set_option linter.defProp false`
-1063s info: OAI/M147.lean:1914:2: Try this:
-1063s   [apply] ring_nf
-1063s 
-1063s   The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
-1063s 
-1063s   Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
-1070s ✔ [8976/8983] Built OAI.NumberTheory.Beal.WindowProtocol.Main (58s)
-1113s ✖ [8977/8983] Building OAI.M31 (176s)
-1113s trace: .> LEAN_PATH=/home/runner/work/FLTspeedrun/FLTspeedrun/proof-tokens/.lake/packages/Cli/.lake/build/lib/lean:/home/runner/work/FLTspeedrun/FLTspeedrun/proof-tokens/.lake/packages/batteries/.lake/build/lib/lean:/home/runner/work/FLTspeedrun/FLTspeedrun/proof-tokens/.lake/packages/Qq/.lake/build
-1113s warning: OAI/M31.lean:223:0: Definition `LE.le.hostTestBit_hi` is a proposition; use `theorem` instead of `def`
-1113s error: OAI/M31.lean:936:30: Invalid field `L_pos`: The environment does not contain `OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.L_pos`, so it is not possible to project the field `L_pos` from an expression
-1113s   a₁
-1113s of type
-1113s   OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale
-1113s error: OAI/M31.lean:950:0: (deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has been reached
-1113s 
-1113s Note: Use `set_option maxHeartbeats <num>` to set the limit.
-1113s 
-1113s Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
-1113s error: OAI/M31.lean:1423:8: (kernel) unknown constant 'OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.verifier_fast'
-1131s ⚠ [8978/8983] Built OAI.M208 (61s)
-1131s warning: OAI/M208.lean:86:45: Variable name `W` is not explicitly referenced.
-1131s 
-1131s Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
-1131s   [apply] _W
-1131s 
-1131s Note: This linter can be disabled with `set_option linter.unusedVariables false`
-1131s warning: OAI/M208.lean:86:49: Variable name `x` is not explicitly referenced.
-1131s 
-1131s Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
-1131s   [apply] _x
-1131s 
-1131s Note: This linter can be disabled with `set_option linter.unusedVariables false`
-1138s ⚠ [8979/8983] Built OAI.M205 (178s)
-1145s ⚠ [8980/8983] Built OAI.NumberTheory.Beal.Segre.Thermal (74s)
-1153s ⚠ [8981/8983] Built OAI.NumberTheory.Beal.WindowPrice.Existence (40s)
-1153s error: build failed
-BUILD NOT OK 1153 s
+files changed  12 files changed, 1021 insertions(+), 1425 deletions(-) tokens 572162 -> 567383 4779
+8s warning: OAI/NumberTheory/Beal/WindowPrice/Recession.lean:75:4: Overlapping instance parameters in `Cone.Env.Mux.Schedule.error`:
+8s 
+8s ⚠️ There are 2 `[Fintype «J»]` instances; one is sufficient.
+8s ⚠️ There are 2 `[Fintype D]` instances; one is sufficient.
+8s 
+8s Note: This linter can be disabled with `set_option linter.overlappingInstances false`
+8s warning: OAI/NumberTheory/Beal/WindowPrice/Recession.lean:91:4: Overlapping instance parameters in `Cone.Env.Mux.Schedule.Run.raw`:
+8s 
+8s ⚠️ There are 2 `[Fintype «J»]` instances; one is sufficient.
+8s ⚠️ There are 2 `[Fintype D]` instances; one is sufficient.
+8s 
+8s Note: This linter can be disabled with `set_option linter.overlappingInstances false`
+8s warning: OAI/NumberTheory/Beal/WindowPrice/Recession.lean:93:4: Overlapping instance parameters in `Cone.Env.Mux.Schedule.Run.protocol`:
+8s 
