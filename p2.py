@@ -188,11 +188,16 @@ class Plan:
         if r['kw'] != 'theorem':
             rs = {root(tk[3]) for tk in golf.ltoks(body) if not tk[3].startswith('.') and tk[3] not in ATOMS}
             inc |= {q for q, t in enumerate(out) if t.name and t.name in rs}
-        todo = list(inc); inc = set()
-        while todo:
-            q = todo.pop()
-            if q in inc: continue
-            inc.add(q); todo += out[q].deps
+        def close(todo, inc):
+            while todo:
+                q = todo.pop()
+                if q in inc: continue
+                inc.add(q); todo += out[q].deps
+            return inc
+        inc = close(list(inc), set())
+        # hypotheses stay in the header, and what they mention is included as well
+        hyp = {q for q, t in enumerate(out) if q not in inc and t.kind == 0}
+        for q in hyp: close(list(out[q].deps), inc)
         for q, t in enumerate(out): t.ment = q in inc
         # structural fingerprint
         memo = {}
@@ -276,6 +281,7 @@ class Plan:
             for t in it:
                 if t.o == 'v' and t.u not in keyof:
                     keyof[t.u] = tuple(z if isinstance(z, str) else (it[z[0]].u, z[1]) for z in t.key)
+        self.keyof = keyof
         for x in F.cmds:
             if x.word == 'variable':
                 for v in sorted((F.vars[u] for u in self.forced if F.vars[u].cmd == x.i or getattr(F.vars[u], 'at', None) == x.i), key=lambda v: v.uid):
@@ -293,17 +299,67 @@ class Plan:
             if s.end is None or cmd < s.end:
                 if s.kind(cmd) != v.kind: s.kinds.append((cmd, v.kind)); self.log['bracket changes'] += 1
                 self.uidslot[v.uid] = s.id; return
+        x = self.bycmd[cmd]; scope = {w.uid for w in x.vars}
         k = keyof.get(v.uid)
         key = None
         if k is not None:
             key = tuple(z if isinstance(z, str) else (self.uidslot.get(z[0], -1), z[1]) for z in k)
             if any(not isinstance(z, str) and z[0] == -1 for z in key): key = ('forced', v.uid)
         else: key = ('forced', v.uid)
+        hit = self.reuse(v, cmd, key, scope) if key[0] != 'forced' else None
+        if hit is not None:
+            self.uidslot[v.uid] = hit.id; self.log['forced reused'] += 1
+            if v.name: hit.names[v.name] += 1
+            if hit.kind(cmd) != v.kind: hit.kinds.append((cmd, v.kind)); self.log['bracket changes'] += 1
+            return
         env = {F.name: self.uidslot[F.uid] for F in (self.F.vars[d] for d in v.deps) if F.uid in self.uidslot}
         ty = split_refs(v.ty, env) if v.ty else []
         s = self.add_slot(v.kind, key, ty, cmd, uid=v.uid, deps=[self.uidslot[d] for d in v.deps if d in self.uidslot], orig=v.name)
         if v.name: s.names[v.name] += 1
         self.uidslot[v.uid] = s.id; self.log['forced slots'] += 1
+
+    def family(self, v, cmd):
+        """instance variables of the old text whose last variable is v: (declared together with v, later)"""
+        now = []; later = []
+        for w in self.F.vars.values():
+            if w.kind != 3 or w.uid not in self.forced: continue
+            if w.deps and max(w.deps) == v.uid: (now if w.cmd == cmd else later).append(w)
+        return now, later
+
+    def reuse(self, v, cmd, key, scope):
+        vis = [s for s in self.visible(cmd) if s.key == key and s.pos[0] < cmd or s.key == key and s.pos[0] == cmd and s.uid is None]
+        mine = {self.uidslot[u] for u in scope if u in self.uidslot}     # slots of variables still in scope
+        for w in self.F.vars.values():
+            if w.cmd == cmd and w.uid in self.uidslot: mine.add(self.uidslot[w.uid])
+        if v.kind == 3:
+            for s in vis:
+                if s.kind(cmd) == 3 and s.id not in mine: return s
+            return None
+        expl = max([self.slots[y].pos for y in mine if self.slots[y].kind(cmd) == 0], default=(-1, 0))
+        low = max([self.slots[self.uidslot[d]].pos for d in v.deps if d in self.uidslot], default=(-1, 0))
+        now, later = self.family(v, cmd)
+        for s in sorted(vis, key=lambda s: (s.kind(cmd) != v.kind, s.pos)):
+            if s.kind(cmd) == 3 or s.id in mine or s.pos <= low: continue
+            if v.kind == 0 and s.pos <= expl: continue
+            if s.kind(cmd) != v.kind and cost(v.ty) < 3: continue
+            own = [t for t in self.slots.values() if t.kind(cmd) == 3 and t.deps and max(t.deps, key=lambda d: self.slots[d].pos) == s.id and t.pos[0] <= cmd and (t.end is None or cmd < t.end)]
+            if len(own) > len(now): continue
+            if later: continue
+            # every instance that comes with the slot must be one of v's
+            ok = True
+            for t in own:
+                txt = self.tykey(t, {s.id: 'self'})
+                if not any(self.varkey(w, {v.uid: 'self'}) == txt for w in now): ok = False
+            if ok and (s.kind(cmd) == v.kind or s.end is None or True): return s
+        return None
+
+    def tykey(self, t, nm):
+        return tuple(z if isinstance(z, str) else (nm.get(z[0], z[0]), z[1]) for z in t.key)
+
+    def varkey(self, w, nm):
+        k = self.keyof.get(w.uid)
+        if k is None: return None
+        return tuple(z if isinstance(z, str) else (nm.get(z[0], self.uidslot.get(z[0], -1)), z[1]) for z in k)
 
     def protected(self, x, t):
         if t.kind == 3 or not t.name: return False
