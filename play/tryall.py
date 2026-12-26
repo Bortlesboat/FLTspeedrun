@@ -15,13 +15,13 @@ def calls(t):
                 elif c in ')]⟩': d -= 1
                 elif c == ',' and d == 0: H.append(t[st:i]); st = i + 1
                 i += 1
-        yield m.start(), e, m.group(1), [' '.join(h.split()) for h in H]
+        yield m.start(), e, m.group(1), H
 if __name__ == '__main__':
     for f in FILES:
         t = open('../best2/' + f, encoding='utf8').read(); out = []; p = 0; n = 0
         for a, b, s, H in calls(t):
             hs = ''.join(f'have := ({h}); ' for h in H); n += 1
-            new = f'first | ({hs}exact By.bound) | ({hs}exact By.bounds) | (trace "BAD"; ' + ' '.join(t[a:b].split()) + ')'
+            new = f'first | ({hs}exact By.bound) | ({hs}exact By.bounds) | (trace "BAD"; ' + t[a:b] + ')'
             out.append(t[p:a] + new); p = b
         t = ''.join(out) + t[p:]
         t = re.sub(r'^import', 'import BoundOld\nimport', t, count=1, flags=re.M)

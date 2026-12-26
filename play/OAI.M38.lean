@@ -562,7 +562,7 @@ theorem _root_.OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.Starter.Stag
   have mix d {a : ℤ} (ha : F |a|) := by
     have hm r : (a * E.post r A.hot).natAbs ≤ 2 ^ b 260
     rw [Int.natAbs_mul]
-    first | (have := ((by linarith : F a.natAbs)); have := (post.bound_two r A.hot); exact By.bound) | (have := ((by linarith : F a.natAbs)); have := (post.bound_two r A.hot); exact By.bounds) | (trace "BAD"; diag_bound s [(by linarith : F a.natAbs), post.bound_two r A.hot])
+    first | (have := ((by linarith : F a.natAbs)); have := ( post.bound_two r A.hot); exact By.bound) | (have := ((by linarith : F a.natAbs)); have := ( post.bound_two r A.hot); exact By.bounds) | (trace "BAD"; diag_bound s [(by linarith : F a.natAbs), post.bound_two r A.hot])
     have h r : (E.mix r d a).natAbs ≤ 2 ^ b 270
     apply Int.natAbs_add_le .. |>.trans
     apply Nat.add_le_add (b := 2 ^ s.B 1) J (hm r) |>.trans
@@ -701,7 +701,37 @@ theorem _root_.Recut.assemblyStep : Diagonal.CompressionImpliesPhaseB := by
               Int.recutExtra, g, hk])) inferInstance
       have h2 : Function.diagonalLoad F A.publicSum g ≤ s.packetLimit
       apply V load g trans
-      first | (have := (show Function.diagonalLoad F A.charges g ≤ g.card * s.recutFuel by apply (Multiset.le_sum_of_subadditive _ Diagonal.load_zero.le load_add_le <| g.map A.charge).trans simpa using Multiset.sum_map_le_sum_map (g := s.recutFuel) (f := Function.diagonalLoad ∘ A.charge) Local r by let receipt I _ mk hI r := A.data.charge_emits choose f hf using fun a : {a // A.charge .. ≠ 0} => r.some.hit a.property apply Nat.card_le_card_of_injective f .. |>.trans simpa intro a b he grind); have := (hm); exact By.bound) | (have := (show Function.diagonalLoad F A.charges g ≤ g.card * s.recutFuel by apply (Multiset.le_sum_of_subadditive _ Diagonal.load_zero.le load_add_le <| g.map A.charge).trans simpa using Multiset.sum_map_le_sum_map (g := s.recutFuel) (f := Function.diagonalLoad ∘ A.charge) Local r by let receipt I _ mk hI r := A.data.charge_emits choose f hf using fun a : {a // A.charge .. ≠ 0} => r.some.hit a.property apply Nat.card_le_card_of_injective f .. |>.trans simpa intro a b he grind); have := (hm); exact By.bounds) | (trace "BAD"; diag_bound s [show Function.diagonalLoad F A.charges g ≤ g.card * s.recutFuel by apply (Multiset.le_sum_of_subadditive _ Diagonal.load_zero.le load_add_le <| g.map A.charge).trans simpa using Multiset.sum_map_le_sum_map (g := s.recutFuel) (f := Function.diagonalLoad ∘ A.charge) Local r by let receipt I _ mk hI r := A.data.charge_emits choose f hf using fun a : {a // A.charge .. ≠ 0} => r.some.hit a.property apply Nat.card_le_card_of_injective f .. |>.trans simpa intro a b he grind,hm])
+      first | (have := (show Function.diagonalLoad F A.charges g ≤ g.card * s.recutFuel by
+        apply (Multiset.le_sum_of_subadditive _ Diagonal.load_zero.le load_add_le <| g.map
+            A.charge).trans
+        simpa using Multiset.sum_map_le_sum_map (g := s.recutFuel) (f := Function.diagonalLoad ∘
+            A.charge) Local r by
+            let receipt I _ mk hI r := A.data.charge_emits
+            choose f hf using fun a : {a // A.charge .. ≠ 0} => r.some.hit a.property
+            apply Nat.card_le_card_of_injective f .. |>.trans
+            simpa
+            intro a b he
+            grind); have := (hm); exact By.bound) | (have := (show Function.diagonalLoad F A.charges g ≤ g.card * s.recutFuel by
+        apply (Multiset.le_sum_of_subadditive _ Diagonal.load_zero.le load_add_le <| g.map
+            A.charge).trans
+        simpa using Multiset.sum_map_le_sum_map (g := s.recutFuel) (f := Function.diagonalLoad ∘
+            A.charge) Local r by
+            let receipt I _ mk hI r := A.data.charge_emits
+            choose f hf using fun a : {a // A.charge .. ≠ 0} => r.some.hit a.property
+            apply Nat.card_le_card_of_injective f .. |>.trans
+            simpa
+            intro a b he
+            grind); have := (hm); exact By.bounds) | (trace "BAD"; diag_bound s [show Function.diagonalLoad F A.charges g ≤ g.card * s.recutFuel by
+        apply (Multiset.le_sum_of_subadditive _ Diagonal.load_zero.le load_add_le <| g.map
+            A.charge).trans
+        simpa using Multiset.sum_map_le_sum_map (g := s.recutFuel) (f := Function.diagonalLoad ∘
+            A.charge) Local r by
+            let receipt I _ mk hI r := A.data.charge_emits
+            choose f hf using fun a : {a // A.charge .. ≠ 0} => r.some.hit a.property
+            apply Nat.card_le_card_of_injective f .. |>.trans
+            simpa
+            intro a b he
+            grind,hm])
       have h3 : Q a X A.publicSum g a natAbs ≤ 2 ^ s.amountFuel
       rw [OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.Soup.publicSum_eq]
       have : V A.exponent g natAbs ≤ 2 ^ s.amountFuel
@@ -831,14 +861,17 @@ theorem _root_.Recut.assemblyStep : Diagonal.CompressionImpliesPhaseB := by
             <| hp n i |>.fst.order_lt
                 X hp n j fst).mono J |>.congr E g)
         rw [Codec.len_signed]
-        first | (have := (OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.Index'.slots_card n); have := (B'.public_fast.len_le); exact By.bound) | (have := (OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.Index'.slots_card n); have := (B'.public_fast.len_le); exact By.bounds) | (trace "BAD"; diag_bound s [OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.Index'.slots_card n, B'.public_fast.len_le])
+        first | (have := (OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.Index'.slots_card n); have := (
+            B'.public_fast.len_le); exact By.bound) | (have := (OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.Index'.slots_card n); have := (
+            B'.public_fast.len_le); exact By.bounds) | (trace "BAD"; diag_bound s [OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.Index'.slots_card n,
+            B'.public_fast.len_le])
         simp [Subtype.ext_iff]
         rfl
         have hLocal' : Nat.Test s.recutWidth localVal'.src this ν g B'.Pure g.1.1 g.2
         refine (Nat.Test.all ν i (hr n i).isSome.test.imp <| V hm.comp G hr n i eq V he n
             fst.fst.some).mono J |>.congr ν g J
         simp
-        first | (have := (B'.data.row_fast.len_le); have := (B'.data.key_fast.len_le); exact By.bound) | (have := (B'.data.row_fast.len_le); have := (B'.data.key_fast.len_le); exact By.bounds) | (trace "BAD"; diag_bound s [B'.data.row_fast.len_le, B'.data.key_fast.len_le])
+        first | (have := (B'.data.row_fast.len_le); have := ( B'.data.key_fast.len_le); exact By.bound) | (have := (B'.data.row_fast.len_le); have := ( B'.data.key_fast.len_le); exact By.bounds) | (trace "BAD"; diag_bound s [B'.data.row_fast.len_le, B'.data.key_fast.len_le])
         simp [OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.Starter.Pure, Function.contents]
         rw [forall_comm (α := B'.Row)]
         apply forall_congr'
@@ -895,7 +928,8 @@ theorem _root_.Recut.assemblyStep : Diagonal.CompressionImpliesPhaseB := by
        | some r => simpa [← Int.ofNat_le] using B'.weight_bound r
       simp
       first | (exact By.bound) | (exact By.bounds) | (trace "BAD"; diag_bound s)) <| B'.wt_bound n
-  obtain ⟨«C»⟩ := hT.choose_spec s hs «S» Recut.terminals_pos (ν n V sm n mono (by first | (have := (n.isLt); exact By.bound) | (have := (n.isLt); exact By.bounds) | (trace "BAD"; diag_bound s [n.isLt])) <|
+  obtain ⟨«C»⟩ := hT.choose_spec s hs «S» Recut.terminals_pos (ν n V sm n mono (by first | (have := (n.isLt); exact By.bound) | (have := (n.isLt); exact By.bounds) | (trace "BAD"; diag_bound s
+      [n.isLt])) <|
       by first | (exact By.bound) | (exact By.bounds) | (trace "BAD"; diag_bound s))
   let «E» : OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.Starter.Stage B' := .«mk» «S» J
       «C»
@@ -946,7 +980,7 @@ theorem _root_.Recut.assemblyStep : Diagonal.CompressionImpliesPhaseB := by
       let := Fintype.ofFinite B'.Packet
       simp [«R»]
       simp only [← Nat.card_eq_fintype_card]
-      first | (have := (auxLemma B'.data.key_fast); have := (auxLemma B'.packet_fast); exact By.bound) | (have := (auxLemma B'.data.key_fast); have := (auxLemma B'.packet_fast); exact By.bounds) | (trace "BAD"; diag_bound s [auxLemma B'.data.key_fast, auxLemma B'.packet_fast])) <| by first | (exact By.bound) | (exact By.bounds) | (trace "BAD"; diag_bound s)
+      first | (have := (auxLemma B'.data.key_fast); have := ( auxLemma B'.packet_fast); exact By.bound) | (have := (auxLemma B'.data.key_fast); have := ( auxLemma B'.packet_fast); exact By.bounds) | (trace "BAD"; diag_bound s [auxLemma B'.data.key_fast, auxLemma B'.packet_fast])) <| by first | (exact By.bound) | (exact By.bounds) | (trace "BAD"; diag_bound s)
   intro «p» _
   simp_rw [← E.spec]
   exact E.C.near _ F B'.sum_terminals p.property _ _ <| (by

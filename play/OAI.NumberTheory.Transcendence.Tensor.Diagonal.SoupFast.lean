@@ -2368,7 +2368,10 @@ theorem _root_.PatchImpliesCompression.assemblyStep
   intro r hr
   rw [Grammar.Params.depth, Nat.paramsWidth, Grammar.Params.quota, Nat.paramsTerminals,
     mul_assoc s.N, mul_left_comm _ s.N, mul_left_comm _ s.N, s.B_eq _, s.B_eq z]
-  first | (have := (hr); have := (show p.L ≤ s.T by omega); have := (show u t ≤ s.T by omega); have := (show p.a ≤ s.T by omega); have := (show z ≤ s.T by omega); exact By.bound) | (have := (hr); have := (show p.L ≤ s.T by omega); have := (show u t ≤ s.T by omega); have := (show p.a ≤ s.T by omega); have := (show z ≤ s.T by omega); exact By.bounds) | (trace "BAD"; diag_bound s [hr, show p.L ≤ s.T by omega, show u t ≤ s.T by omega, show p.a ≤ s.T by omega, show z ≤ s.T by omega])
+  first | (have := (hr); have := ( show p.L ≤ s.T by omega); have := ( show u t ≤ s.T by omega); have := (
+    show p.a ≤ s.T by omega); have := ( show z ≤ s.T by omega); exact By.bound) | (have := (hr); have := ( show p.L ≤ s.T by omega); have := ( show u t ≤ s.T by omega); have := (
+    show p.a ≤ s.T by omega); have := ( show z ≤ s.T by omega); exact By.bounds) | (trace "BAD"; diag_bound s [hr, show p.L ≤ s.T by omega, show u t ≤ s.T by omega,
+    show p.a ≤ s.T by omega, show z ≤ s.T by omega])
   intro r d hr hd
   apply le_trans _ <| Nat.pow_le_pow_right By.decide <| hlo r
   rw [Grammar.Params.cap, Nat.paramsArea, s.B_eq m, s.B_eq _]
@@ -3525,7 +3528,8 @@ theorem _root_.Separator.Fast.meso : Nonempty <|
   have easy : Nat.fastInput .. |>.env.Easy s₁.mesoWidth src F s₁.fastCost 9 id := Codec.easyId _
   have := (name.prod this |>.mono (k' :=
       OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.fastCost s₁ 9) <| by
-        first | (exact By.bound) | (exact By.bounds) | (trace "BAD"; diag_bound s₁)).len_le
+        first | (exact By.bound) | (exact By.bounds) | (trace "BAD"; diag_bound
+         s₁)).len_le
   apply Separator.Fast.test (⟨.«mk» this easy.self, ν i mk this easy.nbr i |>.fst, ν i
       ⟨Codec.len_port.le.trans
       <| by first | (exact By.bound) | (exact By.bounds) | (trace "BAD"; diag_bound s₁),easy.nbr i |>.snd⟩⟩: Diagonal.Graded.Source.Info ⟨s₁,src⟩ ..) (by

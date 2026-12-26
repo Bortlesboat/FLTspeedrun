@@ -25,7 +25,7 @@ theorem _root_.By.bound (h : x ≤ s.N ^ n * s.b ^ i ∧ s.N ^ m * s.b ^ j ≤ y
     | exact OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.eB _ |>.le
     | exact OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.eB _ |>.ge
     | exact OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.T_le
-    | apply OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.lit; decide
+    | apply OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.lit; omega
     | exact OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.eN.le
     | exact OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.eN.ge
     | apply OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.add

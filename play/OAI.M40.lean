@@ -688,7 +688,25 @@ theorem _root_.OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.Loom.CutPara
         add_add_add_comm 1, add_assoc]
     gcongr
     exact Subtype.val_injective.card_le_card_of_injective _
-  first | (have := ((by apply V Nat.mul_le_mul_left_iff eK s₁.B_pos mp apply hu.2.2.2.1.bound _ h.2.sparse |>.trans diag_bound s₁ [f.card_tab ▸ this.size] : G.cross _ ≤ s₁.N * s₁.B C OAI.NumberTheory.Transcendence.Tensor.Diagonal.peak J C M 3 OAI.NumberTheory.Transcendence.Tensor.Diagonal.gap 2)); have := (hd); exact By.bound) | (have := ((by apply V Nat.mul_le_mul_left_iff eK s₁.B_pos mp apply hu.2.2.2.1.bound _ h.2.sparse |>.trans diag_bound s₁ [f.card_tab ▸ this.size] : G.cross _ ≤ s₁.N * s₁.B C OAI.NumberTheory.Transcendence.Tensor.Diagonal.peak J C M 3 OAI.NumberTheory.Transcendence.Tensor.Diagonal.gap 2)); have := (hd); exact By.bounds) | (trace "BAD"; diag_bound s₁ [(by apply V Nat.mul_le_mul_left_iff eK s₁.B_pos mp apply hu.2.2.2.1.bound _ h.2.sparse |>.trans diag_bound s₁ [f.card_tab ▸ this.size] : G.cross _ ≤ s₁.N * s₁.B C OAI.NumberTheory.Transcendence.Tensor.Diagonal.peak J C M 3 OAI.NumberTheory.Transcendence.Tensor.Diagonal.gap 2), hd])first | (have := (f.card_tab ▸ this.size); exact By.bound) | (have := (f.card_tab ▸ this.size); exact By.bounds) | (trace "BAD"; diag_bound s₁ [f.card_tab ▸ this.size]) : G.cross _ ≤ s₁.N * s₁.B C
+  first | (have := ((by
+    apply V Nat.mul_le_mul_left_iff eK s₁.B_pos mp
+    apply hu.2.2.2.1.bound _ h.2.sparse |>.trans
+    diag_bound s₁ [f.card_tab ▸ this.size] : G.cross _ ≤ s₁.N * s₁.B C
+        OAI.NumberTheory.Transcendence.Tensor.Diagonal.peak J C M 3
+        OAI.NumberTheory.Transcendence.Tensor.Diagonal.gap 2)); have := (
+        hd); exact By.bound) | (have := ((by
+    apply V Nat.mul_le_mul_left_iff eK s₁.B_pos mp
+    apply hu.2.2.2.1.bound _ h.2.sparse |>.trans
+    diag_bound s₁ [f.card_tab ▸ this.size] : G.cross _ ≤ s₁.N * s₁.B C
+        OAI.NumberTheory.Transcendence.Tensor.Diagonal.peak J C M 3
+        OAI.NumberTheory.Transcendence.Tensor.Diagonal.gap 2)); have := (
+        hd); exact By.bounds) | (trace "BAD"; diag_bound s₁ [(by
+    apply V Nat.mul_le_mul_left_iff eK s₁.B_pos mp
+    apply hu.2.2.2.1.bound _ h.2.sparse |>.trans
+    diag_bound s₁ [f.card_tab ▸ this.size] : G.cross _ ≤ s₁.N * s₁.B C
+        OAI.NumberTheory.Transcendence.Tensor.Diagonal.peak J C M 3
+        OAI.NumberTheory.Transcendence.Tensor.Diagonal.gap 2),
+        hd])first | (have := (f.card_tab ▸ this.size); exact By.bound) | (have := (f.card_tab ▸ this.size); exact By.bounds) | (trace "BAD"; diag_bound s₁ [f.card_tab ▸ this.size]) : G.cross _ ≤ s₁.N * s₁.B C
         OAI.NumberTheory.Transcendence.Tensor.Diagonal.peak J C M 3
         OAI.NumberTheory.Transcendence.Tensor.Diagonal.gap 2),
         hd]
@@ -1300,7 +1318,7 @@ theorem _root_.OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.Bus.Small.fa
                 exact hd.fst.fst.fst j |>.map ν b if j =
                     i then !b else b ) and this.fst.fst.snd.snd.eq hd.fst.fst.snd.snd) mono
         rw [Nat.card_fin]
-        first | (have := (s₁.header_len); have := (s₁.pin_len); have := (s₁.pid_len.le); exact By.bound) | (have := (s₁.header_len); have := (s₁.pin_len); have := (s₁.pid_len.le); exact By.bounds) | (trace "BAD"; diag_bound s₁ [s₁.header_len, s₁.pin_len, s₁.pid_len.le])
+        first | (have := (s₁.header_len); have := ( s₁.pin_len); have := ( s₁.pid_len.le); exact By.bound) | (have := (s₁.header_len); have := ( s₁.pin_len); have := ( s₁.pid_len.le); exact By.bounds) | (trace "BAD"; diag_bound s₁ [s₁.header_len, s₁.pin_len, s₁.pid_len.le])
         apply V V Nat.Test.all (ν a X this.self.snd.gate_test nar (B.kit.terminal · = Option.some F
             s₁.early
             a) imp F X this.self.snd.gate nar B.kit.bit eq w this.self.fst V Finite.equivFin _ symm
@@ -1400,7 +1418,13 @@ theorem _root_.CompressionImpliesPhaseA.assemblyStep [SparseGenus] [HasMeso] :
         J,
         J⟩
     apply Codec.fast_fin _ |>.mono
-    first | (have := (show Nat.clog 2 s.mesoNames ≤ s.loomBudget by simp [OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.mesoNames, OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.loomBudget]); exact By.bound) | (have := (show Nat.clog 2 s.mesoNames ≤ s.loomBudget by simp [OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.mesoNames, OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.loomBudget]); exact By.bounds) | (trace "BAD"; diag_bound s [show Nat.clog 2 s.mesoNames ≤ s.loomBudget by simp [OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.mesoNames, OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.loomBudget]])
+    first | (have := (show Nat.clog 2 s.mesoNames ≤ s.loomBudget by
+            simp [OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.mesoNames,
+                OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.loomBudget]); exact By.bound) | (have := (show Nat.clog 2 s.mesoNames ≤ s.loomBudget by
+            simp [OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.mesoNames,
+                OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.loomBudget]); exact By.bounds) | (trace "BAD"; diag_bound s [show Nat.clog 2 s.mesoNames ≤ s.loomBudget by
+            simp [OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.mesoNames,
+                OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.loomBudget]])
     have d := h.row_fast.prod P.sep.fast |>.prod Codec.fast_port
     have : V Codec.tiny c.bus.loom.D len ≤ s.B 1
     rw [Codec.len_tiny, Nat.clog_le_iff_le_pow By.decide]
@@ -1416,7 +1440,8 @@ theorem _root_.CompressionImpliesPhaseA.assemblyStep [SparseGenus] [HasMeso] :
             d |>.comp
         self.self.fst |>.mono By.simp) (μ r d h.charge_small ..) <| by
          rw [← Nat.card_eq_fintype_card]
-         first | (have := (h.dim); exact By.bound) | (have := (h.dim); exact By.bounds) | (trace "BAD"; diag_bound s [h.dim])).sumElim le_rfl.emits_socketCharge (ν i V self.self.prod F Codec.idx.const i
+         first | (have := (h.dim); exact By.bound) | (have := (h.dim); exact By.bounds) | (trace "BAD"; diag_bound s
+          [h.dim])).sumElim le_rfl.emits_socketCharge (ν i V self.self.prod F Codec.idx.const i
               prod F
               self.nbr i K mono by decide) mono
     first | (exact By.bound) | (exact By.bounds) | (trace "BAD"; diag_bound s)
