@@ -90,3 +90,4 @@ OAI/M226.lean 10/70 commands 964 -> 942 (22) 610s {'hint grind': 1, 'span': 2, '
 OAI/M226.lean memory 5.5 free 9.1 hung 0 at 676s
 OAI/M226.lean 20/70 commands 1528 -> 1499 (29) 742s {'hint grind': 1, 'span': 2, 'drop step': 6, 'proof': 9, 'hint simpa': 2, 'hint simp_all': 2, 'header': 6, 'header proof': 1}
 OAI/M226.lean memory 5.5 free 9.1 hung 0 at 796s
+OAI/M226.lean 30/70 commands 1999 -> 1965 (34) 837s {'hint grind': 1, 'span': 4, 'drop step': 6, 'proof': 10, 'hint simpa': 2, 'hint simp_all': 2, 'header': 6, 'header proof': 3}
