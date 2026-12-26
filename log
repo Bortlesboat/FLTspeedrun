@@ -86,3 +86,4 @@ OAI/M205.lean memory 4.3 free 10.6 hung 0 at 2139s
 OAI/M205.lean memory 4.3 free 10.6 hung 0 at 2259s
 OAI/M205.lean memory 4.3 free 10.6 hung 0 at 2379s
 OAI/M205.lean 10/60 commands 2687 -> 2645 (42) 2441s {'close ac_rfl': 4, 'span': 13, 'drop step': 12, 'proof': 13}
+OAI/M205.lean memory 4.3 free 10.6 hung 0 at 2499s
