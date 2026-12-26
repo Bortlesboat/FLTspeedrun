@@ -103,3 +103,4 @@ OAI/NumberTheory/Beal/Gauss/Sign.lean 10/30 commands 920 -> 920 (0) 37s {}
 OAI/NumberTheory/Beal/Gauss/Sign.lean 20/30 commands 1251 -> 1251 (0) 38s {}
 OAI/NumberTheory/Beal/Gauss/Sign.lean memory 2.2 free 12.9 hung 0 at 40s
 OAI/NumberTheory/Beal/Gauss/Sign.lean memory 2.2 free 12.7 hung 0 at 160s
+OAI/NumberTheory/Beal/Gauss/Sign.lean memory 2.2 free 12.8 hung 0 at 280s
