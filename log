@@ -21,3 +21,9 @@ STUCK local '        apply .trans'
 STUCK local '        have :=\n          this.integral_mono_on intervalIntegrable_const Res hi μ t ht le_rfl.add_le_add <| mul_le_mul By.grind F exp_le_exp.mpr ht.2\n              By.positivity hd.le'
 STUCK local '        have :=\n          this.integral_mono_on intervalIntegrable_const Res hi μ t ht sub_le_iff_le_add.mpr <| mul_le_mul By.grind F exp_le_exp.mpr ht.2\n              By.positivity hd.le'
 STUCK local '        have :=\n          this.integral_mono_on intervalIntegrable_const Res hi μ t ht sub_le_iff_le_add.mpr <|\n            mul_le_mul By.grind F exp_le_exp.mpr ht.2\n              By.positivity hd
+STUCK local '        have :=\n          μ t ht sub_le_iff_le_add.mpr <|\n            auxLemma ht.1 R le_rfl.add_le_add <| mul_le_mul By.grind F exp_le_exp.mpr ht.2\n              By.positivity hd.le'
+STUCK local '        have :=\n          this.integral_mono_on intervalIntegrable_const Res hi μ t ht sub_le_iff_le_add.mpr <|\n            auxLemma ht.1 R le_rfl.add_le_add <| mul_le_mul By.grind ..'
+STUCK local '        have :=\n          this.integral_mono_on intervalIntegrable_const Res hi μ t ht ht.1 R le_rfl.add_le_add <| mul_le_mul By.grind F exp_le_exp.mpr ht.2\n              By.positivity hd.le'
+STUCK local '        have :=\n          this.integral_mono_on intervalIntegrable_const Res hi μ t ht _ R le_rfl.add_le_add <| mul_le_mul By.grind F exp_le_exp.mpr ht.2\n              By.positivity hd.le'
+STUCK local '        have :=\n          this.integral_mono_on intervalIntegrable_const Res hi μ t ht sub_le_iff_le_add.mpr R le_rfl.add_le_add <| mul_le_mul By.grind F exp_le_exp.mpr ht.2\n              By.positi
+STUCK local '        have :=\n          this.integral_mono_on intervalIntegrable_const Res hi μ t ht sub_le_iff_le_add.mpr <|\n            le_rfl.add_le_add <| mul_le_mul By.grind F exp_le_exp.mpr ht.2\n         
