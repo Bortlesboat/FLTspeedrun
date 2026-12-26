@@ -1487,7 +1487,7 @@ theorem _root_.Spectral.Input.Scene.Settled.bound {g ε m «C» «W»} (h : z.Se
   intro hn hl shallow_bound
   rw [(by
     unfold Spectral.Input.State.margin Spectral.Input.State.capAt Spectral.Input.State.budget
-    generalize g.r 40000 = x
+    have := hn.antisymm
     grind : Spectral.Input.State.margin .. * l = Spectral.Input.State.capAt S₁ l + l / S₁.top * C F
         g.r 40000 S₁.budget)]
   have := h.record.recession v «T» ht l hn hl

@@ -1,13 +1,9 @@
-"""goalsum.py: the first goal after every '@' (one per diag_bound call), short, with hypotheses that are inequalities"""
+"""goalsum.py FILES [-h]: goals of the bound tactic with long powers of ten shortened; -h with the hypotheses"""
 import re, sys
-first = False
+H = '-h' in sys.argv
 for f in sys.argv[1:]:
-    L = open('loc/goals/' + f + '.txt', encoding='utf8').read().split('\n'); i = 0; print('=====', f)
-    seen = set(); at = '?'
-    while i < len(L):
-        if L[i].startswith('@'): at = L[i][2:].strip(); first = True
-        if L[i].startswith('⊢') and first:
-            g = L[i][2:]; i += 1
-            while i < len(L) and L[i].startswith((' ', '\t')): g += ' ' + L[i].strip(); i += 1
-            first = False; print(at, g[:420]); continue
-        i += 1
+    if f == '-h': continue
+    print('=====', f)
+    for l in open('E:/oss/flt-tools/loc/goals/' + f + '.txt', encoding='utf8'):
+        l = re.sub(r'\d{12,}', lambda m: (m.group(0).rstrip('0') if m.group(0).rstrip('0') != '1' else '') + f'e{len(m.group(0)) - len(m.group(0).rstrip("0"))}', l.rstrip())
+        if l.startswith('@') or H: print(l[:700])
