@@ -105,7 +105,7 @@ theorem _root_.Spectral.Input.State.oldMarks_pure : S₁.oldMarks.Pure := P S₁
 theorem _root_.Spectral.Input.State.marks_pure : S₁.marks.Pure :=
   Cone.Env.Test.all_add .. |>.mpr mk S₁.oldMarks_pure T P S₁.P.markers_pure S₁.newMarks.Pure
 theorem _root_.Spectral.Input.State.taps_taps a : S₁.taps a |>.Taps := P S₁.P.taps_taps _
-theorem _root_.Spectral.Input.State.reserve_taps a A H : S₁.reserve a A H |>.Taps := P
+theorem _root_.Spectral.Input.State.reserve_taps a q H : S₁.reserve a q H |>.Taps := P
     S₁.P.taps_taps
     _
 theorem _root_.Spectral.Input.State.sum_eq_denom (f : FnR A₁) : S x S₁.P.angle.ω * m * f x =
@@ -195,8 +195,8 @@ def _root_.Real.idleVol : (Nat.Act.idle : Nat.Act «K» m₁).Vol H :=
   simpa [Matrix.one_apply] , by
   simp [Nat.Act.idle, Matrix.one_apply, apply_ite], k rfl⟩
 variable {s}
-def _root_.Spectral.Input.State.resNet a A H :=
-  S₁.cost v (S₁.oldMarks + S₁.taps a + S₁.reserve a A H) - S₁.resCost a A H
+def _root_.Spectral.Input.State.resNet a q H :=
+  S₁.cost v (S₁.oldMarks + S₁.taps a + S₁.reserve a q H) - S₁.resCost a q H
 variable (s)
 def _root_.Spectral.Input.Polar := ∀ {q} [NeZero q] {A} [Fintype A] [Nonempty A] («S» : s.State
   q A) U t «T» m «M» H, Z t → t ≤ U → (Q x S.d x + U ≤ H) → tail «M» → m * T.N ∣ «M» → 2 * S.resNet
