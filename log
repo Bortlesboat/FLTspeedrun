@@ -2,3 +2,5 @@ pkill: killing pid 882 failed: Operation not permitted
 pkill: killing pid 1182 failed: Operation not permitted
 OAI/NumberTheory/Transcendence/Tensor/Diagonal/SoupFast.lean: loaded in 55s, 744 commands, errors 0
 OAI/NumberTheory/Transcendence/Tensor/Diagonal/SoupFast.lean memory 2.4 free 12.7 hung 0 at 59s
+OAI/NumberTheory/Transcendence/Tensor/Diagonal/SoupFast.lean 10/493 commands 7535 -> 7406 (129) 149s {'fold plain': 26, 'join': 5, 'fold typed': 11, 'this': 1, 'bullet': 2, 'by exact': 2, 'pattern let': 72, 'pattern obtain': 17, 'pattern intro': 6, 'pattern rintro': 4}
+OAI/NumberTheory/Transcendence/Tensor/Diagonal/SoupFast.lean 20/493 commands 10647 -> 10472 (175) 158s {'fold plain': 26, 'join': 8, 'fold typed': 38, 'this': 2, 'bullet': 2, 'by exact': 2, 'pattern let': 82, 'pattern obtain': 17, 'pattern intro': 6, 'pattern rintro': 8, 'have small': 4}
