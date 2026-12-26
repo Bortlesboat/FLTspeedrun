@@ -66,3 +66,4 @@ OAI/NumberTheory/Beal/JetBounds/Taper.lean memory 5.6 free 9.1 hung 0 at 984s
 OAI/NumberTheory/Beal/JetBounds/Taper.lean memory 5.5 free 9.0 hung 0 at 1104s
 OAI/NumberTheory/Beal/JetBounds/Taper.lean memory 5.5 free 9.0 hung 0 at 1224s
 OAI/NumberTheory/Beal/JetBounds/Taper.lean memory 5.5 free 9.0 hung 0 at 1344s
+OAI/NumberTheory/Beal/JetBounds/Taper.lean 10/32 commands 1998 -> 1940 (58) 1365s {'proof': 42, 'span': 5, 'drop step': 10, 'this': 1}
