@@ -1,2 +1,81 @@
 pkill: killing pid 1055 failed: Operation not permitted
 pkill: killing pid 1560 failed: Operation not permitted
+loaded 53 s 759
+Cone.Rows.costsTendsto_cost 44 -> 44 edits 0 0s
+RingHom.System.Zoom.loss_cold 163 -> 161 edits 1 0s
+Ultrafilter.Asymptotic.const_eq_zero 20 -> 20 edits 0 0s
+instIsStrictOrderedModuleRealAsymptotic 123 -> 122 edits 1 1s
+Ultrafilter.Asymptotic.mk_add 23 -> 23 edits 0 0s
+Filter.EventuallyLE.asymptoticPack_mono 23 -> 23 edits 0 0s
+Cone.Sector.Partition.le 64 -> 64 edits 0 0s
+Eq.split_of_left 31 -> 31 edits 0 0s
+Cone.Sector.Bisect.pair 36 -> 36 edits 0 0s
+Ultrafilter.Series.Ctx.shift_A 34 -> 34 edits 0 0s
+Ultrafilter.Series.Ctx.ext_refl 20 -> 20 edits 0 0s
+Ultrafilter.Series.Ctx.shift_shift 21 -> 21 edits 0 0s
+ProbeCalculus.tap_pi 64 -> 64 edits 0 0s
+Eq.price_mono 49 -> 49 edits 0 0s
+Ultrafilter.Series.Ctx.At.map 32 -> 32 edits 0 0s
+Ultrafilter.Series.FLE.add 52 -> 52 edits 0 0s
+Ultrafilter.Series.Weak.add 58 -> 58 edits 0 2s
+Ultrafilter.Series.Ctx.att_ext 28 -> 28 edits 0 0s
+Ultrafilter.Series.Ctx.inc_prod_left 36 -> 36 edits 0 0s
+Ultrafilter.Series.Ctx.Supplies.inc_sub 33 -> 33 edits 0 0s
+Ultrafilter.Series.Ctx.supplies_shift_up 90 -> 81 edits 2 1s
+Ultrafilter.Series.Ctx.inc_prod 115 -> 115 edits 0 0s
+ProbeCalculus.Saturation.Step.iso 33 -> 33 edits 0 0s
+Ultrafilter.Series.World.adm_pi 79 -> 79 edits 0 0s
+Ultrafilter.Series.World.Known.map 27 -> 27 edits 0 0s
+Ultrafilter.Series.World.shiftSeq_shiftSeq 23 -> 23 edits 0 0s
+LE.le.lift_local 42 -> 36 edits 1 0s
+Ultrafilter.Series.World.Assigns.typed 34 -> 34 edits 0 0s
+Ultrafilter.Series.World.assigns_shift 31 -> 31 edits 0 0s
+Ultrafilter.Series.World.supplies_iff 389 -> 368 edits 6 3s
+       @@ -8 +7,0 @@
+       -    have h := Ultrafilter.Series.World.ctx_supplies.mp <| h.eval hc r
+       @@ -10 +9 @@
+       -    let mk n hn := Infinite.exists_notMem_finset <| p.supp.image Function.Address.nonce
+       +    have hn := Infinite.exists_notMem_finset <| p.supp.image Function.Address.nonce
+       @@ -14,3 +13,3 @@
+       -    refine receipt _ w Relation.ReflTransGen.single ProbeCalculus.Saturation.Step.edge ⟨this,_,h,
+       -      Function.Address.fresh n this _ (μ i y c.eval x i G p.map i G g.extend y 0) g,
+       -          hn ∘ eK Finset.mem_image_of_mem,J⟩ cap rfl
+       +    refine receipt _ w Relation.ReflTransGen.single ProbeCalculus.Saturation.Step.edge ⟨this,_,Ultrafilter.Series.World.ctx_supplies.mp <| h.eval hc r,
+       +      Function.Address.fresh hn.choose this _ (μ i y c.eval x i G p.map i G g.extend y 0) g,
+       +          hn.choose_spec ∘ eK Finset.mem_image_of_mem,J⟩ cap rfl
+       @@ -30,2 +29,2 @@
+       -    let receipt y hy hf := c.ctx.occurs_att F P.shift J M W.offset F c.eval x
+       -    use y, hy
+       +    have := c.ctx.occurs_att F P.shift J M W.offset F c.eval x
+       +    use this.choose, this.choose_spec.1
+       @@ -34 +33 @@
+       -    simpa using hf : W.ctx d |>.Occurs «P» this)
+       +    simpa using this.choose_spec.2 : W.ctx d |>.Occurs «P» this)
+       @@ -36,2 +35 @@
+       -  obtain ⟨g⟩ := hz.transition
+       -  apply V hf.ext F g.ext.shift W.offset congr
+       +  apply V hf.ext F hz.transition.some.ext.shift W.offset congr
+       @@ -39 +36,0 @@
+       -  have : d.lift this i = x i := funext J w X congrArg _ Res hmap trans hi
+       @@ -43,3 +40,3 @@
+       -  simp [Ultrafilter.Series.Chart.eval, ← this, Ultrafilter.Series.Chart.lift, ← g.map]
+       -  intro receipt y hy hf
+       -  use hf.1.map k Prod.fst, V hy.2.and hf.2 mono μ _ hc Ultrafilter.Series.Ctx.Occurs.supplies G hc.1
+       +  simp [Ultrafilter.Series.Chart.eval, ← show d.lift this i = x i from funext J w X congrArg _ Res hmap trans hi, Ultrafilter.Series.Chart.lift, ← hz.transition.some.map]
+       +  intro hf
+       +  use hf.choose_spec.2.1.map k Prod.fst, V hf.choose_spec.1.2.and hf.choose_spec.2.2 mono μ _ hc Ultrafilter.Series.Ctx.Occurs.supplies G hc.1
+LE.le.boseCost_sub_nat 122 -> 122 edits 0 0s
+Cone.PriceModel.Leg.closed_zero 15 -> 15 edits 0 0s
+Cone.PriceModel.Leg.series_zero_pen 14 -> 14 edits 0 0s
+Cone.PriceModel.Body.FrameLE.sandwich 46 -> 46 edits 0 0s
+RingHom.System.Core.bounded_stage 30 -> 30 edits 0 0s
+Ultrafilter.Series.Read.le_iff 24 -> 24 edits 0 0s
+Ultrafilter.Series.Ctx.Assigns.charge_le_add 88 -> 88 edits 0 0s
+Ultrafilter.Series.ctxBase_b 33 -> 33 edits 0 0s
+Ultrafilter.Series.Read.UB.trans 39 -> 39 edits 0 0s
+Ultrafilter.Series.Read.Bound.trans 34 -> 34 edits 0 0s
+Filter.Eventually.comap_bot 34 -> 34 edits 0 0s
+Ultrafilter.Series.Read.cost_on_prod 50 -> 50 edits 0 0s
+LE.le.cost_decouple' 55 -> 55 edits 0 0s
+total [2401, 2362] 39 layout bad 0 {'pattern let': 18, 'pattern obtain': 12, 'pattern intro': 3, 'fold typed': 2, 'fold plain': 4} undone {}
+{'full': 48, 'full ms': 1433, 'local': 79, 'local ms': 11753, 'try join': 7, 'try have small': 1, 'no paths': 3, 'try pattern let': 43, 'hit pattern let': 6, 'try pattern obtain': 9, 'hit pattern obtain': 2, 'try pattern intro': 2, 'hit pattern intro': 1, 'try fold typed': 4, 'hit fold typed': 1, 'try unused have': 1, 'try fold plain': 2, 'hit fold plain': 1}
