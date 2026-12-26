@@ -1,32 +1,3 @@
 pkill: killing pid 857 failed: Operation not permitted
 pkill: killing pid 1277 failed: Operation not permitted
-5s warning: OAI/NumberTheory/Beal/WindowPrice/Recession.lean:93:4: Overlapping instance parameters in `Cone.Env.Mux.Schedule.Run.protocol`:
-5s 
-BUILD OK 5 s
-OAI/NumberTheory/Beal/Jets/WittScale.lean: loaded in 32s, 595 commands, errors 0
-OAI/NumberTheory/Beal/Jets/WittScale.lean memory 2.5 free 12.7 hung 0 at 36s
-OAI/NumberTheory/Beal/Jets/WittScale.lean memory 6.1 free 8.4 hung 0 at 156s
-OAI/NumberTheory/Beal/Jets/WittScale.lean memory 6.1 free 8.2 hung 0 at 276s
-OAI/NumberTheory/Beal/Jets/WittScale.lean memory 6.1 free 8.3 hung 0 at 396s
-OAI/NumberTheory/Beal/Jets/WittScale.lean memory 6.0 free 8.3 hung 0 at 516s
-OAI/NumberTheory/Beal/Jets/WittScale.lean memory 6.0 free 8.3 hung 0 at 636s
-OAI/NumberTheory/Beal/Jets/WittScale.lean memory 6.0 free 8.3 hung 0 at 757s
-OAI/NumberTheory/Beal/Jets/WittScale.lean memory 6.0 free 8.3 hung 0 at 877s
-OAI/NumberTheory/Beal/Jets/WittScale.lean memory 6.0 free 8.3 hung 0 at 997s
-OAI/NumberTheory/Beal/Jets/WittScale.lean memory 6.1 free 8.2 hung 0 at 1117s
-OAI/NumberTheory/Beal/Jets/WittScale.lean memory 6.1 free 8.3 hung 0 at 1237s
-OAI/NumberTheory/Beal/Jets/WittScale.lean memory 6.0 free 8.3 hung 0 at 1357s
-OAI/NumberTheory/Beal/Jets/WittScale.lean memory 5.9 free 8.5 hung 0 at 1477s
-OAI/NumberTheory/Beal/Jets/WittScale.lean memory 5.8 free 8.6 hung 0 at 1597s
-OAI/NumberTheory/Beal/Jets/WittScale.lean memory 5.8 free 8.5 hung 0 at 1717s
-OAI/NumberTheory/Beal/Jets/WittScale.lean memory 5.8 free 8.5 hung 0 at 1837s
-OAI/NumberTheory/Beal/Jets/WittScale.lean memory 5.8 free 8.5 hung 0 at 1957s
-OAI/NumberTheory/Beal/Jets/WittScale.lean memory 5.8 free 8.5 hung 0 at 2077s
-OAI/NumberTheory/Beal/Jets/WittScale.lean memory 5.8 free 8.5 hung 0 at 2197s
-OAI/NumberTheory/Beal/Jets/WittScale.lean memory 5.8 free 8.5 hung 0 at 2317s
-OAI/NumberTheory/Beal/Jets/WittScale.lean 10/353 commands 5420 -> 5262 (158) 2331s {'hint simp_all': 12, 'this': 1, 'span': 69, 'proof': 19, 'close grind': 15, 'drop step': 5, 'header': 37}
-OAI/NumberTheory/Beal/Jets/WittScale.lean memory 5.8 free 8.5 hung 0 at 2437s
-OAI/NumberTheory/Beal/Jets/WittScale.lean memory 5.8 free 8.5 hung 0 at 2557s
-OAI/NumberTheory/Beal/Jets/WittScale.lean memory 5.9 free 8.5 hung 0 at 2677s
-OAI/NumberTheory/Beal/Jets/WittScale.lean memory 5.9 free 8.5 hung 0 at 2797s
-OAI/NumberTheory/Beal/Jets/WittScale.lean memory 5.9 free 8.5 hung 0 at 2917s
+OAI/NumberTheory/Beal/Profile/RasterDensity.lean: loaded in 35s, 613 commands, errors 0
