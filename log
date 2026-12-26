@@ -2,3 +2,4 @@ pkill: killing pid 1061 failed: Operation not permitted
 pkill: killing pid 1551 failed: Operation not permitted
 OAI/M31.lean theorems 56 read 45 failed [] 169 s
 OAI/M86.lean theorems 205 read 169 failed [] 173 s
+OAI/NumberTheory/Transcendence/Shared/SpectralBooks/Fermion.lean theorems 32 read 28 failed [] 109 s
