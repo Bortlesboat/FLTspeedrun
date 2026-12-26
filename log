@@ -50,3 +50,4 @@ OAI/M264.lean 60/74 commands 3023 -> 2979 (44) 2048s {'proof': 5, 'span': 45, 'c
 OAI/M264.lean 70/74 commands 3099 -> 3055 (44) 2056s {'proof': 5, 'span': 45, 'close assumption': 1, 'hint grind': 2, 'header': 16}
 OAI/M264.lean memory 4.4 free 10.1 hung 0 at 2109s
 OAI/M264.lean memory 4.4 free 10.1 hung 0 at 2229s
+OAI/M264.lean memory 4.3 free 10.1 hung 0 at 2349s
