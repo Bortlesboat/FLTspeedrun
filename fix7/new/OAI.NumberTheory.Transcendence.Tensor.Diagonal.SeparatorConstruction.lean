@@ -100,26 +100,26 @@ theorem _root_.Map.Rule.step : «G».Step «p» «Q» f := by
   grind
 end
 section
-variable {«V» A₁ «G»} {n «p» : «V» → Fin M₁}
+variable {«V» A₁ G₁} {n₁ «p» : «V» → Fin M₁}
 def _root_.Separator.Block.mask (e : Env <| Fin M₁ × A₁) : Env A₁ :=
   mk e.self.2 ν t if (e.nbr t).1.1 = e.self.1 then fee (e.nbr t).1.2 J receipt e.nbr t else fee
       e.self.2 t
-theorem _root_.Function.Injective.fiberRoot (hn : n.Injective) (hp : Map.Led «G» n «p») i : {v //
-    «p» v = i} → ∃! y : {v // «p» v = i}, Decidable.decide <| n y = «p» y := by
+theorem _root_.Function.Injective.fiberRoot (hn : n₁.Injective) (hp : Map.Led G₁ n₁ «p») i : {v //
+    «p» v = i} → ∃! y : {v // «p» v = i}, Decidable.decide <| n₁ y = «p» y := by
   intro x
   simp [show ∀ y : {v // «p» v = i}, «p» y = i from Subtype.property]
   let receipt y hy hy' := hp.leader x
   use mk y hy.trans x.property, hy'.trans x.property, By.grind
 section
-variable {«B»} («S» : M₁.SumScheme «B») (G₁ : Map «V») (n₁ p₁ : «V» → M₁.Fin) («w» : «V» → ℕ)
+variable {«B»} («S» : M₁.SumScheme «B») («G» : Map «V») (n p₁ : «V» → M₁.Fin) («w» : «V» → ℕ)
 def _root_.Nat.SumScheme.Checks (a : «V» → S.alphabet) :=
-  X v G S.test w Separator.Block.mask (G₁.env J tail v p₁ a v) v (n₁ v = p₁ v) «w»
+  X v G S.test w Separator.Block.mask (G.env J tail v p₁ a v) v (n v = p₁ v) «w»
 def _root_.Nat.SumScheme.onFiber i (b : {v // p₁ v = i} → S.alphabet) :=
-  X x G S.test G V G₁.induce _ env b x (n₁ x = p₁ x) «w»
+  X x G S.test G V G.induce _ env b x (n x = p₁ x) «w»
 theorem _root_.Separator.Block.checks_iff («w» : FnN «V») a :
-    «S».Checks G₁ n₁ p₁ «w» a ↔ Q i «S».onFiber G₁ n₁ p₁ «w» i ν v a v.val := by
-  have auxLemma i (x : {v // p₁ v = i}) : (Separator.Block.mask F (G₁.env J tail v p₁ a v) x = V
-      G₁.induce _ env (a ·) x)
+    «S».Checks «G» n p₁ «w» a ↔ Q i «S».onFiber «G» n p₁ «w» i ν v a v.val := by
+  have auxLemma i (x : {v // p₁ v = i}) : (Separator.Block.mask F (G.env J tail v p₁ a v) x = V
+      G.induce _ env (a ·) x)
   refine Env.ext rfl J
   funext
   simp [Separator.Block.mask]
@@ -128,7 +128,7 @@ theorem _root_.Separator.Block.checks_iff («w» : FnN «V») a :
   use By.tauto, μ h v h _ mk v rfl
 variable [Fintype «V»]
 theorem _root_.Nat.SumScheme.blockTotal (hn :
-    n.Injective) (hp : «G».Led n «p») «w» {a} (ha : «S».Checks «G» n «p» «w» a) v :
+    n₁.Injective) (hp : G₁.Led n₁ «p») «w» {a} (ha : «S».Checks G₁ n₁ «p» «w» a) v :
     S.total F a v = S «u» W F «p» «u» F «p» v F «w» «u» := by
   apply P S.sound W hn.fiberRoot hp _ G .«mk» v rfl _ _ G Res Separator.Block.checks_iff ha _ G
       .«mk» v rfl |>.trans
@@ -139,14 +139,14 @@ structure _root_.Nat.System «M» «B» (A St : Type) where
   weight : Env (Fin «M» × A) → St → ℕ
   bound : R e s weight e s ≤ «B»
   check : «M».Fin → A → R St ℕ → Prop
-variable {«B» St} («S» : M₁.SumScheme «B») («R» : M₁.System «B» A₁ St) (G₂ : Map «V») (p₂ : «V» →
+variable {«B» St} («S» : M₁.SumScheme «B») («R» : M₁.System «B» A₁ St) («G» : Map «V») (n : «V» →
     M₁.Fin)
 def _root_.Nat.System.blockPay (a : «V» → A₁) s v := R.weight F
-    (G₂.env J tail «u» p₂ a «u») v s
+    (G.env J tail «u» n a «u») v s
 section
-variable [Fintype «V»] (G₁ : Map «V») (p₁ : «V» → M₁.Fin)
-def _root_.Map.tot a i s := S v W F p₁ v i G W «R».blockPay G₁ p₁ a s v
-def _root_.Map.Solution h := Q i R.check i F h i <| G₁.tot «R» p₁ J W h p₁ i
+variable [Fintype «V»]
+def _root_.Map.tot a i s := S v W F n v i G W «R».blockPay «G» n a s v
+def _root_.Map.Solution h := Q i R.check i F h i <| «G».tot «R» n J W h n i
 end
 abbrev _root_.Nat.SumScheme.Label (A St : Type) := A × R St S.alphabet
 def _root_.Nat.SumScheme.blockTest (e : Env <| M₁.Fin × M₁.Fin × Nat.SumScheme.Label ..) :=
@@ -155,10 +155,10 @@ def _root_.Nat.SumScheme.blockTest (e : Env <| M₁.Fin × M₁.Fin × Nat.SumSc
       Separator.Block.mask (e.map ν r fee r.2.1 F r.2.2.2 s) (e.self.1 = this.self.1) F R.weight
           this ∧ R.check this.self.1 this.self.2 J w S.total e.self.2.2.2
 def _root_.Nat.SumScheme.Valid («p» : «V» → M₁.Fin) (c : «V» →
-    Nat.SumScheme.Label ..) := X v F «S».blockTest «R» F G₂.env J tail «u» p₂ («p» «u», c «u»)
+    Nat.SumScheme.Label ..) := X v F «S».blockTest «R» F G.env J tail «u» n («p» «u», c «u»)
 variable {c «S» «R»} [Fintype «V»]
-theorem _root_.Nat.SumScheme.Valid.solution : «S».Valid «R» «G» n «p» c → n.Injective → «G».Led n
-    «p» → (E h «G».Solution «R» «p» h) → E h «G».Solution «R» «p» h ∧ J T c = h ∘ «p» := by
+theorem _root_.Nat.SumScheme.Valid.solution : «S».Valid «R» G₁ n₁ «p» c → n₁.Injective → G₁.Led n₁
+    «p» → (E h G₁.Solution «R» «p» h) → E h G₁.Solution «R» «p» h ∧ J T c = h ∘ «p» := by
   intro hc hn hp exists_sol
   let mk h₀ h₀ok := exists_sol
   let h i := if e : E v «p» v = i then w c e.choose else h₀ i
@@ -167,17 +167,17 @@ theorem _root_.Nat.SumScheme.Valid.solution : «S».Valid «R» «G» n «p» c 
   simpa [show p eK h from dite_eq_left e] using by
     apply hp.part _ ⟨v, e.choose_spec.symm⟩ ⟨e.choose, rfl⟩ |>.const J T c
     intro d
-    by_cases e : «p» J mk G.flip fee d.1.val d.2 = «p» e.choose
-    exact G.induce_flip_of_pos _ d e ▸ J mk hc d.1 d.2 F e.trans d.1.property.symm
-    rw [G.induce_flip_of_neg _ d e]
+    by_cases e : «p» J mk G₁.flip fee d.1.val d.2 = «p» e.choose
+    exact G₁.induce_flip_of_pos _ d e ▸ J mk hc d.1 d.2 F e.trans d.1.property.symm
+    rw [G₁.induce_flip_of_neg _ d e]
   have : _ = h ∘ «p» := funext eq
   refine receipt h (ν i J) this
   by_cases e : E v «p» v = i
   obtain ⟨v, rfl⟩ := e
   rw [← eq , ← this]
-  have : _ = «G».tot «R» «p» _ _ := funext ν s «S».blockTotal hn hp _ (ν v (hc v).2.1 s) v
+  have : _ = G₁.tot «R» «p» _ _ := funext ν s «S».blockTotal hn hp _ (ν v (hc v).2.1 s) v
   exact this ▸ (hc v).2.2
-  have : «G».tot «R» «p» J W h «p» i = «G».tot «R» «p» J W h₀ «p» i
+  have : G₁.tot «R» «p» J W h «p» i = G₁.tot «R» «p» J W h₀ «p» i
   grind [Map.tot]
   simpa [this, show h i = _ from e.dite_eq_right] using h₀ok i
 end
