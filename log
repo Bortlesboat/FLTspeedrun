@@ -24,3 +24,5 @@ OAI/NumberTheory/Beal/Gauss/Sign.lean SD done 6 of 6 needs 3 with a stand-in 0 {
 OAI/NumberTheory/Beal/JetBounds/BoundedProbes.lean loaded 13 s 106 commands, errors 0
 lemmas in sight 281 switchable 281 commands 27 16s []
 OAI/NumberTheory/Beal/JetBounds/BoundedProbes.lean SD done 27 of 27 needs 35 with a stand-in 8 {'tests': 521} 77s
+OAI/NumberTheory/Beal/Profile/Saturation.lean loaded 19 s 23 commands, errors 0
+lemmas in sight 269 switchable 269 commands 1 20s []
