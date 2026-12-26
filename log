@@ -19,3 +19,7 @@ OAI/NumberTheory/Beal/PowerPrice/Zoom.lean round 0 tokens 2505 -> 2438 (67) erro
 OAI/M31.lean round 1 tokens 11318 -> 11199 (119) errors 2 changed 1 bad 2 lines 0 95s {'ok': 205, 'kept': 18, 'sections dropped': 8, 'merged': 4, 'from headers': 149, 'new variables': 5, 'lines joined': 10}
      74 L1 def _root_.Fin.prev {n} : n.Fin → Fin n := by   in :: changed Fin.prev OLD {}n ()a NEW {}n {}k ()a WHY arg 1 LT.lt.{0} Nat instLTNat (HSub.hSub.{0, 0, 0} Nat Nat Nat (instHSub.{0} Nat instSubNat) arg.0 (OfNat.ofNat.{0} Nat 1 (instOfNatNat 1))) arg.0 || LEFT [Fin arg.0]
      139 L0.5 theorem _root_.OAI.NumberTheory.Transcendence.Tens :: <rw [Nat.Net.last_trace, sh, msg,> Unknown identifier `sh`
+OAI/NumberTheory/Beal/PowerPrice/Zoom.lean round 1 tokens 2505 -> 2444 (61) errors 0 changed 0 bad 0 lines 0 30s {'ok': 17, 'kept': 2, 'sections dropped': 4, 'merged': 7, 'from headers': 5, 'lines joined': 4}
+OAI/NumberTheory/Beal/PowerPrice/Zoom.lean OK saved 61 of 2505 after 2 rounds 63s
+OAI/NumberTheory/Beal/SpectralBound/Inequality.lean round 1 tokens 7224 -> 7218 (6) errors 0 changed 0 bad 0 lines 0 112s {'kept': 3, 'ok': 24, 'merged': 2}
+OAI/NumberTheory/Beal/SpectralBound/Inequality.lean OK saved 6 of 7224 after 2 rounds 222s
