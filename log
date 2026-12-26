@@ -70,3 +70,6 @@ OAI/NumberTheory/Beal/Profile/Saturation.lean memory 4.1 free 10.6 hung 0 at 380
 OAI/NumberTheory/Beal/Profile/Saturation.lean memory 4.1 free 10.6 hung 0 at 500s
 OAI/NumberTheory/Beal/Profile/Saturation.lean memory 4.1 free 10.6 hung 0 at 620s
 OAI/NumberTheory/Beal/Profile/Saturation.lean memory 4.1 free 10.6 hung 0 at 740s
+OAI/NumberTheory/Beal/Profile/Saturation.lean searched 7 of 7 commands: 2160 -> 2148 (12) in 745s gain {'header': 5, 'span': 4, 'proof': 3} undone {'close grind': 1, 'span': 8, 'proof': 1, 'hint simp': 1, 'hint simpa': 1}
+    {'full': 1745, 'full ms': 101938, 'local': 18554, 'local ms': 1381764, 'span ok': 53, 'span': 11592, 's header': 27, 'tclose': 2673, 'tclose ms': 349617, 'search': 162, 'search ms': 285590, 's closers': 555, 'item unusable': 20, 's spans': 83, 'proof hit': 9, 's proofs': 126, 's drop': 26, 'span full no': 21, 'header unusable': 1, 'undone': 12}
+OAI/NumberTheory/Beal/Profile/Saturation.lean part 0 of 1 finished
