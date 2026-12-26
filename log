@@ -6,3 +6,4 @@ OAI/M176.lean theorems 35 read 31 failed [] 134 s
 OAI/M147.lean theorems 80 read 55 failed [] 250 s
 OAI/NumberTheory/Beal/ScaledModel/ProfileClosure.lean theorems 22 read 15 failed [] 33 s
 OAI/M203.lean theorems 36 read 26 failed [] 91 s
+OAI/NumberTheory/Beal/Degree/ExposedDeterminant.lean theorems 5 read 1 failed [] 56 s
