@@ -94,3 +94,6 @@ OAI/NumberTheory/Beal/PowerPrice/Zoom.lean memory 4.1 free 10.9 hung 0 at 985s
 OAI/NumberTheory/Beal/PowerPrice/Zoom.lean memory 4.1 free 10.9 hung 0 at 1105s
 OAI/NumberTheory/Beal/PowerPrice/Zoom.lean memory 4.2 free 10.8 hung 0 at 1225s
 OAI/NumberTheory/Beal/PowerPrice/Zoom.lean memory 4.1 free 10.9 hung 0 at 1345s
+OAI/NumberTheory/Beal/PowerPrice/Zoom.lean searched 19 of 19 commands: 2236 -> 2219 (17) in 1413s gain {'proof': 6, 'header': 7, 'header proof': 1, 'span': 3} undone {'close grind': 2, 'close simp_all': 1, 'span': 7, 'proof': 2}
+    {'local': 19873, 'local ms': 3257646, 'search': 160, 'search ms': 544701, 's closers': 1197, 'span ok': 125, 'span': 16837, 's spans': 386, 'tclose': 1639, 'tclose ms': 421770, 'proof hit': 9, 's proofs': 176, 's drop': 44, 'full': 5362, 'full ms': 963663, 'span full no': 72, 's header': 190, 'item unusable': 8, 'undone': 12}
+OAI/NumberTheory/Beal/PowerPrice/Zoom.lean part 0 of 1 finished
