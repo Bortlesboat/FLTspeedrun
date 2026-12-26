@@ -3,3 +3,4 @@ pkill: killing pid 1171 failed: Operation not permitted
 OAI/NumberTheory/Beal/Jets/WittScale.lean loaded 41s
 OAI/NumberTheory/Beal/Jets/WittScale.lean commands 77 places 106 worked 42 in 103s {'occ': 108, 'occ failed': 0, 'sites': 106, 'done': 42}
 OAI/NumberTheory/Beal/JetBounds/Aligned.lean loaded 36s
+OAI/NumberTheory/Beal/JetBounds/Aligned.lean commands 46 places 82 worked 37 in 110s {'occ': 79, 'occ failed': 0, 'sites': 82, 'done': 37}
