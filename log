@@ -1,6 +1,13 @@
 pkill: killing pid 1069 failed: Operation not permitted
 pkill: killing pid 1499 failed: Operation not permitted
-lean says: /mnt/w/cmd/Golf.lean:485:6: error: mutable variable `cl` cannot be shadowed
+lean says: /mnt/w/cmd/Golf.lean:498:11: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+lean says:   HAdd Json Nat Json
+lean says: 
+lean says: Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+lean says: /mnt/w/cmd/Golf.lean:506:38: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+lean says:   HAdd Json Nat Json
+lean says: 
+lean says: Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
 773 sections
 217 end section
 64 two declarations, others include
