@@ -72,3 +72,4 @@ OAI/NumberTheory/Transcendence/Tensor/WireGeometry/Crossing.lean merge 0 tokens 
 OAI/NumberTheory/Transcendence/Tensor/WireGeometry/Crossing.lean GD OK saved 51 of 4700 in 1533s
 FLT.lean: loaded in 34s, 3 commands, errors 0
 FLT.lean memory 2.4 free 12.7 hung 0 at 38s
+FLT.lean memory 2.9 free 11.5 hung 0 at 158s
