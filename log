@@ -25,3 +25,4 @@ HIT 6 -> 4 29ms Tensor.bits_eq :: simp [bits] <= rw [bits, Nat.card_eq_fintype_c
 OAI/M86.lean memory 2.3 free 12.8 hung 0 at 529s
 OAI/M86.lean memory 2.3 free 12.8 hung 0 at 649s
 OAI/M86.lean memory 2.3 free 12.8 hung 0 at 769s
+HIT 6 -> 2 414ms Layout.scoreSector.sample.congr_simp :: simp ;   linarith <= simp [c,mul_assoc]
