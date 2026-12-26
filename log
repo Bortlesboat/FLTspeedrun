@@ -50,3 +50,5 @@ OAI/M147.lean memory 2.8 free 11.8 hung 0 at 2467s
 OAI/M147.lean searched 167 of 167 commands: 15800 -> 15603 (197) in 2583s gain {'pattern let': 77, 'join': 7, 'by exact': 2, 'fold plain': 15, 'bullet': 6, 'fold typed': 15, 'pattern obtain': 64, 'this': 4, 'unused have': 5} undone {}
     {'local': 416, 'local ms': 344091, 'block unusable': 9, 'full': 328, 'full ms': 6058390, 'try join': 56, 'try have small': 6, 'try fold plain': 34, 'try pattern let': 198, 'try fold typed': 163, 'hit pattern let': 22, 'try unused have': 66, 'try bullet': 12, 'hit bullet': 6, 'try this': 6, 'try by exact': 1, 'hit by exact': 1, 'hit fold plain': 7, 'hit join': 4, 'no paths': 8, 'try pattern obtain': 102, 'try pattern rintro': 5, 'hit fold typed': 4, 'hit pattern obtain': 12, 'hit this': 4, 'hit unused have': 1}
 OAI/M147.lean memory 0.0 free 99.0 hung 0 at 5170s
+OAI/M147.lean merge 0 tokens 16775 -> 16578 (197) errors 0 changed 0 bad 0 other 0 69s
+OAI/M147.lean GD OK saved 197 of 16775 in 2653s
