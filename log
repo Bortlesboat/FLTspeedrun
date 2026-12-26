@@ -70,3 +70,4 @@ FLT.lean memory 6.1 free 8.7 hung 0 at 2435s
 FLT.lean memory 5.9 free 8.9 hung 0 at 2555s
 FLT.lean searched 2 of 2 commands: 2384 -> 2315 (69) in 2583s gain {'close grind': 14, 'close norm_cast': 5, 'span': 30, 'drop step': 7, 'close linarith': 6, 'proof': 7} undone {'span': 10}
     {'full': 701, 'full ms': 1106726, 'span ok': 243, 'span': 30764, 's header': 91, 'local': 50694, 'local ms': 2227327, 'search': 401, 'search ms': 524441, 's closers': 836, 's spans': 283, 's proofs': 189, 's drop': 74, 'tclose': 3839, 'tclose ms': 412954, 'span full no': 189, 'proof hit': 6, 'item unusable': 10, 'undone': 10}
+FLT.lean part 0 of 1 finished
