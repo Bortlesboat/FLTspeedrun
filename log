@@ -12,3 +12,7 @@ pkill: killing pid 1410 failed: Operation not permitted
     6 out: unsolved goals p s : ℕ R : Type u_1 S : Type u_2 inst✝⁴ : Fact (Nat.Prime «p») inst✝³ : CommRing «R» inst✝² : CommRing «S» F : Type u_3 inst
     2 out: unsolved goals p : Nat.Primes b : «p».Budget f g : b.Strip r : ℝ ⊢ (f ⊓ g).val r ≤ ⊥.val r ↔ f.val r = 0 ∨ g.val r = 0
     9 out: simp_all made no progress
+    1 out: linarith failed to find a contradiction B : Type inst✝ : NFld «B» s : Spectral.Input «B» φ : μ → Gal(«B»/ℚ) S : Finset μ hpnt : PrimeEstimat
+OAI/M147.lean DEAD 0 of 2 out, saved 0 in 295s
+    9 out: simp_all made no progress
+    3 out: Unknown identifier `aux`
