@@ -1,21 +1,2 @@
 pkill: killing pid 857 failed: Operation not permitted
 pkill: killing pid 1277 failed: Operation not permitted
-               total        used        free      shared  buff/cache   available
-Mem:              15           0           7           0           7          14
-Swap:              2           0           2
-kept a copy 1 s
-files changed  56 files changed, 7200 insertions(+), 7917 deletions(-) tokens 549155 -> 543625 5530
-43s ⚠ [8933/8991] Built OAI.NumberTheory.Transcendence.Shared.SpectralBooks.Fermion (37s)
-44s ⚠ [8934/8991] Built OAI.NumberTheory.ExtendedRiemannHypothesis.Price.Arch (38s)
-44s ⚠ [8935/8991] Built OAI.NumberTheory.Beal.Mean.Refine (38s)
-46s ⚠ [8936/8991] Built OAI.NumberTheory.Transcendence.Tensor.WireGeometry.Comparison (40s)
-54s ⚠ [8937/8991] Built OAI.NumberTheory.Beal.Cone.PriceModel (9.8s)
-67s ⚠ [8938/8991] Built OAI.M83 (13s)
-74s ✔ [8939/8991] Built OAI.M74 (19s)
-74s ⚠ [8940/8991] Built OAI.NumberTheory.Beal.Gauss.Sign (20s)
-99s ⚠ [8941/8991] Built OAI.M86 (24s)
-111s ⚠ [8942/8991] Built OAI.NumberTheory.Beal.Sensor.Trajectory (12s)
-137s ⚠ [8943/8991] Built OAI.NumberTheory.Transcendence.Schanuel.TensorHeight.Signs (38s)
-140s ⚠ [8944/8991] Built OAI.M93 (41s)
-153s ⚠ [8945/8991] Built OAI.NumberTheory.Transcendence.Tensor.WireGeometry.Crossing (54s)
-158s ⚠ [8946/8991] Built OAI.NumberTheory.Beal.PowerPrice.Zoom (18s)
