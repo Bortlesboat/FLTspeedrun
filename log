@@ -23,3 +23,5 @@ OAI/M41.lean searched 124 of 124 commands: 13467 -> 13332 (135) in 664s gain {'p
     {'local': 786, 'local ms': 1346133, 'try pattern let': 222, 'hit pattern let': 15, 'try fold plain': 15, 'try unused have': 86, 'try fold typed': 203, 'no paths': 20, 'try this': 16, 'try join': 64, 'try by exact': 3, 'try have small': 17, 'try pattern obtain': 104, 'hit pattern obtain': 6, 'try pattern intro': 21, 'hit pattern intro': 1, 'full': 54, 'full ms': 102320, 'try bullet': 6, 'block unusable': 2, 'hit fold plain': 3, 'hit fold typed': 9, 'hit have small': 2, 'hit this': 2, 'try pattern rintro': 4, 'hit join': 2, 'hit unused have': 1, 'hit by exact': 1}
 OAI/M41.lean merge 0 tokens 13758 -> 13623 (135) errors 0 changed 0 bad 0 other 0 43s
 OAI/M41.lean GD OK saved 135 of 13758 in 707s
+OAI/M278.lean: loaded in 34s, 222 commands, errors 0
+OAI/M278.lean memory 2.4 free 12.9 hung 0 at 38s
