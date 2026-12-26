@@ -2394,3 +2394,55 @@ Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
 warning: OAI/M38.lean:901:18: try 'simp' instead of 'simpa'
 
 Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+⚠ [8976/8991] Built OAI.M248 (62s)
+warning: OAI/M248.lean:133:0: Definition `LT.lt.W_eq` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/M248.lean:144:0: Definition `PrimeEstimate.growth_psi` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/M248.lean:149:0: Definition `LT.lt.D_lap` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/M248.lean:157:0: Definition `LT.lt.D_diff` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/M248.lean:163:0: Definition `PrimeEstimate.term_re` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/M248.lean:276:4: try 'simp' instead of 'simpa'
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+warning: OAI/M248.lean:302:0: Definition `Real.Large.pos` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+info: OAI/M248.lean:605:2: Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+warning: OAI/M248.lean:745:0: Definition `Nat.Primes.wt_nonneg` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+info: OAI/M248.lean:842:4: Try this:
+  [apply] rwa [← t.exp_pos.mul_le_mul_iff_left₀, Real.primeEstimate_δ, ← exp_sub, ← exp_add,
+    show -d * √t - d * √t + t = t - c * √t by ring, ← t.exp_pos.abs_of_pos, ← abs_mul, Real.primeEstimateE, sub_mul,
+    one_mul, mul_assoc, ← exp_add, neg_add_cancel, exp_zero, mul_one]
+⚠ [8977/8991] Built OAI.M176 (25s)
+warning: OAI/M176.lean:105:0: Definition `Cone.Env.Mux.Schedule.Run.val_noiseCoeff` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/M176.lean:427:73: Variable name `k` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _k
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: OAI/M176.lean:521:27: This simp argument is unused:
+  auxLemma'
+
+Hint: Omit it from the simp argument list.
+  [apply] simp_all [Cone.Env.Mux.Schedule.Run.codes_zero]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
