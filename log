@@ -58,3 +58,9 @@ OAI/M178.lean memory 5.7 free 8.8 hung 0 at 2243s
 OAI/M178.lean memory 5.7 free 8.8 hung 0 at 2363s
 OAI/M178.lean memory 5.7 free 8.8 hung 0 at 2483s
 OAI/M178.lean memory 5.7 free 8.8 hung 0 at 2603s
+OAI/M178.lean memory 5.7 free 8.8 hung 0 at 2723s
+OAI/M178.lean searched 33 of 33 commands: 6341 -> 6314 (27) in 2728s gain {'proof': 10, 'span': 12, 'header': 5} undone {'close grind': 3, 'span': 14, 'proof': 7}
+    {'local': 54976, 'local ms': 4877906, 'search': 406, 'search ms': 951716, 's closers': 2263, 'span ok': 144, 'span': 47780, 's spans': 548, 'tclose': 6006, 'tclose ms': 1337008, 'proof hit': 50, 's proofs': 891, 's drop': 161, 'span full no': 71, 'full': 13724, 'full ms': 2819520, 's header': 400, 'item unusable': 31, 'undone': 24, 'time': 1}
+OAI/M178.lean part 0 of 2 finished
+OAI/NumberTheory/Beal/Profile/Saturation.lean: loaded in 16s, 23 commands, errors 0
+OAI/NumberTheory/Beal/Profile/Saturation.lean memory 2.2 free 12.6 hung 0 at 20s
