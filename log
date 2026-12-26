@@ -35,3 +35,5 @@ OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Envelope/Close.lean 60/60 comma
 OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Envelope/Close.lean searched 60 of 60 commands: 8338 -> 8122 (216) in 2997s gain {'close grind': 20, 'span': 111, 'proof': 43, 'hint grind': 8, 'close ac_rfl': 3, 'close simp_all': 5, 'close simpa': 3, 'drop step': 3, 'header': 12, 'header proof': 7, 'this': 1} undone {'span': 11, 'close grind': 1, 'proof': 1, 'hint simp': 1, 'drop step': 1, 'close fun_prop': 1}
     {'local': 117425, 'local ms': 9017989, 'search': 1036, 'search ms': 2806163, 's closers': 5966, 'span ok': 380, 'span': 84282, 's spans': 1023, 'tclose': 12386, 'tclose ms': 2103496, 's proofs': 1208, 's drop': 183, 'proof hit': 30, 'span full no': 251, 'full': 18571, 'full ms': 1340322, 's header': 347, 'item unusable': 9, 'undone': 16, 'header unusable': 4}
 OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Envelope/Close.lean part 0 of 2 finished
+OAI/M226.lean: loaded in 51s, 277 commands, errors 0
+OAI/M226.lean memory 2.5 free 12.6 hung 0 at 55s
