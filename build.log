@@ -2025,3 +2025,7 @@ Note: This linter can be disabled with `set_option linter.defProp false`
 warning: OAI/NumberTheory/Beal/SectorTap/Tile.lean:128:53: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
 
 Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+⚠ [8967/8991] Built OAI.NumberTheory.Beal.SectorTap.Sweep (28s)
+warning: OAI/NumberTheory/Beal/SectorTap/Sweep.lean:285:0: Definition `Cone.Env.Win.glob_typed` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
