@@ -1,8 +1,4 @@
-export PATH=$HOME/.elan/bin:$PATH
+pkill -9 -x lean 2>/dev/null; pkill -9 -f "python3 -u" 2>/dev/null; export PATH=$HOME/.elan/bin:$PATH
 export LEAN_PATH=$(python3 -c "import golf; print(golf.lean_path())"):$PWD/play
-cat > /tmp/t.lean <<'E2'
-theorem foo (a b : Nat) (h : a = b) : b = a := by
-  trace_state; exact h.symm
-E2
-lean /tmp/t.lean | cat -A | head; head -12 play/gl.py
-# 1798303518 m
+cd play; for f in $(cat files.txt); do (time timeout 1500 lean --json -DmaxHeartbeats=1600000 $f) 2>&1 | python3 gj.py > $OUT/goals_$f.txt & done; wait; wc $OUT/goals_*
+# 1798303543 m
