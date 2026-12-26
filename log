@@ -47,3 +47,4 @@ OAI/NumberTheory/Beal/SpectralBound/Inequality.lean: loaded in 47s, 49 commands,
 OAI/NumberTheory/Beal/SpectralBound/Inequality.lean memory 2.3 free 12.9 hung 0 at 51s
 OAI/NumberTheory/Beal/SpectralBound/Inequality.lean 10/27 commands 1439 -> 1425 (14) 110s {'fold plain': 6, 'bullet': 1, 'pattern let': 6, 'this': 1}
 OAI/NumberTheory/Beal/SpectralBound/Inequality.lean 20/27 commands 1592 -> 1578 (14) 110s {'fold plain': 6, 'bullet': 1, 'pattern let': 6, 'this': 1}
+OAI/NumberTheory/Beal/SpectralBound/Inequality.lean memory 2.6 free 12.4 hung 0 at 171s
