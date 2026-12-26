@@ -2170,3 +2170,29 @@ Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
 warning: OAI/M38.lean:901:18: try 'simp' instead of 'simpa'
 
 Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+⚠ [8988/8991] Built OAI.NumberTheory.Beal.Degree.ExposedDeterminant (16s)
+warning: OAI/NumberTheory/Beal/Degree/ExposedDeterminant.lean:29:0: Definition `Nat.Primes.Trial.pos` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/NumberTheory/Beal/Degree/ExposedDeterminant.lean:191:31: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+⚠ [8990/8991] Built OAI.M31 (47s)
+warning: OAI/M31.lean:220:0: Definition `LE.le.hostTestBit_hi` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+warning: OAI/M31.lean:338:59: Variable name `x` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _x
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: OAI/M31.lean:338:61: Variable name `t` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _t
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: OAI/M31.lean:587:6: `if_pos` has been deprecated: Use `ite_eq_left` instead
+Some required targets logged failures:
+- OAI.NumberTheory.Beal.Profile.Saturation
+- OAI.M246
+error: build failed
