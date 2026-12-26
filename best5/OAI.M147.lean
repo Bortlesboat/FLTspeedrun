@@ -1488,7 +1488,8 @@ theorem _root_.Spectral.Input.Scene.Settled.bound {g ε m «C» «W»} (h : z.Se
   intro hn hl shallow_bound
   rw [(by
     unfold Spectral.Input.State.margin Spectral.Input.State.capAt Spectral.Input.State.budget
-    grind : _ * l = Spectral.Input.State.capAt S₁ l + l / S₁.top * C F
+    have := hn.antisymm
+    grind : Spectral.Input.State.margin .. * l = Spectral.Input.State.capAt S₁ l + l / S₁.top * C F
         g.r 40000 S₁.budget)]
   have := h.record.recession v «T» ht l hn hl
   have ht := z.low_pos.trans_le h.ready.low_le
@@ -1498,7 +1499,7 @@ theorem _root_.Spectral.Input.Scene.Settled.bound {g ε m «C» «W»} (h : z.Se
   have auxLemma' v (hv : v ∉ z.small) :
     S₁.rebate v.resPrime - S₁.margin g * s₁.band.echoDepth v.resPrime ≤ localVal' - S₁.cost ..
   simpa using!
-   rec v _ eK S₁.taps_taps (change := 0) (by simp<;>rfl) h.good.pureBare (Band.echoDepth_pos
+  rec v _ eK S₁.taps_taps (change := 0) (by simp<;>rfl) h.good.pureBare (Band.echoDepth_pos
       ..).le G
       Trans.trans Res Echo.depth_le h.ready.far_le G h.record.far v hv
   have auxLemma v : v ∈ z.small → v.place.weight * s₁.spectralBoundCharge v - u M 3 v.place.weight *
@@ -1514,11 +1515,12 @@ theorem _root_.Spectral.Input.Scene.Settled.bound {g ε m «C» «W»} (h : z.Se
       v.place.weight * (h.good.sharp + h.record.archive v + h.record.exchange v hv + (by
       apply le_trans _ <| rec v _ eK S₁.taps_taps (by
         rw [← add_assoc]
-        exact h.good.mixed v hv : _ ≤ _ + B F z.change v ε) G h.good.mixedBare v
+        exact h.good.mixed v hv : S₁.cost .. ≤ S₁.cost .. + B F z.change v ε) G h.good.mixedBare v
             hv
           z.low_pos.le h.ready.low_le <| h.record.near v hv
       linear_combination h.balanced.low v hv : 4 * z.loss v - z.change v - 2*ε ≤
         localVal' - S₁.cost F «W» v W S₁.mixTest z.U z.t v))
+  let receipt «P» hd hb := h.balanced.solvency
   have := Finset.sum_le_sum auxLemma
   rw [Finset.sum_sub_distrib, (by
     have hs v hv  : K s₁.summand v
@@ -1533,15 +1535,15 @@ theorem _root_.Spectral.Input.Scene.Settled.bound {g ε m «C» «W»} (h : z.Se
         (Weighted.total_wsum' p z.small.finite_toSet.eventually_cofinite_notMem.mono by omega).mul
             _ K sub this.mul _ : Real.Total ..).eq_sum z.small μ v hv by
            simp [Spectral.Input.spectralBoundCharge, hs v hv,
-            z.covers.disc v hv]).symm : ∑ v ∈ z.small, _
+            z.covers.disc v hv]).symm : ∑ v ∈ z.small, v.place.weight *
+                Spectral.Input.spectralBoundCharge ..
                 = Spectral.Input.targetL s₁), ← Finset.sum_mul] at this
   unfold Spectral.Input.Scene.penalty
   have h₁ := this.add_le_add (by
-    apply h.balanced.solvency.choose_spec.2.trans
+    apply hb.trans
     rw [← Weighted.sum_overPrimes K₂]
     refine Finset.sum_le_sum μ v hv mul_le_mul_of_nonneg_left G auxLemma' v J v.place.weight_pos.le
-    exact Disjoint.notMem_of_mem_right_finset h.balanced.solvency.choose_spec.1 hv) R
-        h.record.neutral _ h.balanced.solvency.choose_spec.1
+    exact (Finset.disjoint_left.mp hd · hv)) R h.record.neutral _ hd
   have := h.good.pure
   unfold Spectral.Input.State.b at this
   unfold Spectral.Input.targetR Spectral.Input.State.backlog at *
@@ -1551,9 +1553,10 @@ theorem _root_.PrimeEstimate.Result.spectralBoundBound [IsGalois ℚ K₂] (hp :
     {«C»} : s₁.spectralBoundSource «C» → s₁.Calibrated «C» → s₁.Bound := by
   rintro ⟨z,hz⟩ hcold
   suffices s₁.targetL ≤ s₁.targetR by
-    rwa [Spectral.Input.targetL, Spectral.Input.targetR, add_le_add_iff_right, mul_le_mul_iff_right₀
+    rw [Spectral.Input.targetL, Spectral.Input.targetR, add_le_add_iff_right, mul_le_mul_iff_right₀
         <|
         Nat.cast_pos.mpr Module.finrank_pos] at this
+    assumption
   apply ge_of_tendsto (f := ν r _ + z.penalty * OAI.NumberTheory.Beal.Rate.r r (-500)) <| by
     simpa [OAI.NumberTheory.Beal.Rate.r, Real.exp_neg] using tendsto_const_nhds.add <|
       (OAI.NumberTheory.Beal.Rate.tendsto_atTop (a := 500) By.decide).inv_tendsto_atTop.const_mul z.penalty
@@ -1583,10 +1586,11 @@ theorem _root_.PrimeEstimate.Result.spectralBoundBound [IsGalois ℚ K₂] (hp :
             Filter.eventually_forall_ge_atTop.mpr h,
           OAI.NumberTheory.Beal.Rate.small hc] with g hg hc' x y hx hxy
         have : g.r 24000 ≤ √ F g.r 48000 := Real.le_sqrt_of_sq_le By.rates
-        apply (hg x hx y hxy _ (names _ a b Echo.mem_primes.mpr By.grind) W h mk F
+        apply (hg x hx y hxy _ (names _ a b Echo.mem_primes.mpr mk a.le b) W h mk F
             Echo.mem_primes.mp h Echo.mem_primes.mp h).trans
-        exact (g.exp_le_r <| by rates [ hx.sqrt_le_sqrt]).trans <|
-            by rates : ∀ᶠ g : OAI.NumberTheory.Beal.Rate in Filter.atTop, Real.Clear F g.r 48000
+        exact (g.exp_le_r <| by
+          have := this.trans hx.sqrt_le_sqrt
+          linarith [(By.rates : g.r 2 ≤ c * √x)]).trans By.rates : ∀ᶠ g : OAI.NumberTheory.Beal.Rate in Filter.atTop, Real.Clear F g.r 48000
                 tail g.r 1000000), OAI.NumberTheory.Beal.Rate.small s₁.band.pos,
         OAI.NumberTheory.Beal.Rate.big_r s₁.band.hi.log, OAI.NumberTheory.Beal.Rate.big_r (-s₁.band.lo.log),
         OAI.NumberTheory.Beal.Rate.big_r s₁.band.len, OAI.NumberTheory.Beal.Rate.big_r s₁.band.width] with g ⟨q, A, _, _, «S», m, hm, hM, hgood⟩ hε hU
@@ -1596,12 +1600,13 @@ theorem _root_.PrimeEstimate.Result.spectralBoundBound [IsGalois ℚ K₂] (hp :
             hlo hhi hlog hlen hw
   have hr := hgood.toRegular
   have : z.Ready «S» m F g.r 500000
-  · refine ⟨J, hm, hM, J T hr.d_bounds, E x, E x, hr.len, J, J⟩
-    exact Spectral.Input.State.Regular.q_pos hr
-    all_goals try rates [hr.d_bounds x,hr.top]
-    all_goals rates [hr.top]
-  refine Spectral.Input.Scene.Settled.bound L this (hz «S» m _ this).choose_spec hgood ? _
-  change _ ≤ ε at hε
+  · have := hr.top
+    refine ⟨hr.q_pos, hm, hM, J T hr.d_bounds, E x, E x, hr.len, J, J⟩
+    all_goals try have := hr.d_bounds x
+    all_goals exact By.rates
+  let mk «W» hrecord := hz «S» m _ this
+  refine Spectral.Input.Scene.Settled.bound L this hrecord hgood ?_
+  change g.r ν ≤ ε at hε
   have : F ε := By.rates
   have hold := hold «S» hr this
   have : «S».margin g ∈ Set.Icc 0 p g.r -150000
@@ -1610,39 +1615,44 @@ theorem _root_.PrimeEstimate.Result.spectralBoundBound [IsGalois ℚ K₂] (hp :
   have := S.h_nonneg
   have := hr.h_le
   use By.positivity, By.rates
-  refine ⟨ by rates, J, μ v hv by rates [ hr.top, hchange v hv], _, hdis, J⟩
-  rw [Spectral.Input.State.marks, map_add, mul_add, add_div]
-  let := ABC.logRootDiscriminant K₂ / 2 + s₁.band.spectralTheta + ε
-  refine hold.add_le_add (d := (tail) * M M 2 V S.P.angle.leaf s₁.band width B
-      S.width this) J |>.trans J
-  rw [hr.denom_pos.div_le_iff₀', Spectral.Input.State.width, ← Finset.univ_nonempty.expect_const
-    (s := T Finset.univ F Finset A) this, ← Finset.expect_add_distrib, Finset.mul_expect,
-    Finset.mul_expect, ← S.sum_eq_denom, S.newMarks_eq_sum]
-  simp [Finset.mul_sum]
-  apply Finset.sum_le_sum
-  intro x _
-  rw [mul_left_comm , ← IsGalois.card_aut_eq_finrank,
-    Nat.card_eq_fintype_card, ← nsmul_eq_mul, ← Finset.card_univ, ← Finset.sum_const]
-  refine Finset.sum_le_sum Local τ V P hr.fee_marker G s₁.band.len_scale _ S.κ_pos trans J
-  rw [hr.width_flat , Spectral.Input.State.band, show S.P.angle.leaf _ = V
-      S.P.angle.leaf
-      s₁.band scale _ S.κ_pos by ext <;> simp <;> ring, Band.width_scale,
-      S.κ_pos.ne'.mul_div_cancel₀
-      ]
-  linear_combination (by
+  refine ⟨hold.trans By.rates, J, μ v hv by
+    have := z.low_pos
+    have := abs_le'.mp <| hchange v hv
+    rw [hr.top]
+    linarith [(By.rates : S.margin g * z.low + z.low / g.r 200000 * (-z.change v - ε) ≤ ε)], _, hdis, J⟩
+  · rw [Spectral.Input.State.marks, map_add, mul_add, add_div]
+    let := ABC.logRootDiscriminant K₂ / 2 + s₁.band.spectralTheta + ε
+    refine hold.add_le_add (d := (tail) * M M 2 V S.P.angle.leaf s₁.band width B
+        S.width this) J |>.trans J
+    ·
+      rw [hr.denom_pos.div_le_iff₀', Spectral.Input.State.width, ← Finset.univ_nonempty.expect_const
+        (s := T Finset.univ F Finset A) this, ← Finset.expect_add_distrib, Finset.mul_expect,
+        Finset.mul_expect, ← S.sum_eq_denom, S.newMarks_eq_sum]
+      simp [Finset.mul_sum]
+      apply Finset.sum_le_sum
+      intro x _
+      rw [mul_left_comm _, ← IsGalois.card_aut_eq_finrank,
+        Nat.card_eq_fintype_card, ← nsmul_eq_mul, ← Finset.card_univ, ← Finset.sum_const]
+      refine Finset.sum_le_sum Local τ V P hr.fee_marker G s₁.band.len_scale _ S.κ_pos trans J
+      rw [hr.width_flat .., Spectral.Input.State.band, show S.P.angle.leaf P s₁.band.scale = V
+          S.P.angle.leaf
+          s₁.band scale _ S.κ_pos by ext <;> simp <;> ring, Band.width_scale,
+          S.κ_pos.ne'.mul_div_cancel₀
+          _]
+    linear_combination (by
       let mk _ h := S.P.angle.leaf_width_sub s₁.band
       have := hr.eta
       have := h.trans (By.rates : _ ≤ g.r L 900000000)
       have := hr.avg_width_le
       exact By.rates : g.r L
-      10000000 + Module.finrank ℚ K₂ * 2 * C V S.P.angle.leaf s₁.band width ν s₁.band.width * B
-          S.width this ≤ ε)
+        10000000 + Module.finrank ℚ K₂ * 2 * C V S.P.angle.leaf s₁.band width ν s₁.band.width * B
+            S.width this ≤ ε)
   have := sub_le_iff_le_add'.mp p le_of_abs_le hc _ F g.r 71000 le_rfl By.rates
   rw [Finset.sum_sub_distrib,  Spectral.Input.State.backlog, SpectralBound.rangeOf]
   let m := (C s₁.band.len tail g.r 1000000 * ν s₁.band.width)
   refine le_trans J <| sub_le_sub_right (a := 2*M S.h m) J _
   swap
-  classical
+  · classical
     simp only [Spectral.Input.State.rebate, ← Finset.mul_sum]
     apply mul_le_mul_of_nonneg_left _ zero_lt_two.le
     rw [Spectral.Input.State.h, Finset.expect_mul, ← Finset.expect_sum_comm]
@@ -1663,6 +1673,7 @@ theorem _root_.PrimeEstimate.Result.spectralBoundBound [IsGalois ℚ K₂] (hp :
     rw [hh, sub_eq_add_neg]
     apply X add_le_add F hb.add_le_add hlog hlen trans
     exact By.rates
+  unfold m
   simp only [Band.echoDepth, ← Finset.mul_sum]
   linear_combination (by
     have := hr.h_le

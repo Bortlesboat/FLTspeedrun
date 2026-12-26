@@ -1,5 +1,6 @@
 import OAI.M40
 set_option exponentiation.threshold 6000
+set_option maxHeartbeats 400000
 noncomputable section
 variable (site : ℕ)
 section
@@ -933,7 +934,7 @@ theorem _root_.OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.easy_decode 
       («w» := «w») («k» := 0)
   refine Codec.easy_prod_iff.mpr mk this.fst Codec.easy_pi_iff.mpr J
   rintro (_|d) «k»
-  exact this.snd.apply ⟨0, a₁.L_pos⟩ _ |>.congr k
+  exact this.snd.apply ⟨0, a₁.B_pos _⟩ _ |>.congr k
       OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.Host.pair_index ..
   exact this.snd.apply .. |>.congr T
       OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.Host.pair_rev_index

@@ -223,7 +223,7 @@ def _root_.Spectral.Input.State.Z i := S.primed j x <| .inr i
 def _root_.Spectral.Input.State.resp (a : s.m.Act «K») j x := a.mat *ᵥ S.primed j x
 def _root_.Spectral.Input.State.ask (f : S.P.Assign → 𝓞 «K») h (m := 0) :=
   Real.testTap L S.P.angle.cut f eK S.P.typed m h
-theorem _root_.Spectral.Input.State.scale_ask b :
+@[simp] theorem _root_.Spectral.Input.State.scale_ask b :
     (S.ask x h m).scale b = S.ask x M b h m := rfl
 theorem _root_.Spectral.Input.State.packet_taps_eq : S.P.taps (S.B ⊗ₖ a.mat) h m = S j S i S.ask
     (S.resp a j · i) F h fee j.1 i m := by

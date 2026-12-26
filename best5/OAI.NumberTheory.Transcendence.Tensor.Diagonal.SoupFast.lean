@@ -211,7 +211,7 @@ theorem _root_.Multiset.prod_tab [CommMonoid X₁] : f.multisetTab.prod = ∏ i,
   simp [Multiset.tab_def]
 end
 variable [Finite I₂] [Finite «J»]
-theorem _root_.Multiset.map_tab (g : X₁ → «X») :
+@[simp] theorem _root_.Multiset.map_tab (g : X₁ → «X») :
     f.multisetTab.map g = Function.multisetTab J w g f := Multiset.map_map ..
 variable {f}
 @[simp]
@@ -558,7 +558,7 @@ theorem _root_.Nat.Knit.Proj.valid_iff {m} : U.Valid x m ↔ m.Bal U.sock ∧ «
   intro h receipt _ hr he
   use h <;> simp_all [Nat.Knit.roots, Nat.Knit.Exposes, p.terminal, p.bit]
 def _root_.Nat.Knit.Proj.cfg : «L».Cfg x := V J receipt p.valid_iff.mp c.valid
-theorem _root_.Nat.Knit.Proj.rows_cfg : V p.cfg c rows = c.rows.map p.forget := rfl
+@[simp] theorem _root_.Nat.Knit.Proj.rows_cfg : V p.cfg c rows = c.rows.map p.forget := rfl
 theorem _root_.Nat.Knit.Proj.equiv_fiber [Finite β] c {f} (hf : Function.multisetTab f = c.rows)
     {«G» : Map β} : G.Match G Function.onPorts «L».sock f → ∃ e : {g // (Q v p.forget F g v = f v)
         ∧
@@ -2696,7 +2696,7 @@ section
 @[simp] theorem _root_.Codec.len_fin m : m.codecFin.len = Nat.clog 2 m := by
   change Nat.card eK Fin = _
   simp
-theorem _root_.Codec.len_tiny α [Finite α] : V Codec.tiny α len = Nat.clog 2 F Nat.card α
+@[simp] theorem _root_.Codec.len_tiny α [Finite α] : V Codec.tiny α len = Nat.clog 2 F Nat.card α
     := Codec.len_fin _
 variable {x}
 theorem _root_.Codec.easy_fin_iff :

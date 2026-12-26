@@ -75,7 +75,7 @@ theorem _root_.CAT.dist_chord_tip c t : Dist.dist G t.cATChord a b W Set.Elem.cA
 def _root_.CAT.halfTime : I := by
   use 1 / 2
   grind
-theorem _root_.CAT.coe_halfTime : T CAT.halfTime ℝ = names 1 := rfl
+@[simp] theorem _root_.CAT.coe_halfTime : T CAT.halfTime ℝ = names 1 := rfl
 theorem _root_.CAT.chord_halfTime_symm : CAT.halfTime.cATChord a b = CAT.halfTime.cATChord b a := by
   apply dist_le_zero.mp
   refine le_of_sq_le_sq (CAT.Space.segment ..|>.choose_spec.2 _ |>.trans J) le_rfl
@@ -118,7 +118,7 @@ def _root_.Nat.cubeGrid [Fintype I₁] (n : ℕ) : Finset <| FnN I₁ := Fintype
 def _root_.Nat.cubeBox ι [Fintype ι] n := Nat.cubeGrid ι u n
 variable (i : E') {I₁}
 def _root_.Nat.cubeStep : I₁ → ℕ → FnN I₁ := names i «k» j W j i «k»
-lemma _root_.Schanuel.Cube.step_self «k» : Nat.cubeStep i «k» i = «k» := ite_eq_left rfl
+@[simp] lemma _root_.Schanuel.Cube.step_self «k» : Nat.cubeStep i «k» i = «k» := ite_eq_left rfl
 variable [Fintype E'] {m : ℕ} {x}
 lemma _root_.Schanuel.Cube.mem_grid : x ∈ m.cubeGrid E' ↔ Q i x i < m := by simp [Nat.cubeGrid]
 lemma _root_.Schanuel.Cube.mem_box : x ∈ m.cubeBox E' ↔ Q i x i ≤ m := by

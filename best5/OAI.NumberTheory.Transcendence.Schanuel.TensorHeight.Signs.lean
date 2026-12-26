@@ -942,7 +942,7 @@ theorem _root_.Finset.finite_preimage : {v : FinPlace «K» | v.resPrime ∈ s}.
 variable («K»)
 def _root_.Finset.overPrimes : Finset <| FinPlace «K» := s.finite_preimage.toFinset
 variable {«K»}
-theorem _root_.Weighted.mem_overPrimes {v} :
+@[simp] theorem _root_.Weighted.mem_overPrimes {v} :
     v ∈ Finset.overPrimes «K» b ↔ v.resPrime ∈ b := Set.Finite.mem_toFinset _
 variable («K»)
 theorem _root_.Weighted.sum_overPrimes (f : FnR Nat.Primes) :

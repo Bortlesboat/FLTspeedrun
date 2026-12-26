@@ -603,7 +603,7 @@ variable [CommSemiring «R»] [CommSemiring I]
 section
 variable {d} (m : Nat.WeakComposition n d)
 def _root_.Nat.WeakComposition.homogIdx := Finsupp.equivFunOnFinite.symm m.val
-theorem _root_.Degree.Homog.idx_apply j : m.homogIdx j = m.val j := rfl
+@[simp] theorem _root_.Degree.Homog.idx_apply j : m.homogIdx j = m.val j := rfl
 variable (A «B» : Matrix n.Fin n.Fin «R») («φ» : «R» →+* I) (d)
 def _root_.Nat.WeakComposition.homogMon (x : n.Fin → «R») (m : n.WeakComposition d)
     := ∏ j, x j ^ m.val j

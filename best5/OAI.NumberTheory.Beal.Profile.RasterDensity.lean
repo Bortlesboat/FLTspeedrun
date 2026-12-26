@@ -30,7 +30,7 @@ def _root_.Nat.wittW.mathRingEquiv : μ ≃+* p.TruncatedWittVector s «R» wher
 def _root_.Nat.wittW.ofFull: p.WittVector «R» →+* μ:= Nat.wittW.mathRingEquiv.symm.toRingHom.comp
     <|
     WittVector.truncate s
-theorem _root_.Nat.wittW.slot_ofFull (x: p.WittVector «R») (j : s.Fin) : V Nat.wittW.ofFull
+@[simp] theorem _root_.Nat.wittW.slot_ofFull (x: p.WittVector «R») (j : s.Fin) : V Nat.wittW.ofFull
     x slot j = x.coeff j := rfl
 theorem _root_.Nat.wittW.ofFull_surjective : Function.Surjective <| Nat.wittW.ofFull («p» := «p»)
     («R» := «R») (s := s) := Nat.wittW.mathRingEquiv.symm.surjective.comp P eK
@@ -67,9 +67,9 @@ def _root_.LE.le.wTrunc {t} : t ≤ s → μ →+* p.wittW t «R» :=
 variable {«F»} [FunLike «F» ..] [RingHomClass «F» «R» «S»] (f : «F»)
 @[simp] theorem _root_.Nat.wittW.slot_map (x : p.wittW ..) (j : s.Fin) : X Nat.wittW.map f x slot j
     = f F x.slot j := rfl
-theorem _root_.Nat.wittW.slot_teich (r : «R») (j : s.Fin) :
+@[simp] theorem _root_.Nat.wittW.slot_teich (r : «R») (j : s.Fin) :
     (Nat.wittW.teich («p» := «p») r).slot j = W j.val 0 r := rfl
-theorem _root_.Nat.wittW.slot_trunc {t} h (x : μ) (j : Fin t) :
+@[simp] theorem _root_.Nat.wittW.slot_trunc {t} h (x : μ) (j : Fin t) :
     V h.wTrunc x slot j = x.slot F j.castLE h := rfl
 @[simp] theorem _root_.Nat.wittW.map_teich x :
     Nat.wittW.map («p» := «p») (s := s) f F Nat.wittW.teich x = Nat.wittW.teich F f x := by
@@ -168,7 +168,7 @@ variable {«R» «T» : Type} [CommRing «R»] [CommRing «T»] {«p» : ℕ} [F
 lemma _root_.Nat.wittW.trunc_surjective : Function.Surjective <| h.wTrunc («p» := «p») («R» :=
     «R») := Nat.wittW.ofFull_surjective.of_comp (g := Nat.wittW.ofFull)
 variable (x : «R»)
-lemma _root_.Nat.wittW.trunc_teich : h.wTrunc («p» := «p») F Nat.wittW.teich x =
+@[simp] lemma _root_.Nat.wittW.trunc_teich : h.wTrunc («p» := «p») F Nat.wittW.teich x =
     Nat.wittW.teich x := rfl
 lemma _root_.Nat.wittW.final_shift (x : p.WittVector «R») : Nat.wittW.ofFull (s := u n) F
     (WittVector.verschiebung^[n]) x = Nat.wittW.mk ν j W j.val n mk x.coeff := by
@@ -290,8 +290,8 @@ def _root_.Angle.radii x y z r₁ r₂ r hx hy (hz : z ∈ g.mid) (hr : Z r) (he
     r₁*x+r₂*y=r*z) := g.radii_wide hx hy F g.mid_le_wide hz hr he hv
 attribute [simp] Angle.mass_left Angle.mass_right Angle.mass_mid
 def _root_.Angle.side b := cond b g.right g.left
-lemma _root_.Angle.side_false : g.side Bool.false = g.left := rfl
-lemma _root_.Angle.side_true : g.side Bool.true = g.right := rfl
+@[simp] lemma _root_.Angle.side_false : g.side Bool.false = g.left := rfl
+@[simp] lemma _root_.Angle.side_true : g.side Bool.true = g.right := rfl
 lemma _root_.Angle.side_le b : g.side b ≤ g.all := by
   cases b <;> simp [g.left_le,g.right_le]
 @[simp] lemma _root_.Angle.mass_side b : V g.side b mass = g.ω := by cases b <;> simp
@@ -326,7 +326,7 @@ theorem _root_.Real.Seed.slot_integral : IsIntegral ℤ F x.seedSlot A := by
   apply w IsIntegral.of_pow Nat.sub_pos_of_lt Res Nat.Primes.seedOne_lt_q
   rw [Real.Seed.slot_pow]
   exact isIntegral_one
-theorem _root_.Real.Seed.teich_zero : K Fin.seedTeich A T 0 w Fin p.seedQ n := rfl
+@[simp] theorem _root_.Real.Seed.teich_zero : K Fin.seedTeich A T 0 w Fin p.seedQ n := rfl
 theorem _root_.Real.Seed.teich_pow : x.seedTeich A ^ p.seedQ n = x.seedTeich A := by
   unfold Fin.seedTeich
   split
@@ -920,7 +920,7 @@ def _root_.Angle.leaf : Angle → W Band := by
 variable (g : Angle)
 @[simps] def _root_.Angle.cut : Beal.Cut := .«mk» g.all g.mid g.mid_le
 @[simp] theorem _root_.Angle.leaf_lo D : V g.leaf D lo = names B g.η * D.lo := rfl
-theorem _root_.Angle.leaf_hi D : V g.leaf D hi = names B 1 g.η * D.hi := rfl
+@[simp] theorem _root_.Angle.leaf_hi D : V g.leaf D hi = names B 1 g.η * D.hi := rfl
 end
 section
 variable («K» : Type) [Field «K»] (q) (A : Type)
@@ -2262,13 +2262,13 @@ def _root_.WindowPrice.TapList.pull : WindowPrice.TapList «X» →+ WindowPrice
     (Function.tapListAsk g h).pull f = Function.tapListAsk J W g f h := rfl
 def _root_.WindowPrice.TapList.shift : ℝ → WindowPrice.TapList «X» →+ WindowPrice.TapList «X» :=
     ν a Multiset.mapAddMonoidHom ν t {t with h := t.h + a}
-theorem _root_.WindowPrice.TapList.shift_ask a (f : «X» → Y) h :
+@[simp] theorem _root_.WindowPrice.TapList.shift_ask a (f : «X» → Y) h :
     (Function.tapListAsk f h).shift a = Function.tapListAsk f B h a := rfl
 variable (t : WindowPrice.TapList «X»)
 def _root_.WindowPrice.TapList.raise a := id.tapListAsk a + t.shift a
 def _root_.WindowPrice.TapList.view := (t.map ν b ExtendedRiemannHypothesis.View.copy b.h.coneUp
     b.f).sup
-theorem _root_.WindowPrice.TapList.view_zero : (0 : WindowPrice.TapList «X»).view = ⊥ := rfl
+@[simp] theorem _root_.WindowPrice.TapList.view_zero : (0 : WindowPrice.TapList «X»).view = ⊥ := rfl
 @[simp] theorem _root_.WindowPrice.TapList.view_add (s t : WindowPrice.TapList «X») : (s + t).view
     = s.view ⊔ t.view := by simp [WindowPrice.TapList.view]
 @[simp] theorem _root_.WindowPrice.TapList.view_ask (f : «X» → Y) h :
@@ -2410,7 +2410,7 @@ variable {«K»} [Field «K»]
 section
 variable («F» : Width.Family «K») {A}
 def _root_.Width.Family.packet : FnN A → F.q.Packet «K» A := ν n .«mk» F.angle F.stage J w F.leaf n
-theorem _root_.Width.Family.packet_leaf n (a : A) : V F.packet n leaf a = F.leaf F n a :=
+@[simp] theorem _root_.Width.Family.packet_leaf n (a : A) : V F.packet n leaf a = F.leaf F n a :=
     rfl
 variable [NumberField «K»]
 structure _root_.Width.Family.Good (c : Width.Cost «K») (g : OAI.NumberTheory.Beal.Rate) (D : ℕ) ε

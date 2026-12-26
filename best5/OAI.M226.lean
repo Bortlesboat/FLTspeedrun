@@ -295,7 +295,7 @@ lemma _root_.TensorPrice.word_one : 1 ∈ A.Words 0 := A.generators.closure.one_
 lemma _root_.LE.le.words_mono : A ⊆ «B» → A.Words n₁ ⊆ «B».Words n₁ := names h _ hx hx.closure_mono
     w
     Set.image_mono h.inter_subset_inter_left _
-lemma _root_.Membership.mem.word_induction {«p» : ℕ → _ → Prop} : x ∈ A.Words n₁ →
+@[elab_as_elim] lemma _root_.Membership.mem.word_induction {«p» : ℕ → _ → Prop} : x ∈ A.Words n₁ →
     «p» 0 1 → (R m x OVal m → fee m x ∈ A → «p» m x) → (∀ m x n₁ y, «p» m x → «p» n₁ y → «p» B m n₁
         M
     x y) → «p» n₁ x := by
@@ -1132,7 +1132,7 @@ instance : Max E := ⟨μ m n receipt _ F m.finite.union n.finite m.live.mono Se
 instance : SemilatticeSup E := SetLike.coe_injective.semilatticeSup _ Iff.rfl Iff.rfl By.tauto
 def _root_.Not.menuSingle (x: S) : tail x → E := ν h G eK Set.finite_singleton
     h.liveSingleton
-lemma _root_.TensorPrice.Menu.mem_single hx : y ∈ Not.menuSingle x hx ↔ y = x := Iff.rfl
+@[simp] lemma _root_.TensorPrice.Menu.mem_single hx : y ∈ Not.menuSingle x hx ↔ y = x := Iff.rfl
 instance : One E := ⟨one_ne_zero.menuSingle⟩
 instance : Mul E := ⟨μ m n receipt _ F m.finite.mul n.finite m.live.mul n.live⟩
 lemma _root_.Set.Finite.finite_pow [Monoid S'] {s : Set S'} (hs : s.Finite) (n : ℕ) : s ^ n
@@ -1240,7 +1240,7 @@ lemma _root_.TensorPrice.Price.pay_mono : Monotone p.pay := J P h p.pay_tx h.asy
 lemma _root_.TensorPrice.Price.tropical : TensorPrice.Menu.R.IsPrice p.pay := .«mk» p.pay_tx
     p.pay_mul p.pay_sup
 @[simp] lemma _root_.TensorPrice.Price.pay_one : K p.pay 1 := p.tropical.one
-lemma _root_.TensorPrice.Price.pay_pow m (n : ℕ) : p.pay J G m n = n * p.pay m :=
+@[simp] lemma _root_.TensorPrice.Price.pay_pow m (n : ℕ) : p.pay J G m n = n * p.pay m :=
     p.tropical.pow ..
 @[simp]
 lemma _root_.TensorPrice.Price.pay_pull f (m : TensorPrice.Menu «K» S') : V p.pull f pay m = p.pay F

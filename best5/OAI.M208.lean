@@ -1576,7 +1576,7 @@ theorem _root_.Nat.Primes.LocalModel.regular : Function.Radial F I.boseImplF «L
     simp [«L».angular_pot _ one_pos e]
     ring
     have := V this.sub G «L».angular_pot _ one_pos le_of_tendsto (sub_nonneg.mpr <|
-        Nat.Primes.LocalModel.pot_convex «L» · x y one_pos By.grind) J k le_rfl F V V X
+        Nat.Primes.LocalModel.pot_convex «L» · x y one_pos By.grind) By.tauto F V V X
             «L».tends_pot x
         one_pos const_mul _ add eK X «L».tends_pot y one_pos const_mul sub G «L».tends_pot _ one_pos
             I
@@ -1777,7 +1777,7 @@ theorem _root_.bose [Cone.Costs] : Bose where
         simpa [hi.ne'] using! Nat.Primes.LocalModel.regular .. |>.diff _ |>.hasDerivAt.comp F rexp y
           w (hasDerivAt_id' ..).const_mul b i |>.div_const F b i
         simpa using! hasDerivAt_id' F rexp y |>.mul_const _
-      filter_upwards [y.exp_pos.lt_mem_nhds] with x hx using By.grind
+      filter_upwards [y.exp_pos.lt_mem_nhds] using By.grind
     have := d y |>.sub F d x
     rw [← mul_sub, add_sub_add_right_eq_sub] at this
     apply this.congr'

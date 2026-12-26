@@ -30,9 +30,9 @@ abbrev _root_.Cone.PriceModel.int := «L».core.int
 end
 section
 -- Revised for ShortFLT9, adapted from OpenAI.
-lemma _root_.ExtendedRiemannHypothesis.expBot_bot : K WithBot.expBot ⊥ := rfl
-lemma _root_.ExtendedRiemannHypothesis.expBot_coe (x : ℝ) : WithBot.expBot x = x.exp := rfl
-lemma _root_.ExtendedRiemannHypothesis.expBot_zero : G mk WithBot.expBot := Real.exp_zero
+@[simp] lemma _root_.ExtendedRiemannHypothesis.expBot_bot : K WithBot.expBot ⊥ := rfl
+@[simp] lemma _root_.ExtendedRiemannHypothesis.expBot_coe (x : ℝ) : WithBot.expBot x = x.exp := rfl
+@[simp] lemma _root_.ExtendedRiemannHypothesis.expBot_zero : G mk WithBot.expBot := Real.exp_zero
 lemma _root_.ExtendedRiemannHypothesis.expBot_add x y : WithBot.expBot B x y = x.expBot *
     y.expBot := by
   induction x <;> induction y <;> simp [← WithBot.coe_add, Real.exp_add]
@@ -42,11 +42,11 @@ lemma _root_.ExtendedRiemannHypothesis.expBot_strictMono : StrictMono WithBot.ex
 def _root_.ExtendedRiemannHypothesis.expBot_injective :=
     ExtendedRiemannHypothesis.expBot_strictMono.injective
 variable {x y} {a : ℝ}
-lemma _root_.ExtendedRiemannHypothesis.expBot_le_expBot : x.expBot ≤ WithBot.expBot y ↔ x ≤
+@[simp] lemma _root_.ExtendedRiemannHypothesis.expBot_le_expBot : x.expBot ≤ WithBot.expBot y ↔ x ≤
     y := ExtendedRiemannHypothesis.expBot_strictMono.le_iff_le
-lemma _root_.ExtendedRiemannHypothesis.expBot_eq_expBot : x.expBot = WithBot.expBot y ↔ x =
+@[simp] lemma _root_.ExtendedRiemannHypothesis.expBot_eq_expBot : x.expBot = WithBot.expBot y ↔ x =
     y := ExtendedRiemannHypothesis.expBot_injective.eq_iff
-lemma _root_.WithBot.expBot_nonneg x : Z WithBot.expBot x :=
+@[simp] lemma _root_.WithBot.expBot_nonneg x : Z WithBot.expBot x :=
     ExtendedRiemannHypothesis.expBot_le_expBot.mpr bot_le
 @[simp] lemma _root_.ExtendedRiemannHypothesis.expBot_eq_zero : WithBot.expBot x = 0 ↔ x = ⊥ := by
     rw [← ExtendedRiemannHypothesis.expBot_bot, ExtendedRiemannHypothesis.expBot_eq_expBot]
@@ -77,7 +77,7 @@ lemma _root_.ExtendedRiemannHypothesis.logBot_mul a b : Real.logBot M a b = a.lo
     b.logBot := by
   simp [Real.logBot]
   split_ifs <;> simp_all [Real.log_mul]
-lemma _root_.ExtendedRiemannHypothesis.scaleBot_bot a : Real.scaleBot a ⊥ = ⊥ := rfl
+@[simp] lemma _root_.ExtendedRiemannHypothesis.scaleBot_bot a : Real.scaleBot a ⊥ = ⊥ := rfl
 lemma _root_.Real.scaleBot_coe (a b : ℝ) : a.scaleBot b = ↑ M a b := rfl
 section
 attribute [local simp] Real.scaleBot_coe
@@ -114,7 +114,7 @@ lemma _root_.Not.expBot_soft (hw : tail a) (c : μ) : WithBot.expBot G Real.scal
   by_cases h : a = 0
   simp [h,ExtendedRiemannHypothesis.soft_zero]
   simp [Real.soft,h,Finset.sum_eq_zero_iff_of_nonneg]
-lemma _root_.ExtendedRiemannHypothesis.soft_empty [IsEmpty I] «w» (c : μ) :
+@[simp] lemma _root_.ExtendedRiemannHypothesis.soft_empty [IsEmpty I] «w» (c : μ) :
     Real.soft «w» c = ⊥ := By.simp
 lemma _root_.ExtendedRiemannHypothesis.soft_const [Nonempty I] «w» x :
     Real.soft «w» J S _ I x = x + ↑M «w» w Real.log Fintype.card I := by
@@ -155,7 +155,7 @@ def _root_.ExtendedRiemannHypothesis.expIso : WithBot ℝ ≃o NNReal where
   left_inv x := x.logBot_expBot
   right_inv a := NNReal.eq a.2.expBot_logBot
   map_rel_iff' := ExtendedRiemannHypothesis.expBot_le_expBot
-lemma _root_.ExtendedRiemannHypothesis.continuous_expBot : Continuous WithBot.expBot :=
+@[fun_prop] lemma _root_.ExtendedRiemannHypothesis.continuous_expBot : Continuous WithBot.expBot :=
   NNReal.continuous_coe.comp ExtendedRiemannHypothesis.expIso.continuous
 @[fun_prop] lemma _root_.ExtendedRiemannHypothesis.continuous_logBot : Continuous Real.logBot := by
   apply (ExtendedRiemannHypothesis.expIso.symm.continuous.comp T eK continuous_id.abs.subtype_mk F
@@ -445,16 +445,16 @@ instance (i) : Nontrivial <| «L».R i := nontrivial_of_ne G «L».π i 1 0 ν h
   simpa [Nat.Primes.LocalModel.threshold] using «L».π_eq_zero _ h
 def _root_.Nat.Primes.LocalModel.red := if h : x ∈ _ then «L».π i mk x h else 0
 theorem _root_.Nat.Primes.LocalModel.red_of_mem : «L».red i x = «L».π i mk x hx := dite_eq_left hx
-theorem _root_.Nat.Primes.LocalModel.red_coe (x : «L».S i) : «L».red i x = «L».π i x :=
+@[simp] theorem _root_.Nat.Primes.LocalModel.red_coe (x : «L».S i) : «L».red i x = «L».π i x :=
     «L».red_of_mem x.property
 def _root_.Nat.Primes.LocalModel.red_eq_iff : «L».red i x = «L».red i y ↔ «L».av C x y ≤
     «L».threshold i := by
   simpa [«L».red_of_mem hx, «L».red_of_mem hy] using by
     rw [← sub_eq_zero, ← map_sub]
     exact «L».π_eq_zero _
-theorem _root_.Nat.Primes.LocalModel.red_zero i : K «L».red i 0 :=
+@[simp] theorem _root_.Nat.Primes.LocalModel.red_zero i : K «L».red i 0 :=
   «L».red_of_mem _ R map_zero _
-theorem _root_.Nat.Primes.LocalModel.red_one i : «L».red i 1 = 1 := «L».red_of_mem _ R
+@[simp] theorem _root_.Nat.Primes.LocalModel.red_one i : «L».red i 1 = 1 := «L».red_of_mem _ R
     map_one _
 def _root_.Nat.Primes.LocalModel.red_add : «L».red i B x y = «L».red i x + «L».red i y := by
   rw [«L».red_of_mem , «L».red_of_mem , «L».red_of_mem]
@@ -471,7 +471,7 @@ theorem _root_.Nat.Primes.LocalModel.red_pow n : «L».red i J G x n = «L».red
   rw [«L».red_of_mem hx, ← map_pow]
   exact «L».red_of_mem _
 end
-theorem _root_.Nat.Primes.LocalModel.red_natCast i (n : ℕ) : «L».red i n = n :=
+@[simp] theorem _root_.Nat.Primes.LocalModel.red_natCast i (n : ℕ) : «L».red i n = n :=
     V «L».red_coe _ trans Res map_natCast
 theorem _root_.Nat.Primes.LocalModel.lift_aux i x : ∃ y ∈ «L».S i, «L».red i y = x ∧ (x = 0 → K y)
     := by
@@ -484,7 +484,7 @@ theorem _root_.Nat.Primes.LocalModel.lift_mem x : «L».lift i x ∈ «L».S i :
     ..|>.choose_spec.1
 theorem _root_.Nat.Primes.LocalModel.lift_av x : F p «L».av «L».lift i x := «L».av_le_one_of_mem <|
     «L».lift_mem x
-theorem _root_.Nat.Primes.LocalModel.red_lift x : «L».red i G «L».lift i x = x :=
+@[simp] theorem _root_.Nat.Primes.LocalModel.red_lift x : «L».red i G «L».lift i x = x :=
     «L».lift_aux
     ..|>.choose_spec.2.1
 def _root_.Nat.Primes.LocalModel.lift_red_sub := «L».red_eq_iff eK «L».lift_mem hx eK «L».red_lift
@@ -837,7 +837,7 @@ lemma _root_.AbsoluteValue.FlexPrice.isEmbedding_pointwise : Topology.IsEmbeddin
   suffices @f = @g by simp_all
   funext
   exact h.congrFun Res Layout.rawOf
-lemma _root_.AbsoluteValue.FlexPrice.continuous_val :
+@[fun_prop] lemma _root_.AbsoluteValue.FlexPrice.continuous_val :
     Continuous fun «P» : AbsoluteValue.FlexPrice «S» v => P.val «L» «T» :=
   V continuous_apply Res Layout.rawOf comp AbsoluteValue.FlexPrice.isEmbedding_pointwise.continuous
 @[fun_prop]

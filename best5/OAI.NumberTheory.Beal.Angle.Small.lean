@@ -14,22 +14,22 @@ theorem _root_.Angle.exists_angle {η} : OVal η → η ≤ Local 10 → ∃ g :
   have aux c : |c| ≤ η/8 → ∃ I : Cone.Sector, c-«R» < I.lo ∧ I.hi < c+«R» ∧ I.mass = η^2/100
   intro hc
   let f r := names C F Angle.sin B c r F Angle.sin C c r
-  let receipt r J L hr hr' hm := intermediate_value_Ioo hR0.le ((by
+  let receipt r J L hr hr' hm := intermediate_value_Ioo hR0.le (by
    unfold f Angle.sin
-   fun_prop (disch := intro; positivity) : Continuous f)).continuousOn ⟨by simp [f]; positivity, (by
+   fun_prop (disch := intro; positivity) : Continuous f).continuousOn ⟨by grind, (by
     let : Cone.Sector := receipt C c «R» B c «R» by linarith
     let receipt «u» J L hl hu hm := this.mass_mvt
     rw [show f «R» = this.mass from this.lt.le.slopeVol_Icc.symm,hm,lt_div_iff₀ By.positivity]
     have : «u»^2 ≤ η^2/36
     nlinarith [abs_le.mp hc]
-    have : Real.sqrt _^3 < 1+η := pow_le_pow_left₀ By.positivity (Real.sqrt_le_iff.mpr mk
+    have : _^3 < 1+η := pow_le_pow_left₀ By.positivity (Real.sqrt_le_iff.mpr mk
         By.positivity by nlinarith : Real.sqrt B 1 μ «u» ≤ 1 + η / 36) 3 K trans_lt by
         nlinarith
-    nlinarith : η^2/100 < f «R»)⟩
-  use receipt C c r B c r by linarith, sub_lt_sub_left hr' c
+    nlinarith : η^2/100 < _)⟩
+  use receipt C c r B c r by linarith, By.simpa
   constructor
   grind
-  exact (show C c r ≤ B c r by linarith).slopeVol_Icc R hm
+  exact (show _ ≤ _ by linarith).slopeVol_Icc R hm
   let L l l₁ l₂ lm := aux (-η/8) By.grind
   let L r r₁ r₂ rm := aux J C η 8 By.grind
   let L m m₁ m₂ mm := aux 0 By.grind
@@ -46,9 +46,9 @@ theorem _root_.Angle.exists_angle {η} : OVal η → η ≤ Local 10 → ∃ g :
           let := y-x
           have ht : OVal this
           linarith
-          apply ht.le_of_mul_le_mul_right J
+          apply ht.le_of_mul_le_mul_right
           rw [← ht.abs_of_pos, ← abs_mul, ht.abs_of_pos,
-            (by grind : C a b * this = t * C B x y ν z), abs_mul, hr.abs_of_nonneg, mul_assoc]
+            (by grind : _ * this = t * C B x y ν z), abs_mul, hr.abs_of_nonneg, mul_assoc]
           apply mul_le_mul_of_nonneg_left _ hr
           have := mul_le_mul_of_nonneg_left (by linarith : η/6 ≤ this) he.le
           grind

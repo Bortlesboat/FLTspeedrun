@@ -190,7 +190,7 @@ structure _root_.FinPlace.ScaledModel.TaperPack («L» : v.ScaledModel κ) (a : 
       t ≤ H → Z l → Z r → t ≤ C 1 a.η/2 * B l r ∧ «u» ≤ C 1 a.η/2 * Min.min l r ∨ T v.resPrime.val F
       𝓞 «K» ∣ c ∧ «u» ≤ C 1 a.η/2 * B l r → W.Has G (jet τ t «u»).focus a.all 0 μ i «w» N.modO <| c
       * (x i «w» * y i «w»)
-  joint {s} hne (t «u» : Gal(«K»/ℚ) → ℝ) {d} : (J Local τ s Z «u» τ ∧ «u» τ ≤ t τ ∧ t τ ≤ H) → Z d →
+  joint {s} hne (t «u» : _ → ℝ) {d} : (J Local τ s Z «u» τ ∧ «u» τ ≤ t τ ∧ t τ ≤ H) → Z d →
       (s.sup' hne ν τ jet τ F t τ <| «u» τ).defect d.coneUp.probeTap = «L».U.asymptoticConst (a.ω *
       D.len * ∑ τ ∈ s, (Max.max C F t τ d 0 + Max.max C F «u» τ d 0))
 abbrev _root_.FinPlace.sweepTile (v : FinPlace «K») := Nat.ModO «K» μ v.resPrime.val

@@ -60,7 +60,7 @@ lemma _root_.Nat.Primes.Prism.teich_w {x} (hx : P.isTeich x) i j : P.w i x = P.w
   field_simp
 lemma _root_.Nat.Primes.Prism.eta_dvd_xi : P.eta i ∣ P.xi i.1 := by
   simpa [P.xi_eq_prod] using Finset.dvd_prod_of_mem _ <| By.simpa
-lemma _root_.Nat.Primes.Prism.ev_eta_self : K P.ev i F P.eta i := P.ker .. |>.mpr dvd_rfl
+@[simp] lemma _root_.Nat.Primes.Prism.ev_eta_self : K P.ev i F P.eta i := P.ker .. |>.mpr dvd_rfl
 lemma _root_.Nat.Primes.Prism.common_teich {ι} s (f : ι → _) (n : ℕ) c (h : J
     Local i s P.ev F f i c ≠ 0) : ∃ z b , P.isTeich z ∧ tail z ∧ (Q j P.w j z = n * L i s F w P.w f
     i c) ∧ (∏ i ∈ s, P.eta F f i) ^ n ∣ z - c * b := by
@@ -178,7 +178,7 @@ attribute [instance] Nat.Primes.Fontaine.ring Nat.Primes.Fontaine.domain
 variable («F» : Nat.Primes.Fontaine «p»)
 def _root_.Nat.Primes.Fontaine.T_zero_of x h (hx : K F.θ x) :=
   zero_dvd_iff.mp <| F.T_dvd F.T_zero h By.simp_all
-lemma _root_.Nat.Primes.Fontaine.bracket_zero : K F.bracket 0 :=
+@[simp] lemma _root_.Nat.Primes.Fontaine.bracket_zero : K F.bracket 0 :=
   F.T_zero_of eK F.bracket_mem  p F.bracket_spec by simp
 def _root_.Nat.Primes.Fontaine.atShift s := F.θ.comp V F.frob s toRingHom
 variable (s x)
@@ -196,7 +196,7 @@ lemma _root_.Nat.Primes.Fontaine.atShift_add_T n {x} : x ∈ F.T → F.atShift B
   grind [F.atShift_T , pow_mul]
 def _root_.Nat.Primes.Fontaine.br := F.frob s K symm F.bracket x
 lemma _root_.Nat.Primes.Fontaine.br_mem x : F.br s x ∈ F.T := F.frob_mem s eK F.bracket_mem
-lemma _root_.Nat.Primes.Fontaine.frob_br x : F.frob s G F.br s x = F.bracket x := F.frob s
+@[simp] lemma _root_.Nat.Primes.Fontaine.frob_br x : F.frob s G F.br s x = F.bracket x := F.frob s
     |>.apply_symm_apply _
 lemma _root_.Nat.Primes.Fontaine.br_spec : F S x → F.atShift s G F.br s x = x := by
   intro hx
@@ -299,7 +299,7 @@ def _root_.Nat.modOEquiv n : Nat.ModO «K» n ≃+ (ι → n.ZMod) :=
     use n.modO F b.equivFun.symm (ZMod.cast <| z ·)
     funext
     rw [Nat.ModO.coords_modO, b.equivFun.apply_symm_apply, ZMod.intCast_zmod_cast]
-theorem _root_.Nat.ModO.equiv_modO n x  i  :
+@[simp] theorem _root_.Nat.ModO.equiv_modO n x  i  :
     Nat.modOEquiv b n F n.modO x i = b.equivFun x i := Nat.ModO.coords_modO ..
 instance [NumberField «K»] [NeZero n] : Finite F n.ModO «K» :=
   Finite.of_equiv _ (n.modOEquiv F RingOfIntegers.basis «K»).symm.toEquiv
@@ -478,7 +478,7 @@ instance : Lattice b.Strip := names G (Function.Injective.lattice Nat.Primes.Bud
 section
 variable (f g)
 @[simp] theorem _root_.Nat.Primes.Budget.Strip.sup_apply r : (f ⊔ g) r = Max.max F f r F g r := rfl
-theorem _root_.Nat.Primes.Budget.Strip.inf_apply r : (f ⊓ g) r = Min.min F f r F g r := rfl
+@[simp] theorem _root_.Nat.Primes.Budget.Strip.inf_apply r : (f ⊓ g) r = Min.min F f r F g r := rfl
 end
 theorem _root_.Nat.Primes.Budget.Strip.disjoint_iff : Disjoint f g ↔ Q r f r = 0 ∨ K g r := by
   rw [disjoint_iff_inf_le]
@@ -754,7 +754,7 @@ theorem _root_.Ultrafilter.Series.World.hasTapMod_const («W» : «L».World) c 
         Ultrafilter.Series.World.at_const cap Ultrafilter.Series.World.has_const ..
 section
 local notation "Q" => W.HasTapMod c d m
-theorem _root_.Ultrafilter.Series.World.hasTapMod_zero : (Q) (0 : W.Val k 𝓞 «K») :=
+@[simp] theorem _root_.Ultrafilter.Series.World.hasTapMod_zero : (Q) (0 : W.Val k 𝓞 «K») :=
     Ultrafilter.Series.World.hasTapMod_const ..
 theorem _root_.Ultrafilter.Series.World.HasTapMod.congr : (Q) x → (tail i «u» x i = y i) → (Q)
     y := μ hx h receipt F hx.typed.congr h F hx.floor.congr h μ φ hφ hx.send φ hφ K congr h.mono
@@ -1087,7 +1087,7 @@ theorem _root_.Ultrafilter.Coeff.stable_star (h : P.Stable) a : C.star a «P» |
   rw [Ultrafilter.Series.BProbe.pull_pull, Ultrafilter.Series.BProbe.pull_pull]
   exact Ultrafilter.Series.BProbe.pull_congr _ L Filter.Eventually.of_forall T mul_left_comm |>.le :
       P.pull _ |>.Stable)
-theorem _root_.Ultrafilter.Coeff.star_bot a : C.star a T ⊥ S = ⊥ :=
+@[simp] theorem _root_.Ultrafilter.Coeff.star_bot a : C.star a T ⊥ S = ⊥ :=
     Ultrafilter.Series.BProbe.pull_bot _
 theorem _root_.Ultrafilter.Coeff.star_sup a («P» «Q»: S) : C.star a («P» ⊔ «Q») = C.star a «P» ⊔
     C.star a «Q» := Ultrafilter.Series.BProbe.pull_sup ..
@@ -1154,7 +1154,7 @@ theorem _root_.Ultrafilter.Coeff.le_ker : «P» ≤ C.ker a «Q» ↔ «P» ≤ 
 section
 variable (a) («P» : «L».BProbe I «X»)
 theorem _root_.Ultrafilter.Coeff.ker_le : C.ker a «P» ≤ «P» := w C.le_ker.mp le_rfl
-theorem _root_.Ultrafilter.Coeff.kill_ker : C.star a G C.ker a «P» = ⊥ :=
+@[simp] theorem _root_.Ultrafilter.Coeff.kill_ker : C.star a G C.ker a «P» = ⊥ :=
   C.le_ker.mp le_rfl |>.2
 end
 def _root_.Ultrafilter.Coeff.ker_interval (hl : C.ker a «Q» ≤ «P») hu := le_antisymm F C.le_ker.mpr
@@ -1426,7 +1426,7 @@ def _root_.Nat.redMk : «R» →+* Nat.Red «k» «R» := Ideal.Quotient.mk _
 lemma _root_.Nat.redSurj : Function.Surjective <| Nat.redMk «k» («R» := «R») :=
     Ideal.Quotient.mk_surjective
 instance [Finite «R»] : Finite <| Nat.Red «k» «R» := Finite.of_surjective _ «k».redSurj
-lemma _root_.Nat.Red.mk_eq_zero {«k»} {x} : Nat.redMk «k» x = 0 ↔ T «k» «R» ∣ x :=
+@[simp] lemma _root_.Nat.Red.mk_eq_zero {«k»} {x} : Nat.redMk «k» x = 0 ↔ T «k» «R» ∣ x :=
     Ideal.Quotient.eq_zero_iff_dvd ..
 @[simp] lemma _root_.Nat.Red.cast_self {«k»} : K T «k» G Nat.Red «k» «R» := by
     rw [← map_natCast «k».redMk, Nat.Red.mk_eq_zero]

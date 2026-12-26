@@ -12,14 +12,14 @@ def _root_.Dvd.dvd.jetsReduce : n.ModO «K» →+* m.ModO «K» := by
   apply m.modO.modOLift
   obtain ⟨_, rfl⟩ := h
   simp
-theorem _root_.Jets.reduce_modO (x : 𝓞 «K») :
+@[simp] theorem _root_.Jets.reduce_modO (x : 𝓞 «K») :
     Dvd.dvd.jetsReduce h F n.modO x = m.modO x := rfl
 theorem _root_.Dvd.dvd.surj_reduce : Function.Surjective <| h.jetsReduce («K» := «K») := by
   intro y
   obtain ⟨x, rfl⟩ := y.modO_surjective
   exact V Res Jets.reduce_modO
 def _root_.Dvd.dvd.jetsDown : ι → n.ModO «K» →+ m.ModO «K» := k h.jetsReduce.toAddMonoidHom
-theorem _root_.Jets.down_modO (i : ι) (x : 𝓞 «K») :
+@[simp] theorem _root_.Jets.down_modO (i : ι) (x : 𝓞 «K») :
     Dvd.dvd.jetsDown h i F n.modO x = m.modO x := rfl
 end
 def _root_.Nat.Primes.jetsThreshold := Real.log p.val / p.val ^ I
@@ -357,7 +357,7 @@ def _root_.Nat.Primes.Prism.contacts «S» (σ : α → _) :=
   L i «S» L «k» F S.filter (· < i) F w P.w σ i w P.eta σ «k»
 theorem _root_.Nat.Primes.Prism.contacts_nonneg «S» (σ : α → _) : Z P.contacts
     «S» σ := Finset.sum_nonneg cap Finset.sum_nonneg cap P.w_nonneg ..
-theorem _root_.Nat.Primes.Prism.contacts_empty (σ : α → _) :
+@[simp] theorem _root_.Nat.Primes.Prism.contacts_empty (σ : α → _) :
     K P.contacts ∅ σ := rfl
 end
 def _root_.Ultrafilter.Series.Frame.joint j («S» : Finset α) (σ : α → _) g :=
@@ -1019,9 +1019,9 @@ def _root_.Nat.Primes.Fontaine.const : 𝓞 «K» →+* F.R «K» :=
     Algebra.TensorProduct.includeRight.toRingHom
 def _root_.Nat.Primes.Fontaine.ev : ℕ → p.Branch «K» → F.R «K» →+* fee := μ s σ RingHom.overPair F
     F.atShift s σ.restriction
-lemma _root_.Nat.Primes.Fontaine.ev_incl s σ x :
+@[simp] lemma _root_.Nat.Primes.Fontaine.ev_incl s σ x :
     F.ev s σ G F.incl «K» x = F.atShift s x := Jets.Over.pair_l ..
-lemma _root_.Nat.Primes.Fontaine.ev_const s σ x : F.ev s σ G F.const «K» x = σ x :=
+@[simp] lemma _root_.Nat.Primes.Fontaine.ev_const s σ x : F.ev s σ G F.const «K» x = σ x :=
     Jets.Over.pair_r ..
 variable (s)
 section
@@ -1237,7 +1237,7 @@ def _root_.FinPlace.ScaledModel.buildBranch j : 𝓞 «K» →+* «Z».buildQ b 
 def _root_.FinPlace.ScaledModel.buildListen j : «Z».buildX b j →+* «Z».buildQ b
     j := RingHom.overPair W «Z».buildLate b s j W «Z».buildBranch b τ j
 variable (j x)
-lemma _root_.Jets.Build.listen_l :
+@[simp] lemma _root_.Jets.Build.listen_l :
     «Z».buildListen b s τ j F Jets.Over.l x = «Z».buildLate b s j x := Jets.Over.pair_l ..
-lemma _root_.Jets.Build.listen_r :
+@[simp] lemma _root_.Jets.Build.listen_r :
     «Z».buildListen b s τ j F Jets.Over.r x = «Z».buildBranch b τ j x := Jets.Over.pair_r ..

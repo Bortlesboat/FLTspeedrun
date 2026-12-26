@@ -30,6 +30,19 @@ def get(kind, d, benches):
     a = sum(x['from'] for x in S.values()); b = sum(x['to'] for x in S.values()); print(kind, 'commands', len(S), 'new', len(S) - n0, a, '->', b, a - b, f'{(a-b)/max(1,a):.2%}')
 
 
+KW = {'private', 'protected', 'noncomputable', 'theorem', 'lemma', 'def', 'abbrev', 'instance', 'structure', 'class', 'inductive'}
+
+
+def marks(old, new):
+    """the attributes of OLD put back into NEW if the search has dropped them (a lemma compiles without its @[simp], what uses it may not)"""
+    def head(t):
+        for a, b, c, s in golf.ltoks(t):
+            if s in KW: return a
+    i = head(old); j = head(new)
+    if i is None or j is None or '@[' not in old[:i] or '@[' in new[:j]: return new
+    a = old.index('@['); return new[:j] + ' '.join(old[a:i].split()) + ' ' + new[j:]
+
+
 def put(src, out, kinds):
     import cut, comp
     S = {}; X = set(json.load(open('excl.json'))) if os.path.exists('excl.json') else set()
@@ -45,6 +58,7 @@ def put(src, out, kinds):
                 h = key(c)
                 if h not in S: break
                 c = min(S[h], key=lambda z: z['to'])['new']; ch = True; n += 1
+            if c != t[x:y] and c: c = marks(t[x:y], c)
             parts.append(t[e:x]); parts.append(c if c != t[x:y] and c else t[x:y]); 
             if parts[-1] is not t[x:y] and t[x + b:y].strip() == '' and not parts[-1].endswith(t[x + b:y]): parts[-1] = parts[-1].rstrip() + t[x + b:y]
             e = y
