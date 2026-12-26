@@ -1,0 +1,586 @@
+/- Offline search helper (never part of a submission).
+
+Loads one Lean file, remembers the elaborator state before every command, and then answers
+requests, one JSON object per line on stdin:
+
+  {"op":"cmds"}                                   one line per command (range, time, constants)
+  {"op":"tree","i":k}                             syntax tree of command k with byte ranges
+  {"op":"base","i":k,"text":t}                    make t the text that later tries of k start from
+  {"op":"try","id":n,"i":k,"text":t,"hb":h}       does t declare the same constants, no errors?
+  {"op":"seg","id":n,"i":a,"j":b,"text":t,"hb":h} the same for the commands a..b (inclusive)
+  {"op":"quit"}
+
+Tries run in parallel; the answer lines carry the id. -/
+import Lean
+open Lean Elab
+
+namespace Golf
+
+structure Cmd where
+  start : String.Pos.Raw
+  stop : String.Pos.Raw
+  before : Command.State
+  after : Command.State
+  stx : Syntax
+  ms : Nat
+  hb : Nat
+  errs : Array String
+  consts : Array ConstantInfo
+  proofs : NameSet
+  internals : Nat
+
+structure Base where
+  text : String
+  ictx : Parser.InputContext
+  snap : Language.Lean.CommandParsedSnapshot
+
+def baseOpts : Options :=
+  let o : Options := {}
+  let o := o.setBool `autoImplicit false
+  let o := o.setBool `Elab.async false
+  let o := o.setBool `internal.cmdlineSnapshots false
+  let o := o.setBool `linter.all false
+  o
+
+def errorsOf (log : MessageLog) (max := 3) : IO (Array String) := do
+  let mut out := #[]
+  for m in log.toList do
+    if m.severity == .error || (m.kind == `hasSorry) then
+      if out.size < max then
+        out := out.push s!"{m.pos.line}:{m.pos.column} {((← m.data.toString).take 400).toString}"
+      else return out
+  return out
+
+def newConsts (b a : Environment) : Array ConstantInfo × Nat := Id.run do
+  let bm := b.constants.map₂
+  let mut out := #[]
+  let mut k := 0
+  for (n, ci) in a.constants.map₂.toList do
+    unless bm.contains n do
+      if n.isInternalDetail || n.hasMacroScopes then k := k + 1
+      else out := out.push ci
+  return (out, k)
+
+/-- Names among `cs` whose type is a proposition (so that the value does not matter). -/
+def proofNames (env : Environment) (cs : Array ConstantInfo) : IO NameSet := do
+  let mut s : NameSet := {}
+  for c in cs do
+    if c.isTheorem then s := s.insert c.name else
+    if c.isDefinition || c matches .opaqueInfo _ then
+      let act : MetaM Bool := Meta.isProp c.type
+      let r ← (act.run' {} {}).toIO { fileName := "", fileMap := default } { env } |>.toBaseIO
+      if let .ok (true, _) := r then s := s.insert c.name
+  return s
+
+def sameConst (c d : ConstantInfo) (isProof : Bool) : Bool := Id.run do
+  if c.levelParams.length != d.levelParams.length then return false
+  let ls := c.levelParams.map mkLevelParam
+  if !(d.type.instantiateLevelParams d.levelParams ls == c.type) then return false
+  if isProof then return true
+  match c, d with
+  | .defnInfo x, .defnInfo y => return y.value.instantiateLevelParams y.levelParams ls == x.value
+  | .thmInfo _, .thmInfo _ => return true
+  | .inductInfo x, .inductInfo y => return x.ctors == y.ctors && x.numParams == y.numParams
+  | .ctorInfo _, .ctorInfo _ => return true
+  | .recInfo _, .recInfo _ => return true
+  | .opaqueInfo x, .opaqueInfo y => return y.value.instantiateLevelParams y.levelParams ls == x.value
+  | _, _ => return false
+
+def withHeartbeats (st : Command.State) (hb : Nat) : Command.State :=
+  match st.scopes with
+  | s :: ss =>
+    let opts := if hb == 0 then s.opts else s.opts.set `maxHeartbeats hb
+    { st with scopes := { s with opts } :: ss, messages := {} }
+  | [] => st
+
+/-- Runs all of `text` from the state `st`; the first snapshot, the final state and the messages. -/
+partial def runText (st : Command.State) (text : String) (old? : Option Base) :
+    IO (Parser.InputContext × Language.Lean.CommandParsedSnapshot × Command.State × MessageLog) := do
+  let ictx := Parser.mkInputContext text "cand"
+  let t ← Language.Lean.processCommands ictx {} st (old?.map fun o => (o.ictx, o.snap))
+  let first := t.get
+  let rec last (s : Language.Lean.CommandParsedSnapshot) : Command.State :=
+    match s.nextCmdSnap? with
+    | some n => last n.get
+    | none => s.elabSnap.resultSnap.get.cmdState
+  let fin := last first
+  let log := (Language.toSnapshotTree first).getAll.map (·.diagnostics.msgLog) |>.foldl (· ++ ·) {}
+  return (ictx, first, fin, log)
+
+/-- `none` if `text` is exactly one command, otherwise the reason. -/
+def parseOne (st : Command.State) (text : String) : Option String := Id.run do
+  let some scope := st.scopes.head? | return some "scope"
+  let ictx := Parser.mkInputContext text "cand"
+  let pmctx := { env := st.env, options := scope.opts, currNamespace := scope.currNamespace, openDecls := scope.openDecls }
+  let (_, ps, log) := Parser.parseCommand ictx pmctx {} {}
+  if log.hasErrors then return some "parse"
+  let (stx, _, log) := Parser.parseCommand ictx pmctx ps {}
+  if log.hasErrors || !Parser.isTerminalCommand stx then return some "parse rest"
+  return none
+
+def checkText (st : Command.State) (text : String) (old? : Option Base) (hb : Nat)
+    (expected : Array ConstantInfo) (proofs : NameSet) (single := false) : IO Json := do
+  let t0 ← IO.monoMsNow
+  if single then
+    if let some e := parseOne st text then
+      return Json.mkObj [("ok", false), ("ms", (← IO.monoMsNow) - t0), ("parse", true), ("err", toJson #[e])]
+  let (_, _, fin, log) ← runText (withHeartbeats st hb) text old?
+  let errs ← errorsOf log
+  let ms := (← IO.monoMsNow) - t0
+  if errs.size > 0 then
+    return Json.mkObj [("ok", false), ("ms", ms), ("err", toJson errs)]
+  for c in expected do
+    match fin.env.find? c.name with
+    | none => return Json.mkObj [("ok", false), ("ms", ms), ("err", toJson #[s!"missing {c.name}"])]
+    | some d =>
+      unless sameConst c d (proofs.contains c.name) do
+        return Json.mkObj [("ok", false), ("ms", ms), ("err", toJson #[s!"changed {c.name}"])]
+  return Json.mkObj [("ok", true), ("ms", ms)]
+
+partial def treeJson (s : Syntax) : Json :=
+  match s with
+  | .node _ k args =>
+    let a := args.filter fun x => (x.getPos? (canonicalOnly := false)).isSome
+    match s.getPos?, s.getTailPos? with
+    | some b, some e =>
+      Json.arr <| #[Json.str k.toString, b.byteIdx, e.byteIdx] ++ a.map treeJson
+    | _, _ => Json.null
+  | .atom _ v =>
+    Json.arr #["", (s.getPos?.getD 0).byteIdx, (s.getTailPos?.getD 0).byteIdx, Json.str v]
+  | .ident _ raw _ _ =>
+    Json.arr #["ident", (s.getPos?.getD 0).byteIdx, (s.getTailPos?.getD 0).byteIdx,
+      Json.str raw.toString]
+  | .missing => Json.null
+
+/-! ### Goals recorded in the info trees -/
+
+structure Step where
+  ci : ContextInfo
+  ti : TacticInfo
+
+structure TNode where
+  ci : ContextInfo
+  ti : TermInfo
+
+structure Recorded where
+  steps : Array Step := #[]
+  idents : Array TNode := #[]
+  terms : Array TNode := #[]
+
+partial def treesOf (s : Language.Lean.CommandParsedSnapshot) (acc : Array InfoTree := #[]) : Array InfoTree :=
+  let acc := match s.elabSnap.infoTreeSnap.get.infoTree? with
+    | some t => acc.push t
+    | none => acc
+  match s.nextCmdSnap? with
+  | some n => treesOf n.get acc
+  | none => acc
+
+def collect (ts : Array InfoTree) : Recorded := Id.run do
+  let mut out : Recorded := {}
+  for t in ts do
+    out := t.foldInfo (init := out) fun ci i r =>
+      match i with
+      | .ofTacticInfo ti =>
+        match ti.stx.getHeadInfo with
+        | .original .. => { r with steps := r.steps.push { ci, ti } }
+        | _ => r
+      | .ofTermInfo ti =>
+        match ti.stx with
+        | .ident (.original ..) .. => { r with idents := r.idents.push { ci, ti } }
+        | .node .. =>
+          match ti.stx.getHeadInfo with
+          | .original .. => if ti.isBinder then r else { r with terms := r.terms.push { ci, ti } }
+          | _ => r
+        | _ => r
+      | _ => r
+  return out
+
+def rng (s : Syntax) : Nat × Nat := ((s.getPos?.getD 0).byteIdx, (s.getTailPos?.getD 0).byteIdx)
+
+/-! A goal as closed data: names, types and values of the hypotheses and the target, with hypotheses
+and metavariables given by their position. -/
+
+abbrev GoalKey := Array (Name × Expr × Option Expr) × Expr
+
+def normE (ms : Array MVarId) (e : Expr) : Expr :=
+  let e := if e.hasLevelMVar then e.replaceLevel fun l => if l.isMVar then some (.param `lvl) else none else e
+  if e.hasExprMVar then e.replace fun
+    | .mvar m => some (.const (.num `mv (ms.idxOf m)) [])
+    | _ => none
+  else e
+
+def goalKeys (gs : List MVarId) : MetaM (Array GoalKey) := do
+  let mut st : CollectMVars.State := {}
+  let mut raw : Array GoalKey := #[]
+  for g in gs do
+    let d ← g.getDecl
+    let mut fvs := #[]
+    let mut hs := #[]
+    for ld in d.lctx do
+      if ld.isImplementationDetail then continue
+      let ty ← instantiateMVars ld.type
+      let v ← match ld.value? with
+        | some v => some <$> instantiateMVars v
+        | none => pure none
+      let n := if ld.userName.hasMacroScopes then `_ else ld.userName
+      let ty := ty.abstractRange fvs.size fvs
+      let v := v.map (·.abstractRange fvs.size fvs)
+      st := ty.collectMVars st
+      if let some v := v then st := v.collectMVars st
+      hs := hs.push (n, ty, v)
+      fvs := fvs.push ld.toExpr
+    let t := (← instantiateMVars d.type).abstractRange fvs.size fvs
+    st := t.collectMVars st
+    raw := raw.push (hs, t)
+  let ms := st.result
+  return raw.map fun (hs, t) => (hs.map fun (n, ty, v) => (n, normE ms ty, v.map (normE ms)), normE ms t)
+
+/-- What differs between two goal lists: "" if nothing. -/
+def keyDiff (a b : Array GoalKey) : String := Id.run do
+  if a.size != b.size then return s!"goals {a.size}/{b.size}"
+  for (h1, t1) in a, (h2, t2) in b do
+    unless t1 == t2 do return "target"
+    unless h1.size == h2.size do return s!"hyps {h1.size}/{h2.size}"
+    for (n1, y1, v1) in h1, (n2, y2, v2) in h2 do
+      unless n1 == n2 do return "names"
+      unless y1 == y2 do return "hyp type"
+      unless v1 == v2 do return "value"
+  return ""
+
+def parseSeq (env : Environment) (input : String) : Except String Syntax :=
+  let p := Parser.andthenFn Parser.whitespace Parser.Tactic.tacticSeq.fn
+  let ictx := Parser.mkInputContext input "run"
+  let s := p.run ictx { env, options := {} } (Parser.getTokenTable env) (Parser.mkParserState input)
+  if !s.allErrors.isEmpty then .error "parse"
+  else if ictx.atEnd s.pos then .ok s.stxStack.back
+  else .error "parse"
+
+def runSeq (gs : List MVarId) (stx : Syntax) : MetaM (List MVarId) := do
+  let some g := gs.head? | throwError "no goals"
+  let go : TermElabM (List MVarId) := Term.withoutErrToSorry <| Term.withSynthesize <| g.withContext do
+    let x : Tactic.TacticM (List MVarId) := do
+      Tactic.withoutRecover (Tactic.evalTactic stx)
+      Tactic.getUnsolvedGoals
+    let (r, _) ← (x { elaborator := .anonymous }).run { goals := gs }
+    return r
+  go.run' {} {}
+
+/-- Run `x` where `ci` and `mctx` say, with a heartbeat limit (in thousands). -/
+def within {α} (ci : ContextInfo) (mctx : MetavarContext) (lctx : LocalContext) (hb : Nat) (x : MetaM α) :
+    IO (Except String α) := do
+  let ci := { ci with mctx }
+  let act : MetaM α := do
+    let h0 ← IO.getNumHeartbeats
+    withTheReader Core.Context (fun c => { c with
+        maxHeartbeats := hb * 1000, initHeartbeats := h0, maxRecDepth := Lean.maxRecDepth.get ci.options }) x
+  match ← (ci.runMetaM lctx act).toBaseIO with
+  | .ok a => return .ok a
+  | .error e => return .error (toString e)
+
+def ppE (e : Expr) : MetaM String := do
+  let stx ← Meta.Tactic.TryThis.delabToRefinableSyntax e
+  return (← PrettyPrinter.ppTerm stx).pretty 100000
+
+def fail (ms : Nat) (why : String) : Json := Json.mkObj [("ok", false), ("ms", ms), ("why", why)]
+
+/-- Run the tactics `text` where step `s` started.  With `after` they must leave exactly these goals,
+otherwise they must close the first goal and leave the others alone. -/
+def localCheck (s : Step) (after : Option (Array GoalKey)) (text : String) (hb : Nat) : IO Json := do
+  let t0 ← IO.monoMsNow
+  let stx ← match parseSeq s.ci.env text with
+    | .ok stx => pure stx
+    | .error _ => return fail 0 "parse"
+  let gs := s.ti.goalsBefore
+  let r ← within s.ci s.ti.mctxBefore {} hb do
+    let rest ← runSeq gs stx
+    if (← getThe Core.State).messages.hasErrors then throwError "logged errors"
+    match after with
+    | some keys => return keyDiff (← goalKeys rest) keys
+    | none =>
+      let mut others := []
+      for g in gs.tail do
+        unless ← g.isAssigned <||> g.isDelayedAssigned do others := others ++ [g]
+      return if rest == others then "" else s!"goals {rest.length}/{others.length}"
+  let ms := (← IO.monoMsNow) - t0
+  match r with
+  | .ok "" => return Json.mkObj [("ok", true), ("ms", ms)]
+  | .ok d => return Json.mkObj [("ok", false), ("ms", ms), ("why", "diff"), ("diff", d)]
+  | .error e => return Json.mkObj [("ok", false), ("ms", ms), ("why", "error"), ("err", (e.take 160).toString)]
+
+/-- A fresh goal for the statement that the term proves. -/
+def goalOf (t : TNode) : MetaM MVarId := do
+  let ty ← match t.ti.expectedType? with
+    | some y => do
+      let y ← instantiateMVars y
+      if y.hasExprMVar then instantiateMVars (← Meta.inferType t.ti.expr) else pure y
+    | none => instantiateMVars (← Meta.inferType t.ti.expr)
+  if ty.hasExprMVar then throwError "open type"
+  return (← Meta.mkFreshExprSyntheticOpaqueMVar ty).mvarId!
+
+def termClose (t : TNode) (text : String) (hb : Nat) : IO Json := do
+  let t0 ← IO.monoMsNow
+  let stx ← match parseSeq t.ci.env text with
+    | .ok stx => pure stx
+    | .error _ => return fail 0 "parse"
+  let r ← within t.ci t.ci.mctx t.ti.lctx hb do
+    let g ← goalOf t
+    let rest ← runSeq [g] stx
+    if (← getThe Core.State).messages.hasErrors then throwError "logged errors"
+    return rest.isEmpty
+  let ms := (← IO.monoMsNow) - t0
+  match r with
+  | .ok b => return Json.mkObj [("ok", b), ("ms", ms)]
+  | .error e => return Json.mkObj [("ok", false), ("ms", ms), ("why", "error"), ("err", (e.take 160).toString)]
+
+def searchGoal (g0 : MVarId) : MetaM (Array String) := do
+  let go (g : MVarId) (pre : String) : MetaM (Array String) := g.withContext do
+    let mut out := #[]
+    let r ← Meta.LibrarySearch.librarySearch g (collectAll := true) (leavePercentHeartbeats := 20)
+    match r with
+    | none => out := out.push (pre ++ (← ppE (← instantiateMVars (mkMVar g)).headBeta))
+    | some sols =>
+      for (rest, mctx) in sols do
+        if rest.isEmpty then
+          let s ← Meta.withMCtx mctx do ppE (← instantiateMVars (mkMVar g)).headBeta
+          out := out.push (pre ++ s)
+    return out
+  let ty ← Meta.whnfR (← g0.getType)
+  if ty.isForall then
+    let n := (← Meta.forallTelescopeReducing ty fun xs _ => pure xs.size)
+    let names := (List.range n).map fun i => Name.mkSimple s!"h{i}'"
+    let (_, g) ← g0.introN n names
+    go g ("intro " ++ " ".intercalate (names.map toString) ++ "; exact ")
+  else
+    go g0 "exact "
+
+def searchJson (t0 : Nat) (r : Except String (Array String)) : IO Json := do
+  let ms := (← IO.monoMsNow) - t0
+  match r with
+  | .ok a => return Json.mkObj [("ok", decide (a.size > 0)), ("ms", ms), ("terms", toJson a)]
+  | .error e => return Json.mkObj [("ok", false), ("ms", ms), ("err", (e.take 160).toString)]
+
+def searchStep (s : Step) (hb : Nat) : IO Json := do
+  let t0 ← IO.monoMsNow
+  let some g := s.ti.goalsBefore.head? | return fail 0 "no goal"
+  searchJson t0 (← within s.ci s.ti.mctxBefore {} hb <| g.withContext do
+    searchGoal (← Meta.mkFreshExprSyntheticOpaqueMVar (← instantiateMVars (← g.getType))).mvarId!)
+
+def searchTerm (t : TNode) (hb : Nat) : IO Json := do
+  let t0 ← IO.monoMsNow
+  searchJson t0 (← within t.ci t.ci.mctx t.ti.lctx hb do searchGoal (← goalOf t))
+
+def stepsJson (steps : Array Step) : Json := Id.run do
+  let mut ids : Std.HashMap Name Nat := {}
+  let mut out := #[]
+  for s in steps do
+    let mut a := #[]
+    let mut b := #[]
+    for g in s.ti.goalsBefore do
+      unless ids.contains g.name do ids := ids.insert g.name ids.size
+      a := a.push (toJson (ids.getD g.name 0))
+    for g in s.ti.goalsAfter do
+      unless ids.contains g.name do ids := ids.insert g.name ids.size
+      b := b.push (toJson (ids.getD g.name 0))
+    let (x, y) := rng s.ti.stx
+    out := out.push <| Json.arr #[x, y, s.ti.stx.getKind.toString, Json.arr a, Json.arr b]
+  return Json.arr out
+
+/-- Which recorded terms are proofs, by index. -/
+def proofTerms (ts : Array TNode) : IO Json := do
+  let mut out := #[]
+  for h : i in [0:ts.size] do
+    let t := ts[i]
+    let r ← (t.ci.runMetaM t.ti.lctx (do Meta.isProof t.ti.expr)).toBaseIO
+    if let .ok true := r then
+      let (x, y) := rng t.ti.stx
+      out := out.push <| Json.arr #[x, y, t.ti.stx.getKind.toString, i]
+  return Json.arr out
+
+/-- Every name of the text: the constant it stands for (or ""), and the head of its type. -/
+def identsJson (ts : Array TNode) : IO Json := do
+  let mut out := #[]
+  for t in ts do
+    let r ← (t.ci.runMetaM t.ti.lctx (do
+      let e ← instantiateMVars t.ti.expr
+      let ty ← Meta.whnfR (← instantiateMVars (← Meta.inferType e))
+      let hd := match ty.getAppFn with
+        | .const n _ => n.toString
+        | .forallE .. => "→"
+        | _ => ""
+      let p ← Meta.isProp ty
+      let c := match e.getAppFn with
+        | .const n _ => n.toString
+        | _ => ""
+      return (c, hd, p))).toBaseIO
+    let (x, y) := rng t.ti.stx
+    if let .ok (c, hd, p) := r then
+      out := out.push <| Json.arr #[x, y, c, hd, p, t.ti.isBinder]
+  return Json.arr out
+
+structure FileState where
+  input : String
+  cmds : Array Cmd
+
+partial def load (path : String) (mod : Name) : IO FileState := do
+  let input ← IO.FS.readFile path
+  let ictx := Parser.mkInputContext input path
+  let (header, ps, msgs) ← Parser.parseHeader ictx
+  let (env, msgs) ← processHeader header baseOpts msgs ictx (trustLevel := 1024) (leakEnv := true)
+    (mainModule := mod)
+  if msgs.hasErrors then
+    for m in msgs.toList do IO.eprintln (← m.toString)
+    throw <| IO.userError "header"
+  let mut st := Command.mkState env {} baseOpts
+  st := { st with infoState.enabled := true }
+  let mut ps := ps
+  let mut cmds : Array Cmd := #[]
+  repeat
+    let scope := st.scopes.head!
+    let pmctx := { env := st.env, options := scope.opts, currNamespace := scope.currNamespace, openDecls := scope.openDecls }
+    let (stx, ps', log) := Parser.parseCommand ictx pmctx ps {}
+    if Parser.isTerminalCommand stx then break
+    let t0 ← IO.monoMsNow
+    let h0 ← IO.getNumHeartbeats
+    let ctx : Command.Context := { cmdPos := ps.pos, fileName := path, fileMap := ictx.fileMap, snap? := none, cancelTk? := none }
+    let r ← (((Command.withLoggingExceptions (Command.elabCommandTopLevel stx)) ctx).run { st with messages := log }).toBaseIO
+    let after ← match r with
+      | .ok (_, s) => pure s
+      | .error _ => throw <| IO.userError "elaborator failed"
+    let ms := (← IO.monoMsNow) - t0
+    let hb := (← IO.getNumHeartbeats) - h0
+    let errs ← errorsOf (log ++ after.messages)
+    let after := { after with messages := {}, infoState := { enabled := true }, snapshotTasks := #[], traceState := {} }
+    let (cs, k) := newConsts st.env after.env
+    let proofs ← proofNames after.env cs
+    let c : Cmd := {
+      start := stx.getPos?.getD ps.pos, stop := stx.getTailPos?.getD ps'.pos
+      before := st, after, stx, ms, hb, errs, consts := cs, proofs, internals := k }
+    cmds := cmds.push c
+    st := after
+    ps := ps'
+  return { input, cmds }
+
+def cmdJson (i : Nat) (c : Cmd) : Json := Json.mkObj [
+  ("i", i), ("start", c.start.byteIdx), ("stop", c.stop.byteIdx), ("ms", c.ms), ("hb", c.hb),
+  ("kind", c.stx.getKind.toString), ("errs", toJson c.errs),
+  ("consts", toJson (c.consts.map (·.name.toString))),
+  ("proofs", toJson (c.proofs.toList.map (·.toString)))]
+
+end Golf
+
+open Golf in
+unsafe def main (args : List String) : IO Unit := do
+  let [path, mod] := args | throw <| IO.userError "usage: Golf FILE MODULE"
+  initSearchPath (← findSysroot)
+  enableInitializersExecution
+  let stdin ← IO.getStdin
+  let stdout ← IO.getStdout
+  let lock ← Std.BaseMutex.new
+  let say (j : Json) : IO Unit := do
+    lock.lock
+    try
+      stdout.putStr (j.compress ++ "\n")
+      stdout.flush
+    finally lock.unlock
+  let t0 ← IO.monoMsNow
+  let f ← load path mod.toName
+  say <| Json.mkObj [("op", "loaded"), ("n", f.cmds.size), ("ms", (← IO.monoMsNow) - t0),
+    ("errors", (f.cmds.filter (·.errs.size > 0)).size)]
+  let bases ← IO.mkRef (∅ : Std.HashMap Nat Base)
+  let rec_ ← IO.mkRef ({} : Recorded)
+  let keys ← IO.mkRef ({} : Std.HashMap Nat (Array GoalKey))
+  let bg (id : Nat) (x : IO Json) : IO Unit := do
+    discard <| IO.asTask (prio := .dedicated) do
+      let r ← try x catch e => pure <| Json.mkObj [("ok", false), ("err", toJson #[toString e])]
+      say (r.setObjVal! "id" id)
+  repeat
+    let line ← stdin.getLine
+    if line.isEmpty then break
+    let .ok j := Json.parse line | say (Json.mkObj [("op", "badjson")]); continue
+    let op := (j.getObjValAs? String "op").toOption.getD ""
+    let nat (k : String) : Nat := (j.getObjValAs? Nat k).toOption.getD 0
+    let text := (j.getObjValAs? String "text").toOption.getD ""
+    match op with
+    | "quit" => break
+    | "cmds" =>
+      for h : i in [0:f.cmds.size] do say (cmdJson i f.cmds[i])
+      say <| Json.mkObj [("op", "end")]
+    | "tree" =>
+      let some c := f.cmds[nat "i"]? | continue
+      say <| Json.mkObj [("op", "tree"), ("i", nat "i"), ("tree", treeJson c.stx)]
+    | "base" =>
+      let i := nat "i"
+      let some c := f.cmds[i]? | continue
+      let t0 ← IO.monoMsNow
+      let h := nat "hb"
+      let (ictx, snap, _, log) ← runText (withHeartbeats c.before h) text none
+      let errs ← errorsOf log
+      if errs.isEmpty || nat "force" == 1 then
+        bases.modify fun m => (m.filter fun k _ => k == i).insert i { text, ictx, snap }
+      say <| Json.mkObj [("op", "base"), ("i", i), ("ok", errs.isEmpty), ("err", toJson errs), ("ms", (← IO.monoMsNow) - t0)]
+    | "steps" =>            -- goals, names and proofs of the last base
+      let some b := (← bases.get)[nat "i"]? | say (Json.mkObj [("op", "nobase")]); continue
+      let r := collect (treesOf b.snap)
+      rec_.set r
+      keys.set {}
+      say <| Json.mkObj [("op", "steps"), ("steps", stepsJson r.steps), ("terms", ← proofTerms r.terms),
+        ("idents", ← identsJson r.idents)]
+    | "local" =>
+      let r ← rec_.get
+      let some s := r.steps[nat "s"]? | continue
+      let e? := r.steps[nat "e"]?
+      let whole := nat "close" == 1
+      bg (nat "id") do
+        if whole then localCheck s none text (nat "hb") else
+          let some e := e? | return fail 0 "no step"
+          let k ← match (← keys.get)[nat "e"]? with
+            | some k => pure (Except.ok k)
+            | none =>
+              let k ← within e.ci e.ti.mctxAfter {} 1000000 (do
+                let mut gs := []
+                for g in e.ti.goalsAfter do
+                  unless ← g.isAssigned <||> g.isDelayedAssigned do gs := gs ++ [g]
+                goalKeys gs)
+              if let .ok k := k then keys.modify (·.insert (nat "e") k)
+              pure k
+          match k with
+          | .ok k => localCheck s (some k) text (nat "hb")
+          | .error e => return fail 0 e
+    | "tclose" =>
+      let some t := (← rec_.get).terms[nat "t"]? | continue
+      bg (nat "id") (termClose t text (nat "hb"))
+    | "search" =>
+      let r ← rec_.get
+      if nat "term" == 1 then
+        let some t := r.terms[nat "s"]? | continue
+        bg (nat "id") (searchTerm t (nat "hb"))
+      else
+        let some s := r.steps[nat "s"]? | continue
+        bg (nat "id") (searchStep s (nat "hb"))
+    | "parse" =>
+      let some c := f.cmds[nat "i"]? | continue
+      let scope := c.before.scopes.head!
+      let ictx := Parser.mkInputContext text "cand"
+      let pmctx := { env := c.before.env, options := scope.opts, currNamespace := scope.currNamespace, openDecls := scope.openDecls }
+      let (stx, _, log) := Parser.parseCommand ictx pmctx {} {}
+      say <| Json.mkObj [("op", "tree"), ("i", nat "i"), ("ok", !log.hasErrors), ("tree", treeJson stx)]
+    | "try" =>
+      let i := nat "i"
+      let some c := f.cmds[i]? | continue
+      let b := (← bases.get)[i]?
+      discard <| IO.asTask (prio := .dedicated) do
+        let r ← try checkText c.before text b (nat "hb") c.consts c.proofs true
+          catch e => pure <| Json.mkObj [("ok", false), ("err", toJson #[toString e])]
+        say (r.setObjVal! "id" (nat "id"))
+    | "seg" =>
+      let i := nat "i"
+      let l := nat "j"
+      let some c := f.cmds[i]? | continue
+      let part := f.cmds.extract i (l + 1)
+      let cs := part.foldl (fun a c => a ++ c.consts) #[]
+      let ps := part.foldl (fun a c => c.proofs.foldl (·.insert ·) a) ({} : NameSet)
+      discard <| IO.asTask (prio := .dedicated) do
+        let r ← try checkText c.before text none (nat "hb") cs ps
+          catch e => pure <| Json.mkObj [("ok", false), ("err", toJson #[toString e])]
+        say (r.setObjVal! "id" (nat "id"))
+    | _ => say <| Json.mkObj [("op", "unknown")]
