@@ -46,3 +46,61 @@ files changed  36 files changed, 3201 insertions(+), 3454 deletions(-) tokens 21
 297s ⚠ [8959/8991] Built OAI.M41 (65s)
 305s ⚠ [8960/8991] Built OAI.NumberTheory.Beal.LocalModel.Construction (22s)
 305s ⚠ [8978/8991] Built OAI.NumberTheory.ExtendedRiemannHypothesis.Price.Envelope.Close (65s)
+331s ✖ [8979/8991] Building OAI.M246 (25s)
+331s error: OAI/M246.lean:38:34: Invalid argument name `v` for function `Filter.Model.price_limit_of_tendsto`
+331s 
+331s Hint: Perhaps you meant one of the following parameter names:
+331s   • `K₁`: v̵K̲₁̲
+331s   • `I₁`: v̵I̲₁̲
+331s   • `v₁`: v₁̲
+331s   • `S`: v̵S̲
+331s   • `W`: v̵W̲
+331s   • `F`: v̵F̲
+331s   • `φ₁`: v̵φ̲₁̲
+331s   • `w`: v̵w̲
+331s   • `u`: v̵u̲
+331s   • `m`: v̵m̲
+331s   • `tr`: v̵t̲r̲
+331s error: OAI/M246.lean:38:43: could not synthesize default value for parameter 'h' using tactics
+331s error: OAI/M246.lean:38:43: `grind` failed
+331s case grind
+331s A₁ : Type
+331s inst : Field A₁
+331s I₁ : Type u_1
+331s F : I₁ → Type
+331s inst_1 : Function.Each Field «F»
+331s φ : (i : I₁) → A₁ → «F» i
+331s B : Type
+331s W : Finset «B» → ℝ
+331s w₃ : (i : I₁) → AbsoluteValue («F» i) ℝ
+331s inst_2 : Nonempty «B»
+331s u : Ultrafilter I₁
+331s m : (↑«u»).Model φ
+331s error: OAI/M246.lean:30:29: unsolved goals
+331s A₁ : Type
+331s inst✝² : Field A₁
+331s I₁ : Type u_1
+331s F : I₁ → Type
+331s inst✝¹ : Function.Each Field «F»
+331s φ : (i : I₁) → A₁ → «F» i
+331s B : Type
+331s W : Finset «B» → ℝ
+331s w₃ : (i : I₁) → AbsoluteValue («F» i) ℝ
+331s inst✝ : Nonempty «B»
+331s u : Ultrafilter I₁
+331s m : (↑«u»).Model φ
+331s hbdd : ∀ (x : A₁), ∃ b, ∀ᶠ (i : I₁) in ↑«u», (w₃ i) (φ i x) ≤ b
+331s error: OAI/M246.lean:591:10: Type mismatch
+331s   Schanuel.Cube.Challenge.wins
+331s has type
+331s   ∀ (c : Schanuel.Cube.Challenge ?m.159 ?m.158) [Nonempty ?m.158], c.Won
+331s but is expected to have type
+331s   ∀ (c : Schanuel.Cube.Challenge «K» ι✝), c.Won
+331s warning: OAI/M246.lean:829:64: `if_pos` has been deprecated: Use `ite_eq_left` instead
+345s ⚠ [8980/8991] Built OAI.NumberTheory.Transcendence.Tensor.Diagonal.SoupFast (48s)
+345s warning: OAI/NumberTheory/Transcendence/Tensor/Diagonal/SoupFast.lean:158:71: `if_true` has been deprecated: Use `ite_true` instead
+345s warning: OAI/NumberTheory/Transcendence/Tensor/Diagonal/SoupFast.lean:158:80: `if_false` has been deprecated: Use `ite_false` instead
+345s warning: OAI/NumberTheory/Transcendence/Tensor/Diagonal/SoupFast.lean:158:71: `if_true` has been deprecated: Use `ite_true` instead
+345s warning: OAI/NumberTheory/Transcendence/Tensor/Diagonal/SoupFast.lean:158:80: `if_false` has been deprecated: Use `ite_false` instead
+345s warning: OAI/NumberTheory/Transcendence/Tensor/Diagonal/SoupFast.lean:110:2: Unused tactic linter: `push_cast` does nothing
+345s 
