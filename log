@@ -1,2 +1,4 @@
 pkill: killing pid 1065 failed: Operation not permitted
 pkill: killing pid 1410 failed: Operation not permitted
+OAI/NumberTheory/Beal/Profile/RasterDensity.lean theorems 225 read 164 failed [] 144 s
+OAI/NumberTheory/Transcendence/Tensor/Diagonal/DiskBasic.lean theorems 258 read 182 failed [] 157 s
