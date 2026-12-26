@@ -23,3 +23,4 @@ OAI/M96.lean 50/229 commands 3423 -> 3335 (88) 1655s {'header': 32, 'header proo
 OAI/M96.lean memory 4.1 free 10.9 hung 0 at 1741s
 OAI/M96.lean 60/229 commands 3959 -> 3866 (93) 1782s {'header': 32, 'header proof': 6, 'span': 22, 'proof': 21, 'drop step': 2, 'hint simp_all': 10}
 OAI/M96.lean memory 4.1 free 10.9 hung 0 at 1861s
+OAI/M96.lean 70/229 commands 4462 -> 4357 (105) 1901s {'header': 33, 'header proof': 7, 'span': 22, 'proof': 21, 'drop step': 2, 'hint simp_all': 20}
