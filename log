@@ -1,7 +1,7 @@
 
-real	0m4.131s
-user	0m2.838s
-sys	0m1.562s
+real	0m4.264s
+user	0m2.965s
+sys	0m1.564s
 == OAI.M274.lean
 OAI.M274.lean:574:8: error: could not synthesize default value for parameter 'h' using tactics
 OAI.M274.lean:574:8: error: unsolved goals
@@ -77,6 +77,6 @@ len✝ : ∀ (σ : «K» →+* ℂ) (a : A), s.len σ a ∈ Set.Icc 0 (g.r 60000
 mean✝ : 𝔼 a, s.h a ≤ s.base + g.r 6000
 tail✝ : 𝔼 a, max (s.base - s.h a) 0 ≤ g.r (-9000000)
 ⊢ Real.exp (2 * g.r 70000) ≤ 6 * s.P.angle.η
-real	0m21.136s
-user	0m23.567s
-sys	0m1.338s
+real	0m21.024s
+user	0m23.572s
+sys	0m1.646s
