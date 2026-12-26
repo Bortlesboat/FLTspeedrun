@@ -5,3 +5,4 @@ round 0 places 4 names 27 net 56 failing 2 [(['instIsProbabilityMeasureRealSlope
 round 1 places 4 names 27 net 53 failing 0 [] 65s
 compile 0 tokens 6727 -> 6674 53 errors 0 8s []
 OAI/M83.lean SS OK saved 53 of 6727 74s
+OAI/M178.lean loaded 78 s 238 commands, errors 0
