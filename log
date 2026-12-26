@@ -54,3 +54,4 @@ OAI/M205.lean merge 1 tokens 13716 -> 13619 (97) errors 0 changed 0 bad 0 other 
 OAI/M205.lean GD OK saved 97 of 13716 in 728s
 OAI/NumberTheory/Transcendence/Tensor/WireGeometry/Crossing.lean: loaded in 56s, 17 commands, errors 0
 OAI/NumberTheory/Transcendence/Tensor/WireGeometry/Crossing.lean memory 2.2 free 12.9 hung 0 at 60s
+OAI/NumberTheory/Transcendence/Tensor/WireGeometry/Crossing.lean memory 2.4 free 12.7 hung 0 at 180s
