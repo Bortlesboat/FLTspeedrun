@@ -974,6 +974,7 @@ def _root_.Nat.Primes.Branch.restriction : 𝓞 «K» →+* fee := σ.comp Res A
 def _root_.Nat.Primes.arithBasis : Module.Basis F p.Branch «K» ℤ F 𝓞 «K» :=
   Module.finBasis .. |>.reindex (Fintype.equivFinOfCardEq
     <| by simp [RingOfIntegers.rank, NumberField.Embeddings.card]).symm
+variable («p» «K») in
 def _root_.Nat.Primes.evaluation := Matrix.of fun σ τ : p.Branch «K» => σ G p.arithBasis «K» τ
 section
 variable [DecidableEq F «p».Branch «K»]
@@ -1014,7 +1015,9 @@ lemma _root_.Eq.unram_ext (hd : G S T F discr «K» fee)
 open TensorProduct
 variable («F» : «p».Fontaine)
 abbrev _root_.Nat.Primes.Fontaine.R := F.A ⊗[ℤ] 𝓞 «K»
+variable («K») in
 def _root_.Nat.Primes.Fontaine.incl := Algebra.algebraMap F.A <| F.R «K»
+variable («K») in
 def _root_.Nat.Primes.Fontaine.const : 𝓞 «K» →+* F.R «K» :=
     Algebra.TensorProduct.includeRight.toRingHom
 def _root_.Nat.Primes.Fontaine.ev : ℕ → p.Branch «K» → F.R «K» →+* fee := μ s σ RingHom.overPair F
@@ -1040,12 +1043,13 @@ lemma _root_.Nat.Primes.Fontaine.norm_ev_le_of_dvd {x y} : x ∣ y → ‖F.ev s
   rw [map_mul, norm_mul]
   exact mul_le_of_le_one_right eK norm_nonneg Res F.norm_ev_le
 end
+variable («K») in
 def _root_.Nat.Primes.Fontaine.basis : Module.Basis F p.Branch «K» F.A F F.R «K» :=
     Nat.Primes.arithBasis .. |>.baseChange F.A
 lemma _root_.Nat.Primes.Fontaine.basis_apply τ : F.basis «K» τ = F.const «K» G p.arithBasis «K» τ :=
   Module.Basis.baseChange_apply ..
 open Matrix
-lemma _root_.Nat.Primes.Fontaine.ev_repr x : p.evaluation «K» *ᵥ ν j F.atShift s <| F.basis «K»
+lemma _root_.Nat.Primes.Fontaine.ev_repr s x : p.evaluation «K» *ᵥ ν j F.atShift s <| F.basis «K»
     |>.repr x j = (F.ev s · x) := by
   funext
   conv_rhs => rw [← F.basis «K» |>.sum_repr x, map_sum]
@@ -1060,16 +1064,18 @@ variable (x : «F».R «K»)
 lemma _root_.Nat.Primes.Fontaine.shift_norm : F.atShift s G Algebra.norm F.A x = ∏ σ, F.ev s σ
     x := by
   classical
+  let := Algebra.leftMulMatrix F F.basis «K» x
   rw [Algebra.norm_eq_matrix_det <| F.basis «K», RingHom.map_det]
   apply mul_left_cancel₀ <| Nat.Primes.Fontaine.branch_det_ne («p» := «p») («K» := «K»)
   rw [← Matrix.det_mul, (by
     ext σ τ
     simp
-    simpa [Matrix.mul_apply, Algebra.leftMulMatrix_eq_repr_mul, Matrix.mulVec, dotProduct,
+    simpa [Matrix.mul_apply, this, Algebra.leftMulMatrix_eq_repr_mul, Matrix.mulVec, dotProduct,
       Nat.Primes.Fontaine.basis_apply, Nat.Primes.evaluation] using F.ev_repr s M x G F.basis «K» τ
-      σ : _ * _ = Matrix.diagonal _ *
+      σ : Nat.Primes.evaluation «p» «K» * V F.atShift s mapMatrix this = Matrix.diagonal _ *
       Nat.Primes.evaluation «p» «K»), Matrix.det_mul, Matrix.det_diagonal,
           mul_comm]
+variable («K») in
 def _root_.Nat.Primes.Fontaine.xi := F.incl «K» <| F.ξ s
 def _root_.Nat.Primes.Fontaine.norm_ev_xi_succ σ : ‖F.ev u s σ G F.xi «K» s‖ = S T p.val fee := by
   rw [Nat.Primes.Fontaine.xi, Nat.Primes.Fontaine.ev_incl, F.norm_succ_ξ]
