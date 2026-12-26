@@ -5,3 +5,4 @@ OAI/NumberTheory/Beal/Jets/WittScale.lean commands 77 places 106 worked 42 in 10
 OAI/NumberTheory/Beal/JetBounds/Aligned.lean loaded 36s
 OAI/NumberTheory/Beal/JetBounds/Aligned.lean commands 46 places 82 worked 37 in 110s {'occ': 79, 'occ failed': 0, 'sites': 82, 'done': 37}
 OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Envelope/Close.lean loaded 50s
+OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Envelope/Close.lean commands 34 places 77 worked 33 in 199s {'occ': 67, 'occ failed': 0, 'sites': 77, 'done': 33}
