@@ -9,3 +9,5 @@ OAI/M147.lean memory 0.0 free 99.0 hung 0 at 132s
 OAI/M147.lean merge 0 tokens 16810 -> 16733 (77) errors 0 changed 2 bad 2 other 0 61s
 OAI/M147.lean merge 1 tokens 16810 -> 16775 (35) errors 0 changed 0 bad 0 other 0 60s
 OAI/M147.lean GD OK saved 35 of 16810 in 186s
+OAI/M147.lean: loaded in 62s, 284 commands, errors 0
+OAI/M147.lean memory 2.3 free 12.8 hung 0 at 66s
