@@ -1,2 +1,4 @@
 pkill: killing pid 868 failed: Operation not permitted
 pkill: killing pid 1284 failed: Operation not permitted
+OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Envelope/Close.lean: loaded in 44s, 201 commands, errors 0
+OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Envelope/Close.lean memory 2.6 free 12.5 hung 0 at 48s
