@@ -41,3 +41,4 @@ lemmas in sight 212 switchable 212 commands 9 36s []
 OAI/NumberTheory/Transcendence/Tensor/Diagonal/SeparatorConstruction.lean SD done 9 of 9 needs 3 with a stand-in 0 {'tests': 48} 425s
 OAI/NumberTheory/Transcendence/Tensor/Diagonal/DiskRouting.lean loaded 70 s 13 commands, errors 0
 lemmas in sight 212 switchable 212 commands 3 70s []
+OAI/NumberTheory/Transcendence/Tensor/Diagonal/DiskRouting.lean SD done 3 of 3 needs 7 with a stand-in 5 {'tests': 146} 1326s
