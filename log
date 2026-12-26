@@ -1,6 +1,28 @@
 pkill: killing pid 1061 failed: Operation not permitted
 pkill: killing pid 1551 failed: Operation not permitted
-1079s ⚠ [8990/8991] Built OAI.NumberTheory.Beal.SpectralBound.Inequality (52s)
-1107s ✔ [8991/8991] Built FLT (28s)
-BUILD OK 1107 s
-OAI/M147.lean: loaded in 58s, 284 commands, errors 0
+d']  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/w/cmd/gd.py", line 149, in request
+    f = w.ask(dict(m, ms=int(limit * 1000)))        # Lean stops the work by itself after this time
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/w/cmd/golf.py", line 144, in ask
+    self.send(m)
+  File "/mnt/w/cmd/golf.py", line 135, in send
+    self.p.stdin.write((json.dumps(m, ensure_ascii=False) + "\n").encode("utf-8"))
+BrokenPipeError: [Errno 32] Broken pipe
+^^^^^^^^^^^
+  File "/mnt/w/cmd/gd.py", line 256, in local
+    with SEM: r = request(self.w, m)
+                  ^^^^^^^^^^^^^^^^^^
+  File "/mnt/w/cmd/gd.py", line 149, in request
+    f = w.ask(dict(m, ms=int(limit * 1000)))        # Lean stops the work by itself after this time
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/w/cmd/golf.py", line 144, in ask
+    self.send(m)
+  File "/mnt/w/cmd/golf.py", line 136, in send
+    self.p.stdin.flush()
+BrokenPipeError: [Errno 32] Broken pipe
+
+
+ ['Spectral.Input.neutralSubstitutionAuxiliary']4s warning: OAI/NumberTheory/Beal/WindowPrice/Recession.lean:93:4: Overlapping instance parameters in `Cone.Env.Mux.Schedule.Run.protocol`:
+4s 
+BUILD OK 5 s
