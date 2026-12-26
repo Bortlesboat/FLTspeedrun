@@ -7,3 +7,4 @@ OAI/M86.lean memory 2.3 free 12.7 hung 0 at 325s
 OAI/M86.lean memory 2.3 free 12.7 hung 0 at 445s
 OAI/M86.lean memory 2.3 free 12.8 hung 0 at 565s
 HIT 16 -> 11 440ms Cone.PriceModel.bodyTaps.congr_simp :: rw [← Finset.singleton_union] ;   grind [ Cone.PriceModel.Body.taps_union, Cone.PriceModel.Body.taps_singleton] <= rename_i h ih rw [h.sum_insert, ← Finset.singleton_union, Cone.PriceModel.Body.taps_union, Cone.PriceModel.Body.taps_singleton, ih]
+HIT 6 -> 1 1084ms Cone.Proof.slide_ord :: grind <= linear_combination h i + h' j
