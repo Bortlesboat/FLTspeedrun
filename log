@@ -3,3 +3,5 @@ pkill: killing pid 1545 failed: Operation not permitted
 OAI/NumberTheory/Beal/Profile/RasterDensity.lean loaded 51 s 613 commands, errors 0
 lemmas in sight 268 switchable 268 commands 99 52s []
 OAI/NumberTheory/Beal/Profile/RasterDensity.lean SD done 99 of 99 needs 70 with a stand-in 6 {'tests': 1153} 524s
+OAI/M178.lean loaded 98 s 238 commands, errors 0
+lemmas in sight 273 switchable 273 commands 38 99s []
