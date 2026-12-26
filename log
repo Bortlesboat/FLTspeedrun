@@ -47,3 +47,4 @@ OAI/NumberTheory/Transcendence/Tensor/Diagonal/DiskBasic.lean 400/429 commands 2
 OAI/NumberTheory/Transcendence/Tensor/Diagonal/DiskBasic.lean 410/429 commands 22596 -> 22416 (180) 385s {'join': 13, 'pattern obtain': 19, 'fold plain': 15, 'pattern let': 70, 'this': 7, 'unused have': 12, 'have small': 1, 'fold typed': 26, 'pattern rintro': 22, 'pattern intro': 14, 'by exact': 2}
 OAI/NumberTheory/Transcendence/Tensor/Diagonal/DiskBasic.lean 420/429 commands 22666 -> 22486 (180) 385s {'join': 13, 'pattern obtain': 19, 'fold plain': 15, 'pattern let': 70, 'this': 7, 'unused have': 12, 'have small': 1, 'fold typed': 26, 'pattern rintro': 22, 'pattern intro': 14, 'by exact': 2}
 OAI/NumberTheory/Transcendence/Tensor/Diagonal/DiskBasic.lean memory 2.5 free 12.5 hung 0 at 430s
+OAI/NumberTheory/Transcendence/Tensor/Diagonal/DiskBasic.lean memory 2.4 free 12.7 hung 0 at 550s
