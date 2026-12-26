@@ -1,2 +1,6 @@
 OAI/NumberTheory/Beal/JetBounds/Aligned.lean theorems 124 read 119 failed [] 82 s
 OAI/NumberTheory/Beal/Profile/RasterDensity.lean theorems 225 read 176 failed [] 82 s
+OAI/M83.lean theorems 138 read 125 failed [] 39 s
+OAI/M96.lean theorems 215 read 208 failed [] 124 s
+OAI/NumberTheory/Beal/Cone/PriceModel.lean theorems 111 read 94 failed [] 44 s
+OAI/NumberTheory/Beal/SectorTap/Sweep.lean theorems 43 read 36 failed [] 30 s
