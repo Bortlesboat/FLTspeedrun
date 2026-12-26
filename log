@@ -86,3 +86,5 @@ OAI/NumberTheory/Beal/Sensor/Trajectory.lean 140/147 commands 4835 -> 4709 (126)
 OAI/NumberTheory/Beal/Sensor/Trajectory.lean searched 147 of 147 commands: 4900 -> 4774 (126) in 944s gain {'proof': 13, 'span': 9, 'header': 80, 'drop step': 5, 'header proof': 18, 'close simpa': 1} undone {'span': 3, 'close rfl': 1, 'header': 1, 'close simpa': 3, 'close simp': 3, 'close simp_all': 2}
     {'local': 23569, 'local ms': 922010, 'search': 197, 'search ms': 965559, 's closers': 1339, 'span ok': 103, 'span': 47989, 's spans': 257, 'tclose': 5148, 'tclose ms': 368367, 's proofs': 146, 's drop': 22, 'proof hit': 15, 'item unusable': 5, 'full': 34600, 'full ms': 2403735, 'span full no': 57, 's header': 914, 'undone': 13}
 OAI/NumberTheory/Beal/Sensor/Trajectory.lean part 0 of 1 finished
+OAI/M74.lean: loaded in 34s, 13 commands, errors 0
+OAI/M74.lean memory 2.2 free 12.9 hung 0 at 38s
