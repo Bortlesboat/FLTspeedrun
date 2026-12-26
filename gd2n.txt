@@ -1,4 +1,5 @@
-OAI/M226.lean
-OAI/NumberTheory/Beal/Profile/ProductBinary.lean
-OAI/M248.lean
-OAI/M151.lean
+OAI/M147.lean
+OAI/M205.lean
+OAI/M38.lean
+OAI/NumberTheory/Transcendence/Tensor/Diagonal/DiskRouting.lean
+FLT.lean

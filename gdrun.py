@@ -16,6 +16,31 @@ got = {}; lk = threading.Lock(); tot = [0, 0, 0]
 part = os.path.join(new, dot + '.part.json'); DONE = {}          # text of a command -> the texts found for it (kept for a restart)
 if os.path.exists(part): DONE = json.load(open(part, encoding='utf-8')); print(rel, 'known commands', len(DONE), flush=True)
 SAVED = [time.time()]
+meta = os.path.join(new, dot + '.meta.json'); META = {'t': 0, 'busy': {}, 'restarts': 0}
+if os.path.exists(meta): META = json.load(open(meta, encoding='utf-8'))
+secs -= META['t']; BUSY = {}; LIMIT = float(os.environ.get('GOLF_MEM', '9'))
+
+
+def mem(pid):
+    """GB used by the process, GB still free"""
+    try:
+        a = next(int(l.split()[1]) for l in open(f'/proc/{pid}/status') if l.startswith('RssAnon'))
+        b = next(int(l.split()[1]) for l in open('/proc/meminfo') if l.startswith('MemAvailable'))
+        return a / 1e6, b / 1e6
+    except Exception: return 0, 99
+
+
+def guard():
+    """Start again when Lean uses too much memory or too many requests hang: what was found so far is kept."""
+    last = 0
+    while not CLOSED:
+        time.sleep(4); a, b = mem(w.p.pid); hung = sum(1 for z in gd.STUCK if not z[2].done())
+        if time.time() - last > 120: last = time.time(); print(f"{rel} memory {a:.1f} free {b:.1f} hung {hung} at {META['t']+time.time()-t0:.0f}s", flush=True)
+        if a > LIMIT or b < 1.0 or hung >= 5:
+            with lk:
+                for z in BUSY.values(): META['busy'][z] = META['busy'].get(z, 0) + 1
+                META['t'] += time.time() - t0; META['restarts'] += 1; json.dump(META, open(meta, 'w', encoding='utf-8'), ensure_ascii=False); keep(True)
+                print(f"{rel} start again: memory {a:.1f} free {b:.1f} hung {hung} in progress {len(BUSY)}", flush=True); w.p.kill(); os._exit(75)
 
 
 def keep(force=False):
@@ -30,8 +55,8 @@ def one(c):
             tot[0] += a; tot[2] += 1; b = golf.count(DONE[text][-1]) if DONE[text] else a; tot[1] += b
             if b < a: got[c['i']] = list(DONE[text])
         return
-    if time.time() - t0 > secs or w.p.poll() is not None: return
-    lim = min(t + max(90, 2.5 * a), t0 + secs + 60)
+    if time.time() - t0 > secs or w.p.poll() is not None or META['busy'].get(text, 0) >= 2: return
+    lim = min(t + max(90, 2.5 * a), t0 + secs + 60); BUSY[c['i']] = text
     for rnd in range(2):
         try:
             cmd = gd.Command(w, c, text, lim); r = cmd.run() if cmd.ok else None
@@ -42,6 +67,7 @@ def one(c):
         if golf.count(before) - golf.count(text) < 3: break
     w.send({'op': 'forget', 'i': c['i']}); b = golf.count(text)
     with lk:
+        BUSY.pop(c['i'], None)
         tot[0] += a; tot[1] += b; tot[2] += 1
         if b < a: got[c['i']] = steps
         if time.time() - t0 < secs: DONE[c['text']] = steps if b < a else []
@@ -49,9 +75,11 @@ def one(c):
         if tot[2] % 10 == 0: print(f"{rel} {tot[2]}/{len(todo)} commands {tot[0]} -> {tot[1]} ({tot[0]-tot[1]}) {time.time()-t0:.0f}s {dict(gd.GAIN)}", flush=True)
 
 
+CLOSED = []; GUARD = threading.Thread(target=guard, daemon=True); GUARD.start()
 with ThreadPoolExecutor(int(os.environ.get('GOLF_CMDS', '2'))) as ex: list(ex.map(one, todo))
 print(f"{rel} searched {tot[2]} of {len(todo)} commands: {tot[0]} -> {tot[1]} ({tot[0]-tot[1]}) in {time.time()-t0:.0f}s gain {dict(gd.GAIN)} undone {dict(gd.BAD)}", flush=True)
 print('   ', {k: round(v) for k, v in gd.STAT.items()}, flush=True)
+CLOSED.append(1); META['t'] += time.time() - t0; json.dump(META, open(meta, 'w', encoding='utf-8'), ensure_ascii=False)
 keep(True); cmds = {c['i']: c for c in w.cmds}; w.close(); time.sleep(1)
 json.dump({str(i): {'names': cmds[i]['consts'][:3], 'old': cmds[i]['text'], 'new': v[-1]} for i, v in got.items()}, open(os.path.join(new, dot + '.gd.json'), 'w'), ensure_ascii=False)
 owner = {n: c['i'] for c in w.cmds for n in c['consts']}

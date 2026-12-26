@@ -16,6 +16,29 @@ open Lean Elab
 
 namespace Golf
 
+/-- The head `.name` of a term, if it has one; `true` if a projection stands behind it. -/
+partial def dotHead (s : Syntax) (lv : Bool := false) : Option Bool :=
+  let k := s.getKind
+  if k == ``Parser.Term.app || k == ``Parser.Term.explicitUniv then dotHead s[0] lv
+  else if k == ``Parser.Term.proj || k == ``Parser.Term.pipeProj then dotHead s[0] true
+  else if k == ``Parser.Term.explicit then dotHead s[1] lv
+  else if k == ``Parser.Term.dotIdent then some lv
+  else none
+
+/-- `.name` without a known type fails at once.  Lean itself would first look up all constants with that name and
+write a suggestion for each of them, which can take minutes and cannot be stopped. -/
+def quickDot : Term.TermElab := fun stx ety? => do
+  match dotHead stx with
+  | none => throwUnsupportedSyntax
+  | some true => throwError "no type for this name"
+  | some false =>
+    match ety? with
+    | none => Term.tryPostpone; throwError "no type for this name"
+    | some t =>
+      if (← instantiateMVars t).consumeMData.getAppFn.isMVar then
+        Term.tryPostpone; throwError "no type for this name"
+      throwUnsupportedSyntax
+
 structure Cmd where
   start : String.Pos.Raw
   stop : String.Pos.Raw
@@ -42,12 +65,12 @@ def baseOpts : Options :=
   let o := o.setBool `linter.all false
   o
 
-def errorsOf (log : MessageLog) (max := 3) (allowSorry := false) : IO (Array String) := do
+def errorsOf (log : MessageLog) (max := 3) (allowSorry := false) (quiet := false) : IO (Array String) := do
   let mut out := #[]
   for m in log.toList do
     if m.severity == .error || (!allowSorry && m.kind == `hasSorry) then
       if out.size < max then
-        out := out.push s!"{m.pos.line}:{m.pos.column} {((← m.data.toString).take 400).toString}"
+        out := out.push s!"{m.pos.line}:{m.pos.column} {if quiet then "" else ((← m.data.toString).take 400).toString}"
       else return out
   return out
 
@@ -163,13 +186,13 @@ def argsOf (env : Environment) (ty : Expr) : IO Json := do
 
 def checkText (st : Command.State) (text : String) (old? : Option Base) (hb : Nat)
     (expected : Array ConstantInfo) (proofs : NameSet) (single := false) (allowSorry := false)
-    (env0? : Option Environment := none) (onStart : BaseIO Unit → BaseIO Unit := fun _ => pure ()) : IO Json := do
+    (env0? : Option Environment := none) (onStart : BaseIO Unit → BaseIO Unit := fun _ => pure ()) (quiet := false) : IO Json := do
   let t0 ← IO.monoMsNow
   if single then
     if let some e := parseOne st text then
       return Json.mkObj [("ok", false), ("ms", (← IO.monoMsNow) - t0), ("parse", true), ("err", toJson #[e])]
   let (_, _, fin, log) ← runText (withHeartbeats st hb) text old? onStart
-  let errs ← errorsOf log (allowSorry := allowSorry)
+  let errs ← errorsOf log (allowSorry := allowSorry) (quiet := quiet)
   let ms := (← IO.monoMsNow) - t0
   if errs.size > 0 then
     return Json.mkObj [("ok", false), ("ms", ms), ("err", toJson errs)]
@@ -328,8 +351,10 @@ def within {α} (tk : IO.CancelToken) (ci : ContextInfo) (mctx : MetavarContext)
     let h0 ← IO.getNumHeartbeats
     withTheReader Core.Context (fun c => { c with
         cancelTk? := some tk, maxHeartbeats := hb * 1000, initHeartbeats := h0, maxRecDepth := Lean.maxRecDepth.get ci.options }) x
+  -- the text of an error can take very long to write out, so it is never made
+  let act : MetaM (Except String α) := do try return .ok (← act) catch _ => return .error "error"
   match ← (ci.runMetaM lctx act).toBaseIO with
-  | .ok a => return .ok a
+  | .ok a => return a
   | .error e => return .error (toString e)
 
 def ppE (e : Expr) : MetaM String := do
@@ -752,6 +777,8 @@ unsafe def main (args : List String) : IO Unit := do
   let [path, mod] := args | throw <| IO.userError "usage: Golf FILE MODULE"
   initSearchPath (← findSysroot)
   enableInitializersExecution
+  for k in [``Parser.Term.app, ``Parser.Term.dotIdent, ``Parser.Term.pipeProj, ``Parser.Term.proj, ``Parser.Term.explicit, ``Parser.Term.explicitUniv] do
+    Term.termElabAttribute.addBuiltin k ``quickDot quickDot
   let stdin ← IO.getStdin
   let stdout ← IO.getStdout
   let lock ← Std.BaseMutex.new
@@ -902,7 +929,7 @@ unsafe def main (args : List String) : IO Unit := do
       let some c := f.cmds[i]? | continue
       let b := (← bases.get)[i]?
       bgStop (nat "id") (nat "ms") fun _ onStart =>
-        checkText c.before text b (nat "hb") c.consts c.proofs true (nat "sorry" == 1) (some c.after.env) onStart
+        checkText c.before text b (nat "hb") c.consts c.proofs true (nat "sorry" == 1) (some c.after.env) onStart (nat "quiet" == 1)
     | "seg" =>
       let i := nat "i"
       let l := nat "j"

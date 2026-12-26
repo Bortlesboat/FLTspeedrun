@@ -259,7 +259,7 @@ class Command:
 
     def full(self, text, hb=0, sorry=False):
         STAT["full"] += 1
-        m = {"op": "try", "i": self.i, "text": text, "hb": hb}
+        m = {"op": "try", "i": self.i, "text": text, "hb": hb, "quiet": 1}
         if sorry: m["sorry"] = 1
         with SEM: r = request(self.w, m, 300)
         STAT["full ms"] += r.get("ms", 0)

@@ -1,3 +1,4 @@
 OAI/M93.lean
-OAI/M83.lean
-OAI/NumberTheory/Beal/ScaledModel/ProfileClosure.lean
+OAI/M237.lean
+OAI/NumberTheory/Beal/Sensor/Trajectory.lean
+OAI/NumberTheory/Beal/Mean/Refine.lean

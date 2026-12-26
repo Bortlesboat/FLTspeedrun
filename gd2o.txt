@@ -1,4 +1,5 @@
-OAI/M96.lean
-OAI/NumberTheory/Transcendence/Tensor/WireGeometry/Comparison.lean
-OAI/NumberTheory/Beal/WindowPrice/Recession.lean
-OAI/NumberTheory/Beal/LocalModel/Construction.lean
+OAI/M226.lean
+OAI/M278.lean
+OAI/M248.lean
+OAI/NumberTheory/Beal/SectorTap/Sweep.lean
+OAI/NumberTheory/Beal/JetBounds/BoundedProbes.lean

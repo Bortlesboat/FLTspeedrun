@@ -1,3 +1,4 @@
 OAI/NumberTheory/Transcendence/Tensor/Diagonal/DiskBasic.lean
-OAI/NumberTheory/Beal/Sensor/Trajectory.lean
-OAI/M74.lean
+OAI/NumberTheory/Beal/Cone/PriceModel.lean
+OAI/NumberTheory/Transcendence/Tensor/WireGeometry/Crossing.lean
+OAI/NumberTheory/Beal/Profile/Saturation.lean

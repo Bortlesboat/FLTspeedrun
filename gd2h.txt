@@ -1,4 +1,4 @@
-OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Arch.lean
-OAI/M176.lean
-OAI/NumberTheory/Beal/WindowProtocol/Main.lean
-FLT.lean
+OAI/NumberTheory/Beal/Profile/RasterDensity.lean
+OAI/NumberTheory/Transcendence/Tensor/WireGeometry/Comparison.lean
+OAI/NumberTheory/Beal/Segre/Thermal.lean
+OAI/NumberTheory/Beal/Gauss/Sign.lean

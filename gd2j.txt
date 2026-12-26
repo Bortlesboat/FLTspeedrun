@@ -1,4 +1,4 @@
-OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Envelope/Close.lean
-OAI/NumberTheory/Beal/Cone/PriceModel.lean
-OAI/NumberTheory/Transcendence/Shared/SpectralBooks/Fermion.lean
-OAI/NumberTheory/Beal/Cyclic/Bridge.lean
+OAI/M86.lean
+OAI/NumberTheory/Beal/JetBounds/Aligned.lean
+OAI/NumberTheory/Beal/WindowPrice/Recession.lean
+OAI/NumberTheory/Beal/ScaledModel/ProfileClosure.lean
