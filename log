@@ -22,3 +22,4 @@ STUCK local '      let «mk» (d : Dart «V») : Dart w «W» G .«mk» _ rfl d.
 STUCK local '      let «mk» (d : Dart «V») : Dart fee G .«mk» _ rfl d.2'
 STUCK local '      let «mk» (d : Dart «V») : Dart w G .«mk» _ rfl d.2'
 STUCK local '      let := LinearMap.pi ν F «mk» d comp <| piece _'
+STUCK local '      calc\n        _ = Function.totalArea G Function.mapPair G piece i x G piece i y := List.map_map ▸ X P V r\n            i area_eq By.tauto By.tauto symm\n        _ = Function.totalArea P Functio
