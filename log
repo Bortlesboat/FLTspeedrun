@@ -90,3 +90,6 @@ OAI/NumberTheory/Transcendence/Tensor/Diagonal/DiskRouting.lean memory 2.7 free 
 OAI/NumberTheory/Transcendence/Tensor/Diagonal/DiskRouting.lean memory 2.3 free 12.5 hung 0 at 410s
 OAI/NumberTheory/Transcendence/Tensor/Diagonal/DiskRouting.lean memory 2.5 free 12.4 hung 0 at 530s
 OAI/NumberTheory/Transcendence/Tensor/Diagonal/DiskRouting.lean memory 2.8 free 12.2 hung 0 at 650s
+OAI/NumberTheory/Transcendence/Tensor/Diagonal/DiskRouting.lean 10/10 commands 4319 -> 4249 (70) 692s {'pattern let': 23, 'fold typed': 2, 'bullet': 4, 'join': 2, 'pattern obtain': 8, 'unused have': 27}
+OAI/NumberTheory/Transcendence/Tensor/Diagonal/DiskRouting.lean searched 10 of 10 commands: 4319 -> 4249 (70) in 692s gain {'pattern let': 23, 'fold typed': 2, 'bullet': 4, 'join': 2, 'pattern obtain': 8, 'unused have': 27} undone {}
+    {'local': 286, 'local ms': 1428096, 'try pattern obtain': 24, 'try pattern let': 60, 'hit pattern let': 5, 'full': 4, 'full ms': 75634, 'try unused have': 39, 'try fold typed': 90, 'try join': 16, 'hit fold typed': 1, 'try bullet': 2, 'hit bullet': 2, 'try fold plain': 30, 'hit unused have': 5, 'no paths': 2, 'hit join': 2, 'hit pattern obtain': 1, 'try have small': 4}
