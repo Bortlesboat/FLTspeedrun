@@ -1,2 +1,17 @@
 pkill: killing pid 879 failed: Operation not permitted
 pkill: killing pid 1239 failed: Operation not permitted
+OAI/M203.lean round 0 tokens 6121 -> 6065 (56) errors 0 changed 0 bad 0 lines 0 56s {'kept': 7, 'ok': 39, 'sections dropped': 2, 'types dropped': 1, 'merged': 12, 'from headers': 8, 'shared names': 1, 'lines joined': 4}
+OAI/M203.lean OK saved 56 of 6121 after 1 rounds 56s
+OAI/M40.lean round 0 tokens 14967 -> 14819 (148) errors 15 changed 11 bad 7 lines 6 58s {'ok': 215, 'kept': 22, 'sections dropped': 11, 'merged': 17, 'from headers': 63, 'new variables': 3, 'lines joined': 14, 'name lost': 1}
+     line 78 <«P» : «L».CutParams) (r : «P».Row) {«L»}> Invalid field `Row`: The environment does not contain `OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.Loom.CutP
+     line 154 <{x s₁} (t₁ : B₁.Deal x)> Invalid field `Deal`: The environment does not contain `OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.Bus.Deal`, so it is not p
+     line 185 <B₁.Snapshot x) («p») (v : «S».Local «p»)> Invalid field `Local`: The environment does not contain `OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.Bus.Sna
+     267 L0 theorem _root_.Jobs.total_apply [AddCommMonoid A]  :: changed Jobs.total_apply OLD {}Row {}A []inst ()f ()s NEW {}I {}Row ()tag []inst ()s WHY arg 2 arg.1 -> arg.0 || LEFT [AddCommMonoid.{u_4} arg.1, arg.0 -> arg.1, Multiset.{u_2} arg.0]
+     274 L0 structure _root_.Jobs.Faithful where   tagged : ∀  :: changed Jobs.Faithful OLD {}Key {}Row {}Job {}State ()key ()tag ()emit NEW {}I {}Row {}Job {}State ()tag ()key ()emit WHY concl Prop || Prop
+     276 L0 include h :: <include h> invalid 'include', variable `h` has not been declared in the current scope
+     277 L0 theorem _root_.Jobs.Faithful.grouped «p» c «k» :   :: <t.filter_eq_self.mpr μ r hr P h.tagged _ hr R e> Unknown identifier `h.tagged`
+     278 L0 theorem _root_.Jobs.Faithful.read {«p»} (hp : key. :: <y j.val = emit j.val F c j := by> unsolved goals I : Type u_1 Row : Type u_2 Job : Type u_3 State : Job → Type u_4 tag : Row → I key : Job → I emit : (j : Job) → State j → Multiset Row p : Finset Job hp : Function.Distinct key «p» c :
+     279 L0 theorem _root_.Jobs.Faithful.tally [Finite Job] [F :: <l.jobsAggregate emit c.val := by> unsolved goals case pos I : Type u_1 Row : Type u_2 Job : Type u_3 State : Job → Type u_4 tag : Row → I key : Job → I emit : (j : Job) → State j → Multiset Row inst✝² : Finite Job inst✝¹ : Function.Ea
+     353 L0 theorem _root_.OAI.NumberTheory.Transcendence.Tens :: <aithful Nat.Capsule.key A.key A.emit where> Application type mismatch: The argument   A.emit has type   (j : A.Job) → A.State j → Multiset A.Row but is expected to have type   (j : A.Row) → ?m.7 j → Multiset (Nat.Capsule A.Key ?m.9 ?m.10) in th
+OAI/M237.lean round 0 tokens 8729 -> 8708 (21) errors 0 changed 0 bad 0 lines 0 62s {'ok': 28, 'kept': 3, 'sections dropped': 1, 'types dropped': 1, 'merged': 2, 'from headers': 7, 'lines joined': 4}
+OAI/M237.lean OK saved 21 of 8729 after 1 rounds 63s
