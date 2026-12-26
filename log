@@ -1,2 +1,16 @@
 pkill: killing pid 879 failed: Operation not permitted
 pkill: killing pid 1239 failed: Operation not permitted
+OAI/NumberTheory/Beal/Gauss/Sign.lean round 0 tokens 3724 -> 3626 (98) errors 1 changed 0 bad 0 lines 1 49s {'ok': 28, 'kept': 2, 'sections dropped': 4, 'types dropped': 1, 'merged': 14, 'from headers': 11, 'lines joined': 8}
+     line 38 <: i.System) {d «M»} (f : «S».gaussProfile ν₁) {g c b₁}> Invalid field `gaussProfile`: The environment does not contain `RingHom.System.gaussProfile`, so it is 
+OAI/M40.lean round 0 tokens 14967 -> 14778 (189) errors 26 changed 14 bad 12 lines 7 68s {'ok': 215, 'kept': 22, 'sections dropped': 13, 'merged': 23, 'from headers': 101, 'new variables': 5, 'lines joined': 18, 'name lost': 5, 'swapped local names': 3}
+     line 78 <«P» : L₁.CutParams) (r₂ : «P».Row) {L₁}> Invalid field `Row`: The environment does not contain `OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.Loom.CutPa
+     line 125 <s₂.Input) (c₃ : s₂.Call) («p»)> Invalid field `Call`: The environment does not contain `OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.Call`, so it is no
+     line 154 <{x₁} (t₁ : B₁.Deal x₁)> Invalid field `Deal`: The environment does not contain `OAI.NumberTheory.Transcendence.Tensor.Diagonal.Scale.Bus.Deal`, so it is not po
+     267 L0 theorem _root_.Jobs.total_apply [AddCommMonoid A]  :: changed Jobs.total_apply OLD {}Row {}A []inst ()f ()s NEW {}I {}Row ()tag []inst ()s WHY arg 2 arg.1 -> arg.0 || LEFT [AddCommMonoid.{u_4} arg.1, arg.0 -> arg.1, Multiset.{u_2} arg.0]
+     274 L0 structure _root_.Jobs.Faithful where   tagged : ∀  :: changed Jobs.Faithful OLD {}Key {}Row {}Job {}State ()key ()tag ()emit NEW {}I {}Row {}Job {}State ()tag ()key ()emit WHY concl Prop || Prop
+     46 L0 def _root_.Nat.loomGridV.loomGridTerminal b (v : μ :: <def _root_.Nat.loomGridV.loomGridTerminal :> declaration uses `sorry`
+     47 L0 theorem _root_.LE.le.terminal_iff hb (v : μ) «k» : :: <by grind [Nat.loomGridV.loomGridTerminal, L> declaration uses `sorry`
+     48 L0 theorem _root_.LE.le.loomGridPanel (hb : b ≤ u m)  :: <each b := by simp [hb.terminal_iff]> `simp` made no progress
+     54 L0 def _root_.Function.RealizationLoom.loomGridSlab : :: <: p₁.Slab := ⟨_, _, _, «L».le.loomGridPanel,> Invalid field `loomGridPanel`: The environment does not contain `Nat.le.loomGridPanel`, so it is not possible to project the field `loomGridPanel` from an expression   «L».le of type `p₁.le («k» + 1)`
+     57 L0 theorem _root_.Codec.Fast.slab {α} {c : Codec α} { :: <ne ⟨«L».loomGridSlab, mk ?_ E T v Res Nat.loomGridV, J⟩> Type mismatch   v has type   Nat.loomGridV ?m.1609 ?m.1610 but is expected to have type   «L».loomGridSlab.V
+     276 L0 include h :: <include h> invalid 'include', variable `h` has not been declared in the current scope
