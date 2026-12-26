@@ -37,3 +37,5 @@ OAI/M264.lean memory 5.2 free 9.4 hung 0 at 1149s
 OAI/M264.lean memory 4.4 free 10.2 hung 0 at 1269s
 OAI/M264.lean memory 4.3 free 10.2 hung 0 at 1389s
 OAI/M264.lean memory 4.3 free 10.2 hung 0 at 1509s
+OAI/M264.lean memory 4.3 free 10.1 hung 0 at 1629s
+OAI/M264.lean 10/74 commands 1758 -> 1732 (26) 1655s {'proof': 5, 'span': 43, 'close assumption': 1, 'hint grind': 2}
