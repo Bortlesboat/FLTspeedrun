@@ -18,3 +18,6 @@ OAI/M41.lean memory 2.6 free 12.4 hung 0 at 174s
 OAI/M41.lean memory 2.5 free 12.4 hung 0 at 294s
 OAI/M41.lean memory 2.5 free 12.5 hung 0 at 414s
 OAI/M41.lean memory 2.5 free 12.6 hung 0 at 534s
+OAI/M41.lean memory 2.5 free 12.6 hung 0 at 654s
+OAI/M41.lean searched 124 of 124 commands: 13467 -> 13332 (135) in 664s gain {'pattern let': 58, 'pattern intro': 2, 'pattern obtain': 23, 'fold typed': 22, 'fold plain': 11, 'have small': 7, 'this': 2, 'join': 2, 'unused have': 5, 'by exact': 2} undone {}
+    {'local': 786, 'local ms': 1346133, 'try pattern let': 222, 'hit pattern let': 15, 'try fold plain': 15, 'try unused have': 86, 'try fold typed': 203, 'no paths': 20, 'try this': 16, 'try join': 64, 'try by exact': 3, 'try have small': 17, 'try pattern obtain': 104, 'hit pattern obtain': 6, 'try pattern intro': 21, 'hit pattern intro': 1, 'full': 54, 'full ms': 102320, 'try bullet': 6, 'block unusable': 2, 'hit fold plain': 3, 'hit fold typed': 9, 'hit have small': 2, 'hit this': 2, 'try pattern rintro': 4, 'hit join': 2, 'hit unused have': 1, 'hit by exact': 1}
