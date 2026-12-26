@@ -3,3 +3,4 @@ OAI/NumberTheory/Transcendence/Tensor/Diagonal/DiskRouting.lean memory 2.3 free 
 HIT 8 -> 5 246ms SparseGenus.assemblyStep :: rw [List.eq_nil_iff_forall_not_mem] ;       simp_all <= simp [List.eq_nil_iff_forall_not_mem, mem, hi]
 OAI/NumberTheory/Transcendence/Tensor/Diagonal/DiskRouting.lean memory 2.4 free 12.1 hung 0 at 170s
 OAI/NumberTheory/Transcendence/Tensor/Diagonal/DiskRouting.lean memory 2.4 free 12.1 hung 0 at 290s
+HIT 5 -> 1 142ms SparseGenus.assemblyStep :: linarith <= unfold success at this linarith
