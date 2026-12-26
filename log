@@ -116,3 +116,6 @@ NumberTheory/Transcendence/Shared/SpectralBooks/Fermion.lean round 1 errors 12 5
    !! ndence/Shared/SpectralBooks/Fermion.lean SpectralBooks.Fermion.wickSum_reverse 'change' tactic failed, pattern ∑ x, 1 • Function.fermionNormal «k» «C» A r = ?m.128 is not definitionally equal to target Function.wickSum (fun x y => -κ y x) (Function.fermionNormal «k» «C» A) [] r = (-1) ^ ([].length * r.length) • (Function.fermionNormal «k
    !! ndence/Shared/SpectralBooks/Fermion.lean SpectralBooks.Fermion.normal_matrix_apply too many variable names provided
     ndence/Shared/SpectralBooks/Fermion.lean definitions taken back
+OAI/NumberTheory/Beal/Segre/Thermal.lean round 0 errors 0 84s
+NumberTheory/Transcendence/Shared/SpectralBooks/Fermion.lean round 2 errors 0 57s
+ory/Transcendence/Tensor/Diagonal/SeparatorConstruction.lean round 0 errors 0 63s
