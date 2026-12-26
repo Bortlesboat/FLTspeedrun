@@ -27,3 +27,8 @@ OAI/NumberTheory/Beal/WindowPrice/Recession.lean theorems 46 read 19 failed [] 3
 OAI/M176.lean theorems 35 read 30 failed [] 65 s
 OAI/NumberTheory/Transcendence/Shared/SpectralBooks/Fermion.lean theorems 32 read 28 failed [] 69 s
 OAI/NumberTheory/Beal/SectorTap/Sweep.lean theorems 43 read 35 failed [] 39 s
+OAI/NumberTheory/Beal/SectorTap/Tile.lean theorems 15 read 9 failed [] 45 s
+OAI/NumberTheory/Beal/LocalModel/Construction.lean theorems 21 read 17 failed [] 35 s
+OAI/NumberTheory/Beal/Mean/Refine.lean theorems 25 read 17 failed [] 49 s
+OAI/NumberTheory/Beal/PowerPrice/Zoom.lean theorems 6 read 4 failed [] 22 s
+TI9 DONE
