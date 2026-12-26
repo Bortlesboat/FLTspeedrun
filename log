@@ -29,3 +29,9 @@ OAI/M208.lean memory 5.8 free 8.2 hung 0 at 2696s
 OAI/M208.lean memory 5.8 free 8.2 hung 0 at 2816s
 OAI/M208.lean 30/55 commands 5837 -> 5743 (94) 2819s {'span': 36, 'hint simp': 10, 'header': 9, 'hint simp_all': 5, 'proof': 31, 'hint exact': 1, 'header proof': 2}
 OAI/M208.lean 40/55 commands 6151 -> 6039 (112) 2876s {'span': 36, 'hint simp': 10, 'header': 14, 'hint simp_all': 16, 'proof': 31, 'hint exact': 1, 'header proof': 4}
+OAI/M208.lean 50/55 commands 6377 -> 6263 (114) 2923s {'span': 36, 'hint simp': 10, 'header': 21, 'hint simp_all': 16, 'proof': 31, 'hint exact': 1, 'header proof': 4}
+OAI/M208.lean searched 55 of 55 commands: 6437 -> 6318 (119) in 2925s gain {'span': 36, 'hint simp': 10, 'header': 21, 'hint simp_all': 16, 'proof': 31, 'hint exact': 1, 'header proof': 4} undone {'span': 3, 'hint exact': 1, 'proof': 1}
+    {'local': 82269, 'local ms': 6314172, 'search': 703, 'search ms': 3005018, 's closers': 4766, 'span ok': 509, 'span': 64650, 's spans': 1148, 'tclose': 11946, 'tclose ms': 1663744, 's proofs': 1193, 's drop': 274, 'span full no': 468, 'item unusable': 18, 'full': 18873, 'full ms': 3006128, 's header': 1121, 'undone': 5, 'proof hit': 18, 'search hit': 2, 'header unusable': 2}
+OAI/M208.lean part 1 of 2 finished
+OAI/NumberTheory/Beal/SectorTap/Sweep.lean: loaded in 27s, 84 commands, errors 0
+OAI/NumberTheory/Beal/SectorTap/Sweep.lean memory 2.5 free 12.6 hung 0 at 31s
