@@ -51,3 +51,5 @@ BrokenPipeError: [Errno 32] Broken pipe
 OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Envelope/Close.lean loaded 85 s 201 commands, errors 0
 lemmas in sight 212 switchable 212 commands 43 88s []
 OAI/NumberTheory/ExtendedRiemannHypothesis/Price/Envelope/Close.lean SD done 43 of 43 needs 28 with a stand-in 7 {'tests': 446} 1028s
+OAI/M147.lean loaded 86 s 284 commands, errors 0
+lemmas in sight 331 switchable 331 commands 41 88s []
