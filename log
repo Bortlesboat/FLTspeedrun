@@ -5,3 +5,4 @@ lemmas in sight 310 switchable 310 commands 103 49s []
 OAI/NumberTheory/Beal/Jets/WittScale.lean SD done 103 of 103 needs 54 with a stand-in 8 {'tests': 924} 278s
 OAI/M208.lean loaded 44 s 216 commands, errors 0
 lemmas in sight 328 switchable 328 commands 46 45s []
+OAI/M208.lean SD done 46 of 46 needs 38 with a stand-in 5 {'tests': 621} 357s
