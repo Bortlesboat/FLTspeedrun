@@ -22,3 +22,7 @@ OAI/NumberTheory/Beal/Jets/WittScale.lean 80/117 commands 5809 -> 5733 (76) 1369
 OAI/NumberTheory/Beal/Jets/WittScale.lean 90/117 commands 6007 -> 5928 (79) 1386s {'span': 29, 'proof': 14, 'drop step': 1, 'header': 25, 'header proof': 10}
 OAI/NumberTheory/Beal/Jets/WittScale.lean 100/117 commands 6180 -> 6087 (93) 1396s {'span': 29, 'proof': 14, 'drop step': 1, 'header': 39, 'header proof': 10}
 OAI/NumberTheory/Beal/Jets/WittScale.lean 110/117 commands 6300 -> 6207 (93) 1399s {'span': 29, 'proof': 14, 'drop step': 1, 'header': 42, 'header proof': 10}
+OAI/NumberTheory/Beal/Jets/WittScale.lean searched 117 of 117 commands: 6379 -> 6282 (97) in 1401s gain {'span': 29, 'proof': 14, 'drop step': 1, 'header': 43, 'header proof': 10} undone {'span': 1, 'close simp_all': 2, 'close simp': 1}
+    {'local': 37804, 'local ms': 2106238, 'search': 323, 'search ms': 959335, 's closers': 2067, 'span ok': 164, 'span': 51927, 's spans': 459, 'tclose': 6490, 'tclose ms': 543771, 's proofs': 404, 's drop': 70, 'item unusable': 4, 'span full no': 130, 'proof hit': 17, 'full': 30482, 'full ms': 3630647, 's header': 1014, 'undone': 4, 'header unusable': 7}
+OAI/NumberTheory/Beal/Jets/WittScale.lean part 1 of 3 finished
+OAI/NumberTheory/Transcendence/Tensor/WireGeometry/Crossing.lean: loaded in 34s, 17 commands, errors 0
