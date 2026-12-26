@@ -17,3 +17,4 @@ OAI/NumberTheory/Beal/Cone/PriceModel.lean memory 2.3 free 12.7 hung 0 at 267s
 OAI/NumberTheory/Beal/Cone/PriceModel.lean memory 2.3 free 12.7 hung 0 at 387s
 HIT 125 -> 3 158ms Filter.Model.price_limit_of_tendsto :: apply Exists.choose ;   tauto <= use L F W m.flexPriceOfTendsto tr _ «p» hp V «P» i₀.choose width_nonneg V «P» i₀.choose width_singleton J, hp intro «X» «J» _ _ this «L» «T» hs this hT apply te
 OAI/NumberTheory/Beal/Cone/PriceModel.lean memory 2.3 free 12.7 hung 0 at 507s
+OAI/NumberTheory/Beal/Cone/PriceModel.lean memory 2.3 free 12.7 hung 0 at 627s
