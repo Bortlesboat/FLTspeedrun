@@ -1,1 +1,8 @@
-OAI/M93.lean 0 6
+OAI/NumberTheory/Transcendence/Tensor/Diagonal/DiskRouting.lean 0 1
+OAI/NumberTheory/Transcendence/Shared/SpectralBooks/Fermion.lean 0 1
+OAI/NumberTheory/Beal/SpectralBound/Inequality.lean 1 2
+OAI/M248.lean 1 2
+OAI/NumberTheory/Beal/Profile/ProductBinary.lean 1 2
+OAI/NumberTheory/Beal/WindowProtocol/Main.lean 0 1
+OAI/NumberTheory/Beal/JetBounds/Aligned.lean 0 2
+OAI/NumberTheory/Beal/Jets/WittScale.lean 1 3

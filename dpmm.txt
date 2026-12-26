@@ -1,1 +1,8 @@
-OAI/M86.lean 0 6
+OAI/M149.lean 0 1
+OAI/NumberTheory/Beal/Cone/PriceModel.lean 0 1
+OAI/NumberTheory/Beal/SpectralBound/Inequality.lean 0 2
+OAI/M248.lean 0 2
+OAI/NumberTheory/Beal/Profile/ProductBinary.lean 0 2
+OAI/NumberTheory/Beal/JetBounds/Aligned.lean 1 2
+OAI/NumberTheory/Beal/Jets/WittScale.lean 2 3
+OAI/NumberTheory/Beal/SectorTap/Tile.lean 0 1
