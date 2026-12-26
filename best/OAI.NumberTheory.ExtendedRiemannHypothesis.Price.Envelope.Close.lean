@@ -1580,8 +1580,7 @@ lemma _root_.Schanuel.Cube.Challenge.Ready.frame {A r b} (ok : c.Ready A r) {«X
   intro «W» hW
   change q.pull f «W» ≤ _
   linarith [ok.motion q f g hW, up «W» hW, c.le]
-variable (c)
-lemma _root_.Schanuel.Cube.Challenge.wins [Nonempty «S»] :
+lemma _root_.Schanuel.Cube.Challenge.wins [Nonempty «S»] (c : Schanuel.Cube.Challenge «K» «S») :
     c.Won := by
   obtain ⟨_, r, ok⟩ : ∃ A r, Schanuel.Cube.Challenge.Ready c A r
   have motion (x : TensorPrice.Obj «K» «S») : E «C» Z «C» ∧

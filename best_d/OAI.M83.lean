@@ -360,6 +360,9 @@ instance : Zero k :=
 instance : Add k := ⟨μ «M» N by
   use M.space * N.space, M.fg.mul N.fg
   simpa using Submodule.mul_mem_mul M.one N.one⟩
+@[simp] theorem _root_.Cone.PriceModel.Leg.space_zero : G (0 : k).space := rfl
+@[simp] theorem _root_.Cone.PriceModel.Leg.space_add («M» : k) N : («M» +
+    N).space = M.space * N.space := rfl
 instance : AddCommMonoid k where
   add_assoc «M» N «P» := Cone.PriceModel.Leg.ext Res mul_assoc
   zero_add «M» := Cone.PriceModel.Leg.ext <| one_mul M.space

@@ -178,7 +178,7 @@ open DualNumber
 variable [FieldZero ι] [CommRing «K»] {p₁} («F» : Nat.Primes.Fontaine p₁) (x₁)
 open TensorProduct
 lemma _root_.RingHom.dual_surj [IsDomain «K»] (f: «K» →+* ι) «u»: Function.Surjective f → (Q x f x
-    = 0 ↔ «u» ∣ x) → tail «u» → ∃ g : «K» →+* ι[ε], (Q x TrivSqZeroExt.fst F g x = f x) ∧
+    = 0 ↔ «u» ∣ x) → tail «u» → ∃ g : «K» →+* ι [ε], (Q x TrivSqZeroExt.fst F g x = f x) ∧
     TrivSqZeroExt.snd F g «u» = ν := by
   intro surj ker hu
   let mk s hs := exists_isTranscendenceBasis ℚ ι
