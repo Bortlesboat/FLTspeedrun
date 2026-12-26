@@ -2,3 +2,4 @@ pkill: killing pid 874 failed: Operation not permitted
 pkill: killing pid 1204 failed: Operation not permitted
 OAI/NumberTheory/Beal/Jets/WittScale.lean: loaded in 33s, 595 commands, errors 1
 OAI/NumberTheory/Beal/Jets/WittScale.lean memory 2.9 free 12.2 hung 0 at 37s
+OAI/NumberTheory/Beal/Jets/WittScale.lean memory 4.6 free 8.9 hung 0 at 157s
