@@ -75,3 +75,5 @@ OAI/NumberTheory/Transcendence/Tensor/Diagonal/SoupFast.lean 120/123 commands 76
 OAI/NumberTheory/Transcendence/Tensor/Diagonal/SoupFast.lean searched 123 of 123 commands: 7671 -> 7567 (104) in 2132s gain {'span': 39, 'hint grind': 4, 'proof': 15, 'hint simpa': 2, 'drop step': 11, 'this': 3, 'close grind': 6, 'close norm_cast': 1, 'header': 21, 'header proof': 2} undone {'span': 11, 'close rfl': 1, 'proof': 1, 'close grind': 1, 'close simp': 2}
     {'local': 63814, 'local ms': 3943959, 'search': 564, 'search ms': 1788691, 's closers': 3392, 'span ok': 255, 'span': 62263, 's spans': 608, 'tclose': 8173, 'tclose ms': 1039581, 's proofs': 1120, 's drop': 104, 'span full no': 193, 'proof hit': 20, 'full': 27486, 'full ms': 4013803, 's header': 921, 'undone': 16, 'item unusable': 5, 'header unusable': 5, 'time': 9}
 OAI/NumberTheory/Transcendence/Tensor/Diagonal/SoupFast.lean part 1 of 4 finished
+OAI/NumberTheory/Beal/Profile/RasterDensity.lean: loaded in 42s, 613 commands, errors 0
+OAI/NumberTheory/Beal/Profile/RasterDensity.lean memory 2.3 free 12.8 hung 0 at 46s
