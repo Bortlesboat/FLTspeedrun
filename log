@@ -18,3 +18,6 @@ files changed  56 files changed, 7200 insertions(+), 7917 deletions(-) tokens 54
 3s Note: This linter can be disabled with `set_option linter.overlappingInstances false`
 3s warning: OAI/NumberTheory/Beal/WindowPrice/Recession.lean:93:4: Overlapping instance parameters in `Cone.Env.Mux.Schedule.Run.protocol`:
 3s 
+41s ⚠ [8987/8991] Built OAI.NumberTheory.ExtendedRiemannHypothesis.Price.Envelope.Close (37s)
+52s ⚠ [8988/8991] Built OAI.M205 (49s)
+56s ⚠ [8989/8991] Built OAI.M246 (15s)
